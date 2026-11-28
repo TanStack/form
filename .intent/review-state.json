@@ -79,11 +79,11 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "b98697e894724136f1140d4f007ca9b39cfd7e6d60472cd74cc6ee2befbd5dac",
+      "fingerprint": "0e2e88a16f27e656d231a26f63b41163b7a7bb73e13c5844df647c9577b34a83",
       "snapshot": {
         "_artifacts/domain_map.yaml": "0ead20111f976d440ffbad9a532d9b325613bdcfbe3d79ae0e318f357b2ea85f",
         "_artifacts/skill_spec.md": "39614950840f75f5fcdeb4f7c7be6279c6a28ad9d2ee2db9186d77795f419aef",
-        "_artifacts/skill_tree.yaml": "0f1f0f9b369702389153e28b8123b18ee1b74282c544a5692112abaa9daa2f20",
+        "_artifacts/skill_tree.yaml": "5d64a8404b43060680d2962b311a23f6e053414a02cf8a5cf30eb960bec8f183",
         "docs/arrays.md": "f62aa8f51c1317601d8dc440b924965582a1267d6e32d7606237b8e2247db469",
         "docs/framework/react/guides/async-initial-values.md": "6535fc280ba695b8b917cbe11d2d5bee860116ddd7ed19e753fdf1e3ebadfc9d",
         "docs/framework/react/guides/field-groups.md": "7772920189031aebf912fa46e6bf713c8989b05355b83cf4fe2e9648f4746d0f",
@@ -188,16 +188,11 @@
         "packages/react-form/tests/public/validation-execution/submit-only-validation.spec.tsx": "748ff2eea362005f301722e5374bff8a03dea1f33e42edb2a37d5385d5963289",
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f"
       },
-      "head": "5354a7aaf10704840720f67afcab67e4909a953f",
+      "head": "2c8ce466e0fb5808c3cb501ce870374168aa6666",
       "outcome": "no-change",
-      "reason": "The validator initialization fix and its public React regression cases preserve the existing validation workflow and constant-length array requirement. Generated references only update source locations and reflect optional triggers already reviewed in the current skills. Domain coverage, recommendations, skill ownership, source mappings, and prerequisites remain accurate in all three planning documents.",
+      "reason": "Reviewed _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml and all 10 registered skills. review.ignore now excludes .changeset/** release metadata and the generated API reference paths docs/reference/** and docs/framework/*/reference/** from unmapped-change reviews. No skill sources use these paths. Existing skill entries, guidance, source mappings, ownership, prerequisites and domain/task coverage are unchanged; the domain map and skill spec remain accurate. Maintainer check validated all 10 skills with no authoring issues or files to sync; only this planning configuration edit required review.",
       "evidence": [
-        "Reviewed Git-visible content at HEAD 5354a7aaf10704840720f67afcab67e4909a953f against the recorded baseline 202b4aa88b440b582d5aeabefd5e9377a6dbb43c.",
-        "pnpm exec intent maintainer status --json reported 0 stale files and 0 authoring problems. This review changes only review metadata; runtime, type, and fresh-consumer tests were not rerun.",
-        "Reviewed _artifacts/domain_map.yaml: the validation domain already covers optional interaction triggers, independent submission validation, and configuration without changing validator array lengths.",
-        "Reviewed _artifacts/skill_spec.md: the consequential decisions retain constant validator/listener lengths, and the latest source review already records optional triggers at form, field, and form-group scope.",
-        "Reviewed _artifacts/skill_tree.yaml: validation already tracks packages/react-form/tests/public/validation-execution/*, which includes both new initialization regression files. No new task or dependency requires a planning change.",
-        "Inspected the FormApi initialization diff and every pending docs/reference diff. No skill or planning content was changed during this review."
+        "Changed: _artifacts/skill_tree.yaml at 2c8ce466e0fb5808c3cb501ce870374168aa6666"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
