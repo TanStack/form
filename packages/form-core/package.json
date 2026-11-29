@@ -26,7 +26,7 @@
     "test:types:ts59": "tsc",
     "test:lib": "vitest",
     "test:lib:dev": "pnpm run test:lib --watch",
-    "test:build": "publint --strict && vitest --dir ./test-build --coverage.enabled=false --typecheck.enabled=false",
+    "test:build": "publint --strict && attw --pack && vitest --dir ./test-build --coverage.enabled=false --typecheck.enabled=false",
     "build": "vite build"
   },
   "type": "module",
