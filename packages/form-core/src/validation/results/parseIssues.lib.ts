@@ -41,10 +41,14 @@ function getPathFromIssue(
   let path = ''
 
   for (const pathSegment of issuePath) {
-    if (isNil(pathSegment)) continue
+    if (isNil(pathSegment)) return ''
 
     const segment =
       typeof pathSegment === 'object' ? pathSegment.key : pathSegment
+
+    // Some schemas return arbitrary Map keys or null for Sets. Keep issues
+    // with unsupported paths on the form or group instead of coercing the key.
+    if (typeof segment !== 'string' && typeof segment !== 'number') return ''
     if (segment === '') continue
 
     // Standard Schema doesn't specify if paths should use numbers or stringified numbers for array access.

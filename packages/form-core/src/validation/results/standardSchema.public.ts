@@ -86,7 +86,10 @@ interface StandardSchemaV1PathSegment {
   /**
    * The key representing a path segment.
    */
-  readonly key: PropertyKey
+  // TODO talk to fabian about this
+  // Technically only PropertyKey is allowed, but `parseIssues` works poorly
+  // with libs like valibot if this is typed as PropertyKey.
+  readonly key: unknown
 }
 /**
  * The Standard Schema types interface.
