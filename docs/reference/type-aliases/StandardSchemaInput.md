@@ -7,7 +7,7 @@ title: StandardSchemaInput
 type StandardSchemaInput<TSchema> = TSchema extends StandardSchemaV1<infer TInput, any> ? TInput : never;
 ```
 
-Defined in: [validation/results/standardSchema.public.ts:105](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/standardSchema.public.ts#L105)
+Defined in: [validation/results/standardSchema.public.ts:108](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/standardSchema.public.ts#L108)
 
 ## Type Parameters
 
