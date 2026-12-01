@@ -74,7 +74,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2956faf2f89a8c195d141c14c8de65163f84e1fdd9b09aa8630709e22700d23d",
+      "fingerprint": "c8618881b012eb88b404fbdba0e6c40390f19f99e4026254c1d81ddbd5e2fab9",
       "snapshot": {
         "_artifacts/domain_map.yaml": "0ead20111f976d440ffbad9a532d9b325613bdcfbe3d79ae0e318f357b2ea85f",
         "_artifacts/skill_spec.md": "39614950840f75f5fcdeb4f7c7be6279c6a28ad9d2ee2db9186d77795f419aef",
@@ -183,11 +183,11 @@
         "packages/react-form/tests/public/validation-execution/submit-only-validation.spec.tsx": "748ff2eea362005f301722e5374bff8a03dea1f33e42edb2a37d5385d5963289",
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f"
       },
-      "head": "15671df3fb8ed9c62be880ff9c0af4eb58d37267",
+      "head": "a73308744e9faa791157b95e720266994ff8c3a4",
       "outcome": "no-change",
       "reason": "Trivial changes",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml at 15671df3fb8ed9c62be880ff9c0af4eb58d37267"
+        "Changed: packages/form-core/src/validation/results/parseIssues.lib.ts at a73308744e9faa791157b95e720266994ff8c3a4"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
