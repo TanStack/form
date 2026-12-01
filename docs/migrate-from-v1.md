@@ -3,34 +3,25 @@ id: migrate-from-v1
 title: Migrating from v1
 ---
 
-TanStack Form v2 keeps the same core idea as v1: create a form with
-`useForm`, render fields from the returned form API, and submit with
-`form.handleSubmit()`. Most migrations are not a full rewrite, but v2 does
-change several React-facing APIs that show up in examples and integration
-tests.
-
-This page is a starting checklist for migrating React apps from v1 to v2.
+This guide covers changes to field state, validation, subscriptions, and
+composition when migrating React apps from TanStack Form v1 to v2.
 
 ## Quick checklist
 
-- Keep `useForm`, `defaultValues`, `onSubmit`, `form.Field`, and
-  `form.Subscribe`, but update render props from `field.state.value` and
+- Update field render props from `field.state.value` and
   `field.state.meta` to `field.value` and `field.meta`.
-- Always provide `defaultValues` to `useForm`. v2 does not support omitting
-  them.
+- `defaultValues` are now a required property.
 - Move field-level `defaultValue` props into form-level `defaultValues`.
-- Remove field-level `defaultMeta` props. Model initial validation and error
-  visibility through validators, `runOnMount`, and `errorVisibility`.
-- Change validation from keyed event objects like `{ onChange, onBlur }` to
+- Remove field-level `defaultMeta` props. Use validators,
+  `triggers: ['mount']`, and `errorVisibility` to control initial validation
+  and error visibility.
+- Change validation from objects keyed by events like `{ onChange, onBlur }` to
   arrays of validator objects with `run` and `triggers`.
 - Change async validator debounce options such as `onChangeAsyncDebounceMs` to
   `triggerDebounceMs` on the validator object.
-- Change field cross-validation from `onChangeListenTo` / `onBlurListenTo` to
-  `watchFields` on validators or listeners.
+- Replace `onChangeListenTo` / `onBlurListenTo` with `watchFields` on validators
+  or listeners for validation that depends on other fields.
 - Replace `mode="array"` fields with `form.ArrayField`.
-- Keep array mutations on the `ArrayField` render prop, such as
-  `array.pushValue(...)`, or use path-based form methods such as
-  `form.pushFieldValue(...)` when the control lives outside the render prop.
 - Rename `form.moveFieldValues` to `form.moveFieldValue`, and replace removed
   form methods such as `setFieldMeta` and `validateField` as described in
   [Removed and renamed form methods](#removed-and-renamed-form-methods).
@@ -39,27 +30,24 @@ This page is a starting checklist for migrating React apps from v1 to v2.
   rendering text.
 - In form- and group-level validators, build routed errors with
   `createErrorMap(...)` and return the map directly.
-- Return `createValidationError(...)` from `onSubmit` when a submit handler
-  needs to route server errors back to form or field state.
-- Use `useSelector`, which replaces v1's deprecated `useStore` usage.
+- Return errors from `onSubmit` with `createErrorMap(...)`,
+  `createValidationError(...)`, or `parseIssues(...)` when a submit handler
+  needs to report server validation errors.
+- Replace the deprecated `useStore` hook with `useSelector`.
 - Subscribe to `form.atom` and `field.atom` instead of `form.store` and
   `field.store`.
-- Use `formOptions(...)` for shared base form options.
 - Replace `withForm` components with plain components that accept a `form` prop
   typed as `ReactFormType<typeof formOpts>`.
 - Replace `useFormGroup` with `form.FormGroup` for scoped sections of the same
   form.
 - Replace `withFieldGroup` with `defineFieldGroup(...).bindComponent(...)` for
-  reusable field bundles that map virtual field names to different concrete
-  form paths.
+  reusable groups of fields that map virtual field names to paths in each form.
 - Upgrade Vue to version 3.6 or newer when using the Vue adapter. Form
   Composition relies on behavior introduced in Vue 3.6.
 - Update CommonJS integrations to consume ESM. The v2 packages do not publish
   a CommonJS build and require Node.js 18 or newer.
 - Upgrade React to version 18 or newer. The v2 React adapter no longer supports
   React 17.
-- Update CommonJS integrations to consume ESM. The v2 packages do not publish
-  a CommonJS build and require Node.js 18 or newer.
 
 ## React version
 
@@ -74,22 +62,20 @@ The v2 Vue adapter requires Vue 3.6 or newer. At the time of writing, Vue 3.6
 has not yet been released as stable and is available as a release candidate.
 We hope Vue 3.6 will be stable by the time TanStack Form v2 becomes stable.
 
-Form Composition relies on Vue 3.6 behavior to work correctly. Requiring it
-from the start lets the Vue adapter support Form Composition without adding a
-breaking minimum-version change later in the v2 release line.
+Form Composition relies on Vue 3.6 behavior. Requiring it from the start avoids
+raising the minimum Vue version in a later v2 release to support Form Composition.
 
 ## Package format
 
-The v2 core, framework, devtools, and server-adapter packages publish ESM
-exports only and declare Node.js 18 as their minimum version. Prefer `import` /
+The v2 core, framework, devtools, and server-adapter packages publish only ESM
+exports and require Node.js 18 or newer. Prefer `import` /
 `export` syntax, use dynamic `import()` when consuming them from CommonJS, and
 make sure any Node-based test, SSR, or build tooling can load ESM dependencies.
-There is no separate CommonJS build or `require` export to fall back to.
+There is no CommonJS build or `require` export.
 
 ## Basic fields
 
-The v1 simple example and v2 basic example are intentionally similar. The main
-render-prop difference is that v2 exposes the subscribed field surface directly.
+In v2, read subscribed values and metadata directly from the field render prop:
 
 ```tsx
 // v1
@@ -120,7 +106,7 @@ render-prop difference is that v2 exposes the subscribed field surface directly.
 </form.Field>
 ```
 
-The same applies to common meta and error reads:
+Update metadata and error reads as well:
 
 ```tsx
 // v1
@@ -138,12 +124,8 @@ field.meta.isValid
 field.errors.map((error) => error.message).join(',')
 ```
 
-v2 also exposes `field.meta.isInvalid`, which is the inverse of `isValid` and
-is convenient for attributes such as `aria-invalid`.
-
-The v2 React integration tests also assert that fields rerender independently
-when sibling fields change. Prefer reading only the subscribed field values and
-meta you need in each render prop.
+v2 also exposes `field.meta.isInvalid`, the inverse of `isValid`, for attributes
+such as `aria-invalid`.
 
 ## Defaults and initial meta
 
@@ -177,9 +159,9 @@ const form = useForm({
 </form.Field>
 ```
 
-`<form.Field defaultMeta={...}>` was also removed. If v1 code used
-`defaultMeta={{ isTouched: true }}` to show errors immediately, replace the
-implicit meta state with mount validation and an explicit visibility policy:
+`<form.Field defaultMeta={...}>` was also removed. To replace
+`defaultMeta={{ isTouched: true }}` for showing errors immediately, use mount
+validation and `errorVisibility`:
 
 ```tsx
 // v2
@@ -193,8 +175,7 @@ const form = useForm({
   name="firstName"
   validators={[
     {
-      runOnMount: true,
-      triggers: ['change', 'blur'],
+      triggers: ['mount', 'change', 'blur'],
       run: ({ value }) => (value ? undefined : 'First name is required'),
     },
   ]}
@@ -214,8 +195,8 @@ const form = useForm({
 </form.Field>
 ```
 
-If errors should validate on mount but remain hidden until the user blurs the
-field or tries to submit, use a form-level policy such as
+If a field should validate on mount but its errors should remain hidden until
+the user blurs it or tries to submit, use a form-level policy such as
 `errorVisibility: ({ fieldState, state }) => fieldState.meta.isBlurred ||
 state.submissionAttempts > 0` instead.
 
@@ -245,9 +226,9 @@ v1 validators are keyed by event names:
 />
 ```
 
-v2 validators are ordered arrays. Each validator has a `run` function or
-standard schema, a `triggers` list, and optional behavior like debouncing or
-bailing:
+In v2, `validators` is an ordered array. Each validator has a `run` function or
+Standard Schema, a `triggers` list, and options for behavior such as debouncing
+or skipping validation after an earlier failure:
 
 ```tsx
 // v2
@@ -260,7 +241,6 @@ bailing:
         if (value.length < 3) return 'First name is too short'
       },
       triggers: ['change', 'blur'],
-      triggerDebounceMs: 300,
     },
     {
       run: async ({ value }) => {
@@ -270,33 +250,34 @@ bailing:
           : undefined
       },
       triggers: ['change'],
+      triggerDebounceMs: 500,
       bailIfInvalid: true,
     },
   ]}
 />
 ```
 
-Useful translations:
+The main validator options map as follows:
 
-| v1                                    | v2                                                                                |
-| ------------------------------------- | --------------------------------------------------------------------------------- |
-| `validators.onMount`                  | validator with `runOnMount: true`                                                 |
-| `validators.onChange`                 | validator with `triggers: ['change']`                                             |
-| `validators.onBlur`                   | validator with `triggers: ['blur']`                                               |
-| `validators.onSubmit`                 | validator with `triggers: []`, or rely on submit running validators by default    |
-| `onChangeAsync`                       | async `run` with `triggers: ['change']`                                           |
-| `onChangeAsyncDebounceMs`             | `triggerDebounceMs`                                                               |
-| `onChangeListenTo` / `onBlurListenTo` | `watchFields`                                                                     |
-| `validationLogic: revalidateLogic()`  | migrate to explicit `triggers`, `when`, `skipOnSubmit`, and `bailIfInvalid` rules |
+| v1                                    | v2                                                                     |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| `validators.onMount`                  | validator with `triggers: ['mount']`                                   |
+| `validators.onChange`                 | validator with `triggers: ['change']`                                  |
+| `validators.onBlur`                   | validator with `triggers: ['blur']`                                    |
+| `validators.onSubmit`                 | validator with `triggers: []`; validators run on submission by default |
+| `onChangeAsync`                       | async `run` with `triggers: ['change']`                                |
+| `onChangeAsyncDebounceMs`             | `triggerDebounceMs`                                                    |
+| `onChangeListenTo` / `onBlurListenTo` | `watchFields`                                                          |
+| `validationLogic: revalidateLogic()`  | explicit `triggers`, `when`, `skipOnSubmit`, and `bailIfInvalid` rules |
 
 Submission is separate from the `triggers` list: every validator runs during
-submission by default. An empty `triggers: []` therefore means "no change or
-blur validation, but still validate on submit." Set `skipOnSubmit: true` when a
-validator must not run during client submission; do not add `'submit'` to
-`triggers`.
+submission by default. An empty `triggers: []` therefore disables mount,
+change, and blur validation while keeping submit validation. Set
+`skipOnSubmit: true` when a validator must not run during client submission;
+do not add `'submit'` to `triggers`.
 
-`triggers` can contain strings or trigger config objects. Use config objects
-when a validator should only run for some changes:
+`triggers` can contain strings or configuration objects. Use an object with
+`when` to run a validator only for changes that meet a condition:
 
 ```tsx
 validators={[
@@ -316,15 +297,40 @@ validators={[
 ]}
 ```
 
-Predicate callbacks are scope-aware. A `when` callback, a function-valued
-`skipOnSubmit`, or a function-valued `triggerDebounceMs` receives `scope` and
-`formApi`; field predicates receive the field being validated as `fieldApi`,
-while group predicates also receive `groupApi`. For form and group predicates,
-an optional `fieldApi` is the field that triggered validation.
+The `when`, `skipOnSubmit`, and `triggerDebounceMs` callbacks receive
+`scope`, `value`, and `formApi`. The `value` belongs to the form, group, or
+field being validated. Field callbacks receive that field as `fieldApi`,
+while group callbacks also receive `groupApi`. For form and group callbacks,
+an optional `fieldApi` is the field that triggered validation. Keep these
+callbacks synchronous and free of side effects.
 
-Use `createValidator(...)` when the scheduling policy should be reused with
-different validator functions or schemas while preserving their inferred
-types:
+For form, group, and field validators, `triggerDebounceMs` accepts a delay in
+milliseconds or a callback that returns one. The callback can change the delay
+based on form state, such as removing the delay after a submission attempt:
+
+```tsx
+const form = useForm({
+  defaultValues: {
+    firstName: '',
+  },
+  validators: [
+    {
+      triggers: ['change', 'blur'],
+      triggerDebounceMs: ({ formApi }) =>
+        formApi.state.submissionAttempts > 0 ? 0 : 300,
+      run: ({ value }) =>
+        value.firstName ? undefined : 'First name is required',
+    },
+  ],
+})
+```
+
+Repeated matching events restart the delay for that validator. Debouncing
+applies to change and blur validation, including synchronous validators.
+Mount, server, and submission validation run without a debounce delay.
+
+Use `createValidator(...)` to reuse trigger and validation options with
+different validator functions or schemas while preserving their inferred types:
 
 ```tsx
 import { createValidator } from '@tanstack/react-form'
@@ -343,9 +349,12 @@ const validateAfterSubmit = createValidator({
 const validators = [validateAfterSubmit(schema)]
 ```
 
+See [Form and Field Validation](./framework/react/guides/validation) for more
+on validation timing and options.
+
 ## Standard schemas
 
-v1 accepted standard schemas in event-keyed validators:
+v1 accepted Standard Schemas in validators keyed by events:
 
 ```tsx
 // v1
@@ -372,31 +381,33 @@ useForm({
 })
 ```
 
-The form's `value` remains its editable input state. When a Standard Schema
+The form's `value` remains the editable input. When a Standard Schema
 validator runs successfully during submission, its parsed output is available
-in `onSubmit` at the corresponding `schemaOutputs` index. Non-schema entries
-are `undefined`. Validators with literal `skipOnSubmit: true` are skipped during
-submission, and their slots are typed as `undefined`. Use the parsed entry when
-an endpoint expects the schema's output type.
+in `onSubmit` at the corresponding `validatorOutputs` index. Form and group
+validator functions can return `createOutput(data)` to provide data at their
+index; `createOutput` is supplied to `run`. Successful validators that return
+no output contribute `undefined`. Validators with literal
+`skipOnSubmit: true` are skipped during submission, and their slots are typed
+as `undefined`. Use the parsed entry when an endpoint expects the schema's
+output type.
 
-For schema-led option inference, pass the schema first and the options second.
+To infer form types from a schema, pass the schema first and the options second.
 `formOptions.strictSchema(...)` uses the schema input as the form shape, while
 `formOptions.looseSchema(...)` permits editable nullish defaults and combines
 them with the schema shape. These option helpers only affect types; the
 validators still perform the runtime parsing.
 
-When manually calling a schema, return `parseIssues(...)` with the failed issue
-array. In a field validator it produces field issues; in a form or group
-validator it routes issue paths into a form/field map; and in `onSubmit` it
-produces a branded submit validation result. The v2 field-group example uses
-this helper after calling `schema.safeParse(...)`.
+When calling a schema manually in a field validator, return its issue array
+directly, such as `result.error.issues` from a failed `schema.safeParse(...)`.
+These issues belong to the field being validated. In a form or group validator,
+return `parseIssues(...)` to route issues to the form and fields by their paths.
+In `onSubmit`, `parseIssues(...)` produces a branded submit validation result.
 
 ## Errors and submit results
 
-v1 examples commonly render errors from `field.state.meta.errors`. In v2,
-render from `field.errors` for fields, `group.state.errors` for form groups, and
-`form.state.errors` for the form. Each of the group and form collections is an
-array. The items are validation issue objects, so render `error.message`.
+Replace `field.state.meta.errors` with `field.errors`. For form groups, read
+`group.state.errors`; for the form, read `form.state.errors`. These collections
+are arrays of validation issue objects, so render `error.message`:
 
 ```tsx
 function FieldError({ field }: { field: AnyFieldApi }) {
@@ -424,8 +435,8 @@ const form = useForm({
         const errors = createErrorMap()
 
         if (!value.firstName.trim()) {
-          errors.form = 'Please correct the highlighted fields'
-          errors.fields.firstName = 'First name is required'
+          errors.addFormError('Please correct the highlighted fields')
+          errors.addFieldError('firstName', 'First name is required')
         }
 
         return errors
@@ -435,13 +446,13 @@ const form = useForm({
 })
 ```
 
-`createErrorMap` also accepts an initial `{ form, fields }` object. An empty
-returned map is treated as a valid result.
-Field-level validators continue to return their own issue, string, issue array,
-or a valid result directly.
+`createErrorMap` also accepts an initial `{ form, fields }` object containing
+strings, issue objects, or arrays of errors. The map stores errors in arrays;
+use `addFormError` and `addFieldError` to add errors. An empty returned map is
+treated as a valid result.
 
-Submit handlers can now return a typed validation result. Use
-`createValidationError` to route endpoint errors back into form state:
+Submit handlers can now return a typed validation result. To report validation
+errors from an endpoint, return a map from the submit context's `createErrorMap`:
 
 ```tsx
 const form = useForm({
@@ -449,11 +460,11 @@ const form = useForm({
     firstName: '',
     lastName: '',
   },
-  onSubmit: async ({ value, createValidationError }) => {
+  onSubmit: async ({ value, createErrorMap }) => {
     const result = await saveUser(value)
 
     if (!result.ok) {
-      return createValidationError({
+      return createErrorMap({
         form: 'Could not save user',
         fields: {
           firstName: 'Name already exists',
@@ -467,12 +478,21 @@ const form = useForm({
 })
 ```
 
-`form.handleSubmit()` resolves to the validation-result array for that
-submission attempt, so framework examples can await it and continue to native
-or server submission when `errors.length === 0`. A thrown or rejected
-`onSubmit` marks submission unsuccessful but is not added to that array. Return
-`createValidationError(...)` or `parseIssues(...)` when a submit failure should
-become validation state.
+Use `createValidationError(...)` to wrap existing error messages, issue objects,
+error arrays, or error maps. Use `parseIssues(...)` for Standard Schema issues.
+Return the helper's result from `onSubmit` to report validation errors.
+
+`form.handleSubmit()` resolves to an array of validation issues and error maps
+for that submission attempt. An empty array means no validation errors were
+reported. It does not guarantee successful submission: canceled attempts can
+resolve with `[]`, and exceptions suppressed through `preventThrow()` can also
+leave the array empty.
+
+Exceptions from validators or `onSubmit` reject `handleSubmit()` by default.
+`onSubmitInvalid` receives the failure's `reason`, `source`, and `error`; call
+its `preventThrow()` to suppress the submission exception. The attempt remains
+unsuccessful, and the exception does not become a validation error. Exceptions
+from `onSubmitInvalid` itself still reject `handleSubmit()`.
 
 ## Selectors and atoms
 
@@ -495,16 +515,11 @@ const errors = useSelector(form.atom, (state) => state.errors)
 const fieldErrors = useSelector(field.atom, (state) => state.meta.errors)
 ```
 
-The same rename applies when subscribing to field groups:
+Use `useSelector` with field-group atoms as well:
 
 ```tsx
 const values = useSelector(fields.atom, (values) => values)
 ```
-
-Reading `form.state` or `group.state` gives an imperative snapshot; it does not
-subscribe a React component. Use field render props, `form.Subscribe`,
-`group.Subscribe`, or `useSelector` for reactive reads, and keep selectors
-focused on the state the component renders.
 
 ## Arrays
 
@@ -537,9 +552,7 @@ the field render prop:
 </form.Field>
 ```
 
-v2 uses a dedicated `form.ArrayField` component for array subscriptions. Its
-render prop still exposes array methods, so the direct migration can keep the
-mutation next to the rendered array:
+Replace `<form.Field mode="array">` with `form.ArrayField`:
 
 ```tsx
 // v2
@@ -569,30 +582,22 @@ mutation next to the rendered array:
 </form.ArrayField>
 ```
 
-When the mutation control is outside `ArrayField`, use the path-based form API
-instead:
+For array methods called on a regular field API, switch to the `ArrayField`
+render prop or a form method that takes the field path:
 
 ```tsx
 form.pushFieldValue('people', { name: '', age: 0 })
 ```
 
-The same choice is available for inserting, removing, moving, swapping,
-filtering, and clearing values: use the relative methods on `array` or the
-field-path methods on `form`.
+`ArrayField` lets the array container rerender when its structure changes
+without rerendering the whole list for every item value change.
 
-The v2 array example calls out the performance reason for this change:
-`ArrayField` lets the array shell rerender when the array structure changes
-without forcing the whole list to rerender for every item value change.
-
-For current usage and adapter-specific examples, see [Arrays](./arrays).
+See [Arrays](./arrays) for usage and examples for each framework.
 
 ## Removed and renamed form methods
 
-The v2 form API is smaller than v1's. It reads and updates values, mutates
-arrays, runs form-level validation, submits, and resets. Field metadata now
-lives on the field API, validators and submit results produce errors instead
-of code writing them directly, and nothing replaces the internal
-field-registry helpers.
+Read metadata from the field API and return errors from validators or
+submit handlers. The internal field-registry helpers have no replacement.
 
 | v1                                                      | v2                                                                                                 |
 | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -605,16 +610,16 @@ field-registry helpers.
 | `validateArrayFieldsStartingFrom(...)`                  | array methods run change validation unless `causeValidation: false`                                |
 | `validate(cause)`                                       | `validate('change' \| 'blur')`, which runs form-level validators only                              |
 | `getAllErrors()`                                        | `form.state.errors`, `field.errors`, `form.state.isValid`, or the `handleSubmit()` result          |
-| `setErrorMap(errorMap)`                                 | errors returned from validators, `createValidationError(...)` from `onSubmit`, or `serverState`    |
+| `setErrorMap(errorMap)`                                 | errors returned from validators, `onSubmit` error helpers, or `serverState`                        |
 | `deleteField(name)`                                     | `removeFieldValue` / `filterFieldValues` for array items, `setFieldValue` on the parent object     |
 | `getFieldInfo(name)`                                    | none; it exposed internal field registration                                                       |
-| `parseValuesWithSchema(schema)` and its `Async` variant | a schema validator plus `schemaOutputs` in `onSubmit`, or call the schema directly                 |
+| `parseValuesWithSchema(schema)` and its `Async` variant | a schema validator plus `validatorOutputs` in `onSubmit`, or call the schema directly              |
 | `getFormGroupMeta(name)`                                | `group.state` from `form.FormGroup`                                                                |
 
 ### Field metadata
 
-v1 code often wrote field meta directly, for example to mark a field as touched
-when its value was set programmatically. In v2, meta is derived from updates.
+In v1, `setFieldMeta` could mark a field as touched after setting its value
+programmatically. In v2, metadata is derived from updates.
 Pass `FieldUpdateOptions` to `setFieldValue`, the array methods, or
 `field.handleChange` to control what an update marks:
 
@@ -642,18 +647,17 @@ form.setFieldValue('firstName', 'Ada', {
 | `dontValidate`     | `causeValidation: false`                     |
 | `dontRunListeners` | none                                         |
 
-To touch every field before showing errors, call `form.handleSubmit()`, which
-marks all registered fields as touched. To show errors without touching fields,
-configure `errorVisibility` instead.
+Call `form.handleSubmit()` to mark all registered fields as touched before
+showing errors. To show errors without marking fields as touched, configure
+`errorVisibility`.
 
-Read meta from the field API, as `field.meta` in a render prop or with
+Read metadata through `field.meta` in a render prop or
 `useSelector(field.atom, (state) => state.meta)`. The form API does not look up
-meta by path.
+metadata by path.
 
-To clear meta, `form.resetField(name)` and `field.reset()` reset one field's
-value and meta. To clear every field's meta but keep the values the user
-entered, reset the form to its current values without moving the default
-baseline:
+Use `form.resetField(name)` or `field.reset()` to reset one field's value and
+metadata. To clear every field's metadata while keeping the current values and
+defaults, pass the current values to `reset` with `updateDefaultValues: false`:
 
 ```tsx
 form.reset(form.state.values, { updateDefaultValues: false })
@@ -663,30 +667,30 @@ This also clears form-level errors, submission state, and dirty history.
 
 ### On-demand validation
 
-v2 has no public method that validates a single field or every field outside
-submission. Express when a field validates through its validators instead:
+v2 has no public method for validating one or all fields outside submission.
+Configure when field validators run instead:
 
 - Use `triggers` to choose the events that run a validator.
 - Use `watchFields` to rerun a validator when another field changes, which
   covers most v1 `validateField` calls made from another field's `onChange`.
 - Call `form.handleSubmit()` to validate every field and the form together.
   Unlike `validateAllFields`, it also calls `onSubmit` when validation passes.
-  It resolves to the error results, so an empty array means everything is
-  valid.
+  It resolves to the reported validation errors. An empty array can also come
+  from a canceled attempt or a suppressed exception; see
+  [Errors and submit results](#errors-and-submit-results).
 
-`form.validate('change')` and `form.validate('blur')` still exist, but they run
-form-level validators only. Field validators do not run.
+`form.validate('change')` and `form.validate('blur')` run only form-level
+validators, so they cannot replace `validateField` or `validateAllFields`.
 
 ### Errors
 
-v2 does not write error maps directly. Return errors from a validator, or from
-`onSubmit` with `createValidationError(...)` as shown in
+v2 has no form method for setting error maps directly. Return errors from a
+validator, or from `onSubmit` with its error helpers as shown in
 [Errors and submit results](#errors-and-submit-results). For server-rendered
 errors, pass `serverState` to `useForm`.
 
-To read errors, `form.state.errors` holds form-level errors only. Errors routed
-to fields stay on the fields, available as `field.errors`. Use
-`form.state.isValid` to check both levels at once.
+`form.state.errors` holds only form-level errors. Read errors routed to fields
+from `field.errors`. Use `form.state.isValid` to check both levels at once.
 
 ### Schemas
 
@@ -702,15 +706,13 @@ if (result.issues) {
 ```
 
 To validate with the schema and use its parsed output, add it to `validators`
-and read `schemaOutputs` in `onSubmit`, as described in
+and read `validatorOutputs` in `onSubmit`, as described in
 [Standard schemas](#standard-schemas).
 
 ## Shared form options
 
-For extracted components, v1 composition examples often use a custom
-`useAppForm` hook plus `withForm` from `createFormHook`. v2 still supports app
-form hooks, but `withForm` was removed. The smaller building block for shared
-defaults is `formOptions(...)`:
+`withForm` was removed. Use `formOptions(...)` to share options and derive the
+form types for extracted components:
 
 ```tsx
 import { formOptions } from '@tanstack/react-form'
@@ -762,13 +764,13 @@ function SubmitButton({ form }: { form: AnyReactFormApi }) {
 }
 ```
 
-`AnyReactFormApi` and `FieldWithValue<T>` intentionally erase unrelated type
-details for generic UI pieces. Use `ReactFormType<typeof formOpts>` when a
-component needs the option-derived data and field-path surface. Options created
-with `appFormOptions` also retain their app component map. Submit error types
-may intentionally widen when the shared options omit `onSubmit` so it can be
-supplied later. Prefer these aliases over spelling the full `FormApi` or
-`FieldApi` generic lists in application components.
+`AnyReactFormApi` and `FieldWithValue<T>` omit unrelated type details for generic
+UI components. Use `ReactFormType<typeof formOpts>` when a component needs the
+data and field-path types inferred from the options. Options created with
+`appFormOptions` also retain their app component map. Submit error types may
+widen when shared options omit `onSubmit` so it can be supplied later. Prefer
+these aliases over writing the full `FormApi` or `FieldApi` generic parameter
+lists in application components.
 
 For components that previously used `withForm`, pass the form API explicitly and
 type it from the same options object:
@@ -821,9 +823,8 @@ function AddressFields({ form }: AddressFieldsProps) {
 
 ## Form groups and field groups
 
-Replace v1 form group usage with `form.FormGroup`. It is the v2 tool for
-multi-step forms and scoped validation when a section is part of one concrete
-form shape:
+Replace `useFormGroup` with `form.FormGroup` for multi-step forms and validation
+scoped to a section of one form:
 
 ```tsx
 <form.FormGroup name="guestDetails" onSubmit={() => goToNextStep()}>
@@ -845,24 +846,23 @@ form shape:
 </form.FormGroup>
 ```
 
-Inside the group, field names are scoped. `name="name"` becomes
-`guestDetails.name`, `group.ArrayField name="guests"` becomes
+Field names used through the group API are scoped to the group. `name="name"`
+becomes `guestDetails.name`, `group.ArrayField name="guests"` becomes
 `guestDetails.guests`, and watched fields are scoped the same way.
 
-Group submission is its own validation cycle. `group.handleSubmit()` validates
-the group and its fields and then calls the group's `onSubmit` or
-`onSubmitInvalid`; `form.handleSubmit()` does not also run the group's
-validators. Keep any rules required for final whole-form submission in the
-form-level validator pipeline as well. `group.handleSubmit()` resolves to an
-error array, and `group.state.errors` is an array.
+`group.handleSubmit()` validates the group and its fields, then calls the
+group's `onSubmit` or `onSubmitInvalid`. It resolves to an error array, and
+`group.state.errors` is an array. Because `form.handleSubmit()` does not run
+group validators, include any rules required for final submission in the form's
+validators as well.
 
 For a field inside a mounted group, scalar state exposed to `errorVisibility`
 (such as `submissionAttempts` and `isDirty`) is scoped to the nearest group.
 The callback's `values` and `errors` remain form-wide.
 
-v1's `withFieldGroup` HOC was removed. v2 replaces it with
-`defineFieldGroup(...)` for reusable field bundles. Use it when a component
-should not care where its fields live in the parent form:
+Replace `withFieldGroup` with `defineFieldGroup(...)` for reusable groups of
+fields. It lets a component use virtual field names that each parent form maps
+to its own paths:
 
 ```tsx
 import { defineFieldGroup } from '@tanstack/react-form'
@@ -919,7 +919,7 @@ export const RangeFields = rangeFieldGroup.bindComponent(
 )
 ```
 
-Then bind virtual names to concrete paths wherever the group is used:
+Pass the field-path mapping when rendering the component:
 
 ```tsx
 <RangeFields
@@ -931,16 +931,18 @@ Then bind virtual names to concrete paths wherever the group is used:
 />
 ```
 
-Use this v2 pattern to migrate v1 `withFieldGroup` components that were reused
-against different field paths. If you are using app form components from
-`createFormHook`, wrap components that expect an injected field API with
-`getFormHookHelpers()`, then define field groups with `defineAppFieldGroup`:
+For app form components from `createFormHook`, wrap components that receive a
+field API prop with `getFormHookHelpers()`. Use `defineAppFieldGroup` to define
+field groups with those app components:
 
 ```tsx
 import { createFormHook, getFormHookHelpers } from '@tanstack/react-form'
 
 const { fieldComponent } = getFormHookHelpers()
-const AppTextField = fieldComponent.strict(StringField, 'field')
+const AppTextField = fieldComponent.strict()({
+  component: StringField,
+  replaceProperty: 'field',
+})
 
 const { appFormOptions, useAppForm, defineAppFieldGroup } = createFormHook({
   fieldComponents: {
@@ -954,11 +956,15 @@ const contactFieldGroup = defineAppFieldGroup(({ strict }) => ({
 }))
 ```
 
+See [Build Reusable React Form Sections with Field Groups](./framework/react/guides/field-groups)
+for the full pattern.
+
 ## Listeners
 
-v1 listeners were event-keyed objects. v2 listeners use a validator-like array
-shape with `run`, `triggers`, and optional `triggerDebounceMs`. A trigger can be
-a string or `{ trigger, when }`, and debounce can be a number or a callback.
+Replace listener objects keyed by events with arrays of objects containing
+`run`, `triggers`, and an optional `triggerDebounceMs`, as with validators.
+A trigger can be a string or `{ trigger, when }`, and `triggerDebounceMs` can
+be a number or a callback.
 Form listeners support `change`, `blur`, `submit`, `mount`, and `reset`; field
 listeners additionally support `unmount`.
 
@@ -977,52 +983,46 @@ listeners additionally support `unmount`.
 />
 ```
 
-For cross-field field listeners, put the source fields in `watchFields`. In
-`form.FormGroup` and field-group-bound components, `watchFields` uses the scoped
-or virtual field names and v2 resolves them to the concrete form paths.
-Form-level listeners instead observe propagated events and receive an optional
-source field as `triggerFieldApi`. It is present for propagated field changes
-and blurs, but absent for form-originated events such as mount, reset, and
-submit.
+For field listeners that watch other fields, put those fields in `watchFields`.
+In `form.FormGroup` and field-group-bound components, `watchFields` uses the
+scoped or virtual field names and v2 resolves them to the concrete form paths.
+Form-level listeners receive events from fields as well as the form. The
+optional `triggerFieldApi` identifies the source field for field changes and
+blurs. It is absent for events from the form itself, such as mount, reset,
+and submit.
 
 ## Server and framework integrations
 
-The v1 examples include Next server actions, Remix, and TanStack Start examples
-that use v1's keyed validators and store-level errors. The v2 examples show a
-new server-validation model in `@tanstack/react-form-start` and a Next.js
-example with shared isomorphic validation.
+The TanStack Start and Next.js adapters use shared form options for server
+validation:
 
-Key changes:
-
-- Import `serverValidateHelper` from `@tanstack/react-form`, then import the
-  framework adapter from `@tanstack/react-form-start`,
-  `@tanstack/react-form-nextjs`.
-- Share common form configuration with `formOptions(...)`.
+- Get `createServerValidate` directly from `start()` in
+  `@tanstack/react-form-start` or `next(...)` in `@tanstack/react-form-nextjs`.
 - Return the `createErrorMap()` map directly from framework/server validators
   when routing form and field errors.
 - Combine `triggers: ['server']` with `skipOnSubmit: true` for a form validator
   that must run only on the server. Server-triggered validators otherwise still
   run during client submission because submission is enabled by default.
-- Next.js and Remix adapters, and the Start adapter when no callback override is
+- The Next.js adapter, and the Start adapter when no callback override is
   supplied, resolve to
-  `{ success: true, values, schemaOutputs }` or
+  `{ success: true, values, validatorOutputs }` or
   `{ success: false, serverState }`. Pass the failure's `serverState` back to
   `useForm({ ...formOpts, serverState })` on the client.
 - `@tanstack/react-form-remix` was removed.
 
-For example, a Start adapter is configured separately from the shared form
-options:
+Configure the Start adapter separately from the shared form options:
 
 ```tsx
-import { serverValidateHelper } from '@tanstack/react-form'
 import { start } from '@tanstack/react-form-start'
 
-const { createServerValidate } = serverValidateHelper({
-  framework: start(),
-})
+const { createServerValidate } = start()
 
 const serverValidate = createServerValidate(formOpts)
 ```
+
+Call the Start validator with `{ formData }`. The Next.js validator accepts
+`FormData` directly; configure decoding such as numeric fields through
+`next({ info: { numbers: ['age'] } })`.
 
 In `formOpts`, a server-only validator returns its routed error map directly:
 
@@ -1034,7 +1034,7 @@ In `formOpts`, a server-only validator returns its routed error map directly:
     const errors = createErrorMap()
 
     if (value.age < 13) {
-      errors.fields.age = 'You must be at least 13'
+      errors.addFieldError('age', 'You must be at least 13')
     }
 
     return errors
@@ -1042,7 +1042,7 @@ In `formOpts`, a server-only validator returns its routed error map directly:
 }
 ```
 
-Client rendering still follows the same v2 field surface:
+On the client, read values from `field.value` and errors from `field.errors`:
 
 ```tsx
 <form.Field name="age">
@@ -1066,23 +1066,21 @@ Client rendering still follows the same v2 field surface:
 
 ## Migration order for an app
 
-1. Upgrade imports and keep the smallest possible form compiling with
-   ESM `import` syntax, `useForm`, `defaultValues`, `form.Field`, and
-   `form.handleSubmit()`.
+1. Update CommonJS integrations and tooling to load ESM packages.
 2. Move every field-level `defaultValue` into form-level `defaultValues` and
    remove `defaultMeta`.
-3. Update field render props from `field.state.*` to the direct v2 surface.
+3. Update field render props from `field.state.*` to `field.value`, `field.meta`,
+   and `field.errors`.
 4. Replace `useStore(...store...)` with `useSelector(...atom...)`.
-5. Convert validators and listeners to arrays, paying special attention to the
-   default submit behavior.
-6. Convert arrays from `mode="array"` to `form.ArrayField`; keep relative
-   mutators on its render prop or move them to path-based form methods.
+5. Convert validators and listeners to arrays and check which validators should
+   run on submission.
+6. Replace `mode="array"` fields with `form.ArrayField`.
 7. Return `createErrorMap(...)` directly from form, group, and server validators,
-   and convert submitted endpoint errors to `createValidationError(...)`.
-8. Revisit composition: use `formOptions(...)` for shared options,
-   `ReactFormType<typeof formOpts>` for extracted form props,
-   `form.FormGroup` for scoped sections, and
-   `defineFieldGroup(...).bindComponent(...)` for reusable field bundles.
-9. Re-run React integration tests around validation timing, field rerenders,
-   groups, server error hydration, and array mutations. These are the areas
-   where v2 intentionally tightened behavior.
+   and report endpoint validation errors from `onSubmit` with `createErrorMap`,
+   `createValidationError`, or `parseIssues`.
+8. Replace `withForm` with components that accept a form prop typed as
+   `ReactFormType<typeof formOpts>`, `useFormGroup` with `form.FormGroup`, and
+   `withFieldGroup` with `defineFieldGroup(...).bindComponent(...)`.
+9. Rerun your app's React integration tests for validation timing, field
+   rerenders, groups, server errors passed to the client, and array mutations.
+   v2 changes behavior in these areas.

@@ -17,6 +17,7 @@ import type { FormApi } from '../../FormApi/FormApi.public'
 import type { AnyFieldApi } from '../../FieldApi/FieldApi.public'
 import type { Awaitable } from '../../types.public'
 import type { StandardSchemaV1 } from '../../validation/results/standardSchema.public'
+import type { ValidationDebounceFn } from './validation.public'
 
 // ===================================
 // `run: () => {}` Context data
@@ -420,11 +421,15 @@ interface BaseFormValidator<TFormData, TFormTriggers, TAvailableTriggers> {
    * The delay is measured in milliseconds. Repeated events restart the delay
    * for this validator.
    *
+   * Pass a number for a fixed delay, or a callback that returns the delay from
+   * the current form values and state.
+   *
    * @important Mount, server, and submission validation are not delayed.
    *
    * @default 0
    */
-  triggerDebounceMs?: number
+  triggerDebounceMs?:
+    number | ValidationDebounceFn<TFormData, TFormData, 'form'>
 }
 
 type MaybeSubmitEvent<TValidatorConfig> = false extends TValidatorConfig

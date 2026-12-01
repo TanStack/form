@@ -58,6 +58,8 @@ Use an ordered `validators` array of objects with `run`. This is the v2.0.0-alph
 
 `triggers` is optional for form, field, and form-group validators. Do not put `'submit'` in `triggers`; submission has its own policy.
 
+For a delay based on current form values, pass a callback such as `triggerDebounceMs: ({ value }) => value.name ? 300 : 0` to a form validator. Field and form-group validators also support delay callbacks. Repeated change or blur events restart the delay; mount, server, and submission validation are not delayed.
+
 For validation after the first submission attempt, use a trigger condition:
 
 ```ts

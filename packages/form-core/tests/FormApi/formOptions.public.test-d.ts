@@ -5,6 +5,7 @@ import {
   createValidator,
   createValidators,
 } from '../../src/pipeline/validation/validation.public'
+import type { AnyFormOptions } from '../../src'
 import type { AnyFieldApi } from '../../src/FieldApi/FieldApi.public'
 import type { OnSubmitError } from '../../src/FormApi/formSubmit.public'
 import type { ServerFormState } from '../../src/FormApi/formServerState.public'
@@ -17,6 +18,24 @@ import type {
 } from '../../src/validation/results/results.public'
 
 describe('formOptions reuse', () => {
+  it('accepts options with custom submit errors as AnyFormOptions', () => {
+    const options = formOptions({
+      defaultValues: { name: '' },
+      onSubmit: ({ createValidationError }) =>
+        createValidationError({
+          form: { message: 'Submission failed', code: 400 },
+          fields: {},
+        }),
+      onSubmitInvalid: ({ formApi }) => {
+        expectTypeOf(formApi.state.errors).toEqualTypeOf<
+          Array<{ message: string; code: number }>
+        >()
+      },
+    })
+
+    expectTypeOf(options).toExtend<AnyFormOptions>()
+  })
+
   it('keeps omitted validators empty when adding a submit handler', () => {
     const sharedOptions = formOptions({ defaultValues: { name: '' } })
 
@@ -241,6 +260,11 @@ describe('formOptions.strictSchema', () => {
             expectTypeOf(formApi.state.values).toEqualTypeOf<SchemaInput>()
             return value.status === 'draft'
           },
+          triggerDebounceMs: ({ value, formApi }) => {
+            expectTypeOf(value).toEqualTypeOf<SchemaInput>()
+            expectTypeOf(formApi.state.values).toEqualTypeOf<SchemaInput>()
+            return value.status === 'draft' ? 0 : 200
+          },
           run: ({ value, formApi, event, createErrorMap, parseIssues }) => {
             expectTypeOf(value).toEqualTypeOf<SchemaInput>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<SchemaInput>()
@@ -262,6 +286,9 @@ describe('formOptions.strictSchema', () => {
           },
         },
       ],
+      onSubmit: ({ validatorOutputs }) => {
+        expectTypeOf(validatorOutputs).toEqualTypeOf<[undefined, undefined]>()
+      },
     })
   })
 
@@ -608,6 +635,11 @@ describe('formOptions.looseSchema', () => {
             expectTypeOf(value).toEqualTypeOf<Value>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<Value>()
             return value.name === undefined
+          },
+          triggerDebounceMs: ({ value, formApi }) => {
+            expectTypeOf(value).toEqualTypeOf<Value>()
+            expectTypeOf(formApi.state.values).toEqualTypeOf<Value>()
+            return value.name === undefined ? 0 : 200
           },
           run: ({ value, formApi, event, createErrorMap, parseIssues }) => {
             expectTypeOf(value).toEqualTypeOf<Value>()

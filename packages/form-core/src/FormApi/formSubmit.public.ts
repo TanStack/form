@@ -272,7 +272,9 @@ export type FormOptionsOnSubmitFn<
   TFormData,
   TValidatorOutputs extends readonly unknown[],
   TSubmitReturn,
-> = (context: FormSubmitContext<TFormData, TValidatorOutputs>) => TSubmitReturn
+> = (
+  context: NoInfer<FormSubmitContext<TFormData, TValidatorOutputs>>,
+) => TSubmitReturn
 
 /**
  * Identifies why a form or form-group submission failed and lets

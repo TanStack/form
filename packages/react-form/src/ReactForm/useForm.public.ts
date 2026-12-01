@@ -14,7 +14,8 @@ export type UseFormHook<in out TComponents extends AnyReactFormComponentMap> = <
   TFormData,
   const TValidatorConfig extends unknown[],
   TValidators,
-  TSubmitReturn,
+  // void lets omitted onSubmit resolve to no error type
+  TSubmitReturn = void,
 >(
   options: FormOptions<
     TFormData,

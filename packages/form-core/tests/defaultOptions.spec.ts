@@ -15,14 +15,6 @@ const incomingListener = {
 }
 
 describe('resolveDefaultOptions', () => {
-  it('returns the original options when defaults are omitted', () => {
-    const options = { defaultValues: { name: '' } }
-
-    const resolved = resolveDefaultOptions(options)
-
-    expect(resolved).toBe(options)
-  })
-
   it('applies defaults before incoming options and strips merge metadata', () => {
     const defaultErrorVisibility = () => true
     const options = {

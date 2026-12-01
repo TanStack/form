@@ -11,14 +11,20 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
+  - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/formContext.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/getFormHookHelpers.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx
   - TanStack/form:packages/react-form/src/AppForm/contexts.lib.ts
   - TanStack/form:packages/react-form/src/ReactForm/formType.public.ts
+  - TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts
+  - TanStack/form:packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx
 ---
 
 Create the typed provider and hook at module scope, then pass the existing form instance to that provider. No other skill is required. This works with `useForm`; creating a component registry is optional.
+
+Prefer [splitting forms through typed props](../splitting-forms/SKILL.md) when extracting sections from a large form. Props let TypeScript check the form passed to each section. Context is less type safe because TypeScript cannot verify that a typed hook is rendered under a compatible provider. Use context when descendants need access without passing props through intermediate components, and keep provider compatibility explicit.
 
 ## Share one concrete form type
 
@@ -73,11 +79,11 @@ export function ProfileEditor() {
 
 The provider's `form` prop and the returned hook use `ReactFormType<typeof options>`. Keep options in a typed declaration so descendants retain field paths and value types. For registered components, derive the context from the application's `appFormOptions` rather than erasing those types.
 
+When descendants read custom error properties, follow the [shared options contract](../splitting-forms/SKILL.md#preserve-the-shared-options-contract). A handler supplied later can add basic `ValidationIssue` errors to the shared form type.
+
 ## Keep subscriptions explicit
 
 The hook returns the current form API. Reading `form.state.values.name` inside rendered JSX is an imperative snapshot and does not subscribe that component. Use `form.Field`, `form.Subscribe`, or `useSelector(form.atom, selector)` for reactive reads. Read [subscriptions](../subscriptions/SKILL.md) when choosing where those reads belong.
-
-For an extracted section used by one known form, accepting a typed form prop is also sufficient. Use `ReactFormType<typeof options>` for that prop. A component that only needs general status can accept `AnyReactFormApi`; that utility intentionally omits specific field-value knowledge.
 
 When a section should work across different form shapes, read [field groups](../field-groups/SKILL.md). When building a reusable registered control library, read [app forms](../app-forms/SKILL.md).
 

@@ -10,7 +10,10 @@ metadata:
   library_version: '2.0.0-alpha.3'
 sources:
   - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
+  - TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts
+  - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/form-core/tests/FormApi/formOptions.public.test-d.ts
+  - TanStack/form:packages/form-core/tests/validation.test-d.ts
   - TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts
   - TanStack/form:packages/react-form/src/ReactForm/formType.public.ts
   - TanStack/form:examples/react/basic-splitting-form/src/sharedForm.ts

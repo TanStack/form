@@ -46,7 +46,8 @@
     "skills/arrays",
     "skills/field-groups",
     "skills/subscriptions",
-    "skills/form-groups"
+    "skills/form-groups",
+    "skills/splitting-forms"
   ],
   "dependencies": {
     "@tanstack/form-core": "workspace:*",

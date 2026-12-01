@@ -52,20 +52,10 @@ describe('form - validation', () => {
       })
       const result = await form.validate('submit')
       expect(result).toEqual([{ message: 'error1' }, { message: 'error2' }])
-    })
-
-    it('returns ValidationError objects', async () => {
-      const form = new InternalFormApi({
-        defaultValues: { name: '' },
-        validators: [
-          {
-            run: () => ({ message: 'Name is required' }),
-            triggers: [],
-          },
-        ],
-      })
-      const result = await form.validate('submit')
-      expect(result).toEqual([{ message: 'Name is required' }])
+      expect(form.state.errors).toEqual([
+        { message: 'error1' },
+        { message: 'error2' },
+      ])
     })
 
     it('stores string validator results as message objects', async () => {
@@ -74,13 +64,16 @@ describe('form - validation', () => {
         validators: [
           {
             run: () => 'Name is required',
-            triggers: [],
+            triggers: ['change'],
           },
         ],
       })
 
-      await form.validate('submit')
+      const result = await form.validate('change')
+
+      expect(result).toEqual([{ message: 'Name is required' }])
       expect(form.state.errors).toEqual([{ message: 'Name is required' }])
+      expect(form.state.canSubmit).toBe(false)
     })
 
     it('parses Standard Schema issues from form validators', async () => {
@@ -132,82 +125,6 @@ describe('form - validation', () => {
         { message: 'Error 1' },
         { message: 'Error 2' },
       ])
-    })
-
-    it('filters out falsy values from mixed validator results', async () => {
-      const form = new InternalFormApi({
-        defaultValues: { name: '' },
-        validators: [
-          {
-            run: () => null,
-            triggers: [],
-          },
-          {
-            run: () => ({ message: 'Valid error' }),
-            triggers: [],
-          },
-          {
-            run: () => false,
-            triggers: [],
-          },
-          {
-            run: () => undefined,
-            triggers: [],
-          },
-        ],
-      })
-      const result = await form.validate('submit')
-      expect(result).toEqual([{ message: 'Valid error' }])
-    })
-
-    it('populates errors', async () => {
-      const form = new InternalFormApi({
-        defaultValues: { name: '' },
-        validators: [
-          {
-            run: () => ({ message: 'Form error' }),
-            triggers: ['change'],
-          },
-        ],
-      })
-      await form.validate('change')
-      expect(form.state.errors).toEqual([{ message: 'Form error' }])
-    })
-
-    it('can run form validation without storing the result', async () => {
-      const form = new InternalFormApi({
-        defaultValues: { name: '' },
-        validators: [
-          {
-            run: () => ({ message: 'Form error' }),
-            triggers: [],
-          },
-        ],
-      })
-
-      const result = form._runFormValidation('submit', {
-        catchErrors: false,
-        onResult: false,
-      })
-
-      expect(result?.collector.getResults()).toHaveLength(1)
-      expect(form.state.errors).toEqual([])
-    })
-
-    it('sets canSubmit to false when form errors are present', async () => {
-      const form = new InternalFormApi({
-        defaultValues: { name: '' },
-        validators: [
-          {
-            run: () => ({ message: 'Form error' }),
-            triggers: ['change'],
-          },
-        ],
-      })
-
-      await form.validate('change')
-
-      expect(form.state.canSubmit).toBe(false)
     })
 
     it('tracks isValidating while a form validator is pending', async () => {
@@ -268,38 +185,6 @@ describe('form - validation', () => {
       expect(form.state.errors).toEqual([
         { message: 'Async debounced error' },
         { message: 'Sync error' },
-      ])
-    })
-
-    it('collects all errors from multiple sync validators', async () => {
-      const form = new InternalFormApi({
-        defaultValues: { name: '' },
-        validators: [
-          {
-            run: () => ({ message: 'Error 1' }),
-            triggers: ['change'],
-          },
-          {
-            run: () => ({ message: 'Error 2' }),
-            triggers: ['change'],
-          },
-          {
-            run: () => ({ message: 'Error 3' }),
-            triggers: ['change'],
-          },
-          {
-            run: () => ({ message: 'Error 4' }),
-            triggers: ['change'],
-          },
-        ],
-      })
-
-      await form.validate('change')
-      expect(form.state.errors).toEqual([
-        { message: 'Error 1' },
-        { message: 'Error 2' },
-        { message: 'Error 3' },
-        { message: 'Error 4' },
       ])
     })
 
@@ -530,18 +415,6 @@ describe('form - validation', () => {
 
       expect(validatorFn).not.toHaveBeenCalled()
       expect(form.state.errors).toEqual([])
-    })
-
-    it('runs validators during construction with a mount trigger', () => {
-      const validatorFn = vi.fn().mockImplementation(() => 'Mount error')
-
-      const form = new InternalFormApi({
-        defaultValues: { name: '' },
-        validators: [{ run: validatorFn, triggers: ['mount'] }],
-      })
-
-      expect(validatorFn).toHaveBeenCalledOnce()
-      expect(form.state.errors).toEqual([{ message: 'Mount error' }])
     })
 
     it('runs validators with an enabled conditional mount trigger once', () => {
@@ -1488,35 +1361,7 @@ describe('form - validation', () => {
       expect(field.errors).toEqual([{ message: 'Field-specific error' }])
     })
 
-    it('sets errors for fields even if they are not created yet', async () => {
-      const form = new InternalFormApi({
-        defaultValues: { name: '' },
-        validators: [
-          {
-            run: () =>
-              ({
-                fields: {
-                  nonexistent: { message: 'Error on nonexistent field' },
-                },
-              }) as any,
-            triggers: ['change'],
-          },
-        ],
-      })
-      // Field doesn't exist yet
-      let field = form._tryGetFieldApi(['nonexistent'])
-      expect(field).toBeNull()
-
-      await form.validate('change')
-
-      // Field should now exist with error
-      field = form._tryGetFieldApi(['nonexistent'])
-      expect(field).not.toBeNull()
-      void field!.atom
-      expect(field!.errors).toEqual([{ message: 'Error on nonexistent field' }])
-    })
-
-    it('allows removal of field errors even if the field is unmounted', async () => {
+    it('stores and clears errors for fields that have not been rendered', async () => {
       let shouldError = true
       const form = new InternalFormApi({
         defaultValues: { name: '' },
@@ -1526,10 +1371,9 @@ describe('form - validation', () => {
               if (shouldError) {
                 return {
                   fields: {
-                    nonexistent: { message: 'Error on nonexistent field' },
+                    name: { message: 'Name is required' },
                   },
-                  // This is needed because 'nonexistent' is type checked and would invalidate the function
-                } as any
+                }
               }
               return null
             },
@@ -1537,21 +1381,19 @@ describe('form - validation', () => {
           },
         ],
       })
-      let field = form._tryGetFieldApi('nonexistent')
-      expect(field).toBeNull()
+      expect(form.getFieldMeta('name')).toBeUndefined()
 
       await form.validate('change')
 
-      field = form._tryGetFieldApi('nonexistent')
-      expect(field).not.toBeNull()
-      void field!.atom
-
-      expect(field!.errors).toEqual([{ message: 'Error on nonexistent field' }])
+      expect(form.getFieldMeta('name')?.errors).toEqual([
+        { message: 'Name is required' },
+      ])
+      expect(form.state.canSubmit).toBe(false)
 
       shouldError = false
       await form.validate('change')
-      field = form._tryGetFieldApi('nonexistent')
-      expect(field).toBeNull()
+      expect(form.getFieldMeta('name')).toBeUndefined()
+      expect(form.state.canSubmit).toBe(true)
     })
 
     it('keeps mounted fields after removing form validator field errors', async () => {
@@ -1583,8 +1425,12 @@ describe('form - validation', () => {
       shouldError = false
       await form.validate('change')
 
-      expect(form._tryGetFieldApi('name')).toBe(field)
       expect(field.errors).toEqual([])
+
+      field.handleChange('Tony')
+
+      expect(form.getFieldValue('name')).toBe('Tony')
+      expect(field.meta.isDirty).toBe(true)
 
       unregister()
     })

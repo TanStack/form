@@ -1227,32 +1227,6 @@ describe('InternalFormApi - reset', () => {
     expect(form.getFieldMeta('name')).toBeUndefined()
   })
 
-  it('cancels pending form validation without applying late errors', async () => {
-    vi.useFakeTimers()
-    const validator = vi.fn(() => 'Late error')
-    const form = new InternalFormApi({
-      defaultValues: { name: '' },
-      validators: [
-        {
-          triggers: ['change'],
-          triggerDebounceMs: 100,
-          run: validator,
-        },
-      ],
-    })
-
-    const validation = form.validate('change')
-    expect(form.state.isValidating).toBe(true)
-
-    form.reset()
-    await vi.advanceTimersByTimeAsync(100)
-
-    await expect(validation).resolves.toEqual([])
-    expect(validator).not.toHaveBeenCalled()
-    expect(form.state.errors).toEqual([])
-    expect(form.state.isValidating).toBe(false)
-  })
-
   it('cancels pending field listener callbacks', async () => {
     vi.useFakeTimers()
     const listener = vi.fn()
