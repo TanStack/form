@@ -9,6 +9,7 @@ review:
     - .changeset/**
     - docs/reference/**
     - docs/framework/*/reference/**
+    - .github/**
 skills:
   [
     {
