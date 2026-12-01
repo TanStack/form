@@ -2276,15 +2276,26 @@ export class FormApi<
             fields = fields.filter(validateOpts.filterFieldNames)
           }
 
+          // Collect the field meta changes and write them in one update, as
+          // in `validateSync`.
+          const fieldMetaUpdates: Record<string, AnyFieldLikeMetaBase> =
+            Object.create(null)
+          let hasFieldMetaUpdates = false
+
           for (const field of fields) {
+            const baseFieldMeta = this.baseStore.state.fieldMetaBase[field]
             if (
-              this.baseStore.state.fieldMetaBase[field] === undefined &&
+              baseFieldMeta === undefined &&
               !fieldErrorsFromFormValidators?.[field]
             ) {
               continue
             }
 
-            const fieldMeta = this.getFieldMeta(field) ?? defaultFieldMeta
+            // See `validateSync`
+            const fieldMeta =
+              (hasFieldMetaUpdates
+                ? baseFieldMeta
+                : this.getFieldMeta(field)) ?? defaultFieldMeta
             const {
               errorMap: currentErrorMap,
               errorSourceMap: currentErrorMapSource,
@@ -2304,7 +2315,8 @@ export class FormApi<
 
             // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
             if (currentErrorMap?.[errorMapKey] !== newErrorValue) {
-              this.setFieldMeta(field, (prev = defaultFieldMeta) => ({
+              const prev = baseFieldMeta ?? defaultFieldMeta
+              fieldMetaUpdates[field] = {
                 ...prev,
                 errorMap: {
                   ...prev.errorMap,
@@ -2314,8 +2326,16 @@ export class FormApi<
                   ...prev.errorSourceMap,
                   [errorMapKey]: newSource,
                 },
-              }))
+              }
+              hasFieldMetaUpdates = true
             }
+          }
+
+          if (hasFieldMetaUpdates) {
+            this.baseStore.setState((prev) => ({
+              ...prev,
+              fieldMetaBase: { ...prev.fieldMetaBase, ...fieldMetaUpdates },
+            }))
           }
 
           if (!validateOpts?.dontUpdateFormErrorMap) {
