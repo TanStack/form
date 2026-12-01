@@ -21,7 +21,7 @@ sources:
 
 Declare the fields a reusable section needs, implement the section against those virtual names, and bind it to concrete paths at the call site. This workflow is self-contained; no other skill is required.
 
-For a section used by only one known form, a typed form prop or [form context](../form-context/SKILL.md) may be sufficient. Use a field group when the section must work with different parent form shapes or field paths.
+For a section used by only one known form, prefer [splitting forms through typed props](../splitting-forms/SKILL.md). Use a field group when the section must work with different parent form shapes or field paths.
 
 ## Define and bind a reusable section
 

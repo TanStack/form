@@ -1,6 +1,6 @@
 # TanStack Form skill spec
 
-The first batch covers shared form configuration and validation in `@tanstack/form-core`. Every adapter can use this guidance through its form options and core dependency. React's public examples provide the current usage patterns. The second batch adds six React-specific workflows in `@tanstack/react-form`. The form-group batch adds multi-step validation and submission.
+The first batch covers shared form configuration and validation in `@tanstack/form-core`. Every adapter can use this guidance through its form options and core dependency. React's public examples provide the current usage patterns. The second batch adds six React-specific workflows in `@tanstack/react-form`. The form-group batch adds multi-step validation and submission. The splitting batch adds typed section props and reusable field controls.
 
 ## Domains and skill inventory
 
@@ -10,8 +10,9 @@ The first batch covers shared form configuration and validation in `@tanstack/fo
 | Validation         | `schema-validation`    | core      | Standard Schema providers, issue routing, transforms, parsed submission output.                     |
 | Validation         | `validation`           | core      | Interaction and submission timing, predicates, async checks, error maps, watches, error visibility. |
 | Form configuration | `async-initial-values` | framework | Async defaults, touched edits, refetch policies, record changes, reset.                             |
-| React composition  | `app-forms`            | framework | Registered field/form controls, injected props, value matching, shared defaults.                    |
-| React composition  | `form-context`         | framework | Typed providers and hooks, nearest owner, explicit subscriptions.                                   |
+| React composition  | `app-forms`            | framework | Registered field/form controls, injected props, value matching, shared defaults, error inference.   |
+| React composition  | `splitting-forms`      | framework | Typed form props, value-specific field controls, shared options, one parent form instance.          |
+| React composition  | `form-context`         | framework | Typed providers and hooks, shared error types, nearest owner, explicit subscriptions.               |
 | React fields       | `arrays`               | framework | Array-valued controls, row fields, structural methods, stable keys, meta subscriptions.             |
 | React composition  | `field-groups`         | framework | Virtual field contracts, bindings, watched paths, composition, registered controls.                 |
 | React rendering    | `subscriptions`        | framework | Subscribe and useSelector, atom shapes, snapshot reads, component scope.                            |
@@ -25,6 +26,8 @@ The three core skills ship under `packages/form-core/skills/<name>/SKILL.md`; Re
 - Target the checked-out v2.0.0-alpha.3 API. Use ordered validator arrays with `run`, rather than v1 event-keyed validator objects.
 - Use `formOptions` for extracted options and the schema helpers when schema input types should determine values. Both schema helpers retain runtime identity and require separate validator registration.
 - Do not supply explicit generic arguments to form creation or options helpers. Type application defaults or use schema helpers to guide inference. Application data types and supported form utility types remain appropriate.
+- Keep React hook error inference in `app-forms` and shared `ReactFormType` error contracts in `splitting-forms`; `form-context` links to that contract. Shared options can accept a submission handler later; descendants must narrow errors or share the handler when they need its inferred error type.
+- Prefer explicit typed props when splitting one large React form. Context is a less type-safe alternative because TypeScript cannot check which compatible provider surrounds a typed hook. Use field groups for sections reused across different parent shapes and paths.
 - Preserve incomplete input types with `looseSchema`. Obtain parsed or transformed values from submission `validatorOutputs`.
 - Use the existing schema provider. Zod, Valibot, and ArkType are direct runners in the public example; Effect uses `S.standardSchemaV1`.
 - Keep scheduling independent from visibility. Use submission attempts and interaction state for predicates. Use `bailIfInvalid` for checks that depend on earlier validation succeeding. Predicate callback counts and validation-state ordering are unspecified.
@@ -40,6 +43,8 @@ The domain map records the source and remedy for each assessed failure:
 | `form-options`      | Supplying library-managed generic arguments; assuming schema helpers validate; losing inference in extracted options or narrow defaults. |
 | `schema-validation` | Expecting transforms in editable values; returning parsed data without `createOutput`.                                                   |
 | `validation`        | Using v1 configuration; disabling interaction triggers while expecting submission to stop; equating hidden errors with validity.         |
+| `splitting-forms`   | Creating a separate form in a section; erasing control value types; assuming `FieldWithValue` retains concrete errors or owning paths.   |
+| `form-context`      | Assuming shared form errors have only the validators' custom properties when a submission handler can be supplied later.                 |
 
 Editable input and parsed output have different types and lifetimes. The options and schema skills explain that boundary together. Validation timing and error visibility are separate policies, so the schema skill routes scheduling questions to the validation skill.
 
@@ -124,14 +129,15 @@ Keep task success and observed skill loading as separate results. These prompts 
 
 Representative React tasks and source checks:
 
-| Skill                  | Observable result                                                                             | Existing evidence                                                              |
-| ---------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `async-initial-values` | Loaded defaults fill untouched fields; edits survive refresh; a new record gets fresh values. | Async defaults guide, query integration example, touched-state public cases.   |
-| `app-forms`            | Registered fields preserve value types and each prepared control uses its owning form.        | Public field-components and form-components runtime and type cases.            |
-| `form-context`         | Typed descendants share the right form and subscribed previews update.                        | Public context types and factory; disposable consumer runtime and type checks. |
-| `arrays`               | Rows retain values and field state when moved or removed; meta output updates.                | Core array method cases and React array-field-subscriptions cases.             |
-| `field-groups`         | One section works across value shapes and watches the mapped dependency.                      | Public field-group cases and reusable range examples.                          |
-| `subscriptions`        | Repeated edits update previews and derived output through the right source shape.             | Public Subscribe source, migration guide, array subscription cases.            |
+| Skill                       | Observable result                                                                                                                    | Existing evidence                                                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `async-initial-values`      | Loaded defaults fill untouched fields; edits survive refresh; a new record gets fresh values.                                        | Async defaults guide, query integration example, touched-state public cases.                                        |
+| `app-forms`                 | Registered fields preserve value types and each prepared control uses its owning form.                                               | Public field-components and form-components runtime and type cases.                                                 |
+| `form-context`              | Typed descendants share the right form and subscribed previews update.                                                               | Public context types and factory; disposable consumer runtime and type checks.                                      |
+| `app-forms`, `form-context` | Concrete forms infer validator and submit errors; shared props allow handlers supplied later and require safe custom-property reads. | Public `validation-errors/CustomFormErrors.test-d.tsx` and `submit-return.test-d.tsx`; core `validation.test-d.ts`. |
+| `arrays`                    | Rows retain values and field state when moved or removed; meta output updates.                                                       | Core array method cases and React array-field-subscriptions cases.                                                  |
+| `field-groups`              | One section works across value shapes and watches the mapped dependency.                                                             | Public field-group cases and reusable range examples.                                                               |
+| `subscriptions`             | Repeated edits update previews and derived output through the right source shape.                                                    | Public Subscribe source, migration guide, array subscription cases.                                                 |
 
 Discovery cases retained for this batch:
 
@@ -193,3 +199,17 @@ React fresh-consumer evaluation:
 - The async editor keeps loaded data and local edits visible when a background refresh fails. The reusable range example uses time inputs for normalized time values, keeps error messages outside the End label so its accessible name stays stable, and explicitly returns `undefined` on successful validation.
 - Verification: both package type checks pass. All 10 examples in the five reviewed skills type-check against the public source entry points. The existing public suites for submission-only validation, group submission, touched defaults, and field groups pass 54 browser checks. Four disposable checks of the published examples pass in normal and Strict Mode, for eight more checks. The range check failed before the label correction and passed afterward.
 - The earlier consumer results remain historical evidence. This review corrects the recorded React skill-load counts and distinguishes the evaluated package hashes from later edits. The old disposable evaluation projects are no longer present, and no fresh consumer discovery or task evaluation was run for this revision. The current checks verify the examples directly.
+
+### Split large React forms — 2026-12-01
+
+- Scope: `@tanstack/react-form#splitting-forms` teaches typed section props with `ReactFormType<typeof options>`, value-specific controls with `FieldWithValue<T>`, and one parent form instance. No component registry is required. Existing app hooks retain their `appFormOptions` and registered components.
+- Evidence: source revision `da61b04f34cebba9eb4687f47a53fef67818e1c6`, package version `2.0.0-alpha.3`, installed Intent `0.5.6`, the splitting guide and example, public form and field types, and shared-form/error type cases.
+- Maintainer decision: prefer typed props when extracting sections. Both splitting and context skills explain that context cannot check provider compatibility at each consumer. Context, app forms, and field groups route ordinary component extraction to the new skill. Existing skill purposes remain unchanged.
+- The new skill owns the shared `ReactFormType` error contract previously explained in context; context links to it and retains the warning about handlers supplied later. `FieldWithValue` preserves the value while erasing specific field names, errors, and owning form types.
+- The domain map adds tasks, failure modes, the props/context tradeoff, and conditional handoffs. The tree registers the React-owned skill with no prerequisites; package-only distribution continues.
+- Representative task: split a profile editor into identity/address sections and a shared text control, retain one parent submission/reset, preserve a parent-added submission handler, and reject incompatible paths and value types.
+- Discovery cases: should load for “This React TanStack Form component has grown too large; move the identity and address fields into smaller components and reuse the text inputs.” Adjacent should not load for “Reuse this date range section across forms with different field paths” or “Validate each checkout page before Next and save everything at the end.”
+- Verification: all eight React skills pass Intent validation. Core and React builds pass with publint, and the React package type check passes. The four exact skill example files compile against the packed public API. A separate type-only example confirms that an incompatible section prop is rejected while a mismatched context provider/consumer can compile.
+- The reference task passes the protected type grader, including six expected rejection cases, and four browser checks across normal and Strict Mode. A section that creates its own form fails all four browser checks; replacing the text control's value contract with `AnyFieldApi` fails two of the type grader's rejection checks. No library runtime code or regression tests changed.
+- One fresh consumer received only the developer task, an isolated project, installed public packages, and the normal Intent catalog/load entry point. It loaded `@tanstack/react-form#splitting-forms`, implemented typed props without casts or explicit generic arguments on form creation/options helpers, and passed its own type check, the unchanged protected type grader, and all four browser checks. The packed skill hashes match the final guidance. This is one positive attempt; adjacent negative discovery prompts, repetitions, and a without-skill comparison remain unmeasured.
+- Task, starter, reference and incorrect solutions, protected checks, discovery prompts, successful-load trace, package archives, and results are under `/tmp/tanstack-splitting-forms-evaluation/`. They follow the earlier disposable evaluation layout. The package archive includes the new skill, and changed skills' relative links resolve in the installed layout.

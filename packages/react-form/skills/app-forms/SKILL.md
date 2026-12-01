@@ -11,12 +11,15 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/fieldComponent.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/formComponent.public.ts
   - TanStack/form:examples/react/large-form/src/hooks/form.tsx
   - TanStack/form:packages/react-form/tests/public/field-components/*
   - TanStack/form:packages/react-form/tests/public/form-components/*
+  - TanStack/form:packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx
+  - TanStack/form:packages/react-form/tests/submit-return.test-d.tsx
 ---
 
 Define reusable controls, prepare the props that should receive a field or form, and register them once at module scope. This workflow is self-contained; no other skill is required. Preserve an existing application form hook when one already exists.
@@ -143,7 +146,9 @@ The example shares an error-visibility policy across application forms: show a f
 
 Use the returned `appFormOptions` for shared options that need registered component types. For schema helpers and inferred defaults, load `@tanstack/form-core#form-options` through Intent. For validation policies, load `@tanstack/form-core#validation`.
 
-When reusable sections need registered field controls, read [field groups](../field-groups/SKILL.md) and use this hook's `defineAppFieldGroup`. When descendants need a concrete typed form through context, read [form context](../form-context/SKILL.md). For reactive status, read [subscriptions](../subscriptions/SKILL.md).
+`useAppForm` infers form and field error types from validators and the submission handler's return type. Omitting `onSubmit` adds no submission error type. An `unknown` or `any` return, including through a promise, allows basic `ValidationIssue` errors. Narrow those errors before reading custom properties.
+
+When extracting sections for one known form, prefer [splitting forms through typed props](../splitting-forms/SKILL.md). When reusable sections need registered field controls across different form shapes, read [field groups](../field-groups/SKILL.md) and use this hook's `defineAppFieldGroup`. When descendants need a concrete typed form through context, read [form context](../form-context/SKILL.md). For reactive status, read [subscriptions](../subscriptions/SKILL.md).
 
 ## Check the controls
 

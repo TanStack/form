@@ -25,7 +25,10 @@ skills:
       sources:
         [
           TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts,
+          TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts,
+          TanStack/form:packages/form-core/src/validation/state.public.ts,
           TanStack/form:packages/form-core/tests/FormApi/formOptions.public.test-d.ts,
+          TanStack/form:packages/form-core/tests/validation.test-d.ts,
           TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts,
           TanStack/form:packages/react-form/src/ReactForm/formType.public.ts,
           TanStack/form:examples/react/basic-splitting-form/src/sharedForm.ts,
@@ -120,12 +123,15 @@ skills:
         matching, injected props, or shared defaults.',
       sources:
         [
+          TanStack/form:packages/form-core/src/validation/state.public.ts,
           TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts,
           TanStack/form:packages/react-form/src/AppForm/helpers/fieldComponent.public.ts,
           TanStack/form:packages/react-form/src/AppForm/helpers/formComponent.public.ts,
           TanStack/form:examples/react/large-form/src/hooks/form.tsx,
           TanStack/form:packages/react-form/tests/public/field-components/*,
           TanStack/form:packages/react-form/tests/public/form-components/*,
+          TanStack/form:packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx,
+          TanStack/form:packages/react-form/tests/submit-return.test-d.tsx,
         ],
       requires: [],
       purpose:
@@ -143,11 +149,15 @@ skills:
         nonreactive context reads.',
       sources:
         [
+          TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts,
+          TanStack/form:packages/form-core/src/validation/state.public.ts,
           TanStack/form:packages/react-form/src/AppForm/helpers/formContext.public.ts,
           TanStack/form:packages/react-form/src/AppForm/helpers/getFormHookHelpers.public.ts,
           TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx,
           TanStack/form:packages/react-form/src/AppForm/contexts.lib.ts,
           TanStack/form:packages/react-form/src/ReactForm/formType.public.ts,
+          TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts,
+          TanStack/form:packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx,
         ],
       requires: [],
       purpose: Share an existing typed React form with descendants while keeping
@@ -246,5 +256,31 @@ skills:
       purpose:
         Build multi-step React forms with scoped step validation and complete
         final submission.,
+    },
+    {
+      name: splitting-forms,
+      slug: splitting-forms,
+      domain: react-composition,
+      package: packages/react-form,
+      path: skills/splitting-forms/SKILL.md,
+      description: 'Use when splitting a large React TanStack Form into smaller
+        components, typing form props for extracted sections, or extracting
+        reusable controls by field value type.',
+      sources:
+        [
+          TanStack/form:docs/splitting-forms.md,
+          TanStack/form:examples/react/basic-splitting-form/src/*,
+          TanStack/form:packages/form-core/src/types.public.ts,
+          TanStack/form:packages/form-core/src/validation/state.public.ts,
+          TanStack/form:packages/react-form/src/ReactForm/formType.public.ts,
+          TanStack/form:packages/react-form/src/ReactForm/formApiTypes.public.ts,
+          TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts,
+          TanStack/form:packages/react-form/tests/public/shared-form/WithValidators.test-d.tsx,
+          TanStack/form:packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx,
+        ],
+      requires: [],
+      purpose:
+        Split a React form into typed sections and reusable value-specific
+        controls while keeping one form instance.,
     },
   ]

@@ -173,6 +173,7 @@ skills:
       - formComponent
       - appFormOptions
       - shared defaults
+      - error type inference
     type: framework
     failure_modes:
       - mistake: Reuse v1 app component wiring
@@ -201,6 +202,7 @@ skills:
       - useFormContext
       - ReactFormType
       - nearest form owner
+      - shared error types
     type: framework
     failure_modes:
       - mistake: Treat context access as a subscription
@@ -213,6 +215,12 @@ skills:
         mechanism: Typed helpers use one underlying form context and the nearest provider wins.
         correct_pattern: Keep each typed hook below a compatible owning provider or registered form component.
         source: packages/react-form/src/AppForm/contexts.lib.ts
+        priority: HIGH
+        status: active
+      - mistake: Assume shared form types have only the shared validators' errors
+        mechanism: Shared options without onSubmit allow a handler to be supplied when the form is created, so shared field errors can include basic issues.
+        correct_pattern: Narrow shared errors before reading custom properties, or include the handler in shared options when descendants need its error type.
+        source: packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx
         priority: HIGH
         status: active
   - name: arrays
@@ -339,6 +347,42 @@ skills:
         source: packages/react-form/src/ReactForm/Components.public.ts
         priority: HIGH
         status: active
+  - name: splitting-forms
+    slug: splitting-forms
+    domain: react-composition
+    description: Split a React form into typed sections and reusable value-specific controls while keeping one form instance.
+    packages:
+      - '@tanstack/react-form'
+    tasks:
+      - Split one large React form into typed section components that share the parent form instance.
+      - Reuse a field control by value type without binding it to one form shape or field path.
+    covers:
+      - ReactFormType
+      - FieldWithValue
+      - typed form props
+      - shared form instance
+      - appFormOptions
+      - shared error types
+    type: framework
+    failure_modes:
+      - mistake: Create another form inside an extracted section
+        mechanism: The section gets separate values and submission state instead of editing the parent form.
+        correct_pattern: Create one parent form and pass it to every section through a typed prop.
+        source: examples/react/basic-splitting-form/src/FormSection.tsx
+        priority: HIGH
+        status: active
+      - mistake: Erase field value types in reusable controls
+        mechanism: AnyFieldApi cannot check the value-specific reads and writes that a control requires.
+        correct_pattern: Use FieldWithValue<T> for a reusable control and ReactFormType<typeof options> for sections with known paths.
+        source: packages/form-core/src/types.public.ts
+        priority: HIGH
+        status: active
+      - mistake: Expect FieldWithValue to retain concrete error types
+        mechanism: The utility preserves the value type while erasing the field name, errors, and owning form types.
+        correct_pattern: Keep logic needing specific errors or form paths at the concrete field or form boundary.
+        source: packages/form-core/src/types.public.ts
+        priority: HIGH
+        status: active
 tensions:
   - name: Editable input versus parsed output
     skills:
@@ -376,6 +420,12 @@ tensions:
       - schema-validation
     description: A valid step does not establish the validity of the complete form.
     implication: Reuse step schemas in a complete parent validator and save only from the parent's onSubmit callback.
+  - name: Typed props versus context access
+    skills:
+      - splitting-forms
+      - form-context
+    description: Typed props check each component boundary, while a context hook cannot establish provider compatibility from its type.
+    implication: Prefer typed props for extracted sections; use context when avoiding intermediate props is needed and keep provider compatibility explicit.
 cross_references:
   - from: form-options
     to: schema-validation
@@ -425,10 +475,37 @@ cross_references:
   - from: form-groups
     to: app-forms
     reason: Existing application hooks can supply registered controls within each step.
+  - from: splitting-forms
+    to: form-context
+    reason: Context is a less type-safe alternative when descendants need access without intermediate props.
+  - from: form-context
+    to: splitting-forms
+    reason: Typed props are preferred for ordinary section extraction and own the shared ReactFormType error contract.
+  - from: app-forms
+    to: splitting-forms
+    reason: Sections for one known app form can receive a prop derived from appFormOptions.
+  - from: field-groups
+    to: splitting-forms
+    reason: Sections for one known form should use typed props before introducing virtual field bindings.
+  - from: splitting-forms
+    to: app-forms
+    reason: Preserve existing application hooks and registered components when sharing appFormOptions.
+  - from: splitting-forms
+    to: field-groups
+    reason: Use virtual bindings when a section must work across different parent shapes or paths.
+  - from: splitting-forms
+    to: form-groups
+    reason: Wizard steps with scoped submission need form groups.
+  - from: splitting-forms
+    to: subscriptions
+    reason: Receiving a form prop does not subscribe arbitrary rendered state.
+  - from: splitting-forms
+    to: form-options
+    reason: Schema helpers and inferred defaults use the shared options guidance.
 gaps:
   - skill: future adapter batches
     question: Which adapter tasks should follow the shared core batch?
-    context: The React batch now covers asynchronous defaults, registered components, context, arrays, field groups, subscriptions, and form-group wizard submission. Other adapters, server integrations, and standalone listener workflows remain unassessed.
+    context: The React batch now covers asynchronous defaults, registered components, typed form splitting, context, arrays, field groups, subscriptions, and form-group wizard submission. Other adapters, server integrations, and standalone listener workflows remain unassessed.
     status: open
   - skill: consumer evaluation
     question: Do fresh consumer agents discover and complete these tasks through Intent?
@@ -445,4 +522,8 @@ gaps:
   - skill: Form-group consumer evaluation
     question: Can a fresh consumer discover scoped wizard guidance and validate all steps before saving?
     context: One isolated consumer loaded form-groups and validation through Intent. Its TypeScript check and all eight browser checks passed across normal and Strict Mode. Adjacent negative discovery prompts, repetitions, and a without-skill comparison remain unmeasured.
+    status: resolved
+  - skill: Splitting-form consumer evaluation
+    question: Can a fresh consumer discover typed section extraction and keep one parent form?
+    context: One isolated consumer loaded splitting-forms through Intent and passed its own type check, the protected type grader, and four browser checks across normal and Strict Mode. The grader rejects separate section forms and erased field value types. This is one positive attempt; adjacent negative discovery prompts, repetitions, and a without-skill comparison remain unmeasured.
     status: resolved
