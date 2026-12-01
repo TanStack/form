@@ -826,6 +826,18 @@ describe('FormErrors', () => {
     >()
   })
 
+  it('uses basic errors for an unknown async submit return', () => {
+    expectTypeOf<GetFormErrorTypes<[], Promise<unknown>>>().toEqualTypeOf<
+      ScopedErrorTypes<ValidationIssue, ValidationIssue>
+    >()
+  })
+
+  it('uses basic errors for an async submit return typed as any', () => {
+    expectTypeOf<GetFormErrorTypes<[], Promise<any>>>().toEqualTypeOf<
+      ScopedErrorTypes<ValidationIssue, ValidationIssue>
+    >()
+  })
+
   it('should allow inference for a form', () => {
     const withRequiredValue = createValidator({
       triggers: [
@@ -1170,16 +1182,6 @@ describe('FormErrors', () => {
     expectTypeOf<
       TestFormErrors<[], OnSubmitError<Array<string>>>
     >().toEqualTypeOf<Array<ValidationIssue>>()
-  })
-
-  it('should ignore broad validators and preserve the submit fallback', () => {
-    expectTypeOf<TestFormErrors<any, never>>().toEqualTypeOf<
-      Array<ValidationIssue>
-    >()
-
-    expectTypeOf<TestFormErrors<any, any>>().toEqualTypeOf<Array<any>>()
-    expectTypeOf<GetFormErrorTypes<[], any>['selfError']>().toBeAny()
-    expectTypeOf<GetFormErrorTypes<[], any>['subfieldError']>().toBeAny()
   })
 })
 

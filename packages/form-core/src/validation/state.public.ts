@@ -96,16 +96,14 @@ type GetValidatorsError<TValidators, TTarget extends ErrorTarget> =
       ? GetValidatorError<TValidators[number], TTarget>
       : never
 
-type GetSubmitError<TSubmitReturn, TTarget extends ErrorTarget> = 0 extends 1 &
-  TSubmitReturn
-  ? any
-  : unknown extends TSubmitReturn
-    ? ValidationIssue
-    : Awaited<TSubmitReturn> extends infer TResult
-      ? TResult extends OnSubmitError<infer TError>
+type GetSubmitError<TSubmitReturn, TTarget extends ErrorTarget> =
+  Awaited<TSubmitReturn> extends infer TResult
+    ? unknown extends TResult
+      ? ValidationIssue
+      : TResult extends OnSubmitError<infer TError>
         ? GetResultError<TError, TTarget>
         : never
-      : never
+    : never
 
 type GetSelfErrors<TValidators, TSubmitReturn> =
   | GetValidatorsError<TValidators, 'self'>
