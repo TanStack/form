@@ -20,7 +20,7 @@
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
-      "fingerprint": "aa3f0ece88f46c757d37749b0b47a8abb46acb7faa02c85b1e498f0723538b3e",
+      "fingerprint": "3c4982d20906ec65ed0ab187abfb84852b182128f180a4f29aa3a4bd8c872c47",
       "snapshot": {
         "examples/react/next-server-actions-zod/src/app/shared-code.ts": "5ab18c120bd3ac6190d8613b1ac53010225fd877438dcca00b2b859ad1e17fb8",
         "examples/react/standard-schema/package.json": "dcf4c41100c1f67e4abe7829daf02e1863caeb24225e7b71008ac7fb6d738843",
@@ -28,22 +28,17 @@
         "packages/form-core/skills/schema-validation/SKILL.md": "bf6d6158df4a49fc27c99fcfc7f42e03f7c5fec5164d7f43443a5773bc5ca479",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
         "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "84cc59475d6e401c8c83ea593a2323e1aedc9f7bec7a134993472dae6873fc5f",
-        "packages/form-core/src/validation/results/parseIssues.lib.ts": "462173f9fedc39f83390cd4968ffd29e0763e708403466f5091f10e899737112",
+        "packages/form-core/src/validation/results/parseIssues.lib.ts": "44d8e52e10f3d4effac7067957635effee59ce6ee185957ac7c79f3b8c5a4600",
         "packages/form-core/tests/validation-output.test.ts": "2bb2d9a177a4fac12d57133d73cc122c3a57d480ccd827ad4ff54607c6e8f809",
         "packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx": "0943b7b920ce0d1ce3442e31d6e89151316facf975f1e8a8418b8dfbda6c39c7",
         "packages/react-form/tests/public/submission-handling/SubmissionWizard.tsx": "357224681ab34ce593320a50b2bb06e6df0918709e7f3b8aa26c2ddb7a55c46a",
         "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d"
       },
-      "head": "75a9c6a78631a0841b3ff0c05ac1f6a49cef26e9",
-      "outcome": "updated",
-      "reason": "The schema guidance now permits omitted triggers for submission-only validation at form, field, and form-group scope. This agrees with the optional Validator.triggers and ValidatorOptions.triggers types. Schema registration, issue routing, transformed outputs, and complete parent validation remain unchanged.",
+      "head": "0847323b459d2b10d38b075804e475c35781f781",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "Reviewed current working-tree content at HEAD 75a9c6a78631a0841b3ff0c05ac1f6a49cef26e9; package version 2.0.0-alpha.3; installed Intent 0.5.6.",
-        "Compared the committed skill update with 994c7cd13 using git diff; reviewed packages/form-core/src/pipeline/validation/validation.public.ts and the unchanged schema runner source snapshot.",
-        "Intent validate packages/form-core/skills passed all 3 skills.",
-        "All 10 examples in the five reviewed skills passed TypeScript with repository strictness, noImplicitReturns, and public source entry points. Core and React package test:types passed.",
-        "The existing React public submit-only-validation, group-submission, touched-state, and field-groups suites passed 54 checks across normal and Strict Mode.",
-        "No fresh consumer agent or discovery evaluation was run for this revision. Earlier evaluation records remain historical; their disposable /tmp projects are no longer available. Current deterministic fixtures are retained in /tmp/tanstack-intent-review-checks/intent-review-c_iaw43h/."
+        "Changed: packages/form-core/src/validation/results/parseIssues.lib.ts at 0847323b459d2b10d38b075804e475c35781f781"
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
@@ -79,7 +74,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "0e2e88a16f27e656d231a26f63b41163b7a7bb73e13c5844df647c9577b34a83",
+      "fingerprint": "5cb41ea2f4021581e7d21f5ee3451f3ef7824e3d6c2bd30653e50e320d5db04b",
       "snapshot": {
         "_artifacts/domain_map.yaml": "0ead20111f976d440ffbad9a532d9b325613bdcfbe3d79ae0e318f357b2ea85f",
         "_artifacts/skill_spec.md": "39614950840f75f5fcdeb4f7c7be6279c6a28ad9d2ee2db9186d77795f419aef",
@@ -114,7 +109,7 @@
         "packages/form-core/src/pipeline/validation/formValidators.public.ts": "c77ad353c57f2b36f45ba0eedb840fcabeee7f529452143ba68483d8787756a2",
         "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "84cc59475d6e401c8c83ea593a2323e1aedc9f7bec7a134993472dae6873fc5f",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "8f6eb400ea530cdca0093cfc114d980bd1d048800a5ef62c7a2724f9d5312cdb",
-        "packages/form-core/src/validation/results/parseIssues.lib.ts": "462173f9fedc39f83390cd4968ffd29e0763e708403466f5091f10e899737112",
+        "packages/form-core/src/validation/results/parseIssues.lib.ts": "44d8e52e10f3d4effac7067957635effee59ce6ee185957ac7c79f3b8c5a4600",
         "packages/form-core/tests/FormApi/array-methods.lib.spec.ts": "0fd303e069876e7477f8f57a76b93f7aeb3d87c320ce1143dba88dee159bc2a5",
         "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "e86cb14e4e0c360c3afe15a666b22104184519f09217dc346236cd56481be299",
         "packages/form-core/tests/validation-output.test.ts": "2bb2d9a177a4fac12d57133d73cc122c3a57d480ccd827ad4ff54607c6e8f809",
@@ -188,11 +183,11 @@
         "packages/react-form/tests/public/validation-execution/submit-only-validation.spec.tsx": "748ff2eea362005f301722e5374bff8a03dea1f33e42edb2a37d5385d5963289",
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f"
       },
-      "head": "2c8ce466e0fb5808c3cb501ce870374168aa6666",
+      "head": "0847323b459d2b10d38b075804e475c35781f781",
       "outcome": "no-change",
-      "reason": "Reviewed _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml and all 10 registered skills. review.ignore now excludes .changeset/** release metadata and the generated API reference paths docs/reference/** and docs/framework/*/reference/** from unmapped-change reviews. No skill sources use these paths. Existing skill entries, guidance, source mappings, ownership, prerequisites and domain/task coverage are unchanged; the domain map and skill spec remain accurate. Maintainer check validated all 10 skills with no authoring issues or files to sync; only this planning configuration edit required review.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml at 2c8ce466e0fb5808c3cb501ce870374168aa6666"
+        "Changed: packages/form-core/src/validation/results/parseIssues.lib.ts at 0847323b459d2b10d38b075804e475c35781f781"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -692,6 +687,18 @@
         "pnpm exec intent maintainer status --json reported 0 stale files and 0 authoring problems. This review changes only review metadata; runtime, type, and fresh-consumer tests were not rerun.",
         "Reviewed the FormApi.lib.ts diff from 75a9c6a78631a0841b3ff0c05ac1f6a49cef26e9 and ValidatorInstance.update in packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts; the warning guard checks previousDefinitions !== undefined before comparing counts.",
         "Read the public React regression fixture ValidatorInitialization.tsx and validator-initialization.spec.tsx under packages/react-form/tests/public/validation-execution/. The existing validation skill and planning documents already require constant validator array lengths."
+      ]
+    },
+    "source:packages/form-core/src/validation/results/standardSchema.public.ts": {
+      "fingerprint": "69bec6d55515502cfccaeda96b471d62677778be5d4ec74e75ea4df2aa196770",
+      "snapshot": {
+        "packages/form-core/src/validation/results/standardSchema.public.ts": "3cdd156f864f48e6356e5f6ec64670c189a300a35f5a3fb7277d4412d55f881f"
+      },
+      "head": "0847323b459d2b10d38b075804e475c35781f781",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-core/src/validation/results/standardSchema.public.ts at 0847323b459d2b10d38b075804e475c35781f781"
       ]
     }
   }
