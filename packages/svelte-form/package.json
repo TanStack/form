@@ -19,7 +19,7 @@
     "test:types": "svelte-check",
     "test:lib": "vitest",
     "test:lib:dev": "pnpm run test:lib --watch",
-    "test:build": "publint --strict",
+    "test:build": "publint --strict && attw --pack --profile esm-only --ignore-rules internal-resolution-error",
     "build": "svelte-package --input ./src --output ./dist"
   },
   "type": "module",

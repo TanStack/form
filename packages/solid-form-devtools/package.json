@@ -47,7 +47,7 @@
     "test:lib": "vitest",
     "test:lib:dev": "pnpm test:lib --watch",
     "test:types": "tsc",
-    "test:build": "publint --strict",
+    "test:build": "publint --strict && attw --pack --profile esm-only",
     "build": "vite build"
   },
   "peerDependencies": {
