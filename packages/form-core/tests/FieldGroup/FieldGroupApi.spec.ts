@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  InternalFieldGroupApi,
-  defineFieldGroupFieldsRuntime,
-  fieldGroupHelperRuntime,
-} from '../../src/FieldGroup/FieldGroupApi.lib'
+import { InternalFieldGroupApi } from '../../src/FieldGroup/FieldGroupApi.lib'
 import { InternalFormApi } from '../../src/FormApi/FormApi.lib'
 
 function mergeWithDescriptors<TProps extends object>(
@@ -150,12 +146,5 @@ describe('InternalFieldGroupApi', () => {
 
     group.clearFieldValues('items')
     expect(group.getFieldValue('items')).toEqual([])
-  })
-
-  it('shares the runtime implementations behind typed field definitions', () => {
-    const fields = { name: fieldGroupHelperRuntime.strict() }
-
-    expect(fieldGroupHelperRuntime.loose()).toBeNull()
-    expect(defineFieldGroupFieldsRuntime(fields)).toBe(fields)
   })
 })

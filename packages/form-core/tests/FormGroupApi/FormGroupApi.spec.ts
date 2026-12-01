@@ -3,7 +3,6 @@ import { z } from 'zod'
 import { InternalFormApi } from '../../src/FormApi/FormApi.lib'
 import { InternalFormGroupApi } from '../../src/FormGroupApi/FormGroupApi.lib'
 import { clearArray } from '../../src/utils.lib'
-import { validationSourceScopes } from '../../src/validation/errorStorage.lib'
 import { promiseWithResolvers } from '../test-utils'
 
 describe('FormGroupApi', () => {
@@ -58,15 +57,11 @@ describe('FormGroupApi', () => {
 
     group.mount()
     expect(group.state.isValidating).toBe(true)
-    expect(group._groupField.meta.isSelfValidating).toBe(true)
-    expect(group._groupField.meta.isValidating).toBe(true)
     expect(form.state.isValidating).toBe(true)
 
     resolve('Async group error')
     await vi.waitFor(() => expect(group.state.isValidating).toBe(false))
 
-    expect(group._groupField.meta.isSelfValidating).toBe(false)
-    expect(group._groupField.meta.isValidating).toBe(false)
     expect(form.state.isValidating).toBe(false)
     expect(group.state.errors).toEqual([{ message: 'Async group error' }])
   })
@@ -205,7 +200,8 @@ describe('FormGroupApi', () => {
     expect(group.state.isValidating).toBe(false)
   })
 
-  it('updates group options after construction', () => {
+  it('uses the updated group submit callback', async () => {
+    const initialOnSubmit = vi.fn()
     const onSubmit = vi.fn()
     const form = new InternalFormApi({
       defaultValues: { guestDetails: { name: 'Tony' } },
@@ -213,6 +209,7 @@ describe('FormGroupApi', () => {
     const group = new InternalFormGroupApi({
       form,
       name: 'guestDetails',
+      onSubmit: initialOnSubmit,
     })
 
     group.update({
@@ -221,10 +218,15 @@ describe('FormGroupApi', () => {
       onSubmit,
     })
 
-    expect(group._options.onSubmit).toBe(onSubmit)
+    await group.handleSubmit()
+
+    expect(onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ value: { name: 'Tony' }, groupApi: group }),
+    )
+    expect(initialOnSubmit).not.toHaveBeenCalled()
   })
 
-  it('resolves default group options during construction and updates', () => {
+  it('uses the default invalid-submit callback until it is overridden or disabled', async () => {
     const defaultOnSubmitInvalid = vi.fn()
     const overriddenOnSubmitInvalid = vi.fn()
     const form = new InternalFormApi(
@@ -234,48 +236,64 @@ describe('FormGroupApi', () => {
     const group = new InternalFormGroupApi({
       form,
       name: 'guestDetails',
+      validators: [{ triggers: [], run: () => 'Group is invalid' }],
     })
 
-    expect(group._options.onSubmitInvalid).toBe(defaultOnSubmitInvalid)
+    await group.handleSubmit()
+
+    expect(defaultOnSubmitInvalid).toHaveBeenCalledWith(
+      expect.objectContaining({ value: { name: 'Tony' }, groupApi: group }),
+    )
+    defaultOnSubmitInvalid.mockClear()
 
     group.update({
       form,
       name: 'guestDetails',
+      validators: [{ triggers: [], run: () => 'Group is invalid' }],
       onSubmitInvalid: overriddenOnSubmitInvalid,
     })
-    expect(group._options.onSubmitInvalid).toBe(overriddenOnSubmitInvalid)
+    await group.handleSubmit()
+
+    expect(overriddenOnSubmitInvalid).toHaveBeenCalledWith(
+      expect.objectContaining({ value: { name: 'Tony' }, groupApi: group }),
+    )
+    expect(defaultOnSubmitInvalid).not.toHaveBeenCalled()
+    overriddenOnSubmitInvalid.mockClear()
 
     group.update({
       form,
       name: 'guestDetails',
+      validators: [{ triggers: [], run: () => 'Group is invalid' }],
       onSubmitInvalid: undefined,
     })
-    expect(group._options.onSubmitInvalid).toBeUndefined()
+    await group.handleSubmit()
+
+    expect(group.state.isSubmitSuccessful).toBe(false)
+    expect(overriddenOnSubmitInvalid).not.toHaveBeenCalled()
+    expect(defaultOnSubmitInvalid).not.toHaveBeenCalled()
   })
 
-  it('keeps group validator instances stable by slot across updates', () => {
+  it('replaces group errors with the updated validator result', async () => {
     const form = new InternalFormApi({
       defaultValues: { guestDetails: { name: 'Tony' } },
     })
-    const firstDefinition = { run: () => null, triggers: [] }
     const group = new InternalFormGroupApi({
       form,
       name: 'guestDetails',
-      validators: [firstDefinition],
+      validators: [{ triggers: ['change'], run: () => 'Initial error' }],
     })
-    const instance = group._validatorInstances?.[0]
-    const nextDefinition = { run: () => null, triggers: [] }
+
+    await group.validate('change')
+    expect(group.state.errors).toEqual([{ message: 'Initial error' }])
 
     group.update({
       form,
       name: 'guestDetails',
-      validators: [nextDefinition],
+      validators: [{ triggers: ['change'], run: () => 'Updated error' }],
     })
 
-    expect(group._validatorInstances?.[0]).toBe(instance)
-    expect(instance?.definition).toBe(nextDefinition)
-    expect(instance?.owner).toBe(group)
-    expect(instance?.scope).toBe(validationSourceScopes.group)
+    await group.validate('change')
+    expect(group.state.errors).toEqual([{ message: 'Updated error' }])
   })
 
   it('warns when the group validator array length changes after initialization', () => {
@@ -302,7 +320,7 @@ describe('FormGroupApi', () => {
     warn.mockRestore()
   })
 
-  it('stores the group on its trie node and follows that node when it moves', () => {
+  it('keeps its name and value attached to an array item when it moves', () => {
     const form = new InternalFormApi({
       defaultValues: {
         items: [{ name: 'first' }, { name: 'second' }],
@@ -312,43 +330,14 @@ describe('FormGroupApi', () => {
       form,
       name: 'items[1]',
     })
-    const groupField = form._tryGetFieldApi('items[1]')
-
-    expect(groupField).toBe(group._groupField)
-    expect(groupField?._formGroup).toBe(group)
-
     form.moveFieldValue('items', 1, 0)
 
-    expect(group._groupField).toBe(groupField)
     expect(group.name).toBe('items[0]')
     expect(group.value).toEqual({ name: 'second' })
-    expect(form._tryGetFieldApi('items[0]')?._formGroup).toBe(group)
   })
 
-  it('detaches and reattaches its trie node across cleanup and remount', () => {
-    const form = new InternalFormApi({
-      defaultValues: { guestDetails: { name: '' } },
-    })
-    const group = new InternalFormGroupApi({
-      form,
-      name: 'guestDetails',
-    })
-    const initialGroupField = group._groupField
-
-    group._cleanup()
-
-    expect(initialGroupField._formGroup).toBeNull()
-    expect(form._tryGetFieldApi('guestDetails')).toBeNull()
-
-    group.mount()
-
-    expect(group._groupField).not.toBe(initialGroupField)
-    expect(group._groupField._formGroup).toBe(group)
-    expect(form._tryGetFieldApi('guestDetails')).toBe(group._groupField)
-  })
-
-  it('reattaches its trie node when the backing field is deleted', async () => {
-    const validator = vi.fn(() => null)
+  it('continues group validation after its field is deleted', async () => {
+    const validator = vi.fn(() => 'Group is invalid')
     const form = new InternalFormApi({
       defaultValues: { guestDetails: { name: '' } },
     })
@@ -357,23 +346,20 @@ describe('FormGroupApi', () => {
       name: 'guestDetails',
       validators: [{ triggers: ['change'], run: validator }],
     })
-    const initialGroupField = group._groupField
-
     form.deleteField('guestDetails')
-
-    expect(initialGroupField._isKilled).toBe(true)
-    expect(initialGroupField._formGroup).toBeNull()
-    expect(group._groupField).not.toBe(initialGroupField)
-    expect(group._groupField._isKilled).toBe(false)
-    expect(group._groupField._formGroup).toBe(group)
-    expect(form._tryGetFieldApi('guestDetails')).toBe(group._groupField)
 
     const nameField = form._getOrCreateFieldApi({
       name: 'guestDetails.name',
     })
     nameField.handleChange('Tony')
 
-    await vi.waitFor(() => expect(validator).toHaveBeenCalledOnce())
+    await expect
+      .poll(() => group.state.errors)
+      .toEqual([{ message: 'Group is invalid' }])
+    expect(validator).toHaveBeenCalledWith(
+      expect.objectContaining({ value: { name: 'Tony' }, groupApi: group }),
+    )
+    expect(form.state.isValid).toBe(false)
   })
 
   it('preserves sibling errors when a field with group validation errors is deleted', async () => {
@@ -823,62 +809,18 @@ describe('FormGroupApi', () => {
     expect(billingGroup.state.isSubmitSuccessful).toBe(false)
   })
 
-  it('exposes group submission lifecycle through scoped state overrides', async () => {
-    let resolveSubmit!: () => void
-    const submitting = new Promise<void>((resolve) => {
-      resolveSubmit = resolve
-    })
-    const form = new InternalFormApi({
-      defaultValues: { guestDetails: { name: 'Tony' } },
-    })
-    const group = new InternalFormGroupApi({
-      form,
-      name: 'guestDetails',
-      onSubmit: () => submitting,
-    })
-    // Feel free to adjust this unit test, since this does kinda tinker with internal accessing.
-    const overrides = group._getScopedFormStateOverrides()
-
-    expect(overrides.isSubmitting?.()).toBe(false)
-    expect(overrides.isSubmitSuccessful?.()).toBe(false)
-
-    const submit = group.handleSubmit()
-    await vi.waitFor(() => expect(overrides.isSubmitting?.()).toBe(true))
-
-    resolveSubmit()
-    await submit
-
-    expect(overrides.isSubmitting?.()).toBe(false)
-    expect(overrides.isSubmitSuccessful?.()).toBe(true)
-  })
-
-  it('scoped state overrides fall back when the group field has not been created', () => {
-    const form = new InternalFormApi({
-      defaultValues: { guestDetails: { name: 'Tony' } },
-    })
-    const group = new InternalFormGroupApi({
-      form,
-      name: 'guestDetails',
-    })
-    const overrides = group._getScopedFormStateOverrides()
-
-    expect(overrides.isTouched?.()).toBe(false)
-    expect(overrides.isDirty?.()).toBe(false)
-    expect(overrides.isPristine?.()).toBe(true)
-    expect(overrides.isValid?.()).toBe(true)
-    expect(overrides.isInvalid?.()).toBe(false)
-    expect(overrides.canSubmit?.()).toBe(true)
-    expect(overrides.isValidating?.()).toBe(false)
-  })
-
-  it('scopes isDefaultValue overrides to the group subtree', () => {
+  it('scopes default-value error visibility to the containing group', () => {
     const form = new InternalFormApi({
       defaultValues: {
         guestDetails: { name: '' },
         billingDetails: { name: '' },
       },
+      errorVisibility: ({ state }) => !state.isDefaultValue,
     })
-    const guestField = form._getOrCreateFieldApi({ name: 'guestDetails.name' })
+    const guestField = form._getOrCreateFieldApi({
+      name: 'guestDetails.name',
+      validators: [{ triggers: ['blur'], run: () => 'Name is required' }],
+    })
     const billingField = form._getOrCreateFieldApi({
       name: 'billingDetails.name',
     })
@@ -886,15 +828,23 @@ describe('FormGroupApi', () => {
       form,
       name: 'guestDetails',
     })
-    const overrides = group._getScopedFormStateOverrides()
+    guestField.handleBlur()
 
-    expect(overrides.isDefaultValue?.()).toBe(true)
+    expect(group.state.isInvalid).toBe(true)
+    expect(guestField.errors).toEqual([])
 
     billingField.handleChange('Alice')
-    expect(overrides.isDefaultValue?.()).toBe(true)
+
+    expect(form.state.isDefaultValue).toBe(false)
+    expect(guestField.errors).toEqual([])
 
     guestField.handleChange('Tony')
-    expect(overrides.isDefaultValue?.()).toBe(false)
+
+    expect(guestField.errors).toEqual([{ message: 'Name is required' }])
+
+    guestField.handleChange('')
+
+    expect(guestField.errors).toEqual([])
   })
 
   it('scopes submit-attempt error visibility to the containing group', async () => {
@@ -964,11 +914,14 @@ describe('FormGroupApi', () => {
       validators: [{ triggers: [], run: () => 'Billing error' }],
     })
     new InternalFormGroupApi({ form, name: 'guestDetails' })
-    new InternalFormGroupApi({ form, name: 'billingDetails' })
+    const billingGroup = new InternalFormGroupApi({
+      form,
+      name: 'billingDetails',
+    })
+    billingField._register()
 
     guestField.handleChange('Tony')
-    await billingField._runFieldValidation('submit', { catchErrors: false })
-      ?.pending
+    await billingGroup.handleSubmit()
     clearArray(states)
 
     void guestField.meta
@@ -1320,16 +1273,15 @@ describe('FormGroupApi', () => {
       name: 'guestDetails',
     })
 
-    const validating = nameField._runFieldValidation('submit', {
-      catchErrors: false,
-    })?.pending
+    nameField._register()
+    const validating = group.handleSubmit()
 
     await vi.waitFor(() => expect(group.state.isValidating).toBe(true))
-    expect(group._groupField.meta.isSelfValidating).toBe(false)
-    expect(group._groupField.meta.isValidating).toBe(true)
+    expect(form.state.isValidating).toBe(true)
     resolveValidation()
     await validating
     expect(group.state.isValidating).toBe(false)
+    expect(form.state.isValidating).toBe(false)
   })
 
   it('passes group values to validators and validator predicates', async () => {

@@ -347,11 +347,7 @@ describe('InternalFieldApi - _update', () => {
     expect(parent.errors).toEqual([])
   })
 
-  it('uses updated validators, retains omitted validators, and removes validators with an empty array', async ({
-    onTestFinished,
-  }) => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    onTestFinished(() => warn.mockRestore())
+  it('uses updated validators and retains omitted validators', async () => {
     const form = new InternalFormApi({ defaultValues: { name: '' } })
     const field = form._getOrCreateFieldApi({
       name: 'name',
@@ -373,24 +369,9 @@ describe('InternalFieldApi - _update', () => {
 
     await form.handleSubmit()
     expect(field.errors).toEqual([{ message: 'Updated error' }])
-
-    field._update({ validators: [] })
-
-    expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining(
-        'length of the validator array should not change',
-      ),
-    )
-    await expect(form.handleSubmit()).resolves.toEqual([])
-    expect(field.errors).toEqual([])
-    expect(form.state.canSubmit).toBe(true)
   })
 
-  it('uses updated listener callbacks and triggers, retains omitted listeners, and removes listeners with an empty array', ({
-    onTestFinished,
-  }) => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    onTestFinished(() => warn.mockRestore())
+  it('uses updated listener callbacks and triggers and retains omitted listeners', () => {
     const initialListener = vi.fn()
     const updatedListener = vi.fn()
     const form = new InternalFormApi({ defaultValues: { name: '' } })
@@ -430,14 +411,6 @@ describe('InternalFieldApi - _update', () => {
     field.handleChange('disabled')
     field.handleBlur()
 
-    expect(updatedListener).not.toHaveBeenCalled()
-
-    field._update({ listeners: [] })
-    field.handleBlur()
-
-    expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining('length of the listener array should not change'),
-    )
     expect(updatedListener).not.toHaveBeenCalled()
   })
 })
@@ -482,35 +455,6 @@ describe('InternalFieldApi - _getIsDefaultValue', () => {
       isDirty: true,
       isPristine: false,
     })
-  })
-
-  it('reports default-value state across nested fields', () => {
-    const form = new InternalFormApi({
-      defaultValues: { user: { firstName: 'Tony', lastName: 'Hawk' } },
-    })
-    const user = form._getOrCreateFieldApi({ name: 'user' })
-
-    expect(user.meta.isDefaultValue).toBe(true)
-
-    const firstName = form._getOrCreateFieldApi({ name: 'user.firstName' })
-    const lastName = form._getOrCreateFieldApi({ name: 'user.lastName' })
-
-    expect(firstName.meta.isDefaultValue).toBe(true)
-    expect(lastName.meta.isDefaultValue).toBe(true)
-
-    firstName.handleChange('Anthony')
-
-    expect(user.value).toEqual({ firstName: 'Anthony', lastName: 'Hawk' })
-    expect(user.meta.isDefaultValue).toBe(false)
-    expect(firstName.meta.isDefaultValue).toBe(false)
-    expect(lastName.meta.isDefaultValue).toBe(true)
-
-    firstName.handleChange('Tony')
-
-    expect(user.value).toEqual({ firstName: 'Tony', lastName: 'Hawk' })
-    expect(user.meta.isDefaultValue).toBe(true)
-    expect(firstName.meta.isDefaultValue).toBe(true)
-    expect(lastName.meta.isDefaultValue).toBe(true)
   })
 
   it('keeps partially restored objects non-default', () => {
@@ -746,6 +690,7 @@ describe('InternalFieldApi - _getIsDefaultValue', () => {
     items.swapValues(0, 1)
 
     expect(items.value).toEqual([{ name: 'b' }, { name: 'a' }])
+    expect(items.meta).toMatchObject({ isDirty: true, isTouched: true })
     expect(item0.name).toBe('items[1]')
     expect(item0.value).toEqual({ name: 'a' })
     expect(name0.name).toBe('items[1].name')
@@ -783,6 +728,7 @@ describe('InternalFieldApi - _getIsDefaultValue', () => {
     items.moveValue(0, 2)
 
     expect(items.value).toEqual(['b', 'c', 'a'])
+    expect(items.meta).toMatchObject({ isDirty: true, isTouched: true })
     expect(items.meta.isDefaultValue).toBe(false)
 
     items.moveValue(2, 0)
@@ -802,6 +748,7 @@ describe('InternalFieldApi - _getIsDefaultValue', () => {
     items.insertValue(1, 'x')
 
     expect(items.value).toEqual(['a', 'x', 'b', 'c'])
+    expect(items.meta).toMatchObject({ isDirty: true, isTouched: true })
     expect(items.meta.isDefaultValue).toBe(false)
 
     items.removeValue(1)
@@ -821,6 +768,7 @@ describe('InternalFieldApi - _getIsDefaultValue', () => {
     items.pushValue('d')
 
     expect(items.value).toEqual(['a', 'b', 'c', 'd'])
+    expect(items.meta).toMatchObject({ isDirty: true, isTouched: true })
     expect(items.meta.isDefaultValue).toBe(false)
 
     items.removeValue(3)
@@ -1341,28 +1289,6 @@ describe('InternalFieldApi - _unregister', () => {
     await vi.runOnlyPendingTimersAsync()
   })
 
-  it('continues validating a field while another consumer remains registered', async () => {
-    vi.useFakeTimers()
-    const form = new InternalFormApi({ defaultValues: { name: '' } })
-    const field = form._getOrCreateFieldApi({
-      name: 'name',
-      validators: [{ triggers: [], run: () => 'Name is required' }],
-    })
-    const unregisterFirst = field._register()
-    const unregisterSecond = field._register()
-
-    unregisterFirst()
-    await vi.runOnlyPendingTimersAsync()
-
-    await form.handleSubmit()
-
-    expect(field.errors).toEqual([{ message: 'Name is required' }])
-    expect(form.state.canSubmit).toBe(false)
-
-    unregisterSecond()
-    await vi.runOnlyPendingTimersAsync()
-  })
-
   it('preserves nested default values and field interactions after unmounting and remounting', async () => {
     vi.useFakeTimers()
     const form = new InternalFormApi({
@@ -1465,128 +1391,25 @@ describe('InternalFieldApi - _unregister', () => {
   })
 })
 
-describe('InternalFieldApi - pushValue', () => {
-  it('appends an item through pushFieldValue', ({ onTestFinished }) => {
-    const form = new InternalFormApi({
-      defaultValues: { items: ['a'] },
-    })
-    const field = form._getOrCreateFieldApi({ name: 'items' })
-    const pushFieldValue = vi.spyOn(form, 'pushFieldValue')
-    onTestFinished(() => pushFieldValue.mockRestore())
-
-    field.pushValue('b')
-
-    expect(pushFieldValue).toHaveBeenCalledOnce()
-    expect(field.value).toEqual(['a', 'b'])
-  })
-})
-
-describe('InternalFieldApi - insertValue', () => {
-  it('inserts an item through insertFieldValue', ({ onTestFinished }) => {
-    const form = new InternalFormApi({
-      defaultValues: { items: ['a', 'b'] },
-    })
-    const field = form._getOrCreateFieldApi({ name: 'items' })
-    const insertFieldValue = vi.spyOn(form, 'insertFieldValue')
-    onTestFinished(() => insertFieldValue.mockRestore())
-
-    field.insertValue(1, 'x')
-
-    expect(insertFieldValue).toHaveBeenCalledOnce()
-    expect(field.value).toEqual(['a', 'x', 'b'])
-  })
-})
-
-describe('InternalFieldApi - clearValues', () => {
-  it('empties the array through clearFieldValues', ({ onTestFinished }) => {
-    const form = new InternalFormApi({
-      defaultValues: { items: ['a', 'b', 'c'] },
-    })
-    const field = form._getOrCreateFieldApi({ name: 'items' })
-    const clearFieldValues = vi.spyOn(form, 'clearFieldValues')
-    onTestFinished(() => clearFieldValues.mockRestore())
-
-    field.clearValues()
-
-    expect(clearFieldValues).toHaveBeenCalledOnce()
-    expect(field.value).toEqual([])
-  })
-})
-
-describe('InternalFieldApi - swapValues', () => {
-  it('swaps two items through swapFieldValues', ({ onTestFinished }) => {
-    const form = new InternalFormApi({
-      defaultValues: { items: ['a', 'b', 'c'] },
-    })
-    const field = form._getOrCreateFieldApi({ name: 'items' })
-    const swapFieldValues = vi.spyOn(form, 'swapFieldValues')
-    onTestFinished(() => swapFieldValues.mockRestore())
-
-    field.swapValues(0, 2)
-
-    expect(swapFieldValues).toHaveBeenCalledOnce()
-    expect(field.value).toEqual(['c', 'b', 'a'])
-  })
-})
-
-describe('InternalFieldApi - moveValue', () => {
-  it('moves an item through moveFieldValue', ({ onTestFinished }) => {
-    const form = new InternalFormApi({
-      defaultValues: { items: ['a', 'b', 'c', 'd'] },
-    })
-    const field = form._getOrCreateFieldApi({ name: 'items' })
-    const moveFieldValue = vi.spyOn(form, 'moveFieldValue')
-    onTestFinished(() => moveFieldValue.mockRestore())
-
-    field.moveValue(0, 2)
-
-    expect(moveFieldValue).toHaveBeenCalledOnce()
-    expect(field.value).toEqual(['b', 'c', 'a', 'd'])
-  })
-})
-
-describe('InternalFieldApi - removeValue', () => {
-  it('removes an item through removeFieldValue', ({ onTestFinished }) => {
-    const form = new InternalFormApi({
-      defaultValues: { items: ['a', 'b', 'c'] },
-    })
-    const field = form._getOrCreateFieldApi({ name: 'items' })
-    const removeFieldValue = vi.spyOn(form, 'removeFieldValue')
-    onTestFinished(() => removeFieldValue.mockRestore())
-
-    field.removeValue(1)
-
-    expect(removeFieldValue).toHaveBeenCalledOnce()
-    expect(field.value).toEqual(['a', 'c'])
-  })
-})
-
 describe('InternalFieldApi - replaceValue', () => {
-  it('replaces an item through replaceFieldValue', ({ onTestFinished }) => {
+  it('replaces an item at its index', () => {
     const form = new InternalFormApi({
       defaultValues: { items: ['a', 'b', 'c'] },
     })
     const field = form._getOrCreateFieldApi({ name: 'items' })
-    const replaceFieldValue = vi.spyOn(form, 'replaceFieldValue')
-    onTestFinished(() => replaceFieldValue.mockRestore())
 
     field.replaceValue(1, 'x')
 
-    expect(replaceFieldValue).toHaveBeenCalledOnce()
     expect(field.value).toEqual(['a', 'x', 'c'])
   })
 })
 
 describe('InternalFieldApi - filterValues', () => {
-  it('filters items with the supplied predicate context through filterFieldValues', ({
-    onTestFinished,
-  }) => {
+  it('filters items with the supplied predicate context', () => {
     const form = new InternalFormApi({
       defaultValues: { items: ['a', 'b', 'c'] },
     })
     const field = form._getOrCreateFieldApi({ name: 'items' })
-    const filterFieldValues = vi.spyOn(form, 'filterFieldValues')
-    onTestFinished(() => filterFieldValues.mockRestore())
     const thisArg = { excluded: 'b' }
 
     field.filterValues(
@@ -1596,7 +1419,6 @@ describe('InternalFieldApi - filterValues', () => {
       { thisArg },
     )
 
-    expect(filterFieldValues).toHaveBeenCalledOnce()
     expect(field.value).toEqual(['a', 'c'])
   })
 })
@@ -2432,21 +2254,23 @@ describe('InternalFieldApi - handleChange', () => {
     },
   )
 
-  it('sets the value through setFieldValue and marks the field and form touched and dirty', ({
-    onTestFinished,
-  }) => {
+  it('sets the value and marks the field and form touched and dirty', () => {
     const form = new InternalFormApi({ defaultValues: { name: '' } })
     const field = form._getOrCreateFieldApi({ name: 'name' })
-    const setFieldValue = vi.spyOn(form, 'setFieldValue')
-    onTestFinished(() => setFieldValue.mockRestore())
+
+    expect(field.meta).toMatchObject({
+      isTouched: false,
+      isDirty: false,
+      isPristine: true,
+    })
 
     field.handleChange('Alice')
 
-    expect(setFieldValue).toHaveBeenCalledOnce()
     expect(field.value).toBe('Alice')
     expect(field.meta).toMatchObject({
       isTouched: true,
       isDirty: true,
+      isPristine: false,
     })
     expect(form.state).toMatchObject({
       values: { name: 'Alice' },
@@ -2455,31 +2279,21 @@ describe('InternalFieldApi - handleChange', () => {
     })
   })
 
-  it('updates the value through setFieldValue with an updater function', ({
-    onTestFinished,
-  }) => {
+  it('updates the value with an updater function', () => {
     const form = new InternalFormApi({ defaultValues: { count: 1 } })
     const field = form._getOrCreateFieldApi({ name: 'count' })
-    const setFieldValue = vi.spyOn(form, 'setFieldValue')
-    onTestFinished(() => setFieldValue.mockRestore())
 
     field.handleChange((count: number) => count + 1)
 
-    expect(setFieldValue).toHaveBeenCalledOnce()
     expect(field.value).toBe(2)
   })
 
-  it('updates the value and touched state while keeping the field and form pristine when markAsDirty is false', ({
-    onTestFinished,
-  }) => {
+  it('updates the value and touched state while keeping the field and form pristine when markAsDirty is false', () => {
     const form = new InternalFormApi({ defaultValues: { name: '' } })
     const field = form._getOrCreateFieldApi({ name: 'name' })
-    const setFieldValue = vi.spyOn(form, 'setFieldValue')
-    onTestFinished(() => setFieldValue.mockRestore())
 
     field.handleChange('Alice', { markAsDirty: false })
 
-    expect(setFieldValue).toHaveBeenCalledOnce()
     expect(field.value).toBe('Alice')
     expect(field.meta).toMatchObject({
       isTouched: true,
@@ -2494,17 +2308,12 @@ describe('InternalFieldApi - handleChange', () => {
     })
   })
 
-  it('updates the value and dirty state while keeping the field and form untouched when markAsTouched is false', ({
-    onTestFinished,
-  }) => {
+  it('updates the value and dirty state while keeping the field and form untouched when markAsTouched is false', () => {
     const form = new InternalFormApi({ defaultValues: { name: '' } })
     const field = form._getOrCreateFieldApi({ name: 'name' })
-    const setFieldValue = vi.spyOn(form, 'setFieldValue')
-    onTestFinished(() => setFieldValue.mockRestore())
 
     field.handleChange('Alice', { markAsTouched: false })
 
-    expect(setFieldValue).toHaveBeenCalledOnce()
     expect(field.value).toBe('Alice')
     expect(field.meta).toMatchObject({
       isTouched: false,

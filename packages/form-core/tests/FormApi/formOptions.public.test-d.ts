@@ -281,6 +281,9 @@ describe('formOptions.strictSchema', () => {
           },
         },
       ],
+      onSubmit: ({ validatorOutputs }) => {
+        expectTypeOf(validatorOutputs).toEqualTypeOf<[undefined, undefined]>()
+      },
     })
   })
 

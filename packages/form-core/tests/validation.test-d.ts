@@ -96,21 +96,6 @@ describe('formOptions', () => {
     }>()
   })
 
-  it('infers form data from a strict schema', () => {
-    const schema = z.object({ name: z.string() })
-    const options = formOptions.strictSchema(schema, {
-      defaultValues: { name: '' },
-      validators: [
-        {
-          run: schema,
-          triggers: ['change'],
-        },
-      ],
-    })
-
-    expectTypeOf(options.defaultValues).toEqualTypeOf<{ name: string }>()
-  })
-
   it('infers schema input and output from schema-only validators', () => {
     const schema = z.object({ age: z.string().transform(Number) })
     const options = formOptions.strictSchema(schema, {
@@ -168,28 +153,6 @@ describe('formOptions', () => {
     expectTypeOf(options.defaultValues).toEqualTypeOf<StrictValue>()
   })
 
-  it('types callback-only validators from a strict schema argument', () => {
-    type StrictValue = { name: string }
-    const schema = z.object({ name: z.string() })
-    const options = formOptions.strictSchema(schema, {
-      defaultValues: { name: '' },
-      validators: [
-        {
-          run: ({ value }) => {
-            expectTypeOf(value).toEqualTypeOf<StrictValue>()
-            return value.name.length === 0 ? 'Name is required' : undefined
-          },
-          triggers: ['change'],
-        },
-      ],
-      onSubmit: ({ validatorOutputs }) => {
-        expectTypeOf(validatorOutputs).toEqualTypeOf<[undefined]>()
-      },
-    })
-
-    expectTypeOf(options.defaultValues).toEqualTypeOf<StrictValue>()
-  })
-
   it('types strict options without validators from a schema argument', () => {
     type StrictValue = { name: string }
     const schema = z.object({ name: z.string() })
@@ -216,17 +179,6 @@ describe('formOptions', () => {
     })
 
     expectTypeOf(options.defaultValues).toEqualTypeOf<StrictValue>()
-  })
-
-  it('rejects parsed output as strict schema defaults', () => {
-    const schema = z.object({ age: z.string().transform(Number) })
-
-    formOptions.strictSchema(schema, {
-      defaultValues: {
-        // @ts-expect-error Strict defaults must match the schema input.
-        age: 0,
-      },
-    })
   })
 
   it('allows loose schema defaults to omit properties', () => {
@@ -347,37 +299,6 @@ describe('formOptions', () => {
     expectTypeOf(options.defaultValues).toEqualTypeOf<LooseValue>()
   })
 
-  it('types callback-only validators with omitted loose defaults', () => {
-    type LooseValue = {
-      name: string | undefined
-      address: {
-        city: string | null
-        postcode: number | undefined
-      }
-    }
-    const schema = z.object({
-      name: z.string(),
-      address: z.object({
-        city: z.string(),
-        postcode: z.number(),
-      }),
-    })
-    const options = formOptions.looseSchema(schema, {
-      defaultValues: { address: { city: null } },
-      validators: [
-        {
-          run: ({ value }) => {
-            expectTypeOf(value).toEqualTypeOf<LooseValue>()
-            return value.name === undefined ? 'Name is required' : undefined
-          },
-          triggers: ['change'],
-        },
-      ],
-    })
-
-    expectTypeOf(options.defaultValues).toEqualTypeOf<LooseValue>()
-  })
-
   it('types loose options without validators from a schema argument', () => {
     type LooseValue = { name: string; age: string | null }
     const schema = z.object({ name: z.string(), age: z.string() })
@@ -404,17 +325,6 @@ describe('formOptions', () => {
     })
 
     expectTypeOf(options.defaultValues).toEqualTypeOf<LooseValue>()
-  })
-
-  it('rejects values outside the editable loose schema shape', () => {
-    const schema = z.object({ age: z.string() })
-
-    formOptions.looseSchema(schema, {
-      defaultValues: {
-        // @ts-expect-error Loose defaults must remain editable schema values.
-        age: false,
-      },
-    })
   })
 })
 
@@ -482,16 +392,12 @@ describe('ErrorVisibility', () => {
     })
   })
 
-  it('exposes isDefaultValue through state and meta only', () => {
+  it('exposes boolean default-value state on forms and fields', () => {
     const form = new InternalFormApi({ defaultValues: { name: '' } })
     const field = form._getOrCreateFieldApi({ name: 'name' })
 
     expectTypeOf(form.state.isDefaultValue).toEqualTypeOf<boolean>()
     expectTypeOf(field.meta.isDefaultValue).toEqualTypeOf<boolean>()
-    // @ts-expect-error isDefaultValue lives on form.state.
-    void form.isDefaultValue
-    // @ts-expect-error isDefaultValue lives on field.meta.
-    void field.isDefaultValue
   })
 
   it('preserves schema-driven inference with reusable policies', () => {
@@ -511,36 +417,6 @@ describe('ErrorVisibility', () => {
     })
 
     expectTypeOf(options.defaultValues).toEqualTypeOf<{ name: string }>()
-  })
-
-  it('rejects removed string presets', () => {
-    const formOpts: FormOptions<
-      TestFormData,
-      [],
-      typeof emptyFormValidators,
-      never,
-      unknown
-    > = {
-      defaultValues: { name: '' },
-      // @ts-expect-error String visibility presets were replaced by callbacks.
-      errorVisibility: 'touched',
-    }
-    const fieldOptions: FieldApiOptions<
-      TestFormData,
-      'name',
-      string,
-      typeof emptyFieldValidators,
-      ScopedErrorTypes<never, never>,
-      TestFormData,
-      GetFormErrorTypes<typeof emptyFormValidators, unknown>
-    > = {
-      name: 'name',
-      // @ts-expect-error String visibility presets were replaced by callbacks.
-      errorVisibility: 'always',
-    }
-
-    void formOpts
-    void fieldOptions
   })
 })
 

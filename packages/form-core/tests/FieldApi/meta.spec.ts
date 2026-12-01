@@ -1,55 +1,7 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { InternalFormApi } from '../../src/FormApi/FormApi.lib'
-import { defaultFieldMeta } from '../../src/FieldApi/fieldState.lib'
 
 describe('field - meta', () => {
-  afterEach(() => {
-    vi.useRealTimers()
-  })
-
-  describe('field meta derived properties', () => {
-    it('starts with defaultFieldMeta values', () => {
-      const form = new InternalFormApi({ defaultValues: { x: '' } })
-      const field = form._getOrCreateFieldApi({ name: 'x' })
-      expect(field.meta).toMatchObject(defaultFieldMeta)
-    })
-
-    it('isPristine becomes false after a change', () => {
-      const form = new InternalFormApi({ defaultValues: { x: '' } })
-      const field = form._getOrCreateFieldApi({ name: 'x' })
-      field.handleChange('new')
-      expect(field.meta.isPristine).toBe(false)
-    })
-
-    it('isValid is true and isInvalid is false when there are no errors', () => {
-      const form = new InternalFormApi({ defaultValues: { x: '' } })
-      const field = form._getOrCreateFieldApi({ name: 'x' })
-      expect(field.meta.isValid).toBe(true)
-      expect(field.meta.isInvalid).toBe(false)
-      expect(field.meta.isSelfValid).toBe(true)
-      expect(field.meta.subfields.isEveryValid).toBe(true)
-      expect(field.meta.subfields.isAnyInvalid).toBe(false)
-    })
-
-    it('isDirty is false when self and subfields are pristine', () => {
-      const form = new InternalFormApi({ defaultValues: { x: '' } })
-      const field = form._getOrCreateFieldApi({ name: 'x' })
-      expect(field.meta.isDirty).toBe(false)
-      expect(field.meta.isSelfDirty).toBe(false)
-      expect(field.meta.subfields.isSomeDirty).toBe(false)
-      expect(field.meta.subfields.isEveryPristine).toBe(true)
-      expect(field.meta.isPristine).toBe(true)
-    })
-
-    it('isTouched is false when self and subfields are untouched', () => {
-      const form = new InternalFormApi({ defaultValues: { x: '' } })
-      const field = form._getOrCreateFieldApi({ name: 'x' })
-      expect(field.meta.isTouched).toBe(false)
-      expect(field.meta.isSelfTouched).toBe(false)
-      expect(field.meta.subfields.isSomeTouched).toBe(false)
-    })
-  })
-
   describe('dirty/touched propagation', () => {
     it('marks parent fields as dirty when a child changes', () => {
       const form = new InternalFormApi({ defaultValues: { a: { b: '' } } })
@@ -122,11 +74,8 @@ describe('field - meta', () => {
       const parent = form._getOrCreateFieldApi({ name: 'a.b' })
       const child = form._getOrCreateFieldApi({ name: 'a.b.c' })
       child.handleChange('new')
-      // This needs waitFor? Why? Why is this a race condition?
-      vi.waitFor(() => {
-        expect(parent.meta.isDirty).toBe(true)
-        expect(grandparent.meta.isDirty).toBe(true)
-      })
+      expect(parent.meta.isDirty).toBe(true)
+      expect(grandparent.meta.isDirty).toBe(true)
     })
   })
 
@@ -136,93 +85,25 @@ describe('field - meta', () => {
         defaultValues: { foo: { bar: '' } },
       })
       const field = form._getOrCreateFieldApi({ name: 'foo.bar' })
-      expect(field.meta).toEqual(defaultFieldMeta)
-    })
-
-    it('updates meta via handleChange', () => {
-      const form = new InternalFormApi({
-        defaultValues: { foo: '' },
+      expect(field.meta).toMatchObject({
+        errors: [],
+        isDirty: false,
+        isSelfDirty: false,
+        isPristine: true,
+        isTouched: false,
+        isSelfTouched: false,
+        isValid: true,
+        isInvalid: false,
+        isSelfValid: true,
+        isValidating: false,
+        subfields: {
+          isSomeDirty: false,
+          isEveryPristine: true,
+          isSomeTouched: false,
+          isEveryValid: true,
+          isAnyInvalid: false,
+        },
       })
-      const field = form._getOrCreateFieldApi({ name: 'foo' })
-      expect(field.meta.isDirty).toBe(false)
-      expect(field.meta.isTouched).toBe(false)
-
-      field.handleChange('bar')
-
-      expect(field.meta.isDirty).toBe(true)
-      expect(field.meta.isTouched).toBe(true)
-      expect(field.meta.isPristine).toBe(false)
-    })
-
-    it('computes isPristine from isDirty', () => {
-      const form = new InternalFormApi({
-        defaultValues: { foo: '' },
-      })
-      const field = form._getOrCreateFieldApi({ name: 'foo' })
-
-      expect(field.meta.isPristine).toBe(true)
-      expect(field.meta.isDirty).toBe(false)
-
-      field.handleChange('bar')
-
-      expect(field.meta.isPristine).toBe(false)
-      expect(field.meta.isDirty).toBe(true)
-    })
-
-    it('updates meta for array fields when using pushValue', () => {
-      const form = new InternalFormApi({
-        defaultValues: { arr: ['a'] },
-      })
-      const field = form._getOrCreateFieldApi({ name: 'arr' })
-
-      expect(field.meta.isDirty).toBe(false)
-
-      field.pushValue('b')
-
-      expect(field.meta.isDirty).toBe(true)
-      expect(field.meta.isTouched).toBe(true)
-    })
-
-    it('updates meta for array fields when using insertValue', () => {
-      const form = new InternalFormApi({
-        defaultValues: { arr: ['a', 'b'] },
-      })
-      const field = form._getOrCreateFieldApi({ name: 'arr' })
-
-      expect(field.meta.isDirty).toBe(false)
-
-      field.insertValue(1, 'x')
-
-      expect(field.meta.isDirty).toBe(true)
-      expect(field.meta.isTouched).toBe(true)
-    })
-
-    it('updates meta for array fields when using swapValues', () => {
-      const form = new InternalFormApi({
-        defaultValues: { arr: ['a', 'b'] },
-      })
-      const field = form._getOrCreateFieldApi({ name: 'arr' })
-
-      expect(field.meta.isDirty).toBe(false)
-
-      field.swapValues(0, 1)
-
-      expect(field.meta.isDirty).toBe(true)
-      expect(field.meta.isTouched).toBe(true)
-    })
-
-    it('updates meta for array fields when using moveValue', () => {
-      const form = new InternalFormApi({
-        defaultValues: { arr: ['a', 'b', 'c'] },
-      })
-      const field = form._getOrCreateFieldApi({ name: 'arr' })
-
-      expect(field.meta.isDirty).toBe(false)
-
-      field.moveValue(0, 2)
-
-      expect(field.meta.isDirty).toBe(true)
-      expect(field.meta.isTouched).toBe(true)
     })
   })
 })

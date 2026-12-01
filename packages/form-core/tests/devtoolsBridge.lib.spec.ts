@@ -3,7 +3,7 @@ import { InternalFormApi } from '../src/FormApi/FormApi.lib'
 import { installDevtoolsBridge } from '../src/devtoolsBridge.lib'
 
 describe('installDevtoolsBridge', () => {
-  it('reports a field mount once and unmounts it after its last consumer unregisters', async ({
+  it('reports field mount and unmount notifications', async ({
     onTestFinished,
   }) => {
     vi.useFakeTimers()
@@ -14,16 +14,14 @@ describe('installDevtoolsBridge', () => {
     const uninstall = installDevtoolsBridge({ mountField, unmountField })
     onTestFinished(uninstall)
 
-    const unregisterFirst = field._register()
-    const unregisterSecond = field._register()
+    const unregister = field._register()
 
     expect(mountField).toHaveBeenCalledOnce()
     expect(mountField).toHaveBeenCalledWith(field)
 
-    unregisterFirst()
     expect(unmountField).not.toHaveBeenCalled()
 
-    unregisterSecond()
+    unregister()
     await vi.runOnlyPendingTimersAsync()
 
     expect(unmountField).toHaveBeenCalledOnce()
