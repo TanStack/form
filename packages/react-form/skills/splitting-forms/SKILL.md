@@ -155,7 +155,7 @@ For schema helpers and default-value inference, load `@tanstack/form-core#form-o
 - Use `FieldWithValue<T>` for a value-specific control. `AnyFieldApi` erases its value type too, so it cannot check the control's reads and writes.
 - Let form creation and options helpers infer their library-managed generic arguments. The utility type arguments shown here describe component props; they do not replace inference at those calls.
 
-The [splitting guide](https://github.com/TanStack/form/blob/main/docs/splitting-forms.md), [form type](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/formType.public.ts), and [field value type](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts) establish these contracts for v2.0.0-alpha.3.
+The [splitting guide](https://github.com/TanStack/form/blob/alpha/docs/splitting-forms.md), [form type](https://github.com/TanStack/form/blob/alpha/packages/react-form/src/ReactForm/formType.public.ts), and [field value type](https://github.com/TanStack/form/blob/alpha/packages/form-core/src/types.public.ts) establish these contracts for v2.0.0-alpha.3.
 
 When a section must work across different parent form shapes or field paths, read [field groups](../field-groups/SKILL.md). When sections need independent wizard-step validation and submission, read [form groups](../form-groups/SKILL.md).
 
