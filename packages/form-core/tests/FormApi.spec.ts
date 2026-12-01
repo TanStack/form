@@ -4616,21 +4616,24 @@ describe('form validator field errors', () => {
     },
   )
 
-  it('should not notify subscribers of partially applied errors', async () => {
-    vi.useFakeTimers()
-    const { title, seenErrorCounts, pass } = createForm('sync')
+  it.each(['sync', 'async'] as const)(
+    'should not notify subscribers of partially applied %s errors',
+    async (mode) => {
+      vi.useFakeTimers()
+      const { title, seenErrorCounts, pass } = createForm(mode)
 
-    title.handleChange('a')
-    await vi.runAllTimersAsync()
-    pass()
-    title.handleChange('ab')
-    await vi.runAllTimersAsync()
+      title.handleChange('a')
+      await vi.runAllTimersAsync()
+      pass()
+      title.handleChange('ab')
+      await vi.runAllTimersAsync()
 
-    // Every notified state has either all of the field errors or none
-    expect(
-      seenErrorCounts.every((count) => count === 0 || count === ITEM_COUNT),
-    ).toBe(true)
-    expect(seenErrorCounts).toContain(ITEM_COUNT)
-    expect(seenErrorCounts.at(-1)).toBe(0)
-  })
+      // Every notified state has either all of the field errors or none
+      expect(
+        seenErrorCounts.every((count) => count === 0 || count === ITEM_COUNT),
+      ).toBe(true)
+      expect(seenErrorCounts).toContain(ITEM_COUNT)
+      expect(seenErrorCounts.at(-1)).toBe(0)
+    },
+  )
 })
