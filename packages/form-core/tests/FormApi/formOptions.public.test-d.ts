@@ -260,6 +260,11 @@ describe('formOptions.strictSchema', () => {
             expectTypeOf(formApi.state.values).toEqualTypeOf<SchemaInput>()
             return value.status === 'draft'
           },
+          triggerDebounceMs: ({ value, formApi }) => {
+            expectTypeOf(value).toEqualTypeOf<SchemaInput>()
+            expectTypeOf(formApi.state.values).toEqualTypeOf<SchemaInput>()
+            return value.status === 'draft' ? 0 : 200
+          },
           run: ({ value, formApi, event, createErrorMap, parseIssues }) => {
             expectTypeOf(value).toEqualTypeOf<SchemaInput>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<SchemaInput>()
@@ -630,6 +635,11 @@ describe('formOptions.looseSchema', () => {
             expectTypeOf(value).toEqualTypeOf<Value>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<Value>()
             return value.name === undefined
+          },
+          triggerDebounceMs: ({ value, formApi }) => {
+            expectTypeOf(value).toEqualTypeOf<Value>()
+            expectTypeOf(formApi.state.values).toEqualTypeOf<Value>()
+            return value.name === undefined ? 0 : 200
           },
           run: ({ value, formApi, event, createErrorMap, parseIssues }) => {
             expectTypeOf(value).toEqualTypeOf<Value>()
