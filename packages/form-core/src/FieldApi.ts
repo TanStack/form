@@ -705,6 +705,9 @@ export class FieldApi<
     listeners: Record<ListenerCause, ReturnType<typeof setTimeout> | null>
     formListeners: Record<ListenerCause, ReturnType<typeof setTimeout> | null>
   }
+  private debouncedValidationResolvers: Partial<
+    Record<ValidationCause, (error: ValidationError | undefined) => void>
+  > = {}
 
   /**
    * Initializes a new `FieldApi` instance.
@@ -1508,9 +1511,12 @@ export class FieldApi<
             rawError = await new Promise((rawResolve, rawReject) => {
               if (field.timeoutIds.validations[validateObj.cause]) {
                 clearTimeout(field.timeoutIds.validations[validateObj.cause]!)
-                field.endValidation()
+                field.debouncedValidationResolvers[validateObj.cause]?.(
+                  undefined,
+                )
               }
 
+              field.debouncedValidationResolvers[validateObj.cause] = rawResolve
               field.timeoutIds.validations[validateObj.cause] = setTimeout(
                 async () => {
                   if (controller.signal.aborted) return rawResolve(undefined)

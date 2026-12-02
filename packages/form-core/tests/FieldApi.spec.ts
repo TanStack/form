@@ -1138,6 +1138,52 @@ describe('field api', () => {
     ])
   })
 
+  it('should settle a debounced async validation that a newer one replaced', async () => {
+    vi.useFakeTimers()
+
+    const form = new FormApi({
+      defaultValues: {
+        name: 'test',
+      },
+    })
+
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChangeAsyncDebounceMs: 500,
+        onChangeAsync: async ({ value }) =>
+          value === 'other' ? 'Please enter a different value' : undefined,
+      },
+    })
+
+    field.mount()
+
+    field.setValue('first', { dontValidate: true })
+    let firstSettled = false
+    void Promise.resolve(field.validate('change')).then(() => {
+      firstSettled = true
+    })
+
+    await vi.advanceTimersByTimeAsync(100)
+    field.setValue('other', { dontValidate: true })
+    const second = field.validate('change')
+
+    await vi.advanceTimersByTimeAsync(0)
+    expect(field.getMeta().isValidating).toBe(true)
+
+    await vi.runAllTimersAsync()
+    await second
+
+    expect(field.getMeta().errors).toStrictEqual([
+      'Please enter a different value',
+    ])
+    expect(field.getMeta().isValidating).toBe(false)
+    expect(firstSettled).toBe(true)
+  })
+
   it('should run validation onBlur', () => {
     const form = new FormApi({
       defaultValues: {
