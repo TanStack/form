@@ -4524,3 +4524,113 @@ describe('form transform', () => {
     expect(field.state.meta.errorMap.onChange).toBe('Error')
   })
 })
+
+describe('form validator field errors', () => {
+  const ITEM_COUNT = 50
+
+  const createForm = (mode: 'sync' | 'async') => {
+    let failing = true
+    const validate = () =>
+      failing
+        ? {
+            form: 'Invalid',
+            fields: Object.fromEntries(
+              Array.from({ length: ITEM_COUNT }, (_, i) => [
+                `items[${i}].name`,
+                `Item ${i} is required`,
+              ]),
+            ),
+          }
+        : undefined
+
+    const form = new FormApi({
+      defaultValues: {
+        title: '',
+        items: Array.from({ length: ITEM_COUNT }, () => ({ name: '' })),
+      },
+      validators:
+        mode === 'sync'
+          ? { onChange: validate }
+          : { onChangeAsync: async () => validate() },
+    })
+    form.mount()
+
+    const title = new FieldApi({ form, name: 'title' })
+    title.mount()
+
+    // How many item fields have a form validator error in each notified state
+    const seenErrorCounts: number[] = []
+    form.store.subscribe(() => {
+      seenErrorCounts.push(
+        Array.from(
+          { length: ITEM_COUNT },
+          (_, i) => form.getFieldMeta(`items[${i}].name`)?.errorMap.onChange,
+        ).filter(Boolean).length,
+      )
+    })
+
+    return {
+      form,
+      title,
+      seenErrorCounts,
+      pass: () => {
+        failing = false
+      },
+    }
+  }
+
+  it.each(['sync', 'async'] as const)(
+    'should apply %s errors for many fields at once',
+    async (mode) => {
+      vi.useFakeTimers()
+      const { form, title, pass } = createForm(mode)
+
+      title.handleChange('a')
+      await vi.runAllTimersAsync()
+
+      for (let i = 0; i < ITEM_COUNT; i++) {
+        const meta = form.getFieldMeta(`items[${i}].name`)
+        expect(meta?.errorMap.onChange).toBe(`Item ${i} is required`)
+        expect(meta?.errorSourceMap.onChange).toBe('form')
+        expect(meta?.errors).toEqual([`Item ${i} is required`])
+        expect(meta?.isValid).toBe(false)
+      }
+      expect(title.state.meta.errorMap.onChange).toBeUndefined()
+      expect(title.state.meta.isValid).toBe(true)
+      expect(form.state.errors).toEqual(['Invalid'])
+      expect(form.state.isFieldsValid).toBe(false)
+      expect(form.state.canSubmit).toBe(false)
+
+      pass()
+      title.handleChange('ab')
+      await vi.runAllTimersAsync()
+
+      for (let i = 0; i < ITEM_COUNT; i++) {
+        const meta = form.getFieldMeta(`items[${i}].name`)
+        expect(meta?.errorMap.onChange).toBeUndefined()
+        expect(meta?.errorSourceMap.onChange).toBeUndefined()
+        expect(meta?.errors).toEqual([])
+      }
+      expect(form.state.errors).toEqual([])
+      expect(form.state.canSubmit).toBe(true)
+    },
+  )
+
+  it('should not notify subscribers of partially applied errors', async () => {
+    vi.useFakeTimers()
+    const { title, seenErrorCounts, pass } = createForm('sync')
+
+    title.handleChange('a')
+    await vi.runAllTimersAsync()
+    pass()
+    title.handleChange('ab')
+    await vi.runAllTimersAsync()
+
+    // Every notified state has either all of the field errors or none
+    expect(
+      seenErrorCounts.every((count) => count === 0 || count === ITEM_COUNT),
+    ).toBe(true)
+    expect(seenErrorCounts).toContain(ITEM_COUNT)
+    expect(seenErrorCounts.at(-1)).toBe(0)
+  })
+})
