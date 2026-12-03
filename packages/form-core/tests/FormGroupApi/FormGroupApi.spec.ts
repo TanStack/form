@@ -226,12 +226,12 @@ describe('FormGroupApi', () => {
     expect(initialOnSubmit).not.toHaveBeenCalled()
   })
 
-  it('uses the default invalid-submit callback until it is overridden or disabled', async () => {
+  it('restores the default invalid-submit callback when a local override becomes undefined', async () => {
     const defaultOnSubmitInvalid = vi.fn()
     const overriddenOnSubmitInvalid = vi.fn()
     const form = new InternalFormApi(
       { defaultValues: { guestDetails: { name: 'Tony' } } },
-      { formGroup: { onSubmitInvalid: defaultOnSubmitInvalid } },
+      { formGroups: { onSubmitInvalid: defaultOnSubmitInvalid } },
     )
     const group = new InternalFormGroupApi({
       form,
@@ -270,7 +270,9 @@ describe('FormGroupApi', () => {
 
     expect(group.state.isSubmitSuccessful).toBe(false)
     expect(overriddenOnSubmitInvalid).not.toHaveBeenCalled()
-    expect(defaultOnSubmitInvalid).not.toHaveBeenCalled()
+    expect(defaultOnSubmitInvalid).toHaveBeenCalledWith(
+      expect.objectContaining({ value: { name: 'Tony' }, groupApi: group }),
+    )
   })
 
   it('replaces group errors with the updated validator result', async () => {

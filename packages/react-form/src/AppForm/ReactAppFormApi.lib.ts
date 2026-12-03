@@ -7,7 +7,10 @@ import {
   createFormGroupWithContext,
 } from './Components.lib'
 import { bindFormComponent } from './helpers/helperFactories.lib'
-import type { AnyFormOptions, DefaultOptions } from '@tanstack/form-core'
+import type {
+  AnyFormOptions,
+  TanStackFormDefaultOptions,
+} from '@tanstack/form-core'
 import type {
   ReactComponentTree,
   ReactFormComponents,
@@ -18,7 +21,7 @@ type InternalReactAppFormApiConstructor<
   TFormComponents extends ReactFormComponents,
 > = new (
   options: AnyFormOptions,
-  defaultOptions?: DefaultOptions,
+  defaultOptions?: TanStackFormDefaultOptions,
 ) => InternalReactFormApi & BoundFormComponents<TFormComponents>
 
 export function createInternalReactAppFormApiClass<
@@ -35,7 +38,10 @@ export function createInternalReactAppFormApiClass<
       return InternalReactAppFieldApi
     }
 
-    constructor(options: AnyFormOptions, defaultOptions?: DefaultOptions) {
+    constructor(
+      options: AnyFormOptions,
+      defaultOptions?: TanStackFormDefaultOptions,
+    ) {
       super(options, defaultOptions)
 
       const field = createFieldWithContext(this, 'field')

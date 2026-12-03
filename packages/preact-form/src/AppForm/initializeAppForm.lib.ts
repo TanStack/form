@@ -2,11 +2,7 @@ import { InternalFormApi } from '@tanstack/form-core/internals'
 import { attachPreactAppFormComponents } from './Components.lib'
 import type {
   AnyFormOptions,
-  DefaultFieldOptions,
-  DefaultFormGroupOptions,
-  DefaultFormOptions,
-  DefaultOptions,
-  FormOptions,
+  TanStackFormDefaultOptions,
 } from '@tanstack/form-core'
 import type { InternalPreactFormApi } from '../PreactForm/PreactFormApi.lib'
 import type { FunctionComponent } from 'preact/compat'
@@ -14,26 +10,13 @@ import type { FunctionComponent } from 'preact/compat'
 interface AnyCreateFormHookOptions {
   formComponents: Record<string, FunctionComponent<any>>
   fieldComponents: Record<string, FunctionComponent<any>>
-  defaultFormOptions?: DefaultFormOptions
-  defaultFieldOptions?: DefaultFieldOptions
-  defaultFormGroupOptions?: DefaultFormGroupOptions
+  defaultOptions?: TanStackFormDefaultOptions
 }
 
 export function createAppFormInitializer(
   createOptions: AnyCreateFormHookOptions,
 ): (options: AnyFormOptions) => InternalPreactFormApi {
-  const hasDefaultOptions =
-    createOptions.defaultFormOptions ||
-    createOptions.defaultFieldOptions ||
-    createOptions.defaultFormGroupOptions
-
-  const defaultOptions: DefaultOptions | undefined = hasDefaultOptions
-    ? {
-        form: createOptions.defaultFormOptions,
-        field: createOptions.defaultFieldOptions,
-        formGroup: createOptions.defaultFormGroupOptions,
-      }
-    : undefined
+  const defaultOptions = createOptions.defaultOptions
 
   return (options) => {
     const form = new InternalFormApi(options, defaultOptions)

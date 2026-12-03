@@ -2,11 +2,7 @@ import { InternalFormApi } from '@tanstack/form-core/internals'
 import { attachSvelteAppFormComponents } from './Components.lib'
 import type {
   AnyFormOptions,
-  DefaultFieldOptions,
-  DefaultFormGroupOptions,
-  DefaultFormOptions,
-  DefaultOptions,
-  FormOptions,
+  TanStackFormDefaultOptions,
 } from '@tanstack/form-core'
 import type { InternalSvelteFormApi } from '../createForm.svelte.js'
 import type { Component } from 'svelte'
@@ -14,26 +10,13 @@ import type { Component } from 'svelte'
 interface AnyCreateFormHookOptions {
   formComponents: Record<string, Component<any>>
   fieldComponents: Record<string, Component<any>>
-  defaultFormOptions?: DefaultFormOptions
-  defaultFieldOptions?: DefaultFieldOptions
-  defaultFormGroupOptions?: DefaultFormGroupOptions
+  defaultOptions?: TanStackFormDefaultOptions
 }
 
 export function createAppFormInitializer(
   createOptions: AnyCreateFormHookOptions,
 ): (options: AnyFormOptions) => InternalSvelteFormApi {
-  const hasDefaultOptions =
-    createOptions.defaultFormOptions ||
-    createOptions.defaultFieldOptions ||
-    createOptions.defaultFormGroupOptions
-
-  const defaultOptions: DefaultOptions | undefined = hasDefaultOptions
-    ? {
-        form: createOptions.defaultFormOptions,
-        field: createOptions.defaultFieldOptions,
-        formGroup: createOptions.defaultFormGroupOptions,
-      }
-    : undefined
+  const defaultOptions = createOptions.defaultOptions
 
   return (options) =>
     attachSvelteAppFormComponents(

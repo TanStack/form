@@ -7,7 +7,10 @@ import {
   createFormGroupComponent,
   createSubscribeComponent,
 } from './Components.lib'
-import type { AnyFormOptions, DefaultOptions } from '@tanstack/form-core'
+import type {
+  AnyFormOptions,
+  TanStackFormDefaultOptions,
+} from '@tanstack/form-core'
 import type { ReactTanStackFormComponents } from './Components.public'
 
 const useReactId =
@@ -22,7 +25,10 @@ export class InternalReactFormApi
   Subscribe: ReactTanStackFormComponents<any, any, any>['Subscribe']
   FormGroup: ReactTanStackFormComponents<any, any, any>['FormGroup']
 
-  constructor(options: AnyFormOptions, defaultOptions?: DefaultOptions) {
+  constructor(
+    options: AnyFormOptions,
+    defaultOptions?: TanStackFormDefaultOptions,
+  ) {
     super(options, defaultOptions)
     this.Field = createFieldComponent(
       this,

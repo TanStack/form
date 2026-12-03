@@ -4,8 +4,10 @@ import { createFormHook } from '../../../src'
 const { useAppForm } = createFormHook({
   fieldComponents: {},
   formComponents: {},
-  defaultFormOptions: {
-    errorVisibility: ({ fieldState }) => fieldState.meta.isTouched,
+  defaultOptions: {
+    forms: {
+      errorVisibility: ({ fieldState }) => fieldState.meta.isTouched,
+    },
   },
 })
 
@@ -17,7 +19,7 @@ export function DefaultFormVisibility() {
     defaultValues: { name: '' },
     errorVisibility: () => false,
   })
-  const cleared = useAppForm({
+  const undefinedVisibility = useAppForm({
     defaultValues: { name: '' },
     errorVisibility: undefined,
   })
@@ -55,16 +57,27 @@ export function DefaultFormVisibility() {
           </output>
         )}
       </overridden.Field>
-      <cleared.Field
+      <undefinedVisibility.Field
         name="name"
-        validators={[{ triggers: ['mount'], run: () => 'Cleared error' }]}
+        validators={[
+          { triggers: ['mount', 'change'], run: () => 'Inherited error' },
+        ]}
       >
         {(field) => (
-          <output aria-label="Cleared errors">
-            {field.errors.map((error) => error.message).join(', ') || 'None'}
-          </output>
+          <>
+            <label>
+              Undefined visibility
+              <input
+                value={field.value}
+                onChange={(event) => field.handleChange(event.target.value)}
+              />
+            </label>
+            <output aria-label="Undefined visibility errors">
+              {field.errors.map((error) => error.message).join(', ') || 'None'}
+            </output>
+          </>
         )}
-      </cleared.Field>
+      </undefinedVisibility.Field>
       <button onClick={() => overridden.handleSubmit()}>
         Submit overridden
       </button>

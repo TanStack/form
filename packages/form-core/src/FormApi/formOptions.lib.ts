@@ -84,7 +84,7 @@ export function updateFormOptions<TFormData>(
   batch(() => {
     const resolvedOptions = resolveDefaultOptions(
       options,
-      form._defaultOptions?.form,
+      form._defaultOptions?.forms,
     )
     const oldOptions = form._options
     const didDefaultValuesChange = !evaluate(

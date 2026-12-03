@@ -1,51 +1,114 @@
 import type {
+  ComposableDefault,
   DefaultFieldOptions,
   DefaultFormGroupOptions,
   DefaultFormOptions,
-  DefaultListenersMergeMode,
+  DefaultOptionConfig,
 } from './defaultOptions.public'
+import type { ListenerDefinition } from './pipeline/listeners/ListenerInstance.lib'
+import type { Awaitable } from './types.public'
 
 type AnyDefaultOptions =
   DefaultFormOptions | DefaultFieldOptions | DefaultFormGroupOptions
 
-interface OptionsWithListeners {
-  listeners?: Array<unknown>
+type InvalidSubmitCallback<TContext> = (context: TContext) => Awaitable<void>
+
+interface ComposableOptions {
+  listeners?: Array<ListenerDefinition>
+  // Each form or group supplies its own context; composition only forwards it.
+  onSubmitInvalid?: InvalidSubmitCallback<never>
 }
 
-interface RuntimeDefaultOptions extends OptionsWithListeners {
-  listenersMerge?: DefaultListenersMergeMode
-  [key: string]: unknown
+type ComposableOptionDefaults = {
+  [K in keyof ComposableOptions]: ComposableDefault<ComposableOptions[K]>
 }
 
-/**
- * Resolves usage-site options against reusable defaults without mutating
- * either input.
- */
+function isDefaultConfig<TValue>(
+  option: ComposableDefault<TValue>,
+): option is DefaultOptionConfig<TValue> {
+  return option !== null && typeof option === 'object' && 'value' in option
+}
+
+function unwrapDefault<TValue>(
+  option: ComposableDefault<TValue>,
+): DefaultOptionConfig<TValue> {
+  return isDefaultConfig(option)
+    ? option
+    : { value: option, behaviour: 'replaceDefault' }
+}
+
+function composeListeners<TListener>(
+  {
+    value: defaultValue,
+    behaviour,
+  }: DefaultOptionConfig<Array<TListener> | undefined>,
+  localValue: Array<TListener> | undefined,
+): Array<TListener> | undefined {
+  if (localValue === undefined) return defaultValue
+  if (defaultValue === undefined) return localValue
+  if (behaviour === 'replaceDefault') return localValue
+
+  return behaviour === 'defaultFirst'
+    ? [...defaultValue, ...localValue]
+    : [...localValue, ...defaultValue]
+}
+
+function composeInvalidSubmitCallbacks<TContext>(
+  {
+    value: defaultValue,
+    behaviour,
+  }: DefaultOptionConfig<InvalidSubmitCallback<TContext> | undefined>,
+  localValue: InvalidSubmitCallback<TContext> | undefined,
+): InvalidSubmitCallback<TContext> | undefined {
+  if (localValue === undefined) return defaultValue
+  if (defaultValue === undefined) return localValue
+  if (behaviour === 'replaceDefault') return localValue
+
+  return async (context) => {
+    if (behaviour === 'defaultFirst') {
+      await defaultValue(context)
+      await localValue(context)
+    } else {
+      await defaultValue(context)
+      await localValue(context)
+    }
+  }
+}
+
+/** Resolves local options without mutating either input. */
 export function resolveDefaultOptions<TOptions extends object>(
   options: TOptions,
   defaultOptions?: AnyDefaultOptions,
 ): TOptions {
   if (!defaultOptions) return options
 
-  const { listenersMerge = 'replace', ...optionDefaults } =
-    defaultOptions as RuntimeDefaultOptions
-  const resolvedOptions = { ...optionDefaults, ...options } as TOptions
+  const composableDefaults: ComposableOptionDefaults = defaultOptions
+  const resolvedOptions = { ...options } as TOptions &
+    ComposableOptions &
+    Pick<DefaultFormOptions, 'errorVisibility'>
 
-  if (!Object.hasOwn(options, 'listeners') || listenersMerge === 'replace') {
-    return resolvedOptions
+  if (
+    'errorVisibility' in defaultOptions &&
+    resolvedOptions.errorVisibility === undefined
+  ) {
+    resolvedOptions.errorVisibility = defaultOptions.errorVisibility
   }
 
-  const incomingListeners = (options as OptionsWithListeners).listeners
-  const defaultListeners = optionDefaults.listeners
-
-  if (incomingListeners === undefined || defaultListeners === undefined) {
-    return resolvedOptions
+  if (composableDefaults.listeners !== undefined) {
+    const defaultListeners = unwrapDefault(composableDefaults.listeners)
+    resolvedOptions.listeners = composeListeners(
+      defaultListeners,
+      resolvedOptions.listeners,
+    )
   }
 
-  const resolvedListeners =
-    listenersMerge === 'append'
-      ? [...defaultListeners, ...incomingListeners]
-      : [...incomingListeners, ...defaultListeners]
+  if (composableDefaults.onSubmitInvalid !== undefined) {
+    const defaultCallback = unwrapDefault(composableDefaults.onSubmitInvalid)
+    resolvedOptions.onSubmitInvalid = composeInvalidSubmitCallbacks(
+      defaultCallback,
+      resolvedOptions.onSubmitInvalid,
+    )
+  }
 
-  return { ...resolvedOptions, listeners: resolvedListeners }
+  return resolvedOptions
 }

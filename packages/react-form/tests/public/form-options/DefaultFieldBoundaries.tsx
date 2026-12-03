@@ -4,7 +4,6 @@ import { Subscribe, createFormHook } from '../../../src'
 const { useAppForm } = createFormHook({
   fieldComponents: {},
   formComponents: {},
-  defaultFieldOptions: { errorBoundary: true },
 })
 
 export function DefaultFieldBoundaries() {
@@ -35,14 +34,14 @@ export function DefaultFieldBoundaries() {
 
   return (
     <>
-      <form.Field name="direct">
+      <form.Field name="direct" errorBoundary>
         {(field) => (
           <output aria-label="Direct errors">
             {field.errors.map((error) => error.message).join(', ') || 'None'}
           </output>
         )}
       </form.Field>
-      <form.ArrayField name="directArray">
+      <form.ArrayField name="directArray" errorBoundary>
         {(field) => (
           <Subscribe
             source={field.atom}
@@ -73,7 +72,7 @@ export function DefaultFieldBoundaries() {
       <form.FormGroup name="group">
         {(group) => (
           <>
-            <group.Field name="field">
+            <group.Field name="field" errorBoundary>
               {(field) => (
                 <output aria-label="Group field errors">
                   {field.errors.map((error) => error.message).join(', ') ||
@@ -81,7 +80,7 @@ export function DefaultFieldBoundaries() {
                 </output>
               )}
             </group.Field>
-            <group.ArrayField name="array">
+            <group.ArrayField name="array" errorBoundary>
               {(field) => (
                 <Subscribe
                   source={field.atom}

@@ -90,9 +90,11 @@ export const { useAppForm, appFormOptions, defineAppFieldGroup } =
         replaceProperty: 'form',
       }),
     },
-    defaultFormOptions: {
-      errorVisibility: ({ state, fieldState }) =>
-        fieldState.meta.isBlurred || state.submissionAttempts > 0,
+    defaultOptions: {
+      forms: {
+        errorVisibility: ({ state, fieldState }) =>
+          fieldState.meta.isBlurred || state.submissionAttempts > 0,
+      },
     },
   })
 
@@ -140,7 +142,7 @@ Field component maps may contain namespaces, such as `inputs.TextInput`. Form co
 
 ## Share defaults and typed options
 
-`createFormHook` accepts `defaultFormOptions`, `defaultFieldOptions`, and `defaultFormGroupOptions`. Usage-site options override non-listener defaults, including an explicitly supplied `undefined`. Listener arrays follow `listenersMerge`; do not assume validator arrays concatenate. Keep validator and listener array lengths constant.
+`createFormHook` accepts `defaultOptions` with optional `forms`, `fields`, and `formGroups` scopes. Omitted local properties and explicit `undefined` inherit defaults. Listeners and invalid-submit callbacks accept bare defaults or `{ value, behaviour }` wrappers. Wrapped defaults require `behaviour`: `replaceDefault`, `defaultFirst`, or `localFirst`. Bare defaults use `replaceDefault`. Composed invalid-submit callbacks run sequentially and stop if the first fails. Shared callbacks receive unknown values; local callbacks retain inferred values. Field defaults support visibility and listeners; configure error boundaries locally. Validators remain local. Keep validator and listener array lengths constant.
 
 The example shares an error-visibility policy across application forms: show a field's errors after blur or a submission attempt. Visibility controls exposed errors; hidden errors still block submission.
 

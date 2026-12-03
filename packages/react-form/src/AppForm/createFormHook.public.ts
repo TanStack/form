@@ -14,22 +14,20 @@ import type {
 import type { ReactFormApi } from '../ReactForm/formApiTypes.public'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
 import type {
-  DefaultFieldOptions,
-  DefaultFormGroupOptions,
-  DefaultFormOptions,
   FormOptions,
   FormOptionsApi,
   GetFormErrorTypes,
+  TanStackFormDefaultOptions,
 } from '@tanstack/form-core'
 
 /**
  * Configures the components and reusable defaults returned by
  * `createFormHook`.
  *
- * Default objects are resolved by form core before the corresponding
- * usage-site options. Non-listener properties always take precedence,
- * including when explicitly set to `undefined`. Listener arrays follow the
- * configured `listenersMerge` strategy.
+ * Form core resolves defaults against the corresponding local options.
+ * Omitted local properties and explicit `undefined` inherit their defaults.
+ * Listeners and invalid-submit callbacks can compose using a default wrapper
+ * with `value` and `behaviour`.
  *
  * @example
  * ```tsx
@@ -42,11 +40,16 @@ import type {
  *       TextField,
  *     },
  *   },
- *   defaultFormOptions: {
- *     errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
- *   },
- *   defaultFieldOptions: {
- *     errorBoundary: true,
+ *   defaultOptions: {
+ *     forms: {
+ *       errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
+ *     },
+ *     fields: {
+ *       listeners: {
+ *         value: [auditListener],
+ *         behaviour: 'defaultFirst',
+ *       },
+ *     },
  *   },
  * })
  *
@@ -70,51 +73,16 @@ export interface CreateFormHookOptions<
     >
   fieldComponents: TFieldComponents
   /**
-   * Defaults for every form created by `useAppForm`.
+   * Setup-time defaults for forms, rendered fields and array fields, and form
+   * groups. Field defaults also apply to group subfields rendered through
+   * either the form or group API.
    *
-   * Non-listener options passed to `useAppForm` override these defaults,
-   * including when explicitly set to `undefined`. Listener arrays follow
-   * `listenersMerge`.
-   *
-   * @example
-   * ```tsx
-   * defaultFormOptions: {
-   *   errorVisibility: ({ state }) => state.submissionAttempts > 0,
-   * },
-   * ```
+   * Omitted local properties and explicit `undefined` inherit their defaults.
+   * Listener arrays and invalid-submit callbacks accept
+   * `{ value, behaviour }` defaults to select `replaceDefault`, `defaultFirst`,
+   * or `localFirst`. Bare defaults use `replaceDefault`.
    */
-  defaultFormOptions?: DefaultFormOptions
-  /**
-   * Defaults for every field and array-field component owned by the form.
-   *
-   * Non-listener options passed to the component override these defaults,
-   * including when explicitly set to `undefined`. Listener arrays follow
-   * `listenersMerge`. This includes `group.Field` and `group.ArrayField`.
-   *
-   * @example
-   * ```tsx
-   * defaultFieldOptions: {
-   *   errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
-   * },
-   * ```
-   */
-  defaultFieldOptions?: DefaultFieldOptions
-  /**
-   * Defaults for every `form.FormGroup` component.
-   *
-   * Options passed to the component override these defaults, including when
-   * an option is explicitly `undefined`.
-   *
-   * @example
-   * ```tsx
-   * defaultFormGroupOptions: {
-   *   onSubmitInvalid: ({ groupApi }) => {
-   *     console.error('Invalid group', groupApi.name)
-   *   },
-   * },
-   * ```
-   */
-  defaultFormGroupOptions?: DefaultFormGroupOptions
+  defaultOptions?: TanStackFormDefaultOptions
 }
 
 export type UseAppFormHook<

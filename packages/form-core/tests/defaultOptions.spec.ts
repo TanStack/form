@@ -1,80 +1,60 @@
 import { describe, expect, it } from 'vitest'
 import { resolveDefaultOptions } from '../src/defaultOptions.lib'
-import type {
-  DefaultFormOptions,
-  DefaultListenersMergeMode,
-} from '../src/defaultOptions.public'
+import type { DefaultOptionBehavior } from '../src'
 
 const defaultListener = {
   triggers: ['change'] as Array<'change'>,
-  run: () => undefined,
+  run: () => {},
 }
-const incomingListener = {
-  triggers: ['change'] as Array<'change'>,
-  run: () => undefined,
-}
+const localListener = { triggers: ['change'] as Array<'change'>, run: () => {} }
 
 describe('resolveDefaultOptions', () => {
-  it('applies defaults before incoming options and strips merge metadata', () => {
-    const defaultErrorVisibility = () => true
-    const options = {
-      defaultValues: { name: '' },
-      errorVisibility: undefined,
-    }
-    const defaultOptions: DefaultFormOptions = {
-      errorVisibility: defaultErrorVisibility,
-      onSubmitInvalid: () => undefined,
-      listenersMerge: 'append',
-    }
+  it('retains the original options without defaults', () => {
+    const options = { defaultValues: {} }
+    expect(resolveDefaultOptions(options)).toBe(options)
+  })
 
-    const resolved = resolveDefaultOptions(options, defaultOptions)
-
-    expect(resolved).toMatchObject({
-      defaultValues: { name: '' },
-      errorVisibility: undefined,
-      onSubmitInvalid: defaultOptions.onSubmitInvalid,
+  it('unwraps defaults and inherits when the local value is undefined', () => {
+    const onSubmitInvalid = () => {}
+    const errorVisibility = () => true
+    const resolved = resolveDefaultOptions(
+      { defaultValues: {}, errorVisibility: undefined },
+      {
+        errorVisibility,
+        onSubmitInvalid: {
+          value: onSubmitInvalid,
+          behaviour: 'replaceDefault',
+        },
+      },
+    )
+    expect(resolved).toEqual({
+      defaultValues: {},
+      errorVisibility,
+      onSubmitInvalid,
     })
-    expect(resolved).not.toHaveProperty('listenersMerge')
   })
 
   it.each<{
-    mode: DefaultListenersMergeMode
-    expected: Array<typeof defaultListener | typeof incomingListener>
+    behaviour: DefaultOptionBehavior
+    expected: Array<typeof defaultListener>
   }>([
-    { mode: 'replace', expected: [incomingListener] },
-    { mode: 'append', expected: [defaultListener, incomingListener] },
-    { mode: 'prepend', expected: [incomingListener, defaultListener] },
-  ])('resolves listeners using $mode', ({ mode, expected }) => {
-    const defaultListeners = [defaultListener]
-    const incomingListeners = [incomingListener]
-
-    const resolved = resolveDefaultOptions(
-      { defaultValues: {}, listeners: incomingListeners },
-      {
-        listeners: defaultListeners,
-        listenersMerge: mode,
-      },
-    )
-
-    expect(resolved.listeners).toEqual(expected)
-    expect(defaultListeners).toEqual([defaultListener])
-    expect(incomingListeners).toEqual([incomingListener])
-  })
-
-  it('uses defaults for omitted properties and respects explicit undefined', () => {
-    const defaults = {
-      listeners: [defaultListener],
-      listenersMerge: 'append' as const,
-    }
-    const inherited = resolveDefaultOptions({ defaultValues: {} }, defaults)
-    const suppressed = resolveDefaultOptions(
-      { defaultValues: {}, listeners: undefined },
-      defaults,
-    )
-
-    expect(
-      (inherited as typeof inherited & { listeners: Array<unknown> }).listeners,
-    ).toEqual([defaultListener])
-    expect(suppressed.listeners).toBeUndefined()
-  })
+    { behaviour: 'replaceDefault', expected: [localListener] },
+    { behaviour: 'defaultFirst', expected: [defaultListener, localListener] },
+    { behaviour: 'localFirst', expected: [localListener, defaultListener] },
+  ])(
+    'resolves listener arrays using $behaviour without mutation',
+    ({ behaviour, expected }) => {
+      const defaultListeners = [defaultListener]
+      const localListeners = [localListener]
+      Object.freeze(defaultListeners)
+      Object.freeze(localListeners)
+      const resolved = resolveDefaultOptions(
+        { defaultValues: {}, listeners: localListeners },
+        { listeners: { value: defaultListeners, behaviour } },
+      )
+      expect(resolved.listeners).toEqual(expected)
+      expect(defaultListeners).toEqual([defaultListener])
+      expect(localListeners).toEqual([localListener])
+    },
+  )
 })

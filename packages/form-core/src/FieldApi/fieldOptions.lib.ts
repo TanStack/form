@@ -137,7 +137,7 @@ export function updateFieldOptions(
     const isInitializing =
       scope !== 'internal' && !field._fieldOptionsInitialized
     const defaultOptions =
-      scope === 'field' ? field.form._defaultOptions?.field : undefined
+      scope === 'field' ? field.form._defaultOptions?.fields : undefined
     const resolvedOptions = resolveDefaultOptions(options, defaultOptions)
 
     field._errorVisibility = resolvedOptions.errorVisibility

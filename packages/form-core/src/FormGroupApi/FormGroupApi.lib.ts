@@ -143,7 +143,7 @@ export class InternalFormGroupApi<
     this.form = options.form as never
     const resolvedOptions = resolveDefaultOptions(
       options,
-      this.form._defaultOptions?.formGroup,
+      this.form._defaultOptions?.formGroups,
     )
 
     this._options = resolvedOptions
@@ -195,7 +195,7 @@ export class InternalFormGroupApi<
       const previousOptions = this._options
       this._options = resolveDefaultOptions(
         options,
-        this.form._defaultOptions?.formGroup,
+        this.form._defaultOptions?.formGroups,
       )
       this._updateInstances(previousOptions)
     })
