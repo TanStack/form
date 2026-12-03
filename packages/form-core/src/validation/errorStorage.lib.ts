@@ -223,8 +223,10 @@ function setSourceErrors(
 ): boolean {
   const errorMap = target._errorStore.atom.get()
   const previous = errorMap?.get(source)
-  if (errors && previous && compareDeep(previous, errors)) {
-    return false
+  if (errors) {
+    if (previous && compareDeep(previous, errors)) {
+      return false
+    }
   } else if (!previous) {
     return false
   }
