@@ -892,6 +892,75 @@ describe('field api', () => {
     storeunsub()
   })
 
+  it('should keep isValidating true until all debounced async validations complete', async () => {
+    vi.useFakeTimers()
+
+    let resolveFirst!: (err?: string) => void
+    let resolveSecond!: (err?: string) => void
+    let callCount = 0
+
+    const form = new FormApi({
+      defaultValues: {
+        name: '',
+      },
+    })
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChangeAsyncDebounceMs: 100,
+        onChangeAsync: () => {
+          callCount++
+          if (callCount === 1) {
+            return new Promise<string | undefined>((resolve) => {
+              resolveFirst = resolve
+            })
+          }
+          return new Promise<string | undefined>((resolve) => {
+            resolveSecond = resolve
+          })
+        },
+      },
+    })
+    const unsub = field.mount()
+
+    // First change: debounce timer fires at 100ms, starting first async validation
+    field.setValue('a')
+    await Promise.resolve()
+    expect(field.getMeta().isValidating).toBe(true)
+    await vi.advanceTimersByTimeAsync(100)
+    expect(callCount).toBe(1)
+    expect(field.getMeta().isValidating).toBe(true)
+
+    // Second change while first async validation is still in-flight
+    field.setValue('ab')
+    await Promise.resolve()
+    expect(field.getMeta().isValidating).toBe(true)
+
+    // First async validation resolves while second is still pending
+    resolveFirst(undefined)
+    await vi.advanceTimersByTimeAsync(0)
+
+    // Second validation hasn't finished yet, so isValidating must still be true
+    expect(field.getMeta().isValidating).toBe(true)
+
+    // Advance past second debounce and resolve second async validation
+    await vi.advanceTimersByTimeAsync(100)
+    expect(callCount).toBe(2)
+    expect(field.getMeta().isValidating).toBe(true)
+
+    resolveSecond('Invalid')
+    await vi.advanceTimersByTimeAsync(0)
+
+    expect(field.getMeta().isValidating).toBe(false)
+    expect(field.getMeta().errors).toEqual(['Invalid'])
+
+    unsub()
+    vi.useRealTimers()
+  })
+
   it('should run async validation onChange', async () => {
     vi.useFakeTimers()
 
