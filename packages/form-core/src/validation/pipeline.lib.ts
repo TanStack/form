@@ -10,6 +10,7 @@ import {
   isServerValidateContext,
   parseFieldIssues,
   runMaybeDebouncedValidator,
+  shouldIncludeFieldIssuesInFormErrors,
   shouldRunValidator,
 } from './execution.lib'
 import type { AnyInternalValidatorInstance } from '../ValidatorInstance.lib'
@@ -46,7 +47,10 @@ interface ValidatorPipelineArgs<in out TResult extends ValidateResult> {
   context: InputContext
   pipeline: ReadonlyArray<AnyInternalValidatorInstance>
   hasFailedBefore: boolean
-  getContext: (inputContext: ValidateContext) => AnyValidatorContext
+  getContext: (
+    inputContext: ValidateContext,
+    validator: AnyInternalValidatorInstance['definition'],
+  ) => AnyValidatorContext
   scope: 'field' | 'form'
   validatorInstancesToRun?: ReadonlySet<AnyInternalValidatorInstance> | null
   onResult?: (result: PipelineResult<TResult>) => void
@@ -197,7 +201,11 @@ export async function runValidatorPipeline<TResult extends ValidateResult>({
       validatorInstance,
       context,
       onExecute: (ctx) => {
-        return executeValidator<TResult>(validator, getContext(ctx), scope)
+        return executeValidator<TResult>(
+          validator,
+          getContext(ctx, validator),
+          scope,
+        )
       },
     }).then<
       PendingPipelineResult<
@@ -252,7 +260,7 @@ export function runFormValidatorPipeline({
     context,
     onResult,
     hasFailedBefore,
-    getContext: (ctx) => {
+    getContext: (ctx, validator) => {
       if (isServerValidateContext(ctx)) {
         throw new Error('Server validation cannot run through client pipeline')
       }
@@ -266,7 +274,12 @@ export function runFormValidatorPipeline({
         parseIssues: (
           issues: Parameters<typeof parseStandardSchemaIssues>[0],
         ) =>
-          parseStandardSchemaIssues(issues, ctx.formApi.state.values, 'form'),
+          parseStandardSchemaIssues(
+            issues,
+            ctx.formApi.state.values,
+            'form',
+            shouldIncludeFieldIssuesInFormErrors(validator),
+          ),
       }
 
       if (!isFieldValidateContext(ctx)) {

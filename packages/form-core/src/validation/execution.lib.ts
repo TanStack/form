@@ -65,6 +65,15 @@ type AnyPipelineValidator =
   | FormGroupValidator<any>
   | FieldValidator<any, any, any>
   | Validator<any, any, any, any>
+
+export function shouldIncludeFieldIssuesInFormErrors(
+  validator: AnyPipelineValidator,
+): boolean {
+  return !(
+    'includeFieldIssuesInFormErrors' in validator &&
+    validator.includeFieldIssuesInFormErrors === false
+  )
+}
 export type AnyValidatorContext =
   | FormValidatorContext<any>
   | ServerFormValidatorContext<any>
@@ -252,7 +261,12 @@ export async function executeValidator<TResult extends ValidateResult>(
   scope: 'field' | 'form',
 ): Promise<ValidatorExecutionResult<TResult>> {
   if (isStandardSchema(validator.run)) {
-    return parseStandardSchema(validator.run, context.value, scope) as never
+    return parseStandardSchema(
+      validator.run,
+      context.value,
+      scope,
+      shouldIncludeFieldIssuesInFormErrors(validator),
+    ) as never
   }
 
   return {

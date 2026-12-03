@@ -77,6 +77,7 @@ export function parseStandardSchema<TOutput>(
   schema: StandardSchemaV1<any, TOutput>,
   value: any,
   scope: 'form' | 'field',
+  includeFieldIssuesInFormErrors = true,
 ): Promise<{
   result: FormValidateResult<any>
   schemaResult: TOutput | null
@@ -95,6 +96,7 @@ export function parseStandardSchema<TOutput>(
       result.issues,
       value,
       scope,
+      includeFieldIssuesInFormErrors,
     )
 
     return {
@@ -109,6 +111,7 @@ export function parseStandardSchemaIssues<TValue>(
   issues: ReadonlyArray<StandardSchemaV1Issue>,
   value: TValue,
   scope: 'form',
+  includeFieldIssuesInFormErrors?: boolean,
 ): ParsedStandardSchemaIssues<TValue>
 export function parseStandardSchemaIssues(
   issues: ReadonlyArray<StandardSchemaV1Issue>,
@@ -119,18 +122,22 @@ export function parseStandardSchemaIssues<TValue>(
   issues: ReadonlyArray<StandardSchemaV1Issue>,
   value: TValue,
   scope: 'form' | 'field',
+  includeFieldIssuesInFormErrors?: boolean,
 ): ParsedStandardSchemaIssues<TValue> | Array<StandardSchemaV1Issue>
 export function parseStandardSchemaIssues<TValue>(
   issues: ReadonlyArray<StandardSchemaV1Issue>,
   value: TValue,
   scope: 'form' | 'field',
+  includeFieldIssuesInFormErrors = true,
 ): ParsedStandardSchemaIssues<TValue> | Array<StandardSchemaV1Issue> {
   if (scope === 'field') {
     return issues.slice()
   }
 
   return {
-    form: issues.slice(),
+    form: includeFieldIssuesInFormErrors
+      ? issues.slice()
+      : issues.filter((issue) => getPathFromIssue(issue, value) === ''),
     fields: prefixSchemaToErrors(
       issues,
       value,

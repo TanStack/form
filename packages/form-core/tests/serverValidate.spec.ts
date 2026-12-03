@@ -297,6 +297,36 @@ describe('server validation', () => {
     })
   })
 
+  it('keeps field schema issues out of server form errors when configured', async () => {
+    const rootIssue = { message: 'Invalid form' }
+    const fieldIssue = { message: 'Name is required', path: ['name'] }
+    const schema = {
+      '~standard': {
+        version: 1 as const,
+        vendor: 'test',
+        validate: () => ({ issues: [rootIssue, fieldIssue] }),
+      },
+    }
+    const options = formOptions({
+      defaultValues: { name: '' },
+      validators: [
+        {
+          run: schema,
+          triggers: ['server'],
+          includeFieldIssuesInFormErrors: false,
+        },
+      ],
+    })
+
+    const { serverState } = expectServerValidateFailure(
+      await validateServerValues(options, { name: '' }),
+    )
+    expect(serverState.validationResults[0]?.result).toEqual({
+      form: [rootIssue],
+      fields: { name: [fieldIssue] },
+    })
+  })
+
   it('hydrates posted values and server errors into form state', async () => {
     const options = formOptions({
       defaultValues: { name: '', age: 0 },

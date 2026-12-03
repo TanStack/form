@@ -196,6 +196,27 @@ describe('standard schema validation', () => {
       })
     })
 
+    it('keeps only pathless issues at form level when configured', async () => {
+      const issues = [
+        { message: 'Invalid form' },
+        { message: 'Empty path', path: [] },
+        { message: 'Empty segment', path: [''] },
+        { message: 'Name is required', path: ['user', 'name'] },
+      ] satisfies Array<StandardSchemaV1Issue>
+      const schema = getSchema(() => Promise.resolve({ issues }))
+
+      await expect(
+        parseStandardSchema(schema, { user: { name: '' } }, 'form', false),
+      ).resolves.toEqual({
+        result: {
+          form: issues.slice(0, 3),
+          fields: { 'user.name': [issues[3]] },
+        },
+        schemaResult: null,
+        hasSchemaResult: false,
+      })
+    })
+
     it('calls validate with the provided value', async () => {
       const validate = vi.fn((value: unknown) => ({ value }))
       const schema = getSchema(validate)
