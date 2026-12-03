@@ -1,3 +1,6 @@
+> [!WARNING] Outdated guide
+> This guide is being reworked for TanStack Form v2. Some examples and API details may be outdated.
+
 As a form grows, keeping every field in one component can make the code harder
 to navigate and maintain. You can move related fields into smaller components
 while keeping one form instance, but each new component boundary needs a type

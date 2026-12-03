@@ -3,6 +3,9 @@ id: debugging
 title: Debugging Vue Usage
 ---
 
+> [!WARNING] Outdated guide
+> This guide is being reworked for TanStack Form v2. Some examples and API details may be outdated.
+
 This page covers common Vue and TypeScript problems when using TanStack Form.
 
 ## An input initially renders `undefined`

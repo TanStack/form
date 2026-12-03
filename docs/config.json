@@ -34,74 +34,12 @@
           "to": "typescript"
         }
       ],
-      "frameworks": [
-        {
-          "label": "react",
-          "children": [
-            {
-              "label": "Quick Start",
-              "to": "framework/react/quick-start"
-            }
-          ]
-        },
-        {
-          "label": "preact",
-          "children": [
-            {
-              "label": "Quick Start",
-              "to": "framework/preact/quick-start"
-            }
-          ]
-        },
-        {
-          "label": "vue",
-          "children": [
-            {
-              "label": "Quick Start",
-              "to": "framework/vue/quick-start"
-            }
-          ]
-        },
-        {
-          "label": "angular",
-          "children": [
-            {
-              "label": "Quick Start",
-              "to": "framework/angular/quick-start"
-            }
-          ]
-        },
-        {
-          "label": "solid",
-          "children": [
-            {
-              "label": "Quick Start",
-              "to": "framework/solid/quick-start"
-            }
-          ]
-        },
-        {
-          "label": "lit",
-          "children": [
-            {
-              "label": "Quick Start",
-              "to": "framework/lit/quick-start"
-            }
-          ]
-        },
-        {
-          "label": "svelte",
-          "children": [
-            {
-              "label": "Quick Start",
-              "to": "framework/svelte/quick-start"
-            }
-          ]
-        }
-      ]
+      "frameworks": []
     },
     {
-      "label": "Guides",
+      "label": "Outdated guides",
+      "collapsible": true,
+      "defaultCollapsed": true,
       "children": [
         {
           "label": "Splitting Forms",
@@ -116,6 +54,10 @@
         {
           "label": "react",
           "children": [
+            {
+              "label": "Quick Start",
+              "to": "framework/react/quick-start"
+            },
             {
               "label": "Form Validation",
               "to": "framework/react/guides/validation"
@@ -150,6 +92,10 @@
           "label": "preact",
           "children": [
             {
+              "label": "Quick Start",
+              "to": "framework/preact/quick-start"
+            },
+            {
               "label": "Form Validation",
               "to": "framework/preact/guides/validation"
             },
@@ -171,6 +117,10 @@
           "label": "vue",
           "children": [
             {
+              "label": "Quick Start",
+              "to": "framework/vue/quick-start"
+            },
+            {
               "label": "Form Validation",
               "to": "framework/vue/guides/validation"
             },
@@ -189,8 +139,37 @@
           ]
         },
         {
+          "label": "angular",
+          "children": [
+            {
+              "label": "Quick Start",
+              "to": "framework/angular/quick-start"
+            },
+            {
+              "label": "Form Validation",
+              "to": "framework/angular/guides/validation"
+            },
+            {
+              "label": "Async Initial Values",
+              "to": "framework/angular/guides/async-initial-values"
+            },
+            {
+              "label": "UI Libraries",
+              "to": "framework/angular/guides/ui-libraries"
+            },
+            {
+              "label": "Debugging",
+              "to": "framework/angular/guides/debugging"
+            }
+          ]
+        },
+        {
           "label": "solid",
           "children": [
+            {
+              "label": "Quick Start",
+              "to": "framework/solid/quick-start"
+            },
             {
               "label": "Form Validation",
               "to": "framework/solid/guides/validation"
@@ -213,6 +192,10 @@
           "label": "lit",
           "children": [
             {
+              "label": "Quick Start",
+              "to": "framework/lit/quick-start"
+            },
+            {
               "label": "Form Validation",
               "to": "framework/lit/guides/validation"
             },
@@ -233,6 +216,10 @@
         {
           "label": "svelte",
           "children": [
+            {
+              "label": "Quick Start",
+              "to": "framework/svelte/quick-start"
+            },
             {
               "label": "Form Validation",
               "to": "framework/svelte/guides/validation"
@@ -449,7 +436,6 @@
         }
       ]
     },
-
     {
       "label": "Form Composition API Reference",
       "collapsible": true,

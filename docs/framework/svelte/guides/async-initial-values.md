@@ -3,6 +3,9 @@ id: async-initial-values
 title: Async Initial Values
 ---
 
+> [!WARNING] Outdated guide
+> This guide is being reworked for TanStack Form v2. Some examples and API details may be outdated.
+
 Forms often edit data loaded from an API. A server-state library such as
 TanStack Query should own fetching, caching, loading, and retries; TanStack Form
 should own the editable copy.

@@ -3,6 +3,9 @@ id: devtools
 title: Devtools
 ---
 
+> [!WARNING] Outdated guide
+> This guide is being reworked for TanStack Form v2. Some examples and API details may be outdated.
+
 TanStack Form integrates with the TanStack Devtools shell through a form plugin.
 
 ## Install

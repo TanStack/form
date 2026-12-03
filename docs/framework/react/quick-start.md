@@ -3,6 +3,9 @@ id: quick-start
 title: Quick Start
 ---
 
+> [!WARNING] Outdated guide
+> This guide is being reworked for TanStack Form v2. Some examples and API details may be outdated.
+
 TanStack Form is a headless, type-safe form library. It owns form state and
 validation while leaving markup, styling, and component choice to you.
 

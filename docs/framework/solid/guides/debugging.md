@@ -3,6 +3,9 @@ id: debugging
 title: Debugging Solid Usage
 ---
 
+> [!WARNING] Outdated guide
+> This guide is being reworked for TanStack Form v2. Some examples and API details may be outdated.
+
 This page covers common Solid and TypeScript problems when using TanStack Form.
 
 ## An input does not start with the expected value
