@@ -1,5 +1,4 @@
-import { batch, createAtom } from '@tanstack/store'
-import { evaluate } from '../utils.lib'
+import { batch, compareDeep, createAtom } from '@tanstack/store'
 import type { ValidatorEvents } from '../pipeline/events.public'
 import type { ValidatorInstance } from '../pipeline/validation/ValidatorInstance.lib'
 import type { ValidationIssue } from './results/results.public'
@@ -224,7 +223,11 @@ function setSourceErrors(
 ): boolean {
   const errorMap = target._errorStore.atom.get()
   const previous = errorMap?.get(source)
-  if (errors ? previous && evaluate(previous, errors) : !previous) {
+  if (errors) {
+    if (previous && compareDeep(previous, errors)) {
+      return false
+    }
+  } else if (!previous) {
     return false
   }
 

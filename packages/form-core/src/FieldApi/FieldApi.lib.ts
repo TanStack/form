@@ -1,4 +1,4 @@
-import { batch, createAtom } from '@tanstack/store'
+import { batch, compareDeep, createAtom } from '@tanstack/store'
 import { devtools } from '../devtoolsBridge.lib'
 import {
   ValidationErrorStore,
@@ -7,7 +7,7 @@ import {
   validationSourceScopes,
 } from '../validation/errorStorage.lib'
 import { ValidationRunTracker } from '../pipeline/runTracker.lib'
-import { callUpdater, evaluate, getBy } from '../utils.lib'
+import { callUpdater, getBy } from '../utils.lib'
 import { resolveDefaultOptions } from '../defaultOptions.lib'
 import { startFieldValidation } from '../pipeline/validation/ownerValidation.lib'
 import { parseValidationResult } from '../validation/results/errors.lib'
@@ -308,7 +308,7 @@ export class InternalFieldApi<
     const cached = this._getCachedIsDefaultValue(value, defaultValue)
     if (cached !== undefined) return cached
 
-    const isDefaultValue = evaluate(defaultValue, value)
+    const isDefaultValue = compareDeep(defaultValue, value)
     return this._setDefaultValueCache(value, defaultValue, isDefaultValue)
   }
 
