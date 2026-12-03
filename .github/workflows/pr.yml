@@ -70,4 +70,4 @@ jobs:
       - name: Setup Vite+
         uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
       - name: Changeset Preview
-        uses: TanStack/config/.github/changeset-preview@e3cc8e6ec57318842dd54ffba909c99357530f67 # main
+        uses: TanStack/config/.github/changeset-preview@e3cc8e6ec57318842dd54ffba909c99357530f67 # v1.0.0
