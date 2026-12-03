@@ -4,25 +4,16 @@ title: DefaultFormGroupOptions
 ---
 
 ```ts
-type DefaultFormGroupOptions = Pick<FormGroupOptions<unknown, string, unknown, FormGroupValidators<unknown>, ScopedErrorTypes>, "onSubmitInvalid">;
+type DefaultFormGroupOptions = ComposeOptions<Pick<FormGroupOptions<unknown, string, unknown, FormGroupValidators<unknown>, ScopedErrorTypes>, "onSubmitInvalid">, "onSubmitInvalid">;
 ```
 
-Defined in: [defaultOptions.public.ts:113](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L113)
+Defined in: [defaultOptions.public.ts:129](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L129)
 
-Reusable form-group behavior that does not participate in group value
-inference.
+Define reusable form group options.
 
-Only `onSubmitInvalid` can be shared this way. Its callback receives
-`unknown` form and group values, so value-dependent behavior should remain
-in the usage-site form-group options. A usage-site `onSubmitInvalid`
-property overrides the default even when explicitly set to `undefined`.
+Only `onSubmitInvalid` is supported. A local function replaces a bare default
+function. Use a [DefaultOptionConfig](../interfaces/DefaultOptionConfig.md) wrapper to call both functions
+in the selected order.
 
-## Example
-
-```ts
-const formGroupDefaults: DefaultFormGroupOptions = {
-  onSubmitInvalid: ({ groupApi }) => {
-    console.error('Invalid group', groupApi.name)
-  },
-}
-```
+Form and group values passed to these functions are typed as `unknown`.
+Put behavior that needs specific value types in the local form-group options.

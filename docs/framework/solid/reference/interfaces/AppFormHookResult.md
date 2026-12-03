@@ -3,7 +3,7 @@ id: AppFormHookResult
 title: AppFormHookResult
 ---
 
-Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:118](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L118)
+Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:85](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L85)
 
 ## Type Parameters
 
@@ -19,7 +19,7 @@ Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:118](
 appFormOptions: FormOptionsApi<TComponents>;
 ```
 
-Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:121](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L121)
+Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:88](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L88)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:121](
 defineAppFieldGroup: DefineFieldGroupFn<TComponents["fieldComponents"]>;
 ```
 
-Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:122](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L122)
+Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:89](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L89)
 
 ***
 
@@ -39,7 +39,7 @@ Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:122](
 useAppForm: UseAppFormHook<TComponents>;
 ```
 
-Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:123](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L123)
+Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:90](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L90)
 
 ***
 
@@ -49,7 +49,7 @@ Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:123](
 useFormContext: () => SolidAppFormApi<any, any, TComponents>;
 ```
 
-Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:124](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L124)
+Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:91](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L91)
 
 #### Returns
 

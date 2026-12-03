@@ -7,7 +7,7 @@ title: FormOptionsLooseSchemaFn
 type FormOptionsLooseSchemaFn<TPayload> = <TSchema, TFormData, TValidatorConfig, TValidators, TSubmitReturn>(schema, options) => InferredFormOptions<InferUnion<TFormData, StandardSchemaInput<TSchema>>, TValidators, TSubmitReturn, TPayload>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:324](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L324)
+Defined in: [FormApi/formOptions.public.ts:330](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L330)
 
 Function type for creating form options from a Standard Schema with defaults
 that may omit properties or contain `null` or `undefined`.

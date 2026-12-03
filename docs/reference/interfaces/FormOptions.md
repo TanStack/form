@@ -173,7 +173,7 @@ formOptions({
 optional onSubmit?: FormOptionsOnSubmitFn<TFormData, TryGetValidatorOutputs<TValidators>, TSubmitReturn>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:230](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L230)
+Defined in: [FormApi/formOptions.public.ts:233](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L233)
 
 Handles submission after field and form submission validation succeeds.
 A returned promise is awaited before submission finishes.
@@ -207,7 +207,7 @@ formOptions({
 optional onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<NoInfer<TFormData>, NoInfer<GetFormErrorTypes<TValidators, FormOptionsSubmitReturn<TSubmitReturn>>>>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:253](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L253)
+Defined in: [FormApi/formOptions.public.ts:256](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L256)
 
 Handles a failed submission, including submission validation failures,
 errors returned from `onSubmit`, and exceptions during validation or
@@ -237,7 +237,7 @@ optional serverState?:
   | null;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:205](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L205)
+Defined in: [FormApi/formOptions.public.ts:208](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L208)
 
 Used by server-side rendering (SSR) integrations to restore form state
 from the server on the client.

@@ -4,25 +4,16 @@ title: DefaultFieldOptions
 ---
 
 ```ts
-type DefaultFieldOptions = Pick<FieldApiOptions<unknown, string, unknown, FieldValidators<unknown, string, unknown>, never, unknown, ScopedErrorTypes>, "errorVisibility" | "errorBoundary" | "listeners"> & DefaultListenersMergeOptions;
+type DefaultFieldOptions = ComposeOptions<Pick<FieldApiOptions<unknown, string, unknown, FieldValidators<unknown, string, unknown>, never, unknown, ScopedErrorTypes>, "errorVisibility" | "listeners">, "listeners">;
 ```
 
-Defined in: [defaultOptions.public.ts:81](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L81)
+Defined in: [defaultOptions.public.ts:103](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L103)
 
-Reusable field behavior that does not participate in form or field value
-inference.
+Define reusable field options.
 
-Only `errorVisibility`, `errorBoundary`, `listeners`, and `listenersMerge`
-can be shared this way. Listener values and APIs are typed with `unknown`
-values, so value-dependent behavior should remain in the usage-site field
-options. Usage-site properties override defaults even when explicitly set
-to `undefined`; a supplied listener array instead follows `listenersMerge`.
+- Supports `errorVisibility` and `listeners`.
+- The `listeners` array accepts a [DefaultOptionConfig](../interfaces/DefaultOptionConfig.md) wrapper to
+  combine default and local values.
 
-## Example
-
-```ts
-const fieldDefaults: DefaultFieldOptions = {
-  errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
-  errorBoundary: true,
-}
-```
+Form and field values passed to these functions are typed as `unknown`.
+Put behavior that needs specific value types in the local field options.

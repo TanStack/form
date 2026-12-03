@@ -3,15 +3,14 @@ id: CreateFormHookOptions
 title: CreateFormHookOptions
 ---
 
-Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:45](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L45)
+Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:47](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L47)
 
 Configures the components and reusable defaults returned by
 `createFormHook`.
 
-Form core resolves each default object before the corresponding usage-site
-options. Non-listener properties passed at the usage site take precedence,
-including when explicitly set to `undefined`. Listener arrays follow the
-configured `listenersMerge` strategy.
+Form core resolves defaults against local options. Omitted local properties
+inherit their defaults. Explicit `undefined` clears defaults only with `replaceDefault`. Listener arrays and
+invalid-submit callbacks can compose using `{ value, behaviour }`.
 
 ## Example
 
@@ -21,11 +20,16 @@ const { useAppForm } = createFormHook({
   fieldComponents: {
     TextField,
   },
-  defaultFormOptions: {
-    errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
-  },
-  defaultFieldOptions: {
-    errorBoundary: true,
+  defaultOptions: {
+    forms: {
+      errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
+    },
+    fields: {
+      listeners: {
+        value: [auditListener],
+        behaviour: 'defaultFirst',
+      },
+    },
   },
 })
 ```
@@ -50,76 +54,22 @@ Library-managed. Do not specify explicitly.
 
 ## Properties
 
-### defaultFieldOptions?
+### defaultOptions?
 
 ```ts
-optional defaultFieldOptions?: DefaultFieldOptions;
+optional defaultOptions?: TanStackFormDefaultOptions;
 ```
 
-Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:78](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L78)
+Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:61](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L61)
 
-Defaults for every field and array-field component owned by the form.
+Setup-time defaults for forms, rendered fields and array fields, and form
+groups. Field defaults also apply to group subfields rendered through
+either the form or group API.
 
-Non-listener options passed to the component override these defaults,
-including when explicitly set to `undefined`. Listener arrays follow
-`listenersMerge`. This includes `group.Field` and `group.ArrayField`.
-
-#### Example
-
-```tsx
-defaultFieldOptions: {
-  errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
-},
-```
-
-***
-
-### defaultFormGroupOptions?
-
-```ts
-optional defaultFormGroupOptions?: DefaultFormGroupOptions;
-```
-
-Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:94](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L94)
-
-Defaults for every `form.FormGroup` component.
-
-Options passed to the component override these defaults, including when
-an option is explicitly `undefined`.
-
-#### Example
-
-```tsx
-defaultFormGroupOptions: {
-  onSubmitInvalid: ({ groupApi }) => {
-    console.error('Invalid group', groupApi.name)
-  },
-},
-```
-
-***
-
-### defaultFormOptions?
-
-```ts
-optional defaultFormOptions?: DefaultFormOptions;
-```
-
-Defined in: [packages/solid-form/src/AppForm/createFormHookTypes.public.ts:63](https://github.com/TanStack/form/blob/main/packages/solid-form/src/AppForm/createFormHookTypes.public.ts#L63)
-
-Defaults for every form created by `useAppForm`.
-
-Non-listener options returned by the `useAppForm` options accessor
-override these defaults, including when explicitly set to `undefined`.
-Listener arrays follow `listenersMerge`.
-
-#### Example
-
-```tsx
-defaultFormOptions: {
-  errorVisibility: ({ state }) => state.submissionAttempts > 0,
-},
-```
+Omitted local properties inherit their defaults. Explicit `undefined` clears defaults only with `replaceDefault`.
+Listener arrays and invalid-submit callbacks accept
+`{ value, behaviour }` defaults to select `replaceDefault`, `defaultFirst`,
+or `localFirst`. Bare defaults use `replaceDefault`.
 
 ***
 

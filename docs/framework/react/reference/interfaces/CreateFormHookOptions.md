@@ -3,15 +3,16 @@ id: CreateFormHookOptions
 title: CreateFormHookOptions
 ---
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:61](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L61)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:65](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L65)
 
 Configures the components and reusable defaults returned by
 `createFormHook`.
 
-Default objects are resolved by form core before the corresponding
-usage-site options. Non-listener properties always take precedence,
-including when explicitly set to `undefined`. Listener arrays follow the
-configured `listenersMerge` strategy.
+Form core resolves defaults against the corresponding local options.
+Omitted local properties inherit their defaults. Explicit `undefined` clears
+listener or invalid-submit defaults only with `replaceDefault`.
+Listeners and invalid-submit callbacks can compose using a default wrapper
+with `value` and `behaviour`.
 
 ## Example
 
@@ -25,11 +26,16 @@ const { useAppForm } = createFormHook({
       TextField,
     },
   },
-  defaultFormOptions: {
-    errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
-  },
-  defaultFieldOptions: {
-    errorBoundary: true,
+  defaultOptions: {
+    forms: {
+      errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
+    },
+    fields: {
+      listeners: {
+        value: [auditListener],
+        behaviour: 'defaultFirst',
+      },
+    },
   },
 })
 
@@ -54,76 +60,23 @@ Library-managed. Do not specify explicitly.
 
 ## Properties
 
-### defaultFieldOptions?
+### defaultOptions?
 
 ```ts
-optional defaultFieldOptions?: DefaultFieldOptions;
+optional defaultOptions?: TanStackFormDefaultOptions;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:101](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L101)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:87](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L87)
 
-Defaults for every field and array-field component owned by the form.
+Setup-time defaults for forms, rendered fields and array fields, and form
+groups. Field defaults also apply to group subfields rendered through
+either the form or group API.
 
-Non-listener options passed to the component override these defaults,
-including when explicitly set to `undefined`. Listener arrays follow
-`listenersMerge`. This includes `group.Field` and `group.ArrayField`.
-
-#### Example
-
-```tsx
-defaultFieldOptions: {
-  errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
-},
-```
-
-***
-
-### defaultFormGroupOptions?
-
-```ts
-optional defaultFormGroupOptions?: DefaultFormGroupOptions;
-```
-
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:117](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L117)
-
-Defaults for every `form.FormGroup` component.
-
-Options passed to the component override these defaults, including when
-an option is explicitly `undefined`.
-
-#### Example
-
-```tsx
-defaultFormGroupOptions: {
-  onSubmitInvalid: ({ groupApi }) => {
-    console.error('Invalid group', groupApi.name)
-  },
-},
-```
-
-***
-
-### defaultFormOptions?
-
-```ts
-optional defaultFormOptions?: DefaultFormOptions;
-```
-
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:86](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L86)
-
-Defaults for every form created by `useAppForm`.
-
-Non-listener options passed to `useAppForm` override these defaults,
-including when explicitly set to `undefined`. Listener arrays follow
-`listenersMerge`.
-
-#### Example
-
-```tsx
-defaultFormOptions: {
-  errorVisibility: ({ state }) => state.submissionAttempts > 0,
-},
-```
+Omitted local properties inherit their defaults. Explicit `undefined` clears
+listener or invalid-submit defaults only with `replaceDefault`.
+Listener arrays and invalid-submit callbacks accept
+`{ value, behaviour }` defaults to select `replaceDefault`, `defaultFirst`,
+or `localFirst`. Bare defaults use `replaceDefault`.
 
 ***
 
@@ -133,7 +86,7 @@ defaultFormOptions: {
 fieldComponents: TFieldComponents;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:71](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L71)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:75](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L75)
 
 ***
 
@@ -143,4 +96,4 @@ Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:71](https:
 formComponents: TFormComponents & CompatibleFormComponents<NoInfer<TFormComponents>, TFormComponents, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:65](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L65)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:69](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L69)

@@ -7,7 +7,7 @@ title: AnyFormOptions
 type AnyFormOptions = Omit<FormOptions<any, any, any, any, any>, "onSubmit" | "onSubmitInvalid"> & object;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:446](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L446)
+Defined in: [FormApi/formOptions.public.ts:452](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L452)
 
 Form options whose data, validator, and submission return types are erased.
 

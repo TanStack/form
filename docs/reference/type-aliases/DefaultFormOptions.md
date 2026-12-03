@@ -4,27 +4,15 @@ title: DefaultFormOptions
 ---
 
 ```ts
-type DefaultFormOptions = Pick<AnyFormOptions, "errorVisibility" | "listeners" | "onSubmitInvalid"> & DefaultListenersMergeOptions;
+type DefaultFormOptions = ComposeOptions<Pick<FormOptions<unknown, [], unknown, void, unknown>, "errorVisibility" | "listeners" | "onSubmitInvalid">, "listeners" | "onSubmitInvalid">;
 ```
 
-Defined in: [defaultOptions.public.ts:57](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L57)
+Defined in: [defaultOptions.public.ts:85](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L85)
 
-Reusable form behavior that does not participate in form value inference.
+Define reusable form options.
+- Supports `errorVisibility`, `listeners`, and `onSubmitInvalid`.
+- The `listeners` array and `onSubmitInvalid` function accept a
+  [DefaultOptionConfig](../interfaces/DefaultOptionConfig.md) wrapper to combine default and local values.
 
-Only `errorVisibility`, `listeners`, `onSubmitInvalid`, and `listenersMerge`
-can be shared this way. Callback values are typed as `unknown`, so behavior
-that depends on the inferred form value should remain in the usage-site form
-options. Usage-site properties override defaults even when explicitly set
-to `undefined`; a supplied listener array instead follows `listenersMerge`.
-
-## Example
-
-```ts
-const formDefaults: DefaultFormOptions = {
-  errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
-  listenersMerge: 'append',
-  onSubmitInvalid: () => {
-    document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
-  },
-}
-```
+Form values passed to these functions are typed as `unknown`. Put behavior
+that needs specific form value types in the local form options.

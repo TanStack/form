@@ -3,7 +3,7 @@ id: AppFormHookResult
 title: AppFormHookResult
 ---
 
-Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:116](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L116)
+Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:84](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L84)
 
 ## Type Parameters
 
@@ -19,7 +19,7 @@ Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:116](ht
 appFormOptions: FormOptionsApi<TComponents>;
 ```
 
-Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:117](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L117)
+Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:85](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L85)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:117](ht
 defineAppFieldGroup: DefineFieldGroupFn<TComponents["fieldComponents"]>;
 ```
 
-Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:118](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L118)
+Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:86](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L86)
 
 ***
 
@@ -39,7 +39,7 @@ Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:118](ht
 useAppForm: UseAppFormHook<TComponents>;
 ```
 
-Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:119](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L119)
+Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:87](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L87)
 
 ***
 
@@ -49,7 +49,7 @@ Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:119](ht
 useFormContext: () => VueAppFormApi<any, any, TComponents>;
 ```
 
-Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:120](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L120)
+Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:88](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L88)
 
 #### Returns
 
