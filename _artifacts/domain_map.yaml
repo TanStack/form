@@ -166,6 +166,7 @@ skills:
       - '@tanstack/react-form'
     tasks:
       - Register reusable field and form controls with inferred value types and use them through a shared application form hook.
+      - Share visibility, listeners, and invalid-submit behavior while preserving local overrides and value inference.
     covers:
       - createFormHook
       - getFormHookHelpers
@@ -173,6 +174,8 @@ skills:
       - formComponent
       - appFormOptions
       - shared defaults
+      - defaultOptions.forms, defaultOptions.fields, and defaultOptions.formGroups
+      - replacement and ordered composition of default listeners and invalid-submit callbacks
       - error type inference
     type: framework
     failure_modes:
@@ -186,6 +189,18 @@ skills:
         mechanism: Unrestricted annotations or unsafe matching expose controls that cannot safely edit a field.
         correct_pattern: Match the control value contract with strict or loose helpers and preserve inference.
         source: packages/react-form/tests/public/field-components/FieldComponents.test-d.tsx
+        priority: HIGH
+        status: active
+      - mistake: Treat undefined as a local override of shared defaults
+        mechanism: Omitted and undefined local options both inherit configured defaults.
+        correct_pattern: Supply a defined local option to override a default; wrappers control replacement or composition for listeners and invalid-submit callbacks.
+        source: packages/form-core/src/defaultOptions.public.ts
+        priority: HIGH
+        status: active
+      - mistake: Share error boundaries or validators as hook defaults
+        mechanism: Field defaults support only visibility and listeners; validators and error boundaries belong to local options.
+        correct_pattern: Configure errorBoundary and validators at their usage sites, including group subfields rendered through the form API.
+        source: packages/react-form/tests/public/form-options/DefaultFieldBoundaries.tsx
         priority: HIGH
         status: active
   - name: form-context
