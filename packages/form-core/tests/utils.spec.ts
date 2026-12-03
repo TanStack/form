@@ -842,6 +842,72 @@ describe('evaluate', () => {
     expect(evaluate(new Empty(), {})).toEqual(false)
     expect(evaluate({}, new Empty())).toEqual(false)
   })
+
+  it('should ignore key order', () => {
+    expect(evaluate({ a: 1, b: 2 }, { b: 2, a: 1 })).toEqual(true)
+    expect(evaluate<unknown>({ a: 1, b: 2 }, { b: 2, c: 1 })).toEqual(false)
+
+    const keys = Array.from({ length: 100 }, (_, i) => `key${i}`)
+    const wide = Object.fromEntries(keys.map((key) => [key, key]))
+    const wideReversed = Object.fromEntries(
+      [...keys].reverse().map((key) => [key, key]),
+    )
+    expect(evaluate(wide, wideReversed)).toEqual(true)
+
+    const wideRenamed: Record<string, string> = {
+      ...wideReversed,
+      other: 'key50',
+    }
+    delete wideRenamed.key50
+    expect(evaluate(wide, wideRenamed)).toEqual(false)
+  })
+
+  it('should compare long arrays', () => {
+    const items = Array.from({ length: 1000 }, (_, i) => ({ id: i }))
+    expect(evaluate(items, structuredClone(items))).toEqual(true)
+
+    const lastChanged = [...items]
+    lastChanged[999] = { id: -1 }
+    expect(evaluate(items, lastChanged)).toEqual(false)
+
+    expect(evaluate(items, items.slice(0, 999))).toEqual(false)
+  })
+
+  it('should compare array holes and extra own properties by own enumerable keys', () => {
+    // Builds an array of `length` with only the given indexes set
+    const sparse = (length: number, entries: Record<number, unknown>) =>
+      Object.assign(new Array<unknown>(length), entries)
+
+    // A hole is a missing key, so it differs from an `undefined` element but
+    // matches another hole, including trailing holes that change `length`
+    expect(evaluate(sparse(3, { 0: 1, 2: 3 }), [1, undefined, 3])).toEqual(
+      false,
+    )
+    expect(
+      evaluate(sparse(3, { 0: 1, 2: 3 }), sparse(3, { 0: 1, 2: 3 })),
+    ).toEqual(true)
+    expect(evaluate(sparse(2, { 0: 1 }), [1])).toEqual(true)
+    expect(evaluate(sparse(2, {}), [])).toEqual(true)
+
+    expect(evaluate<unknown>(Object.assign([1], { x: 1 }), [1])).toEqual(false)
+    expect(
+      evaluate(Object.assign([1], { x: 1 }), Object.assign([1], { x: 2 })),
+    ).toEqual(false)
+    expect(
+      evaluate(Object.assign([1], { x: 1 }), Object.assign([1], { x: 1 })),
+    ).toEqual(true)
+  })
+
+  it('should compare an array and an array-like object by their keys', () => {
+    expect(evaluate<unknown>([1, 2], { 0: 1, 1: 2 })).toEqual(true)
+    expect(evaluate<unknown>([1, 2], { 0: 1, 1: 2, length: 2 })).toEqual(false)
+  })
+
+  it('should treat an undefined value and a missing key as different', () => {
+    expect(evaluate<unknown>({ a: undefined }, {})).toEqual(false)
+    expect(evaluate<unknown>({ a: undefined }, { b: undefined })).toEqual(false)
+    expect(evaluate({ a: undefined }, { a: undefined })).toEqual(true)
+  })
 })
 
 describe('concatenatePaths', () => {
