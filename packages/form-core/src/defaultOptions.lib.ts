@@ -42,11 +42,14 @@ function composeListeners<TListener>(
     value: defaultValue,
     behaviour,
   }: DefaultOptionConfig<Array<TListener> | undefined>,
-  localValue: Array<TListener> | undefined,
+  localOptions: { listeners?: Array<TListener> },
 ): Array<TListener> | undefined {
+  if (!('listeners' in localOptions)) return defaultValue
+
+  const localValue = localOptions.listeners
+  if (behaviour === 'replaceDefault') return localValue
   if (localValue === undefined) return defaultValue
   if (defaultValue === undefined) return localValue
-  if (behaviour === 'replaceDefault') return localValue
 
   return behaviour === 'defaultFirst'
     ? [...defaultValue, ...localValue]
@@ -58,11 +61,14 @@ function composeInvalidSubmitCallbacks<TContext>(
     value: defaultValue,
     behaviour,
   }: DefaultOptionConfig<InvalidSubmitCallback<TContext> | undefined>,
-  localValue: InvalidSubmitCallback<TContext> | undefined,
+  localOptions: { onSubmitInvalid?: InvalidSubmitCallback<TContext> },
 ): InvalidSubmitCallback<TContext> | undefined {
+  if (!('onSubmitInvalid' in localOptions)) return defaultValue
+
+  const localValue = localOptions.onSubmitInvalid
+  if (behaviour === 'replaceDefault') return localValue
   if (localValue === undefined) return defaultValue
   if (defaultValue === undefined) return localValue
-  if (behaviour === 'replaceDefault') return localValue
 
   return async (context) => {
     if (behaviour === 'defaultFirst') {
@@ -95,18 +101,16 @@ export function resolveDefaultOptions<TOptions extends object>(
   }
 
   if (composableDefaults.listeners !== undefined) {
-    const defaultListeners = unwrapDefault(composableDefaults.listeners)
     resolvedOptions.listeners = composeListeners(
-      defaultListeners,
-      resolvedOptions.listeners,
+      unwrapDefault(composableDefaults.listeners),
+      resolvedOptions,
     )
   }
 
   if (composableDefaults.onSubmitInvalid !== undefined) {
-    const defaultCallback = unwrapDefault(composableDefaults.onSubmitInvalid)
     resolvedOptions.onSubmitInvalid = composeInvalidSubmitCallbacks(
-      defaultCallback,
-      resolvedOptions.onSubmitInvalid,
+      unwrapDefault(composableDefaults.onSubmitInvalid),
+      resolvedOptions,
     )
   }
 

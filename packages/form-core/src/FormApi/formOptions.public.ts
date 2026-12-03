@@ -191,13 +191,16 @@ export interface FormOptions<
    * })
    * ```
    */
-  listeners?: FormListeners<
-    NoInfer<TFormData>,
-    // TSubmitReturn would make it depend on property order (putting `onSubmit` before or after)
-    // Overall, it's not really necessary for the listeners section, since we can guarantee that
-    // a submit error that might exist must have the `ValidationIssue` signature.
-    NoInfer<GetFormErrorTypes<TValidators, unknown>>
-  >
+  listeners?:
+    | FormListeners<
+        NoInfer<TFormData>,
+        // TSubmitReturn would make it depend on property order (putting `onSubmit` before or after)
+        // Overall, it's not really necessary for the listeners section, since we can guarantee that
+        // a submit error that might exist must have the `ValidationIssue` signature.
+        NoInfer<GetFormErrorTypes<TValidators, unknown>>
+      >
+    // explicit undefined is tsconfig-dependent, so leave this
+    | undefined
   /**
    * Used by server-side rendering (SSR) integrations to restore form state
    * from the server on the client.
@@ -250,12 +253,15 @@ export interface FormOptions<
    * })
    * ```
    */
-  onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<
-    NoInfer<TFormData>,
-    NoInfer<
-      GetFormErrorTypes<TValidators, FormOptionsSubmitReturn<TSubmitReturn>>
-    >
-  >
+  onSubmitInvalid?:
+    | FormOptionsOnSubmitInvalidFn<
+        NoInfer<TFormData>,
+        NoInfer<
+          GetFormErrorTypes<TValidators, FormOptionsSubmitReturn<TSubmitReturn>>
+        >
+      >
+    // explicit undefined is tsconfig-dependent, so leave this
+    | undefined
 }
 
 /**
@@ -448,5 +454,5 @@ export type AnyFormOptions = Omit<
   'onSubmit' | 'onSubmitInvalid'
 > & {
   onSubmit?: FormOptionsOnSubmitFn<any, any, any>
-  onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<any, any>
+  onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<any, any> | undefined
 }

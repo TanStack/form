@@ -164,7 +164,7 @@ Configure shared behavior once in `createFormHook({ defaultOptions })`. Each opt
 | `fields`     | Rendered fields and array fields, including group subfields rendered through either the form or group API | `errorVisibility`, `listeners`                    |
 | `formGroups` | Every `form.FormGroup`                                                                                    | `onSubmitInvalid`                                 |
 
-Omitted local properties and explicit `undefined` inherit defaults. A defined local `errorVisibility` replaces the shared policy. Configure error boundaries and validators locally. Shared callbacks cannot assume a particular value shape; keep logic that needs inferred form or field values in local callbacks. Keep validator and listener array lengths constant.
+Omitted local properties inherit defaults. A defined local `errorVisibility` replaces the shared policy; explicit `undefined` inherits it. Configure error boundaries and validators locally. Shared callbacks cannot assume a particular value shape; keep logic that needs inferred form or field values in local callbacks. Keep validator and listener array lengths constant.
 
 Listeners and invalid-submit callbacks accept bare defaults or `{ value, behaviour }` wrappers. Bare defaults use `replaceDefault`; wrappers require an explicit `behaviour`:
 
@@ -173,6 +173,8 @@ Listeners and invalid-submit callbacks accept bare defaults or `{ value, behavio
 | `replaceDefault` | Use only the local array or callback.                                                                        |
 | `defaultFirst`   | Put default listeners first, or await the default invalid-submit callback before calling the local callback. |
 | `localFirst`     | Put local listeners first, or await the local invalid-submit callback before calling the default callback.   |
+
+Explicit local `undefined` disables the default with `replaceDefault`, including bare defaults. With `defaultFirst` or `localFirst`, it contributes no local listeners or callback, so the default still runs. To inherit a replacement default, omit the local property instead of passing `undefined`.
 
 Composed invalid-submit callbacks run sequentially and stop if the first throws or rejects. Listener composition selects array order; asynchronous or debounced listeners can finish in a different order.
 

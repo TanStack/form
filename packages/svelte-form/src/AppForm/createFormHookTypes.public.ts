@@ -17,7 +17,7 @@ import type {
  * `createFormHook`.
  *
  * Form core resolves defaults against local options. Omitted local properties
- * and explicit `undefined` inherit their defaults. Listener arrays and
+ * inherit their defaults. Explicit `undefined` clears defaults only with `replaceDefault`. Listener arrays and
  * invalid-submit callbacks can compose using `{ value, behaviour }`.
  *
  * @example
@@ -53,7 +53,8 @@ export interface CreateFormHookOptions<
    * groups. Field defaults also apply to group subfields rendered through
    * either the form or group API.
    *
-   * Omitted local properties and explicit `undefined` inherit their defaults.
+   * Omitted local properties inherit their defaults. Explicit `undefined` clears
+   * listener or invalid-submit defaults only with `replaceDefault`.
    * Listener arrays and invalid-submit callbacks accept
    * `{ value, behaviour }` defaults to select `replaceDefault`, `defaultFirst`,
    * or `localFirst`. Bare defaults use `replaceDefault`.

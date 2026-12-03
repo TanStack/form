@@ -265,13 +265,16 @@ export interface FormGroupOptions<
    * }
    * ```
    */
-  onSubmitInvalid?: FormGroupOnSubmitInvalidFn<
-    TFormData,
-    TGroupName,
-    TGroupValue,
-    NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>,
-    TFormError
-  >
+  onSubmitInvalid?:
+    | FormGroupOnSubmitInvalidFn<
+        TFormData,
+        TGroupName,
+        TGroupValue,
+        NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>,
+        TFormError
+      >
+    // explicit undefined is tsconfig-dependent, so leave this
+    | undefined
 }
 
 export interface FormGroupState<

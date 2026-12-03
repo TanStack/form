@@ -11,12 +11,13 @@ import type { FormGroupOptions } from './FormGroupApi/FormGroupApi.public'
  * Controls how a default function or array combines with the corresponding
  * local value.
  *
- * - `'replaceDefault'`: Uses the local option when defined.
+ * - `'replaceDefault'`: Uses the local option when present, including `undefined`.
  * - `'defaultFirst'`: Places default array items first or calls the default
  *   function first.
  * - `'localFirst'`: Places local array items first or calls the local function
  *   first.
- * - Omitting the local option or setting it to `undefined` keeps the default.
+ * - Omitting the local option keeps the default.
+ * - With `'defaultFirst'` or `'localFirst'`, local `undefined` keeps the default.
  */
 export type DefaultOptionBehavior =
   'replaceDefault' | 'defaultFirst' | 'localFirst'
@@ -25,29 +26,29 @@ export type DefaultOptionBehavior =
  * Pairs a default function or array with an explicit rule for combining it
  * with the corresponding local value.
  *
- * An omitted local option or explicit local `undefined` uses `value`
- * regardless of `behaviour`.
+ * An omitted local option uses `value`. Explicit local `undefined` clears the
+ * default with `'replaceDefault'` and keeps it with the other behaviors.
  *
  * @typeParam T - Library-managed. Do not specify explicitly.
  */
 export interface DefaultOptionConfig<TValue> {
   /**
-   * The default function or array used when the local option is omitted or
-   * `undefined`.
+   * The default function or array used when the local option is omitted.
    *
-   * When both values are defined, `behaviour` controls replacement or
-   * composition.
+   * When the local option is present, `behaviour` controls replacement or
+   * composition, including how explicit local `undefined` is handled.
    */
   value: TValue
   /**
    * Selects replacement or the order in which default and local options combine.
    *
-   * - `'replaceDefault'`: Uses only the defined local option.
+   * - `'replaceDefault'`: Uses only the present local option, including `undefined`.
    * - `'defaultFirst'`: Places default array items first or awaits the default
    *   function before calling the local function.
    * - `'localFirst'`: Places local array items first or awaits the local
    *   function before calling the default function.
-   * - Omitting the local option or setting it to `undefined` keeps the default.
+   * - Omitting the local option keeps the default.
+   * - With `'defaultFirst'` or `'localFirst'`, local `undefined` keeps the default.
    */
   behaviour: DefaultOptionBehavior
 }
@@ -58,7 +59,9 @@ export interface DefaultOptionConfig<TValue> {
  *
  * - A bare value uses `'replaceDefault'` behavior.
  * - A {@link DefaultOptionConfig} wrapper requires an explicit `behaviour`.
- * - Omitting the local option or setting it to `undefined` keeps the default.
+ * - Omitting the local option keeps the default.
+ * - Explicit local `undefined` clears the default with `'replaceDefault'` and
+ *   keeps it with the other behaviors.
  *
  * @typeParam T - Library-managed. Do not specify explicitly.
  */

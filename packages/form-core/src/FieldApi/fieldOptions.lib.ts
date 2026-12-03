@@ -67,7 +67,7 @@ export function transformFieldOptionsFieldNames<
     },
   } as Partial<TFieldOptions>
 
-  if (Object.hasOwn(options, 'validators')) {
+  if ('validators' in options) {
     Object.defineProperty(overrides, 'validators', {
       enumerable: true,
       get() {
@@ -79,7 +79,7 @@ export function transformFieldOptionsFieldNames<
     })
   }
 
-  if (Object.hasOwn(options, 'listeners')) {
+  if ('listeners' in options) {
     Object.defineProperty(overrides, 'listeners', {
       enumerable: true,
       get() {

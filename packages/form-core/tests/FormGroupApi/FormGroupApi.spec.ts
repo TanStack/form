@@ -226,7 +226,7 @@ describe('FormGroupApi', () => {
     expect(initialOnSubmit).not.toHaveBeenCalled()
   })
 
-  it('restores the default invalid-submit callback when a local override becomes undefined', async () => {
+  it('restores the default invalid-submit callback when a local override is omitted', async () => {
     const defaultOnSubmitInvalid = vi.fn()
     const overriddenOnSubmitInvalid = vi.fn()
     const form = new InternalFormApi(
@@ -264,7 +264,6 @@ describe('FormGroupApi', () => {
       form,
       name: 'guestDetails',
       validators: [{ triggers: [], run: () => 'Group is invalid' }],
-      onSubmitInvalid: undefined,
     })
     await group.handleSubmit()
 
