@@ -10,7 +10,7 @@ type ToFieldError<TFieldValidators, TGroupError, TFormError> = FallbackToValidat
 | ExtractSubfieldError<TFormError>>;
 ```
 
-Defined in: [validation/state.public.ts:281](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L281)
+Defined in: [validation/state.public.ts:279](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L279)
 
 Combines a field's own issue types with errors routed from its group and form.
 

@@ -54,7 +54,7 @@ Context passed to a form group's `onSubmitInvalid` when submission fails.
 error: unknown;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:308](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L308)
+Defined in: [FormApi/formSubmit.public.ts:310](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L310)
 
 The exception from validation or `onSubmit`. Always `undefined` when
 `reason` is `validation`.
@@ -97,7 +97,7 @@ The group API handling the failed submission.
 preventThrow: () => void;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:322](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L322)
+Defined in: [FormApi/formSubmit.public.ts:324](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L324)
 
 Prevents this submission's exception from rejecting `handleSubmit()`.
 
@@ -128,7 +128,7 @@ collected validation errors, or an empty array.
 reason: "exception" | "validation";
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:295](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L295)
+Defined in: [FormApi/formSubmit.public.ts:297](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L297)
 
 How submission failed:
 - `validation` for reported validation errors
@@ -146,7 +146,7 @@ How submission failed:
 signal: AbortSignal;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:289](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L289)
+Defined in: [FormApi/formSubmit.public.ts:291](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L291)
 
 The same signal passed to this attempt's `onSubmit`, if it ran.
 
@@ -166,7 +166,7 @@ signal does not change `reason` or automatically suppress exceptions.
 source: "onSubmit" | "validators";
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:301](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L301)
+Defined in: [FormApi/formSubmit.public.ts:303](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L303)
 
 Where submission failed:
 - `validators` failed during field and form or form-group validation

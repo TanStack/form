@@ -3,7 +3,7 @@ id: FormValidator
 title: FormValidator
 ---
 
-Defined in: [pipeline/validation/formValidators.public.ts:515](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L515)
+Defined in: [pipeline/validation/formValidators.public.ts:520](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L520)
 
 Validates the complete form values with a function or Standard Schema.
 
@@ -63,7 +63,7 @@ Library-managed. Do not specify explicitly.
 optional bailIfInvalid?: boolean;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:322](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L322)
+Defined in: [pipeline/validation/formValidators.public.ts:323](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L323)
 
 If `true`, skips this validator and all later validators when earlier
 validation in the current run has failed.
@@ -92,7 +92,7 @@ FormValidatorRunner.bailIfInvalid
 optional fieldErrorTarget?: "field" | "field-and-self" | "self";
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:311](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L311)
+Defined in: [pipeline/validation/formValidators.public.ts:312](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L312)
 
 Selects where issues with field paths from a Standard Schema or
 `parseIssues` are reported.
@@ -127,7 +127,7 @@ run:
 | FormValidatorFn<TFormData, NoInfer<GetValidatorEvents<TValidatorConfig>>>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:293](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L293)
+Defined in: [pipeline/validation/formValidators.public.ts:294](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L294)
 
 Validates the complete form values with a function or Standard Schema.
 
@@ -149,7 +149,7 @@ FormValidatorRunner.run
 optional skipOnSubmit?: SkipOnSubmitConfig<TFormData, TValidatorConfig>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:477](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L477)
+Defined in: [pipeline/validation/formValidators.public.ts:482](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L482)
 
 Whether to skip this validator during a client submission attempt,
 independently of its configured triggers.
@@ -191,16 +191,21 @@ FormValidatorConfig.skipOnSubmit
 ### triggerDebounceMs?
 
 ```ts
-optional triggerDebounceMs?: number;
+optional triggerDebounceMs?: 
+  | number
+| ValidationDebounceFn<TFormData, TFormData, "form">;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:427](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L427)
+Defined in: [pipeline/validation/formValidators.public.ts:431](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L431)
 
 How long change and blur validation waits after the latest matching event
 before it runs.
 
 The delay is measured in milliseconds. Repeated events restart the delay
 for this validator.
+
+Pass a number for a fixed delay, or a callback that returns the delay from
+the current form values and state.
 
 #### Important
 
@@ -226,7 +231,7 @@ FormValidatorConfig.triggerDebounceMs
 optional triggers?: TriggerConfig<TFormData, TValidatorConfig>[];
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:410](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L410)
+Defined in: [pipeline/validation/formValidators.public.ts:411](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L411)
 
 Events that run this validator in addition to submission, optionally with
 a `when` condition.

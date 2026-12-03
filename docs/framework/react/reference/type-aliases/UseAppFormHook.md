@@ -31,7 +31,7 @@ Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:120](https
 
 ### TSubmitReturn
 
-`TSubmitReturn`
+`TSubmitReturn` = `void`
 
 ## Parameters
 

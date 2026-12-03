@@ -4,10 +4,10 @@ title: AnyFormOptions
 ---
 
 ```ts
-type AnyFormOptions = Omit<FormOptions<any, any, any, any, any>, "onSubmit"> & object;
+type AnyFormOptions = Omit<FormOptions<any, any, any, any, any>, "onSubmit" | "onSubmitInvalid"> & object;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:426](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L426)
+Defined in: [FormApi/formOptions.public.ts:446](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L446)
 
 Form options whose data, validator, and submission return types are erased.
 
@@ -20,4 +20,10 @@ values, validators, or submission results.
 
 ```ts
 optional onSubmit?: FormOptionsOnSubmitFn<any, any, any>;
+```
+
+### onSubmitInvalid?
+
+```ts
+optional onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<any, any>;
 ```

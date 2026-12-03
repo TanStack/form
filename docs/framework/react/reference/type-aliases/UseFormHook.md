@@ -31,7 +31,7 @@ Defined in: [packages/react-form/src/ReactForm/useForm.public.ts:13](https://git
 
 ### TSubmitReturn
 
-`TSubmitReturn`
+`TSubmitReturn` = `void`
 
 ## Parameters
 

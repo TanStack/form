@@ -7,7 +7,7 @@ title: GetSharedFormErrorTypes
 type GetSharedFormErrorTypes<TValidators, TSubmitReturn> = unknown extends TSubmitReturn ? any : GetFormErrorTypes<TValidators, TSubmitReturn>;
 ```
 
-Defined in: [validation/state.public.ts:125](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L125)
+Defined in: [validation/state.public.ts:123](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L123)
 
 ## Type Parameters
 

@@ -38,7 +38,7 @@ Library-managed. Do not specify explicitly.
 
 ### context
 
-[`FormSubmitContext`](../interfaces/FormSubmitContext.md)\<`TFormData`, `TValidatorOutputs`\>
+`NoInfer`\<[`FormSubmitContext`](../interfaces/FormSubmitContext.md)\<`TFormData`, `TValidatorOutputs`\>\>
 
 ## Returns
 

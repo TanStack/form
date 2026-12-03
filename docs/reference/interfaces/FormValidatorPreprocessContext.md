@@ -3,7 +3,7 @@ id: FormValidatorPreprocessContext
 title: FormValidatorPreprocessContext
 ---
 
-Defined in: [pipeline/validation/formValidators.public.ts:146](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L146)
+Defined in: [pipeline/validation/formValidators.public.ts:147](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L147)
 
 Form values and result helpers passed to a validator during initial validation.
 
@@ -33,7 +33,7 @@ Library-managed. Do not specify explicitly.
 createErrorMap: CreateErrorMapFn<TFormData>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:70](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L70)
+Defined in: [pipeline/validation/formValidators.public.ts:71](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L71)
 
 Builds a mutable error map for the form and its field paths from optional
 initial errors. Return the created map to report its errors.
@@ -89,7 +89,7 @@ BaseFormValidatorContext.createErrorMap
 createOutput: CreateOutputFn;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:117](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L117)
+Defined in: [pipeline/validation/formValidators.public.ts:118](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L118)
 
 Use this to return custom data when validation succeeds. The data is
 available in `validatorOutputs` during submission or server validation.
@@ -132,7 +132,7 @@ BaseFormValidatorContext.createOutput
 event: TEvents;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:157](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L157)
+Defined in: [pipeline/validation/formValidators.public.ts:158](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L158)
 
 The event that caused this validation run.
 
@@ -146,7 +146,7 @@ The event that caused this validation run.
 parseIssues: ParseIssuesFn<TFormData>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:89](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L89)
+Defined in: [pipeline/validation/formValidators.public.ts:90](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L90)
 
 Converts Standard Schema issues into a mutable error map to return from
 this validator.
@@ -180,6 +180,6 @@ BaseFormValidatorContext.parseIssues
 value: TFormData;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:151](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L151)
+Defined in: [pipeline/validation/formValidators.public.ts:152](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L152)
 
 The complete form values being validated during initialization.
