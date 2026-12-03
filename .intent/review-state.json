@@ -79,7 +79,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "65dfb8a154ce6d606c3a00fa09cafd6fd443f117f553998d51907e5223c71d27",
+      "fingerprint": "d620a54b4ea44b1abd4f033a22cb42b4273e6a9b39039e499d404c51f6e25df1",
       "snapshot": {
         "_artifacts/domain_map.yaml": "ca7cf36f2156c4216af174b113875db5059af5b7b445918f91210d58f2158ad2",
         "_artifacts/skill_spec.md": "6f0b1151b56fb88862ae2deb3ff4bb6cd837cb5162c02268d2001af4da0bb61e",
@@ -114,13 +114,13 @@
         "packages/form-core/skills/schema-validation/SKILL.md": "bf6d6158df4a49fc27c99fcfc7f42e03f7c5fec5164d7f43443a5773bc5ca479",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
         "packages/form-core/skills/validation/SKILL.md": "816f53251fafb911b8da11eb5ff9df64a491544005f5456cffc74f627f33a2d6",
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "a45743034475cd74bef6d41f096ceade79d6e386201936503cb676128dcf1d72",
+        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "b7d8400b68181164d4044f3707ab310b28844f0ce6630fcc71213131b41544b2",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "0956f4de0acc1026dba1ba4c95e7db184f74d8cfeba8082d84da870326607b50",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "70041155f037dd657b9a283878eb53fa9d5cb30bcf2c2bbbdbbf4467d23e5d7a",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "506607662848faacb9148a197f75b4ccc9b11866610bad92d289b35dd4df1d8a",
         "packages/form-core/src/FormApi/array-methods.lib.ts": "64fd1f3c401f1781009a3b672048d02049d5ee3769120d228061c39ec1f82631",
         "packages/form-core/src/FormApi/errorVisibility.public.ts": "58af5f76e996dec697b0ce238c77b9a8a1a578a30756020dd48c64eb9bbd11af",
-        "packages/form-core/src/FormApi/formOptions.lib.ts": "4414f2298a763140ad337446847e4d98544b6a17e25d8617bb7796add759bdaa",
+        "packages/form-core/src/FormApi/formOptions.lib.ts": "89419b1d9c84e3a87ad933aace8a1d08690c91b84e97b936190de14dd586de1b",
         "packages/form-core/src/FormApi/formOptions.public.ts": "dbdab2792b9acd545d35f509eeba5baa4e3b09c925251359b5eb676d9394a05f",
         "packages/form-core/src/FormApi/formSubmit.public.ts": "52452ab72ca81889bd99400d1c534bd1d2222a2c1f90bfe5280eddb1fdf31174",
         "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "a974a690837198bc009570e7a420a0314de35ca69acf04e153eeba2428c0d276",
@@ -223,27 +223,22 @@
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f",
         "packages/react-form/tests/submit-return.test-d.tsx": "4661c6de97c0296c0977d634662e249941d6fff5f6a32bdf6261b760c9bceb94"
       },
-      "head": "bb2fd557d39fd184c0d89edaf46e5481349dd8a5",
-      "outcome": "updated",
-      "reason": "Corrected the domain-map failure mode and skill-spec decisions that incorrectly claimed undefined always inherits defaults. Recorded current verification and its limits, and synchronized seven additional app-forms evidence sources in the skill tree. React ownership, task inventory, prerequisites, and the existing gap for other adapter workflows remain accurate.",
+      "head": "091e40611d05da8a220cc83b19e8b91d75721442",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "Read domain_map.yaml, skill_spec.md, and skill_tree.yaml together against the full branch diff. The follow-up review distinguishes the current explicit-undefined behavior from the historical review at 83321559b.",
-        "pnpm --dir packages/react-form test:lib tests/public/form-options/default-options.spec.tsx tests/public/form-options/default-composition.spec.tsx --coverage.enabled=false --no-passWithNoTests passed all 64 checks across normal and Strict Mode. These exercise omission, explicit undefined, replacement/composition order, invalid-submit callback updates, visibility inheritance, local error boundaries, and group subfields rendered through either API.",
-        "pnpm --dir packages/form-core test:types --pretty false passed.",
-        "pnpm --dir packages/react-form test:types --pretty false passed, including existing shared-form, context, component, and explicit-undefined type cases.",
-        "node /tmp/intent-maintain-check-examples.mjs passed the published app-forms example and the public UndefinedDefaults fixture against rebuilt public declarations with exactOptionalPropertyTypes enabled.",
-        "Core and React builds and publint passed. Synchronization completed and final Intent status reports zero authoring problems and zero stale files. Other adapter-specific runtime cases and fresh consumer discovery were not executed; these limits are explicit in skill_spec.md."
+        "Changed: packages/form-core/src/FieldApi/FieldApi.lib.ts, packages/form-core/src/FormApi/FormApi.lib.ts, packages/form-core/src/FormApi/formOptions.lib.ts at 091e40611d05da8a220cc83b19e8b91d75721442"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "2ad417b0cde08a4c6515e7c8fcb81799aa7f424dc6c07723fc5ec5b4a3862ca1",
+      "fingerprint": "10075cdfdc2cb5f533bf45c81365f9f13365068dd35ede249f47862c1cb8355e",
       "snapshot": {
         "examples/react/large-form/src/hooks/form.tsx": "015e9876f64a2b6b7deffff033d47ba1920c93fe3be020864f1da75a3a50c04d",
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "a45743034475cd74bef6d41f096ceade79d6e386201936503cb676128dcf1d72",
+        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "b7d8400b68181164d4044f3707ab310b28844f0ce6630fcc71213131b41544b2",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "0956f4de0acc1026dba1ba4c95e7db184f74d8cfeba8082d84da870326607b50",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "70041155f037dd657b9a283878eb53fa9d5cb30bcf2c2bbbdbbf4467d23e5d7a",
-        "packages/form-core/src/FormApi/formOptions.lib.ts": "4414f2298a763140ad337446847e4d98544b6a17e25d8617bb7796add759bdaa",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "506607662848faacb9148a197f75b4ccc9b11866610bad92d289b35dd4df1d8a",
+        "packages/form-core/src/FormApi/formOptions.lib.ts": "89419b1d9c84e3a87ad933aace8a1d08690c91b84e97b936190de14dd586de1b",
         "packages/form-core/src/FormApi/formOptions.public.ts": "dbdab2792b9acd545d35f509eeba5baa4e3b09c925251359b5eb676d9394a05f",
         "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "a974a690837198bc009570e7a420a0314de35ca69acf04e153eeba2428c0d276",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "178fdf5fff131d1c948181d487543c967094ffe5f2887176f9a777495168c200",
@@ -287,16 +282,11 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "40241a349e62d4195519469890fbf0b6426c68bb5feca462edb412bb2f6bcaa4",
         "packages/react-form/tests/submit-return.test-d.tsx": "4661c6de97c0296c0977d634662e249941d6fff5f6a32bdf6261b760c9bceb94"
       },
-      "head": "bb2fd557d39fd184c0d89edaf46e5481349dd8a5",
-      "outcome": "updated",
-      "reason": "The existing prose already distinguishes omitted options from explicit undefined for bare/replaceDefault defaults, retains undefined inheritance for composition and errorVisibility, and describes scoped defaultOptions. Added the public form/field/group option declarations and permanent composition runtime/type fixtures to its evidence mappings and synchronized the skill tree.",
+      "head": "091e40611d05da8a220cc83b19e8b91d75721442",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "Reviewed the full branch diff, defaultOptions.public.ts and defaultOptions.lib.ts, form/field/group construction and updates, React default forwarding, and group field option transformation. The resolver awaits composed invalid-submit callbacks sequentially and stops after a rejection; those asynchronous cases were inspected in source, not rerun by the synchronous-callback browser cases.",
-        "pnpm --dir packages/react-form test:lib tests/public/form-options/default-options.spec.tsx tests/public/form-options/default-composition.spec.tsx --coverage.enabled=false --no-passWithNoTests passed all 64 checks across normal and Strict Mode. These exercise omission, explicit undefined, replacement/composition order, invalid-submit callback updates, visibility inheritance, local error boundaries, and group subfields rendered through either API.",
-        "pnpm --dir packages/form-core test:types --pretty false passed.",
-        "pnpm --dir packages/react-form test:types --pretty false passed, including existing shared-form, context, component, and explicit-undefined type cases.",
-        "node /tmp/intent-maintain-check-examples.mjs passed the published app-forms example and the public UndefinedDefaults fixture against rebuilt public declarations with exactOptionalPropertyTypes enabled.",
-        "Core and React builds passed with publint. pnpm exec intent maintainer sync --artifacts _artifacts synchronized the mappings; final Intent status reports no authoring problems or stale files. No fresh consumer discovery evaluation was run."
+        "Changed: packages/form-core/src/FieldApi/FieldApi.lib.ts, packages/form-core/src/FormApi/FormApi.lib.ts, packages/form-core/src/FormApi/formOptions.lib.ts at 091e40611d05da8a220cc83b19e8b91d75721442"
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
@@ -1264,6 +1254,42 @@
         "Inspected both Solid public fixtures and the fieldOptions.lib.ts change from Object.hasOwn to the in operator. React public cases independently cover omitted/undefined listener defaults and group subfields through both APIs.",
         "pnpm --dir packages/react-form test:lib tests/public/form-options/default-options.spec.tsx tests/public/form-options/default-composition.spec.tsx --coverage.enabled=false --no-passWithNoTests passed all 64 checks across normal and Strict Mode. These exercise omission, explicit undefined, replacement/composition order, invalid-submit callback updates, visibility inheritance, local error boundaries, and group subfields rendered through either API.",
         "The Solid browser case was not executed. The planning record retains the unassessed status of adapter-specific workflows."
+      ]
+    },
+    "source:packages/form-core/src/utils.lib.ts": {
+      "fingerprint": "ecdcc46e7934c09400adf8abb95f41d951923107ea6706e2a985de2d300cd2a6",
+      "snapshot": {
+        "packages/form-core/src/utils.lib.ts": "cbb65df0312f90e0a3d0d999a37d2aa3d2d9df5f1d5aa4198071f50ac271fee6"
+      },
+      "head": "091e40611d05da8a220cc83b19e8b91d75721442",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-core/src/utils.lib.ts at 091e40611d05da8a220cc83b19e8b91d75721442"
+      ]
+    },
+    "source:packages/form-core/src/validation/errorStorage.lib.ts": {
+      "fingerprint": "cb5c97fd0b6f8e4e5fd8dcca218169ef960735fafba07d59f09e6354131d7346",
+      "snapshot": {
+        "packages/form-core/src/validation/errorStorage.lib.ts": "1583ff1a9289dd0c295b3b25910692ab51dcea639daf6a7fa0421506d626c3b2"
+      },
+      "head": "091e40611d05da8a220cc83b19e8b91d75721442",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-core/src/validation/errorStorage.lib.ts at 091e40611d05da8a220cc83b19e8b91d75721442"
+      ]
+    },
+    "source:packages/form-core/tests/utils.test.ts": {
+      "fingerprint": "f17f988bd0d7b7b7b8495f57e42ad0f88b431b05858da4fb9de79ba2a1b8d0ce",
+      "snapshot": {
+        "packages/form-core/tests/utils.test.ts": "d29333522ef20a19a049e4ee010a2946b5a2bca18a99823849d4b554581a3736"
+      },
+      "head": "091e40611d05da8a220cc83b19e8b91d75721442",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-core/tests/utils.test.ts at 091e40611d05da8a220cc83b19e8b91d75721442"
       ]
     }
   }
