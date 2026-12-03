@@ -69,8 +69,8 @@ function composeInvalidSubmitCallbacks<TContext>(
       await defaultValue(context)
       await localValue(context)
     } else {
-      await defaultValue(context)
       await localValue(context)
+      await defaultValue(context)
     }
   }
 }
