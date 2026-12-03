@@ -1138,6 +1138,151 @@ describe('field api', () => {
     ])
   })
 
+  it('should settle a debounced async validation that a newer one replaced', async () => {
+    vi.useFakeTimers()
+
+    const form = new FormApi({
+      defaultValues: {
+        name: 'test',
+      },
+    })
+
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChangeAsyncDebounceMs: 500,
+        onChangeAsync: async ({ value }) =>
+          value === 'other' ? 'Please enter a different value' : undefined,
+      },
+    })
+
+    field.mount()
+
+    field.setValue('first', { dontValidate: true })
+    let firstSettled = false
+    void Promise.resolve(field.validate('change')).then(() => {
+      firstSettled = true
+    })
+
+    await vi.advanceTimersByTimeAsync(100)
+    field.setValue('other', { dontValidate: true })
+    const second = field.validate('change')
+
+    await vi.advanceTimersByTimeAsync(0)
+    expect(field.getMeta().isValidating).toBe(true)
+
+    await vi.runAllTimersAsync()
+    await second
+
+    expect(field.getMeta().errors).toStrictEqual([
+      'Please enter a different value',
+    ])
+    expect(field.getMeta().isValidating).toBe(false)
+    expect(firstSettled).toBe(true)
+  })
+
+  it('should let a running async validation finish when a newer one starts', async () => {
+    vi.useFakeTimers()
+
+    const form = new FormApi({
+      defaultValues: {
+        name: 'test',
+      },
+    })
+
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChangeAsyncDebounceMs: 500,
+        onChangeAsync: async ({ value }) => {
+          await sleep(1000)
+          return value === 'other'
+            ? 'Please enter a different value'
+            : undefined
+        },
+      },
+    })
+
+    field.mount()
+
+    field.setValue('first', { dontValidate: true })
+    let firstSettled = false
+    void Promise.resolve(field.validate('change')).then(() => {
+      firstSettled = true
+    })
+
+    await vi.advanceTimersByTimeAsync(600)
+    field.setValue('other', { dontValidate: true })
+    const second = field.validate('change')
+
+    await vi.advanceTimersByTimeAsync(0)
+    expect(firstSettled).toBe(false)
+
+    await vi.advanceTimersByTimeAsync(900)
+    expect(firstSettled).toBe(true)
+
+    await vi.runAllTimersAsync()
+    await second
+
+    expect(field.getMeta().errors).toStrictEqual([
+      'Please enter a different value',
+    ])
+    expect(field.getMeta().isValidating).toBe(false)
+  })
+
+  it('should not submit while a running async validation is replaced', async () => {
+    vi.useFakeTimers()
+
+    const onSubmit = vi.fn()
+    const onSubmitInvalid = vi.fn()
+    const form = new FormApi({
+      defaultValues: {
+        name: 'first',
+      },
+      onSubmit,
+      onSubmitInvalid,
+    })
+
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChangeAsync: async ({ value }) => {
+          await sleep(value === 'other' ? 100 : 1000)
+          return value === 'other'
+            ? 'Please enter a different value'
+            : undefined
+        },
+      },
+    })
+
+    field.mount()
+
+    const submitted = form.handleSubmit()
+    await vi.advanceTimersByTimeAsync(0)
+    field.setValue('other')
+
+    await vi.advanceTimersByTimeAsync(0)
+    expect(onSubmit).not.toHaveBeenCalled()
+
+    await vi.runAllTimersAsync()
+    await submitted
+
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(onSubmitInvalid).toHaveBeenCalledTimes(1)
+    expect(field.getMeta().errors).toStrictEqual([
+      'Please enter a different value',
+    ])
+  })
+
   it('should run validation onBlur', () => {
     const form = new FormApi({
       defaultValues: {
