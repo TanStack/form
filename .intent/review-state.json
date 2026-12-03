@@ -1269,15 +1269,15 @@
       ]
     },
     "source:packages/form-core/src/validation/errorStorage.lib.ts": {
-      "fingerprint": "cb5c97fd0b6f8e4e5fd8dcca218169ef960735fafba07d59f09e6354131d7346",
+      "fingerprint": "f53bd0c42a29fd937fec7508b478e9b628acd81a3ae77f6515c7168a84ba4c22",
       "snapshot": {
-        "packages/form-core/src/validation/errorStorage.lib.ts": "1583ff1a9289dd0c295b3b25910692ab51dcea639daf6a7fa0421506d626c3b2"
+        "packages/form-core/src/validation/errorStorage.lib.ts": "6a9fe21467f31042853a43311f15c71e7c61cb813eed00a0c950fc834d7b6e4b"
       },
-      "head": "091e40611d05da8a220cc83b19e8b91d75721442",
+      "head": "1853b9da139d67ac53eddd96f32c4a7c9ea956ad",
       "outcome": "no-change",
       "reason": "Trivial changes",
       "evidence": [
-        "Changed: packages/form-core/src/validation/errorStorage.lib.ts at 091e40611d05da8a220cc83b19e8b91d75721442"
+        "Changed: packages/form-core/src/validation/errorStorage.lib.ts at 1853b9da139d67ac53eddd96f32c4a7c9ea956ad"
       ]
     },
     "source:packages/form-core/tests/utils.test.ts": {
