@@ -6,18 +6,13 @@ import type {
 } from './componentMap.public'
 import type {
   AnyFormOptions,
-  DefaultFieldOptions,
-  DefaultFormGroupOptions,
-  DefaultFormOptions,
-  DefaultOptions,
+  TanStackFormDefaultOptions,
 } from '@tanstack/form-core'
 
 interface AnyCreateFormHookOptions {
   formComponents: ReactFormComponents
   fieldComponents: ReactComponentTree
-  defaultFormOptions?: DefaultFormOptions
-  defaultFieldOptions?: DefaultFieldOptions
-  defaultFormGroupOptions?: DefaultFormGroupOptions
+  defaultOptions?: TanStackFormDefaultOptions
 }
 
 export function createAppFormInitializer(
@@ -27,19 +22,8 @@ export function createAppFormInitializer(
     createOptions.formComponents,
     createOptions.fieldComponents,
   )
-  const hasDefaultOptions =
-    createOptions.defaultFormOptions ||
-    createOptions.defaultFieldOptions ||
-    createOptions.defaultFormGroupOptions
 
-  const defaultOptions: DefaultOptions | undefined = hasDefaultOptions
-    ? {
-        form: createOptions.defaultFormOptions,
-        field: createOptions.defaultFieldOptions,
-        formGroup: createOptions.defaultFormGroupOptions,
-      }
-    : undefined
-
+  const defaultOptions = createOptions.defaultOptions
   return (options) => {
     return new InternalReactAppFormApi(options, defaultOptions)
   }

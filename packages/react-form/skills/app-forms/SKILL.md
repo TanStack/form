@@ -11,13 +11,34 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:packages/form-core/src/defaultOptions.public.ts
+  - TanStack/form:packages/form-core/src/defaultOptions.lib.ts
+  - TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts
+  - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
+  - TanStack/form:packages/form-core/src/FieldApi/fieldOptions.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/formOptions.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
+  - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts
+  - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts
+  - TanStack/form:packages/form-core/src/pipeline/listeners/listeners.public.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts
+  - TanStack/form:packages/react-form/src/AppForm/initializeAppForm.lib.ts
+  - TanStack/form:packages/react-form/src/AppForm/ReactAppFormApi.lib.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/fieldComponent.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/formComponent.public.ts
   - TanStack/form:examples/react/large-form/src/hooks/form.tsx
   - TanStack/form:packages/react-form/tests/public/field-components/*
   - TanStack/form:packages/react-form/tests/public/form-components/*
+  - TanStack/form:packages/react-form/tests/public/form-options/DefaultFieldBoundaries.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/DefaultFormVisibility.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/FieldVisibilityDefaults.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/InvalidSubmitDefaults.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/ListenerDefaults.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/UndefinedDefaults.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/default-composition.spec.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/default-options.spec.tsx
   - TanStack/form:packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx
   - TanStack/form:packages/react-form/tests/submit-return.test-d.tsx
 ---
@@ -90,9 +111,11 @@ export const { useAppForm, appFormOptions, defineAppFieldGroup } =
         replaceProperty: 'form',
       }),
     },
-    defaultFormOptions: {
-      errorVisibility: ({ state, fieldState }) =>
-        fieldState.meta.isBlurred || state.submissionAttempts > 0,
+    defaultOptions: {
+      forms: {
+        errorVisibility: ({ state, fieldState }) =>
+          fieldState.meta.isBlurred || state.submissionAttempts > 0,
+      },
     },
   })
 
@@ -140,7 +163,27 @@ Field component maps may contain namespaces, such as `inputs.TextInput`. Form co
 
 ## Share defaults and typed options
 
-`createFormHook` accepts `defaultFormOptions`, `defaultFieldOptions`, and `defaultFormGroupOptions`. Usage-site options override non-listener defaults, including an explicitly supplied `undefined`. Listener arrays follow `listenersMerge`; do not assume validator arrays concatenate. Keep validator and listener array lengths constant.
+Configure shared behavior once in `createFormHook({ defaultOptions })`. Each optional scope supports a specific set of options:
+
+| Scope        | Applies to                                                                                                | Supported options                                 |
+| ------------ | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `forms`      | Every `useAppForm` instance                                                                               | `errorVisibility`, `listeners`, `onSubmitInvalid` |
+| `fields`     | Rendered fields and array fields, including group subfields rendered through either the form or group API | `errorVisibility`, `listeners`                    |
+| `formGroups` | Every `form.FormGroup`                                                                                    | `onSubmitInvalid`                                 |
+
+Omitted local properties inherit defaults. A defined local `errorVisibility` replaces the shared policy; explicit `undefined` inherits it. Configure error boundaries and validators locally. Shared callbacks cannot assume a particular value shape; keep logic that needs inferred form or field values in local callbacks. Keep validator and listener array lengths constant.
+
+Listeners and invalid-submit callbacks accept bare defaults or `{ value, behaviour }` wrappers. Bare defaults use `replaceDefault`; wrappers require an explicit `behaviour`:
+
+| `behaviour`      | When both default and local options are defined                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------ |
+| `replaceDefault` | Use only the local array or callback.                                                                        |
+| `defaultFirst`   | Put default listeners first, or await the default invalid-submit callback before calling the local callback. |
+| `localFirst`     | Put local listeners first, or await the local invalid-submit callback before calling the default callback.   |
+
+Explicit local `undefined` disables the default with `replaceDefault`, including bare defaults. With `defaultFirst` or `localFirst`, it contributes no local listeners or callback, so the default still runs. To inherit a replacement default, omit the local property instead of passing `undefined`.
+
+Composed invalid-submit callbacks run sequentially and stop if the first throws or rejects. Listener composition selects array order; asynchronous or debounced listeners can finish in a different order.
 
 The example shares an error-visibility policy across application forms: show a field's errors after blur or a submission attempt. Visibility controls exposed errors; hidden errors still block submission.
 

@@ -58,7 +58,7 @@ import type { FormListenerTriggers } from '../pipeline/listeners/formListeners.p
 import type { FormOptionsOfType, InternalFormOptions } from './formOptions.lib'
 import type { FormApi, FormResetOptions, FormState } from './FormApi.public'
 import type { ScopedErrorTypes } from '../validation/state.public'
-import type { DefaultOptions } from '../defaultOptions.public'
+import type { TanStackFormDefaultOptions } from '../defaultOptions.public'
 import type { ValidatorInstances } from '../pipeline/validation/ValidatorInstance.lib'
 import type { ListenerInstances } from '../pipeline/listeners/ListenerInstance.lib'
 import type { ServerFormState } from './formServerState.public'
@@ -141,7 +141,7 @@ export class InternalFormApi<TFormData> implements FormApi<
   _atoms: FormAtoms<TFormData>
   _fieldRootNode: InternalRootFieldApi
   _defaultValueCache: DefaultValueCacheEntry | null = null
-  readonly _defaultOptions: DefaultOptions | undefined
+  readonly _defaultOptions: TanStackFormDefaultOptions | undefined
   _options: InternalFormOptions<TFormData>
   /** Stable runtime instances correlated with `_options.validators` by slot. */
   _validatorInstances: ValidatorInstances<'form'> = null
@@ -223,10 +223,13 @@ export class InternalFormApi<TFormData> implements FormApi<
 
   constructor(
     options: FormOptionsOfType<TFormData>,
-    defaultOptions?: DefaultOptions,
+    defaultOptions?: TanStackFormDefaultOptions,
   ) {
     this._defaultOptions = defaultOptions
-    const resolvedOptions = resolveDefaultOptions(options, defaultOptions?.form)
+    const resolvedOptions = resolveDefaultOptions(
+      options,
+      defaultOptions?.forms,
+    )
 
     this._options = {
       ...resolvedOptions,

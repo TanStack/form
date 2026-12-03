@@ -238,12 +238,15 @@ export interface FieldApiOptions<
    */
   errorBoundary?: boolean
   validators?: TFieldValidators
-  listeners?: FieldListeners<
-    TFieldData,
-    TFieldName,
-    TFieldValue,
-    NoInfer<ToFieldError<TFieldValidators, TGroupError, TFormError>>,
-    TFormData,
-    TFormError
-  >
+  listeners?:
+    | FieldListeners<
+        TFieldData,
+        TFieldName,
+        TFieldValue,
+        NoInfer<ToFieldError<TFieldValidators, TGroupError, TFormError>>,
+        TFormData,
+        TFormError
+      >
+    // explicit undefined is tsconfig-dependent, so leave this
+    | undefined
 }

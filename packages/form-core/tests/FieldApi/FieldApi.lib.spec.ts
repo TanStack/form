@@ -273,9 +273,11 @@ describe('InternalFieldApi - _update', () => {
     const form = new InternalFormApi(
       { defaultValues: { name: '' } },
       {
-        field: {
-          listenersMerge: 'append',
-          listeners: [{ triggers: ['change'], run: defaultListener }],
+        fields: {
+          listeners: {
+            value: [{ triggers: ['change'], run: defaultListener }],
+            behaviour: 'defaultFirst',
+          },
         },
       },
     )
@@ -309,22 +311,17 @@ describe('InternalFieldApi - _update', () => {
     expect(incomingListener).not.toHaveBeenCalled()
   })
 
-  it('applies the default error boundary only after configuration and respects an explicit override', async () => {
-    // This kinda masks a problem where an immediate mount validation on the form can 100% NOT respect
-    // a field component with `errorBoundary`. Too bad, I assume this won't happen much.
-    const form = new InternalFormApi(
-      {
-        defaultValues: { user: { name: '' } },
-        validators: [
-          {
-            triggers: ['change'],
-            run: ({ createErrorMap }) =>
-              createErrorMap({ fields: { 'user.name': 'Name is required' } }),
-          },
-        ],
-      },
-      { field: { errorBoundary: true } },
-    )
+  it('applies a local error boundary only after configuration and respects an explicit override', async () => {
+    const form = new InternalFormApi({
+      defaultValues: { user: { name: '' } },
+      validators: [
+        {
+          triggers: ['change'],
+          run: ({ createErrorMap }) =>
+            createErrorMap({ fields: { 'user.name': 'Name is required' } }),
+        },
+      ],
+    })
     const parent = form._getOrCreateFieldApi({ name: 'user' }, 'internal')
     const child = form._getOrCreateFieldApi({ name: 'user.name' }, 'internal')
     parent._register()
@@ -334,7 +331,7 @@ describe('InternalFieldApi - _update', () => {
     expect(child.errors).toEqual([{ message: 'Name is required' }])
     expect(parent.errors).toEqual([])
 
-    form._getOrCreateFieldApi({ name: 'user' })
+    form._getOrCreateFieldApi({ name: 'user', errorBoundary: true })
 
     await form.validate('change')
     expect(parent.errors).toEqual([{ message: 'Name is required' }])

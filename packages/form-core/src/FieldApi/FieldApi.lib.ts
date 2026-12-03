@@ -318,7 +318,7 @@ export class InternalFieldApi<
   ) {
     this._fieldOptionsInitialized = scope !== 'internal'
     const defaultOptions =
-      scope === 'field' ? options.form._defaultOptions?.field : undefined
+      scope === 'field' ? options.form._defaultOptions?.fields : undefined
     const {
       segment,
       parent,

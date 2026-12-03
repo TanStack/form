@@ -1,4 +1,4 @@
-import type { AnyFormOptions } from './FormApi/formOptions.public'
+import type { FormOptions } from './FormApi/formOptions.public'
 import type { FieldApiOptions } from './FieldApi/FieldApi.public'
 import type {
   FieldValidators,
@@ -8,131 +8,201 @@ import type { ScopedErrorTypes } from './validation/state.public'
 import type { FormGroupOptions } from './FormGroupApi/FormGroupApi.public'
 
 /**
- * Determines how a supplied usage-site listener array combines with default
- * listeners.
+ * Controls how a default function or array combines with the corresponding
+ * local value.
  *
- * `'append'` runs default listeners before usage-site listeners. `'prepend'`
- * runs usage-site listeners first. `'replace'` uses only the usage-site
- * listeners. Omitting the usage-site property keeps the defaults, while
- * explicitly setting it to `undefined` suppresses them.
+ * - `'replaceDefault'`: Uses the local option when present, including `undefined`.
+ * - `'defaultFirst'`: Places default array items first or calls the default
+ *   function first.
+ * - `'localFirst'`: Places local array items first or calls the local function
+ *   first.
+ * - Omitting the local option keeps the default.
+ * - With `'defaultFirst'` or `'localFirst'`, local `undefined` keeps the default.
  */
-export type DefaultListenersMergeMode = 'replace' | 'append' | 'prepend'
+export type DefaultOptionBehavior =
+  'replaceDefault' | 'defaultFirst' | 'localFirst'
 
-interface DefaultListenersMergeOptions {
+/**
+ * Pairs a default function or array with an explicit rule for combining it
+ * with the corresponding local value.
+ *
+ * An omitted local option uses `value`. Explicit local `undefined` clears the
+ * default with `'replaceDefault'` and keeps it with the other behaviors.
+ *
+ * @typeParam T - Library-managed. Do not specify explicitly.
+ */
+export interface DefaultOptionConfig<TValue> {
   /**
-   * Controls how usage-site listeners combine with default listeners.
+   * The default function or array used when the local option is omitted.
    *
-   * - `'replace'`: Usage-site listeners replace default listeners.
-   * - `'append'`: Usage-site listeners run after default listeners.
-   * - `'prepend'`: Usage-site listeners run before default listeners.
-   *
-   * Omitting `listeners` keeps the defaults. Explicitly setting `listeners` to
-   * `undefined` suppresses them for every merge mode.
-   *
-   * @default 'replace'
+   * When the local option is present, `behaviour` controls replacement or
+   * composition, including how explicit local `undefined` is handled.
    */
-  listenersMerge?: DefaultListenersMergeMode
+  value: TValue
+  /**
+   * Selects replacement or the order in which default and local options combine.
+   *
+   * - `'replaceDefault'`: Uses only the present local option, including `undefined`.
+   * - `'defaultFirst'`: Places default array items first or awaits the default
+   *   function before calling the local function.
+   * - `'localFirst'`: Places local array items first or awaits the local
+   *   function before calling the default function.
+   * - Omitting the local option keeps the default.
+   * - With `'defaultFirst'` or `'localFirst'`, local `undefined` keeps the default.
+   */
+  behaviour: DefaultOptionBehavior
 }
 
 /**
- * Reusable form behavior that does not participate in form value inference.
+ * Accepts a default function or array directly, or wrapped with a rule for
+ * combining it with the local value.
  *
- * Only `errorVisibility`, `listeners`, `onSubmitInvalid`, and `listenersMerge`
- * can be shared this way. Callback values are typed as `unknown`, so behavior
- * that depends on the inferred form value should remain in the usage-site form
- * options. Usage-site properties override defaults even when explicitly set
- * to `undefined`; a supplied listener array instead follows `listenersMerge`.
+ * - A bare value uses `'replaceDefault'` behavior.
+ * - A {@link DefaultOptionConfig} wrapper requires an explicit `behaviour`.
+ * - Omitting the local option keeps the default.
+ * - Explicit local `undefined` clears the default with `'replaceDefault'` and
+ *   keeps it with the other behaviors.
  *
- * @example
- * ```ts
- * const formDefaults: DefaultFormOptions = {
- *   errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
- *   listenersMerge: 'append',
- *   onSubmitInvalid: () => {
- *     document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
- *   },
- * }
- * ```
+ * @typeParam T - Library-managed. Do not specify explicitly.
  */
-export type DefaultFormOptions = Pick<
-  AnyFormOptions,
-  'errorVisibility' | 'listeners' | 'onSubmitInvalid'
-> &
-  DefaultListenersMergeOptions
+export type ComposableDefault<TValue> = TValue | DefaultOptionConfig<TValue>
+
+type ComposeOptions<TOptions, TKeys extends keyof TOptions> = {
+  [K in keyof TOptions]: K extends TKeys
+    ? ComposableDefault<TOptions[K]>
+    : TOptions[K]
+}
 
 /**
- * Reusable field behavior that does not participate in form or field value
- * inference.
+ * Define reusable form options.
+ * - Supports `errorVisibility`, `listeners`, and `onSubmitInvalid`.
+ * - The `listeners` array and `onSubmitInvalid` function accept a
+ *   {@link DefaultOptionConfig} wrapper to combine default and local values.
  *
- * Only `errorVisibility`, `errorBoundary`, `listeners`, and `listenersMerge`
- * can be shared this way. Listener values and APIs are typed with `unknown`
- * values, so value-dependent behavior should remain in the usage-site field
- * options. Usage-site properties override defaults even when explicitly set
- * to `undefined`; a supplied listener array instead follows `listenersMerge`.
- *
- * @example
- * ```ts
- * const fieldDefaults: DefaultFieldOptions = {
- *   errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
- *   errorBoundary: true,
- * }
- * ```
+ * Form values passed to these functions are typed as `unknown`. Put behavior
+ * that needs specific form value types in the local form options.
  */
-export type DefaultFieldOptions = Pick<
-  FieldApiOptions<
-    unknown,
-    string,
-    unknown,
-    FieldValidators<unknown, string, unknown>,
-    never,
-    unknown,
-    ScopedErrorTypes
+export type DefaultFormOptions = ComposeOptions<
+  Pick<
+    FormOptions<unknown, [], unknown, void, unknown>,
+    'errorVisibility' | 'listeners' | 'onSubmitInvalid'
   >,
-  'errorVisibility' | 'errorBoundary' | 'listeners'
-> &
-  DefaultListenersMergeOptions
+  'listeners' | 'onSubmitInvalid'
+>
 
 /**
- * Reusable form-group behavior that does not participate in group value
- * inference.
+ * Define reusable field options.
  *
- * Only `onSubmitInvalid` can be shared this way. Its callback receives
- * `unknown` form and group values, so value-dependent behavior should remain
- * in the usage-site form-group options. A usage-site `onSubmitInvalid`
- * property overrides the default even when explicitly set to `undefined`.
+ * - Supports `errorVisibility` and `listeners`.
+ * - The `listeners` array accepts a {@link DefaultOptionConfig} wrapper to
+ *   combine default and local values.
  *
- * @example
- * ```ts
- * const formGroupDefaults: DefaultFormGroupOptions = {
- *   onSubmitInvalid: ({ groupApi }) => {
- *     console.error('Invalid group', groupApi.name)
- *   },
- * }
- * ```
+ * Form and field values passed to these functions are typed as `unknown`.
+ * Put behavior that needs specific value types in the local field options.
  */
-export type DefaultFormGroupOptions = Pick<
-  FormGroupOptions<
-    unknown,
-    string,
-    unknown,
-    FormGroupValidators<unknown>,
-    ScopedErrorTypes
+export type DefaultFieldOptions = ComposeOptions<
+  Pick<
+    FieldApiOptions<
+      unknown,
+      string,
+      unknown,
+      FieldValidators<unknown, string, unknown>,
+      never,
+      unknown,
+      ScopedErrorTypes
+    >,
+    'errorVisibility' | 'listeners'
+  >,
+  'listeners'
+>
+
+/**
+ * Define reusable form group options.
+ *
+ * Only `onSubmitInvalid` is supported. A local function replaces a bare default
+ * function. Use a {@link DefaultOptionConfig} wrapper to call both functions
+ * in the selected order.
+ *
+ * Form and group values passed to these functions are typed as `unknown`.
+ * Put behavior that needs specific value types in the local form-group options.
+ */
+export type DefaultFormGroupOptions = ComposeOptions<
+  Pick<
+    FormGroupOptions<
+      unknown,
+      string,
+      unknown,
+      FormGroupValidators<unknown>,
+      ScopedErrorTypes
+    >,
+    'onSubmitInvalid'
   >,
   'onSubmitInvalid'
 >
 
 /**
- * Collects the reusable defaults owned by one form.
+ * Collects reusable behavior for a form, its rendered fields, and its form groups.
  *
- * Each API resolves its usage-site options against the corresponding entry.
- * The defaults remain form-wide configuration rather than becoming part of
- * form, field, or group value inference.
+ * Each API resolves its local options against the corresponding entry.
+ * Defaults do not affect form, field, or group value inference.
+ *
+ * @example
+ * ```ts
+ * defaultOptions: {
+ *   forms: {
+ *     errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
+ *   },
+ *   fields: {
+ *     listeners: {
+ *       value: [
+ *         {
+ *           triggers: ['blur'],
+ *           run: ({ fieldApi }) => reportFieldBlur(fieldApi.name),
+ *         },
+ *       ],
+ *       behaviour: 'defaultFirst',
+ *     },
+ *   },
+ *   formGroups: {
+ *     onSubmitInvalid: {
+ *       value: ({ groupApi }) => reportInvalidGroup(groupApi.name),
+ *       behaviour: 'localFirst',
+ *     },
+ *   },
+ * }
+ * ```
  */
-export interface DefaultOptions {
-  /** Defaults resolved against form options. */
-  form?: DefaultFormOptions
-  /** Defaults resolved against field options. */
-  field?: DefaultFieldOptions
-  /** Defaults resolved against form-group options. */
-  formGroup?: DefaultFormGroupOptions
+export interface TanStackFormDefaultOptions {
+  /**
+   * Define reusable form options.
+   * - Supports `errorVisibility`, `listeners`, and `onSubmitInvalid`.
+   * - The `listeners` array and `onSubmitInvalid` function accept a
+   *   {@link DefaultOptionConfig} wrapper to combine default and local values.
+   *
+   * Form values passed to these functions are typed as `unknown`. Put behavior
+   * that needs specific form value types in the local form options.
+   */
+  forms?: DefaultFormOptions
+  /**
+   * Define reusable field options.
+   *
+   * - Supports `errorVisibility` and `listeners`.
+   * - The `listeners` array accepts a {@link DefaultOptionConfig} wrapper to
+   *   combine default and local values.
+   *
+   * Form and field values passed to these functions are typed as `unknown`.
+   * Put behavior that needs specific value types in the local field options.
+   */
+  fields?: DefaultFieldOptions
+  /**
+   * Define reusable form group options.
+   *
+   * Only `onSubmitInvalid` is supported. A local function replaces a bare default
+   * function. Use a {@link DefaultOptionConfig} wrapper to call both functions
+   * in the selected order.
+   *
+   * Form and group values passed to these functions are typed as `unknown`.
+   * Put behavior that needs specific value types in the local form-group options.
+   */
+  formGroups?: DefaultFormGroupOptions
 }

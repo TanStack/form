@@ -431,9 +431,11 @@ describe('InternalFormApi - _update', () => {
         listeners: [{ triggers: ['change'], run: incomingListener }],
       },
       {
-        form: {
-          listenersMerge: 'append',
-          listeners: [{ triggers: ['change'], run: defaultListener }],
+        forms: {
+          listeners: {
+            value: [{ triggers: ['change'], run: defaultListener }],
+            behaviour: 'defaultFirst',
+          },
         },
       },
     )
