@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 import {
   callUpdater,
   concatenateFieldNames,
-  evaluate,
   getBy,
   isNil,
   isNotNil,
@@ -57,40 +56,6 @@ describe('utils', () => {
     expect(normalizeToArray(undefined)).toEqual([])
     expect(normalizeToArray('one')).toEqual(['one'])
     expect(normalizeToArray(['one', 'two'])).toEqual(['one', 'two'])
-  })
-
-  it('compares supported value shapes deeply', () => {
-    expect(evaluate(NaN, NaN)).toBe(true)
-    expect(evaluate(1, '1' as never)).toBe(false)
-    expect(evaluate(new Date(1), new Date(1))).toBe(true)
-    expect(evaluate(new Date(1), new Date(2))).toBe(false)
-    expect(
-      evaluate(
-        new File(['a'], 'a.txt', { lastModified: 1 }),
-        new File(['a'], 'a.txt', { lastModified: 1 }),
-      ),
-    ).toBe(true)
-    expect(
-      evaluate(
-        new File(['a'], 'a.txt', { lastModified: 1 }),
-        new File(['b'], 'b.txt', { lastModified: 1 }),
-      ),
-    ).toBe(false)
-    expect(
-      evaluate(
-        new File(['a'], 'a.txt', { lastModified: 1 }),
-        new File(['a'], 'a.txt', { lastModified: 2 }),
-      ),
-    ).toBe(false)
-    expect(evaluate(new Map([['a', 1]]), new Map([['a', 1]]))).toBe(true)
-    expect(evaluate(new Map([['a', 1]]), new Map([['a', 2]]))).toBe(false)
-    expect(evaluate(new Map([['a', 1]]), new Map())).toBe(false)
-    expect(evaluate(new Set(['a']), new Set(['a']))).toBe(true)
-    expect(evaluate(new Set(['a']), new Set(['b']))).toBe(false)
-    expect(evaluate(new Set(['a']), new Set())).toBe(false)
-    expect(evaluate({ a: { b: 1 } }, { a: { b: 1 } })).toBe(true)
-    expect(evaluate({ a: { b: 1 } }, { a: { b: 2 } })).toBe(false)
-    expect(evaluate({ a: 1 }, { a: 1, b: 2 })).toBe(false)
   })
 
   it('concatenates field names with dot and bracket notation', () => {

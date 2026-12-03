@@ -1,7 +1,6 @@
-import { batch } from '@tanstack/store'
+import { batch, compareDeep } from '@tanstack/store'
 import {
   callUpdater,
-  evaluate,
   getBy,
   getTargetField,
   isNotNil,
@@ -217,7 +216,7 @@ export class InternalFormApi<TFormData> implements FormApi<
     return this._setDefaultValueCache(
       values,
       defaultValues,
-      evaluate(defaultValues, values),
+      compareDeep(defaultValues, values),
     )
   }
 

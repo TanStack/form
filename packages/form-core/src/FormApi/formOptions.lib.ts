@@ -1,8 +1,8 @@
-import { batch } from '@tanstack/store'
+import { batch, compareDeep } from '@tanstack/store'
 import { resolveDefaultOptions } from '../defaultOptions.lib'
 import { devtools } from '../devtoolsBridge.lib'
 import { visitAllFormFields } from '../FieldApi/fieldTraversal.lib'
-import { evaluate, getBy, setBy } from '../utils.lib'
+import { getBy, setBy } from '../utils.lib'
 import { applyServerState } from './formServerState.lib'
 import type { AnyInternalFormApi, InternalFormApi } from './FormApi.lib'
 import type { FormValidator } from '../pipeline/validation/formValidators.public'
@@ -87,7 +87,7 @@ export function updateFormOptions<TFormData>(
       form._defaultOptions?.forms,
     )
     const oldOptions = form._options
-    const didDefaultValuesChange = !evaluate(
+    const didDefaultValuesChange = !compareDeep(
       resolvedOptions.defaultValues,
       form._lastUpdateDefaultValues,
     )
