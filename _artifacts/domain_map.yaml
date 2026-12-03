@@ -191,9 +191,9 @@ skills:
         source: packages/react-form/tests/public/field-components/FieldComponents.test-d.tsx
         priority: HIGH
         status: active
-      - mistake: Treat undefined as a local override of shared defaults
-        mechanism: Omitted and undefined local options both inherit configured defaults.
-        correct_pattern: Supply a defined local option to override a default; wrappers control replacement or composition for listeners and invalid-submit callbacks.
+      - mistake: Treat explicit undefined like an omitted listener or invalid-submit callback
+        mechanism: An omitted option inherits its default, but explicit undefined clears bare defaults and replaceDefault wrappers. Composition wrappers and errorVisibility inherit defaults for undefined.
+        correct_pattern: Omit the local property to inherit a replacement default. Use undefined to disable it, or choose defaultFirst or localFirst to retain the default while composing local behavior.
         source: packages/form-core/src/defaultOptions.public.ts
         priority: HIGH
         status: active

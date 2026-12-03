@@ -14,10 +14,13 @@ sources:
   - TanStack/form:packages/form-core/src/defaultOptions.public.ts
   - TanStack/form:packages/form-core/src/defaultOptions.lib.ts
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts
+  - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
   - TanStack/form:packages/form-core/src/FieldApi/fieldOptions.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formOptions.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
   - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts
+  - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts
   - TanStack/form:packages/form-core/src/pipeline/listeners/listeners.public.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts
@@ -31,6 +34,10 @@ sources:
   - TanStack/form:packages/react-form/tests/public/form-options/DefaultFieldBoundaries.tsx
   - TanStack/form:packages/react-form/tests/public/form-options/DefaultFormVisibility.tsx
   - TanStack/form:packages/react-form/tests/public/form-options/FieldVisibilityDefaults.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/InvalidSubmitDefaults.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/ListenerDefaults.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/UndefinedDefaults.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/default-composition.spec.tsx
   - TanStack/form:packages/react-form/tests/public/form-options/default-options.spec.tsx
   - TanStack/form:packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx
   - TanStack/form:packages/react-form/tests/submit-return.test-d.tsx
