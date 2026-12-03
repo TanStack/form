@@ -6,7 +6,11 @@ import {
 } from '../standardSchema.lib'
 import { isPromiseLike } from '../utils.lib'
 import { isErrorResult } from './errors.lib'
-import { createValidatorAbortContext, parseFieldIssues } from './execution.lib'
+import {
+  createValidatorAbortContext,
+  parseFieldIssues,
+  shouldIncludeFieldIssuesInFormErrors,
+} from './execution.lib'
 import type { AnyInternalValidatorInstance } from '../ValidatorInstance.lib'
 import type { InternalFormApi } from '../FormApi/FormApi.lib'
 import type { AnyInternalFieldApi } from '../FieldApi/FieldApi.lib'
@@ -38,7 +42,10 @@ export interface FormMountValidatorPipelineResult {
 
 interface MountValidatorPipelineArgs<in out TResult extends ValidateResult> {
   pipeline: ReadonlyArray<AnyInternalValidatorInstance>
-  getContext: (signal: AbortSignal) => AnyValidatorContext
+  getContext: (
+    signal: AbortSignal,
+    validatorInstance: AnyInternalValidatorInstance,
+  ) => AnyValidatorContext
   scope: 'field' | 'form'
   onResult?: (result: PipelineResult<TResult>) => void
 }
@@ -97,11 +104,16 @@ function executeMountValidator<TResult extends ValidateResult>(
     cancelDebouncer: true,
   })
 
-  const context = getContext(signal)
+  const context = getContext(signal, validatorInstance)
 
   try {
     if (isStandardSchema(validator.run)) {
-      return parseStandardSchema(validator.run, context.value, scope)
+      return parseStandardSchema(
+        validator.run,
+        context.value,
+        scope,
+        shouldIncludeFieldIssuesInFormErrors(validator),
+      )
         .then((result) => {
           if (signal.aborted) {
             return createEmptyMountValidationResult<TResult>()
@@ -293,14 +305,19 @@ export function runFormMountValidatorPipeline({
 }: FormMountValidatorPipelineArgs): FormMountValidatorPipelineResult {
   return runMountValidatorPipeline<FormValidateResult<any>>({
     pipeline,
-    getContext: (signal) => ({
+    getContext: (signal, validatorInstance) => ({
       event: 'mount' as never,
       signal,
       formApi,
       value: formApi.state.values,
       createErrorMap,
       parseIssues: (issues) =>
-        parseStandardSchemaIssues(issues, formApi.state.values, 'form'),
+        parseStandardSchemaIssues(
+          issues,
+          formApi.state.values,
+          'form',
+          shouldIncludeFieldIssuesInFormErrors(validatorInstance.definition),
+        ),
     }),
     scope: 'form',
     onResult,

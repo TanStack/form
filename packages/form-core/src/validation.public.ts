@@ -458,6 +458,13 @@ export type ServerFormValidatorFn<TFormData> = ValidatorFn<
 export interface FormValidator<in out TFormData> extends BaseValidator<
   FormValidatorFn<TFormData> | StandardSchemaV1<TFormData, any>
 > {
+  /**
+   * Whether field-path Standard Schema issues also appear in form errors.
+   * Field errors are still routed to their fields when this is `false`.
+   *
+   * @default true
+   */
+  includeFieldIssuesInFormErrors?: boolean
   runOnSubmit?: boolean | ValidationPredicateFn<TFormData, TFormData, 'form'>
   runOnMount?: boolean
   triggerDebounceMs?:

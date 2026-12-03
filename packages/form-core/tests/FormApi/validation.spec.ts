@@ -147,6 +147,119 @@ describe('form - validation', () => {
       ])
     })
 
+    it('keeps field schema issues out of form errors when configured', async () => {
+      const rootIssue = { message: 'Invalid form' }
+      const fieldIssue = { message: 'Name is required', path: ['name'] }
+      const schema: StandardSchemaV1<{ name: string }> = {
+        '~standard': {
+          version: 1,
+          vendor: 'test',
+          validate: () => ({ issues: [rootIssue, fieldIssue] }),
+        },
+      }
+      const form = new InternalFormApi({
+        defaultValues: { name: '' },
+        validators: [
+          {
+            run: schema,
+            triggers: ['change'],
+            includeFieldIssuesInFormErrors: false,
+          },
+        ],
+      })
+      const field = form._getOrCreateFieldApi({ name: 'name' })
+
+      await form.validate('change')
+
+      expect(form.state.errors).toEqual([rootIssue])
+      expect(field.errors).toEqual([fieldIssue])
+    })
+
+    it('applies schema issue reporting separately to each form validator', async () => {
+      const form = new InternalFormApi({
+        defaultValues: { name: '' },
+        validators: [
+          {
+            run: z.object({ name: z.string().min(1, 'First error') }),
+            triggers: ['change'],
+            includeFieldIssuesInFormErrors: false,
+          },
+          {
+            run: z.object({ name: z.string().min(1, 'Second error') }),
+            triggers: ['change'],
+          },
+        ],
+      })
+      const field = form._getOrCreateFieldApi({ name: 'name' })
+
+      await form.validate('change')
+
+      expect(form.state.errors).toEqual([
+        expect.objectContaining({ message: 'Second error' }),
+      ])
+      expect(field.errors).toEqual([
+        expect.objectContaining({ message: 'First error' }),
+        expect.objectContaining({ message: 'Second error' }),
+      ])
+    })
+
+    it('keeps field-only schema issues on the field and clears them after valid input', async () => {
+      const fieldIssue = { message: 'Name is required', path: ['name'] }
+      const schema: StandardSchemaV1<{ name: string }> = {
+        '~standard': {
+          version: 1,
+          vendor: 'test',
+          validate: (value) => {
+            const data = value as { name: string }
+            return data.name ? { value: data } : { issues: [fieldIssue] }
+          },
+        },
+      }
+      const form = new InternalFormApi({
+        defaultValues: { name: '' },
+        validators: [
+          {
+            run: schema,
+            triggers: ['change'],
+            includeFieldIssuesInFormErrors: false,
+          },
+        ],
+      })
+      const field = form._getOrCreateFieldApi({ name: 'name' })
+
+      await form.validate('change')
+      expect(form.state.errors).toEqual([])
+      expect(field.errors).toEqual([fieldIssue])
+      expect(form.state.isValid).toBe(false)
+
+      field.handleChange('Ada', { causeValidation: false })
+      await form.validate('change')
+      expect(form.state.errors).toEqual([])
+      expect(field.errors).toEqual([])
+      expect(form.state.isValid).toBe(true)
+    })
+
+    it('applies the schema issue setting to parseIssues in a form validator', async () => {
+      const rootIssue = { message: 'Invalid form' }
+      const fieldIssue = { message: 'Name is required', path: ['name'] }
+      const form = new InternalFormApi({
+        defaultValues: { name: '' },
+        validators: [
+          {
+            run: ({ parseIssues }) => parseIssues([rootIssue, fieldIssue]),
+            triggers: ['change'],
+            includeFieldIssuesInFormErrors: false,
+          },
+        ],
+      })
+      const field = form._getOrCreateFieldApi({ name: 'name' })
+
+      await form.validate('change')
+
+      expect(form.state.errors).toEqual([rootIssue])
+      expect(field.errors).toEqual([fieldIssue])
+    })
+
     it('handles validators returning error arrays', async () => {
       const form = new InternalFormApi({
         defaultValues: { name: '' },
@@ -654,6 +767,33 @@ describe('form - validation', () => {
         expect(form.state.errors).toEqual([
           expect.objectContaining({ message: 'Name is required' }),
         ])
+      })
+    })
+
+    it('applies the schema issue setting during mount validation', async () => {
+      const fieldIssue = { message: 'Name is required', path: ['name'] }
+      const schema: StandardSchemaV1<{ name: string }> = {
+        '~standard': {
+          version: 1,
+          vendor: 'test',
+          validate: () => ({ issues: [fieldIssue] }),
+        },
+      }
+      const form = new InternalFormApi({
+        defaultValues: { name: '' },
+        validators: [
+          {
+            run: schema,
+            runOnMount: true,
+            triggers: [],
+            includeFieldIssuesInFormErrors: false,
+          },
+        ],
+      })
+
+      await vi.waitFor(() => {
+        expect(form.state.errors).toEqual([])
+        expect(form._tryGetFieldApi('name')?.errors).toEqual([fieldIssue])
       })
     })
 

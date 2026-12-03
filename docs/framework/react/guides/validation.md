@@ -164,6 +164,25 @@ validator index in `schemaOutputs` during submit (for example,
 `schemaOutputs[0]`); `value` remains the form's raw editable state rather than
 the parsed output.
 
+By default, a form-level Standard Schema validator also includes every schema
+issue in `form.state.errors`, including issues routed to fields. To show only
+issues without a field path in form errors, set
+`includeFieldIssuesInFormErrors: false` on that validator:
+
+```tsx
+validators: [
+  {
+    triggers: ['change'],
+    run: accountSchema,
+    includeFieldIssuesInFormErrors: false,
+  },
+]
+```
+
+Field-path issues still appear in `field.errors` and keep the form invalid.
+The same setting applies when that form validator returns schema issues through
+`parseIssues`.
+
 For custom schema routing, call a schema's safe parse API inside `run` and pass
 its issues to the provided `parseIssues` helper.
 

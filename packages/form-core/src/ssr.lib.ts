@@ -2,6 +2,7 @@ import { batch } from '@tanstack/store'
 import { defaultInternalBaseFieldMeta } from './FieldApi/fieldState.lib'
 import { visitAllFormFields } from './FieldApi/fieldTraversal.lib'
 import { parseStandardSchemaIssues } from './standardSchema.lib'
+import { shouldIncludeFieldIssuesInFormErrors } from './validation/execution.lib'
 import { evaluate } from './utils.lib'
 import { runValidatorPipeline } from './validation'
 import { createErrorMap } from './validation.public'
@@ -149,14 +150,19 @@ export async function validateServerValues<
         formApi: undefined,
       },
       hasFailedBefore: false,
-      getContext: (ctx) => ({
+      getContext: (ctx, validator) => ({
         event: 'server',
         signal: ctx.signal,
         formApi: undefined,
         value: values,
         createErrorMap,
         parseIssues: (issues) =>
-          parseStandardSchemaIssues(issues, values, 'form'),
+          parseStandardSchemaIssues(
+            issues,
+            values,
+            'form',
+            shouldIncludeFieldIssuesInFormErrors(validator),
+          ),
       }),
       scope: 'form',
     })
