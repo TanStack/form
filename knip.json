@@ -2,6 +2,10 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "ignoreFiles": ["**/*.regressions.ts"],
   "workspaces": {
+    ".": {
+      "entry": ["kiira.config.ts"],
+      "ignoreDependencies": ["kiira"]
+    },
     "packages/vue-form": {
       "entry": ["tests/type-inference.vue"]
     },
