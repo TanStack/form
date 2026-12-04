@@ -26,7 +26,6 @@ const blockedPages = [
   'docs/framework/solid/guides/validation.md',
   'docs/framework/vue/guides/debugging.md',
   'docs/migrate-from-v1.md',
-  'docs/overview.md',
   'docs/philosophy.md',
   'docs/splitting-forms.md',
 ]
