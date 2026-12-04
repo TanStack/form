@@ -328,12 +328,12 @@ function FormGroupSubscribeWithoutGroupErrorsTypes() {
         <group.Subscribe
           selector={(state) => {
             expectTypeOf(state.errors).not.toBeNever()
-            expectTypeOf(state.errors).toEqualTypeOf<Array<never>>()
+            expectTypeOf(state.errors).toEqualTypeOf<Array<ValidationIssue>>()
             return state.errors
           }}
         >
           {(errors) => {
-            expectTypeOf(errors).toEqualTypeOf<Array<never>>()
+            expectTypeOf(errors).toEqualTypeOf<Array<ValidationIssue>>()
             return null
           }}
         </group.Subscribe>
@@ -358,7 +358,7 @@ function FormGroupWithoutValidatorsTypes() {
         expectTypeOf<FormGroupErrorTypesOf<typeof group>>().toEqualTypeOf<
           ScopedErrorTypes<never, never>
         >()
-        expectTypeOf(group.state.errors).toEqualTypeOf<Array<never>>()
+        expectTypeOf(group.state.errors).toEqualTypeOf<Array<ValidationIssue>>()
         return null
       }}
     </form.FormGroup>
