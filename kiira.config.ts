@@ -56,6 +56,23 @@ const reactHook = createFixture({
   after: '}',
 })
 
+const reactAppFormHook = createFixture({
+  base: reactWithHelpers,
+  before: `
+    import { createFormHook } from '@tanstack/react-form'
+
+    const { useAppForm } = createFormHook({
+      fieldComponents: {},
+      formComponents: {},
+    })
+
+    declare function toast(message: string): void
+
+    function Example() {
+  `,
+  after: '}',
+})
+
 const reactForm = createFixture({
   base: reactHook,
   before: `
@@ -165,6 +182,7 @@ export default defineConfig({
     react,
     reactWithHelpers,
     reactHook,
+    reactAppFormHook,
     reactForm,
     preact,
     solid,

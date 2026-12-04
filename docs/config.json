@@ -79,6 +79,21 @@
       ]
     },
     {
+      "label": "Composition",
+      "children": [],
+      "frameworks": [
+        {
+          "label": "react",
+          "children": [
+            {
+              "label": "Default Options",
+              "to": "framework/react/guides/default-options"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "label": "Outdated guides",
       "collapsible": true,
       "defaultCollapsed": true,
