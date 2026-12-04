@@ -3,6 +3,9 @@ id: arrays
 title: Arrays
 ---
 
+> [!WARNING] Outdated guide
+> This guide is being reworked for TanStack Form v2. Some examples and API details may be outdated.
+
 TanStack Form fields can hold arrays just like any other value. The important distinction is whether the array is the field value itself or whether you're rendering fields for the items inside it.
 
 If one control reads and replaces the whole array, use a regular field. If you're rendering fields for individual items and need to add, remove, or reorder them, use an array field.

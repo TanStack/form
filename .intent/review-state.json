@@ -27,12 +27,13 @@
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
-      "fingerprint": "3c4982d20906ec65ed0ab187abfb84852b182128f180a4f29aa3a4bd8c872c47",
+      "fingerprint": "91b5f99f5d37152043379661848e50ebca226b29015694b82df4c3d31f241f60",
       "snapshot": {
+        "docs/framework/react/guides/validation-outputs.md": "b677d74c41a6ca524d6888325585a5fa56f59e46fde35910d4bc09d1da3424d9",
         "examples/react/next-server-actions-zod/src/app/shared-code.ts": "5ab18c120bd3ac6190d8613b1ac53010225fd877438dcca00b2b859ad1e17fb8",
         "examples/react/standard-schema/package.json": "dcf4c41100c1f67e4abe7829daf02e1863caeb24225e7b71008ac7fb6d738843",
         "examples/react/standard-schema/src/index.tsx": "778f6a9566935d05773ca0ed37157819473f77bb69bac76a1383df6c4084eef8",
-        "packages/form-core/skills/schema-validation/SKILL.md": "bf6d6158df4a49fc27c99fcfc7f42e03f7c5fec5164d7f43443a5773bc5ca479",
+        "packages/form-core/skills/schema-validation/SKILL.md": "15e23388584541c5214cda4ce8574f66b5dbd48948f1aa952526a063257eadb4",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
         "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "84cc59475d6e401c8c83ea593a2323e1aedc9f7bec7a134993472dae6873fc5f",
         "packages/form-core/src/validation/results/parseIssues.lib.ts": "44d8e52e10f3d4effac7067957635effee59ce6ee185957ac7c79f3b8c5a4600",
@@ -41,18 +42,22 @@
         "packages/react-form/tests/public/submission-handling/SubmissionWizard.tsx": "357224681ab34ce593320a50b2bb06e6df0918709e7f3b8aa26c2ddb7a55c46a",
         "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d"
       },
-      "head": "0847323b459d2b10d38b075804e475c35781f781",
-      "outcome": "no-change",
-      "reason": "Trivial changes",
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "updated",
+      "reason": "Added the validation-outputs guide as source evidence for Standard Schema runners, positional validatorOutputs, parseIssues, and createOutput. Existing guidance already distinguishes editable input from parsed submission output.",
       "evidence": [
-        "Changed: packages/form-core/src/validation/results/parseIssues.lib.ts at 0847323b459d2b10d38b075804e475c35781f781"
+        "Compared docs/framework/react/guides/validation-outputs.md with the existing schema-validation skill, provider reference, standardSchema.lib.ts, and public ValidatorOutputs.test-d.tsx cases.",
+        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked.",
+        "pnpm --dir packages/react-form test:types passed; no new form-level transform runtime scenario was run because this branch changes documentation and tooling only."
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "68d58f4bce887b4bc19bf2870cb99a5fddebd2c9cb12a1f9c503fe56211bb614",
+      "fingerprint": "ed69c8205857d80fa1d3a32213a6b6a1afcfdcc3539ff5f714e22a954a032783",
       "snapshot": {
+        "docs/framework/react/guides/showing-errors.md": "d2129e5ad1df6340315c289aeb96ce6970b62b2ac5eeef1639ec1a9bd8111562",
+        "docs/overview.md": "1be400373f9e835dfcb9ebbf4bb0aad8f37efc579f70e7eff003a1ce53f17505",
         "examples/react/basic/src/index.tsx": "dd77f336f998ec218737284fc0a5c99d18694ea1b0dffba49bdf0b724d5d2e61",
-        "packages/form-core/skills/validation/SKILL.md": "816f53251fafb911b8da11eb5ff9df64a491544005f5456cffc74f627f33a2d6",
+        "packages/form-core/skills/validation/SKILL.md": "8a840e5bc02b1a32974132a52e8f7f6505ff0e40f177112d72d519734310acfc",
         "packages/form-core/src/FormApi/errorVisibility.public.ts": "58af5f76e996dec697b0ce238c77b9a8a1a578a30756020dd48c64eb9bbd11af",
         "packages/form-core/src/pipeline/validation/formValidators.public.ts": "18ce4ab055bc5276820b040b0d871d1b924e0cdd3f35fec4a3be4d2acf273e42",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "8f6eb400ea530cdca0093cfc114d980bd1d048800a5ef62c7a2724f9d5312cdb",
@@ -69,28 +74,32 @@
         "packages/react-form/tests/public/validation-execution/submit-only-validation.spec.tsx": "748ff2eea362005f301722e5374bff8a03dea1f33e42edb2a37d5385d5963289",
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f"
       },
-      "head": "971b0f16bd88c49c6cb4a79ddce167c55a6e7732",
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
       "outcome": "updated",
-      "reason": "Clarified form-validator triggerDebounceMs callbacks with a current-value example, field/group parity, restarted change/blur delays, and immediate mount/server/submission validation.",
+      "reason": "Mapped the new showing-errors guide and rewritten overview to the existing validation skill. Ordered run validators, submission independent of triggers, message objects, and errorVisibility remain consistent with current core behavior.",
       "evidence": [
-        "packages/form-core/src/pipeline/validation/formValidators.public.ts now accepts number | ValidationDebounceFn for form validators. Reviewed ValidationDebounceFn and field/group policies in validation.public.ts and the existing callback resolution in pipeline/selection.lib.ts and pipeline/validation/clientValidation.lib.ts.",
-        "Core and React package type checks passed. The disposable example check compiled the exact inline callback in formOptions against the public core entry point, along with the validation skill's three fenced examples.",
-        "pnpm --dir packages/form-core test:lib tests/FormApi/validation.spec.ts -t 'debounc|triggerDebounceMs' --coverage.enabled=false passed four selected tests, covering rapid-change debounce, ordered/partial errors, and immediate mount validation.",
-        "pnpm --dir packages/react-form test:lib public/validation-execution public/array-field-subscriptions public/submission-handling/group-submission.spec.tsx --coverage.enabled=false --no-passWithNoTests passed 82 browser tests across normal and Strict Mode.",
-        "Dynamic form-validator callback timing was checked through source and types, not a dedicated new runtime scenario. No fresh consumer discovery evaluation was run."
+        "Compared the React overview and showing-errors guide with errorVisibility.public.ts, fieldState.lib.ts, Subscribe.public.tsx, and the existing scheduling and schema skills.",
+        "The focused public React array-field-subscriptions, touched-state, error-visibility, field-groups, and group-submission suites passed all 80 checks across normal and Strict Mode; pnpm --dir packages/react-form test:types passed.",
+        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2608e2830e5716f913efd45ccaf37dbcee4fa82948eec8685c76b60876921e01",
+      "fingerprint": "8f57a980429b97234d003e667b4c7f11e6e3560519ffaecc8a4938408fa543a2",
       "snapshot": {
         "_artifacts/domain_map.yaml": "01254fc13a128d81b81640179ee7f30017bf1523d0c7f3ef4595e38e0ca68e1e",
         "_artifacts/skill_spec.md": "19f8cb38e623590eaa3fb1f874cea9ff112759e45ffa712930409cd0b250dbc5",
-        "_artifacts/skill_tree.yaml": "0d59cb341f5fb8290149bb461f2603e4f135d8fc45eb7efd63193ca6eb80fa69",
-        "docs/arrays.md": "f62aa8f51c1317601d8dc440b924965582a1267d6e32d7606237b8e2247db469",
-        "docs/framework/react/guides/async-initial-values.md": "6535fc280ba695b8b917cbe11d2d5bee860116ddd7ed19e753fdf1e3ebadfc9d",
-        "docs/framework/react/guides/field-groups.md": "7772920189031aebf912fa46e6bf713c8989b05355b83cf4fe2e9648f4746d0f",
+        "_artifacts/skill_tree.yaml": "09a00fbde54e775365bad7335ca9f366e9e7fcefb4a6d9b0b91d9522e1bb9ac9",
+        "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
+        "docs/framework/react/guides/array-fields.md": "027dafc9d0a4645dcf54288f3a3746c938170c329b7f5b3c005d3065d26ab718",
+        "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
+        "docs/framework/react/guides/field-groups.md": "52e4ee3b5fe8690766aa5a7fb94b8db7c2816818f1969e987333123a32322913",
+        "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
+        "docs/framework/react/guides/initial-values-and-resetting.md": "1623e778f61725d660a273b76d067820fe5f56f2a62cd59b3c5c6d6aff07ca9d",
+        "docs/framework/react/guides/showing-errors.md": "d2129e5ad1df6340315c289aeb96ce6970b62b2ac5eeef1639ec1a9bd8111562",
+        "docs/framework/react/guides/validation-outputs.md": "b677d74c41a6ca524d6888325585a5fa56f59e46fde35910d4bc09d1da3424d9",
         "docs/migrate-from-v1.md": "e7cfa49abf34d3d013d2bb72e50a70fa3c510a5037f24494704e7f8e15273920",
-        "docs/splitting-forms.md": "ebc7c87c993a45a97d7a878d0b015444864dbf094997f182dc19d42a37f1314b",
+        "docs/overview.md": "1be400373f9e835dfcb9ebbf4bb0aad8f37efc579f70e7eff003a1ce53f17505",
+        "docs/splitting-forms.md": "b60cda92de7d6224a5420e98d899ff742187527c5fd442ce74290dff1e7a6e09",
         "examples/react/basic-splitting-form/src/FieldError.tsx": "078970fa406f9b31b66465a9016a063057b2b38c09d5a4a14ef18b06778a2dec",
         "examples/react/basic-splitting-form/src/FormSection.tsx": "381ad9b1aefb79afb882f7f1112873d0b475eb4eb5f5dc4241dfa9b97f461be0",
         "examples/react/basic-splitting-form/src/FormSubmitButton.tsx": "bd2c2b374499457009a30f3bcaa8c3360e4c8bd7a0b6b5a9a327b5533506d518",
@@ -113,9 +122,9 @@
         "examples/react/standard-schema/package.json": "dcf4c41100c1f67e4abe7829daf02e1863caeb24225e7b71008ac7fb6d738843",
         "examples/react/standard-schema/src/index.tsx": "778f6a9566935d05773ca0ed37157819473f77bb69bac76a1383df6c4084eef8",
         "packages/form-core/skills/form-options/SKILL.md": "9c642022ea8218393a4af9373406fb7cdcb2963a5208decaae650f8aed2ce1e1",
-        "packages/form-core/skills/schema-validation/SKILL.md": "bf6d6158df4a49fc27c99fcfc7f42e03f7c5fec5164d7f43443a5773bc5ca479",
+        "packages/form-core/skills/schema-validation/SKILL.md": "15e23388584541c5214cda4ce8574f66b5dbd48948f1aa952526a063257eadb4",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
-        "packages/form-core/skills/validation/SKILL.md": "816f53251fafb911b8da11eb5ff9df64a491544005f5456cffc74f627f33a2d6",
+        "packages/form-core/skills/validation/SKILL.md": "8a840e5bc02b1a32974132a52e8f7f6505ff0e40f177112d72d519734310acfc",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "b7d8400b68181164d4044f3707ab310b28844f0ce6630fcc71213131b41544b2",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "0956f4de0acc1026dba1ba4c95e7db184f74d8cfeba8082d84da870326607b50",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
@@ -142,13 +151,13 @@
         "packages/form-core/tests/validation-output.test.ts": "2bb2d9a177a4fac12d57133d73cc122c3a57d480ccd827ad4ff54607c6e8f809",
         "packages/form-core/tests/validation.test-d.ts": "199bf4366fa6bfe5d93c709515407e537878ee3b9fcc9cc178e2392852d92e64",
         "packages/react-form/skills/app-forms/SKILL.md": "67e3083bdc9c795f741f82c1023c9cc5bccfe0aa25f1df11775b57cc9c82f9d5",
-        "packages/react-form/skills/arrays/SKILL.md": "1ecc26df99c0bedf5abce92387076f1be2761fa092d04ab08c7628334963f012",
-        "packages/react-form/skills/async-initial-values/SKILL.md": "9a5ac22e957446cbb0d0aa3c4c72871ec9099332c01a0b57144cdb0c88a0eb54",
+        "packages/react-form/skills/arrays/SKILL.md": "bcc29ace3efc8283a0fab418623d688cb43a6089870cfef7a733a819905a7c0d",
+        "packages/react-form/skills/async-initial-values/SKILL.md": "0952910f75f0f6527b9f75eb9b9f54ebd10f6802e0710ca2e5a4666e8cfefcd4",
         "packages/react-form/skills/field-groups/SKILL.md": "2aaa02d27f72c0dfdd158d9dec5fec69547ae03363998d5853c4432f5c8206b6",
         "packages/react-form/skills/form-context/SKILL.md": "3612b43c0b27a18863de01faa9e0fc827283fa06315817c20ffb8169da332a8b",
         "packages/react-form/skills/form-groups/SKILL.md": "c1b29ab10066e942c2756dc4cb360f5b3d9b7f59333a1afc9fdf4b9de553d9a5",
-        "packages/react-form/skills/splitting-forms/SKILL.md": "f5991de8ce14f28b7c3f84a2a5d7b2868199c489a148aeddb337d393474fbf76",
-        "packages/react-form/skills/subscriptions/SKILL.md": "0ec26bfc342a28080d8b5b2420f2fe85c4fb89c380ad5720dc4ce80620ee6a18",
+        "packages/react-form/skills/splitting-forms/SKILL.md": "f719031e76d5a27f588dac4c74fa0db17a1fcdaac4a0adff1249c5691d333bc2",
+        "packages/react-form/skills/subscriptions/SKILL.md": "6a85a81b09ace31952236dcd9f9256e968ebd9196a41e3d88611b3d9fe766478",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "6655c212ca4ee56634fc666d71f23757c5e2f6cbd36c2527fc03886872a6bd5c",
         "packages/react-form/src/AppForm/contexts.lib.ts": "d200c9aa9eee48dd76cb2e57a685608a4f96aad33510408bda3ef7fd26ceda0f",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "4f1bb0bcfb3d6849b81ba46d2746585f7f69a74fe1835879d3bd1f191acc6335",
@@ -227,16 +236,14 @@
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f",
         "packages/react-form/tests/submit-return.test-d.tsx": "224b3a8f92af2a55eca968dc48715a83ab1230de98e5c309d3d6d70ee8d23091"
       },
-      "head": "7769585b3881bd6b03c1d880ac2648c5df37cff4",
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
       "outcome": "updated",
-      "reason": "Reconciled the existing error-inference coverage with the form and group state-array fallback. The domain map names the fallback in app-forms and form-groups coverage, the spec assigns each explanation to its existing skill, and the synchronized tree includes the new public-state and React group-test source evidence. Skill inventory, package ownership, prerequisites, review exclusions, and the gap for adapter-specific workflows remain accurate.",
+      "reason": "Synchronized seven new source mappings for six existing skills in skill_tree.yaml. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: tasks, failure modes, package ownership, prerequisites, and the open non-React workflow gaps remain accurate, so the domain map and spec need no edits.",
       "evidence": [
-        "Reviewed _artifacts/domain_map.yaml, _artifacts/skill_spec.md, and _artifacts/skill_tree.yaml together against the full branch diff and affected skills.",
-        "Added FormApi.public.ts to app-forms sources and validation/state.public.ts plus React tests/FormGroup.test-d.tsx to form-groups sources, covering the previously unmapped state declaration and React group type cases.",
-        "Reviewed the remaining unmapped Preact group type assertions: they verify the same shared core contract and do not establish a separate Preact authoring workflow or require a new skill.",
-        "pnpm exec intent maintainer sync --artifacts _artifacts completed; pnpm exec prettier --write _artifacts/skill_tree.yaml preserved the existing format, leaving only three source additions in the tree.",
-        "Core build with publint, core and React type checks, and all configured Preact type checks passed. pnpm exec intent validate passed all 11 skills; fresh intent:status reports no authoring problems or stale files; git diff --check passed.",
-        "No runtime checks or fresh consumer evaluations were run for this type-only branch. No library behavior, examples, generated API documentation, or prior planning history was changed."
+        "The five new React guides cover existing arrays, defaults/reset, subscriptions, visibility, and schema-output tasks; the React overview also demonstrates validation and extracted value-typed controls.",
+        "pnpm exec intent maintainer sync --artifacts _artifacts completed; inspected the final diff after formatting the tree. Intent status reports no authoring problems or stale files.",
+        "The focused public React array-field-subscriptions, touched-state, error-visibility, field-groups, and group-submission suites passed all 80 checks across normal and Strict Mode; pnpm --dir packages/react-form test:types passed.",
+        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked."
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -305,12 +312,13 @@
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
-      "fingerprint": "50310247ea05d6741f2f6a967c789b4c392ed55d3d0fa588d7cdc620c3e6caf1",
+      "fingerprint": "097c7f244f54d69c493890727e0cee062ac6ea25679309ab4c3738d09fac6cf9",
       "snapshot": {
-        "docs/arrays.md": "f62aa8f51c1317601d8dc440b924965582a1267d6e32d7606237b8e2247db469",
+        "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
+        "docs/framework/react/guides/array-fields.md": "027dafc9d0a4645dcf54288f3a3746c938170c329b7f5b3c005d3065d26ab718",
         "packages/form-core/src/FormApi/array-methods.lib.ts": "64fd1f3c401f1781009a3b672048d02049d5ee3769120d228061c39ec1f82631",
         "packages/form-core/tests/FormApi/array-methods.lib.spec.ts": "0fd303e069876e7477f8f57a76b93f7aeb3d87c320ce1143dba88dee159bc2a5",
-        "packages/react-form/skills/arrays/SKILL.md": "1ecc26df99c0bedf5abce92387076f1be2761fa092d04ab08c7628334963f012",
+        "packages/react-form/skills/arrays/SKILL.md": "bcc29ace3efc8283a0fab418623d688cb43a6089870cfef7a733a819905a7c0d",
         "packages/react-form/src/ReactForm/Components.public.ts": "be39808d7cec4b814d5fcd74160a947839e3e81597e5d0fb46443c5e55f3d5ee",
         "packages/react-form/tests/public/array-field-subscriptions/AppArrayMetaSubscriptions.tsx": "b1486a5bd7640494b3a53861262553cae4ebdac46747d112018ad1aa66324804",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "d28e8e3dc6c16a32f82f26a4724af3cfcac46a057767b90917f8957b14ec2481",
@@ -318,43 +326,41 @@
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440"
       },
-      "head": "161624f8048a5ec91e895ef8282644d3c101b218",
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
       "outcome": "updated",
-      "reason": "Added the React workflow for whole-array controls versus editable rows, stable keys and indexed names, structural methods, and optional metadata subscription. Fresh consumer sections selected this skill through Intent and passed row moves/removals, empty-list insertion, and metadata displays.",
+      "reason": "Mapped the new array-fields guide and linked it as the current array reference while retaining the earlier source. Existing Field/ArrayField selection, structural mutation, stable keys, and subscribeToMeta advice remain accurate.",
       "evidence": [
-        "Source HEAD 161624f8048a5ec91e895ef8282644d3c101b218; @tanstack/react-form 2.0.0-alpha.3; installed Intent 0.5.6.",
-        "Intent validate packages/react-form/skills passed all 6 skills without warnings. All 8 complete TypeScript/TSX examples compiled against the packed public package. React package type check passed.",
-        "64 focused existing React public browser checks passed across normal and Strict Mode. Separate unchanged consumer grader passed its type checks (7 expected rejection cases) and all 14 browser checks across both modes.",
-        "Three fresh consumers selected all 6 React skills via normal Intent catalog/load commands. The packed skill hashes match the final working tree. Prompts, successful-load logs, reference and negative controls, solutions, and results.json are in /tmp/tanstack-react-intent-evaluation/.",
-        "Scope: one observed positive combined task per consumer, covering two React skills each. Adjacent negative activation, repetitions, and a without-skill baseline were not run."
+        "Compared both array guides with Components.public.ts, fieldSubscriptions.lib.ts, the structural methods, and public array subscription scenarios.",
+        "The focused public React array-field-subscriptions, touched-state, error-visibility, field-groups, and group-submission suites passed all 80 checks across normal and Strict Mode; pnpm --dir packages/react-form test:types passed.",
+        "The array-fields guide's snippets passed Kiira as part of the 39 passing snippets in five new guides."
       ]
     },
     "skill:packages/react-form/skills/async-initial-values/SKILL.md": {
-      "fingerprint": "9cb67394d287bae752fb6be7f8a4b8a1c8532e2cb3078ed89401906dc0066e49",
+      "fingerprint": "29459d740d35fb5cf066a2c8fffff8d9ae60fab2a04120933b6f39fe063df84c",
       "snapshot": {
-        "docs/framework/react/guides/async-initial-values.md": "6535fc280ba695b8b917cbe11d2d5bee860116ddd7ed19e753fdf1e3ebadfc9d",
+        "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
+        "docs/framework/react/guides/initial-values-and-resetting.md": "1623e778f61725d660a273b76d067820fe5f56f2a62cd59b3c5c6d6aff07ca9d",
         "examples/react/query-integration/src/app.tsx": "515d1ef3b7fa3e4936c85c6bceac2952ccaf6c59b5e792745c5751b9e8eb7d06",
-        "packages/react-form/skills/async-initial-values/SKILL.md": "9a5ac22e957446cbb0d0aa3c4c72871ec9099332c01a0b57144cdb0c88a0eb54",
+        "packages/react-form/skills/async-initial-values/SKILL.md": "0952910f75f0f6527b9f75eb9b9f54ebd10f6802e0710ca2e5a4666e8cfefcd4",
         "packages/react-form/src/ReactForm/ReactFormApi.lib.tsx": "6a12b46608c0d94db1255ea38c8b478b41daace8d2e8a9c66c74e7ddc77c3f60",
         "packages/react-form/tests/public/touched-state/SubmissionTouch.tsx": "329e5d364957ba316ac08752babb1d0aff608633a120efe7b6c47bfb5122b56a",
         "packages/react-form/tests/public/touched-state/SubmittedDefaults.tsx": "ce9656f04f81be86e886a0a8874d93079d46d611dfb675c5ba09b99242594127",
         "packages/react-form/tests/public/touched-state/SubmittedGroupDefaults.tsx": "e243cb214cd00c11b54b00510d30bdbb7d6302b529c699d73cbfca81a87b0bd7",
         "packages/react-form/tests/public/touched-state/touched-state.spec.tsx": "161276e68d034f5fa078f3727041dbe49bb0d0bb40ad030b8d1b9544c5503f57"
       },
-      "head": "83321559b8d5f34cd9a0a15a370cfe9ec0aae9e1",
-      "outcome": "no-change",
-      "reason": "ReactFormApi.lib.tsx only replaces the constructor's defaults type with TanStackFormDefaultOptions. Loading complete defaults, touched-field preservation on refresh, record-key remounting, and deliberate reset still follow the existing async editor guidance.",
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "updated",
+      "reason": "Mapped and linked the new initial-values-and-resetting guide while retaining the previous async guide and query example. Touched values survive updated defaults, record switches need a keyed editor or deliberate reset, and reset establishes the accepted baseline.",
       "evidence": [
-        "Read the branch diff for ReactFormApi.lib.tsx, the current public useForm hook, both async-initial-values examples, their source mappings, and the touched-default fixtures.",
-        "Passed 36 existing focused React browser checks across normal and Strict Mode with pnpm --dir packages/react-form test:lib tests/public/form-options/default-options.spec.tsx tests/public/error-visibility/error-visibility.spec.tsx tests/public/touched-state/touched-state.spec.tsx tests/createFormHook.spec.tsx --coverage.enabled=false --no-passWithNoTests (run together with the disposable composition checks).",
-        "Passed pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false. The React check also compiled the published app-forms example through its public source entry point and disposable assertions for unknown shared values, inferred local values, and rejection of shared validators/error boundaries.",
-        "The useForm examples provide defaultValues directly and do not use the removed createFormHook default properties; no guidance edit is required for this skill."
+        "Compared the new defaults/reset guide with the existing async skill, ReactFormApi.lib.tsx, updateFormOptions, reset's public contract, and the public touched-state scenarios.",
+        "The focused public React array-field-subscriptions, touched-state, error-visibility, field-groups, and group-submission suites passed all 80 checks across normal and Strict Mode; pnpm --dir packages/react-form test:types passed.",
+        "The initial-values-and-resetting guide's snippets passed Kiira as part of the 39 passing snippets; no fresh consumer evaluation was run."
       ]
     },
     "skill:packages/react-form/skills/field-groups/SKILL.md": {
-      "fingerprint": "7d27b7bfebe3e1aa05e52db4ca925020173cacd9ef59a92331b715e604481dd9",
+      "fingerprint": "fc77bb8d80577c8c4772313a368bb7d591568547c1db8e60b25fdeb50d51c7ec",
       "snapshot": {
-        "docs/framework/react/guides/field-groups.md": "7772920189031aebf912fa46e6bf713c8989b05355b83cf4fe2e9648f4746d0f",
+        "docs/framework/react/guides/field-groups.md": "52e4ee3b5fe8690766aa5a7fb94b8db7c2816818f1969e987333123a32322913",
         "examples/react/field-groups/src/fieldGroups/dateRange.tsx": "8fd9e8a4d365892a0f7d3be18fa25eca7c33f36f5dbf53a0743e61b9f638b45c",
         "examples/react/field-groups/src/fieldGroups/fieldBounds.tsx": "6afc5b4a591858e8f0112be748e9fa808527050e0a037a55e12ae3a79eb6455c",
         "examples/react/field-groups/src/fieldGroups/numberRange.tsx": "fd05d6caf09cf3f1e73450766881719250af5783ed8f3348dc0e99eed7f7d860",
@@ -367,16 +373,12 @@
         "packages/react-form/tests/public/field-groups/MemoizedFieldGroup.tsx": "c92a51ac28a42f337a0dce51867eb3d07773cca0ff79a39994278c087fa848dc",
         "packages/react-form/tests/public/field-groups/field-groups.spec.tsx": "332aa8911d3e912bc5f888d1c53ac7251f2b4f9ee367eb44465de36a865bd413"
       },
-      "head": "da61b04f34cebba9eb4687f47a53fef67818e1c6",
-      "outcome": "updated",
-      "reason": "Recommend typed props for sections belonging to one form; keep field groups scoped to reuse across different parent shapes and paths.",
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The mapped field-group guide only gains the outdated-guide callout. Virtual bindings, typed virtual values, mapped watches, and the distinction between reusable field groups and scoped form groups remain accurate; no field-group implementation changed.",
       "evidence": [
-        "Verified against working-tree public types, docs/splitting-forms.md, and examples/react/basic-splitting-form at source revision da61b04f34cebba9eb4687f47a53fef67818e1c6; library version 2.0.0-alpha.3 and installed Intent 0.5.6. This batch changes guidance and package skill inclusion, not library runtime behavior.",
-        "pnpm exec intent validate packages/react-form/skills passes all 8 React skills without warnings. Core and React builds pass, including publint. pnpm --dir packages/react-form test:types passes after the core build.",
-        "All 4 exact skill example files compile against the packed public API. A separate public-API type example rejects an incompatible section prop while demonstrating that an incompatible context provider and typed consumer can compile.",
-        "The disposable reference task passes the protected type grader with 6 expected rejection cases and all 4 browser checks across normal and Strict Mode. A section with a separate form fails all 4 browser checks; an AnyFieldApi text control fails 2 expected-rejection checks.",
-        "One fresh consumer with no authoring conversation discovered and loaded @tanstack/react-form#splitting-forms through the installed Intent list/load commands. It passed its own type check, the unchanged protected type grader, and all 4 browser checks. No explicit library-managed call generics or casts were used. Adjacent negative discovery prompts, repetitions, and a without-skill comparison remain unmeasured.",
-        "All four changed skill hashes match the evaluated package archive. The archive includes the new skill and its conditional relative links resolve. Both YAML planning records parse; all 11 skill paths, map entries, and local prerequisites are consistent. Evidence is retained in /tmp/tanstack-splitting-forms-evaluation/ and _artifacts/skill_spec.md."
+        "Inspected the exact branch diff for docs/framework/react/guides/field-groups.md and compared the published skill with the current binding APIs and public field-group cases.",
+        "The focused public React array-field-subscriptions, touched-state, error-visibility, field-groups, and group-submission suites passed all 80 checks across normal and Strict Mode; pnpm --dir packages/react-form test:types passed."
       ]
     },
     "skill:packages/react-form/skills/form-context/SKILL.md": {
@@ -403,10 +405,11 @@
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "441c2ad28e2a46300b24b7242d5b5a2777e62f98519aaa30c75db7734dea059d",
+      "fingerprint": "391b807d6f76c929258ded7357ac45f45d3739f5029e3c8213bbb078819401cb",
       "snapshot": {
+        "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
         "docs/migrate-from-v1.md": "e7cfa49abf34d3d013d2bb72e50a70fa3c510a5037f24494704e7f8e15273920",
-        "packages/react-form/skills/subscriptions/SKILL.md": "0ec26bfc342a28080d8b5b2420f2fe85c4fb89c380ad5720dc4ce80620ee6a18",
+        "packages/react-form/skills/subscriptions/SKILL.md": "6a85a81b09ace31952236dcd9f9256e968ebd9196a41e3d88611b3d9fe766478",
         "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "94edfa36a4ba23132f96073168505bba3b21fa3cda274a97f025ee0af5ecb37c",
         "packages/react-form/src/ReactForm/Components.lib.tsx": "5a0e37e590d045ccb13f96686f0e509aaa676b20cb296be49bc4781c70293502",
         "packages/react-form/src/ReactForm/Components.public.ts": "be39808d7cec4b814d5fcd74160a947839e3e81597e5d0fb46443c5e55f3d5ee",
@@ -417,13 +420,13 @@
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440"
       },
-      "head": "971b0f16bd88c49c6cb4a79ddce167c55a6e7732",
-      "outcome": "no-change",
-      "reason": "The migration-guide revisions retain useSelector with form.atom/field.atom and direct virtual values for field-group atoms. Other revisions concern validation, error helpers, composition, and server adapters; they do not change the subscription guidance or its imperative-snapshot warning.",
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "updated",
+      "reason": "Mapped the new form-state guide. Existing advice remains accurate: snapshots do not subscribe, Subscribe uses shallow comparison, useSelector subscribes its calling component, and ArrayField metadata does not track every item edit.",
       "evidence": [
-        "Read the branch migration-guide diff and current selectors/atoms section; compared it with the subscriptions skill and Subscribe.public.tsx, which still selects state with shallow comparison.",
-        "The disposable example check compiled both subscriptions examples against current public React/core entry points, and the React package type check passed.",
-        "The selected React browser run passed all 82 tests, including public/array-field-subscriptions in normal and Strict Mode."
+        "Compared docs/framework/react/guides/form-state.md with Subscribe.public.tsx, Components.lib.tsx, fieldSubscriptions.lib.ts, and the existing subscriptions skill.",
+        "The focused public React array-field-subscriptions, touched-state, error-visibility, field-groups, and group-submission suites passed all 80 checks across normal and Strict Mode; pnpm --dir packages/react-form test:types passed.",
+        "The form-state guide's snippets passed Kiira as part of the 39 passing snippets in five new guides."
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
@@ -454,18 +457,16 @@
       ]
     },
     "source:knip.json": {
-      "fingerprint": "0065b69f51d5416e8cc7d9e2ba5475ef1336f969ba3b7d665819cc75d15948cc",
+      "fingerprint": "1879ff2a23a0b40dc4066d6a1e10580f4d380a43e174263e197745c3f7ab69d0",
       "snapshot": {
-        "knip.json": "5ef9b1779ed8e8a2ef3a99883a500a2cc507109deda94616f52e8920196dc0ab"
+        "knip.json": "f4682dbc5bd9926d8e338bf168f245d3b4abc505f9229cb5ee4803b6f1b3bfb6"
       },
-      "head": "02f5c2cff694ef8a8d9dd5bc96c6925a6f407799",
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
       "outcome": "no-change",
-      "reason": "knip.json now ignores @tanstack/intent because the dependency is used as a CLI by the Check Skills workflow rather than imported by application code. This fixes dependency analysis for Intent and does not change the public form API or require skill guidance changes.",
+      "reason": "This file configures repository Markdown checking or tool discovery; it changes no published form API or consumer workflow. Existing core/React task coverage and planning gaps remain appropriate.",
       "evidence": [
-        "Maintainer confirmed that Knip needed fixing for Intent.",
-        "git diff origin/alpha HEAD -- knip.json shows only the addition of @tanstack/intent to root ignoreDependencies.",
-        "package.json declares @tanstack/intent as a devDependency; .github/workflows/check-skills.yml invokes the Intent reusable workflow, which uses the repository's installed CLI.",
-        "pnpm exec intent maintainer check --base 202b4aa88b440b582d5aeabefd5e9377a6dbb43c validated all 10 current skills, with 0 files to sync and 0 authoring issues; the command failed solely because these 17 reviews had not been recorded."
+        "Inspected kiira.config.ts, tsconfig.docs.json, knip.json, and the package.json/pnpm-lock.yaml changes together. Existing Intent exclusions were not changed.",
+        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked."
       ]
     },
     "source:packages/react-form/skills/choosing-form-options-modes/SKILL.md": {
@@ -954,9 +955,10 @@
       ]
     },
     "skill:packages/react-form/skills/splitting-forms/SKILL.md": {
-      "fingerprint": "45d181a4b0943ae48de2cd8d0c14d69e011be4d22f77c5cc74c1127a4f639e4d",
+      "fingerprint": "0eb6dfda4332e7c600a46e5ba3bb07e5dbd4907146a990debb5dc70d40db9d7f",
       "snapshot": {
-        "docs/splitting-forms.md": "ebc7c87c993a45a97d7a878d0b015444864dbf094997f182dc19d42a37f1314b",
+        "docs/overview.md": "1be400373f9e835dfcb9ebbf4bb0aad8f37efc579f70e7eff003a1ce53f17505",
+        "docs/splitting-forms.md": "b60cda92de7d6224a5420e98d899ff742187527c5fd442ce74290dff1e7a6e09",
         "examples/react/basic-splitting-form/src/FieldError.tsx": "078970fa406f9b31b66465a9016a063057b2b38c09d5a4a14ef18b06778a2dec",
         "examples/react/basic-splitting-form/src/FormSection.tsx": "381ad9b1aefb79afb882f7f1112873d0b475eb4eb5f5dc4241dfa9b97f461be0",
         "examples/react/basic-splitting-form/src/FormSubmitButton.tsx": "bd2c2b374499457009a30f3bcaa8c3360e4c8bd7a0b6b5a9a327b5533506d518",
@@ -966,20 +968,20 @@
         "examples/react/basic-splitting-form/src/sharedForm.ts": "642fed4bf62172f0b194d7671752befcf6553d16ae6de25710ca4fd90652e467",
         "packages/form-core/src/types.public.ts": "2053cdc7b7c90fc007436050b359d2d9ebfb2ec758d0689e23b65aa380cfb814",
         "packages/form-core/src/validation/state.public.ts": "141169459fd9fe24d9f7d30fd826fc3fe477466e2e836f091d7d0aa81f407e74",
-        "packages/react-form/skills/splitting-forms/SKILL.md": "f5991de8ce14f28b7c3f84a2a5d7b2868199c489a148aeddb337d393474fbf76",
+        "packages/react-form/skills/splitting-forms/SKILL.md": "f719031e76d5a27f588dac4c74fa0db17a1fcdaac4a0adff1249c5691d333bc2",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "4f1bb0bcfb3d6849b81ba46d2746585f7f69a74fe1835879d3bd1f191acc6335",
         "packages/react-form/src/ReactForm/formApiTypes.public.ts": "e13c80c509d0c87ac437b4501f9d450abf05febd2bbfb88c4c140ca85cda967f",
         "packages/react-form/src/ReactForm/formType.public.ts": "0ec2c88a6b793234a60b0de30b9dcbd8131d0d8f765048134290339e8a4483ba",
         "packages/react-form/tests/public/shared-form/WithValidators.test-d.tsx": "4147e9320abdde49204436890eee4f6de25f62a71bd2ae3106d8abced85918ce",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "40241a349e62d4195519469890fbf0b6426c68bb5feca462edb412bb2f6bcaa4"
       },
-      "head": "7769585b3881bd6b03c1d880ac2648c5df37cff4",
-      "outcome": "no-change",
-      "reason": "The branch applies an existing fallback to concrete form and group state arrays. It leaves ReactFormType's shared-options contract and FieldWithValue's erased error and owning-form types unchanged. The splitting skill already warns that a submission handler supplied later can introduce basic ValidationIssue field errors and recommends narrowing custom properties.",
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "updated",
+      "reason": "Mapped the rewritten overview as evidence for passing FieldWithValue controls the parent's reactive field. The outdated warning added to the splitting guide does not change typed form props, shared errors, or one-parent-form ownership.",
       "evidence": [
-        "Reviewed the complete splitting-forms skill, validation/state.public.ts, ReactForm/formType.public.ts, useForm.public.ts, and the public custom-error type cases. GetSharedFormErrorTypes and ToFieldError retain their behavior.",
-        "pnpm --dir packages/react-form test:types --pretty false passed against rebuilt core declarations, including public/shared-form/WithValidators.test-d.tsx, public/validation-errors/CustomFormErrors.test-d.tsx, and submit-return.test-d.tsx.",
-        "pnpm exec intent validate passed for all 11 skills. The section and control examples are unchanged; runtime behavior and fresh consumer evaluations were not rerun."
+        "Reviewed the React overview's App.tsx/TextInput.tsx/FieldInfo.tsx examples alongside the splitting skill, public ReactFormType and FieldWithValue contracts, and CustomFormErrors.test-d.tsx.",
+        "The focused public React array-field-subscriptions, touched-state, error-visibility, field-groups, and group-submission suites passed all 80 checks across normal and Strict Mode; pnpm --dir packages/react-form test:types passed.",
+        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked."
       ]
     },
     "source:packages/preact-form/src/AppForm/createFormHookTypes.public.ts": {
@@ -1326,6 +1328,538 @@
         "pnpm --dir packages/preact-form test:types passed test:types:ts54, ts55, ts56, ts57, ts58, and ts59 against rebuilt core declarations.",
         "pnpm --dir packages/react-form test:types --pretty false passed the corresponding React public type cases.",
         "The planning records retain the existing unassessed gap for adapter-specific workflows. Preact runtime checks and fresh consumer evaluations were not run."
+      ]
+    },
+    "source:docs/config.json": {
+      "fingerprint": "ee91e2e1c5eb2e44b28445741cf25c8c7ebfefa059fa0f86fc9f6dfd04af846c",
+      "snapshot": {
+        "docs/config.json": "69d63d0b3bea4f5f2c884e470ef09d829e5e43aadaf08acf5fa6bfed87a04151"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "Navigation now separates current React core/validation guides from outdated guides. The new pages are mapped to existing skills; menu layout does not add a consumer task or change existing guidance.",
+      "evidence": [
+        "Inspected the docs/config.json branch diff and read all five new React guides; added their mappings to skill frontmatter and synchronized the tree."
+      ]
+    },
+    "source:docs/framework/angular/guides/async-initial-values.md": {
+      "fingerprint": "8801b140d9aa18bd1eb831582d378aba508b131f7a4cff925c87699b7dbecf45",
+      "snapshot": {
+        "docs/framework/angular/guides/async-initial-values.md": "a64a1d5c958937d5576658df25ebc28ff4aaf4414d62252fc3f29c4089ab8841"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/angular/guides/async-initial-values.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/angular/guides/debugging.md": {
+      "fingerprint": "d3ddcd14598f6f0fd54f79723316e41681810ad23b46e90b8368f64dabf1109f",
+      "snapshot": {
+        "docs/framework/angular/guides/debugging.md": "6b46b8a9f6a02639a65b7a61e4aeef9dd0d8e1971d915e4b2ce56e001c6874a0"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/angular/guides/debugging.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/angular/guides/ui-libraries.md": {
+      "fingerprint": "17276859c17ddc8ba16ea9182037db8bb0de3e25e8a9bce5dad9bca8993adc8c",
+      "snapshot": {
+        "docs/framework/angular/guides/ui-libraries.md": "c5db9583226a33eeaecb3fde14ae9d8fcbc42b7c9d9a85081aef896520590194"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/angular/guides/ui-libraries.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/angular/guides/validation.md": {
+      "fingerprint": "04e75b5e316194565bb56da5cf81061aa3b35c1182c170f94cd24d9da68c6ea5",
+      "snapshot": {
+        "docs/framework/angular/guides/validation.md": "7731c54ab201d1d0992d29e3bf0befac952dd282b9443a87d47d7eed0b4f6f70"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/angular/guides/validation.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/angular/quick-start.md": {
+      "fingerprint": "80c6ba57dd9caed0c696d11eccea9add4e70140f66376dc1810fce7eaeeda5ee",
+      "snapshot": {
+        "docs/framework/angular/quick-start.md": "d364ced8bb66227cbe6a6371ab7c64c676b712f7ec2f11cac960abcfbb47abb7"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/angular/quick-start.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/lit/guides/async-initial-values.md": {
+      "fingerprint": "91479a74202872e7b763bd5002811c5032418bfc8d1c1282572bd369de023592",
+      "snapshot": {
+        "docs/framework/lit/guides/async-initial-values.md": "0aeb73c5554bf1ea7e5d1e1ca3666803dea35a2041952a2c5ca3d7be17f8c405"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/lit/guides/async-initial-values.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/lit/guides/debugging.md": {
+      "fingerprint": "b91ffb6372e6574df2759c426bcb16db8fcab656fa9ea8ac1685ecaf1225fc35",
+      "snapshot": {
+        "docs/framework/lit/guides/debugging.md": "a79d22b60b586484c039812624b2b29f2e4c07e3403749ac221cbe6ee1ee3ad8"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/lit/guides/debugging.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/lit/guides/ui-libraries.md": {
+      "fingerprint": "adb465e32fd95e82ff678edf0daf882d180c82e05c63588f96ade3f2304f3dac",
+      "snapshot": {
+        "docs/framework/lit/guides/ui-libraries.md": "fd7f83802e1b804e38169c02bf155359ec6e76403daacaad4f499e0a90c8b479"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/lit/guides/ui-libraries.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/lit/guides/validation.md": {
+      "fingerprint": "6a3764ee794102cbcf27d0bb93794bf17ed3ef6e9a00b8946a2738d0f1751680",
+      "snapshot": {
+        "docs/framework/lit/guides/validation.md": "ba90153dadc6900eaf2535031cf1185110ca4870cec6476116ebd15f3dd8f1b8"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/lit/guides/validation.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/lit/quick-start.md": {
+      "fingerprint": "9dbed7d04bc1d6403a29fbfb24d170902924d39bb99b22c34d4653074e31f57c",
+      "snapshot": {
+        "docs/framework/lit/quick-start.md": "dd6198a8cee1a2f4c96ad0423216f2afbeeb475ccb7498481cf807e72cbcdb3a"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/lit/quick-start.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/preact/guides/async-initial-values.md": {
+      "fingerprint": "9814e94a9664e45ca2da980df153d37e8ef54a3366175accc52a83ef02cb2082",
+      "snapshot": {
+        "docs/framework/preact/guides/async-initial-values.md": "33de93fef4d83b750c25c9f7454604d9cf930aab673a4eaa516eb1bb41945454"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/preact/guides/async-initial-values.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/preact/guides/debugging.md": {
+      "fingerprint": "15096f9b9689519b5d033b28470487488197fff09094f92d7c682ab3be81101d",
+      "snapshot": {
+        "docs/framework/preact/guides/debugging.md": "05a6e3484e9eb88d386acd1d1974c2d90618844855336a1650033b2402a4908e"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/preact/guides/debugging.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/preact/guides/ui-libraries.md": {
+      "fingerprint": "e4a6e7e75e9bb460c0ddd1f3fc5e3c2c3e611614da44c81daaffecc96f418a87",
+      "snapshot": {
+        "docs/framework/preact/guides/ui-libraries.md": "2898d9686ec71dea143693e611985838d833885ae4729dc9ac088e5525702059"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/preact/guides/ui-libraries.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/preact/guides/validation.md": {
+      "fingerprint": "06a31e967dad8487f0af3d8060107f7b8ca26983f8f253d60522ec0ee423b573",
+      "snapshot": {
+        "docs/framework/preact/guides/validation.md": "2b2a001aa30c5cc4b1a2af02554ddae43c2f284eb8aa01ea60e07bb43547c467"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/preact/guides/validation.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/preact/quick-start.md": {
+      "fingerprint": "ce800a9610e04bb11b35a702a888765e2ded7329806247b9cb238063ce1d9cb5",
+      "snapshot": {
+        "docs/framework/preact/quick-start.md": "2671fe7f8acab9e2abb209b5a8251dcd23103a1237566fc7cdd1e6e2e9d3605a"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/preact/quick-start.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/react/guides/debugging.md": {
+      "fingerprint": "9b6043327fcaa20ec6bcd0c5602a850d9146d2660934fd7f4883a6bc4cbb145c",
+      "snapshot": {
+        "docs/framework/react/guides/debugging.md": "42cf6a5c2759816940b965be742efbe6274c3e3c6ac9e108bf2668c194003ffd"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/react/guides/debugging.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/react/guides/devtools.md": {
+      "fingerprint": "adcede0f784062a195cf14585cf3502536e4be09f4016182743b20c7d0bd0ef1",
+      "snapshot": {
+        "docs/framework/react/guides/devtools.md": "e18ab0b12db202879ce3bccdd6e14d5197437d443ecf3f127a7bb1a3dca5ea37"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/react/guides/devtools.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/react/guides/react-native.md": {
+      "fingerprint": "781d1018ba57ab943518bd9850d77fbd8756d0a95f389348dc696fe09855f054",
+      "snapshot": {
+        "docs/framework/react/guides/react-native.md": "7de485346ce0923ac8a2dd903f7b0e8e10d4fd49213559d74d093fb6030cb535"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/react/guides/react-native.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/react/guides/ui-libraries.md": {
+      "fingerprint": "ec903ab03be64fb40b6c54b45c3e05b38200e40403d8655a1a856bc900e6f8f4",
+      "snapshot": {
+        "docs/framework/react/guides/ui-libraries.md": "c59225c42681faeb0337c9e6c33683fe231e3520aa24ad5498e6e8365e73590d"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/react/guides/ui-libraries.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/react/guides/validation.md": {
+      "fingerprint": "88027b9e48a177c164f2adc12983eea8baaa6ed0e6edcd3021675880d5d721b9",
+      "snapshot": {
+        "docs/framework/react/guides/validation.md": "5eea043109176e31892bacd8ee1412deee5e4f9bef575e7927f50e03ca380d4f"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/react/guides/validation.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/react/quick-start.md": {
+      "fingerprint": "e1b115e12bc9038bd41161c0f885234402dee714eaff3145d11907a93d878359",
+      "snapshot": {
+        "docs/framework/react/quick-start.md": "83102a008409bf0134434e42f973fa54db1006e644e4a85bc90f20cc43a707c1"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/react/quick-start.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/solid/guides/async-initial-values.md": {
+      "fingerprint": "d99cf8efada04eb883867f7d34f454dca5e8637bc474014431f45365d289cad2",
+      "snapshot": {
+        "docs/framework/solid/guides/async-initial-values.md": "065b8041b949be3f319f02f314905acb98d37431d105b407a9dbeec2f81f6fc6"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/solid/guides/async-initial-values.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/solid/guides/debugging.md": {
+      "fingerprint": "ee3b939d06d178b28e019ebc5bf7934ffb9cac08dd6e8a04b918d177926359fd",
+      "snapshot": {
+        "docs/framework/solid/guides/debugging.md": "d73b4e98e81387e7983fa2c04578789bc17058d6cdc2b41f5a3e96881369d4f0"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/solid/guides/debugging.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/solid/guides/ui-libraries.md": {
+      "fingerprint": "5f9886ff0fae5c54e105af15f5774e7c24580eec1b3546693d31203e990a6ccf",
+      "snapshot": {
+        "docs/framework/solid/guides/ui-libraries.md": "aa4e0e300e62b1e686319edada69292b2d48aa678bcda75c01b389d624a9caa6"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/solid/guides/ui-libraries.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/solid/guides/validation.md": {
+      "fingerprint": "cc1beadeaf5a81ab0e0a66a0014dfd551f079ec332e687a41e9c4384554c62d7",
+      "snapshot": {
+        "docs/framework/solid/guides/validation.md": "a3893a95bad15719a6d694ea22ded5421f93cfedf549957254f11415c0220769"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/solid/guides/validation.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/solid/quick-start.md": {
+      "fingerprint": "6a78a92f254aa4582310af947cdf3ee911d02f5e1fa0840715ba04aa00a3d1b2",
+      "snapshot": {
+        "docs/framework/solid/quick-start.md": "67ce8148e5a7be6450b14a58b6523995da5ee2a9210a87312f39ba3ff1cc4476"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/solid/quick-start.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/svelte/guides/async-initial-values.md": {
+      "fingerprint": "0f7ef4b848d718995e5523eb01cac0a8a6c6dda2f200f7dbb1d500e00b7f6468",
+      "snapshot": {
+        "docs/framework/svelte/guides/async-initial-values.md": "4336b07d3c17526dd9aeb9001701de2c6a93afae3a816d80306431b502b2458c"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/svelte/guides/async-initial-values.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/svelte/guides/debugging.md": {
+      "fingerprint": "fe9cac52ff5fe2550bf40767ca1aef34b072ba45a9a95d1b0a5abaa7cf88b5c3",
+      "snapshot": {
+        "docs/framework/svelte/guides/debugging.md": "006d29e3ac4aa20283618417a3b59ac37ebd31db1f5a5aa81a12c72aad652ca9"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/svelte/guides/debugging.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/svelte/guides/ui-libraries.md": {
+      "fingerprint": "a51c954355fe3ccea3198e892ae2da127eaf6ddf53b08b9ef2d37ff9445ce1d9",
+      "snapshot": {
+        "docs/framework/svelte/guides/ui-libraries.md": "1ea8f29920283294232752a765ce0665c88a3ff2a15eae4da0129ac1f447e712"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/svelte/guides/ui-libraries.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/svelte/guides/validation.md": {
+      "fingerprint": "63ff9649394cbe13a38c944902f83f1a5ad7bfa0d42319d951f9a397689f00b7",
+      "snapshot": {
+        "docs/framework/svelte/guides/validation.md": "b19e65127986ff98503e7ff2c4a292d2811d30be3edb79d728c87d52755d62f5"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/svelte/guides/validation.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/svelte/quick-start.md": {
+      "fingerprint": "a6ac29bfeef6ede41919b11073939fbffa9d3ef4001a0c2be436fe5579c2fc48",
+      "snapshot": {
+        "docs/framework/svelte/quick-start.md": "a098d9c338b688c8bad26c80c1b63a730ec4658c748f5247dc269fa561f5dda0"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/svelte/quick-start.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/vue/guides/async-initial-values.md": {
+      "fingerprint": "7386715f7a78e739c571026262401d5efd0d3dd3517796dee469b7ec9ba4de09",
+      "snapshot": {
+        "docs/framework/vue/guides/async-initial-values.md": "8a7eea703ec8bdd40bd20eeab52e86b2e2462c393b6960773a41c64b93310e16"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/vue/guides/async-initial-values.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/vue/guides/debugging.md": {
+      "fingerprint": "516e0b2f08ceba4ed829548ba32108c8102bfcca962f1cd98607a0fe2ff323ea",
+      "snapshot": {
+        "docs/framework/vue/guides/debugging.md": "6de63c6fc105248fe4bf2cbf56c638596bc68f7c480b5b961e8a1d0de4e01780"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/vue/guides/debugging.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/vue/guides/ui-libraries.md": {
+      "fingerprint": "b6ab83e1d3ed274b30427586b14e55f1bfe649e2c81b8387da915cd673ce148c",
+      "snapshot": {
+        "docs/framework/vue/guides/ui-libraries.md": "665ce63fe35c4d6da803a070260fe1d09d51dfbdbeb78baea9205f48462f88bc"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/vue/guides/ui-libraries.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/vue/guides/validation.md": {
+      "fingerprint": "6e8f1347cb1c573af4d9bcc03fa6b3102f05749d4ac64750e52e09f9bb116149",
+      "snapshot": {
+        "docs/framework/vue/guides/validation.md": "942d23b3c06321937259d1e7eba6f5d9390022c45e71edecfcebdc75d35a7b23"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/vue/guides/validation.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/framework/vue/quick-start.md": {
+      "fingerprint": "7a3638d902b3c705e1296b5d42305793486459d44207e4387c99a342dc90f0a7",
+      "snapshot": {
+        "docs/framework/vue/quick-start.md": "326a482b688319845c9da068d4b1d5b87610fe0faaf494a5b357c3e20a75cedf"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "evidence": [
+        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/vue/quick-start.md; its only additions are the three-line warning block.",
+        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+      ]
+    },
+    "source:docs/installation.md": {
+      "fingerprint": "4c60be7a26d041daa8cefecc112f76e582193c5c16a4527229c7a7e9d5505fd9",
+      "snapshot": {
+        "docs/installation.md": "05c51b11802236c1cb3305bff5fd53f1ee72c1390fb94198eb0b7ac3509efd78"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "Framework package tabs, React SSR integration instructions, and optional React/Solid devtools installation do not change the form configuration, validation, or React composition tasks taught by the published skills. No new installation or server-integration skill is warranted by this documentation rewrite.",
+      "evidence": [
+        "Inspected the complete installation diff and compared its scope with domain_map.yaml, skill_spec.md, and skill_tree.yaml. Server and other adapter workflows remain open planning gaps.",
+        "No installation or non-React runtime checks were run; this review does not claim those integrations were exercised."
+      ]
+    },
+    "source:docs/philosophy.md": {
+      "fingerprint": "71fdeb2118c8000337dbdea8ad31f48c2f669ca5fe5defc0aeade9c2474b0f90",
+      "snapshot": {
+        "docs/philosophy.md": "43375e404378fb3edc8292a84382c5acb291ab1f0d1c761089784601051acdd4"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "The revised wording allows validators to return additional data. The existing schema-validation skill already explains createOutput and positional validatorOutputs without replacing editable values.",
+      "evidence": [
+        "Inspected the two-line philosophy diff and compared it with schema-validation, standardSchema.lib.ts, the validation-outputs guide, and public output type cases.",
+        "Kiira passed all new validation-outputs examples; the React package type check passed. No new form-transform runtime scenario was run."
+      ]
+    },
+    "source:kiira.config.ts": {
+      "fingerprint": "24bd9983b56f51fb49b354f6c9c0552aff45bb6625f99d3da3e2fd07e92dc594",
+      "snapshot": {
+        "kiira.config.ts": "a6878f474fed0aeba119f20253bf5b2754d519ebe761c4dc76fffe2e6eed30d5"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "This file configures repository Markdown checking or tool discovery; it changes no published form API or consumer workflow. Existing core/React task coverage and planning gaps remain appropriate.",
+      "evidence": [
+        "Inspected kiira.config.ts, tsconfig.docs.json, knip.json, and the package.json/pnpm-lock.yaml changes together. Existing Intent exclusions were not changed.",
+        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked."
+      ]
+    },
+    "source:tsconfig.docs.json": {
+      "fingerprint": "a8cee2b24e2ae5a5998e9eca4d3c34a8b0c6b2bb004b11a7a0e7aedfb7937f93",
+      "snapshot": {
+        "tsconfig.docs.json": "e66f05a3b41de8d65e43cd9b05fea1bba1a53a55dc24cd5a3b0a58ed543572a5"
+      },
+      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "outcome": "no-change",
+      "reason": "This file configures repository Markdown checking or tool discovery; it changes no published form API or consumer workflow. Existing core/React task coverage and planning gaps remain appropriate.",
+      "evidence": [
+        "Inspected kiira.config.ts, tsconfig.docs.json, knip.json, and the package.json/pnpm-lock.yaml changes together. Existing Intent exclusions were not changed.",
+        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked."
       ]
     }
   }

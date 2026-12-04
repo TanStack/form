@@ -3,6 +3,9 @@ id: field-groups
 title: Build Reusable React Form Sections with Field Groups
 ---
 
+> [!WARNING] Outdated guide
+> This guide is being reworked for TanStack Form v2. Some examples and API details may be outdated.
+
 Related fields often travel together. A scheduling form might need start and end
 times, consistent `HH:mm` formatting, and a rule that prevents the end from
 preceding the start. Another form needs the same behavior, but stores those

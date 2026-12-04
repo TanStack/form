@@ -22,7 +22,7 @@ As a result, TanStack Form supports multiple methods for validation:
 - **Timing customizations**: You can validate on blur, change, submit, or even on mount.
 - **Validation strategies**: You can validate on individual fields, the entire form, or a subset of fields.
 - **Custom validation logic**: You can write your own validation logic or use a library like [Zod](https://zod.dev/) or [Valibot](https://valibot.dev/).
-- **Custom error messages**: You can customize the error messages for each field by returning any object from a validator.
+- **Custom error messages**: You can customize the error messages for each field, or return additional data from validators.
 - **Async validation**: You can validate fields asynchronously and have common utils like debouncing and cancellation handled for you.
 
 ## Controlled is Cool

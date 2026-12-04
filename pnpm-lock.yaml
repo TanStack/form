@@ -196,6 +196,12 @@ importers:
       eslint:
         specifier: ^10.8.1
         version: 10.8.1(jiti@2.7.0)(supports-color@7.2.0)
+      kiira:
+        specifier: ^0.7.1
+        version: 0.7.1
+      kiira-core:
+        specifier: ^0.7.1
+        version: 0.7.1(jiti@2.7.0)(typescript@6.0.3)
       knip:
         specifier: ^6.38.0
         version: 6.38.0
@@ -7238,6 +7244,9 @@ packages:
   '@types/json5@0.0.29':
     resolution: {integrity: sha512-dRLjCWHYg4oaA77cxO64oO+7JwCwnIzkZPdrrC71jQmQtlhM556pwKo5bUzqvZndkVbeFLIIi+9TC40JNF5hNQ==}
 
+  '@types/mdast@4.0.4':
+    resolution: {integrity: sha512-kGaNbPh1k7AFzgpud/gMdvIm5xuECykRR+JnWKQno9TAXVa6WIVCGTPvYGekIDL4uwCZQSYbUxNBSb1aUo79oA==}
+
   '@types/node@25.9.5':
     resolution: {integrity: sha512-OScDchr2fwuUmWdf4kZ9h7PcJiYDVInhJizG/biAq3cAvqwYktuy/TYGGdZNMtNTFUP7rnb0NU4TUdm82kt4Rg==}
 
@@ -10477,6 +10486,21 @@ packages:
 
   keyv@4.5.4:
     resolution: {integrity: sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==}
+
+  kiira-core@0.7.1:
+    resolution: {integrity: sha512-UtI5ebyMbqfRpojb/liVMcMwQPqzQIDiPcKnGFPtOCLolEg4R1SSI1OHJZeYDYz7/mPFZa2p6w7UFbrsx8v/aA==}
+    peerDependencies:
+      jiti: ^2.4.2
+      typescript: ^5.4.0 || ^6.0.0
+    peerDependenciesMeta:
+      jiti:
+        optional: true
+      typescript:
+        optional: true
+
+  kiira@0.7.1:
+    resolution: {integrity: sha512-yjhjKeCKiTPcAhW1PLM8VpJy001IxGc9+DhSLlZipCVcyCGbN3uDCLM7/pCdHvRoBoxBkGhRradOvT9SZhSoUA==}
+    hasBin: true
 
   kleur@3.0.3:
     resolution: {integrity: sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w==}
@@ -18681,6 +18705,10 @@ snapshots:
 
   '@types/json5@0.0.29': {}
 
+  '@types/mdast@4.0.4':
+    dependencies:
+      '@types/unist': 3.0.3
+
   '@types/node@25.9.5':
     dependencies:
       undici-types: 7.24.6
@@ -22925,6 +22953,27 @@ snapshots:
   keyv@4.5.4:
     dependencies:
       json-buffer: 3.0.1
+
+  kiira-core@0.7.1(jiti@2.7.0)(typescript@5.8.3):
+    dependencies:
+      '@types/mdast': 4.0.4
+    optionalDependencies:
+      jiti: 2.7.0
+      typescript: 5.8.3
+
+  kiira-core@0.7.1(jiti@2.7.0)(typescript@6.0.3):
+    dependencies:
+      '@types/mdast': 4.0.4
+    optionalDependencies:
+      jiti: 2.7.0
+      typescript: 6.0.3
+
+  kiira@0.7.1:
+    dependencies:
+      chalk: 5.6.2
+      jiti: 2.7.0
+      kiira-core: 0.7.1(jiti@2.7.0)(typescript@5.8.3)
+      typescript: 5.8.3
 
   kleur@3.0.3: {}
 

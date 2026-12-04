@@ -15,7 +15,8 @@
       "@tanstack/devtools-vite",
       "@tanstack/devtools",
       "@tanstack/devtools-event-client",
-      "@tanstack/devtools-utils"
+      "@tanstack/devtools-utils",
+      "kiira"
     ]
   },
   "scripts": {
@@ -64,6 +65,8 @@
     "@vitest/browser-playwright": "^5.0.1",
     "@vitest/coverage-istanbul": "^5.0.1",
     "eslint": "^10.8.1",
+    "kiira": "^0.7.1",
+    "kiira-core": "^0.7.1",
     "knip": "^6.38.0",
     "markdown-link-extractor": "^4.0.3",
     "nx": "^23.2.1",

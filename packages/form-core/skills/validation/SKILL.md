@@ -9,6 +9,8 @@ metadata:
   library: '@tanstack/form-core'
   library_version: '2.0.0-alpha.3'
 sources:
+  - TanStack/form:docs/overview.md
+  - TanStack/form:docs/framework/react/guides/showing-errors.md
   - TanStack/form:examples/react/basic/src/index.tsx
   - TanStack/form:packages/form-core/src/pipeline/validation/validation.public.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/formValidators.public.ts

@@ -3,6 +3,9 @@ id: react-native
 title: Usage with React Native
 ---
 
+> [!WARNING] Outdated guide
+> This guide is being reworked for TanStack Form v2. Some examples and API details may be outdated.
+
 TanStack Form is headless, so React Native uses the same form and validation
 APIs. Connect the field handlers to the props exposed by native controls.
 

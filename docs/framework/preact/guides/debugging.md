@@ -3,6 +3,9 @@ id: debugging
 title: Debugging Preact Usage
 ---
 
+> [!WARNING] Outdated guide
+> This guide is being reworked for TanStack Form v2. Some examples and API details may be outdated.
+
 This page covers common Preact and TypeScript problems when using TanStack Form.
 
 ## An input changes from uncontrolled to controlled

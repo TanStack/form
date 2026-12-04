@@ -3,6 +3,9 @@ id: ui-libraries
 title: UI Libraries
 ---
 
+> [!WARNING] Outdated guide
+> This guide is being reworked for TanStack Form v2. Some examples and API details may be outdated.
+
 TanStack Form is headless. UI library integration consists of adapting a
 field's value, blur callback, change callback, invalid state, and errors to the
 component's props and emitted events.

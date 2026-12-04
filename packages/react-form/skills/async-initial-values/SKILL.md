@@ -10,6 +10,7 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:docs/framework/react/guides/initial-values-and-resetting.md
   - TanStack/form:docs/framework/react/guides/async-initial-values.md
   - TanStack/form:examples/react/query-integration/src/app.tsx
   - TanStack/form:packages/react-form/src/ReactForm/ReactFormApi.lib.tsx
@@ -120,7 +121,7 @@ For schema-derived defaults or value inference, load `@tanstack/form-core#form-o
 | Resetting on every query update                                | A background refresh can replace in-progress input.                 | Choose an explicit refetch policy and reset only when replacement is intended. |
 | Updating defaults to switch records without resetting          | Touched fields can retain the previous record's values.             | Use record identity as an editor key or reset deliberately.                    |
 
-These boundaries follow the [async defaults guide](https://github.com/TanStack/form/blob/main/docs/framework/react/guides/async-initial-values.md) and [query integration example](https://github.com/TanStack/form/blob/main/examples/react/query-integration/src/app.tsx) for v2.0.0-alpha.3.
+These boundaries follow the [initial values and resetting guide](https://github.com/TanStack/form/blob/alpha/docs/framework/react/guides/initial-values-and-resetting.md), [async defaults guide](https://github.com/TanStack/form/blob/main/docs/framework/react/guides/async-initial-values.md), and [query integration example](https://github.com/TanStack/form/blob/main/examples/react/query-integration/src/app.tsx) for v2.0.0-alpha.3.
 
 ## Check the editor
 
