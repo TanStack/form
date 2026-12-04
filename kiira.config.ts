@@ -1,4 +1,33 @@
 import { defineConfig } from 'kiira-core'
+import type { KiiraFixture } from 'kiira-core'
+
+type WrapFixture = Extract<KiiraFixture, { type: 'wrap' }>
+
+function createFixture({
+  base,
+  before,
+  after = '',
+}: {
+  base?: WrapFixture
+  before: string
+  after?: string
+}): WrapFixture {
+  return {
+    type: 'wrap',
+    before: [base?.before, before].filter(Boolean).join('\n'),
+    // Close this wrapper before closing the base fixture's wrapper.
+    after: [after, base?.after].filter(Boolean).join('\n'),
+  }
+}
+
+const react = createFixture({
+  before: 'import * as React from "react"',
+})
+
+const preact = createFixture({
+  before: `/** @jsxImportSource preact */
+    import * as Preact from "preact"`,
+})
 
 // These existing pages still need Kiira-compatible snippets.
 // To work on a page, remove its path here, then run:
@@ -45,6 +74,7 @@ export default defineConfig({
     },
   ],
   fixtures: {
-    react: { type: 'prepend', content: 'import * as React from "react"' },
+    react,
+    preact,
   },
 })

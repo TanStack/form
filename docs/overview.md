@@ -29,7 +29,7 @@ In the example below, you can see TanStack Form in action with the React framewo
 
 <!-- ::start:tabs variant="files" -->
 
-```tsx file="App.tsx"
+```tsx fixture=react file="App.tsx"
 import { useForm } from '@tanstack/react-form'
 import { FieldInfo } from './FieldInfo'
 import { TextInput } from './TextInput'
@@ -115,7 +115,7 @@ export default function App() {
 }
 ```
 
-```tsx file="TextInput.tsx"
+```tsx fixture=react file="TextInput.tsx"
 import type { FieldWithValue } from '@tanstack/react-form'
 
 export function TextInput({ field }: { field: FieldWithValue<string> }) {
@@ -131,7 +131,7 @@ export function TextInput({ field }: { field: FieldWithValue<string> }) {
 }
 ```
 
-```tsx file="FieldInfo.tsx"
+```tsx fixture=react file="FieldInfo.tsx"
 import type { AnyFieldApi } from '@tanstack/react-form'
 
 export function FieldInfo({ field }: { field: AnyFieldApi }) {
@@ -146,6 +146,128 @@ export function FieldInfo({ field }: { field: AnyFieldApi }) {
 <!-- ::end:tabs -->
 
 # Preact
+
+In the example below, you can see TanStack Form in action with the Preact framework adapter:
+
+<!-- ::start:tabs variant="files" -->
+
+```tsx fixture=preact file="App.tsx"
+import { useForm } from '@tanstack/preact-form'
+import { FieldInfo } from './FieldInfo'
+import { TextInput } from './TextInput'
+
+export default function App() {
+  const form = useForm({
+    defaultValues: {
+      firstName: '',
+      lastName: '',
+    },
+    onSubmit: async ({ value }) => {
+      // Do something with the validated form values
+      console.log(value)
+    },
+  })
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        // Validate the form before calling onSubmit.
+        void form.handleSubmit().catch(console.error)
+      }}
+    >
+      {/* A type-safe field component*/}
+      <form.Field
+        name="firstName"
+        validators={[
+          {
+            // Validate on change as well as on submit.
+            triggers: ['change'],
+            run: ({ value }) => {
+              if (value.trim().length === 0) {
+                return 'Enter your first name'
+              }
+              return undefined
+            },
+          },
+        ]}
+      >
+        {(field) => (
+          <div>
+            {/* Use your own markup and UI libraries! */}
+            <label htmlFor={field.name}>First name</label>
+            <TextInput field={field} />
+            <FieldInfo field={field} />
+          </div>
+        )}
+      </form.Field>
+
+      <form.Field name="lastName">
+        {(field) => (
+          <div>
+            <label htmlFor={field.name}>Last name</label>
+            <TextInput field={field} />
+            <FieldInfo field={field} />
+          </div>
+        )}
+      </form.Field>
+
+      {/* Re-render this button when the selected state changes. */}
+      <form.Subscribe
+        selector={(state) => [state.canSubmit, state.isSubmitting]}
+      >
+        {([canSubmit, isSubmitting]) => (
+          <button type="submit" disabled={!canSubmit}>
+            {isSubmitting ? 'Submitting...' : 'Submit'}
+          </button>
+        )}
+      </form.Subscribe>
+      {/* Restore default values and clear validation and interaction state. */}
+      <button
+        type="reset"
+        onClick={(event) => {
+          event.preventDefault()
+          form.reset()
+        }}
+      >
+        Reset
+      </button>
+    </form>
+  )
+}
+```
+
+```tsx fixture=preact file="TextInput.tsx"
+import type { FieldWithValue } from '@tanstack/preact-form'
+
+// This file provides the UI. Use any UI library you prefer.
+export function TextInput({ field }: { field: FieldWithValue<string> }) {
+  return (
+    <input
+      id={field.name}
+      name={field.name}
+      value={field.value}
+      onInput={(event) => field.handleChange(event.currentTarget.value)}
+      onBlur={field.handleBlur}
+    />
+  )
+}
+```
+
+```tsx fixture=preact file="FieldInfo.tsx"
+import type { AnyFieldApi } from '@tanstack/preact-form'
+
+// This file provides the UI. Use any UI library you prefer.
+export function FieldInfo({ field }: { field: AnyFieldApi }) {
+  if (field.meta.isValid) return null
+
+  return (
+    <p role="alert">{field.errors.map((error) => error.message).join(', ')}</p>
+  )
+}
+```
+
+<!-- ::end:tabs -->
 
 # Vue
 
