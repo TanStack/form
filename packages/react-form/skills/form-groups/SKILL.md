@@ -13,7 +13,9 @@ requires: []
 sources:
   - TanStack/form:examples/react/multi-step-wizard/src/features/wizard/*
   - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts
+  - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
+  - TanStack/form:packages/react-form/tests/FormGroup.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/group-submission.spec.tsx
   - TanStack/form:packages/react-form/tests/public/group-events/FullPathGroupField.tsx
 ---
@@ -154,6 +156,8 @@ The example reports a failed final submission and provides Back navigation. For 
 Render step status with `group.Subscribe` or `useSelector(group.atom, selector)`. Its state has group-relative `values`, `errors`, `submissionAttempts`, and submission flags. `form.Subscribe` reports parent state. Imperative reads of `group.state` do not subscribe React. Read [subscriptions](../subscriptions/SKILL.md) when choosing a reactive read.
 
 For callback validators or server failures, return the result of `createErrorMap`, `createValidationError`, or `parseIssues` from the group's `onSubmit`. Merely calling a helper does not report its errors. Render group-level messages through `group.Subscribe` selecting `state.errors`, and field messages through `field.errors`.
+
+When no group-level error type is inferred, `group.state.errors` and subscribed errors fall back to `ValidationIssue[]`. This includes groups without validators and groups whose validators report only subfield errors. Specific inferred group-level error types retain their custom properties.
 
 Validation failures resolve `handleSubmit()` with formatted errors. Exceptions reject unless `onSubmitInvalid` calls `preventThrow()`. Handle the promise at the event boundary. Do not advance only because the promise resolved: reset or cancellation can also return an empty error array. Use the validated `onSubmit` callback for advancing.
 

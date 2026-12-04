@@ -17,6 +17,7 @@ sources:
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
   - TanStack/form:packages/form-core/src/FieldApi/fieldOptions.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
   - TanStack/form:packages/form-core/src/FormApi/formOptions.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
   - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts
@@ -189,7 +190,9 @@ The example shares an error-visibility policy across application forms: show a f
 
 Use the returned `appFormOptions` for shared options that need registered component types. For schema helpers and inferred defaults, load `@tanstack/form-core#form-options` through Intent. For validation policies, load `@tanstack/form-core#validation`.
 
-`useAppForm` infers form and field error types from validators and the submission handler's return type. Omitting `onSubmit` adds no submission error type. An `unknown` or `any` return, including through a promise, allows basic `ValidationIssue` errors. Narrow those errors before reading custom properties.
+`useAppForm` infers form and field error types from validators and the submission handler's return type. Omitting `onSubmit` adds no submission error type. When no form-level error type is inferred, `form.state.errors` falls back to `ValidationIssue[]`. Specific inferred error types retain their custom properties.
+
+An `unknown` or `any` submission return, including through a promise, allows basic `ValidationIssue` errors. Narrow those errors before reading custom properties.
 
 When extracting sections for one known form, prefer [splitting forms through typed props](../splitting-forms/SKILL.md). When reusable sections need registered field controls across different form shapes, read [field groups](../field-groups/SKILL.md) and use this hook's `defineAppFieldGroup`. When descendants need a concrete typed form through context, read [form context](../form-context/SKILL.md). For reactive status, read [subscriptions](../subscriptions/SKILL.md).
 
