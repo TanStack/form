@@ -37,6 +37,48 @@
       "frameworks": []
     },
     {
+      "label": "Core Concepts",
+      "children": [],
+      "frameworks": [
+        {
+          "label": "react",
+          "children": [
+            {
+              "label": "Subscribing to State",
+              "to": "framework/react/guides/form-state"
+            },
+            {
+              "label": "Array Fields",
+              "to": "framework/react/guides/array-fields"
+            },
+            {
+              "label": "Initial Values and Resetting",
+              "to": "framework/react/guides/initial-values-and-resetting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Validation",
+      "children": [],
+      "frameworks": [
+        {
+          "label": "react",
+          "children": [
+            {
+              "label": "Showing Errors",
+              "to": "framework/react/guides/showing-errors"
+            },
+            {
+              "label": "Validation Outputs",
+              "to": "framework/react/guides/validation-outputs"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "label": "Outdated guides",
       "collapsible": true,
       "defaultCollapsed": true,
