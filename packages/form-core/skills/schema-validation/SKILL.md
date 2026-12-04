@@ -9,6 +9,7 @@ metadata:
   library: '@tanstack/form-core'
   library_version: '2.0.0-alpha.3'
 sources:
+  - TanStack/form:docs/framework/react/guides/validation-outputs.md
   - TanStack/form:examples/react/standard-schema/src/index.tsx
   - TanStack/form:examples/react/next-server-actions-zod/src/app/shared-code.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/standardSchema.lib.ts

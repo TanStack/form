@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:docs/framework/react/guides/array-fields.md
   - TanStack/form:docs/arrays.md
   - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
   - TanStack/form:packages/react-form/tests/public/array-field-subscriptions/*
@@ -132,7 +133,7 @@ Initialize array types explicitly when an empty array would infer too narrowly. 
 - Do not read item properties in the array callback and expect each edit to rerender it. Put the read in an item field or a dedicated subscription.
 - Do not read array errors or meta in that callback without `subscribeToMeta` or a separate subscription.
 
-The [array guide](https://github.com/TanStack/form/blob/main/docs/arrays.md), [public subscription props](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts), and [array subscription cases](https://github.com/TanStack/form/tree/main/packages/react-form/tests/public/array-field-subscriptions) establish these rules.
+The [array fields guide](https://github.com/TanStack/form/blob/alpha/docs/framework/react/guides/array-fields.md), [public subscription props](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts), and [array subscription cases](https://github.com/TanStack/form/tree/main/packages/react-form/tests/public/array-field-subscriptions) establish these rules.
 
 ## Check row operations
 

@@ -51,6 +51,7 @@ skills:
         issues to fields, or submitting transformed schema output.',
       sources:
         [
+          TanStack/form:docs/framework/react/guides/validation-outputs.md,
           TanStack/form:examples/react/standard-schema/src/index.tsx,
           TanStack/form:examples/react/next-server-actions-zod/src/app/shared-code.ts,
           TanStack/form:packages/form-core/src/pipeline/validation/standardSchema.lib.ts,
@@ -79,6 +80,8 @@ skills:
         visibility.',
       sources:
         [
+          TanStack/form:docs/overview.md,
+          TanStack/form:docs/framework/react/guides/showing-errors.md,
           TanStack/form:examples/react/basic/src/index.tsx,
           TanStack/form:packages/form-core/src/pipeline/validation/validation.public.ts,
           TanStack/form:packages/form-core/src/pipeline/validation/formValidators.public.ts,
@@ -102,6 +105,7 @@ skills:
         edited.',
       sources:
         [
+          TanStack/form:docs/framework/react/guides/initial-values-and-resetting.md,
           TanStack/form:docs/framework/react/guides/async-initial-values.md,
           TanStack/form:examples/react/query-integration/src/app.tsx,
           TanStack/form:packages/react-form/src/ReactForm/ReactFormApi.lib.tsx,
@@ -197,6 +201,7 @@ skills:
         array errors and meta state.',
       sources:
         [
+          TanStack/form:docs/framework/react/guides/array-fields.md,
           TanStack/form:docs/arrays.md,
           TanStack/form:packages/react-form/src/ReactForm/Components.public.ts,
           TanStack/form:packages/react-form/tests/public/array-field-subscriptions/*,
@@ -244,6 +249,7 @@ skills:
         useSelector, and ArrayField.',
       sources:
         [
+          TanStack/form:docs/framework/react/guides/form-state.md,
           TanStack/form:packages/react-form/src/Subscribe.public.tsx,
           TanStack/form:packages/react-form/src/ReactForm/Components.public.ts,
           TanStack/form:packages/react-form/src/ReactForm/Components.lib.tsx,
@@ -292,6 +298,7 @@ skills:
         reusable controls by field value type.',
       sources:
         [
+          TanStack/form:docs/overview.md,
           TanStack/form:docs/splitting-forms.md,
           TanStack/form:examples/react/basic-splitting-form/src/*,
           TanStack/form:packages/form-core/src/types.public.ts,

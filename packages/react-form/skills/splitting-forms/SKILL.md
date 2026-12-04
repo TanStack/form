@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:docs/overview.md
   - TanStack/form:docs/splitting-forms.md
   - TanStack/form:examples/react/basic-splitting-form/src/*
   - TanStack/form:packages/form-core/src/types.public.ts
