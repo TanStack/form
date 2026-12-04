@@ -3,17 +3,19 @@ id: installation
 title: Installation
 ---
 
-TanStack Form is compatible with various front-end frameworks, including React, Vue, Angular, Solid, Lit, and Svelte. Install the corresponding adapter for your framework using your preferred package manager:
+## Framework package
 
-<!-- ::start:tabs variant="package-managers" -->
+Install the TanStack Form package for your framework:
+
+<!-- ::start:tabs variant="package-manager" mode="install" -->
 
 react: @tanstack/react-form@alpha
-angular: @tanstack/angular-form@alpha
 preact: @tanstack/preact-form@alpha
 vue: @tanstack/vue-form@alpha
+angular: @tanstack/angular-form@alpha
 solid: @tanstack/solid-form@alpha
-svelte: @tanstack/svelte-form@alpha
 lit: @tanstack/lit-form@alpha
+svelte: @tanstack/svelte-form@alpha
 
 <!-- ::end:tabs -->
 
@@ -21,21 +23,39 @@ lit: @tanstack/lit-form@alpha
 
 # React
 
-## Meta-frameworks
+## SSR
 
-If you're using a meta-framework, TanStack Form provides additional adapters to streamline integration:
+If you use one of these frameworks, install its integration package alongside `@tanstack/react-form`.
 
-- TanStack Start
-- Next.js
+**[TanStack Start](./framework/react/examples/tanstack-start)**
 
-<!-- ::end:framework -->
-
-<!-- ::start:tabs variant="package-manager" -->
+<!-- ::start:tabs variant="package-manager" mode="install" -->
 
 react: @tanstack/react-form-start@alpha
+
+<!-- ::end:tabs -->
+
+**[Next.js](./framework/react/examples/nextjs)**
+
+<!-- ::start:tabs variant="package-manager" mode="install" -->
+
 react: @tanstack/react-form-nextjs@alpha
 
 <!-- ::end:tabs -->
+
+# Preact
+
+# Vue
+
+# Angular
+
+# Solid
+
+# Lit
+
+# Svelte
+
+<!-- ::end:framework -->
 
 <!-- ::start:framework -->
 
@@ -43,22 +63,34 @@ react: @tanstack/react-form-nextjs@alpha
 
 ## Devtools
 
-Developer tools are available using [TanStack Devtools](https://tanstack.com/devtools/latest). Install the devtools adapter for your framework as a dev dependency to debug forms and inspect their state.
+Optionally install the devtools package:
+
+<!-- ::start:tabs variant="package-manager" mode="dev-install" -->
+
+react: @tanstack/react-form-devtools@alpha
+
+<!-- ::end:tabs -->
+
+# Preact
+
+# Vue
+
+# Angular
 
 # Solid
 
 ## Devtools
 
-Developer tools are available using [TanStack Devtools](https://tanstack.com/devtools/latest). Install the devtools adapter for your framework as a dev dependency to debug forms and inspect their state.
+Optionally install the devtools package:
 
-<!-- ::end:framework -->
+<!-- ::start:tabs variant="package-manager" mode="dev-install" -->
 
-<!-- ::start:tabs variant="package-manager" -->
-
-react: @tanstack/react-devtools@alpha
-react: @tanstack/react-form-devtools@alpha
+solid: @tanstack/solid-form-devtools@alpha
 
 <!-- ::end:tabs -->
 
-> [!NOTE]- Polyfill requirements
-> Depending on your environment, you might need to add polyfills. If you want to support older browsers, you need to transpile the library from `node_modules` yourself.
+# Lit
+
+# Svelte
+
+<!-- ::end:framework -->
