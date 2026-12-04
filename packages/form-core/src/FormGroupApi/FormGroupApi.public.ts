@@ -1,4 +1,5 @@
 import type {
+  FallbackToValidationIssue,
   ScopedErrorTypes,
   ToFormGroupErrorTypes,
 } from '../validation/state.public'
@@ -283,7 +284,7 @@ export interface FormGroupState<
 > {
   values: TGroupValue
   meta: unknown
-  errors: Array<TGroupError['selfError']>
+  errors: Array<FallbackToValidationIssue<TGroupError['selfError']>>
   isTouched: boolean
   isDirty: boolean
   isPristine: boolean

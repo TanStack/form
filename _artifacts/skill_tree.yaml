@@ -129,6 +129,7 @@ skills:
           TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts,
           TanStack/form:packages/form-core/src/FieldApi/fieldOptions.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts,
+          TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts,
           TanStack/form:packages/form-core/src/FormApi/formOptions.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts,
           TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts,
@@ -269,7 +270,9 @@ skills:
         [
           TanStack/form:examples/react/multi-step-wizard/src/features/wizard/*,
           TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts,
+          TanStack/form:packages/form-core/src/validation/state.public.ts,
           TanStack/form:packages/react-form/src/ReactForm/Components.public.ts,
+          TanStack/form:packages/react-form/tests/FormGroup.test-d.tsx,
           TanStack/form:packages/react-form/tests/public/submission-handling/group-submission.spec.tsx,
           TanStack/form:packages/react-form/tests/public/group-events/FullPathGroupField.tsx,
         ],

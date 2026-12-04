@@ -1,4 +1,7 @@
-import type { ScopedErrorTypes } from '../validation/state.public'
+import type {
+  FallbackToValidationIssue,
+  ScopedErrorTypes,
+} from '../validation/state.public'
 import type {
   FormattedValidationError,
   ValidationIssue,
@@ -8,10 +11,11 @@ import type { FormApiArrayMethods } from './FormApiArrayMethods.types.public'
 import type { ReadonlyAtom } from '@tanstack/store'
 import type { DynamicValidatorTriggers } from '../pipeline/events.public'
 
-type FormError<TFormError extends ScopedErrorTypes> =
+type FormError<TFormError extends ScopedErrorTypes> = FallbackToValidationIssue<
   TFormError extends ScopedErrorTypes<infer TError extends ValidationIssue, any>
     ? TError
     : never
+>
 
 /**
  * Current form values, validation status, and submission metadata.

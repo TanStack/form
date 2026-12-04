@@ -116,7 +116,9 @@ describe('submit return', () => {
         expectTypeOf(async.state.errors).toEqualTypeOf<
           Array<{ message: string; code: 'async' }>
         >()
-        expectTypeOf(direct.state.errors).toEqualTypeOf<Array<never>>()
+        expectTypeOf(direct.state.errors).toEqualTypeOf<
+          Array<ValidationIssue>
+        >()
 
         return (
           <async.Field name="email">

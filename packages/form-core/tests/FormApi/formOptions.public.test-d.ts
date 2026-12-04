@@ -44,7 +44,9 @@ describe('formOptions reuse', () => {
       onSubmit: ({ value, validatorOutputs, formApi }) => {
         expectTypeOf(value).toEqualTypeOf<{ name: string }>()
         expectTypeOf(validatorOutputs).toEqualTypeOf<[]>()
-        expectTypeOf(formApi.state.errors).toEqualTypeOf<never[]>()
+        expectTypeOf(formApi.state.errors).toEqualTypeOf<
+          Array<ValidationIssue>
+        >()
       },
     })
   })
@@ -60,7 +62,9 @@ describe('formOptions reuse', () => {
       onSubmit: ({ value, validatorOutputs, formApi }) => {
         expectTypeOf(value).toEqualTypeOf<z.input<typeof schema>>()
         expectTypeOf(validatorOutputs).toEqualTypeOf<[]>()
-        expectTypeOf(formApi.state.errors).toEqualTypeOf<never[]>()
+        expectTypeOf(formApi.state.errors).toEqualTypeOf<
+          Array<ValidationIssue>
+        >()
       },
     })
   })
@@ -78,7 +82,9 @@ describe('formOptions reuse', () => {
       onSubmit: ({ value, validatorOutputs, formApi }) => {
         expectTypeOf(value).toEqualTypeOf<{ name: string | null }>()
         expectTypeOf(validatorOutputs).toEqualTypeOf<[]>()
-        expectTypeOf(formApi.state.errors).toEqualTypeOf<never[]>()
+        expectTypeOf(formApi.state.errors).toEqualTypeOf<
+          Array<ValidationIssue>
+        >()
       },
     })
   })

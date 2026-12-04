@@ -263,9 +263,9 @@ export type ToFormGroupErrorTypes<
   TSubmitReturn
 >
 
-type FallbackToValidationIssue<TFieldError> = [TFieldError] extends [never]
+export type FallbackToValidationIssue<TError> = [TError] extends [never]
   ? ValidationIssue
-  : TFieldError
+  : TError
 
 /**
  * Combines a field's own issue types with errors routed from its group and form.

@@ -176,7 +176,7 @@ skills:
       - shared defaults
       - defaultOptions.forms, defaultOptions.fields, and defaultOptions.formGroups
       - replacement and ordered composition of default listeners and invalid-submit callbacks
-      - error type inference
+      - error type inference and ValidationIssue fallback
     type: framework
     failure_modes:
       - mistake: Reuse v1 app component wiring
@@ -339,6 +339,7 @@ skills:
       - FormGroup
       - group.handleSubmit
       - group.Subscribe
+      - group error types and ValidationIssue fallback
       - relative field paths
       - step navigation
       - complete form validation
