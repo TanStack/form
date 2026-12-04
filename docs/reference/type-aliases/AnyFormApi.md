@@ -7,7 +7,7 @@ title: AnyFormApi
 type AnyFormApi = FormApi<any, any>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:144](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L144)
+Defined in: [FormApi/FormApi.public.ts:148](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L148)
 
 A form API whose form data and error types are erased.
 

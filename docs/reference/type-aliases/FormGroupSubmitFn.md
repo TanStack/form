@@ -7,7 +7,7 @@ title: FormGroupSubmitFn
 type FormGroupSubmitFn<TFormData, TGroupName, TGroupValue, TGroupValidators, TFormError, TSubmitReturn> = (context) => TSubmitReturn;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:138](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L138)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:139](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L139)
 
 ## Type Parameters
 

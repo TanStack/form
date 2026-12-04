@@ -3,7 +3,7 @@ id: FormState
 title: FormState
 ---
 
-Defined in: [FormApi/FormApi.public.ts:25](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L25)
+Defined in: [FormApi/FormApi.public.ts:29](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L29)
 
 Current form values, validation status, and submission metadata.
 
@@ -32,7 +32,7 @@ Library-managed. Do not specify explicitly.
 canSubmit: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:97](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L97)
+Defined in: [FormApi/FormApi.public.ts:101](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L101)
 
 Whether the form has no stored validation errors and no submission is in
 progress. Equivalent to `isValid && !isSubmitting`.
@@ -50,10 +50,10 @@ Submission runs all field and form validators by default unless they set `skipOn
 ### errors
 
 ```ts
-errors: FormError<TFormError>[];
+errors: FallbackToValidationIssue<TFormError extends ScopedErrorTypes<TError, any> ? TError : never>[];
 ```
 
-Defined in: [FormApi/FormApi.public.ts:70](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L70)
+Defined in: [FormApi/FormApi.public.ts:74](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L74)
 
 Form-level validation issues from form validators and `onSubmit`.
 
@@ -69,7 +69,7 @@ Form-level validation issues from form validators and `onSubmit`.
 isDefaultValue: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:62](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L62)
+Defined in: [FormApi/FormApi.public.ts:66](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L66)
 
 Whether current values deeply equal `formApi.defaultValues`.
 
@@ -84,7 +84,7 @@ remains `true`.
 isDirty: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:49](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L49)
+Defined in: [FormApi/FormApi.public.ts:53](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L53)
 
 Whether a value update has marked the form dirty.
 
@@ -101,7 +101,7 @@ Whether a value update has marked the form dirty.
 isInvalid: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:85](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L85)
+Defined in: [FormApi/FormApi.public.ts:89](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L89)
 
 Whether the form, a field, or a form group has a stored validation error.
 Equivalent to `!isValid`.
@@ -116,7 +116,7 @@ Field `errorVisibility` does not affect this flag.
 isPristine: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:55](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L55)
+Defined in: [FormApi/FormApi.public.ts:59](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L59)
 
 Whether the form has not been marked dirty. Equivalent to `!isDirty`.
 
@@ -130,7 +130,7 @@ Use `isDefaultValue` to compare current values with their defaults.
 isSubmitSuccessful: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:115](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L115)
+Defined in: [FormApi/FormApi.public.ts:119](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L119)
 
 Whether the last completed form submission succeeded.
 
@@ -149,7 +149,7 @@ validation errors or exceptions.
 isSubmitting: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:104](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L104)
+Defined in: [FormApi/FormApi.public.ts:108](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L108)
 
 Whether a form submission is in progress.
 
@@ -164,7 +164,7 @@ to finish.
 isTouched: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:40](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L40)
+Defined in: [FormApi/FormApi.public.ts:44](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L44)
 
 Whether at least one field is touched.
 
@@ -180,7 +180,7 @@ Whether at least one field is touched.
 isValid: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:78](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L78)
+Defined in: [FormApi/FormApi.public.ts:82](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L82)
 
 Whether the form, its fields, and its form groups have no stored validation
 errors. Equivalent to `!isInvalid`.
@@ -196,7 +196,7 @@ errors. Equivalent to `!isInvalid`.
 isValidating: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:122](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L122)
+Defined in: [FormApi/FormApi.public.ts:126](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L126)
 
 Whether any form, form group, or field validation is pending.
 
@@ -211,7 +211,7 @@ Pending validation alone does not make `canSubmit` `false`.
 submissionAttempts: number;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:131](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L131)
+Defined in: [FormApi/FormApi.public.ts:135](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L135)
 
 Number of form submission attempts recorded, including failed or canceled
 attempts.
@@ -228,6 +228,6 @@ attempts.
 values: TFormData;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:32](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L32)
+Defined in: [FormApi/FormApi.public.ts:36](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L36)
 
 The current values of the form.

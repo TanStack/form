@@ -3,7 +3,7 @@ id: FormGroupSubmitContext
 title: FormGroupSubmitContext
 ---
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:34](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L34)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:35](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L35)
 
 Gives the group's `onSubmit` callback its submitted values, validator outputs,
 form and group APIs, and error helpers after group submission validation succeeds.
@@ -141,7 +141,7 @@ formOptions({
 formApi: FormApi<TFormData, TFormError>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:57](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L57)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:58](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L58)
 
 The form containing this group.
 
@@ -158,7 +158,7 @@ from the group values in `formApi.state.values`.
 groupApi: FormGroupApi<TFormData, TGroupName, TGroupValue, TGroupError, TFormError>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:65](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L65)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:66](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L66)
 
 The group handling this submission.
 
@@ -244,7 +244,7 @@ that supports cancellation.
 validatorOutputs: TOutputs;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:99](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L99)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:100](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L100)
 
 Outputs from this submission's group validators, in validators array order.
 
@@ -281,7 +281,7 @@ Outputs from this submission's group validators, in validators array order.
 value: TGroupValue;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:49](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L49)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:50](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L50)
 
 The group values captured when this submission started, without schema
 transformations applied.

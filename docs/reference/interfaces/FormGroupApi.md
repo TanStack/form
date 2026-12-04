@@ -3,7 +3,7 @@ id: FormGroupApi
 title: FormGroupApi
 ---
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:299](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L299)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:300](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L300)
 
 ## Type Parameters
 
@@ -35,7 +35,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:299](https://github.com/TanStac
 atom: ReadonlyAtom<FormGroupState<TGroupValue, TGroupError>>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:309](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L309)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:310](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L310)
 
 ***
 
@@ -45,7 +45,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:309](https://github.com/TanStac
 readonly form: FormApi<TFormData, TFormError>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:306](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L306)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:307](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L307)
 
 ***
 
@@ -55,7 +55,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:306](https://github.com/TanStac
 handleSubmit: () => Promise<FormattedValidationError<TGroupValue>[]>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:322](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L322)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:323](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L323)
 
 Submits the group and returns a flat array of issues and error maps.
 
@@ -74,7 +74,7 @@ Exceptions reject after submission state is cleaned up, unless
 readonly name: TGroupName;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:307](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L307)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:308](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L308)
 
 ***
 
@@ -84,7 +84,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:307](https://github.com/TanStac
 reset: () => void;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:323](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L323)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:324](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L324)
 
 #### Returns
 
@@ -98,7 +98,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:323](https://github.com/TanStac
 readonly state: FormGroupState<TGroupValue, TGroupError>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:310](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L310)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:311](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L311)
 
 ***
 
@@ -108,7 +108,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:310](https://github.com/TanStac
 validate: (signal) => Promise<FormattedValidationError<TGroupValue>[]>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:313](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L313)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:314](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L314)
 
 Returns a flat array of issues and error maps with group-relative field paths.
 
@@ -130,4 +130,4 @@ Returns a flat array of issues and error maps with group-relative field paths.
 readonly value: TGroupValue;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:311](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L311)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:312](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L312)

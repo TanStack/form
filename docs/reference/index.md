@@ -111,6 +111,7 @@ title: "@tanstack/form-core"
 - [DynamicValidatorTriggers](type-aliases/DynamicValidatorTriggers.md)
 - [Editable](type-aliases/Editable.md)
 - [ErrorVisibilityFn](type-aliases/ErrorVisibilityFn.md)
+- [FallbackToValidationIssue](type-aliases/FallbackToValidationIssue.md)
 - [FieldErrors](type-aliases/FieldErrors.md)
 - [FieldErrorTarget](type-aliases/FieldErrorTarget.md)
 - [FieldGroupFieldBindingForSlot](type-aliases/FieldGroupFieldBindingForSlot.md)

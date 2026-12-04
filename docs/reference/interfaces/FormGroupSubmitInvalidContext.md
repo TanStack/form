@@ -3,7 +3,7 @@ id: FormGroupSubmitInvalidContext
 title: FormGroupSubmitInvalidContext
 ---
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:117](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L117)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:118](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L118)
 
 Context passed to a form group's `onSubmitInvalid` when submission fails.
 
@@ -73,7 +73,7 @@ An exception can also be `undefined`; check `reason` to distinguish the cases.
 formApi: FormApi<TFormData, TFormError>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:127](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L127)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:128](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L128)
 
 The parent form API handling the failed submission.
 
@@ -85,7 +85,7 @@ The parent form API handling the failed submission.
 groupApi: FormGroupApi<TFormData, TGroupName, TGroupValue, TGroupError, TFormError>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:129](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L129)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:130](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L130)
 
 The group API handling the failed submission.
 
@@ -184,6 +184,6 @@ Where submission failed:
 value: TGroupValue;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:125](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L125)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:126](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L126)
 
 The group values for the failed submission.
