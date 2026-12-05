@@ -54,6 +54,14 @@
             {
               "label": "Initial Values and Resetting",
               "to": "framework/react/guides/initial-values-and-resetting"
+            },
+            {
+              "label": "Handling Submissions",
+              "to": "framework/react/guides/handling-submissions"
+            },
+            {
+              "label": "Splitting Forms",
+              "to": "framework/react/guides/splitting-forms"
             }
           ]
         }
@@ -73,6 +81,21 @@
             {
               "label": "Validation Outputs",
               "to": "framework/react/guides/validation-outputs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Composition",
+      "children": [],
+      "frameworks": [
+        {
+          "label": "react",
+          "children": [
+            {
+              "label": "Default Options",
+              "to": "framework/react/guides/default-options"
             }
           ]
         }

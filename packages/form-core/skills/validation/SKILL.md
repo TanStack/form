@@ -11,6 +11,7 @@ metadata:
 sources:
   - TanStack/form:docs/overview.md
   - TanStack/form:docs/framework/react/guides/showing-errors.md
+  - TanStack/form:docs/framework/react/guides/handling-submissions.md
   - TanStack/form:examples/react/basic/src/index.tsx
   - TanStack/form:packages/form-core/src/pipeline/validation/validation.public.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/formValidators.public.ts

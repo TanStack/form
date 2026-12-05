@@ -43,6 +43,7 @@ const reactWithHelpers = createFixture({
 
     declare function fetchProfile(...args: any[]): Promise<ProfileValues>
     declare function saveProfile(...args: any[]): Promise<ProfileValues>
+    declare function isUsernameTaken(...args: any[]): Promise<boolean>
   `,
 })
 
@@ -50,6 +51,23 @@ const reactHook = createFixture({
   base: reactWithHelpers,
   before: `
     import { useForm, useSelector } from '@tanstack/react-form'
+
+    function Example() {
+  `,
+  after: '}',
+})
+
+const reactAppFormHook = createFixture({
+  base: reactWithHelpers,
+  before: `
+    import { createFormHook } from '@tanstack/react-form'
+
+    const { useAppForm } = createFormHook({
+      fieldComponents: {},
+      formComponents: {},
+    })
+
+    declare function toast(message: string): void
 
     function Example() {
   `,
@@ -165,6 +183,7 @@ export default defineConfig({
     react,
     reactWithHelpers,
     reactHook,
+    reactAppFormHook,
     reactForm,
     preact,
     solid,

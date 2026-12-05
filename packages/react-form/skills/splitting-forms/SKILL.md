@@ -12,7 +12,8 @@ metadata:
 requires: []
 sources:
   - TanStack/form:docs/overview.md
-  - TanStack/form:docs/splitting-forms.md
+  - TanStack/form:docs/framework/react/guides/splitting-forms.md
+  - TanStack/form:docs/framework/react/guides/handling-submissions.md
   - TanStack/form:examples/react/basic-splitting-form/src/*
   - TanStack/form:packages/form-core/src/types.public.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
@@ -47,6 +48,8 @@ export type ProfileForm = ReactFormType<typeof profileOptions>
 ```
 
 `ProfileForm` retains this form's field paths and value types. Keep the options and type in a shared module so sections can import their contract without importing the parent component.
+
+When present, always define `defaultValues` and `validators` in the shared options. Both determine the form's inferred types. All other options can be defined either in the shared options or where the form is created. Local options can still override the shared defaults with loaded values of the same shape.
 
 ## Extract a control by value type
 
@@ -123,7 +126,7 @@ export function ProfileEditor() {
       onSubmit={(event) => {
         event.preventDefault()
         event.stopPropagation()
-        void form.handleSubmit()
+        void form.handleSubmit().catch(console.error)
       }}
     >
       <form.Field name="name">
@@ -156,7 +159,7 @@ For schema helpers and default-value inference, load `@tanstack/form-core#form-o
 - Use `FieldWithValue<T>` for a value-specific control. `AnyFieldApi` erases its value type too, so it cannot check the control's reads and writes.
 - Let form creation and options helpers infer their library-managed generic arguments. The utility type arguments shown here describe component props; they do not replace inference at those calls.
 
-The [splitting guide](https://github.com/TanStack/form/blob/alpha/docs/splitting-forms.md), [form type](https://github.com/TanStack/form/blob/alpha/packages/react-form/src/ReactForm/formType.public.ts), and [field value type](https://github.com/TanStack/form/blob/alpha/packages/form-core/src/types.public.ts) establish these contracts for v2.0.0-alpha.3.
+The [splitting guide](https://github.com/TanStack/form/blob/alpha/docs/framework/react/guides/splitting-forms.md), [form type](https://github.com/TanStack/form/blob/alpha/packages/react-form/src/ReactForm/formType.public.ts), and [field value type](https://github.com/TanStack/form/blob/alpha/packages/form-core/src/types.public.ts) establish these contracts for v2.0.0-alpha.3.
 
 When a section must work across different parent form shapes or field paths, read [field groups](../field-groups/SKILL.md). When sections need independent wizard-step validation and submission, read [form groups](../form-groups/SKILL.md).
 
