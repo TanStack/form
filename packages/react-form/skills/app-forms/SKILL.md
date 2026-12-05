@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:docs/framework/react/guides/default-options.md
   - TanStack/form:packages/form-core/src/defaultOptions.public.ts
   - TanStack/form:packages/form-core/src/defaultOptions.lib.ts
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts

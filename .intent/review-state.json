@@ -27,37 +27,43 @@
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
-      "fingerprint": "91b5f99f5d37152043379661848e50ebca226b29015694b82df4c3d31f241f60",
+      "fingerprint": "92ea7d1f16e8916bad1766e9378622effc05174d9e6601851e0f646ba1f6ed30",
       "snapshot": {
+        "docs/framework/react/guides/handling-submissions.md": "578aa031a2157b363cbfdbd8d4d85fc24f64c91a214c668fba877fe0249fafeb",
         "docs/framework/react/guides/validation-outputs.md": "b677d74c41a6ca524d6888325585a5fa56f59e46fde35910d4bc09d1da3424d9",
         "examples/react/next-server-actions-zod/src/app/shared-code.ts": "5ab18c120bd3ac6190d8613b1ac53010225fd877438dcca00b2b859ad1e17fb8",
         "examples/react/standard-schema/package.json": "dcf4c41100c1f67e4abe7829daf02e1863caeb24225e7b71008ac7fb6d738843",
         "examples/react/standard-schema/src/index.tsx": "778f6a9566935d05773ca0ed37157819473f77bb69bac76a1383df6c4084eef8",
-        "packages/form-core/skills/schema-validation/SKILL.md": "15e23388584541c5214cda4ce8574f66b5dbd48948f1aa952526a063257eadb4",
+        "packages/form-core/skills/schema-validation/SKILL.md": "c2984fe573f71033c26acabc38d5d9a7e58c8dc71ea6a11521d0ee4f5e9763bb",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
+        "packages/form-core/src/FormApi/formSubmit.public.ts": "52452ab72ca81889bd99400d1c534bd1d2222a2c1f90bfe5280eddb1fdf31174",
         "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "84cc59475d6e401c8c83ea593a2323e1aedc9f7bec7a134993472dae6873fc5f",
         "packages/form-core/src/validation/results/parseIssues.lib.ts": "44d8e52e10f3d4effac7067957635effee59ce6ee185957ac7c79f3b8c5a4600",
         "packages/form-core/tests/validation-output.test.ts": "2bb2d9a177a4fac12d57133d73cc122c3a57d480ccd827ad4ff54607c6e8f809",
         "packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx": "0943b7b920ce0d1ce3442e31d6e89151316facf975f1e8a8418b8dfbda6c39c7",
         "packages/react-form/tests/public/submission-handling/SubmissionWizard.tsx": "357224681ab34ce593320a50b2bb06e6df0918709e7f3b8aa26c2ddb7a55c46a",
-        "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d"
+        "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d",
+        "packages/react-form/tests/public/submission-handling/submission-handling.spec.tsx": "0690dd7e20e367f86081aa1b769026e4c044e9a33dfc09bf8882810254ddb8dd"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "head": "ea93e4ce77eb17a706e000f80ec1eb043f74fffe",
       "outcome": "updated",
-      "reason": "Added the validation-outputs guide as source evidence for Standard Schema runners, positional validatorOutputs, parseIssues, and createOutput. Existing guidance already distinguishes editable input from parsed submission output.",
+      "reason": "Added the handling-submissions guide, public submission context, and captured-value regression cases as source evidence. Clarified that onSubmit value and validatorOutputs describe the captured submission rather than later edits in formApi.state.values. Existing schema registration, transform, and positional-output guidance remains accurate.",
       "evidence": [
-        "Compared docs/framework/react/guides/validation-outputs.md with the existing schema-validation skill, provider reference, standardSchema.lib.ts, and public ValidatorOutputs.test-d.tsx cases.",
-        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked.",
-        "pnpm --dir packages/react-form test:types passed; no new form-level transform runtime scenario was run because this branch changes documentation and tooling only."
+        "Compared docs at HEAD ea93e4ce77eb17a706e000f80ec1eb043f74fffe with fork/base 21b3b2b79b7d39dfd3f6faa8bdafd55c0f842a29. The branch changes guides and their navigation/fixtures, not library behavior. Newly mapped formSubmit.public.ts and submission-handling.spec.tsx have no branch diff.",
+        "Read docs/framework/react/guides/handling-submissions.md, schema-validation/SKILL.md and its schema-providers reference, packages/form-core/src/FormApi/formSubmit.public.ts, submissionHandler.lib.ts, and the public React captured-value/error cases.",
+        "Passed all 120 focused public React browser checks across normal and Strict Mode: form-options/default-options.spec.tsx, default-composition.spec.tsx, submission-handling/submission-errors.spec.tsx, submission-handling.spec.tsx, submit-callback-field-errors.spec.tsx, and validation-execution/submit-only-validation.spec.tsx; --coverage.enabled=false --no-passWithNoTests.",
+        "pnpm --dir packages/react-form test:types --pretty false passed, including ValidatorOutputs.test-d.tsx. Kiira passed all 24 snippets in the three new React guides.",
+        "No new schema-provider runtime or fresh consumer discovery evaluation was run; provider examples and implementations are unchanged."
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "ed69c8205857d80fa1d3a32213a6b6a1afcfdcc3539ff5f714e22a954a032783",
+      "fingerprint": "7efa12b60b1446a11b972080a36a5026f3348123d170aede2a0b9e4b3d17a54a",
       "snapshot": {
+        "docs/framework/react/guides/handling-submissions.md": "578aa031a2157b363cbfdbd8d4d85fc24f64c91a214c668fba877fe0249fafeb",
         "docs/framework/react/guides/showing-errors.md": "d2129e5ad1df6340315c289aeb96ce6970b62b2ac5eeef1639ec1a9bd8111562",
         "docs/overview.md": "1be400373f9e835dfcb9ebbf4bb0aad8f37efc579f70e7eff003a1ce53f17505",
         "examples/react/basic/src/index.tsx": "dd77f336f998ec218737284fc0a5c99d18694ea1b0dffba49bdf0b724d5d2e61",
-        "packages/form-core/skills/validation/SKILL.md": "8a840e5bc02b1a32974132a52e8f7f6505ff0e40f177112d72d519734310acfc",
+        "packages/form-core/skills/validation/SKILL.md": "edac81184508dd4be70e0a0b87cfc5a3acb9003fd99d28f1c09e8043101d1944",
         "packages/form-core/src/FormApi/errorVisibility.public.ts": "58af5f76e996dec697b0ce238c77b9a8a1a578a30756020dd48c64eb9bbd11af",
         "packages/form-core/src/pipeline/validation/formValidators.public.ts": "18ce4ab055bc5276820b040b0d871d1b924e0cdd3f35fec4a3be4d2acf273e42",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "8f6eb400ea530cdca0093cfc114d980bd1d048800a5ef62c7a2724f9d5312cdb",
@@ -74,32 +80,35 @@
         "packages/react-form/tests/public/validation-execution/submit-only-validation.spec.tsx": "748ff2eea362005f301722e5374bff8a03dea1f33e42edb2a37d5385d5963289",
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "head": "ea93e4ce77eb17a706e000f80ec1eb043f74fffe",
       "outcome": "updated",
-      "reason": "Mapped the new showing-errors guide and rewritten overview to the existing validation skill. Ordered run validators, submission independent of triggers, message objects, and errorVisibility remain consistent with current core behavior.",
+      "reason": "Mapped handling-submissions.md as evidence for submission validation and its separation from interaction triggers. The skill already describes omitted triggers, skipOnSubmit, hidden errors, and form/field scope accurately, so its prose and task boundaries remain unchanged.",
       "evidence": [
-        "Compared the React overview and showing-errors guide with errorVisibility.public.ts, fieldState.lib.ts, Subscribe.public.tsx, and the existing scheduling and schema skills.",
-        "The focused public React array-field-subscriptions, touched-state, error-visibility, field-groups, and group-submission suites passed all 80 checks across normal and Strict Mode; pnpm --dir packages/react-form test:types passed.",
-        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked."
+        "Read the new handling-submissions guide and existing validation skill; checked the public validator types, submission context/handler, and submit-only public React cases.",
+        "The new guide documents existing APIs. Validators still run for submission unless skipped, independently of interaction triggers and error visibility.",
+        "All 120 focused public React browser checks passed across normal and Strict Mode, including submit-only-validation.spec.tsx, submission-errors.spec.tsx, and captured-submission cases. The React package type check and all 24 new-guide snippets passed.",
+        "Only the source mapping changed in this skill; no runtime or validator examples changed."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8f57a980429b97234d003e667b4c7f11e6e3560519ffaecc8a4938408fa543a2",
+      "fingerprint": "b0ee941e76fe2afe97b6646e95c6bbf2027bf114806531ca28852846284b7b55",
       "snapshot": {
         "_artifacts/domain_map.yaml": "01254fc13a128d81b81640179ee7f30017bf1523d0c7f3ef4595e38e0ca68e1e",
-        "_artifacts/skill_spec.md": "19f8cb38e623590eaa3fb1f874cea9ff112759e45ffa712930409cd0b250dbc5",
-        "_artifacts/skill_tree.yaml": "09a00fbde54e775365bad7335ca9f366e9e7fcefb4a6d9b0b91d9522e1bb9ac9",
+        "_artifacts/skill_spec.md": "ab0d76c9ef8cafc02350758b3394f1e8b006d0c7117a504c7f37ed9d2c55065b",
+        "_artifacts/skill_tree.yaml": "4ed264caeaf1c0aa0e8dc99360d522bc11b0aeacca15b95431c20cd205d7b351",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "027dafc9d0a4645dcf54288f3a3746c938170c329b7f5b3c005d3065d26ab718",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
+        "docs/framework/react/guides/default-options.md": "6975b9241f3018669ef1d0eebff73c4d6324ab48fc0f521883febda83ab03da9",
         "docs/framework/react/guides/field-groups.md": "52e4ee3b5fe8690766aa5a7fb94b8db7c2816818f1969e987333123a32322913",
         "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
+        "docs/framework/react/guides/handling-submissions.md": "578aa031a2157b363cbfdbd8d4d85fc24f64c91a214c668fba877fe0249fafeb",
         "docs/framework/react/guides/initial-values-and-resetting.md": "1623e778f61725d660a273b76d067820fe5f56f2a62cd59b3c5c6d6aff07ca9d",
         "docs/framework/react/guides/showing-errors.md": "d2129e5ad1df6340315c289aeb96ce6970b62b2ac5eeef1639ec1a9bd8111562",
+        "docs/framework/react/guides/splitting-forms.md": "752d07df3718db5ea182f48f70794b154b44f80c324262e5befe3870f694b962",
         "docs/framework/react/guides/validation-outputs.md": "b677d74c41a6ca524d6888325585a5fa56f59e46fde35910d4bc09d1da3424d9",
         "docs/migrate-from-v1.md": "e7cfa49abf34d3d013d2bb72e50a70fa3c510a5037f24494704e7f8e15273920",
         "docs/overview.md": "1be400373f9e835dfcb9ebbf4bb0aad8f37efc579f70e7eff003a1ce53f17505",
-        "docs/splitting-forms.md": "b60cda92de7d6224a5420e98d899ff742187527c5fd442ce74290dff1e7a6e09",
         "examples/react/basic-splitting-form/src/FieldError.tsx": "078970fa406f9b31b66465a9016a063057b2b38c09d5a4a14ef18b06778a2dec",
         "examples/react/basic-splitting-form/src/FormSection.tsx": "381ad9b1aefb79afb882f7f1112873d0b475eb4eb5f5dc4241dfa9b97f461be0",
         "examples/react/basic-splitting-form/src/FormSubmitButton.tsx": "bd2c2b374499457009a30f3bcaa8c3360e4c8bd7a0b6b5a9a327b5533506d518",
@@ -122,9 +131,9 @@
         "examples/react/standard-schema/package.json": "dcf4c41100c1f67e4abe7829daf02e1863caeb24225e7b71008ac7fb6d738843",
         "examples/react/standard-schema/src/index.tsx": "778f6a9566935d05773ca0ed37157819473f77bb69bac76a1383df6c4084eef8",
         "packages/form-core/skills/form-options/SKILL.md": "9c642022ea8218393a4af9373406fb7cdcb2963a5208decaae650f8aed2ce1e1",
-        "packages/form-core/skills/schema-validation/SKILL.md": "15e23388584541c5214cda4ce8574f66b5dbd48948f1aa952526a063257eadb4",
+        "packages/form-core/skills/schema-validation/SKILL.md": "c2984fe573f71033c26acabc38d5d9a7e58c8dc71ea6a11521d0ee4f5e9763bb",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
-        "packages/form-core/skills/validation/SKILL.md": "8a840e5bc02b1a32974132a52e8f7f6505ff0e40f177112d72d519734310acfc",
+        "packages/form-core/skills/validation/SKILL.md": "edac81184508dd4be70e0a0b87cfc5a3acb9003fd99d28f1c09e8043101d1944",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "b7d8400b68181164d4044f3707ab310b28844f0ce6630fcc71213131b41544b2",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "0956f4de0acc1026dba1ba4c95e7db184f74d8cfeba8082d84da870326607b50",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
@@ -150,13 +159,13 @@
         "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "fe27957539d418e2a06d1b0fd35b198539f748de85245033783af44b2846ab96",
         "packages/form-core/tests/validation-output.test.ts": "2bb2d9a177a4fac12d57133d73cc122c3a57d480ccd827ad4ff54607c6e8f809",
         "packages/form-core/tests/validation.test-d.ts": "199bf4366fa6bfe5d93c709515407e537878ee3b9fcc9cc178e2392852d92e64",
-        "packages/react-form/skills/app-forms/SKILL.md": "67e3083bdc9c795f741f82c1023c9cc5bccfe0aa25f1df11775b57cc9c82f9d5",
+        "packages/react-form/skills/app-forms/SKILL.md": "872136d0c0a6f2cdf5488e5d38f6b0d5bfc0da70c6d583c54e135fd3b93fb931",
         "packages/react-form/skills/arrays/SKILL.md": "bcc29ace3efc8283a0fab418623d688cb43a6089870cfef7a733a819905a7c0d",
         "packages/react-form/skills/async-initial-values/SKILL.md": "0952910f75f0f6527b9f75eb9b9f54ebd10f6802e0710ca2e5a4666e8cfefcd4",
         "packages/react-form/skills/field-groups/SKILL.md": "2aaa02d27f72c0dfdd158d9dec5fec69547ae03363998d5853c4432f5c8206b6",
         "packages/react-form/skills/form-context/SKILL.md": "3612b43c0b27a18863de01faa9e0fc827283fa06315817c20ffb8169da332a8b",
         "packages/react-form/skills/form-groups/SKILL.md": "c1b29ab10066e942c2756dc4cb360f5b3d9b7f59333a1afc9fdf4b9de553d9a5",
-        "packages/react-form/skills/splitting-forms/SKILL.md": "f719031e76d5a27f588dac4c74fa0db17a1fcdaac4a0adff1249c5691d333bc2",
+        "packages/react-form/skills/splitting-forms/SKILL.md": "9d269bdd40230945f3a006213222a62d9cc3cd763664d65984b55313a4f66fd7",
         "packages/react-form/skills/subscriptions/SKILL.md": "6a85a81b09ace31952236dcd9f9256e968ebd9196a41e3d88611b3d9fe766478",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "6655c212ca4ee56634fc666d71f23757c5e2f6cbd36c2527fc03886872a6bd5c",
         "packages/react-form/src/AppForm/contexts.lib.ts": "d200c9aa9eee48dd76cb2e57a685608a4f96aad33510408bda3ef7fd26ceda0f",
@@ -220,6 +229,7 @@
         "packages/react-form/tests/public/shared-form/WithValidators.test-d.tsx": "4147e9320abdde49204436890eee4f6de25f62a71bd2ae3106d8abced85918ce",
         "packages/react-form/tests/public/submission-handling/SubmissionWizard.tsx": "357224681ab34ce593320a50b2bb06e6df0918709e7f3b8aa26c2ddb7a55c46a",
         "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d",
+        "packages/react-form/tests/public/submission-handling/submission-handling.spec.tsx": "0690dd7e20e367f86081aa1b769026e4c044e9a33dfc09bf8882810254ddb8dd",
         "packages/react-form/tests/public/touched-state/SubmissionTouch.tsx": "329e5d364957ba316ac08752babb1d0aff608633a120efe7b6c47bfb5122b56a",
         "packages/react-form/tests/public/touched-state/SubmittedDefaults.tsx": "ce9656f04f81be86e886a0a8874d93079d46d611dfb675c5ba09b99242594127",
         "packages/react-form/tests/public/touched-state/SubmittedGroupDefaults.tsx": "e243cb214cd00c11b54b00510d30bdbb7d6302b529c699d73cbfca81a87b0bd7",
@@ -236,19 +246,19 @@
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f",
         "packages/react-form/tests/submit-return.test-d.tsx": "224b3a8f92af2a55eca968dc48715a83ab1230de98e5c309d3d6d70ee8d23091"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "head": "ea93e4ce77eb17a706e000f80ec1eb043f74fffe",
       "outcome": "updated",
-      "reason": "Synchronized seven new source mappings for six existing skills in skill_tree.yaml. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: tasks, failure modes, package ownership, prerequisites, and the open non-React workflow gaps remain accurate, so the domain map and spec need no edits.",
+      "reason": "Aligned the current typed-props decision in skill_spec.md with the maintainer's requirement to share defaultValues and validators whenever present, while leaving every other option's placement optional. Domain-map tasks and the synchronized skill tree remain accurate without further edits.",
       "evidence": [
-        "The five new React guides cover existing arrays, defaults/reset, subscriptions, visibility, and schema-output tasks; the React overview also demonstrates validation and extracted value-typed controls.",
-        "pnpm exec intent maintainer sync --artifacts _artifacts completed; inspected the final diff after formatting the tree. Intent status reports no authoring problems or stale files.",
-        "The focused public React array-field-subscriptions, touched-state, error-visibility, field-groups, and group-submission suites passed all 80 checks across normal and Strict Mode; pnpm --dir packages/react-form test:types passed.",
-        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked."
+        "Reviewed _artifacts/domain_map.yaml, skill_spec.md, and skill_tree.yaml against the focused splitting-forms paragraph change. This is a placement policy for existing typed-form inputs; skill ownership, coverage, sources, and prerequisites are unchanged.",
+        "The user explicitly supplied the policy. Recorded it in the existing consequential decision rather than adding a historical review entry.",
+        "No code examples or behavior changed. The previous type, snippet, exact-example, and browser results retain matching inputs. Fresh Intent status has no authoring problems or files to synchronize, and git diff --check passed."
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "3b4c3d283364483b846dc9b9e1686ab32bbe33da5a12ec61a2093afea4c15638",
+      "fingerprint": "75380f8e56303ef4a2fb6dd24f24af130474e2f1359be781c0071295683af537",
       "snapshot": {
+        "docs/framework/react/guides/default-options.md": "6975b9241f3018669ef1d0eebff73c4d6324ab48fc0f521883febda83ab03da9",
         "examples/react/large-form/src/hooks/form.tsx": "015e9876f64a2b6b7deffff033d47ba1920c93fe3be020864f1da75a3a50c04d",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "b7d8400b68181164d4044f3707ab310b28844f0ce6630fcc71213131b41544b2",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "0956f4de0acc1026dba1ba4c95e7db184f74d8cfeba8082d84da870326607b50",
@@ -263,7 +273,7 @@
         "packages/form-core/src/defaultOptions.public.ts": "7e29f5dfafb4d9f1e39b870bb92bbb37b13f5eeea6c5a96de7c3efe161282117",
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "9d66fd0f0763ae036840869cc2e6ec970c512d2352d4293993c5bc7671dddcc6",
         "packages/form-core/src/validation/state.public.ts": "141169459fd9fe24d9f7d30fd826fc3fe477466e2e836f091d7d0aa81f407e74",
-        "packages/react-form/skills/app-forms/SKILL.md": "67e3083bdc9c795f741f82c1023c9cc5bccfe0aa25f1df11775b57cc9c82f9d5",
+        "packages/react-form/skills/app-forms/SKILL.md": "872136d0c0a6f2cdf5488e5d38f6b0d5bfc0da70c6d583c54e135fd3b93fb931",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "6655c212ca4ee56634fc666d71f23757c5e2f6cbd36c2527fc03886872a6bd5c",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "4f1bb0bcfb3d6849b81ba46d2746585f7f69a74fe1835879d3bd1f191acc6335",
         "packages/react-form/src/AppForm/helpers/fieldComponent.public.ts": "1c22cf9a8d850c5f9d41e500a30eda1878efdb767acc7ffff8613e9a58d4ce2c",
@@ -299,16 +309,14 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "40241a349e62d4195519469890fbf0b6426c68bb5feca462edb412bb2f6bcaa4",
         "packages/react-form/tests/submit-return.test-d.tsx": "224b3a8f92af2a55eca968dc48715a83ab1230de98e5c309d3d6d70ee8d23091"
       },
-      "head": "7769585b3881bd6b03c1d880ac2648c5df37cff4",
+      "head": "ea93e4ce77eb17a706e000f80ec1eb043f74fffe",
       "outcome": "updated",
-      "reason": "Clarified that a concrete form's state.errors falls back to ValidationIssue[] when no form-level error type is inferred, while specific inferred errors retain their custom properties. Preserved the separate rules for omitted and unknown submission returns. Added the previously unmapped FormApi.public.ts as direct evidence for the exposed state type.",
+      "reason": "Added the new default-options guide as mapped evidence. Existing guidance already covers scoped forms/fields/formGroups defaults, explicit undefined, replaceDefault/defaultFirst/localFirst, and sequential invalid-submit callbacks, so its prose, ownership, and prerequisites remain accurate.",
       "evidence": [
-        "Compared FormApi.public.ts FormError and FormState.errors with the exported FallbackToValidationIssue helper and the existing field fallback; all branch implementation changes are type-only.",
-        "packages/react-form/skills/app-forms/SKILL.md now describes the form-state fallback and maps packages/form-core/src/FormApi/FormApi.public.ts.",
-        "pnpm --dir packages/react-form test:types --pretty false passed, including tests/submit-return.test-d.tsx and public/validation-errors/CustomFormErrors.test-d.tsx: unconfigured forms expose ValidationIssue[], precise validator and submit errors keep custom properties, and unknown submission returns remain broad.",
-        "pnpm --dir packages/form-core test:types --pretty false passed after a successful core build with publint.",
-        "pnpm exec intent maintainer sync --artifacts _artifacts completed; the formatted skill-tree diff contains only the intended source additions. Fresh status reports no stale files or authoring problems, and pnpm exec intent validate passes all 11 skills.",
-        "No examples changed. Runtime behavior and fresh consumer discovery were not rerun for this type-only branch."
+        "Compared docs/framework/react/guides/default-options.md with app-forms/SKILL.md, packages/form-core/src/defaultOptions.public.ts and defaultOptions.lib.ts, and the public default-options/default-composition tests and fixtures.",
+        "All 64 public React default-option/composition checks passed in normal and Strict Mode as part of the 120-check run, covering omission, explicit undefined, local replacement, both composition orders, and form/group/field defaults.",
+        "The React package type check passed, including UndefinedDefaults.test-d.tsx. Kiira checked the new default-options, handling-submissions, and splitting-forms guides: 24 snippets passed.",
+        "Sequential async invalid-submit composition and rejection short-circuiting were inspected in defaultOptions.lib.ts, not rerun with new async-composition tests. No fresh consumer evaluation was run."
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
@@ -955,10 +963,11 @@
       ]
     },
     "skill:packages/react-form/skills/splitting-forms/SKILL.md": {
-      "fingerprint": "0eb6dfda4332e7c600a46e5ba3bb07e5dbd4907146a990debb5dc70d40db9d7f",
+      "fingerprint": "658329d45603277ab42e03c9d54975b05b38fb0af69ad6138f7afd6477c4c3ea",
       "snapshot": {
+        "docs/framework/react/guides/handling-submissions.md": "578aa031a2157b363cbfdbd8d4d85fc24f64c91a214c668fba877fe0249fafeb",
+        "docs/framework/react/guides/splitting-forms.md": "752d07df3718db5ea182f48f70794b154b44f80c324262e5befe3870f694b962",
         "docs/overview.md": "1be400373f9e835dfcb9ebbf4bb0aad8f37efc579f70e7eff003a1ce53f17505",
-        "docs/splitting-forms.md": "b60cda92de7d6224a5420e98d899ff742187527c5fd442ce74290dff1e7a6e09",
         "examples/react/basic-splitting-form/src/FieldError.tsx": "078970fa406f9b31b66465a9016a063057b2b38c09d5a4a14ef18b06778a2dec",
         "examples/react/basic-splitting-form/src/FormSection.tsx": "381ad9b1aefb79afb882f7f1112873d0b475eb4eb5f5dc4241dfa9b97f461be0",
         "examples/react/basic-splitting-form/src/FormSubmitButton.tsx": "bd2c2b374499457009a30f3bcaa8c3360e4c8bd7a0b6b5a9a327b5533506d518",
@@ -968,20 +977,21 @@
         "examples/react/basic-splitting-form/src/sharedForm.ts": "642fed4bf62172f0b194d7671752befcf6553d16ae6de25710ca4fd90652e467",
         "packages/form-core/src/types.public.ts": "2053cdc7b7c90fc007436050b359d2d9ebfb2ec758d0689e23b65aa380cfb814",
         "packages/form-core/src/validation/state.public.ts": "141169459fd9fe24d9f7d30fd826fc3fe477466e2e836f091d7d0aa81f407e74",
-        "packages/react-form/skills/splitting-forms/SKILL.md": "f719031e76d5a27f588dac4c74fa0db17a1fcdaac4a0adff1249c5691d333bc2",
+        "packages/react-form/skills/splitting-forms/SKILL.md": "9d269bdd40230945f3a006213222a62d9cc3cd763664d65984b55313a4f66fd7",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "4f1bb0bcfb3d6849b81ba46d2746585f7f69a74fe1835879d3bd1f191acc6335",
         "packages/react-form/src/ReactForm/formApiTypes.public.ts": "e13c80c509d0c87ac437b4501f9d450abf05febd2bbfb88c4c140ca85cda967f",
         "packages/react-form/src/ReactForm/formType.public.ts": "0ec2c88a6b793234a60b0de30b9dcbd8131d0d8f765048134290339e8a4483ba",
         "packages/react-form/tests/public/shared-form/WithValidators.test-d.tsx": "4147e9320abdde49204436890eee4f6de25f62a71bd2ae3106d8abced85918ce",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "40241a349e62d4195519469890fbf0b6426c68bb5feca462edb412bb2f6bcaa4"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "head": "ea93e4ce77eb17a706e000f80ec1eb043f74fffe",
       "outcome": "updated",
-      "reason": "Mapped the rewritten overview as evidence for passing FieldWithValue controls the parent's reactive field. The outdated warning added to the splitting guide does not change typed form props, shared errors, or one-parent-form ownership.",
+      "reason": "Applied the maintainer's explicit policy: defaultValues and validators must be defined in shared options whenever present because they determine the inferred form type. Every other option can be shared or defined where the form is created. Compatible loaded values may still override shared defaults.",
       "evidence": [
-        "Reviewed the React overview's App.tsx/TextInput.tsx/FieldInfo.tsx examples alongside the splitting skill, public ReactFormType and FieldWithValue contracts, and CustomFormErrors.test-d.tsx.",
-        "The focused public React array-field-subscriptions, touched-state, error-visibility, field-groups, and group-submission suites passed all 80 checks across normal and Strict Mode; pnpm --dir packages/react-form test:types passed.",
-        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked."
+        "The user explicitly requested this stronger rule after reviewing the conditional guidance at line 51 of splitting-forms/SKILL.md.",
+        "Updated that paragraph and aligned the existing typed-props decision in _artifacts/skill_spec.md. The examples, frontmatter, source mappings, library source, and tests are unchanged.",
+        "The preceding review's passing React type check, four exact splitting-skill example files, 24 new-guide snippets, and 120 focused public React browser checks still apply to their unchanged inputs. No runtime checks were repeated for this prose-only refinement.",
+        "Fresh Intent status against alpha commit 21b3b2b79b7d39dfd3f6faa8bdafd55c0f842a29 reports no authoring problems or stale files; git diff --check passed."
       ]
     },
     "source:packages/preact-form/src/AppForm/createFormHookTypes.public.ts": {
@@ -1331,15 +1341,17 @@
       ]
     },
     "source:docs/config.json": {
-      "fingerprint": "ee91e2e1c5eb2e44b28445741cf25c8c7ebfefa059fa0f86fc9f6dfd04af846c",
+      "fingerprint": "8fd7bbe52d13a2017dbabbe85b97ebc66306c6bde9e6f42cc527978303956dfe",
       "snapshot": {
-        "docs/config.json": "69d63d0b3bea4f5f2c884e470ef09d829e5e43aadaf08acf5fa6bfed87a04151"
+        "docs/config.json": "f0f0e95a55545615bd04b9cb5c99d640170d294b4ece6cd2df386bab4bcf4f42"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "head": "ea93e4ce77eb17a706e000f80ec1eb043f74fffe",
       "outcome": "no-change",
-      "reason": "Navigation now separates current React core/validation guides from outdated guides. The new pages are mapped to existing skills; menu layout does not add a consumer task or change existing guidance.",
+      "reason": "The navigation additions expose Handling Submissions, Splitting Forms, and Default Options. Their content is mapped to existing skills; navigation labels and placement do not change skill task coverage or package ownership.",
       "evidence": [
-        "Inspected the docs/config.json branch diff and read all five new React guides; added their mappings to skill frontmatter and synchronized the tree."
+        "Inspected the branch diff for docs/config.json and all three new guide destinations.",
+        "pnpm test:docs passed: 722 Markdown files and 183 navigation entries checked with no broken links.",
+        "Reviewed domain_map.yaml, skill_spec.md, and the synchronized skill_tree.yaml; no further navigation-specific guidance or source mapping is needed."
       ]
     },
     "source:docs/framework/angular/guides/async-initial-values.md": {
@@ -1837,16 +1849,17 @@
       ]
     },
     "source:kiira.config.ts": {
-      "fingerprint": "24bd9983b56f51fb49b354f6c9c0552aff45bb6625f99d3da3e2fd07e92dc594",
+      "fingerprint": "047385619ff031c0cc4f353cb6c2a9d57047ab567ce1d2ce1904767b2e4d9217",
       "snapshot": {
-        "kiira.config.ts": "a6878f474fed0aeba119f20253bf5b2754d519ebe761c4dc76fffe2e6eed30d5"
+        "kiira.config.ts": "a25b25dbbc1de59a4cc9b1e8f4c96edccebc3c83752795af5ceb4105402a3f7d"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "head": "ea93e4ce77eb17a706e000f80ec1eb043f74fffe",
       "outcome": "no-change",
-      "reason": "This file configures repository Markdown checking or tool discovery; it changes no published form API or consumer workflow. Existing core/React task coverage and planning gaps remain appropriate.",
+      "reason": "The changes supply isUsernameTaken and a reactAppFormHook wrapper/toast declaration for checking the new guides. They affect documentation snippet scaffolding and do not change public form behavior or published skill instructions.",
       "evidence": [
-        "Inspected kiira.config.ts, tsconfig.docs.json, knip.json, and the package.json/pnpm-lock.yaml changes together. Existing Intent exclusions were not changed.",
-        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked."
+        "Inspected kiira.config.ts and its branch diff: the existing fixture inheritance is retained; only the helper declaration and application-hook fixture are added and registered.",
+        "pnpm kiira check --entry docs/framework/react/guides/default-options.md --entry docs/framework/react/guides/handling-submissions.md --entry docs/framework/react/guides/splitting-forms.md passed: 24 snippets in 3 files.",
+        "No fixture implementation is presented as consumer library behavior. Existing published skills use public form APIs; no fixture-specific skill or source mapping is needed."
       ]
     },
     "source:tsconfig.docs.json": {

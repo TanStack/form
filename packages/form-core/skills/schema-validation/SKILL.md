@@ -10,6 +10,8 @@ metadata:
   library_version: '2.0.0-alpha.3'
 sources:
   - TanStack/form:docs/framework/react/guides/validation-outputs.md
+  - TanStack/form:docs/framework/react/guides/handling-submissions.md
+  - TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts
   - TanStack/form:examples/react/standard-schema/src/index.tsx
   - TanStack/form:examples/react/next-server-actions-zod/src/app/shared-code.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/standardSchema.lib.ts
@@ -18,6 +20,7 @@ sources:
   - TanStack/form:packages/form-core/tests/validation-output.test.ts
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmissionWizard.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/group-submission.spec.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/submission-handling.spec.tsx
   - TanStack/form:examples/react/standard-schema/package.json
 ---
 
@@ -78,6 +81,8 @@ export const personOptions = formOptions.strictSchema(schema, {
 ```
 
 Schema transforms do not replace editable form values. Each form validator contributes one submission output at its array position. A skipped validator contributes `undefined`. Use the schema's output entry when saving parsed data.
+
+Use the callback's `value` or `validatorOutputs` for submission data. They belong to the values captured when submission started; `formApi.state.values` can include edits made while submission is pending.
 
 Do not modify form values from a validator. Apply input conversions in input handlers when the form itself should store a different type.
 
