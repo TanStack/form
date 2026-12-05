@@ -54,6 +54,10 @@
             {
               "label": "Initial Values and Resetting",
               "to": "framework/react/guides/initial-values-and-resetting"
+            },
+            {
+              "label": "Splitting Forms",
+              "to": "framework/react/guides/splitting-forms"
             }
           ]
         }
