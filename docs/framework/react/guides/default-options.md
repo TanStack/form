@@ -9,11 +9,12 @@ As you create more forms, you start to handle them the same way each time. For e
 const form = useForm({
   defaultValues: { firstName: '' },
   validators: [/* ... */],
-  onSubmitInvalid: ({ preventThrow }) => {
-    // This example setup assumes no runtime error handling
+  onSubmitInvalid: ({ reason, preventThrow }) => {
     preventThrow()
-    // Focus on the first invalid input element
-    document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+    if (reason === 'validation') {
+      // Focus on the first invalid input element
+      document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+    }
   },
 })
 ```
@@ -36,16 +37,24 @@ export const { useAppForm, appFormOptions, defineAppFieldGroup } =
     defaultOptions: {
       // Default options for useForm
       forms: {
-        onSubmitInvalid: ({ preventThrow }) => {
+        onSubmitInvalid: ({ reason, preventThrow }) => {
           preventThrow()
-          document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+          if (reason === 'validation') {
+            document
+              .querySelector<HTMLElement>('[aria-invalid="true"]')
+              ?.focus()
+          }
         },
       },
       // Default options for <form.FormGroup />
       formGroups: {
-        onSubmitInvalid: ({ preventThrow }) => {
+        onSubmitInvalid: ({ reason, preventThrow }) => {
           preventThrow()
-          document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+          if (reason === 'validation') {
+            document
+              .querySelector<HTMLElement>('[aria-invalid="true"]')
+              ?.focus()
+          }
         },
       },
     },
