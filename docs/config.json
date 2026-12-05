@@ -56,6 +56,10 @@
               "to": "framework/react/guides/initial-values-and-resetting"
             },
             {
+              "label": "Handling Submissions",
+              "to": "framework/react/guides/handling-submissions"
+            },
+            {
               "label": "Splitting Forms",
               "to": "framework/react/guides/splitting-forms"
             }

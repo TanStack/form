@@ -43,6 +43,7 @@ const reactWithHelpers = createFixture({
 
     declare function fetchProfile(...args: any[]): Promise<ProfileValues>
     declare function saveProfile(...args: any[]): Promise<ProfileValues>
+    declare function isUsernameTaken(...args: any[]): Promise<boolean>
   `,
 })
 
