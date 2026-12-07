@@ -55,23 +55,15 @@ export interface FieldState<out TFieldValue, in out TFieldError> {
 }
 
 /**
- * A field API whose field name, value, error, and owning form types are erased.
+ * A field that could come from anywhere.
  *
- * Use it for reusable helpers that only need members shared by every field,
- * such as a generic error display. Because value and update types are erased,
- * prefer `FieldWithValue<TFieldValue>` when a helper reads or changes a field
- * value.
- *
- * @example
- * ```ts
- * function getFieldErrorText(field: AnyFieldApi) {
- *   if (field.meta.isValid) return ''
- *
- *   return field.errors.map((error) => error.message).join(', ')
- * }
- * ```
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ * @typeParam TFormError - Library-managed. Do not specify explicitly.
  */
-export type AnyFieldApi = FieldApi<any, any, any, any, any>
+export type UnknownFieldApi<
+  TFormData = unknown,
+  TFormError extends ScopedErrorTypes = any,
+> = FieldApi<string, unknown, any, TFormData, TFormError>
 
 type FieldArrayElement<TFieldValue> = TryGetArrayElementType<TFieldValue>
 

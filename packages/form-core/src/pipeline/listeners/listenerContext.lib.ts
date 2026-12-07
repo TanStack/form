@@ -1,4 +1,5 @@
 import type { AnyInternalFieldApi } from '../../FieldApi/FieldApi.lib'
+import type { UnknownFieldApi } from '../../FieldApi/FieldApi.public'
 import type { AnyInternalFormApi } from '../../FormApi/FormApi.lib'
 import type { FormListenerContext } from './formListeners.public'
 import type {
@@ -35,9 +36,9 @@ export function createListenerPredicateContext(
   context: InputContext,
 ): ListenerPredicateContext<any, any> {
   return {
-    triggerFieldApi: isFormContext(context)
+    triggerFieldApi: (isFormContext(context)
       ? context.triggerFieldApi
-      : context.fieldApi,
+      : context.fieldApi) as never,
     formApi: context.formApi,
     value: getContextValue(context),
   }
@@ -49,7 +50,7 @@ export function createFormListenerContext(
 ): FormListenerContext<any, any> {
   return {
     formApi: input.formApi,
-    triggerFieldApi: input.triggerFieldApi,
+    triggerFieldApi: input.triggerFieldApi as never,
     value: input.formApi.state.values,
     signal,
   }

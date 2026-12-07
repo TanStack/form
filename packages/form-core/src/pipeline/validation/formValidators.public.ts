@@ -14,7 +14,7 @@ import type {
   ValidatorTriggers,
 } from '../events.public'
 import type { FormApi } from '../../FormApi/FormApi.public'
-import type { AnyFieldApi } from '../../FieldApi/FieldApi.public'
+import type { UnknownFieldApi } from '../../FieldApi/FieldApi.public'
 import type { Awaitable } from '../../types.public'
 import type { StandardSchemaV1 } from '../../validation/results/standardSchema.public'
 import type { ValidationDebounceFn } from './validation.public'
@@ -190,7 +190,7 @@ export interface FormValidatorClientContext<
    * The field whose change or blur triggered validation. `undefined` when no
    * field triggered the run.
    */
-  triggerFieldApi?: AnyFieldApi
+  triggerFieldApi?: UnknownFieldApi<TFormData>
 }
 
 type GetValidatorContext<
@@ -240,7 +240,7 @@ export interface ValidatorPredicateContext<TFormData, TValue> {
    * The field that triggered validation. `undefined` when no field triggered
    * the run.
    */
-  fieldApi?: AnyFieldApi
+  fieldApi?: UnknownFieldApi<TFormData>
   /**
    * The current value when the condition is evaluated.
    */
@@ -549,7 +549,7 @@ type GetValidatorRunner<
   TValidatorConfig extends unknown[],
   TValidators,
   K extends keyof TValidatorConfig,
-  // Types like `ReactFormType` don't care about validator configs. However, if left at
+  // Types like `ReactForm` don't care about validator configs. However, if left at
   // `any`, it can mess with the inference. We simplify to "run must be present, can be whatever".
   // TValidators will narrow the rest.
 > = 0 extends 1 & TValidatorConfig

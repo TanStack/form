@@ -1,7 +1,7 @@
 import type { ClientSideEvents, PreprocessEvents } from '../events.public'
 import type { ScopedErrorTypes } from '../../validation/state.public'
 import type { FormApi } from '../../FormApi/FormApi.public'
-import type { AnyFieldApi } from '../../FieldApi/FieldApi.public'
+import type { UnknownFieldApi } from '../../FieldApi/FieldApi.public'
 import type { Listener } from './listeners.public'
 
 export type FormListenerTriggers = ClientSideEvents | PreprocessEvents | 'reset'
@@ -13,7 +13,7 @@ export interface FormListenerContext<
   formApi: FormApi<TFormData, TFormError>
   /** The form's values when the callback begins executing. */
   value: TFormData
-  triggerFieldApi?: AnyFieldApi
+  triggerFieldApi?: UnknownFieldApi<TFormData, TFormError>
   /**
    * Aborted when this invocation is canceled or replaced by a newer one.
    *

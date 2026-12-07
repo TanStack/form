@@ -8,8 +8,8 @@ import {
   formOptions,
 } from '../src'
 import type {
-  AnyFieldApi,
   ErrorVisibilityFieldState,
+  FieldApi,
   FieldApiOptions,
   FieldErrors,
   FieldValidators,
@@ -28,6 +28,7 @@ import type {
   ToFieldError,
   ToFormGroupErrorTypes,
   ToFormGroupOutputs,
+  UnknownFieldApi,
   ValidationIssue,
 } from '../src'
 
@@ -494,7 +495,7 @@ describe('ValidationTriggerOption', () => {
             when: (context) => {
               expectTypeOf(context.value).toEqualTypeOf<TestFormData>()
               expectTypeOf(context.fieldApi).toEqualTypeOf<
-                AnyFieldApi | undefined
+                UnknownFieldApi<TestFormData> | undefined
               >()
               return context.formApi.state.submissionAttempts > 0
             },
@@ -513,7 +514,7 @@ describe('ValidationTriggerOption', () => {
               expectTypeOf(context.scope).toEqualTypeOf<'group'>()
               expectTypeOf(context.groupApi).not.toBeUndefined()
               expectTypeOf(context.fieldApi).toEqualTypeOf<
-                AnyFieldApi | undefined
+                UnknownFieldApi | undefined
               >()
               return context.groupApi.state.submissionAttempts > 0
             },
