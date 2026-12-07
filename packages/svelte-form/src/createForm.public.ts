@@ -4,7 +4,7 @@ import type {
   FormOptions,
   GetFormErrorTypes,
 } from '@tanstack/form-core'
-import type { SvelteFormApi } from './formApiTypes.public'
+import type { TanStackFormApi } from './formApiTypes.public'
 import type { DefaultSvelteFormComponentMap } from './AppForm/componentMap.public'
 
 export type CreateForm = <
@@ -20,7 +20,7 @@ export type CreateForm = <
     TSubmitReturn,
     unknown
   >,
-) => SvelteFormApi<
+) => TanStackFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
   DefaultSvelteFormComponentMap

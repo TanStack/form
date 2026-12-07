@@ -65,7 +65,7 @@ type FieldComponentsMatchingType<
     ? TFieldComponents
     : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
-export type SvelteFieldApi<
+export type TanStackFieldApi<
   TFieldName,
   TFieldValue,
   TFieldError,
@@ -118,7 +118,7 @@ export interface SvelteFormFieldProps<
 > {
   children: Snippet<
     [
-      SvelteFieldApi<
+      TanStackFieldApi<
         TFieldName,
         TFieldValue,
         ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,

@@ -1,0 +1,107 @@
+import type {
+  AnyFormOptions,
+  FieldApi,
+  FormApi,
+  FormOptions,
+  GetSharedFormErrorTypes,
+} from '@tanstack/form-core'
+import type {
+  AnySvelteFormComponentMap,
+  DefaultSvelteFormComponentMap,
+} from './AppForm/componentMap.public'
+import type { TanStackFormApi } from './formApiTypes.public'
+
+/**
+ * A type helper for forms passed to reusable Svelte components.
+ *
+ * Use `SvelteForm<typeof options>` to retain the value type from reusable form
+ * options. Use `SvelteForm` to accept any form from `createForm` or `useAppForm`.
+ *
+ * @typeParam TOptions - The type of reusable form or app-form options.
+ *
+ * @example
+ * ```svelte
+ * <script lang="ts">
+ *   // Accepts any Svelte form.
+ *   const { form }: { form: SvelteForm } = $props()
+ * </script>
+ * ```
+ *
+ * @example
+ * ```svelte
+ * <script lang="ts">
+ *   // Keeps the value type from reusable form options.
+ *   const profileOptions = formOptions({
+ *     defaultValues: { name: '' },
+ *   })
+ *
+ *   type ProfileForm = SvelteForm<typeof profileOptions>
+ *
+ *   const { form }: { form: ProfileForm } = $props()
+ * </script>
+ * ```
+ */
+export type SvelteForm<TOptions extends AnyFormOptions = any> =
+  unknown extends TOptions
+    ? TanStackFormApi<any, any, any>
+    : TOptions extends FormOptions<
+          infer TFormData,
+          any,
+          infer TFormValidators,
+          infer TSubmitReturn,
+          infer TComponents
+        >
+      ? TanStackFormApi<
+          TFormData,
+          GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
+          TComponents extends AnySvelteFormComponentMap
+            ? TComponents
+            : DefaultSvelteFormComponentMap
+        >
+      : never
+
+/**
+ * A type helper for fields passed to reusable Svelte components.
+ *
+ * The field can come from any form, as long as its value matches the specified
+ * type. Omit the type argument to accept any field value.
+ *
+ * @typeParam TValue - The field value type accepted by the component.
+ *
+ * @example
+ * ```svelte
+ * <script lang="ts">
+ *   // Accepts a field with any value type.
+ *   const { field }: { field: SvelteFormField } = $props()
+ * </script>
+ * ```
+ *
+ * @example
+ * ```svelte
+ * <script lang="ts">
+ *   // Accepts a boolean field.
+ *   const { field }: { field: SvelteFormField<boolean> } = $props()
+ * </script>
+ * ```
+ */
+export type SvelteFormField<TValue = any> = FieldApi<
+  string,
+  TValue,
+  any,
+  any,
+  any
+>
+
+/**
+ * The core form API for any form value and error types.
+ *
+ * @deprecated Use {@link SvelteForm} for Svelte form annotations.
+ */
+export type AnyFormApi = FormApi<any, any>
+
+/**
+ * A core field API for any field name, value, and error types.
+ *
+ * @deprecated Use {@link SvelteFormField} for Svelte field annotations.
+ */
+export type AnyFieldApi = FieldApi<any, any, any, any, any>

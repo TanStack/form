@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { FieldWithValue } from '../../src/index.js'
+  import type { SvelteFormField } from '../../src/index.js'
 
   interface Props {
-    field: FieldWithValue<string>
+    field: SvelteFormField<string>
     label: string
   }
 
