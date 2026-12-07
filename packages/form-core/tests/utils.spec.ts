@@ -12,6 +12,7 @@ import {
   setBy,
   uuid,
 } from '../src/index'
+import { deepCopy } from '../src/utils'
 
 describe('getBy', () => {
   const structure = {
@@ -973,5 +974,60 @@ describe('uuid', () => {
     const parts = id.split('-')
     expect(parts[2]?.[0]).toBe('4')
     expect(['8', '9', 'a', 'b']).toContain(parts[3]?.[0])
+  })
+})
+
+describe('deepCopy', () => {
+  it('preserves File, Blob, and other non-plain object instances', () => {
+    const file = new File(['payload'], 'attachment.txt', { type: 'text/plain' })
+    const blob = new Blob(['binary'], { type: 'application/octet-stream' })
+    const regex = /abc/gi
+    class CustomValue {
+      constructor(public readonly value: string) {}
+    }
+    const custom = new CustomValue('hello')
+
+    const copied = deepCopy({
+      file,
+      blob,
+      regex,
+      custom,
+      nested: [file, blob],
+    })
+
+    expect(copied.file).toBe(file)
+    expect(copied.blob).toBe(blob)
+    expect(copied.regex).toBe(regex)
+    expect(copied.custom).toBe(custom)
+    expect(copied.nested[0]).toBe(file)
+    expect(copied.nested[1]).toBe(blob)
+  })
+
+  it('deep copies plain objects, null-prototype objects, arrays, Dates, Maps, and Sets', () => {
+    const nullProto = Object.assign(Object.create(null), { a: 1 })
+    const date = new Date('2026-01-01T00:00:00.000Z')
+    const input = {
+      plain: { x: 1 },
+      nullProto,
+      arr: [{ y: 2 }],
+      date,
+      map: new Map([['k', { z: 3 }]]),
+      set: new Set([{ w: 4 }]),
+    }
+
+    const copied = deepCopy(input)
+
+    expect(copied).not.toBe(input)
+    expect(copied.plain).not.toBe(input.plain)
+    expect(copied.plain).toStrictEqual(input.plain)
+    expect(copied.nullProto).not.toBe(nullProto)
+    expect(copied.nullProto.a).toBe(1)
+    expect(copied.arr).not.toBe(input.arr)
+    expect(copied.arr[0]).not.toBe(input.arr[0])
+    expect(copied.date).not.toBe(date)
+    expect(copied.date.getTime()).toBe(date.getTime())
+    expect(copied.map).not.toBe(input.map)
+    expect(copied.map.get('k')).not.toBe(input.map.get('k'))
+    expect(copied.set).not.toBe(input.set)
   })
 })

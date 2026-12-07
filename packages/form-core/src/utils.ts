@@ -724,6 +724,12 @@ export function deepCopy<T>(obj: T): T {
     return setCopy as any
   }
 
+  // Preserve non-plain objects (e.g. File, Blob, RegExp, class instances)
+  const proto = Object.getPrototypeOf(obj)
+  if (proto !== Object.prototype && proto !== null) {
+    return obj
+  }
+
   const copy: { [key: string]: any } = {}
   for (const key in obj) {
     if (Object.prototype.hasOwnProperty.call(obj, key)) {
