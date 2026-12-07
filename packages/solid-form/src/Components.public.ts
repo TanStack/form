@@ -59,7 +59,7 @@ type FieldComponentsMatchingType<
     ? TFieldComponents
     : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
-export type SolidFieldApi<
+export type TanStackFieldApi<
   TFieldName,
   TFieldValue,
   TFieldError,
@@ -109,7 +109,7 @@ export interface SolidFormFieldProps<
   TFormError
 > {
   children: (
-    fieldApi: SolidFieldApi<
+    fieldApi: TanStackFieldApi<
       TFieldName,
       TFieldValue,
       ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,

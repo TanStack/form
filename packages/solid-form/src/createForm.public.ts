@@ -5,7 +5,7 @@ import type {
   GetFormErrorTypes,
 } from '@tanstack/form-core'
 import type { Accessor } from 'solid-js'
-import type { SolidFormApi } from './formApiTypes.public'
+import type { TanStackFormApi } from './formApiTypes.public'
 import type { DefaultSolidFormComponentMap } from './AppForm/componentMap.public'
 
 export type CreateFormHook = <
@@ -23,7 +23,7 @@ export type CreateFormHook = <
       unknown
     >
   >,
-) => SolidFormApi<
+) => TanStackFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
   DefaultSolidFormComponentMap

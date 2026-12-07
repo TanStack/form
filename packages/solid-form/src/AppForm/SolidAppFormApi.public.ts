@@ -1,5 +1,5 @@
 import type { ParentComponent } from 'solid-js'
-import type { SolidFormApi } from '../formApiTypes.public'
+import type { TanStackFormApi } from '../formApiTypes.public'
 import type { AnySolidFormComponentMap } from './componentMap.public'
 import type { ScopedErrorTypes } from '@tanstack/form-core'
 
@@ -9,6 +9,6 @@ export type SolidAppFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TComponents extends AnySolidFormComponentMap,
-> = SolidFormApi<TFormData, TFormError, TComponents> & {
+> = TanStackFormApi<TFormData, TFormError, TComponents> & {
   AppForm: AppFormComponent
 }

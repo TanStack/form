@@ -8,8 +8,8 @@ import {
   getFormHookHelpers,
   useSelector,
 } from '../src'
-import type { Accessor, JSX } from 'solid-js'
-import type { FieldWithValue } from '../src'
+import type { JSX } from 'solid-js'
+import type { SolidFormField } from '../src'
 
 function mount(Component: () => JSX.Element) {
   const container = document.createElement('div')
@@ -201,7 +201,7 @@ describe('Solid adapter parity', () => {
 
   it('supports app field components through Solid context', () => {
     function TextField(props: {
-      field: Accessor<FieldWithValue<string>>
+      field: SolidFormField<string>
       label: string
     }) {
       return (

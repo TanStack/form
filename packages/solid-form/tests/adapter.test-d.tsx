@@ -7,7 +7,7 @@ import {
   getFormHookHelpers,
 } from '../src'
 import type { Accessor } from 'solid-js'
-import type { FieldWithValue, SolidFormType, ValidationIssue } from '../src'
+import type { SolidForm, SolidFormField, ValidationIssue } from '../src'
 
 function SubscribeTypes() {
   const form = createForm(() => ({
@@ -99,7 +99,7 @@ const sharedOptions = formOptions({
   defaultValues: { email: '' },
   validators: [],
 })
-type SharedForm = SolidFormType<typeof sharedOptions>
+type SharedForm = SolidForm<typeof sharedOptions>
 
 function SharedFormChild(props: { form: SharedForm }) {
   return (
@@ -112,14 +112,11 @@ function SharedFormChild(props: { form: SharedForm }) {
   )
 }
 
-function TextField(props: {
-  field: Accessor<FieldWithValue<string>>
-  label: string
-}) {
+function TextField(props: { field: SolidFormField<string>; label: string }) {
   return props.label
 }
 
-function NumberField(props: { field: Accessor<FieldWithValue<number>> }) {
+function NumberField(props: { field: SolidFormField<number> }) {
   return String(props.field().value)
 }
 
