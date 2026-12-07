@@ -3,7 +3,6 @@ export * from '@tanstack/preact-store'
 
 export * from './PreactForm/useForm.public'
 export * from './PreactForm/formApiTypes.public'
-export * from './PreactForm/formType.public'
 export * from './PreactForm/Components.public'
 export * from './FieldGroup/FieldGroupApi.public'
 export * from './FieldGroup/withFields.public'

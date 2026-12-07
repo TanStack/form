@@ -75,7 +75,7 @@ type FieldComponentsMatchingType<
     ? TFieldComponents
     : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
-export type PreactFieldApi<
+export type TanStackFieldApi<
   TFieldName,
   TFieldValue,
   TFieldError,
@@ -133,7 +133,7 @@ export interface PreactFormFieldProps<
   TFormError
 > {
   children: (
-    fieldApi: PreactFieldApi<
+    fieldApi: TanStackFieldApi<
       TFieldName,
       TFieldValue,
       ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,

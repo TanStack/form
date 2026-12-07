@@ -19,7 +19,7 @@ import type {
   FieldGroupForm,
   FieldGroupFormState,
   FieldValidators,
-  FieldWithValue,
+  PreactFormField,
 } from '../src'
 
 type BookingFields = {
@@ -31,7 +31,7 @@ type BookingFields = {
   tags: Array<string>
 }
 
-function TextFieldComponent(props: { field: FieldWithValue<string> }) {
+function TextFieldComponent(props: { field: PreactFormField<string> }) {
   void props.field
   return null
 }

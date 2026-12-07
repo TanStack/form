@@ -1,4 +1,4 @@
-import type { PreactFormApi } from '../PreactForm/formApiTypes.public'
+import type { TanStackFormApi } from '../PreactForm/formApiTypes.public'
 import type { FunctionComponent } from 'preact/compat'
 import type { CrossVersionPreactNode } from '../preactTypes.public'
 import type { AnyPreactFormComponentMap } from './componentMap.public'
@@ -12,6 +12,6 @@ export type PreactAppFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TComponents extends AnyPreactFormComponentMap,
-> = PreactFormApi<TFormData, TFormError, TComponents> & {
+> = TanStackFormApi<TFormData, TFormError, TComponents> & {
   AppForm: AppFormComponent
 }
