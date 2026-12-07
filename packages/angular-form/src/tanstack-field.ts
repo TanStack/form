@@ -8,7 +8,6 @@ import {
 } from '@angular/core'
 import { InternalFormGroupApi } from '@tanstack/form-core/internals'
 import type {
-  AnyFormApi,
   DeepKeys,
   DeepValue,
   ErrorVisibilityFn,
@@ -28,7 +27,7 @@ import type {
 } from '@tanstack/form-core/internals'
 
 export type AngularFieldSource =
-  AnyFormApi | InternalFormGroupApi<any, any, any, any, any, any>
+  FormApi<any, any> | InternalFormGroupApi<any, any, any, any, any, any>
 
 export type AngularFieldData<TSource extends AngularFieldSource> =
   TSource extends InternalFormGroupApi<
@@ -98,7 +97,7 @@ type AngularSourceFieldApi<
   AngularSourceFormErrorTypes<TSource>
 >
 
-export type AngularFieldApi<
+export type TanStackFieldApi<
   TFormData,
   TFieldName extends DeepKeys<TFormData>,
   TFieldValue extends DeepValue<TFormData, TFieldName>,

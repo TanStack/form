@@ -10,5 +10,5 @@
     }
   },
   "files": ["tests/test-setup.ts"],
-  "include": ["tests/**/*.spec.ts", "tests/**/*.d.ts"]
+  "include": ["tests/**/*.spec.ts", "tests/**/*.d.ts", "tests/**/*.test-d.ts"]
 }
