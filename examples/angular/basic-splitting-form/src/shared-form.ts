@@ -1,4 +1,5 @@
 import { formOptions } from '@tanstack/angular-form'
+import type { AngularForm } from '@tanstack/angular-form'
 
 export const sharedFormOptions = formOptions({
   defaultValues: {
@@ -7,3 +8,5 @@ export const sharedFormOptions = formOptions({
     address: { street: '', country: '' },
   },
 })
+
+export type ProfileForm = AngularForm<typeof sharedFormOptions>

@@ -6,8 +6,7 @@ import {
 } from '@tanstack/angular-form'
 import { step2Schema, stepValidator } from './shared-form'
 import { TextFieldComponent } from './text-field.component'
-import type { AngularFormType } from '@tanstack/angular-form'
-import type { wizardFormOptions } from './shared-form'
+import type { WizardForm } from './shared-form'
 
 @Component({
   selector: 'app-step-two',
@@ -46,7 +45,7 @@ import type { wizardFormOptions } from './shared-form'
   `,
 })
 export class StepTwoComponent {
-  form = input.required<AngularFormType<typeof wizardFormOptions>>()
+  form = input.required<WizardForm>()
   back = input.required<() => void>()
   validators = [stepValidator(step2Schema)]
   onSubmit = () => {

@@ -6,7 +6,7 @@ import {
 } from '@angular/core'
 import { TanStackField } from '@tanstack/angular-form'
 import { z } from 'zod'
-import type { AnyAngularFormApi } from '@tanstack/angular-form'
+import type { AngularForm } from '@tanstack/angular-form'
 
 const boundsSchema = z.coerce.number<string>().int()
 
@@ -40,7 +40,7 @@ const boundsSchema = z.coerce.number<string>().int()
   `,
 })
 export class BoundFieldComponent {
-  form = input.required<AnyAngularFormApi>()
+  form = input.required<AngularForm>()
   label = input.required<string>()
   fields = input.required<{ value: string; lowerBound?: string }>()
 

@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
 import { TanStackAppField, TanStackField } from '@tanstack/angular-form'
 import { TextFieldComponent } from './text-field.component'
-import type { AngularFormType } from '@tanstack/angular-form'
-import type { peopleFormOptions } from './shared-form'
+import type { PeopleForm } from './shared-form'
 
 @Component({
   selector: 'app-address-fields',
@@ -24,7 +23,7 @@ import type { peopleFormOptions } from './shared-form'
   `,
 })
 export class AddressFieldsComponent {
-  form = input.required<AngularFormType<typeof peopleFormOptions>>()
+  form = input.required<PeopleForm>()
   addressFields = [
     { name: 'address.line1' as const, label: 'Address Line 1' },
     { name: 'address.line2' as const, label: 'Address Line 2' },

@@ -5,7 +5,7 @@ import {
   input,
 } from '@angular/core'
 import { TanStackField } from '@tanstack/angular-form'
-import type { AnyAngularFormApi } from '@tanstack/angular-form'
+import type { AngularForm } from '@tanstack/angular-form'
 
 @Component({
   selector: 'app-date-range',
@@ -56,7 +56,7 @@ import type { AnyAngularFormApi } from '@tanstack/angular-form'
   `,
 })
 export class DateRangeComponent {
-  form = input.required<AnyAngularFormApi>()
+  form = input.required<AngularForm>()
   label = input.required<string>()
   fields = input.required<{ start: string; end: string }>()
   endValidators = computed(() => [

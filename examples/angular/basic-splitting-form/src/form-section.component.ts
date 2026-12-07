@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
 import { TanStackAppField, TanStackField } from '@tanstack/angular-form'
 import { StringFieldComponent } from './string-field.component'
-import type { AngularFormType } from '@tanstack/angular-form'
-import type { sharedFormOptions } from './shared-form'
+import type { ProfileForm } from './shared-form'
 
 @Component({
   selector: 'app-form-section',
@@ -28,5 +27,5 @@ import type { sharedFormOptions } from './shared-form'
   `,
 })
 export class FormSectionComponent {
-  form = input.required<AngularFormType<typeof sharedFormOptions>>()
+  form = input.required<ProfileForm>()
 }
