@@ -2446,10 +2446,13 @@ export class FormApi<
     if (!this.state.canSubmit && !this._devtoolsSubmissionOverride) {
       // On re-submission (submissionAttempts > 1), skip the early return so
       // validateAllFields can re-run and clear stale field errors (e.g. from a
-      // previous onBlur validation that is no longer relevant). The
-      // isFieldsValid check below will call onSubmitInvalid if the form is
-      // still invalid after re-validation.
-      if (this.baseStore.state.submissionAttempts <= 1) {
+      // previous onBlur validation that is no longer relevant), unless a
+      // submission is already in flight. The isFieldsValid check below will
+      // call onSubmitInvalid if the form is still invalid after re-validation.
+      if (
+        this.baseStore.state.submissionAttempts <= 1 ||
+        this.baseStore.state.isSubmitting
+      ) {
         this.options.onSubmitInvalid?.({
           value: this.state.values,
           formApi: this,
