@@ -15,7 +15,7 @@ sources:
   - TanStack/form:packages/form-core/tests/FormApi/formOptions.public.test-d.ts
   - TanStack/form:packages/form-core/tests/validation.test-d.ts
   - TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts
-  - TanStack/form:packages/react-form/src/ReactForm/formType.public.ts
+  - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:examples/react/basic-splitting-form/src/sharedForm.ts
 ---
 

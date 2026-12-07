@@ -1,13 +1,13 @@
 import React, { memo } from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
 import { BoundArrayFields } from './GroupArrayMetaSubscriptions'
-import type { FieldWithValue } from '../../../src'
+import type { ReactField } from '../../../src'
 
 const ArrayMeta = memo(function ArrayMetaComponent({
   field,
   label,
 }: {
-  field: FieldWithValue<Array<string>>
+  field: ReactField<Array<string>>
   label: string
 }) {
   return (

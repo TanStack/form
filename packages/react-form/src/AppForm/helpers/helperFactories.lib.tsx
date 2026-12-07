@@ -6,14 +6,14 @@ import {
   useFormContext,
 } from '../contexts.lib'
 import type {
-  AnyFormApi,
   AnyFormOptions,
+  FormApi,
   FormOptionsApi,
 } from '@tanstack/form-core'
 import type { FunctionComponent, ReactNode } from 'react'
-import type { FormComponentHelper } from './formComponent.public'
-import type { ReactFormType } from '../../ReactForm/formType.public'
+import type { ReactForm } from '../../types.public'
 import type { FormContextData } from './formContext.public'
+import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
 
 type AnyFieldComponent = (props: any) => React.ReactNode
 
@@ -63,7 +63,7 @@ export function prepareFormComponent({
 
 export function bindFormComponent(
   Component: FunctionComponent<any>,
-  form: AnyFormApi,
+  form: AnyInternalFormApi,
   name: string,
 ) {
   const Wrapper = function AppFormComponent(props: any) {
@@ -86,7 +86,7 @@ export function createFormContext<
     form,
     children,
   }: {
-    form: ReactFormType<TOptions>
+    form: AnyInternalFormApi
     children?: ReactNode
   }) {
     return (
@@ -98,7 +98,7 @@ export function createFormContext<
   Provider.displayName = 'TanStackForm.Provider'
 
   return {
-    Provider,
+    Provider: Provider as never,
     useFormContext: useFormContext as never,
   }
 }

@@ -5,7 +5,7 @@ import type {
   ReactFormComponentMap,
   ReactFormComponents,
 } from '../componentMap.public'
-import type { ReactFormApi } from '../../ReactForm/formApiTypes.public'
+import type { TanStackFormApi } from '../../ReactForm/formApiTypes.public'
 import type { OmitProps } from '../../utils.lib'
 
 declare const formComponentSymbol: unique symbol
@@ -51,7 +51,7 @@ type AcceptsRegisteredForm<
   TFormComponents extends ReactFormComponents,
   TFieldComponents extends ReactComponentTree,
 > =
-  ReactFormApi<
+  TanStackFormApi<
     any,
     any,
     ReactFormComponentMap<
@@ -150,7 +150,7 @@ type RegisteredComponentProps<
  * ```tsx
  * const { formComponent } = getFormHookHelpers()
  *
- * function SaveButton({ owner, label }: { owner: AnyReactFormApi; label: string }) {
+ * function SaveButton({ owner, label }: { owner: ReactForm; label: string }) {
  *   return (
  *     <button type="button" onClick={() => void owner.handleSubmit()}>
  *       {label}
@@ -198,7 +198,7 @@ export interface FormComponentHelper {
   /**
    * Injects the nearest registered form component's form API into the selected prop.
    *
-   * The prop must accept any form values and errors, such as `AnyReactFormApi`.
+   * The prop must accept any form values and errors, such as `ReactForm`.
    * Register the result in `createFormHook`'s `formComponents`.
    * Callers supply only the remaining props.
    *
@@ -211,7 +211,7 @@ export interface FormComponentHelper {
    *
    * @example
    * ```tsx
-   * function ResetButtonComponent({ form }: { form: AnyReactFormApi }) {
+   * function ResetButtonComponent({ form }: { form: ReactForm }) {
    *   return <button type="button" onClick={() => form.reset()}>Reset</button>
    * }
    *

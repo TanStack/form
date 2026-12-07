@@ -2,7 +2,7 @@ import React from 'react'
 import { render } from 'vitest-browser-react'
 import { describe, expect, it } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../src'
-import type { FieldWithValue } from '../src'
+import type { ReactField } from '../src'
 
 describe('createFormHook', () => {
   it('provides registered components to fields created during mount validation', async () => {
@@ -39,7 +39,7 @@ describe('createFormHook', () => {
   })
 
   it('provides field context to field components inside an ArrayField', async () => {
-    function ItemCount({ field }: { field: FieldWithValue<Array<string>> }) {
+    function ItemCount({ field }: { field: ReactField<Array<string>> }) {
       return <span>Items: {field.value.length}</span>
     }
 
@@ -91,7 +91,7 @@ describe('createFormHook', () => {
   })
 
   it('supports nested field components alongside flat form components', async () => {
-    function FieldValue({ field }: { field: FieldWithValue<string> }) {
+    function FieldValue({ field }: { field: ReactField<string> }) {
       return <span>Field value: {field.value}</span>
     }
 

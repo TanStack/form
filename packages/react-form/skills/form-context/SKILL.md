@@ -17,7 +17,7 @@ sources:
   - TanStack/form:packages/react-form/src/AppForm/helpers/getFormHookHelpers.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx
   - TanStack/form:packages/react-form/src/AppForm/contexts.lib.ts
-  - TanStack/form:packages/react-form/src/ReactForm/formType.public.ts
+  - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts
   - TanStack/form:packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx
 ---
