@@ -1,5 +1,5 @@
 import { brandComponentFactory, wrapField } from './fieldComponentHelpers.lib'
-import type { FieldWithValue } from '@tanstack/form-core'
+import type { VueFormField } from '../types.public'
 import type { Component, PublicProps } from 'vue'
 import type { VueComponentInstance } from '../vueTypes.lib'
 
@@ -18,10 +18,10 @@ type PropsOf<TComponent> = TComponent extends new (...args: any[]) => {
   ? Omit<TProps, keyof PublicProps>
   : never
 type FieldValuePropKeys<TProps> = {
-  [K in keyof TProps]-?: TProps[K] extends FieldWithValue<any> ? K : never
+  [K in keyof TProps]-?: TProps[K] extends VueFormField<any> ? K : never
 }[keyof TProps]
 type FieldValueFromProp<TProp> =
-  TProp extends FieldWithValue<infer TValue> ? TValue : never
+  TProp extends VueFormField<infer TValue> ? TValue : never
 type FieldValueFromComponentProp<
   TProps,
   TFieldPropKey extends keyof TProps,

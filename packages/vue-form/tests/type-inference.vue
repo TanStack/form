@@ -6,7 +6,7 @@ import {
   getFormHookHelpers,
   useForm,
 } from '../src'
-import type { FieldWithValue } from '../src'
+import type { VueFormField } from '../src'
 
 const form = useForm({
   defaultValues: {
@@ -24,7 +24,7 @@ const TupleConsumer = defineComponent<{
 })
 
 const TextField = defineComponent<{
-  field: FieldWithValue<string>
+  field: VueFormField<string>
   label: string
 }>({
   props: ['field', 'label'],

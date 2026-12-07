@@ -8,7 +8,7 @@ import type {
   AnyVueFormComponentMap,
   DefaultVueFormComponentMap,
 } from '../AppForm/componentMap.public'
-import type { VueFormApi } from './formApiTypes.public'
+import type { TanStackFormApi } from './formApiTypes.public'
 
 export type UseFormHook<in out TComponents extends AnyVueFormComponentMap> = <
   TFormData,
@@ -23,7 +23,7 @@ export type UseFormHook<in out TComponents extends AnyVueFormComponentMap> = <
     TSubmitReturn,
     unknown
   >,
-) => VueFormApi<
+) => TanStackFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
   TComponents

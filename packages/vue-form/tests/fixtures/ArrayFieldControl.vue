@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { FieldWithValue } from '../../src'
+import type { VueFormField } from '../../src'
 
-defineProps<{ field: FieldWithValue<Array<string>> }>()
+defineProps<{ field: VueFormField<Array<string>> }>()
 </script>
 
 <template>
