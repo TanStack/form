@@ -1,10 +1,10 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactField } from '../../../src'
+import type { ReactFormField } from '../../../src'
 
 type InputProps =
-  | { field: ReactField<string>; variant: 'label'; label: string }
-  | { field: ReactField<string>; variant: 'icon'; icon: string }
+  | { field: ReactFormField<string>; variant: 'label'; label: string }
+  | { field: ReactFormField<string>; variant: 'icon'; icon: string }
 
 function Input(props: InputProps) {
   return props.variant === 'label' ? props.label : props.icon

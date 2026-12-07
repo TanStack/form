@@ -83,19 +83,25 @@ export type ReactForm<
  * @example
  * ```tsx
  * // Accepts a field with any value type.
- * function SharedField({ field }: { field: ReactField }) {
+ * function SharedField({ field }: { field: ReactFormField }) {
  *   // ...
  *   return null
  * }
  *
  * // Accepts a boolean field.
- * function BooleanField({ field }: { field: ReactField<boolean> }) {
+ * function BooleanField({ field }: { field: ReactFormField<boolean> }) {
  *   // ...
  *   return null
  * }
  * ```
  */
-export type ReactField<TValue = any> = FieldApi<string, TValue, any, any, any>
+export type ReactFormField<TValue = any> = FieldApi<
+  string,
+  TValue,
+  any,
+  any,
+  any
+>
 
 /**
  * The core form API for any form value and error types.
@@ -107,6 +113,6 @@ export type AnyFormApi = FormApi<any, any>
 /**
  * A field API for any field name, value, and error types.
  *
- * @deprecated Use {@link ReactField} for React field annotations.
+ * @deprecated Use {@link ReactFormField} for React field annotations.
  */
 export type AnyFieldApi = FieldApi<any, any, any, any, any>

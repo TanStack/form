@@ -19,7 +19,7 @@ import type {
   FieldGroupForm,
   FieldGroupFormState,
   FieldValidators,
-  ReactField,
+  ReactFormField,
 } from '../src'
 
 type BookingFields = {
@@ -31,7 +31,7 @@ type BookingFields = {
   tags: Array<string>
 }
 
-function TextFieldComponent(props: { field: ReactField<string> }) {
+function TextFieldComponent(props: { field: ReactFormField<string> }) {
   void props.field
   return null
 }

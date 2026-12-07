@@ -1,45 +1,45 @@
 import React from 'react'
 import { expectTypeOf } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactField } from '../../../src'
+import type { ReactFormField } from '../../../src'
 
 function Description(props: { label: string }) {
   return props.label
 }
 
 function OptionalText(props: {
-  source?: ReactField<string> | null
+  source?: ReactFormField<string> | null
   label: string
 }) {
   return props.label
 }
 
 function TextWithAnyProp(props: {
-  field: ReactField<string>
+  field: ReactFormField<string>
   extra: any
   label: string
 }) {
   return props.label
 }
 
-function AnyField(props: { field: ReactField<any>; label: string }) {
+function AnyField(props: { field: ReactFormField<any>; label: string }) {
   return props.label
 }
 
 function AgreeingFields(props: {
-  first: ReactField<string>
-  second?: ReactField<string> | null
+  first: ReactFormField<string>
+  second?: ReactFormField<string> | null
   label: string
 }) {
   return props.label
 }
 
-function UnionValue(props: { field: ReactField<string | number> }) {
+function UnionValue(props: { field: ReactFormField<string | number> }) {
   return String(props.field.value)
 }
 
 function NullableValue(props: {
-  field: ReactField<string | null | undefined>
+  field: ReactFormField<string | null | undefined>
 }) {
   return props.field.value
 }

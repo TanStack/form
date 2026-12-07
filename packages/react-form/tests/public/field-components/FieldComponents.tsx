@@ -1,12 +1,12 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactField } from '../../../src'
+import type { ReactFormField } from '../../../src'
 
 function TextInput({
   field,
   label,
 }: {
-  field: ReactField<string>
+  field: ReactFormField<string>
   label: string
 }) {
   return (
@@ -20,7 +20,7 @@ function TextInput({
   )
 }
 
-function Summary({ source }: { source: ReactField<unknown> }) {
+function Summary({ source }: { source: ReactFormField<unknown> }) {
   return <output aria-label="Name summary">{String(source.value)}</output>
 }
 
@@ -32,7 +32,7 @@ function Choices<TValue extends string>({
   field,
   options,
 }: {
-  field: ReactField<TValue>
+  field: ReactFormField<TValue>
   options: ReadonlyArray<NoInfer<TValue>>
 }) {
   return (
