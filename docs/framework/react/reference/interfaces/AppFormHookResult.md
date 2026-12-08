@@ -29,7 +29,7 @@ Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:145](https
 Defines reusable form options that retain the components registered with
 `createFormHook`.
 
-Use the result with `ReactFormType` when a child component needs the type
+Use the result with `ReactForm` when a child component needs the type
 of one known App Form, including its registered field and form components.
 
 #### Example
@@ -39,7 +39,7 @@ const profileOptions = appFormOptions({
   defaultValues: { name: '' },
 })
 
-type ProfileForm = ReactFormType<typeof profileOptions>
+type ProfileForm = ReactForm<typeof profileOptions>
 
 function NameField({ form }: { form: ProfileForm }) {
   return (

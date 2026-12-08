@@ -38,7 +38,7 @@ The form associated with the listener event.
 ### triggerFieldApi?
 
 ```ts
-optional triggerFieldApi?: AnyFieldApi;
+optional triggerFieldApi?: UnknownFieldApi<TFormData>;
 ```
 
 Defined in: [pipeline/listeners/listeners.public.ts:38](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L38)

@@ -36,8 +36,9 @@ title: "@tanstack/svelte-form"
 ## Type Aliases
 
 - [AnyAtom](type-aliases/AnyAtom.md)
+- [~~AnyFieldApi~~](type-aliases/AnyFieldApi.md)
 - [AnyFieldGroupApi](type-aliases/AnyFieldGroupApi.md)
-- [AnySvelteFormApi](type-aliases/AnySvelteFormApi.md)
+- [~~AnyFormApi~~](type-aliases/AnyFormApi.md)
 - [AnySvelteFormComponentMap](type-aliases/AnySvelteFormComponentMap.md)
 - [AppFormComponent](type-aliases/AppFormComponent.md)
 - [CreateForm](type-aliases/CreateForm.md)
@@ -59,10 +60,10 @@ title: "@tanstack/svelte-form"
 - [StoreActionMap](type-aliases/StoreActionMap.md)
 - [StoreActionsFactory](type-aliases/StoreActionsFactory.md)
 - [SvelteAppFormApi](type-aliases/SvelteAppFormApi.md)
-- [SvelteFieldApi](type-aliases/SvelteFieldApi.md)
 - [SvelteFieldGroup](type-aliases/SvelteFieldGroup.md)
-- [SvelteFormApi](type-aliases/SvelteFormApi.md)
+- [SvelteForm](type-aliases/SvelteForm.md)
 - [SvelteFormArrayFieldComponent](type-aliases/SvelteFormArrayFieldComponent.md)
+- [SvelteFormField](type-aliases/SvelteFormField.md)
 - [SvelteFormFieldComponent](type-aliases/SvelteFormFieldComponent.md)
 - [SvelteFormGroupArrayFieldComponent](type-aliases/SvelteFormGroupArrayFieldComponent.md)
 - [SvelteFormGroupComponent](type-aliases/SvelteFormGroupComponent.md)
@@ -70,7 +71,8 @@ title: "@tanstack/svelte-form"
 - [SvelteFormGroupSubscribeComponent](type-aliases/SvelteFormGroupSubscribeComponent.md)
 - [SvelteFormSubscribeComponent](type-aliases/SvelteFormSubscribeComponent.md)
 - [SvelteFormSubscribeProps](type-aliases/SvelteFormSubscribeProps.md)
-- [SvelteFormType](type-aliases/SvelteFormType.md)
+- [TanStackFieldApi](type-aliases/TanStackFieldApi.md)
+- [TanStackFormApi](type-aliases/TanStackFormApi.md)
 - [UseAppFormHook](type-aliases/UseAppFormHook.md)
 - [WithoutFunction](type-aliases/WithoutFunction.md)
 

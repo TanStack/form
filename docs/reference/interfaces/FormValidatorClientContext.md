@@ -205,7 +205,7 @@ such as `fetch` to cancel that work too.
 ### triggerFieldApi?
 
 ```ts
-optional triggerFieldApi?: AnyFieldApi;
+optional triggerFieldApi?: UnknownFieldApi<TFormData>;
 ```
 
 Defined in: [pipeline/validation/formValidators.public.ts:193](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L193)

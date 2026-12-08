@@ -48,7 +48,7 @@ Defined in: [packages/svelte-form/src/Components.public.ts:101](https://github.c
 ### children
 
 ```ts
-children: Snippet<[SvelteFieldApi<TFieldName, TFieldValue, FallbackToValidationIssue<
+children: Snippet<[TanStackFieldApi<TFieldName, TFieldValue, FallbackToValidationIssue<
   | ExtractValidatorSelfError<NoInfer<TFieldValidators>, FieldValidators<any, any, any>>
   | ExtractSubfieldError<TGroupError>
 | ExtractSubfieldError<TFormError>>, TFormData, TFormError, TFieldComponents>]>;

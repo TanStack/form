@@ -14,11 +14,13 @@ title: "@tanstack/angular-form"
 
 ## Type Aliases
 
-- [AngularFieldApi](type-aliases/AngularFieldApi.md)
 - [AngularFieldData](type-aliases/AngularFieldData.md)
 - [AngularFieldSource](type-aliases/AngularFieldSource.md)
-- [AngularFormType](type-aliases/AngularFormType.md)
-- [AnyAngularFormApi](type-aliases/AnyAngularFormApi.md)
+- [AngularForm](type-aliases/AngularForm.md)
+- [AngularFormField](type-aliases/AngularFormField.md)
+- [~~AnyFieldApi~~](type-aliases/AnyFieldApi.md)
+- [~~AnyFormApi~~](type-aliases/AnyFormApi.md)
+- [TanStackFieldApi](type-aliases/TanStackFieldApi.md)
 
 ## Functions
 

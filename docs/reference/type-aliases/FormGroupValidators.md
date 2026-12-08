@@ -7,7 +7,7 @@ title: FormGroupValidators
 type FormGroupValidators<TGroupValue> = ReadonlyArray<FormGroupValidator<TGroupValue>>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:565](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L565)
+Defined in: [pipeline/validation/validation.public.ts:562](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L562)
 
 Group validators in configuration order, which also determines their `validatorOutputs` indexes.
 

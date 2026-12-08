@@ -1,0 +1,39 @@
+---
+id: ReactFormField
+title: ReactFormField
+---
+
+```ts
+type ReactFormField<TValue> = FieldApi<string, TValue, any, any, any>;
+```
+
+Defined in: [packages/react-form/src/types.public.ts:98](https://github.com/TanStack/form/blob/main/packages/react-form/src/types.public.ts#L98)
+
+A type helper for fields passed to reusable React components.
+
+The field can come from any form, as long as its value matches the specified
+type. Omit the type argument to accept any field value.
+
+## Type Parameters
+
+### TValue
+
+`TValue` = `any`
+
+The field value type accepted by the component.
+
+## Example
+
+```tsx
+// Accepts a field with any value type.
+function SharedField({ field }: { field: ReactFormField }) {
+  // ...
+  return null
+}
+
+// Accepts a boolean field.
+function BooleanField({ field }: { field: ReactFormField<boolean> }) {
+  // ...
+  return null
+}
+```

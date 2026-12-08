@@ -61,7 +61,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:133](https:/
 
 ##### fieldApi
 
-[`ReactFieldApi`](../type-aliases/ReactFieldApi.md)\<`TFieldName`, `TFieldValue`, `NoInfer`\<`ToFieldError`\<`TFieldValidators`, `TGroupError`, `TFormError`\>\>, `TFormData`, `TFormError`, `TFieldComponents`\>
+[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldName`, `TFieldValue`, `NoInfer`\<`ToFieldError`\<`TFieldValidators`, `TGroupError`, `TFormError`\>\>, `TFormData`, `TFormError`, `TFieldComponents`\>
 
 #### Returns
 

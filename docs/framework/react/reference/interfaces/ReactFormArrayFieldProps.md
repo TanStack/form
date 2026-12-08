@@ -57,7 +57,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:133](https:/
 
 ##### fieldApi
 
-[`ReactFieldApi`](../type-aliases/ReactFieldApi.md)\<`TFieldName`, `TFieldValue`, `NoInfer`\<`FallbackToValidationIssue`\<
+[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldName`, `TFieldValue`, `NoInfer`\<`FallbackToValidationIssue`\<
   \| `ExtractValidatorSelfError`\<`TFieldValidators`, `FieldValidators`\<`any`, `any`, `any`\>\>
   \| `ExtractSubfieldError`\<`TGroupError`\>
   \| `ExtractSubfieldError`\<`TFormError`\>\>\>, `TFormData`, `TFormError`, `TFieldComponents`\>

@@ -7,7 +7,7 @@ title: ValidationDebounceFn
 type ValidationDebounceFn<TFormData, TValue, TScope> = (context) => number;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:363](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L363)
+Defined in: [pipeline/validation/validation.public.ts:360](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L360)
 
 Chooses the delay in milliseconds before change or blur validation runs.
 

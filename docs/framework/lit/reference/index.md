@@ -15,15 +15,17 @@ title: "@tanstack/lit-form"
 
 ## Type Aliases
 
-- [AnyLitFormApi](type-aliases/AnyLitFormApi.md)
+- [~~AnyFieldApi~~](type-aliases/AnyFieldApi.md)
+- [~~AnyFormApi~~](type-aliases/AnyFormApi.md)
 - [DefineFieldGroupFn](type-aliases/DefineFieldGroupFn.md)
 - [FieldGroupFieldBindingsOf](type-aliases/FieldGroupFieldBindingsOf.md)
 - [FieldGroupFieldsOf](type-aliases/FieldGroupFieldsOf.md)
 - [FieldGroupWithFieldsFn](type-aliases/FieldGroupWithFieldsFn.md)
 - [LitFieldGroup](type-aliases/LitFieldGroup.md)
 - [LitFieldGroupApi](type-aliases/LitFieldGroupApi.md)
+- [LitForm](type-aliases/LitForm.md)
+- [LitFormField](type-aliases/LitFormField.md)
 - [LitFormGroupApi](type-aliases/LitFormGroupApi.md)
-- [LitFormType](type-aliases/LitFormType.md)
 
 ## Variables
 

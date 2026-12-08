@@ -3,7 +3,7 @@ id: FormResetOptions
 title: FormResetOptions
 ---
 
-Defined in: [FormApi/FormApi.public.ts:154](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L154)
+Defined in: [FormApi/FormApi.public.ts:142](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L142)
 
 Controls whether [reset](FormApi.md#reset) replaces the form's default
 values when new values are supplied.
@@ -16,7 +16,7 @@ values when new values are supplied.
 optional updateDefaultValues?: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:165](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L165)
+Defined in: [FormApi/FormApi.public.ts:153](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L153)
 
 Whether the values supplied to `reset` also replace the form's `defaultValues`.
 

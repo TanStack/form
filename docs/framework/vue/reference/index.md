@@ -36,8 +36,9 @@ title: "@tanstack/vue-form"
 ## Type Aliases
 
 - [AnyAtom](type-aliases/AnyAtom.md)
+- [~~AnyFieldApi~~](type-aliases/AnyFieldApi.md)
 - [AnyFieldGroupApi](type-aliases/AnyFieldGroupApi.md)
-- [AnyVueFormApi](type-aliases/AnyVueFormApi.md)
+- [~~AnyFormApi~~](type-aliases/AnyFormApi.md)
 - [AnyVueFormComponentMap](type-aliases/AnyVueFormComponentMap.md)
 - [AppFormComponent](type-aliases/AppFormComponent.md)
 - [DefaultVueFormComponentMap](type-aliases/DefaultVueFormComponentMap.md)
@@ -59,13 +60,15 @@ title: "@tanstack/vue-form"
 - [StoreActionsFactory](type-aliases/StoreActionsFactory.md)
 - [SubscribeComponent](type-aliases/SubscribeComponent.md)
 - [SubscribeSource](type-aliases/SubscribeSource.md)
+- [TanStackFieldApi](type-aliases/TanStackFieldApi.md)
+- [TanStackFormApi](type-aliases/TanStackFormApi.md)
 - [UseAppFormHook](type-aliases/UseAppFormHook.md)
 - [UseFormHook](type-aliases/UseFormHook.md)
 - [VueAppFormApi](type-aliases/VueAppFormApi.md)
-- [VueFieldApi](type-aliases/VueFieldApi.md)
 - [VueFieldGroup](type-aliases/VueFieldGroup.md)
-- [VueFormApi](type-aliases/VueFormApi.md)
+- [VueForm](type-aliases/VueForm.md)
 - [VueFormArrayFieldComponent](type-aliases/VueFormArrayFieldComponent.md)
+- [VueFormField](type-aliases/VueFormField.md)
 - [VueFormFieldComponent](type-aliases/VueFormFieldComponent.md)
 - [VueFormGroupArrayFieldComponent](type-aliases/VueFormGroupArrayFieldComponent.md)
 - [VueFormGroupComponent](type-aliases/VueFormGroupComponent.md)
@@ -74,7 +77,6 @@ title: "@tanstack/vue-form"
 - [VueFormGroupSubscribeProps](type-aliases/VueFormGroupSubscribeProps.md)
 - [VueFormSubscribeComponent](type-aliases/VueFormSubscribeComponent.md)
 - [VueFormSubscribeProps](type-aliases/VueFormSubscribeProps.md)
-- [VueFormType](type-aliases/VueFormType.md)
 
 ## Variables
 
