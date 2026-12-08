@@ -1,10 +1,9 @@
 <script lang="ts">
-  import type { SvelteFormType } from '@tanstack/svelte-form'
   import { step2Schema, stepValidator } from './shared-form.js'
-  import type { wizardFormOpts } from './shared-form.js'
+  import type { WizardForm } from './shared-form.js'
 
   interface Props {
-    form: SvelteFormType<typeof wizardFormOpts>
+    form: WizardForm
     step: number
     setStep: (step: number) => void
   }

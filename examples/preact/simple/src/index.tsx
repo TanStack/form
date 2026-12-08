@@ -2,9 +2,9 @@ import { render } from 'preact'
 
 import { useForm } from '@tanstack/preact-form'
 
-import type { AnyFieldApi } from '@tanstack/preact-form'
+import type { PreactFormField } from '@tanstack/preact-form'
 
-function FieldInfo({ field }: { field: AnyFieldApi }) {
+function FieldInfo({ field }: { field: PreactFormField }) {
   return (
     <>
       {field.meta.isTouched && field.meta.isInvalid ? (

@@ -1,8 +1,7 @@
 import { For } from 'solid-js'
-import type { Accessor } from 'solid-js'
-import type { AnyFieldApi } from '@tanstack/solid-form'
+import type { SolidFormField } from '@tanstack/solid-form'
 
-export function FieldError(props: { field: Accessor<AnyFieldApi> }) {
+export function FieldError(props: { field: SolidFormField }) {
   return (
     <small
       role={props.field().meta.isInvalid ? 'alert' : undefined}

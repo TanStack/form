@@ -66,7 +66,7 @@ function AvailabilityTimeRange({ form }: { form: AvailabilityForm }) {
 ```
 
 ```ts file="form.ts"
-import { formOptions, type ReactFormType } from '@tanstack/react-form'
+import { formOptions, type ReactForm } from '@tanstack/react-form'
 
 export const availabilityFormOptions = formOptions({
   defaultValues: {
@@ -77,17 +77,17 @@ export const availabilityFormOptions = formOptions({
   },
 })
 
-export type AvailabilityForm = ReactFormType<typeof availabilityFormOptions>
+export type AvailabilityForm = ReactForm<typeof availabilityFormOptions>
 ```
 
 ```tsx file="TextInput.tsx"
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 export function TextInput({
   field,
   label,
 }: {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
   label: string
 }) {
   return (
@@ -300,13 +300,13 @@ export default function App() {
 ```
 
 ```tsx group=time-range-field-group file=/TextInput.tsx collapsed
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 export function TextInput({
   field,
   label,
 }: {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
   label: string
 }) {
   return (
@@ -466,12 +466,17 @@ If you want to use field components in field groups, use `defineAppFieldGroup` i
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="AppTimeRangeSection.tsx"
-import { createFormHook } from '@tanstack/react-form'
+import { createFormHook, getFormHookHelpers } from '@tanstack/react-form'
 import { TextInput } from './TextInput'
+
+const { fieldComponent } = getFormHookHelpers()
 
 const { defineAppFieldGroup } = createFormHook({
   fieldComponents: {
-    TextInput,
+    TextInput: fieldComponent.strict()({
+      component: TextInput,
+      replaceProperty: 'field',
+    }),
   },
   formComponents: {},
 })
@@ -508,13 +513,13 @@ export const AppTimeRangeSection = appTimeRangeGroup.bindComponent(
 ```
 
 ```tsx file="TextInput.tsx"
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 export function TextInput({
   field,
   label,
 }: {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
   label: string
 }) {
   return (

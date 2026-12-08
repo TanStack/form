@@ -1,7 +1,7 @@
-import type { AnyPreactFormApi } from '@tanstack/preact-form'
+import type { PreactForm } from '@tanstack/preact-form'
 
 interface FormSubmitButtonProps {
-  form: AnyPreactFormApi
+  form: PreactForm
 }
 
 export function FormSubmitButton(props: FormSubmitButtonProps) {

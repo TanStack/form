@@ -1,25 +1,25 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { FieldWithValue } from '../../../src'
+import type { ReactFormField } from '../../../src'
 
 function DifferentFields(props: {
-  text: FieldWithValue<string>
-  count: FieldWithValue<number>
+  text: ReactFormField<string>
+  count: ReactFormField<number>
   label: string
 }) {
   return props.label
 }
 
-function StringField(props: { field: FieldWithValue<string>; label: string }) {
+function StringField(props: { field: ReactFormField<string>; label: string }) {
   return props.label
 }
 
-function UnknownField(props: { field: FieldWithValue<unknown> }) {
+function UnknownField(props: { field: ReactFormField<unknown> }) {
   return String(props.field.value)
 }
 
 function SeparateFields(props: {
-  field: FieldWithValue<string> | FieldWithValue<number>
+  field: ReactFormField<string> | ReactFormField<number>
 }) {
   return String(props.field.value)
 }

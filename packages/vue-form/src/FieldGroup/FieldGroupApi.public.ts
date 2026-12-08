@@ -12,7 +12,7 @@ import type {
 import type { Component, PublicProps } from 'vue'
 import type { ReadonlyAtom } from '@tanstack/vue-store'
 import type {
-  VueFieldApi,
+  TanStackFieldApi,
   VueFormFieldProps,
   VueFormSubscribeProps,
 } from '../VueForm/Components.public'
@@ -46,7 +46,7 @@ export type FieldGroupFieldComponent<
   >,
   {
     default: {
-      field: VueFieldApi<
+      field: TanStackFieldApi<
         TFieldName,
         DeepValue<TFieldData, TFieldName>,
         ToFieldError<
@@ -96,7 +96,7 @@ export type FieldGroupArrayFieldComponent<
   >,
   {
     default: {
-      field: VueFieldApi<
+      field: TanStackFieldApi<
         TFieldName,
         DeepValue<TFieldData, TFieldName>,
         ToFieldError<

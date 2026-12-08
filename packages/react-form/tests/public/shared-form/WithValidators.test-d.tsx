@@ -3,7 +3,7 @@ import z from 'zod'
 import { expectTypeOf } from 'vitest'
 import React from 'react'
 import { useForm } from '../../../src'
-import type { ReactFormType, StandardSchemaV1Issue } from '../../../src'
+import type { ReactForm, StandardSchemaV1Issue } from '../../../src'
 
 const defaultValues = {
   name: '',
@@ -21,7 +21,7 @@ const opts = formOptions({
   ],
 })
 
-type Form = ReactFormType<typeof opts>
+type Form = ReactForm<typeof opts>
 
 const optsStrict = formOptions.strictSchema(schema, {
   defaultValues: { name: '' },

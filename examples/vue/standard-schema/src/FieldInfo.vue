@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { AnyFieldApi } from '@tanstack/vue-form'
+import type { VueFormField } from '@tanstack/vue-form'
 
-defineProps<{ field: AnyFieldApi }>()
+defineProps<{ field: VueFormField }>()
 </script>
 
 <template>

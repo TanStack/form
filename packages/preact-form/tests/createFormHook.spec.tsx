@@ -1,13 +1,13 @@
 import { render } from 'vitest-browser-preact'
 import { describe, expect, it } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../src'
-import type { FieldWithValue } from '../src'
+import type { PreactFormField } from '../src'
 
 describe('createFormHook defaults', () => {
   it('provides field context to field components inside an ArrayField', async () => {
     let renders = 0
 
-    function ItemCount({ field }: { field: FieldWithValue<Array<string>> }) {
+    function ItemCount({ field }: { field: PreactFormField<Array<string>> }) {
       return <span>Items: {field.value.length}</span>
     }
 

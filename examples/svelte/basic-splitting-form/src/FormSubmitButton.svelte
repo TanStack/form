@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { AnySvelteFormApi } from '@tanstack/svelte-form'
+  import type { SvelteForm } from '@tanstack/svelte-form'
 
-  const { form }: { form: AnySvelteFormApi } = $props()
+  const { form }: { form: SvelteForm } = $props()
 </script>
 
 <form.Subscribe

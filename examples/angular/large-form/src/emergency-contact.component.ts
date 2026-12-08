@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
 import { TanStackAppField, TanStackField } from '@tanstack/angular-form'
 import { TextFieldComponent } from './text-field.component'
-import type { AngularFormType } from '@tanstack/angular-form'
-import type { peopleFormOptions } from './shared-form'
+import type { PeopleForm } from './shared-form'
 
 @Component({
   selector: 'app-emergency-contact',
@@ -28,7 +27,7 @@ import type { peopleFormOptions } from './shared-form'
   `,
 })
 export class EmergencyContactComponent {
-  form = input.required<AngularFormType<typeof peopleFormOptions>>()
+  form = input.required<PeopleForm>()
   fields = input.required<{
     fullName: 'emergencyContact.fullName'
     phone: 'emergencyContact.phone'

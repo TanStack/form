@@ -1,20 +1,20 @@
 import React from 'react'
 import { expectTypeOf } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../src'
-import type { FieldWithValue, ReactComponentTree } from '../src'
+import type { ReactComponentTree, ReactFormField } from '../src'
 
 function TextFieldComponent(props: {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
   label: string
 }) {
   return props.label
 }
 
-function NumberFieldComponent(props: { field: FieldWithValue<number> }) {
+function NumberFieldComponent(props: { field: ReactFormField<number> }) {
   return String(props.field.value)
 }
 
-function FieldInfoComponent(props: { field: FieldWithValue<unknown> }) {
+function FieldInfoComponent(props: { field: ReactFormField<unknown> }) {
   return String(props.field.value)
 }
 

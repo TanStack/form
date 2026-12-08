@@ -3,7 +3,7 @@ export * from '@tanstack/solid-store'
 
 export * from './createForm.public'
 export * from './formApiTypes.public'
-export * from './formType.public'
+export * from './types.public'
 export * from './Components.public'
 export * from './Subscribe.public'
 export * from './FieldGroup/FieldGroupApi.public'

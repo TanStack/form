@@ -1,9 +1,8 @@
 import { FieldError } from './FieldError'
-import type { Accessor } from 'solid-js'
-import type { FieldWithValue } from '@tanstack/solid-form'
+import type { SolidFormField } from '@tanstack/solid-form'
 
 interface StringFieldProps {
-  field: Accessor<FieldWithValue<string>>
+  field: SolidFormField<string>
   label: string
 }
 

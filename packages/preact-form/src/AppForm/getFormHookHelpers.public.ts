@@ -1,6 +1,6 @@
 import { brandComponentFactory, wrapField } from './fieldComponentHelpers.lib'
 import type { CrossVersionPreactNode } from '../preactTypes.public'
-import type { FieldWithValue } from '@tanstack/form-core'
+import type { PreactFormField } from '../types.public'
 
 type ExactFieldBrand<out TValue> = {
   readonly __tanstackFieldExactType: TValue
@@ -19,11 +19,11 @@ type PropsOf<TComponent> = TComponent extends (
   : never
 
 type FieldValuePropKeys<TProps> = {
-  [K in keyof TProps]-?: TProps[K] extends FieldWithValue<any> ? K : never
+  [K in keyof TProps]-?: TProps[K] extends PreactFormField<any> ? K : never
 }[keyof TProps]
 
 type FieldValueFromProp<TProp> =
-  TProp extends FieldWithValue<infer TValue> ? TValue : never
+  TProp extends PreactFormField<infer TValue> ? TValue : never
 
 type FieldValueFromComponentProp<
   TProps,

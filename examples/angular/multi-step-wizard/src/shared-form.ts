@@ -1,5 +1,6 @@
 import { createValidator, formOptions } from '@tanstack/angular-form'
 import { z } from 'zod'
+import type { AngularForm } from '@tanstack/angular-form'
 
 export const step1Schema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -29,3 +30,5 @@ export const wizardFormOptions = formOptions({
   ],
   onSubmit: ({ value }) => alert(`Form submitted: ${JSON.stringify(value)}`),
 })
+
+export type WizardForm = AngularForm<typeof wizardFormOptions>

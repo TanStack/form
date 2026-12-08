@@ -1,15 +1,15 @@
 import type { AnyFormOptions, FormOptionsApi } from '@tanstack/form-core'
 import type { FunctionComponent, ReactNode } from 'react'
-import type { ReactFormType } from '../../ReactForm/formType.public'
+import type { ReactForm } from '../../types.public'
 
 export interface FormContextData<
   TOptions extends AnyFormOptions | FormOptionsApi<unknown>,
 > {
   Provider: FunctionComponent<{
-    form: ReactFormType<TOptions>
+    form: ReactForm<TOptions>
     children?: ReactNode
   }>
-  useFormContext: () => ReactFormType<TOptions>
+  useFormContext: () => ReactForm<TOptions>
 }
 
 export interface FormContextHelper {

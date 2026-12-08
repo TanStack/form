@@ -1,6 +1,6 @@
 import type { StandardSchemaV1 } from '../../validation/results/standardSchema.public'
 import type { FormApi } from '../../FormApi/FormApi.public'
-import type { AnyFieldApi, FieldApi } from '../../FieldApi/FieldApi.public'
+import type { FieldApi, UnknownFieldApi } from '../../FieldApi/FieldApi.public'
 import type { FormGroupApi } from '../../FormGroupApi/FormGroupApi.public'
 import type {
   CreateErrorMapFn,
@@ -271,13 +271,6 @@ interface BaseValidationPredicateContext<
   scope: TScope
   /** The owning form, including its complete values and state. */
   formApi: FormApi<TFormData, any>
-  /**
-   * The field associated with the validation event, when available.
-   *
-   * For form and group validators, this is the field that triggered the
-   * validation. For field validators, this is the field being validated.
-   */
-  fieldApi?: AnyFieldApi
   /** The current value in this validator's scope when the callback is evaluated. */
   value: TValue
 }
@@ -291,6 +284,8 @@ export interface FormValidationPredicateContext<
   in out TFormData,
 > extends BaseValidationPredicateContext<TFormData, TFormData, 'form'> {
   groupApi?: never
+  /** The field that triggered validation, when available. */
+  fieldApi?: UnknownFieldApi<TFormData>
 }
 
 /**
@@ -303,6 +298,8 @@ export interface FormGroupValidationPredicateContext<
 > extends BaseValidationPredicateContext<any, TGroupValue, 'group'> {
   /** The form group whose value is being validated. */
   groupApi: FormGroupApi<any, any, TGroupValue, any, any>
+  /** The field that triggered validation, when available. */
+  fieldApi?: UnknownFieldApi
 }
 
 /**
@@ -313,11 +310,11 @@ export interface FormGroupValidationPredicateContext<
  */
 export interface FieldValidationPredicateContext<
   in out TFormData,
-  out TFieldValue,
+  in out TFieldValue,
 > extends BaseValidationPredicateContext<TFormData, TFieldValue, 'field'> {
   groupApi?: never
   /** The field being validated. */
-  fieldApi: AnyFieldApi
+  fieldApi: FieldApi<string, TFieldValue, any, TFormData, any>
 }
 
 /**
@@ -463,7 +460,7 @@ export interface FormValidatorContext<in out TFormData> {
   /** The owning form on the client. `undefined` during server validation. */
   formApi: FormApi<TFormData, any> | undefined
   /** The field that caused validation, when available. */
-  triggerFieldApi?: AnyFieldApi
+  triggerFieldApi?: UnknownFieldApi<TFormData>
   /** The complete form values being validated. */
   value: TFormData
   /** Builds a mutable error map from optional form and field errors. */
@@ -487,7 +484,7 @@ export interface ServerFormValidatorContext<in out TFormData> {
   /** `undefined` during server validation, where no client form instance exists. */
   formApi: FormApi<TFormData, any> | undefined
   /** Absent during server validation, which is not triggered by a client field. */
-  triggerFieldApi?: AnyFieldApi
+  triggerFieldApi?: UnknownFieldApi<TFormData>
   /** The complete form values passed to server validation. */
   value: TFormData
   /** Builds a mutable error map from optional form and field errors. */
@@ -523,7 +520,7 @@ export interface FormGroupValidatorContext<in out TGroupValue> {
   /** The group whose value is being validated. */
   groupApi: FormGroupApi<any, any, TGroupValue, any, any>
   /** The field that caused validation, when available. */
-  triggerFieldApi?: AnyFieldApi
+  triggerFieldApi?: UnknownFieldApi
   /** The group's current value, without the surrounding form values. */
   value: TGroupValue
   /** Builds a mutable error map from optional group errors and errors at group-relative field paths. */

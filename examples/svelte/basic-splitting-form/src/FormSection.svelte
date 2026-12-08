@@ -1,9 +1,8 @@
 <script lang="ts">
-  import type { SvelteFormType } from '@tanstack/svelte-form'
   import StringField from './StringField.svelte'
-  import type { sharedFormOptions } from './sharedForm.js'
+  import type { ProfileForm } from './sharedForm.js'
 
-  const { form }: { form: SvelteFormType<typeof sharedFormOptions> } = $props()
+  const { form }: { form: ProfileForm } = $props()
 </script>
 
 <form.Field name="address.street">

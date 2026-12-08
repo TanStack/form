@@ -1,6 +1,6 @@
 import { brandComponentFactory, wrapField } from './fieldComponentHelpers.lib'
-import type { Accessor, Component, JSX } from 'solid-js'
-import type { FieldWithValue } from '@tanstack/form-core'
+import type { Component, JSX } from 'solid-js'
+import type { SolidFormField } from '../types.public'
 
 type ExactFieldBrand<out TValue> = {
   readonly __tanstackFieldExactType: TValue
@@ -14,12 +14,10 @@ type AnyFieldComponent = Component<any>
 type PropsOf<TComponent> =
   TComponent extends Component<infer TProps> ? TProps : never
 type FieldValuePropKeys<TProps> = {
-  [K in keyof TProps]-?: TProps[K] extends Accessor<FieldWithValue<any>>
-    ? K
-    : never
+  [K in keyof TProps]-?: TProps[K] extends SolidFormField ? K : never
 }[keyof TProps]
 type FieldValueFromProp<TProp> =
-  TProp extends Accessor<FieldWithValue<infer TValue>> ? TValue : never
+  TProp extends SolidFormField<infer TValue> ? TValue : never
 type FieldValueFromComponentProp<
   TProps,
   TFieldPropKey extends keyof TProps,

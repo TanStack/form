@@ -1,6 +1,6 @@
 import { brandComponentFactory, wrapField } from './fieldComponentHelpers.lib'
 import type { Component, ComponentProps } from 'svelte'
-import type { FieldWithValue } from '@tanstack/form-core'
+import type { SvelteFormField } from '../types.public'
 
 type ExactFieldBrand<out TValue> = {
   readonly __tanstackFieldExactType: TValue
@@ -11,10 +11,10 @@ type AcceptsFieldBrand<out TAcceptedValue> = {
 type AnyFieldComponent = Component<any>
 type PropsOf<TComponent extends AnyFieldComponent> = ComponentProps<TComponent>
 type FieldValuePropKeys<TProps> = {
-  [K in keyof TProps]-?: TProps[K] extends FieldWithValue<any> ? K : never
+  [K in keyof TProps]-?: TProps[K] extends SvelteFormField<any> ? K : never
 }[keyof TProps]
 type FieldValueFromProp<TProp> =
-  TProp extends FieldWithValue<infer TValue> ? TValue : never
+  TProp extends SvelteFormField<infer TValue> ? TValue : never
 type PublicPropsReplacingField<
   TProps,
   TFieldPropKey extends keyof TProps,

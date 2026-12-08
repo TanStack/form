@@ -6,7 +6,7 @@ import {
   onCleanup,
   untrack,
 } from 'solid-js'
-import type { AnyFieldApi, FieldApiOptions } from '@tanstack/form-core'
+import type { FieldApi, FieldApiOptions } from '@tanstack/form-core'
 import type {
   AnyInternalFieldApi,
   AnyInternalFormApi,
@@ -91,7 +91,7 @@ function createInternalField(
 
 export function createField(
   options: Accessor<InternalFieldProps>,
-): Accessor<AnyFieldApi> {
+): Accessor<FieldApi<any, any, any, any, any>> {
   const fieldApi = createInternalField(options)
   const state = createFieldSelector(
     fieldApi,
@@ -114,7 +114,7 @@ export function createField(
 
 export function createArrayField(
   options: Accessor<InternalFieldProps>,
-): Accessor<AnyFieldApi> {
+): Accessor<FieldApi<any, any, any, any, any>> {
   const fieldApi = createInternalField(options)
   const arrayState = createFieldSelector(
     fieldApi,

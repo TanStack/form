@@ -1,13 +1,13 @@
 import React from 'react'
 import { expectTypeOf } from 'vitest'
 import { formOptions, useForm } from '../../../src'
-import type { ReactFormType, ValidationIssue } from '../../../src'
+import type { ReactForm, ValidationIssue } from '../../../src'
 
 const sharedOptions = formOptions({
   defaultValues: { name: '' },
 })
 
-type SharedForm = ReactFormType<typeof sharedOptions>
+type SharedForm = ReactForm<typeof sharedOptions>
 
 function SharedErrors({ form }: { form: SharedForm }) {
   expectTypeOf(form.state.errors).toEqualTypeOf<Array<ValidationIssue>>()

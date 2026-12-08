@@ -11,13 +11,13 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/formContext.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/getFormHookHelpers.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx
   - TanStack/form:packages/react-form/src/AppForm/contexts.lib.ts
-  - TanStack/form:packages/react-form/src/ReactForm/formType.public.ts
   - TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts
   - TanStack/form:packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx
 ---
@@ -77,7 +77,7 @@ export function ProfileEditor() {
 
 `formContext.create(options)` supplies a type contract. It does not create a form, validate values, or apply options at runtime. The form is still created by `useForm` or `useAppForm`.
 
-The provider's `form` prop and the returned hook use `ReactFormType<typeof options>`. Keep options in a typed declaration so descendants retain field paths and value types. For registered components, derive the context from the application's `appFormOptions` rather than erasing those types.
+The provider's `form` prop and the returned hook use `ReactForm<typeof options>`. Keep options in a typed declaration so descendants retain field paths and value types. For registered components, derive the context from the application's `appFormOptions` rather than erasing those types.
 
 When descendants read custom error properties, follow the [shared options contract](../splitting-forms/SKILL.md#preserve-the-shared-options-contract). A handler supplied later can add basic `ValidationIssue` errors to the shared form type.
 

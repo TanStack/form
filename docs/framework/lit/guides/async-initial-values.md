@@ -24,7 +24,7 @@ import { LitElement, html } from 'lit'
 import {
   TanStackFormController,
   formOptions,
-  type LitFormType,
+  type LitForm,
 } from '@tanstack/lit-form'
 
 type User = {
@@ -39,8 +39,10 @@ const userFormShape = formOptions({
   },
 })
 
+type UserForm = LitForm<typeof userFormShape>
+
 class UserEditor extends LitElement {
-  private form?: LitFormType<typeof userFormShape>
+  private form?: UserForm
   private loadError = false
 
   connectedCallback() {

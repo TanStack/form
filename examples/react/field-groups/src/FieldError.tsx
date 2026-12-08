@@ -1,7 +1,7 @@
-import type { AnyFieldApi } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 interface FieldInfoProps {
-  field: AnyFieldApi
+  field: ReactFormField
 }
 
 export function FieldError({ field }: FieldInfoProps) {

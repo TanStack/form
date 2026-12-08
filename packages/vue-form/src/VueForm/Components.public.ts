@@ -62,7 +62,7 @@ type FieldComponentsMatchingType<
     ? TFieldComponents
     : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
-export type VueFieldApi<
+export type TanStackFieldApi<
   TFieldName,
   TFieldValue,
   TFieldError,
@@ -154,7 +154,7 @@ export type VueFormFieldComponent<
   >,
   {
     default: {
-      field: VueFieldApi<
+      field: TanStackFieldApi<
         TFieldName,
         DeepValue<TFormData, TFieldName>,
         ToFieldError<NoInfer<TFieldValidators>, never, TFormError>,
@@ -202,7 +202,7 @@ export type VueFormArrayFieldComponent<
   >,
   {
     default: {
-      field: VueFieldApi<
+      field: TanStackFieldApi<
         TFieldName,
         DeepValue<TFormData, TFieldName>,
         ToFieldError<NoInfer<TFieldValidators>, never, TFormError>,
@@ -269,7 +269,7 @@ export type VueFormGroupFieldComponent<
   >,
   {
     default: {
-      field: VueFieldApi<
+      field: TanStackFieldApi<
         TFieldName,
         DeepValue<TGroupValue, TFieldName>,
         ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,
@@ -319,7 +319,7 @@ export type VueFormGroupArrayFieldComponent<
   >,
   {
     default: {
-      field: VueFieldApi<
+      field: TanStackFieldApi<
         TFieldName,
         DeepValue<TGroupValue, TFieldName>,
         ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,

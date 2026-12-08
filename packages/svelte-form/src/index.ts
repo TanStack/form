@@ -3,7 +3,7 @@ export * from '@tanstack/svelte-store'
 
 export * from './createForm.public'
 export * from './formApiTypes.public'
-export * from './formType.public'
+export * from './types.public'
 export * from './Components.public'
 export * from './Field.svelte'
 export { default as Field } from './Field.svelte'

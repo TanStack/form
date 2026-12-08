@@ -1,9 +1,8 @@
 import { StringField } from './StringField'
-import type { SolidFormType } from '@tanstack/solid-form'
-import type { sharedFormOptions } from './sharedForm'
+import type { ProfileForm } from './sharedForm'
 
 interface FormSectionProps {
-  form: SolidFormType<typeof sharedFormOptions>
+  form: ProfileForm
 }
 
 export function FormSection(props: FormSectionProps) {

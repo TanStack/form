@@ -1,10 +1,10 @@
 import { fieldComponent } from '../helpers'
-import type { AnyFieldApi } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 import { FieldError } from '@/components/ui/field'
 
 interface TanStackFormErrorProps extends ComponentProps<typeof FieldError> {
-  field: AnyFieldApi
+  field: ReactFormField
 }
 
 function FormError(props: TanStackFormErrorProps) {

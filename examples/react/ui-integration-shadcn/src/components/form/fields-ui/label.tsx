@@ -1,10 +1,10 @@
 import { fieldComponent } from '../helpers'
-import type { AnyFieldApi } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 import { Label } from '@/components/ui/label'
 
 interface TanStackFormLabelProps extends ComponentProps<typeof Label> {
-  field: AnyFieldApi
+  field: ReactFormField
 }
 
 function FormLabel(props: TanStackFormLabelProps) {

@@ -2,7 +2,7 @@
   import { untrack } from 'svelte'
   import { useSelector } from '@tanstack/svelte-form'
   import FieldError from '../FieldError.svelte'
-  import type { FieldWithValue } from '@tanstack/svelte-form'
+  import type { SvelteFormField } from '@tanstack/svelte-form'
   import type { dateRangeFields } from './dateRange.js'
 
   export interface Props {
@@ -16,12 +16,12 @@
     (values) => values.start,
   )
 
-  function dateFieldProps(field: FieldWithValue<string>, fieldLabel: string) {
+  function dateFieldProps(field: SvelteFormField<string>, fieldLabel: string) {
     return { field, label: fieldLabel }
   }
 </script>
 
-{#snippet dateField(field: FieldWithValue<string>, fieldLabel: string)}
+{#snippet dateField(field: SvelteFormField<string>, fieldLabel: string)}
   {@const props = dateFieldProps(field, fieldLabel)}
   <label class:validating={props.field.meta.isValidating}>
     <span>{props.label}</span>

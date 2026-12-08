@@ -15,7 +15,7 @@ sources:
   - TanStack/form:packages/form-core/tests/FormApi/formOptions.public.test-d.ts
   - TanStack/form:packages/form-core/tests/validation.test-d.ts
   - TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts
-  - TanStack/form:packages/react-form/src/ReactForm/formType.public.ts
+  - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:examples/react/basic-splitting-form/src/sharedForm.ts
 ---
 
@@ -123,7 +123,7 @@ export const profileOptions = formOptions({
 })
 ```
 
-Application data types and supported utility types can still take explicit type arguments. For example, an adapter utility such as `ReactFormType<typeof options>` describes an inferred form. It does not replace inference at the form creation call.
+Application data types and supported utility types can still take explicit type arguments. For example, an adapter utility such as `ReactForm<typeof options>` describes an inferred form. It does not replace inference at the form creation call.
 
 ## Check the result
 

@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { VueFormType } from '@tanstack/vue-form'
-import type { peopleFormOpts } from './shared-form.ts'
+import type { PeopleForm } from './shared-form.ts'
 
 const props = defineProps<{
-  form: VueFormType<typeof peopleFormOpts>
+  form: PeopleForm
 }>()
 
 const form = computed(() => props.form)

@@ -30,6 +30,7 @@ sources:
   - TanStack/form:packages/react-form/src/AppForm/ReactAppFormApi.lib.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/fieldComponent.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/formComponent.public.ts
+  - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:examples/react/large-form/src/hooks/form.tsx
   - TanStack/form:packages/react-form/tests/public/field-components/*
   - TanStack/form:packages/react-form/tests/public/form-components/*
@@ -51,13 +52,13 @@ Define reusable controls, prepare the props that should receive a field or form,
 
 ```tsx
 import { createFormHook, getFormHookHelpers } from '@tanstack/react-form'
-import type { AnyReactFormApi, FieldWithValue } from '@tanstack/react-form'
+import type { ReactForm, ReactFormField } from '@tanstack/react-form'
 
 function TextInput({
   field,
   label,
 }: {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
   label: string
 }) {
   return (
@@ -79,13 +80,7 @@ function TextInput({
   )
 }
 
-function SubmitButton({
-  form,
-  label,
-}: {
-  form: AnyReactFormApi
-  label: string
-}) {
+function SubmitButton({ form, label }: { form: ReactForm; label: string }) {
   return (
     <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
       {([canSubmit, isSubmitting]) => (
@@ -155,7 +150,7 @@ This is the v2.0.0-alpha.3 API. Do not introduce v1's `createFormHookContexts`, 
 
 ## Choose component value matching
 
-- Use `fieldComponent.strict()` for exact value-type matching. The example infers `string` from `FieldWithValue<string>`; its registered input is exposed on exact string fields.
+- Use `fieldComponent.strict()` for exact value-type matching. The example infers `string` from `ReactFormField<string>`; its registered input is exposed on exact string fields.
 - Use `fieldComponent.loose()` when a component supports fields with narrower compatible types. A generic control can preserve its call signature when registered without injection; it then still needs its explicit field prop.
 - When there is no field prop from which to infer a value type, use a helper such as `fieldComponent.strict<string>()`. These helper type arguments are intentional. Let `createFormHook`, `useAppForm`, and options helpers infer their library-managed generic arguments.
 

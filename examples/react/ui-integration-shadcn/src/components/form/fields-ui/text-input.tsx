@@ -1,10 +1,10 @@
 import { fieldComponent } from '../helpers'
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 import { Input } from '@/components/ui/input'
 
 interface TanStackFormTextInputProps extends ComponentProps<'input'> {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
 }
 
 function FormTextInput(props: TanStackFormTextInputProps) {

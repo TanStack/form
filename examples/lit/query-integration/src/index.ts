@@ -8,7 +8,7 @@ import {
 } from '@tanstack/query-core'
 import { TanStackFormController, formOptions } from '@tanstack/lit-form'
 import { db, sleep } from './mock-db'
-import type { AnyFieldApi } from '@tanstack/lit-form'
+import type { LitForm, LitFormField } from '@tanstack/lit-form'
 import type { QueryObserverResult } from '@tanstack/query-core'
 import type { StoredUser } from './mock-db'
 
@@ -17,7 +17,15 @@ const emptyUser: StoredUser = {
   lastName: '',
 }
 
-function fieldInfo(field: AnyFieldApi) {
+const userFormOptions = formOptions({
+  defaultValues: emptyUser,
+  errorVisibility: ({ fieldState }) => fieldState.meta.isTouched,
+})
+
+type UserForm = LitForm<typeof userFormOptions>
+type UserFormOptions = Parameters<UserForm['update']>[0]
+
+function fieldInfo(field: LitFormField) {
   return html`
     ${
       field.meta.isInvalid
@@ -50,7 +58,10 @@ export class TanStackQueryForm extends LitElement {
     },
   })
 
-  private form = new TanStackFormController(this, this.formOptions(emptyUser))
+  private form: UserForm = new TanStackFormController(
+    this,
+    this.formOptions(emptyUser),
+  )
 
   protected createRenderRoot() {
     return this
@@ -74,15 +85,16 @@ export class TanStackQueryForm extends LitElement {
     super.disconnectedCallback()
   }
 
-  private formOptions(defaultValues: StoredUser) {
-    return formOptions({
+  // TODO yeah this won't do. Improve the type QoL for lit
+  private formOptions(defaultValues: StoredUser): UserFormOptions {
+    return {
+      ...userFormOptions,
       defaultValues,
       onSubmit: async ({ formApi, value }) => {
         await this.saveUser.mutate(value)
         formApi.reset(value)
       },
-      errorVisibility: ({ fieldState }) => fieldState.meta.isTouched,
-    })
+    }
   }
 
   render() {
@@ -148,7 +160,7 @@ export class TanStackQueryForm extends LitElement {
     `
   }
 
-  private renderField(field: AnyFieldApi, label: string) {
+  private renderField(field: LitFormField, label: string) {
     return html`
       <div>
         <label for=${field.name}>${label}:</label>

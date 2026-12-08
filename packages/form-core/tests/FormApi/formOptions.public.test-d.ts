@@ -5,8 +5,7 @@ import {
   createValidator,
   createValidators,
 } from '../../src/pipeline/validation/validation.public'
-import type { AnyFormOptions } from '../../src'
-import type { AnyFieldApi } from '../../src/FieldApi/FieldApi.public'
+import type { AnyFormOptions, FieldApi, UnknownFieldApi } from '../../src'
 import type { OnSubmitError } from '../../src/FormApi/formSubmit.public'
 import type { ServerFormState } from '../../src/FormApi/formServerState.public'
 import type { StandardSchemaV1Issue } from '../../src/validation/results/standardSchema.public'
@@ -1042,7 +1041,7 @@ describe('formOptions listener inference', () => {
                 }>()
                 expectTypeOf(formApi.state.values).toEqualTypeOf<typeof value>()
                 expectTypeOf(triggerFieldApi).toEqualTypeOf<
-                  AnyFieldApi | undefined
+                  FieldApi<string, unknown, any, typeof value, any> | undefined
                 >()
                 return value.age > 0
               },
@@ -1052,15 +1051,19 @@ describe('formOptions listener inference', () => {
             expectTypeOf(value).toEqualTypeOf<{ name: string; age: number }>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<typeof value>()
             expectTypeOf(triggerFieldApi).toEqualTypeOf<
-              AnyFieldApi | undefined
+              UnknownFieldApi<typeof value> | undefined
             >()
             return value.age > 0 ? 200 : 0
           },
           run: async ({ value, formApi, triggerFieldApi }) => {
             expectTypeOf(value).toEqualTypeOf<{ name: string; age: number }>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<typeof value>()
-            expectTypeOf(triggerFieldApi).toEqualTypeOf<
-              AnyFieldApi | undefined
+            expectTypeOf(triggerFieldApi?.value).toBeUnknown()
+            expectTypeOf(triggerFieldApi?.form.state.values).toEqualTypeOf<
+              typeof value | undefined
+            >()
+            expectTypeOf(triggerFieldApi?.form.state.errors).toEqualTypeOf<
+              typeof formApi.state.errors | undefined
             >()
           },
         },

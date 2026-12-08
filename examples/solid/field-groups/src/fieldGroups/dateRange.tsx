@@ -1,7 +1,6 @@
 import { defineFieldGroup, useSelector } from '@tanstack/solid-form'
 import { FieldError } from '../FieldError'
-import type { Accessor } from 'solid-js'
-import type { FieldWithValue } from '@tanstack/solid-form'
+import type { SolidFormField } from '@tanstack/solid-form'
 
 const dateRangeFieldGroup = defineFieldGroup(({ strict }) => ({
   start: strict<string>(),
@@ -52,10 +51,7 @@ export const DateRangeField = dateRangeFieldGroup.bindComponent(
   'fields',
 )
 
-function DateField(props: {
-  field: Accessor<FieldWithValue<string>>
-  label: string
-}) {
+function DateField(props: { field: SolidFormField<string>; label: string }) {
   return (
     <label
       classList={{ validating: props.field().meta.isValidating }}

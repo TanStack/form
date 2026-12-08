@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { FieldWithValue } from '@tanstack/svelte-form'
+  import type { SvelteFormField } from '@tanstack/svelte-form'
 
   interface Props {
-    field: FieldWithValue<string>
+    field: SvelteFormField<string>
     label: string
   }
 

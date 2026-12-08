@@ -158,7 +158,7 @@ export default function GuestList() {
 ```
 
 ```tsx file="UI.tsx"
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 // This file provides the UI. Use any UI library you prefer.
 
@@ -166,7 +166,7 @@ export function TextInput({
   field,
   label,
 }: {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
   label: string
 }) {
   return (
@@ -245,7 +245,7 @@ export default function GuestList() {
 ```
 
 ```tsx file="UI.tsx"
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 // This file provides the UI. Use any UI library you prefer.
 
@@ -253,7 +253,7 @@ export function TextInput({
   field,
   label,
 }: {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
   label: string
 }) {
   return (

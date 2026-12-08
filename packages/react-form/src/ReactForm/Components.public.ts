@@ -75,7 +75,7 @@ type FieldComponentsMatchingType<
     ? TFieldComponents
     : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
-export type ReactFieldApi<
+export type TanStackFieldApi<
   TFieldName,
   TFieldValue,
   TFieldError,
@@ -131,7 +131,7 @@ export interface ReactFormFieldProps<
   TFormError
 > {
   children: (
-    fieldApi: ReactFieldApi<
+    fieldApi: TanStackFieldApi<
       TFieldName,
       TFieldValue,
       NoInfer<ToFieldError<TFieldValidators, TGroupError, TFormError>>,

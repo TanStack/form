@@ -136,18 +136,6 @@ export interface FormState<
 }
 
 /**
- * A form API whose form data and error types are erased.
- *
- * Use it for reusable helpers that read shared form state, such as `isDirty`
- * or `isSubmitting`, without depending on a specific form shape.
- *
- * @remarks
- * **Important:** Field paths and values are not checked against a particular
- * form shape.
- */
-export type AnyFormApi = FormApi<any, any>
-
-/**
  * Controls whether {@link FormApi.reset | reset} replaces the form's default
  * values when new values are supplied.
  */

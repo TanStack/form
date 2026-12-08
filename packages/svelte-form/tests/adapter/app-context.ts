@@ -1,5 +1,5 @@
-import type { AnySvelteFormApi } from '../../src/index.js'
+import type { SvelteForm } from '../../src/index.js'
 
 export const appContext: {
-  useFormContext?: () => AnySvelteFormApi
+  useFormContext?: () => SvelteForm
 } = {}

@@ -1,6 +1,6 @@
 /// <reference lib="dom" />
 import { LitElement, html } from 'lit'
-import { describe, expect, expectTypeOf, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import {
   TanStackFormController,
@@ -8,7 +8,6 @@ import {
   formOptions,
 } from '../src/index.js'
 import { defineOnce, mount } from './utils.js'
-import type { LitFormType } from '../src/index.js'
 
 const personFormOptions = formOptions({
   defaultValues: {
@@ -452,18 +451,5 @@ describe('TanStackFormController', () => {
       )!,
     )
     expect(element.form.api.getFieldValue('items')).toEqual(['b', 'c', 'a'])
-  })
-
-  it('derives reusable controller types from formOptions', () => {
-    type ReusableForm = LitFormType<typeof personFormOptions>
-
-    class Parent extends LitElement {
-      form = new TanStackFormController(this, {
-        ...personFormOptions,
-        onSubmit: () => undefined,
-      })
-    }
-
-    expectTypeOf<Parent['form']>().toExtend<ReusableForm>()
   })
 })

@@ -80,7 +80,7 @@ the UI library's richer object at the component boundary if necessary.
 ## Reuse the adapter
 
 If the same wiring appears throughout the application, extract a Solid
-component that accepts `Accessor<FieldWithValue<T>>` or register it with
+component that accepts `SolidFormField<T>` or register it with
 `createFormHook`.
 
 For the helper types used when passing a form or field to an extracted

@@ -74,7 +74,7 @@ the UI library's richer object at the component boundary if necessary.
 ## Reuse the adapter
 
 If the same wiring appears throughout the application, extract a component
-whose props include `FieldWithValue<T>`, then register it with `createFormHook`
+whose props include `VueFormField<T>`, then register it with `createFormHook`
 when it should be available as a typed app field component.
 
 For the helper types used when passing a form or field to an extracted

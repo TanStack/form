@@ -1,8 +1,7 @@
 <script lang="ts">
-  import type { SvelteFormType } from '@tanstack/svelte-form'
-  import type { peopleFormOpts } from './shared-form.js'
+  import type { PeopleForm } from './shared-form.js'
 
-  const { form }: { form: SvelteFormType<typeof peopleFormOpts> } = $props()
+  const { form }: { form: PeopleForm } = $props()
 </script>
 
 <section>

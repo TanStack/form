@@ -3,13 +3,12 @@ import { expectTypeOf } from 'vitest'
 import { createFormHook, formOptions, getFormHookHelpers } from '../../../src'
 import type {
   AnyFormApi,
-  AnyReactFormApi,
   DefaultReactFormComponentMap,
   FormApi,
-  ReactFormApi,
+  ReactForm,
   ReactFormComponents,
-  ReactFormType,
   ScopedErrorTypes,
+  TanStackFormApi,
 } from '../../../src'
 
 function CoreForm({
@@ -22,7 +21,7 @@ function CoreForm({
   return label
 }
 
-function ReactForm(_props: { form: AnyReactFormApi }) {
+function ErasedReactForm(_props: { form: ReactForm }) {
   return null
 }
 
@@ -30,7 +29,7 @@ function OptionalForm(_props: { form?: AnyFormApi }) {
   return null
 }
 
-function NullableForm(_props: { form: AnyReactFormApi | null }) {
+function NullableForm(_props: { form: ReactForm | null }) {
   return null
 }
 
@@ -38,7 +37,7 @@ function BroadErrors(_props: { form: FormApi<any, ScopedErrorTypes> }) {
   return null
 }
 
-function TwoFormProps(_props: { owner: AnyFormApi; other: AnyReactFormApi }) {
+function TwoFormProps(_props: { owner: AnyFormApi; other: ReactForm }) {
   return null
 }
 
@@ -97,7 +96,7 @@ const registry = {
   OrdinarySymbolProps,
   ReactForm: formComponent.create({
     replaceProperty: 'form',
-    component: ReactForm,
+    component: ErasedReactForm,
   }),
   OptionalForm: formComponent.create({
     component: OptionalForm,
@@ -120,14 +119,14 @@ const registry = {
     replaceProperty: 'other',
   }),
   MemoForm: formComponent.create({
-    component: React.memo(ReactForm),
+    component: React.memo(ErasedReactForm),
     replaceProperty: 'form',
   }),
   MemoPrepared: React.memo(
     formComponent.create({ component: CoreForm, replaceProperty: 'owner' }),
   ),
   LazyForm: formComponent.create({
-    component: React.lazy(() => Promise.resolve({ default: ReactForm })),
+    component: React.lazy(() => Promise.resolve({ default: ErasedReactForm })),
     replaceProperty: 'form',
   }),
   LazyPrepared: React.lazy(() => Promise.resolve({ default: Registration })),
@@ -147,14 +146,12 @@ function SpecificCore(_props: { form: FormApi<{ name: string }, any> }) {
 }
 
 function SpecificReact(_props: {
-  form: ReactFormApi<{ name: string }, any, DefaultReactFormComponentMap>
+  form: TanStackFormApi<{ name: string }, any, DefaultReactFormComponentMap>
 }) {
   return null
 }
 
-function SpecificOptions(_props: {
-  form: ReactFormType<typeof specificOptions>
-}) {
+function SpecificOptions(_props: { form: ReactForm<typeof specificOptions> }) {
   return null
 }
 

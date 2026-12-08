@@ -36,8 +36,10 @@ composition when migrating React apps from TanStack Form v1 to v2.
 - Replace the deprecated `useStore` hook with `useSelector`.
 - Subscribe to `form.atom` and `field.atom` instead of `form.store` and
   `field.store`.
+- `AnyFormApi` is deprecated. Use `ReactForm` instead.
+- `AnyFieldApi` is deprecated. Use `ReactFormField` instead.
 - Replace `withForm` components with plain components that accept a `form` prop
-  typed as `ReactFormType<typeof formOpts>`.
+  typed as `ReactForm<typeof formOpts>`.
 - Replace `useFormGroup` with `form.FormGroup` for scoped sections of the same
   form.
 - Replace `withFieldGroup` with `defineFieldGroup(...).bindComponent(...)` for
@@ -410,7 +412,9 @@ Replace `field.state.meta.errors` with `field.errors`. For form groups, read
 are arrays of validation issue objects, so render `error.message`:
 
 ```tsx
-function FieldError({ field }: { field: AnyFieldApi }) {
+import type { ReactFormField } from '@tanstack/react-form'
+
+function FieldError({ field }: { field: ReactFormField }) {
   return (
     <small role={field.meta.isInvalid ? 'alert' : undefined} aria-live="polite">
       {field.errors.map((error) => error.message).join('\n')}
@@ -709,6 +713,38 @@ To validate with the schema and use its parsed output, add it to `validators`
 and read `validatorOutputs` in `onSubmit`, as described in
 [Standard schemas](#standard-schemas).
 
+## Form and field type helpers
+
+Use `ReactForm` for form props and `ReactFormField` for field props. Their type
+arguments describe the options or field value a component needs:
+
+| Component needs       | Annotation                  |
+| --------------------- | --------------------------- |
+| Known form options    | `ReactForm<typeof options>` |
+| Any form              | `ReactForm`                 |
+| A string-valued field | `ReactFormField<string>`    |
+| Any field             | `ReactFormField`            |
+
+Each framework adapter provides its own canonical names, such as `SolidForm`
+and `SolidFormField`.
+
+v1 used to expose `AnyFormApi` and `AnyFieldApi`. They are marked deprecated, use the adapter versions instead.
+
+Core no longer exports `AnyFormApi` or `AnyFieldApi`. Code that directly uses
+core primitives can still use `FormApi` and `FieldApi`.
+
+The inference types `ReactFormApi` and `ReactFieldApi` are now exported as
+`TanStackFormApi` and `TanStackFieldApi`. Preact, Solid, Svelte, and Vue use the
+same replacement names in their own packages. Angular's `AngularFieldApi`
+is now `TanStackFieldApi`. These types support inferred signatures; use the
+canonical adapter types above for component annotations. The old inference
+names have no compatibility aliases.
+
+If you used an earlier v2 preview, replace `ReactFormType` with `ReactForm`,
+`AnyReactFormApi` with bare `ReactForm`, and `FieldWithValue<T>` with
+`ReactFormField<T>`. The other adapters follow the same naming convention.
+These preview names have been removed.
+
 ## Shared form options
 
 `withForm` was removed. Use `formOptions(...)` to share options and derive the
@@ -740,9 +776,9 @@ When typing extracted components, prefer the v2 public types covered in
 [Splitting forms](./splitting-forms):
 
 ```tsx
-import type { AnyReactFormApi, FieldWithValue } from '@tanstack/react-form'
+import type { ReactForm, ReactFormField } from '@tanstack/react-form'
 
-function StringField({ field }: { field: FieldWithValue<string> }) {
+function StringField({ field }: { field: ReactFormField<string> }) {
   return (
     <input
       value={field.value}
@@ -751,7 +787,7 @@ function StringField({ field }: { field: FieldWithValue<string> }) {
   )
 }
 
-function SubmitButton({ form }: { form: AnyReactFormApi }) {
+function SubmitButton({ form }: { form: ReactForm }) {
   return (
     <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
       {([canSubmit, isSubmitting]) => (
@@ -764,8 +800,8 @@ function SubmitButton({ form }: { form: AnyReactFormApi }) {
 }
 ```
 
-`AnyReactFormApi` and `FieldWithValue<T>` omit unrelated type details for generic
-UI components. Use `ReactFormType<typeof formOpts>` when a component needs the
+`ReactForm` and `ReactFormField<T>` omit unrelated type details for generic
+UI components. Use `ReactForm<typeof formOpts>` when a component needs the
 data and field-path types inferred from the options. Options created with
 `appFormOptions` also retain their app component map. Submit error types may
 widen when shared options omit `onSubmit` so it can be supplied later. Prefer
@@ -796,7 +832,7 @@ const AddressFields = withForm({
 ```tsx
 // v2
 import { formOptions } from '@tanstack/react-form'
-import type { ReactFormType } from '@tanstack/react-form'
+import type { ReactForm } from '@tanstack/react-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -807,15 +843,17 @@ export const profileFormOptions = formOptions({
   },
 })
 
+export type ProfileForm = ReactForm<typeof profileFormOptions>
+
 interface AddressFieldsProps {
-  form: ReactFormType<typeof profileFormOptions>
+  form: ProfileForm
 }
 
 function AddressFields({ form }: AddressFieldsProps) {
   return (
     <>
-      <form.Field name="address.street">{/* ... */}</form.Field>
-      <form.Field name="address.country">{/* ... */}</form.Field>
+      <form.Field name="address.street">{() => null /* ... */}</form.Field>
+      <form.Field name="address.country">{() => null /* ... */}</form.Field>
     </>
   )
 }
@@ -1079,7 +1117,7 @@ On the client, read values from `field.value` and errors from `field.errors`:
    and report endpoint validation errors from `onSubmit` with `createErrorMap`,
    `createValidationError`, or `parseIssues`.
 8. Replace `withForm` with components that accept a form prop typed as
-   `ReactFormType<typeof formOpts>`, `useFormGroup` with `form.FormGroup`, and
+   `ReactForm<typeof formOpts>`, `useFormGroup` with `form.FormGroup`, and
    `withFieldGroup` with `defineFieldGroup(...).bindComponent(...)`.
 9. Rerun your app's React integration tests for validation timing, field
    rerenders, groups, server errors passed to the client, and array mutations.

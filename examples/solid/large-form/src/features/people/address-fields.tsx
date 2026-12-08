@@ -1,9 +1,6 @@
-import type { SolidFormType } from '@tanstack/solid-form'
-import type { peopleFormOpts } from './shared-form'
+import type { PeopleForm } from './shared-form'
 
-export function AddressFields(props: {
-  form: SolidFormType<typeof peopleFormOpts>
-}) {
+export function AddressFields(props: { form: PeopleForm }) {
   return (
     <div>
       <h2>Address</h2>

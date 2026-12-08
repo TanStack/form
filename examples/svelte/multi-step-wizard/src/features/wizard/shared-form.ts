@@ -1,6 +1,7 @@
 import { createValidator } from '@tanstack/svelte-form'
 import { z } from 'zod'
 import { appFormOptions } from '../../hooks/form.js'
+import type { SvelteForm } from '@tanstack/svelte-form'
 
 export const step1Schema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -38,3 +39,5 @@ export const wizardFormOpts = appFormOptions({
     },
   ],
 })
+
+export type WizardForm = SvelteForm<typeof wizardFormOpts>

@@ -1,9 +1,8 @@
 import { StringField } from './StringField'
-import type { PreactFormType } from '@tanstack/preact-form'
-import type { sharedFormOptions } from './sharedForm'
+import type { ProfileForm } from './sharedForm'
 
 interface FormSectionProps {
-  form: PreactFormType<typeof sharedFormOptions>
+  form: ProfileForm
 }
 
 export function FormSection(props: FormSectionProps) {

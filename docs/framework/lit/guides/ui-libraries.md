@@ -85,12 +85,12 @@ the UI library's richer object at the component boundary if necessary.
 ## Reuse the adapter
 
 If the same wiring appears throughout the application, extract a render
-function or Lit component that accepts `FieldWithValue<T>`:
+function or Lit component that accepts `LitFormField<T>`:
 
 ```ts
-import type { FieldWithValue } from '@tanstack/lit-form'
+import type { LitFormField } from '@tanstack/lit-form'
 
-function textField(field: FieldWithValue<string>, label: string) {
+function textField(field: LitFormField<string>, label: string) {
   return html`
     <label>
       ${label}
@@ -104,7 +104,7 @@ function textField(field: FieldWithValue<string>, label: string) {
 }
 ```
 
-Use `LitFormType<typeof sharedOptions>` when a split component or render helper
+Use `LitForm<typeof sharedOptions>` when a split component or render helper
 needs the type of one concrete form. Use
 `getFieldGroupHelpers().withFields(...)` when a reusable bundle should accept
 typed virtual names that callers map to different concrete paths.

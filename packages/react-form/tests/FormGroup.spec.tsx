@@ -4,14 +4,14 @@ import { userEvent } from 'vitest/browser'
 import React, { useState } from 'react'
 import { z } from 'zod'
 import { createFormHook, getFormHookHelpers, useForm } from '../src'
-import type { FieldWithValue } from '@tanstack/form-core'
+import type { ReactFormField } from '../src'
 
-function FieldNameComp(props: { field: FieldWithValue<string> }) {
+function FieldNameComp(props: { field: ReactFormField<string> }) {
   return <span data-testid="app-field-name">{props.field.name}</span>
 }
 
 function TextFieldComp(props: {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
   label: string
 }) {
   return (

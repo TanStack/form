@@ -3,7 +3,7 @@ export * from '@tanstack/vue-store'
 
 export * from './VueForm/useForm.public'
 export * from './VueForm/formApiTypes.public'
-export * from './VueForm/formType.public'
+export * from './types.public'
 export * from './VueForm/Components.public'
 export * from './Subscribe.public'
 export * from './FieldGroup/FieldGroupApi.public'

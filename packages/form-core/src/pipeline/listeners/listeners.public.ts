@@ -1,6 +1,6 @@
 import type { FormListenerTriggers } from './formListeners.public'
 import type { FormApi } from '../../FormApi/FormApi.public'
-import type { AnyFieldApi, FieldApi } from '../../FieldApi/FieldApi.public'
+import type { FieldApi, UnknownFieldApi } from '../../FieldApi/FieldApi.public'
 import type { ScopedErrorTypes } from '../../validation/state.public'
 import type { DeepKeys } from '../../deep-keys.public'
 
@@ -35,7 +35,7 @@ export interface ListenerPredicateContext<in out TFormData, out TValue> {
    * the event came from one of its `watchFields`. It is `undefined` for
    * form-level `'mount'`, `'reset'`, and `'submit'` events.
    */
-  triggerFieldApi?: AnyFieldApi
+  triggerFieldApi?: UnknownFieldApi<TFormData>
   /** The value in the listener's scope when the event occurred. */
   value: TValue
 }

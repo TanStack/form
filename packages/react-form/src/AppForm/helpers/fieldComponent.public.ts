@@ -1,4 +1,4 @@
-import type { FieldWithValue } from '@tanstack/form-core'
+import type { ReactFormField } from '../../types.public'
 import type { ReactNode } from 'react'
 import type { AcceptsFieldBrand, ExactFieldBrand } from './fieldComponent.lib'
 import type { OmitProps } from '../../utils.lib'
@@ -18,7 +18,7 @@ type PropsOf<TComponent> = TComponent extends (props: infer TProps) => ReactNode
 
 type CheckForField<TValue, K> = unknown extends TValue
   ? never
-  : NonNullable<TValue> extends FieldWithValue<any>
+  : NonNullable<TValue> extends ReactFormField<any>
     ? K
     : never
 
@@ -29,7 +29,7 @@ type FilteredValueProps<TProps> = {
 type FieldValuePropKeys<TProps> = FilteredValueProps<TProps>[keyof TProps]
 
 type FieldValueFromProp<TProp> =
-  TProp extends FieldWithValue<infer TValue> ? TValue : never
+  TProp extends ReactFormField<infer TValue> ? TValue : never
 
 type InferredFieldValue<TProps> = [FieldValuePropKeys<TProps>] extends [never]
   ? unknown
@@ -48,7 +48,7 @@ type FieldComponentPropValue<TExplicit, TValue, TProp> = FieldComponentValue<
 // we intersect with unknown or never to make sure that
 // T agrees with the field being specified.
 type FieldInjectionConstraint<TExplicit, TValue, TProp> = [
-  FieldWithValue<FieldComponentPropValue<TExplicit, TValue, TProp>>,
+  ReactFormField<FieldComponentPropValue<TExplicit, TValue, TProp>>,
 ] extends [NonNullable<TProp>]
   ? unknown
   : never

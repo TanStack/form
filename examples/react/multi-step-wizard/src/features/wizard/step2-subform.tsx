@@ -1,8 +1,5 @@
 import { step2Schema, stepValidator } from './shared-form'
-import type { wizardFormOpts } from './shared-form'
-import type { ReactFormType } from '@tanstack/react-form'
-
-type WizardForm = ReactFormType<typeof wizardFormOpts>
+import type { WizardForm } from './shared-form'
 
 interface Step2FormProps {
   form: WizardForm

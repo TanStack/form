@@ -11,7 +11,7 @@ import type {
   ReactComponentTree,
   ReactFormComponents,
 } from './componentMap.public'
-import type { ReactFormApi } from '../ReactForm/formApiTypes.public'
+import type { TanStackFormApi } from '../ReactForm/formApiTypes.public'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
 import type {
   FormOptions,
@@ -103,7 +103,7 @@ export type UseAppFormHook<
     TSubmitReturn,
     unknown
   >,
-) => ReactFormApi<
+) => TanStackFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
   TComponents
@@ -122,7 +122,7 @@ export interface AppFormHookResult<
    * Defines reusable form options that retain the components registered with
    * `createFormHook`.
    *
-   * Use the result with `ReactFormType` when a child component needs the type
+   * Use the result with `ReactForm` when a child component needs the type
    * of one known App Form, including its registered field and form components.
    *
    * @example
@@ -131,7 +131,7 @@ export interface AppFormHookResult<
    *   defaultValues: { name: '' },
    * })
    *
-   * type ProfileForm = ReactFormType<typeof profileOptions>
+   * type ProfileForm = ReactForm<typeof profileOptions>
    *
    * function NameField({ form }: { form: ProfileForm }) {
    *   return (

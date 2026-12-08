@@ -1,4 +1,5 @@
 import { appFormOptions } from '../../hooks/form.tsx'
+import type { PreactForm } from '@tanstack/preact-form'
 
 export const peopleFormOpts = appFormOptions({
   defaultValues: {
@@ -47,3 +48,5 @@ export const peopleFormOpts = appFormOptions({
     },
   ],
 })
+
+export type PeopleForm = PreactForm<typeof peopleFormOpts>

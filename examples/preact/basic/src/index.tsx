@@ -1,10 +1,10 @@
 import { useForm } from '@tanstack/preact-form'
 import { render } from 'preact'
-import type { AnyFieldApi } from '@tanstack/preact-form'
+import type { PreactFormField } from '@tanstack/preact-form'
 import './index.css'
 
 interface FieldInfoProps {
-  field: AnyFieldApi
+  field: PreactFormField
 }
 function FieldError({ field }: FieldInfoProps) {
   return (

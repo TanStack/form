@@ -1,11 +1,13 @@
 import { createContext, useContext } from 'react'
-import type { AnyFormApi } from '@tanstack/form-core'
-import type { AnyInternalFieldApi } from '@tanstack/form-core/internals'
+import type {
+  AnyInternalFieldApi,
+  AnyInternalFormApi,
+} from '@tanstack/form-core/internals'
 
 export const FieldContext = createContext<AnyInternalFieldApi | null>(null)
-export const FormContext = createContext<AnyFormApi | null>(null)
+export const FormContext = createContext<AnyInternalFormApi | null>(null)
 
-export function useFormComponentContext(): AnyFormApi {
+export function useFormComponentContext(): AnyInternalFormApi {
   const form = useContext(FormContext)
   if (form === null) {
     throw new Error(

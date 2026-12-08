@@ -3,7 +3,6 @@ export * from '@tanstack/react-store'
 
 export * from './ReactForm/useForm.public'
 export * from './ReactForm/formApiTypes.public'
-export * from './ReactForm/formType.public'
 export * from './ReactForm/Components.public'
 export * from './FieldGroup/FieldGroupApi.public'
 export * from './FieldGroup/withFields.public'

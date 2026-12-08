@@ -1,11 +1,11 @@
 import React from 'react'
-import type { AnyReactFormApi } from '../../../src'
+import type { ReactForm } from '../../../src'
 
 export function FormComponentStatus({
   owner,
   label = 'Form status',
 }: {
-  owner: AnyReactFormApi
+  owner: ReactForm
   label?: string
 }) {
   return (

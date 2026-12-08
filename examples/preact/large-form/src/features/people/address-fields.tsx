@@ -1,8 +1,7 @@
-import { peopleFormOpts } from './shared-form.tsx'
-import type { PreactFormType } from '@tanstack/preact-form'
+import type { PeopleForm } from './shared-form.tsx'
 
 interface AddressFieldsProps {
-  form: PreactFormType<typeof peopleFormOpts>
+  form: PeopleForm
 }
 
 export function AddressFields({ form }: AddressFieldsProps) {

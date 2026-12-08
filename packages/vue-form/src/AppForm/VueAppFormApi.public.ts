@@ -1,7 +1,7 @@
 import type { ScopedErrorTypes } from '@tanstack/form-core'
 import type { PublicProps } from 'vue'
 import type { VueComponentInstance } from '../vueTypes.lib'
-import type { VueFormApi } from '../VueForm/formApiTypes.public'
+import type { TanStackFormApi } from '../VueForm/formApiTypes.public'
 import type { AnyVueFormComponentMap } from './componentMap.public'
 
 export type AppFormComponent = new (
@@ -12,6 +12,6 @@ export type VueAppFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TComponents extends AnyVueFormComponentMap,
-> = VueFormApi<TFormData, TFormError, TComponents> & {
+> = TanStackFormApi<TFormData, TFormError, TComponents> & {
   AppForm: AppFormComponent
 }

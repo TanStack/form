@@ -1,6 +1,6 @@
 import { createFormHook, getFormHookHelpers } from '@tanstack/react-form'
 import TextField from '../components/text-fields.tsx'
-import type { AnyReactFormApi } from '@tanstack/react-form'
+import type { ReactForm } from '@tanstack/react-form'
 
 const { fieldComponent, formComponent } = getFormHookHelpers()
 
@@ -13,7 +13,7 @@ function SubscribeButtonComponent({
   form,
   label,
 }: {
-  form: AnyReactFormApi
+  form: ReactForm
   label: string
 }) {
   return (

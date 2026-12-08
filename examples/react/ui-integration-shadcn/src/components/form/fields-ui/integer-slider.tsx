@@ -1,11 +1,11 @@
 import { useMemo } from 'react'
 import { fieldComponent } from '../helpers'
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 import { Slider } from '@/components/ui/slider'
 
 interface IntegerSliderProps extends ComponentProps<typeof Slider> {
-  field: FieldWithValue<number>
+  field: ReactFormField<number>
 }
 
 function IntegerSlider(props: IntegerSliderProps) {

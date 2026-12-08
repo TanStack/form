@@ -1,6 +1,5 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreFiles": ["**/*.regressions.ts"],
   "workspaces": {
     ".": {
       "entry": ["kiira.config.ts"],
@@ -13,7 +12,6 @@
       "ignoreDependencies": ["@tanstack/react-store", "use-sync-external-store"]
     }
   },
-  "ignoreDependencies": ["@tanstack/intent"],
   "ignoreIssues": {
     "packages/form-devtools/src/components/ui/**": [
       "exports",

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { AnyReactFormApi } from '../../../src'
+import type { ReactForm } from '../../../src'
 
 function OrdinaryCounter({ form, owner }: { form: string; owner: string }) {
   const [count, setCount] = useState(0)
@@ -16,7 +16,7 @@ function OrdinaryCounter({ form, owner }: { form: string; owner: string }) {
   )
 }
 
-function FormActions({ form }: { form: AnyReactFormApi }) {
+function FormActions({ form }: { form: ReactForm }) {
   const [count, setCount] = useState(0)
 
   return (

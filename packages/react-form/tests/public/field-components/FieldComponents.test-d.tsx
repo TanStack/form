@@ -1,14 +1,14 @@
 import React from 'react'
 import { expectTypeOf } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { FieldWithValue } from '../../../src'
+import type { ReactFormField } from '../../../src'
 
-function TextInput(props: { field: FieldWithValue<string>; label: string }) {
+function TextInput(props: { field: ReactFormField<string>; label: string }) {
   return props.label
 }
 
 function Summary<TValue>(props: {
-  source: FieldWithValue<TValue>
+  source: ReactFormField<TValue>
   label: string
   onValue?: (value: NoInfer<TValue>) => void
 }) {
@@ -16,7 +16,7 @@ function Summary<TValue>(props: {
 }
 
 function DefaultSummary<TValue = string>(props: {
-  source: FieldWithValue<TValue>
+  source: ReactFormField<TValue>
   label: string
   onValue: (value: NoInfer<TValue>) => void
 }) {
@@ -24,7 +24,7 @@ function DefaultSummary<TValue = string>(props: {
 }
 
 function Choices<TValue extends string>(props: {
-  field: FieldWithValue<TValue>
+  field: ReactFormField<TValue>
   options: ReadonlyArray<NoInfer<TValue>>
   onSelect: (value: NoInfer<TValue>) => void
 }) {
@@ -71,7 +71,7 @@ expectTypeOf<Parameters<typeof InjectedText>[0]>().toEqualTypeOf<{
   label: string
 }>()
 expectTypeOf<Parameters<typeof BrandedText>[0]>().toEqualTypeOf<{
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
   label: string
 }>()
 expectTypeOf(GenericChoices).toMatchTypeOf<typeof Choices>()
