@@ -47,13 +47,13 @@ function Example() {
 
 Repeating this UI for every field is cumbersome, and we risk forgetting a few props.
 
-The error display doesn't depend on the field's value, so we can reuse it with any form field. Use `AnyFieldApi` to type its `field` prop:
+The error display doesn't depend on the field's value, so we can reuse it with any form field. Use `ReactFormField` to type its `field` prop:
 
 ```tsx title="FieldInfo.tsx" fixture=react
-import type { AnyFieldApi } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 interface FieldInfoProps {
-  field: AnyFieldApi
+  field: ReactFormField
 }
 
 export function FieldInfo(props: FieldInfoProps) {
@@ -65,14 +65,14 @@ export function FieldInfo(props: FieldInfoProps) {
 }
 ```
 
-The text `input` element is specific to string fields. Use the `FieldWithValue` helper type to make sure the component only accepts string fields:
+The text `input` element is specific to string fields. Use the `ReactFormField` helper type to make sure the component only accepts string fields:
 
 ```tsx title="TextInput.tsx" fixture=react
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 interface TextInputProps {
   label: string
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
 }
 
 export function TextInput(props: TextInputProps) {
@@ -126,11 +126,11 @@ function Example() {
 ```
 
 ```tsx file="TextInput.tsx" fixture=react
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 interface TextInputProps {
   label: string
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
 }
 
 export function TextInput(props: TextInputProps) {
@@ -152,10 +152,10 @@ export function TextInput(props: TextInputProps) {
 ```
 
 ```tsx file="FieldInfo.tsx" fixture=react
-import type { AnyFieldApi } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 interface FieldInfoProps {
-  field: AnyFieldApi
+  field: ReactFormField
 }
 
 export function FieldInfo(props: FieldInfoProps) {
@@ -176,7 +176,7 @@ know which form options to expect:
 
 ```ts file="FormOptions.ts"
 import { formOptions } from '@tanstack/react-form'
-import type { ReactFormType } from '@tanstack/react-form'
+import type { ReactForm } from '@tanstack/react-form'
 
 export const sharedOptions = formOptions({
   // Shared options should include default values
@@ -186,7 +186,7 @@ export const sharedOptions = formOptions({
 })
 
 // Get the form's type from these options
-export type SharedForm = ReactFormType<typeof sharedOptions>
+export type SharedForm = ReactForm<typeof sharedOptions>
 ```
 
 Each section can now accept a form with this type:

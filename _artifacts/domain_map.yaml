@@ -215,7 +215,7 @@ skills:
       - formContext.create
       - Provider
       - useFormContext
-      - ReactFormType
+      - ReactForm
       - nearest form owner
       - shared error types
     type: framework
@@ -373,8 +373,8 @@ skills:
       - Split one large React form into typed section components that share the parent form instance.
       - Reuse a field control by value type without binding it to one form shape or field path.
     covers:
-      - ReactFormType
-      - FieldWithValue
+      - ReactForm
+      - ReactFormField
       - typed form props
       - shared form instance
       - appFormOptions
@@ -388,15 +388,15 @@ skills:
         priority: HIGH
         status: active
       - mistake: Erase field value types in reusable controls
-        mechanism: AnyFieldApi cannot check the value-specific reads and writes that a control requires.
-        correct_pattern: Use FieldWithValue<T> for a reusable control and ReactFormType<typeof options> for sections with known paths.
-        source: packages/form-core/src/types.public.ts
+        mechanism: Bare ReactFormField defaults to any and cannot check the value-specific reads and writes that a control requires.
+        correct_pattern: Use ReactFormField<T> for a reusable control and ReactForm<typeof options> for sections with known paths.
+        source: packages/react-form/src/types.public.ts
         priority: HIGH
         status: active
-      - mistake: Expect FieldWithValue to retain concrete error types
-        mechanism: The utility preserves the value type while erasing the field name, errors, and owning form types.
+      - mistake: Expect ReactFormField to retain concrete error types
+        mechanism: The utility preserves the value type and keeps name as string while erasing the specific field path, errors, and owning form types.
         correct_pattern: Keep logic needing specific errors or form paths at the concrete field or form boundary.
-        source: packages/form-core/src/types.public.ts
+        source: packages/react-form/src/types.public.ts
         priority: HIGH
         status: active
 tensions:
@@ -496,7 +496,7 @@ cross_references:
     reason: Context is a less type-safe alternative when descendants need access without intermediate props.
   - from: form-context
     to: splitting-forms
-    reason: Typed props are preferred for ordinary section extraction and own the shared ReactFormType error contract.
+    reason: Typed props are preferred for ordinary section extraction and own the shared ReactForm error contract.
   - from: app-forms
     to: splitting-forms
     reason: Sections for one known app form can receive a prop derived from appFormOptions.

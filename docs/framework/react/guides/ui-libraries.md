@@ -78,7 +78,7 @@ the UI library's richer object at the component boundary if necessary.
 ## Reuse the adapter
 
 If the same wiring appears throughout the application, extract a component that
-accepts `FieldWithValue<T>` or register it with `createFormHook`.
+accepts `ReactFormField<T>` or register it with `createFormHook`.
 
 For the helper types used when passing a form or field to an extracted
 component, see [Splitting forms](../../../splitting-forms).

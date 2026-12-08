@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:docs/framework/react/guides/form-state.md
   - TanStack/form:packages/react-form/src/Subscribe.public.tsx
   - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
@@ -74,10 +75,10 @@ export function ProfileEditor() {
 
 ```tsx
 import { formOptions, useForm, useSelector } from '@tanstack/react-form'
-import type { ReactFormType } from '@tanstack/react-form'
+import type { ReactForm } from '@tanstack/react-form'
 
 const profileOptions = formOptions({ defaultValues: { name: '' } })
-type ProfileForm = ReactFormType<typeof profileOptions>
+type ProfileForm = ReactForm<typeof profileOptions>
 
 function NameLength({ form }: { form: ProfileForm }) {
   const length = useSelector(form.atom, (state) => state.values.name.length)

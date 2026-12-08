@@ -123,7 +123,7 @@ export const profileOptions = formOptions({
 })
 ```
 
-Application data types and supported utility types can still take explicit type arguments. For example, an adapter utility such as `ReactFormType<typeof options>` describes an inferred form. It does not replace inference at the form creation call.
+Application data types and supported utility types can still take explicit type arguments. For example, an adapter utility such as `ReactForm<typeof options>` describes an inferred form. It does not replace inference at the form creation call.
 
 ## Check the result
 

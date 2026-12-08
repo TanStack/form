@@ -13,10 +13,10 @@ A field rerenders automatically, so you can read its errors directly:
 
 ```tsx fixture=react
 import { useForm } from '@tanstack/react-form'
-import type { AnyFieldApi } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 interface ErrorsProps {
-  field: AnyFieldApi
+  field: ReactFormField
 }
 
 function Errors(props: ErrorsProps) {

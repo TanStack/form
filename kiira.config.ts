@@ -27,10 +27,10 @@ const react = createFixture({
 const reactWithHelpers = createFixture({
   base: react,
   before: `
-    import type { FieldWithValue } from '@tanstack/react-form'
+    import type { ReactFormField } from '@tanstack/react-form'
 
     declare function TextInput(props: {
-      field: FieldWithValue<string>
+      field: ReactFormField<string>
       label: string
     }): React.ReactElement
 
@@ -125,7 +125,7 @@ const guestArrayField = createFixture({
 
 const tagArrayMethods = createFixture({
   before: `
-    import type { FieldWithValue } from '@tanstack/react-form'
+    import type { ReactFormField } from '@tanstack/react-form'
 
     function toggleItem<T>(items: T[], item: T): T[] {
       return items.includes(item)
@@ -134,7 +134,7 @@ const tagArrayMethods = createFixture({
     }
 
     function updateTags(
-      field: FieldWithValue<string[]>,
+      field: ReactFormField<string[]>,
       index: number,
       indexA: number,
       indexB: number,

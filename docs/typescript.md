@@ -13,8 +13,7 @@ and form methods know which values belong at each path.
 
 Don't write the full `FormApi` or `FieldApi` generic parameter lists by hand in
 application code. Those signatures may change as TanStack Form's type
-inference evolves. At component boundaries, use the adapter's `*FormType`,
-`FieldWithValue<T>`, `AnyFieldApi`, or the adapter's `Any*FormApi` helper,
+inference evolves. At component boundaries, use the adapter's `*Form` and `*FormField` type helpers,
 depending on what the component needs. The [Splitting forms](./splitting-forms)
 guide shows how to use each helper.
 

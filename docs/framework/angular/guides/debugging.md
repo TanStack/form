@@ -46,17 +46,19 @@ field groups instead of casting each field value.
 ## A child component rejects the form input
 
 Use `formOptions` for reusable base options and derive the input type with
-`AngularFormType`. This keeps the child compatible when the parent adds
+`AngularForm`. This keeps the child compatible when the parent adds
 `onSubmit`:
 
 ```ts
 import { Component, input } from '@angular/core'
 import { formOptions } from '@tanstack/angular-form'
-import type { AngularFormType } from '@tanstack/angular-form'
+import type { AngularForm } from '@tanstack/angular-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: { firstName: '', age: 0 },
 })
+
+export type ProfileForm = AngularForm<typeof profileFormOptions>
 
 @Component({
   selector: 'app-profile-fields',
@@ -64,7 +66,7 @@ export const profileFormOptions = formOptions({
   template: `<!-- fields -->`,
 })
 export class ProfileFieldsComponent {
-  form = input.required<AngularFormType<typeof profileFormOptions>>()
+  form = input.required<ProfileForm>()
 }
 ```
 

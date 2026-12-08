@@ -15,7 +15,6 @@ sources:
   - TanStack/form:docs/framework/react/guides/splitting-forms.md
   - TanStack/form:docs/framework/react/guides/handling-submissions.md
   - TanStack/form:examples/react/basic-splitting-form/src/*
-  - TanStack/form:packages/form-core/src/types.public.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:packages/react-form/src/ReactForm/formApiTypes.public.ts
@@ -30,12 +29,12 @@ Prefer these explicit props when splitting a large form. TypeScript checks the f
 
 ## Share the options and form type
 
-Define reusable options at module scope with `formOptions`, then derive the section's form prop with `ReactFormType<typeof options>`.
+Define reusable options at module scope with `formOptions`, then derive the section's form prop with `ReactForm<typeof options>`.
 
 ```ts
 // shared-form.ts
 import { formOptions } from '@tanstack/react-form'
-import type { ReactFormType } from '@tanstack/react-form'
+import type { ReactForm } from '@tanstack/react-form'
 
 export const profileOptions = formOptions({
   defaultValues: {
@@ -44,7 +43,7 @@ export const profileOptions = formOptions({
   },
 })
 
-export type ProfileForm = ReactFormType<typeof profileOptions>
+export type ProfileForm = ReactForm<typeof profileOptions>
 ```
 
 `ProfileForm` retains this form's field paths and value types. Keep the options and type in a shared module so sections can import their contract without importing the parent component.
@@ -53,17 +52,17 @@ When present, always define `defaultValues` and `validators` in the shared optio
 
 ## Extract a control by value type
 
-Use `FieldWithValue<T>` when a control needs to read and update one value type at any field path. No component registration or context is needed.
+Use `ReactFormField<T>` when a control needs to read and update one value type at any field path. No component registration or context is needed.
 
 ```tsx
 // TextField.tsx
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 export function TextField({
   field,
   label,
 }: {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
   label: string
 }) {
   return (
@@ -80,7 +79,7 @@ export function TextField({
 }
 ```
 
-`FieldWithValue<string>` preserves the string value for reads and updates, while erasing the specific field name, error types, and owning form types. Keep logic that needs those specific types at the concrete field or form boundary. A number-valued field cannot be passed to this text control.
+`ReactFormField<string>` preserves the string value for reads and updates. Its `name` is a `string`; the specific field path, error types, and owning form types are erased. Keep logic that needs those specific types at the concrete field or form boundary. A number-valued field cannot be passed to this text control.
 
 ## Pass the existing form into sections
 
@@ -146,20 +145,20 @@ The `form.Field` render prop provides the reactive field to `TextField`. Passing
 
 ## Preserve the shared options contract
 
-If the application already uses `useAppForm`, keep that hook and derive the type from its `appFormOptions`. `ReactFormType<typeof options>` also preserves registered components from those options. Read [app forms](../app-forms/SKILL.md) when registering controls or sharing application defaults; ordinary component extraction does not require a registry.
+If the application already uses `useAppForm`, keep that hook and derive the type from its `appFormOptions`. `ReactForm<typeof options>` also preserves registered components from those options. Read [app forms](../app-forms/SKILL.md) when registering controls or sharing application defaults; ordinary component extraction does not require a registry.
 
-When shared options omit `onSubmit`, `ReactFormType<typeof options>` allows a handler to be supplied when the form is created with `useForm` or `useAppForm`. Its field errors can therefore include basic `ValidationIssue` objects even when the shared validators return custom properties. Narrow errors before reading those properties, or include the handler in shared options when descendants need its inferred error type.
+When shared options omit `onSubmit`, `ReactForm<typeof options>` allows a handler to be supplied when the form is created with `useForm` or `useAppForm`. Its field errors can therefore include basic `ValidationIssue` objects even when the shared validators return custom properties. Narrow errors before reading those properties, or include the handler in shared options when descendants need its inferred error type.
 
 For schema helpers and default-value inference, load `@tanstack/form-core#form-options` through Intent.
 
 ## Avoid losing the component's contract
 
 - Keep `useForm` in the parent. Creating another form inside a section gives it separate values and a separate submission lifecycle, so the parent no longer owns all edits.
-- Use `ReactFormType<typeof options>` for sections that read known field paths. `AnyReactFormApi` intentionally omits specific field-value knowledge; reserve it for controls that only need general operations or status.
-- Use `FieldWithValue<T>` for a value-specific control. `AnyFieldApi` erases its value type too, so it cannot check the control's reads and writes.
+- Use `ReactForm<typeof options>` for sections that read known field paths. Bare `ReactForm` defaults to `any`; reserve it for controls that only need general operations or status.
+- Use `ReactFormField<T>` for a value-specific control. Bare `ReactFormField` defaults to `any`, so it cannot check the control's value-specific reads and writes.
 - Let form creation and options helpers infer their library-managed generic arguments. The utility type arguments shown here describe component props; they do not replace inference at those calls.
 
-The [splitting guide](https://github.com/TanStack/form/blob/alpha/docs/framework/react/guides/splitting-forms.md), [form type](https://github.com/TanStack/form/blob/alpha/packages/react-form/src/types.public.ts), and [field value type](https://github.com/TanStack/form/blob/alpha/packages/form-core/src/types.public.ts) establish these contracts for v2.0.0-alpha.3.
+The [splitting guide](https://github.com/TanStack/form/blob/alpha/docs/framework/react/guides/splitting-forms.md) and [form and field annotation types](https://github.com/TanStack/form/blob/alpha/packages/react-form/src/types.public.ts) establish these contracts for v2.0.0-alpha.3.
 
 When a section must work across different parent form shapes or field paths, read [field groups](../field-groups/SKILL.md). When sections need independent wizard-step validation and submission, read [form groups](../form-groups/SKILL.md).
 

@@ -39,7 +39,7 @@ const defaults: Profile = { firstName: '', age: 0 }
 const form = new TanStackFormController(this, { defaultValues: defaults })
 ```
 
-For large forms, split rendering into functions typed with `LitFormType`, use a
+For large forms, split rendering into functions typed with `LitForm`, use a
 scoped `form.formGroup(...)`, or build reusable virtual field bundles with
 `getFieldGroupHelpers()` instead of casting each field value.
 

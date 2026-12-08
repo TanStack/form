@@ -116,9 +116,9 @@ export default function App() {
 ```
 
 ```tsx fixture=react file="TextInput.tsx"
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
-export function TextInput({ field }: { field: FieldWithValue<string> }) {
+export function TextInput({ field }: { field: ReactFormField<string> }) {
   return (
     <input
       id={field.name}
@@ -132,9 +132,9 @@ export function TextInput({ field }: { field: FieldWithValue<string> }) {
 ```
 
 ```tsx fixture=react file="FieldInfo.tsx"
-import type { AnyFieldApi } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
-export function FieldInfo({ field }: { field: AnyFieldApi }) {
+export function FieldInfo({ field }: { field: ReactFormField }) {
   if (field.meta.isValid) return null
 
   return (
@@ -238,10 +238,10 @@ export default function App() {
 ```
 
 ```tsx fixture=preact file="TextInput.tsx"
-import type { FieldWithValue } from '@tanstack/preact-form'
+import type { PreactFormField } from '@tanstack/preact-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function TextInput({ field }: { field: FieldWithValue<string> }) {
+export function TextInput({ field }: { field: PreactFormField<string> }) {
   return (
     <input
       id={field.name}
@@ -255,10 +255,10 @@ export function TextInput({ field }: { field: FieldWithValue<string> }) {
 ```
 
 ```tsx fixture=preact file="FieldInfo.tsx"
-import type { AnyFieldApi } from '@tanstack/preact-form'
+import type { PreactFormField } from '@tanstack/preact-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function FieldInfo({ field }: { field: AnyFieldApi }) {
+export function FieldInfo({ field }: { field: PreactFormField }) {
   if (field.meta.isValid) return null
 
   return (
@@ -350,10 +350,10 @@ function handleSubmit() {
 
 ```vue file="TextInput.vue"
 <script setup lang="ts">
-import type { FieldWithValue } from '@tanstack/vue-form'
+import type { VueFormField } from '@tanstack/vue-form'
 
 // This file provides the UI. Use any UI library you prefer.
-defineProps<{ field: FieldWithValue<string> }>()
+defineProps<{ field: VueFormField<string> }>()
 </script>
 
 <template>
@@ -369,10 +369,10 @@ defineProps<{ field: FieldWithValue<string> }>()
 
 ```vue file="FieldInfo.vue"
 <script setup lang="ts">
-import type { AnyFieldApi } from '@tanstack/vue-form'
+import type { VueFormField } from '@tanstack/vue-form'
 
 // This file provides the UI. Use any UI library you prefer.
-defineProps<{ field: AnyFieldApi }>()
+defineProps<{ field: VueFormField }>()
 </script>
 
 <template>
@@ -478,7 +478,7 @@ export class AppComponent {
 
 ```ts ignore file="TextInput.ts"
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
-import type { FieldWithValue } from '@tanstack/angular-form'
+import type { AngularFormField } from '@tanstack/angular-form'
 
 // This file provides the UI. Use any UI library you prefer.
 @Component({
@@ -497,13 +497,13 @@ import type { FieldWithValue } from '@tanstack/angular-form'
   `,
 })
 export class TextInputComponent {
-  field = input.required<FieldWithValue<string>>()
+  field = input.required<AngularFormField<string>>()
 }
 ```
 
 ```ts ignore file="FieldInfo.ts"
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
-import type { AnyFieldApi } from '@tanstack/angular-form'
+import type { AngularFormField } from '@tanstack/angular-form'
 
 // This file provides the UI. Use any UI library you prefer.
 @Component({
@@ -517,7 +517,7 @@ import type { AnyFieldApi } from '@tanstack/angular-form'
   `,
 })
 export class FieldInfoComponent {
-  field = input.required<AnyFieldApi>()
+  field = input.required<AngularFormField>()
 
   get errorMessages() {
     return this.field()
@@ -537,8 +537,8 @@ In the example below, you can see TanStack Form in action with the Solid framewo
 
 ```tsx fixture=solid file="App.tsx"
 import { createForm } from '@tanstack/solid-form'
-import { FieldInfo } from './FieldInfo'
-import { TextInput } from './TextInput'
+import { SolidFieldInfo } from './SolidFieldInfo'
+import { SolidTextInput } from './SolidTextInput'
 
 export default function App() {
   const form = createForm(() => ({
@@ -580,8 +580,8 @@ export default function App() {
           <div>
             {/* Use your own markup and UI libraries! */}
             <label for={field().name}>First name</label>
-            <TextInput field={field} />
-            <FieldInfo field={field} />
+            <SolidTextInput field={field} />
+            <SolidFieldInfo field={field} />
           </div>
         )}
       </form.Field>
@@ -590,8 +590,8 @@ export default function App() {
         {(field) => (
           <div>
             <label for={field().name}>Last name</label>
-            <TextInput field={field} />
-            <FieldInfo field={field} />
+            <SolidTextInput field={field} />
+            <SolidFieldInfo field={field} />
           </div>
         )}
       </form.Field>
@@ -621,12 +621,11 @@ export default function App() {
 }
 ```
 
-```tsx fixture=solid file="TextInput.tsx"
-import type { Accessor } from 'solid-js'
-import type { FieldWithValue } from '@tanstack/solid-form'
+```tsx fixture=solid file="SolidTextInput.tsx"
+import type { SolidFormField } from '@tanstack/solid-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function TextInput(props: { field: Accessor<FieldWithValue<string>> }) {
+export function SolidTextInput(props: { field: SolidFormField<string> }) {
   return (
     <input
       id={props.field().name}
@@ -639,13 +638,12 @@ export function TextInput(props: { field: Accessor<FieldWithValue<string>> }) {
 }
 ```
 
-```tsx fixture=solid file="FieldInfo.tsx"
+```tsx fixture=solid file="SolidFieldInfo.tsx"
 import { Show } from 'solid-js'
-import type { Accessor } from 'solid-js'
-import type { AnyFieldApi } from '@tanstack/solid-form'
+import type { SolidFormField } from '@tanstack/solid-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function FieldInfo(props: { field: Accessor<AnyFieldApi> }) {
+export function SolidFieldInfo(props: { field: SolidFormField }) {
   return (
     <Show when={!props.field().meta.isValid}>
       <p role="alert">
@@ -757,10 +755,10 @@ customElements.define('example-form', App)
 
 ```ts ignore file="TextInput.ts"
 import { html } from 'lit'
-import type { FieldWithValue } from '@tanstack/lit-form'
+import type { LitFormField } from '@tanstack/lit-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function textInput(field: FieldWithValue<string>) {
+export function textInput(field: LitFormField<string>) {
   return html`
     <input
       id=${field.name}
@@ -776,10 +774,10 @@ export function textInput(field: FieldWithValue<string>) {
 
 ```ts ignore file="FieldInfo.ts"
 import { html, nothing } from 'lit'
-import type { AnyFieldApi } from '@tanstack/lit-form'
+import type { LitFormField } from '@tanstack/lit-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function fieldInfo(field: AnyFieldApi) {
+export function fieldInfo(field: LitFormField) {
   if (field.meta.isValid) return nothing
 
   return html`
@@ -882,10 +880,10 @@ In the example below, you can see TanStack Form in action with the Svelte framew
 
 ```svelte file="TextInput.svelte"
 <script lang="ts">
-  import type { FieldWithValue } from '@tanstack/svelte-form'
+  import type { SvelteFormField } from '@tanstack/svelte-form'
 
   // This file provides the UI. Use any UI library you prefer.
-  const { field }: { field: FieldWithValue<string> } = $props()
+  const { field }: { field: SvelteFormField<string> } = $props()
 </script>
 
 <input
@@ -899,10 +897,10 @@ In the example below, you can see TanStack Form in action with the Svelte framew
 
 ```svelte file="FieldInfo.svelte"
 <script lang="ts">
-  import type { AnyFieldApi } from '@tanstack/svelte-form'
+  import type { SvelteFormField } from '@tanstack/svelte-form'
 
   // This file provides the UI. Use any UI library you prefer.
-  const { field }: { field: AnyFieldApi } = $props()
+  const { field }: { field: SvelteFormField } = $props()
 </script>
 
 {#if !field.meta.isValid}
