@@ -22,7 +22,7 @@ const personFormOptions = formOptions({
     </ng-container>
   `,
 })
-export class ChildForm {
+class ChildForm {
   form = input.required<AngularForm<typeof personFormOptions>>()
 }
 
