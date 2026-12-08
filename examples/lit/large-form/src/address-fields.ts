@@ -1,9 +1,8 @@
 import { html } from 'lit'
 import { textField } from './text-field'
-import type { LitFormType } from '@tanstack/lit-form'
-import type { peopleFormOptions } from './shared-form'
+import type { PeopleForm } from './shared-form'
 
-export function addressFields(form: LitFormType<typeof peopleFormOptions>) {
+export function addressFields(form: PeopleForm) {
   return html`
     <section>
       <h2>Address</h2>

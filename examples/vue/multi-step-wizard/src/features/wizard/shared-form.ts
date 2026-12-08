@@ -1,6 +1,7 @@
 import { createValidator } from '@tanstack/vue-form'
 import { z } from 'zod'
 import { appFormOptions } from '../../hooks/form.ts'
+import type { VueForm } from '@tanstack/vue-form'
 
 export const step1Schema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -44,3 +45,5 @@ export const wizardFormOpts = appFormOptions({
     },
   ],
 })
+
+export type WizardForm = VueForm<typeof wizardFormOpts>

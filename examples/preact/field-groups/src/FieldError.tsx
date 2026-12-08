@@ -1,7 +1,7 @@
-import type { AnyFieldApi } from '@tanstack/preact-form'
+import type { PreactFormField } from '@tanstack/preact-form'
 
 interface FieldInfoProps {
-  field: AnyFieldApi
+  field: PreactFormField
 }
 
 export function FieldError({ field }: FieldInfoProps) {

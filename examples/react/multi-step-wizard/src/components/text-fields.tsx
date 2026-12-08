@@ -1,10 +1,10 @@
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
 export function TextField({
   field,
   label,
 }: {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
   label: string
 }) {
   return (

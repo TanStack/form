@@ -1,6 +1,7 @@
 import z from 'zod'
 import { createValidator } from '@tanstack/react-form'
 import { appFormOptions } from '../../hooks/form.tsx'
+import type { ReactForm } from '@tanstack/react-form'
 
 export const step1Schema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -45,3 +46,5 @@ export const wizardFormOpts = appFormOptions({
     },
   ],
 })
+
+export type WizardForm = ReactForm<typeof wizardFormOpts>

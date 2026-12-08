@@ -1,4 +1,5 @@
 import { formOptions } from '@tanstack/react-form'
+import type { ReactForm } from '@tanstack/react-form'
 
 export const formOpts = formOptions({
   defaultValues: {
@@ -39,3 +40,5 @@ export const formOpts = formOptions({
     },
   ],
 })
+
+export type SignupForm = ReactForm<typeof formOpts>

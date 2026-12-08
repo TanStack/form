@@ -1,8 +1,8 @@
 import { FieldError } from './FieldError'
-import type { FieldWithValue } from '@tanstack/preact-form'
+import type { PreactFormField } from '@tanstack/preact-form'
 
 interface StringFieldProps {
-  field: FieldWithValue<string>
+  field: PreactFormField<string>
 }
 
 export function StringField(props: StringFieldProps) {

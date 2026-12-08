@@ -8,9 +8,9 @@ import { z } from 'zod'
 
 import { useForm } from '@tanstack/react-form'
 
-import type { AnyFieldApi } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 
-function FieldInfo({ field }: { field: AnyFieldApi }) {
+function FieldInfo({ field }: { field: ReactFormField }) {
   return (
     <View>
       {field.meta.isTouched && field.meta.isInvalid ? (

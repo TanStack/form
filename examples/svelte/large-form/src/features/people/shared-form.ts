@@ -1,4 +1,5 @@
 import { appFormOptions } from '../../hooks/form.js'
+import type { SvelteForm } from '@tanstack/svelte-form'
 
 export const peopleFormOpts = appFormOptions({
   defaultValues: {
@@ -45,3 +46,5 @@ export const peopleFormOpts = appFormOptions({
     },
   ],
 })
+
+export type PeopleForm = SvelteForm<typeof peopleFormOpts>

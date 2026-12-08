@@ -2,9 +2,9 @@ import { useForm } from '@tanstack/preact-form'
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { db, sleep } from './mock-db'
 import type { StoredUser } from './mock-db'
-import type { AnyFieldApi } from '@tanstack/preact-form'
+import type { PreactFormField } from '@tanstack/preact-form'
 
-function FieldInfo({ field }: { field: AnyFieldApi }) {
+function FieldInfo({ field }: { field: PreactFormField }) {
   return (
     <>
       {field.meta.isInvalid && (

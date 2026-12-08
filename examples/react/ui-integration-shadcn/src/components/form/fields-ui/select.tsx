@@ -1,5 +1,5 @@
 import { fieldComponent } from '../helpers'
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 import {
   Select,
   SelectContent,
@@ -14,7 +14,7 @@ interface SelectOption<TValue extends string> {
 }
 
 interface TanStackFormSelectProps<TValue extends string> {
-  field: FieldWithValue<TValue>
+  field: ReactFormField<TValue>
   options: ReadonlyArray<NoInfer<SelectOption<TValue>>>
   placeholder?: string
 }

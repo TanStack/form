@@ -1,6 +1,6 @@
 import { createValidator } from '@tanstack/react-form'
 import { bookingFormSchema } from './schema'
-import type { ReactFormType } from '@tanstack/react-form'
+import type { ReactForm } from '@tanstack/react-form'
 import type { ReactNode } from 'react'
 import { appFormOptions } from '@/components/form/app-form'
 import { FieldGroup } from '@/components/ui/field'
@@ -80,4 +80,4 @@ export const bookingFormOptions = appFormOptions.strictSchema(
   },
 )
 
-export type BookingForm = ReactFormType<typeof bookingFormOptions>
+export type BookingForm = ReactForm<typeof bookingFormOptions>

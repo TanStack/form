@@ -1,5 +1,6 @@
 import { formOptions } from '@tanstack/react-form'
 import { z } from 'zod'
+import type { ReactForm } from '@tanstack/react-form'
 
 const clientSchema = z.object({
   age: z.number().min(8),
@@ -25,3 +26,5 @@ export const formOpts = formOptions.strictSchema(clientSchema, {
     },
   ],
 })
+
+export type SignupForm = ReactForm<typeof formOpts>

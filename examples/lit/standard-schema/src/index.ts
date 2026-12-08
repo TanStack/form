@@ -5,7 +5,7 @@ import { Schema as S } from 'effect'
 import * as v from 'valibot'
 import { z } from 'zod'
 import { TanStackFormController } from '@tanstack/lit-form'
-import type { AnyFieldApi } from '@tanstack/lit-form'
+import type { LitFormField } from '@tanstack/lit-form'
 
 const ZodSchema = z.object({
   firstName: z
@@ -54,7 +54,7 @@ void ValibotSchema
 void ArkTypeSchema
 void EffectSchema
 
-function fieldInfo(field: AnyFieldApi) {
+function fieldInfo(field: LitFormField) {
   return html`
     ${
       field.meta.isTouched && field.meta.isInvalid

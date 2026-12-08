@@ -1,8 +1,5 @@
 import { step1Schema, stepValidator } from './shared-form'
-import type { SolidFormType } from '@tanstack/solid-form'
-import type { wizardFormOpts } from './shared-form'
-
-type WizardForm = SolidFormType<typeof wizardFormOpts>
+import type { WizardForm } from './shared-form'
 
 interface Step1FormProps {
   form: WizardForm

@@ -1,9 +1,8 @@
 import { StringField } from './StringField'
-import type { ReactFormType } from '@tanstack/react-form'
-import type { sharedFormOptions } from './sharedForm'
+import type { ProfileForm } from './sharedForm'
 
 interface FormSectionProps {
-  form: ReactFormType<typeof sharedFormOptions>
+  form: ProfileForm
 }
 
 export function FormSection(props: FormSectionProps) {

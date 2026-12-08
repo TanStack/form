@@ -1,5 +1,6 @@
 import { createValidator, formOptions } from '@tanstack/lit-form'
 import { z } from 'zod'
+import type { LitForm } from '@tanstack/lit-form'
 
 export const step1Schema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -37,3 +38,5 @@ export const wizardFormOptions = formOptions({
     },
   ],
 })
+
+export type WizardForm = LitForm<typeof wizardFormOptions>

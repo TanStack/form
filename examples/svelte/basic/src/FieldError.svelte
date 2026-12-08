@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { AnyFieldApi } from '@tanstack/svelte-form'
+  import type { SvelteFormField } from '@tanstack/svelte-form'
 
-  const { field }: { field: AnyFieldApi } = $props()
+  const { field }: { field: SvelteFormField } = $props()
 </script>
 
 <small

@@ -1,10 +1,10 @@
 import { LitElement, html, nothing } from 'lit'
 import { customElement } from 'lit/decorators.js'
 import { TanStackFormController } from '@tanstack/lit-form'
-import type { AnyFieldApi } from '@tanstack/lit-form'
+import type { LitFormField } from '@tanstack/lit-form'
 import './styles.css'
 
-function fieldError(field: AnyFieldApi) {
+function fieldError(field: LitFormField) {
   return html`<small
     role=${field.meta.isInvalid ? 'alert' : nothing}
     aria-live="polite"

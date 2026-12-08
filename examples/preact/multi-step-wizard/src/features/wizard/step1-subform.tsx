@@ -1,8 +1,5 @@
 import { step1Schema, stepValidator } from './shared-form'
-import type { wizardFormOpts } from './shared-form'
-import type { PreactFormType } from '@tanstack/preact-form'
-
-type WizardForm = PreactFormType<typeof wizardFormOpts>
+import type { WizardForm } from './shared-form'
 
 interface Step1FormProps {
   form: WizardForm

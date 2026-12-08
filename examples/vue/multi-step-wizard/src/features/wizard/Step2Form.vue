@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { step2Schema, stepValidator } from './shared-form.ts'
-import type { VueFormType } from '@tanstack/vue-form'
-import type { wizardFormOpts } from './shared-form.ts'
+import type { WizardForm } from './shared-form.ts'
 
 const props = defineProps<{
-  form: VueFormType<typeof wizardFormOpts>
+  form: WizardForm
   step: number
   setStep: (step: number) => void
 }>()

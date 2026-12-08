@@ -5,10 +5,9 @@ import { type } from 'arktype'
 import { Schema as S } from 'effect'
 import * as v from 'valibot'
 import { z } from 'zod'
-import type { Accessor } from 'solid-js'
-import type { AnyFieldApi } from '@tanstack/solid-form'
+import type { SolidFormField } from '@tanstack/solid-form'
 
-function FieldInfo(props: { field: Accessor<AnyFieldApi> }) {
+function FieldInfo(props: { field: SolidFormField }) {
   return (
     <>
       <Show when={props.field().meta.isTouched && props.field().meta.isInvalid}>

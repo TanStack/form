@@ -1,9 +1,9 @@
 import { fieldComponent } from '../helpers'
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 import { Checkbox } from '@/components/ui/checkbox'
 
 interface TanStackFormCheckboxProps {
-  field: FieldWithValue<boolean>
+  field: ReactFormField<boolean>
 }
 
 function FormCheckbox({ field }: TanStackFormCheckboxProps) {

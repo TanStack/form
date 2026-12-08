@@ -1,10 +1,10 @@
 import { fieldComponent } from '../helpers'
-import type { FieldWithValue } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 import { Textarea } from '@/components/ui/textarea'
 
 interface TanStackFormTextAreaProps extends ComponentProps<'textarea'> {
-  field: FieldWithValue<string>
+  field: ReactFormField<string>
 }
 
 function FormTextArea(props: TanStackFormTextAreaProps) {

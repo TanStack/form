@@ -1,8 +1,7 @@
-import { peopleFormOpts } from './shared-form.tsx'
-import type { ReactFormType } from '@tanstack/react-form'
+import type { PeopleForm } from './shared-form.tsx'
 
 interface AddressFieldsProps {
-  form: ReactFormType<typeof peopleFormOpts>
+  form: PeopleForm
 }
 
 export function AddressFields({ form }: AddressFieldsProps) {

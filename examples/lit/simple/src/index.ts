@@ -1,9 +1,9 @@
 import { LitElement, html, nothing } from 'lit'
 import { customElement } from 'lit/decorators.js'
 import { TanStackFormController } from '@tanstack/lit-form'
-import type { AnyFieldApi } from '@tanstack/lit-form'
+import type { LitFormField } from '@tanstack/lit-form'
 
-function fieldInfo(field: AnyFieldApi) {
+function fieldInfo(field: LitFormField) {
   return html`
     ${
       field.meta.isTouched && field.meta.isInvalid

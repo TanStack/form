@@ -2,11 +2,11 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { useForm } from '@tanstack/react-form'
 import { formDevtoolsPlugin } from '@tanstack/react-form-devtools'
 import ReactDOM from 'react-dom/client'
-import type { AnyFieldApi } from '@tanstack/react-form'
+import type { ReactFormField } from '@tanstack/react-form'
 import './index.css'
 
 interface FieldInfoProps {
-  field: AnyFieldApi
+  field: ReactFormField
 }
 function FieldError({ field }: FieldInfoProps) {
   return (

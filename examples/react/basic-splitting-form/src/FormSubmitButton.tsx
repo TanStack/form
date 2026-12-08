@@ -1,7 +1,7 @@
-import type { AnyReactFormApi } from '@tanstack/react-form'
+import type { ReactForm } from '@tanstack/react-form'
 
 interface FormSubmitButtonProps {
-  form: AnyReactFormApi
+  form: ReactForm
 }
 
 export function FormSubmitButton(props: FormSubmitButtonProps) {

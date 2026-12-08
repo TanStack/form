@@ -1,4 +1,5 @@
 import { appFormOptions } from '../../hooks/form.tsx'
+import type { ReactForm } from '@tanstack/react-form'
 
 export const peopleFormOpts = appFormOptions({
   defaultValues: {
@@ -47,3 +48,5 @@ export const peopleFormOpts = appFormOptions({
     },
   ],
 })
+
+export type PeopleForm = ReactForm<typeof peopleFormOpts>

@@ -1,6 +1,6 @@
 import { useSelector } from '@tanstack/react-form'
 import { formComponent } from '../helpers'
-import type { AnyReactFormApi } from '@tanstack/react-form'
+import type { ReactForm } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
@@ -8,7 +8,7 @@ import { Spinner } from '@/components/ui/spinner'
 function TanStackFormSubmitButtonComponent({
   formApi,
   ...props
-}: ComponentProps<'button'> & { formApi: AnyReactFormApi }) {
+}: ComponentProps<'button'> & { formApi: ReactForm }) {
   const isSubmitting = useSelector(formApi.atom, (state) => state.isSubmitting)
   return (
     <Button

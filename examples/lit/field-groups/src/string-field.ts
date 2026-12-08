@@ -1,9 +1,9 @@
 import { html } from 'lit'
 import { fieldError } from './field-error'
-import type { FieldWithValue } from '@tanstack/lit-form'
+import type { LitFormField } from '@tanstack/lit-form'
 
 export function stringField(
-  field: FieldWithValue<string>,
+  field: LitFormField<string>,
   label: string,
   type: 'text' | 'date' = 'text',
 ) {
