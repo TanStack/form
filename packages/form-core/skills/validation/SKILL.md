@@ -13,9 +13,11 @@ sources:
   - TanStack/form:docs/framework/react/guides/showing-errors.md
   - TanStack/form:docs/framework/react/guides/handling-submissions.md
   - TanStack/form:examples/react/basic/src/index.tsx
+  - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/validation.public.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/formValidators.public.ts
   - TanStack/form:packages/form-core/src/FormApi/errorVisibility.public.ts
+  - TanStack/form:packages/form-core/tests/validation.test-d.ts
   - TanStack/form:packages/react-form/tests/public/error-visibility/*
   - TanStack/form:packages/react-form/tests/public/validation-execution/*
   - TanStack/form:packages/react-form/tests/public/submission-handling/group-submission.spec.tsx

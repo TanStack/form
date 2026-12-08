@@ -16,9 +16,12 @@ sources:
   - TanStack/form:docs/framework/react/guides/handling-submissions.md
   - TanStack/form:examples/react/basic-splitting-form/src/*
   - TanStack/form:packages/form-core/src/validation/state.public.ts
+  - TanStack/form:packages/react-form/src/index.ts
   - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:packages/react-form/src/ReactForm/formApiTypes.public.ts
   - TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts
+  - TanStack/form:packages/react-form/tests/any-api-assignability.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/form-options/SharedSubmitErrors.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/shared-form/WithValidators.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx
 ---
