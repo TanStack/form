@@ -26,11 +26,11 @@
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
-      "fingerprint": "88d4d52fb974324eb3fc6713c34f7b108d1c270aa33a5f24baba562097733937",
+      "fingerprint": "6b8b1fb63ab924eb0926b6756831a8344012a20534e17b28da4a7b572952d71b",
       "snapshot": {
         "docs/framework/react/guides/handling-submissions.md": "578aa031a2157b363cbfdbd8d4d85fc24f64c91a214c668fba877fe0249fafeb",
         "docs/framework/react/guides/validation-outputs.md": "b677d74c41a6ca524d6888325585a5fa56f59e46fde35910d4bc09d1da3424d9",
-        "examples/react/next-server-actions-zod/src/app/shared-code.ts": "5180c4e3563cf039e970e2fbc82d957f687a9102dcc633def7a080743b7c0b7a",
+        "examples/react/next-server-actions-zod/src/app/shared-code.ts": "5ab18c120bd3ac6190d8613b1ac53010225fd877438dcca00b2b859ad1e17fb8",
         "examples/react/standard-schema/package.json": "dcf4c41100c1f67e4abe7829daf02e1863caeb24225e7b71008ac7fb6d738843",
         "examples/react/standard-schema/src/index.tsx": "9ab503f0dc2a91b786e7076341c09413c9bd30ace457e9be2aeab0905b0aa669",
         "packages/form-core/skills/schema-validation/SKILL.md": "c2984fe573f71033c26acabc38d5d9a7e58c8dc71ea6a11521d0ee4f5e9763bb",
@@ -44,14 +44,11 @@
         "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d",
         "packages/react-form/tests/public/submission-handling/submission-handling.spec.tsx": "0690dd7e20e367f86081aa1b769026e4c044e9a33dfc09bf8882810254ddb8dd"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "72023c9b4496fc30536bbc69fbd9dc94ed6b57ec",
       "outcome": "no-change",
-      "reason": "Mapped examples and output type cases only migrate field/form annotations and export derived shared form types. Standard Schema registration, issue routing, captured submission values, and positional transformed outputs retain the contracts already taught.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Read git diff 03199fa08aa8c21eb6947d7189e7125d24707d8d HEAD, current packages/form-core/skills/schema-validation/SKILL.md, mapped source, references, and relevant public tests; searched all published skills for removed annotation names and callback field usage.",
-        "All 26 exact TypeScript/TSX examples from the 11 published skills and schema-provider reference compile with pnpm exec tsc --project /tmp/form-intent-type-examples/tsconfig.json against public source entry points and installed schema providers. The disposable application config inherits repository defaults, disables declaration emission, and does not enable exactOptionalPropertyTypes.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both pass, including public shared-form, submission-error, registered-component, and assignability cases.",
-        "248 public React browser checks pass in 34 files across normal and Strict Mode for form/field components, form options, array subscriptions, field groups, submissions, touched state, error visibility, and validation execution. No other adapter runtime suites or fresh consumer discovery evaluation were run."
+        "Changed: examples/react/next-server-actions-zod/src/app/shared-code.ts at 72023c9b4496fc30536bbc69fbd9dc94ed6b57ec"
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
@@ -91,7 +88,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e2292ae90dbbc04650a8324e2eb3dfe0dbfa70bd3a77d2f1cc5b0227cca06c84",
+      "fingerprint": "c50a233a4c0eb5ee068454c0e65df297197c5b08e47bef339aa08ebfcabcf1e5",
       "snapshot": {
         "_artifacts/domain_map.yaml": "125bfbc19a2731fbf8fa17e58348ebfe1f6f982decd041e8c31cf99d5e543915",
         "_artifacts/skill_spec.md": "16d9b308031c5de2768aaf248da8c879ac2d20aead47dcdce641846b6405571d",
@@ -126,7 +123,7 @@
         "examples/react/multi-step-wizard/src/features/wizard/shared-form.tsx": "91b099f15e32fb817bdc9d987f1195c03c970c9584d88c96fa178f09691f7b4d",
         "examples/react/multi-step-wizard/src/features/wizard/step1-subform.tsx": "f81a4e8aa0883755a5238b7be0af0a969e9d4e00165749048423f8881483728c",
         "examples/react/multi-step-wizard/src/features/wizard/step2-subform.tsx": "9db4ffa4b5d7cc3408399759ce506827d866777825bdda734f7d7c44a537d3ab",
-        "examples/react/next-server-actions-zod/src/app/shared-code.ts": "5180c4e3563cf039e970e2fbc82d957f687a9102dcc633def7a080743b7c0b7a",
+        "examples/react/next-server-actions-zod/src/app/shared-code.ts": "5ab18c120bd3ac6190d8613b1ac53010225fd877438dcca00b2b859ad1e17fb8",
         "examples/react/query-integration/src/app.tsx": "d4542d327a6ad5d6dac95923c7d3742332541f01c1aff0e3db49054d70e1f462",
         "examples/react/standard-schema/package.json": "dcf4c41100c1f67e4abe7829daf02e1863caeb24225e7b71008ac7fb6d738843",
         "examples/react/standard-schema/src/index.tsx": "9ab503f0dc2a91b786e7076341c09413c9bd30ace457e9be2aeab0905b0aa669",
@@ -248,15 +245,11 @@
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
-      "outcome": "updated",
-      "reason": "The branch reconciles current ReactForm/ReactFormField coverage, failure modes, and source ownership across domain_map.yaml, skill_spec.md, and skill_tree.yaml. Synchronized the additional validation and splitting-form evidence mappings. The 11-skill inventory, package ownership, prerequisites, existing adapter/listener gaps, and historical evaluation records remain accurate; no new history entry is needed.",
+      "head": "72023c9b4496fc30536bbc69fbd9dc94ed6b57ec",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "Read all three current planning documents together and compared their branch changes with all published skill frontmatter and affected APIs. Historical old-name references remain dated evidence, not current recommendations.",
-        "pnpm exec intent maintainer sync --artifacts _artifacts updated the source tree; formatted that YAML and inspected the resulting five-source addition diff. Intent status reports no stale files or authoring problems.",
-        "All 26 exact TypeScript/TSX examples from the 11 published skills and schema-provider reference compile with pnpm exec tsc --project /tmp/form-intent-type-examples/tsconfig.json against public source entry points and installed schema providers. The disposable application config inherits repository defaults, disables declaration emission, and does not enable exactOptionalPropertyTypes.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both pass, including public shared-form, submission-error, registered-component, and assignability cases.",
-        "248 public React browser checks pass in 34 files across normal and Strict Mode for form/field components, form options, array subscriptions, field groups, submissions, touched state, error visibility, and validation execution. No other adapter runtime suites or fresh consumer discovery evaluation were run."
+        "Changed: examples/react/next-server-actions-zod/src/app/shared-code.ts at 72023c9b4496fc30536bbc69fbd9dc94ed6b57ec"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -475,16 +468,15 @@
       ]
     },
     "source:knip.json": {
-      "fingerprint": "1879ff2a23a0b40dc4066d6a1e10580f4d380a43e174263e197745c3f7ab69d0",
+      "fingerprint": "cdc811f4ba5084f88682d39a2e371d83bfaacef65ca40c9ad7d1ef6e24345a96",
       "snapshot": {
-        "knip.json": "f4682dbc5bd9926d8e338bf168f245d3b4abc505f9229cb5ee4803b6f1b3bfb6"
+        "knip.json": "0d31648cb241ba8ef2b7f06e8f549f12be26362fdf129bee6dc48d1176c40e1c"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "head": "72023c9b4496fc30536bbc69fbd9dc94ed6b57ec",
       "outcome": "no-change",
-      "reason": "This file configures repository Markdown checking or tool discovery; it changes no published form API or consumer workflow. Existing core/React task coverage and planning gaps remain appropriate.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Inspected kiira.config.ts, tsconfig.docs.json, knip.json, and the package.json/pnpm-lock.yaml changes together. Existing Intent exclusions were not changed.",
-        "Kiira passed all 39 snippets in the five new React guides. The combined check with docs/overview.md passed 47 of 48 snippets (six ignored); its Solid App.tsx resolved Preact TextInput/FieldInfo types and reported eight errors. Non-React runtime behavior was not rechecked."
+        "Changed: knip.json at 72023c9b4496fc30536bbc69fbd9dc94ed6b57ec"
       ]
     },
     "source:packages/react-form/skills/choosing-form-options-modes/SKILL.md": {
@@ -3639,17 +3631,15 @@
       ]
     },
     "source:packages/angular-form/tests/public/annotations/SharedForm.ts": {
-      "fingerprint": "8e48c9c1326f73a5b8bda2e8d68683471cdabad89efe5ec7c4b32567449a081b",
+      "fingerprint": "da445e0c88389efcc9659dd3440faf5656c688e03663b2c5b59dae5639fc8adc",
       "snapshot": {
-        "packages/angular-form/tests/public/annotations/SharedForm.ts": "e0aea0cb98eed0d605bc4699ec09b31396f89432ff64b5f2fa14b1b66e820c19"
+        "packages/angular-form/tests/public/annotations/SharedForm.ts": "60246e0f27dc6cc0dda7bd0459f342d611159ade88bfa4561f1cce013f09c5f7"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "72023c9b4496fc30536bbc69fbd9dc94ed6b57ec",
       "outcome": "no-change",
-      "reason": "The angular-form change implements, exports, uses, or tests adapter-owned form/field annotations and renamed inference types. Current published framework workflows are React-owned; shared core configuration/validation guidance uses inferred callbacks and no removed annotation helpers. The existing planning gap for other adapter workflows remains appropriate, so this file requires no additional guidance or source mapping.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Inspected the branch diff for packages/angular-form/tests/public/annotations/SharedForm.ts against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Inspected adapter annotation definitions and integration diffs, including the Solid field accessor and Lit controller/core-API distinction. No adapter-specific runtime or type-check result is claimed.",
-        "_artifacts/domain_map.yaml and _artifacts/skill_spec.md retain the explicit gap for other adapter workflows."
+        "Changed: packages/angular-form/tests/public/annotations/SharedForm.ts at 72023c9b4496fc30536bbc69fbd9dc94ed6b57ec"
       ]
     },
     "source:packages/angular-form/tests/public/annotations/SharedOptions.test-d.ts": {
