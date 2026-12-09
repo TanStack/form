@@ -110,7 +110,12 @@ export interface SvelteFormFieldProps<
   TFieldData,
   TFieldName,
   TFieldValue,
-  TFieldValidators extends FieldValidators<TFieldData, TFieldName, TFieldValue>,
+  TFieldValidators extends FieldValidators<
+    TFieldData,
+    TFieldName,
+    TFieldValue,
+    NoInfer<TSubmitMeta>
+  >,
   TGroupError extends ScopedErrorTypes,
   TFormData,
   TFormError extends ScopedErrorTypes,
@@ -123,7 +128,8 @@ export interface SvelteFormFieldProps<
   TFieldValidators,
   TGroupError,
   TFormData,
-  TFormError
+  TFormError,
+  NoInfer<TSubmitMeta>
 > {
   children: Snippet<
     [
@@ -150,7 +156,8 @@ export type SvelteFormFieldComponent<
   const TFieldValidators extends FieldValidators<
     TFormData,
     TFieldName,
-    DeepValue<TFormData, TFieldName>
+    DeepValue<TFormData, TFieldName>,
+    NoInfer<TSubmitMeta>
   >,
 >(
   options: ComponentConstructorOptions<
@@ -180,7 +187,8 @@ export type SvelteFormArrayFieldComponent<
   const TFieldValidators extends FieldValidators<
     TFormData,
     TFieldName,
-    DeepValue<TFormData, TFieldName>
+    DeepValue<TFormData, TFieldName>,
+    NoInfer<TSubmitMeta>
   >,
 >(
   options: ComponentConstructorOptions<
@@ -223,7 +231,8 @@ export type SvelteFormGroupFieldComponent<
   const TFieldValidators extends FieldValidators<
     TGroupValue,
     TFieldName,
-    DeepValue<TGroupValue, TFieldName>
+    DeepValue<TGroupValue, TFieldName>,
+    NoInfer<TSubmitMeta>
   >,
 >(
   options: ComponentConstructorOptions<
@@ -255,7 +264,8 @@ export type SvelteFormGroupArrayFieldComponent<
   const TFieldValidators extends FieldValidators<
     TGroupValue,
     TFieldName,
-    DeepValue<TGroupValue, TFieldName>
+    DeepValue<TGroupValue, TFieldName>,
+    NoInfer<TSubmitMeta>
   >,
 >(
   options: ComponentConstructorOptions<
@@ -314,7 +324,10 @@ export interface SvelteFormGroupProps<
   TFormData,
   TGroupName,
   TGroupValue,
-  TGroupValidators extends FormGroupValidators<TGroupValue>,
+  TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component<any>>,
   TSubmitReturn = void,
@@ -357,7 +370,10 @@ export type SvelteFormGroupComponent<
 > = (new <
   TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
-  const TGroupValidators extends FormGroupValidators<TGroupValue>,
+  const TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   TSubmitReturn = void,
 >(
   options: ComponentConstructorOptions<

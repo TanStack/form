@@ -72,7 +72,8 @@ export interface FieldGroupFieldComponent<
       FieldValidators<
         TFieldData,
         TFieldName,
-        DeepValue<TFieldData, TFieldName>
+        DeepValue<TFieldData, TFieldName>,
+        any
       >,
       ScopedErrorTypes,
       unknown,
@@ -135,7 +136,8 @@ export interface FieldGroupArrayFieldComponent<
       FieldValidators<
         TFieldData,
         TFieldName,
-        DeepValue<TFieldData, TFieldName>
+        DeepValue<TFieldData, TFieldName>,
+        any
       >,
       ScopedErrorTypes,
       unknown,

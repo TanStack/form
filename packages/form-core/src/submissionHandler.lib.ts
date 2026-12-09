@@ -82,7 +82,7 @@ interface SubmissionHandlerAdapter<
   /** Updates owner-specific state in the same batch as attempt registration. */
   onStart?: () => void
   /** Notifies submit listeners before field submit events and validation. */
-  notifySubmit?: () => void
+  notifySubmit?: (submitMeta: unknown) => void
   /**
    * Starts form or group submit validation after field validation.
    * `hasFailed` indicates whether field validation produced errors.
@@ -207,14 +207,18 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
       validatorOutputs: [],
     }
 
-    this.adapter.notifySubmit?.()
+    this.adapter.notifySubmit?.(submission.submitMeta)
     if (!submission.isActive()) return validation
 
     for (const field of submission.fieldsToNotify) {
       if (!submission.isActive()) return validation
       if (field._isKilled) continue
 
-      field._notifyListener({ trigger: 'submit', seenFields: new WeakSet() })
+      field._notifyListener({
+        trigger: 'submit',
+        submitMeta: submission.submitMeta,
+        seenFields: new WeakSet(),
+      })
     }
 
     try {
@@ -413,7 +417,8 @@ export function createFormSubmissionHandler<TFormData>(
           validators: form._validatorInstances,
         }
       },
-      notifySubmit: () => form._notifyFormListener('submit', null),
+      notifySubmit: (submitMeta) =>
+        form._notifyFormListener('submit', null, submitMeta),
       runValidation: (submission, hasFailed) =>
         form._runFormValidation('submit', {
           catchErrors: false,
@@ -440,7 +445,7 @@ export function createGroupSubmissionHandler<
   TFormData,
   TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
-  TGroupValidators extends FormGroupValidators<TGroupValue>,
+  TGroupValidators extends FormGroupValidators<TGroupValue, any>,
   TFormError extends ScopedErrorTypes,
   TSubmitReturn,
 >(

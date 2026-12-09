@@ -4,14 +4,9 @@ import { createOutput } from '../../validation/results/validationOutput.lib'
 import type { ClientSideEvents } from '../events.public'
 import type { FieldErrorTarget } from '../../validation/results/results.public'
 import type {
-  FormValidatorClientContext,
   FormValidatorPreprocessContext,
   FormValidatorServerContext,
 } from './formValidators.public'
-import type {
-  FieldValidatorContext,
-  FormGroupValidatorContext,
-} from './validation.public'
 
 interface ValidatorContextDefinition {
   run: unknown
@@ -19,6 +14,7 @@ interface ValidatorContextDefinition {
 }
 
 interface FormClientInput {
+  submitMeta?: unknown
   event: ClientSideEvents
   value: any
   signal: AbortSignal
@@ -27,6 +23,7 @@ interface FormClientInput {
 }
 
 interface FieldContextInput {
+  submitMeta?: unknown
   event: ClientSideEvents | 'mount'
   value: any
   signal: AbortSignal
@@ -35,6 +32,7 @@ interface FieldContextInput {
 }
 
 interface GroupContextInput {
+  submitMeta?: unknown
   event: ClientSideEvents | 'mount'
   value: any
   signal: AbortSignal
@@ -65,10 +63,11 @@ function createResultHelpers(
 export function createFormClientValidatorContext(
   definition: ValidatorContextDefinition,
   input: FormClientInput,
-): FormValidatorClientContext<any, ClientSideEvents> {
+) {
   const { value } = input
   return {
     event: input.event,
+    submitMeta: input.submitMeta,
     value,
     signal: input.signal,
     formApi: input.formApi,
@@ -113,9 +112,10 @@ export function createFormServerValidatorContext(
 export function createFieldValidatorContext(
   _definition: ValidatorContextDefinition,
   input: FieldContextInput,
-): FieldValidatorContext<any, any, any> {
+) {
   return {
     event: input.event,
+    submitMeta: input.submitMeta,
     value: input.value,
     signal: input.signal,
     formApi: input.formApi,
@@ -129,10 +129,11 @@ export function createFieldValidatorContext(
 export function createGroupValidatorContext(
   definition: ValidatorContextDefinition,
   input: GroupContextInput,
-): FormGroupValidatorContext<any> {
+) {
   const { value } = input
   return {
     event: input.event,
+    submitMeta: input.submitMeta,
     value,
     signal: input.signal,
     formApi: input.formApi,

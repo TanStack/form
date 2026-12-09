@@ -10,6 +10,9 @@ export function SubmitMetadataForm({
   submit,
   onInvalid = () => {},
   validate = () => null,
+  onValidated,
+  validateField = () => null,
+  onFieldValidated,
 }: {
   initialMeta?: SubmitMetadata
   submit: (
@@ -21,13 +24,25 @@ export function SubmitMetadataForm({
     context: SubmitInvalidContext<SubmitMetadata>,
   ) => Awaitable<void>
   validate?: () => Awaitable<string | null>
+  onValidated?: (owner: SubmitOwner, meta: SubmitMetadata | undefined) => void
+  validateField?: () => Awaitable<string | null>
+  onFieldValidated?: (meta: SubmitMetadata | undefined) => void
 }) {
   const [defaultMeta, setDefaultMeta] = useState(initialMeta)
   const [result, setResult] = useState('Pending')
   const form = useForm({
     defaultValues: { details: { name: 'Name' }, other: { name: 'Other' } },
     ...(defaultMeta === undefined ? {} : { submitMeta: defaultMeta }),
-    validators: [{ triggers: [], run: () => validate() }],
+    validators: [
+      { triggers: [], run: () => validate() },
+      {
+        bailIfInvalid: true,
+        run: ({ submitMeta }) => {
+          onValidated?.('form', submitMeta)
+          return null
+        },
+      },
+    ],
     onSubmit: async ({ submitMeta, createValidationError }) => {
       const error = await submit('form', submitMeta)
       return error ? createValidationError(error) : undefined
@@ -48,7 +63,6 @@ export function SubmitMetadataForm({
       <button onClick={() => setDefaultMeta({ intent: 'publish' })}>
         Change default
       </button>
-      <button onClick={() => setDefaultMeta(undefined)}>Remove default</button>
       <button onClick={() => void showResult(form.handleSubmit())}>
         Submit form default
       </button>
@@ -73,7 +87,16 @@ export function SubmitMetadataForm({
       </button>
       <form.FormGroup
         name="details"
-        validators={[{ triggers: [], run: () => validate() }]}
+        validators={[
+          { triggers: [], run: () => validate() },
+          {
+            bailIfInvalid: true,
+            run: ({ submitMeta }) => {
+              onValidated?.('group', submitMeta)
+              return null
+            },
+          },
+        ]}
         onSubmit={async ({ submitMeta, createValidationError }) => {
           const error = await submit('group', submitMeta)
           return error ? createValidationError(error) : undefined
@@ -82,7 +105,21 @@ export function SubmitMetadataForm({
       >
         {(group) => (
           <>
-            <form.Field name="details.name">{() => null}</form.Field>
+            <form.Field
+              name="details.name"
+              validators={[
+                { run: () => validateField() },
+                {
+                  bailIfInvalid: true,
+                  run: ({ submitMeta }) => {
+                    onFieldValidated?.(submitMeta)
+                    return null
+                  },
+                },
+              ]}
+            >
+              {() => null}
+            </form.Field>
             <button onClick={() => void showResult(group.handleSubmit())}>
               Submit group default
             </button>
@@ -117,6 +154,14 @@ export function SubmitMetadataForm({
       </form.FormGroup>
       <form.FormGroup
         name="other"
+        validators={[
+          {
+            run: ({ submitMeta }) => {
+              onValidated?.('other group', submitMeta)
+              return null
+            },
+          },
+        ]}
         onSubmit={async ({ submitMeta, createValidationError }) => {
           const error = await submit('other group', submitMeta)
           return error ? createValidationError(error) : undefined

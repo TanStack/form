@@ -7,13 +7,38 @@ type Meta = 'save' | 'publish'
 const options = formOptions({
   defaultValues: { details: { name: '' } },
   submitMeta: 'save' as Meta,
+  validators: [
+    {
+      triggers: ['change'],
+      run: (context) => {
+        if (context.event === 'submit') {
+          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+        } else {
+          expectTypeOf(context.submitMeta).toBeUndefined()
+        }
+        return null
+      },
+    },
+  ],
+  listeners: [
+    {
+      triggers: ['submit', 'change'],
+      run: (context) => {
+        if (context.event === 'submit') {
+          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+        } else {
+          expectTypeOf(context.submitMeta).toBeUndefined()
+        }
+      },
+    },
+  ],
 })
 
 export class SubmitMetadata extends LitElement {
   form = new TanStackFormController(this, {
     ...options,
     onSubmit: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
     },
   })
 
@@ -26,34 +51,63 @@ export class SubmitMetadata extends LitElement {
     // @ts-expect-error Metadata cannot widen through a submission.
     form.api.handleSubmit('delete')
     this.form.update({
-      defaultValues: options.defaultValues,
+      ...options,
       onSubmit: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
       },
       onSubmitInvalid: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
       },
     })
     this.form.formGroup(
       {
         name: 'details',
+        validators: [
+          {
+            run: ({ submitMeta }) => {
+              expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+              return null
+            },
+          },
+        ],
         onSubmit: ({ submitMeta }) => {
-          expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+          expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
         },
         onSubmitInvalid: ({ submitMeta }) => {
-          expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+          expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
         },
       },
       (group) => {
         expectTypeOf(group.handleSubmit)
           .parameter(0)
           .toEqualTypeOf<Meta | undefined>()
-        group.field({ name: 'name' }, (field) => {
-          expectTypeOf(field.form.handleSubmit)
-            .parameter(0)
-            .toEqualTypeOf<Meta | undefined>()
-          return null
-        })
+        group.field(
+          {
+            name: 'name',
+            validators: [
+              {
+                run: ({ submitMeta }) => {
+                  expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                  return null
+                },
+              },
+            ],
+            listeners: [
+              {
+                triggers: ['submit'],
+                run: ({ submitMeta }) => {
+                  expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                },
+              },
+            ],
+          },
+          (field) => {
+            expectTypeOf(field.form.handleSubmit)
+              .parameter(0)
+              .toEqualTypeOf<Meta | undefined>()
+            return null
+          },
+        )
         return null
       },
     )

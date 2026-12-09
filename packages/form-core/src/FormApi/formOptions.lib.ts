@@ -16,7 +16,7 @@ import type {
 } from './formSubmit.public'
 
 type InternalFormValidator<TFormData> = Omit<
-  FormValidator<TFormData, ValidatorTriggers | boolean>,
+  FormValidator<TFormData, ValidatorTriggers | boolean, any>,
   'run'
 > & {
   run: StandardSchemaV1<any, any> | ((context: any) => any)
@@ -29,7 +29,7 @@ export type FormOptionsOfType<TFormData> = Omit<
   'validators' | 'listeners' | 'onSubmit' | 'onSubmitInvalid'
 > & {
   validators?: ReadonlyArray<InternalFormValidator<NoInfer<TFormData>>>
-  listeners?: FormListeners<NoInfer<TFormData>, any>
+  listeners?: FormListeners<NoInfer<TFormData>, any, any>
   onSubmit?: FormOptionsOnSubmitFn<NoInfer<TFormData>, any, any, any>
   onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<NoInfer<TFormData>, any, any>
 }

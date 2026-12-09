@@ -622,6 +622,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   _notifyFormListener(
     trigger: FormListenerTriggers,
     triggerFieldApi: AnyInternalFieldApi | null,
+    submitMeta?: unknown,
   ) {
     if (!this._listenerInstances) return
 
@@ -629,6 +630,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
       pipeline: this._listenerInstances,
       context: {
         event: trigger,
+        submitMeta,
         formApi: this,
         triggerFieldApi: triggerFieldApi ?? undefined,
       },

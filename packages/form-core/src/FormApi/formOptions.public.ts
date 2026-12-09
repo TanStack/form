@@ -176,7 +176,8 @@ export interface FormOptions<
     FormOptionsValidators<
       NoInfer<TFormData>,
       TValidatorConfig,
-      NoInfer<TValidators>
+      NoInfer<TValidators>,
+      NoInfer<TSubmitMeta>
     >
   /**
    * Callbacks for change, blur, submit, mount, and reset events.
@@ -206,7 +207,8 @@ export interface FormOptions<
         // TSubmitReturn would make it depend on property order (putting `onSubmit` before or after)
         // Overall, it's not really necessary for the listeners section, since we can guarantee that
         // a submit error that might exist must have the `ValidationIssue` signature.
-        NoInfer<GetFormErrorTypes<TValidators, unknown>>
+        NoInfer<GetFormErrorTypes<TValidators, unknown>>,
+        NoInfer<TSubmitMeta>
       >
     // explicit undefined is tsconfig-dependent, so leave this
     | undefined

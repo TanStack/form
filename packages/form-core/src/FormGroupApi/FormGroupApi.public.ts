@@ -144,7 +144,10 @@ export type FormGroupSubmitFn<
   in out TFormData,
   in out TGroupName,
   in out TGroupValue,
-  in out TGroupValidators extends FormGroupValidators<TGroupValue>,
+  in out TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   in out TFormError extends ScopedErrorTypes,
   out TSubmitReturn,
   TSubmitMeta = undefined,
@@ -213,7 +216,10 @@ export interface FormGroupOptions<
   in out TFormData,
   in out TGroupName,
   in out TGroupValue,
-  in out TGroupValidators extends FormGroupValidators<TGroupValue>,
+  in out TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   in out TFormError extends ScopedErrorTypes,
   in out TSubmitReturn = void,
   TSubmitMeta = undefined,
@@ -232,7 +238,7 @@ export interface FormGroupOptions<
       Record<
         Exclude<
           keyof TGroupValidators[K],
-          keyof FormGroupValidator<TGroupValue>
+          keyof FormGroupValidator<TGroupValue, NoInfer<TSubmitMeta>>
         >,
         never
       >

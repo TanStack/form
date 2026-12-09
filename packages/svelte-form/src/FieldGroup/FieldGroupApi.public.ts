@@ -33,7 +33,8 @@ export type FieldGroupFieldComponent<
       FieldValidators<
         TFieldData,
         TFieldName,
-        DeepValue<TFieldData, TFieldName>
+        DeepValue<TFieldData, TFieldName>,
+        any
       >,
       ScopedErrorTypes,
       unknown,
@@ -60,7 +61,8 @@ export type FieldGroupArrayFieldComponent<
       FieldValidators<
         TFieldData,
         TFieldName,
-        DeepValue<TFieldData, TFieldName>
+        DeepValue<TFieldData, TFieldName>,
+        any
       >,
       ScopedErrorTypes,
       unknown,

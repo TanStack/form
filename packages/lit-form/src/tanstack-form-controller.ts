@@ -47,10 +47,16 @@ type LitFieldOptions<
   TFieldData,
   TFieldName,
   TFieldValue,
-  TFieldValidators extends FieldValidators<TFieldData, TFieldName, TFieldValue>,
+  TFieldValidators extends FieldValidators<
+    TFieldData,
+    TFieldName,
+    TFieldValue,
+    NoInfer<TSubmitMeta>
+  >,
   TGroupError extends ScopedErrorTypes,
   TFormData,
   TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > = FieldApiOptions<
   TFieldData,
   TFieldName,
@@ -58,14 +64,20 @@ type LitFieldOptions<
   TFieldValidators,
   TGroupError,
   TFormData,
-  TFormError
+  TFormError,
+  NoInfer<TSubmitMeta>
 >
 
 type LitFieldRenderApi<
   TFieldData,
   TFieldName,
   TFieldValue,
-  TFieldValidators extends FieldValidators<TFieldData, TFieldName, TFieldValue>,
+  TFieldValidators extends FieldValidators<
+    TFieldData,
+    TFieldName,
+    TFieldValue,
+    NoInfer<TSubmitMeta>
+  >,
   TGroupError extends ScopedErrorTypes,
   TFormData,
   TFormError extends ScopedErrorTypes,
@@ -91,7 +103,8 @@ export interface LitFieldMethods<
     const TFieldValidators extends FieldValidators<
       TFieldData,
       TFieldName,
-      DeepValue<TFieldData, TFieldName>
+      DeepValue<TFieldData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     options: LitFieldOptions<
@@ -101,7 +114,8 @@ export interface LitFieldMethods<
       TFieldValidators,
       TGroupError,
       TFormData,
-      TFormError
+      TFormError,
+      NoInfer<TSubmitMeta>
     >,
     render: RenderCallback<
       LitFieldRenderApi<
@@ -122,7 +136,8 @@ export interface LitFieldMethods<
     const TFieldValidators extends FieldValidators<
       TFieldData,
       TFieldName,
-      DeepValue<TFieldData, TFieldName>
+      DeepValue<TFieldData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     options: LitFieldOptions<
@@ -132,7 +147,8 @@ export interface LitFieldMethods<
       TFieldValidators,
       TGroupError,
       TFormData,
-      TFormError
+      TFormError,
+      NoInfer<TSubmitMeta>
     >,
     render: RenderCallback<
       LitFieldRenderApi<
@@ -272,6 +288,8 @@ export class TanStackFormController<
   }
 
   /** Updates reactive form options without replacing the form instance. */
+  // TODO this expects users to rebuild all options everytime. We should limit this
+  // to defaultValues or something.
   update(
     options: FormOptions<
       TFormData,
@@ -290,7 +308,8 @@ export class TanStackFormController<
     const TFieldValidators extends FieldValidators<
       TFormData,
       TFieldName,
-      DeepValue<TFormData, TFieldName>
+      DeepValue<TFormData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     options: LitFieldOptions<
@@ -300,7 +319,8 @@ export class TanStackFormController<
       TFieldValidators,
       never,
       TFormData,
-      TFormError
+      TFormError,
+      NoInfer<TSubmitMeta>
     >,
     render: RenderCallback<
       LitFieldRenderApi<
@@ -328,7 +348,8 @@ export class TanStackFormController<
     const TFieldValidators extends FieldValidators<
       TFormData,
       TFieldName,
-      DeepValue<TFormData, TFieldName>
+      DeepValue<TFormData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     options: LitFieldOptions<
@@ -338,7 +359,8 @@ export class TanStackFormController<
       TFieldValidators,
       never,
       TFormData,
-      TFormError
+      TFormError,
+      NoInfer<TSubmitMeta>
     >,
     render: RenderCallback<
       LitFieldRenderApi<
@@ -372,7 +394,10 @@ export class TanStackFormController<
   formGroup<
     const TGroupName extends DeepKeys<TFormData>,
     TGroupValue extends DeepValue<TFormData, TGroupName>,
-    const TGroupValidators extends FormGroupValidators<TGroupValue>,
+    const TGroupValidators extends FormGroupValidators<
+      TGroupValue,
+      NoInfer<TSubmitMeta>
+    >,
     TGroupSubmitReturn = void,
   >(
     options: Omit<

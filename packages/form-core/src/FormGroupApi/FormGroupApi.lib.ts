@@ -69,7 +69,10 @@ export class InternalFormGroupApi<
   TFormData,
   TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
-  const TGroupValidators extends FormGroupValidators<TGroupValue>,
+  const TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   TFormError extends ScopedErrorTypes,
   TSubmitReturn,
   TSubmitMeta = undefined,

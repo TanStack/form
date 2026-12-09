@@ -46,7 +46,7 @@ it.each(['form', 'group'] as const)(
 )
 
 it.each(['form', 'group'] as const)(
-  'resolves %s metadata to undefined without a default and after removing one',
+  'uses undefined for %s submissions without a default',
   async (owner) => {
     const submit = vi.fn(() => null)
     const screen = await render(<SubmitMetadataForm submit={submit} />)
@@ -64,10 +64,6 @@ it.each(['form', 'group'] as const)(
     await screen
       .getByRole('button', { name: `Submit ${owner} default`, exact: true })
       .click()
-    await screen.getByRole('button', { name: 'Remove default' }).click()
-    await screen
-      .getByRole('button', { name: `Submit ${owner} undefined` })
-      .click()
     await expect
       .poll(() => submit.mock.calls)
       .toEqual([
@@ -75,7 +71,6 @@ it.each(['form', 'group'] as const)(
         [owner, { intent: 'publish' }],
         [owner, undefined],
         [owner, { intent: 'publish' }],
-        [owner, undefined],
       ])
   },
 )
@@ -86,10 +81,12 @@ it.each(['form', 'group'] as const)(
     const validation = promiseWithResolvers<string | null>()
     const validate = vi.fn(() => validation.promise)
     const submit = vi.fn(() => null)
+    const onValidated = vi.fn()
     const screen = await render(
       <SubmitMetadataForm
         initialMeta={{ intent: 'save' }}
         validate={validate}
+        onValidated={onValidated}
         submit={submit}
       />,
     )
@@ -112,6 +109,10 @@ it.each(['form', 'group'] as const)(
         [owner, { intent: 'save' }],
         [owner, { intent: 'publish' }],
       ])
+    expect(onValidated.mock.calls).toEqual([
+      [owner, { intent: 'save' }],
+      [owner, { intent: 'publish' }],
+    ])
   },
 )
 
@@ -214,5 +215,41 @@ it.each(['form', 'group'] as const)(
     await expect
       .element(screen.getByRole('status', { name: 'Submission result' }))
       .toHaveTextContent('New failure')
+  },
+)
+
+it.each(['form', 'group'] as const)(
+  'keeps deferred %s and field validation metadata separate from another group attempt',
+  async (owner) => {
+    const validation = promiseWithResolvers<string | null>()
+    const validateField = vi.fn(() => validation.promise)
+    const onValidated = vi.fn()
+    const onFieldValidated = vi.fn()
+    const submit = vi.fn(() => null)
+    const screen = await render(
+      <SubmitMetadataForm
+        initialMeta={{ intent: 'save' }}
+        validateField={validateField}
+        onFieldValidated={onFieldValidated}
+        onValidated={onValidated}
+        submit={submit}
+      />,
+    )
+    await screen
+      .getByRole('button', { name: `Submit ${owner} default`, exact: true })
+      .click()
+    await expect.poll(() => validateField.mock.calls.length).toBe(1)
+    await screen.getByRole('button', { name: 'Change default' }).click()
+    await screen.getByRole('button', { name: 'Submit other group' }).click()
+    await expect
+      .poll(() => onValidated.mock.calls)
+      .toEqual([['other group', null]])
+    expect(onFieldValidated).not.toHaveBeenCalled()
+    validation.resolve(null)
+    await expect
+      .poll(() => submit.mock.calls)
+      .toContainEqual([owner, { intent: 'save' }])
+    expect(onFieldValidated).toHaveBeenCalledWith({ intent: 'save' })
+    expect(onValidated).toHaveBeenCalledWith(owner, { intent: 'save' })
   },
 )

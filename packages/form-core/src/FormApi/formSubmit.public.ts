@@ -102,7 +102,7 @@ export type ParseSubmitIssuesFn<TFormData> = (
  */
 export interface BaseSubmitContext<TFormData, TSubmitMeta = undefined> {
   /** Metadata selected when this submission attempt started. */
-  submitMeta: TSubmitMeta | undefined
+  submitMeta: TSubmitMeta
   /**
    * Signals when this submission attempt is invalidated.
    *
@@ -288,7 +288,7 @@ export type FormOptionsOnSubmitFn<
  */
 export interface SubmitInvalidContext<TSubmitMeta = undefined> {
   /** Metadata selected when this submission attempt started. */
-  submitMeta: TSubmitMeta | undefined
+  submitMeta: TSubmitMeta
   /**
    * The same signal passed to this attempt's `onSubmit`, if it ran.
    *

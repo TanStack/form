@@ -1,3 +1,7 @@
+import type {
+  NonSubmitEventContext,
+  SubmitEventContext,
+} from '../eventContext.lib'
 import type { ClientSideEvents, PreprocessEvents } from '../events.public'
 import type { ScopedErrorTypes } from '../../validation/state.public'
 import type { FormApi } from '../../FormApi/FormApi.public'
@@ -6,14 +10,15 @@ import type { Listener } from './listeners.public'
 
 export type FormListenerTriggers = ClientSideEvents | PreprocessEvents | 'reset'
 
-export interface FormListenerContext<
-  TFormData,
-  TFormError extends ScopedErrorTypes,
+interface BaseFormListenerContext<
+  in out TFormData,
+  in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta,
 > {
-  formApi: FormApi<TFormData, TFormError>
+  formApi: FormApi<TFormData, TFormError, TSubmitMeta>
   /** The form's values when the callback begins executing. */
   value: TFormData
-  triggerFieldApi?: UnknownFieldApi<TFormData, TFormError>
+  triggerFieldApi?: UnknownFieldApi<TFormData, TFormError, TSubmitMeta>
   /**
    * Aborted when this invocation is canceled or replaced by a newer one.
    *
@@ -23,20 +28,63 @@ export interface FormListenerContext<
   signal: AbortSignal
 }
 
-export type FormListenerFn<TFormData, TFormError extends ScopedErrorTypes> = (
-  context: FormListenerContext<TFormData, TFormError>,
-) => void
+interface FormListenerSubmitContext<
+  in out TFormData,
+  in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta,
+>
+  extends
+    BaseFormListenerContext<TFormData, TFormError, TSubmitMeta>,
+    SubmitEventContext<TSubmitMeta> {}
 
-export type AnyFormListener = FormListener<any, any>
+interface FormListenerNonSubmitContext<
+  in out TFormData,
+  in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta,
+  TEvent extends FormListenerTriggers,
+>
+  extends
+    BaseFormListenerContext<TFormData, TFormError, TSubmitMeta>,
+    NonSubmitEventContext<TEvent> {}
+
+type FormListenerEventContext<
+  TFormData,
+  TFormError extends ScopedErrorTypes,
+  TSubmitMeta,
+  TEvent extends FormListenerTriggers,
+> = TEvent extends 'submit'
+  ? FormListenerSubmitContext<TFormData, TFormError, TSubmitMeta>
+  : FormListenerNonSubmitContext<TFormData, TFormError, TSubmitMeta, TEvent>
+
+export type FormListenerContext<
+  TFormData,
+  TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
+> = FormListenerEventContext<
+  TFormData,
+  TFormError,
+  TSubmitMeta,
+  FormListenerTriggers
+>
+
+export type FormListenerFn<
+  TFormData,
+  TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
+> = (context: FormListenerContext<TFormData, TFormError, TSubmitMeta>) => void
+
+export type AnyFormListener = FormListener<any, any, any>
 
 export interface FormListener<
   TFormData,
   TFormError extends ScopedErrorTypes,
-> extends Listener<FormListenerTriggers, TFormData, TFormData> {
-  run: FormListenerFn<TFormData, TFormError>
+  TSubmitMeta = undefined,
+> extends Listener<FormListenerTriggers, TFormData, TFormData, TSubmitMeta> {
+  run: FormListenerFn<TFormData, TFormError, TSubmitMeta>
 }
 
 export type FormListeners<
   TFormData,
   TFormError extends ScopedErrorTypes,
-> = Array<FormListener<TFormData, TFormError>>
+  TSubmitMeta = undefined,
+> = Array<FormListener<TFormData, TFormError, TSubmitMeta>>

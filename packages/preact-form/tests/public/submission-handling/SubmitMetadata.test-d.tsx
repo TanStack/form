@@ -10,6 +10,27 @@ const { useAppForm, appFormOptions } = createFormHook({
 const options = appFormOptions({
   defaultValues: { details: { name: '' } },
   submitMeta: 'save' as Meta,
+  validators: [
+    {
+      triggers: ['change'],
+      run: (context) => {
+        if (context.event === 'submit')
+          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+        else expectTypeOf(context.submitMeta).toBeUndefined()
+        return null
+      },
+    },
+  ],
+  listeners: [
+    {
+      triggers: ['submit', 'change'],
+      run: (context) => {
+        if (context.event === 'submit')
+          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+        else expectTypeOf(context.submitMeta).toBeUndefined()
+      },
+    },
+  ],
 })
 expectTypeOf<PreactForm<typeof options>['handleSubmit']>()
   .parameter(0)
@@ -20,10 +41,10 @@ export function SubmitMetadata() {
     formOptions({
       ...options,
       onSubmit: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
       },
       onSubmitInvalid: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
       },
     }),
   )
@@ -34,11 +55,19 @@ export function SubmitMetadata() {
   return (
     <form.FormGroup
       name="details"
+      validators={[
+        {
+          run: ({ submitMeta }) => {
+            expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+            return null
+          },
+        },
+      ]}
       onSubmit={({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
       }}
       onSubmitInvalid={({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
       }}
     >
       {(group) => {
@@ -46,7 +75,25 @@ export function SubmitMetadata() {
           .parameter(0)
           .toEqualTypeOf<Meta | undefined>()
         return (
-          <group.Field name="name">
+          <group.Field
+            name="name"
+            validators={[
+              {
+                run: ({ submitMeta }) => {
+                  expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                  return null
+                },
+              },
+            ]}
+            listeners={[
+              {
+                triggers: ['submit'],
+                run: ({ submitMeta }) => {
+                  expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                },
+              },
+            ]}
+          >
             {(field) => {
               expectTypeOf(field.form.handleSubmit)
                 .parameter(0)

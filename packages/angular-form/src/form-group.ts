@@ -26,7 +26,10 @@ export class TanStackFormGroup<
   TFormData,
   const TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
-  const TGroupValidators extends FormGroupValidators<TGroupValue>,
+  const TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   TFormError extends ScopedErrorTypes,
   TSubmitReturn = void,
   TSubmitMeta = undefined,

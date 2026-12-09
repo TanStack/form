@@ -125,7 +125,8 @@ export interface PreactFormFieldProps<
   in out TFieldValidators extends FieldValidators<
     TFieldData,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<TSubmitMeta>
   >,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormData,
@@ -139,7 +140,8 @@ export interface PreactFormFieldProps<
   TFieldValidators,
   TGroupError,
   TFormData,
-  TFormError
+  TFormError,
+  NoInfer<TSubmitMeta>
 > {
   children: (
     fieldApi: TanStackFieldApi<
@@ -165,7 +167,8 @@ export type PreactFormFieldComponent<
     const TFieldValidators extends FieldValidators<
       TFormData,
       TFieldName,
-      DeepValue<TFormData, TFieldName>
+      DeepValue<TFormData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: PreactFormFieldProps<
@@ -193,7 +196,8 @@ export type PreactFormArrayFieldComponent<
     const TFieldValidators extends FieldValidators<
       TFormData,
       TFieldName,
-      DeepValue<TFormData, TFieldName>
+      DeepValue<TFormData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: PreactFormFieldProps<
@@ -236,7 +240,8 @@ export interface PreactFormGroupFieldComponent<
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       TFieldName,
-      DeepValue<TGroupValue, TFieldName>
+      DeepValue<TGroupValue, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: PreactFormFieldProps<
@@ -266,7 +271,8 @@ export type PreactFormGroupArrayFieldComponent<
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       TFieldName,
-      DeepValue<TGroupValue, TFieldName>
+      DeepValue<TGroupValue, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: PreactFormFieldProps<
@@ -322,7 +328,10 @@ export interface PreactFormGroupProps<
   in out TFormData,
   in out TGroupName,
   in out TGroupValue,
-  in out TGroupValidators extends FormGroupValidators<TGroupValue>,
+  in out TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
   in out TSubmitReturn = void,
@@ -361,7 +370,10 @@ export interface PreactFormGroupComponent<
   <
     TGroupName extends DeepKeys<TFormData>,
     TGroupValue extends DeepValue<TFormData, TGroupName>,
-    const TGroupValidators extends FormGroupValidators<TGroupValue>,
+    const TGroupValidators extends FormGroupValidators<
+      TGroupValue,
+      NoInfer<TSubmitMeta>
+    >,
     TSubmitReturn = void,
   >(
     props: PreactFormGroupProps<

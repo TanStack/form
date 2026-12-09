@@ -20,13 +20,13 @@ export function InferredSubmitMetadata() {
     defaultValues: { title: '', details: { name: '' } },
     submitMeta: { intent: 'save' } as Meta,
     onSubmit: ({ submitMeta, formApi }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
       expectTypeOf(formApi.handleSubmit)
         .parameter(0)
         .toEqualTypeOf<Meta | undefined>()
     },
     onSubmitInvalid: ({ submitMeta, formApi }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
       expectTypeOf(formApi.handleSubmit)
         .parameter(0)
         .toEqualTypeOf<Meta | undefined>()
@@ -53,7 +53,7 @@ export function InferredSubmitMetadata() {
       <form.FormGroup
         name="details"
         onSubmit={({ submitMeta, formApi, groupApi }) => {
-          expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+          expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
           expectTypeOf(formApi.handleSubmit)
             .parameter(0)
             .toEqualTypeOf<Meta | undefined>()
@@ -62,7 +62,7 @@ export function InferredSubmitMetadata() {
             .toEqualTypeOf<Meta | undefined>()
         }}
         onSubmitInvalid={({ submitMeta, groupApi }) => {
-          expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+          expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
           expectTypeOf(groupApi.handleSubmit)
             .parameter(0)
             .toEqualTypeOf<Meta | undefined>()
@@ -93,7 +93,7 @@ export function InferredSubmitMetadata() {
   )
 }
 
-export function OmittedAndOptionalSubmitMetadata() {
+export function OmittedAndNullableSubmitMetadata() {
   const omitted = useForm({
     defaultValues: { title: '' },
     onSubmit: ({ submitMeta }) => {
@@ -108,20 +108,33 @@ export function OmittedAndOptionalSubmitMetadata() {
   // @ts-expect-error Omitting submitMeta infers undefined.
   omitted.handleSubmit({ intent: 'save' })
 
-  const optional = useForm({
+  const nullable = useForm({
     defaultValues: { title: '' },
-    submitMeta: undefined as Meta | undefined,
+    submitMeta: null as Meta | null,
     onSubmit: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+      expectTypeOf(submitMeta).toEqualTypeOf<Meta | null>()
     },
+    listeners: [
+      {
+        triggers: ['submit'],
+        run: (context) => {
+          if (context.event === 'submit') {
+            expectTypeOf(context.submitMeta).toEqualTypeOf<Meta | null>()
+          } else {
+            expectTypeOf(context.submitMeta).toBeUndefined()
+          }
+        },
+      },
+    ],
   })
-  optional.handleSubmit({ intent: 'publish' })
+  nullable.handleSubmit({ intent: 'publish' })
+  nullable.handleSubmit(null)
 
   const inferred = useForm({
     defaultValues: { title: '' },
     submitMeta: { retries: 0 },
     onSubmit: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<{ retries: number } | undefined>()
+      expectTypeOf(submitMeta).toEqualTypeOf<{ retries: number }>()
     },
   })
   inferred.handleSubmit({ retries: 2 })
@@ -142,7 +155,7 @@ const strictOptions = formOptions.strictSchema(schema, {
   defaultValues: { title: '' },
   submitMeta: { intent: 'save' } as Meta,
   onSubmit: ({ submitMeta, value }) => {
-    expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+    expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
     expectTypeOf(value).toEqualTypeOf<{ title: string }>()
   },
 })
@@ -150,7 +163,7 @@ const looseOptions = formOptions.looseSchema(schema, {
   defaultValues: { title: null },
   submitMeta: { intent: 'save' } as Meta,
   onSubmitInvalid: ({ submitMeta }) => {
-    expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+    expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
   },
 })
 const sharedOptions = formOptions({

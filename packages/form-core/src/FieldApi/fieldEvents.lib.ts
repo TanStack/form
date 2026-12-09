@@ -9,6 +9,7 @@ import type { FieldListenerTriggers } from '../pipeline/listeners/listeners.publ
 import type { FieldEventOptions } from '../types.lib'
 
 export interface NotifyFieldListenerOptions {
+  submitMeta?: unknown
   trigger: FieldListenerTriggers
   seenFields: WeakSet<AnyInternalFieldApi>
   watchedFieldName?: string
@@ -143,7 +144,12 @@ export function handleFieldEvent(
  */
 export function notifyFieldListener(
   field: AnyInternalFieldApi,
-  { trigger, seenFields, watchedFieldName }: NotifyFieldListenerOptions,
+  {
+    trigger,
+    seenFields,
+    watchedFieldName,
+    submitMeta,
+  }: NotifyFieldListenerOptions,
 ): void {
   if (field._isKilled) return
 
@@ -163,6 +169,7 @@ export function notifyFieldListener(
       pipeline: field._listenerInstances,
       context: {
         event: trigger,
+        submitMeta,
         fieldApi: field,
         formApi: field.form,
       },
@@ -173,7 +180,13 @@ export function notifyFieldListener(
   // Listener callbacks can dispose this field after the initial check.
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (!field._isKilled) {
-    notifyWatchingFieldListeners(field.form, field.name, trigger, seenFields)
+    notifyWatchingFieldListeners(
+      field.form,
+      field.name,
+      trigger,
+      seenFields,
+      submitMeta,
+    )
   }
 }
 
@@ -187,12 +200,14 @@ function notifyWatchingFieldListeners(
   sourceFieldName: string,
   trigger: FieldListenerTriggers,
   seenFields: WeakSet<AnyInternalFieldApi>,
+  submitMeta?: unknown,
 ): void {
   const watchingFields = form._watchingListenerFields.get(sourceFieldName)
   for (const watchingField of watchingFields ?? []) {
     if (!watchingField._isKilled) {
       watchingField._notifyListener({
         trigger,
+        submitMeta,
         seenFields,
         watchedFieldName: sourceFieldName,
       })

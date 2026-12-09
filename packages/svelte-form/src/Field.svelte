@@ -22,6 +22,7 @@
     any,
     any,
     any,
+    any,
     any
   > {
     form: AnyInternalFormApi
@@ -58,7 +59,8 @@
     const TFieldValidators extends FieldValidators<
       TFieldData,
       TFieldName,
-      TFieldValue
+      TFieldValue,
+      NoInfer<TSubmitMeta>
     >,
     TGroupError extends ScopedErrorTypes,
     TFormData,
@@ -72,7 +74,8 @@
       TFieldValidators,
       TGroupError,
       TFormData,
-      TFormError
+      TFormError,
+      NoInfer<TSubmitMeta>
     > & {
       form: AnyInternalFormApi & FormApi<TFormData, TFormError, TSubmitMeta>
     },

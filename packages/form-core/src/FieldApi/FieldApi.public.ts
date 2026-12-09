@@ -233,11 +233,13 @@ export interface FieldApiOptions<
   in out TFieldValidators extends FieldValidators<
     TFieldData,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<TSubmitMeta>
   >,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > {
   name: TFieldName
   errorVisibility?: ErrorVisibilityFn<TFormData>
@@ -253,7 +255,8 @@ export interface FieldApiOptions<
         TFieldValue,
         NoInfer<ToFieldError<TFieldValidators, TGroupError, TFormError>>,
         TFormData,
-        TFormError
+        TFormError,
+        NoInfer<TSubmitMeta>
       >
     // explicit undefined is tsconfig-dependent, so leave this
     | undefined

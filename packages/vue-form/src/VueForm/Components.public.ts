@@ -108,12 +108,14 @@ export interface VueFormFieldProps<
   in out TFieldValidators extends FieldValidators<
     TFieldData,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<TSubmitMeta>
   >,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, Component>,
+  TSubmitMeta = undefined,
 > extends FieldApiOptions<
   TFieldData,
   TFieldName,
@@ -121,7 +123,8 @@ export interface VueFormFieldProps<
   TFieldValidators,
   TGroupError,
   TFormData,
-  TFormError
+  TFormError,
+  NoInfer<TSubmitMeta>
 > {
   readonly [fieldComponentsType]?: TFieldComponents
 }
@@ -136,7 +139,8 @@ export type VueFormFieldComponent<
   const TFieldValidators extends FieldValidators<
     TFormData,
     TFieldName,
-    DeepValue<TFormData, TFieldName>
+    DeepValue<TFormData, TFieldName>,
+    NoInfer<TSubmitMeta>
   >,
 >(
   props: VueFormFieldProps<
@@ -147,7 +151,8 @@ export type VueFormFieldComponent<
     never,
     TFormData,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   > &
     PublicProps,
 ) => VueComponentInstance<
@@ -159,7 +164,8 @@ export type VueFormFieldComponent<
     never,
     TFormData,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >,
   {
     default: {
@@ -186,7 +192,8 @@ export type VueFormArrayFieldComponent<
   const TFieldValidators extends FieldValidators<
     TFormData,
     TFieldName,
-    DeepValue<TFormData, TFieldName>
+    DeepValue<TFormData, TFieldName>,
+    NoInfer<TSubmitMeta>
   >,
 >(
   props: VueFormFieldProps<
@@ -197,7 +204,8 @@ export type VueFormArrayFieldComponent<
     never,
     TFormData,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   > &
     PublicProps,
 ) => VueComponentInstance<
@@ -209,7 +217,8 @@ export type VueFormArrayFieldComponent<
     never,
     TFormData,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >,
   {
     default: {
@@ -255,7 +264,8 @@ export type VueFormGroupFieldComponent<
   const TFieldValidators extends FieldValidators<
     TGroupValue,
     TFieldName,
-    DeepValue<TGroupValue, TFieldName>
+    DeepValue<TGroupValue, TFieldName>,
+    NoInfer<TSubmitMeta>
   >,
 >(
   props: VueFormFieldProps<
@@ -266,7 +276,8 @@ export type VueFormGroupFieldComponent<
     TGroupError,
     TFormData,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   > &
     PublicProps,
 ) => VueComponentInstance<
@@ -278,7 +289,8 @@ export type VueFormGroupFieldComponent<
     TGroupError,
     TFormData,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >,
   {
     default: {
@@ -307,7 +319,8 @@ export type VueFormGroupArrayFieldComponent<
   const TFieldValidators extends FieldValidators<
     TGroupValue,
     TFieldName,
-    DeepValue<TGroupValue, TFieldName>
+    DeepValue<TGroupValue, TFieldName>,
+    NoInfer<TSubmitMeta>
   >,
 >(
   props: VueFormFieldProps<
@@ -318,7 +331,8 @@ export type VueFormGroupArrayFieldComponent<
     TGroupError,
     TFormData,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   > &
     PublicProps,
 ) => VueComponentInstance<
@@ -330,7 +344,8 @@ export type VueFormGroupArrayFieldComponent<
     TGroupError,
     TFormData,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >,
   {
     default: {
@@ -386,7 +401,10 @@ export interface VueFormGroupProps<
   in out TFormData,
   in out TGroupName,
   in out TGroupValue,
-  in out TGroupValidators extends FormGroupValidators<TGroupValue>,
+  in out TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, Component>,
   in out TSubmitReturn = void,
@@ -414,7 +432,10 @@ export type VueFormGroupComponent<
 > = new <
   TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
-  const TGroupValidators extends FormGroupValidators<TGroupValue>,
+  const TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   TSubmitReturn = void,
 >(
   props: VueFormGroupProps<

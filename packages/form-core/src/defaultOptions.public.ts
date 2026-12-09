@@ -106,10 +106,11 @@ export type DefaultFieldOptions = ComposeOptions<
       unknown,
       string,
       unknown,
-      FieldValidators<unknown, string, unknown>,
+      FieldValidators<unknown, string, unknown, unknown>,
       never,
       unknown,
-      ScopedErrorTypes
+      ScopedErrorTypes,
+      unknown
     >,
     'errorVisibility' | 'listeners'
   >,
@@ -132,7 +133,7 @@ export type DefaultFormGroupOptions = ComposeOptions<
       unknown,
       string,
       unknown,
-      FormGroupValidators<unknown>,
+      FormGroupValidators<unknown, unknown>,
       ScopedErrorTypes,
       void,
       unknown

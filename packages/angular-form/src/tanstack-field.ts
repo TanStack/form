@@ -25,25 +25,11 @@ import type {
   AnyInternalFormApi,
   InternalBaseFieldMeta,
 } from '@tanstack/form-core/internals'
+import type { AngularSourceSubmitMeta } from './sourceTypes.lib'
 
 export type AngularFieldSource =
   | FormApi<any, any, any>
   | InternalFormGroupApi<any, any, any, any, any, any, any>
-
-type AngularSourceSubmitMeta<TSource extends AngularFieldSource> =
-  TSource extends FormApi<any, any, infer TSubmitMeta>
-    ? TSubmitMeta
-    : TSource extends InternalFormGroupApi<
-          any,
-          any,
-          any,
-          any,
-          any,
-          any,
-          infer TSubmitMeta
-        >
-      ? TSubmitMeta
-      : never
 
 export type AngularFieldData<TSource extends AngularFieldSource> =
   TSource extends InternalFormGroupApi<
@@ -110,7 +96,8 @@ type AngularSourceFieldApi<
   TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > = FieldApi<
   TFieldName,
@@ -129,7 +116,12 @@ export type TanStackFieldApi<
   TFormData,
   TFieldName extends DeepKeys<TFormData>,
   TFieldValue extends DeepValue<TFormData, TFieldName>,
-  TFieldValidators extends FieldValidators<TFormData, TFieldName, TFieldValue>,
+  TFieldValidators extends FieldValidators<
+    TFormData,
+    TFieldName,
+    TFieldValue,
+    NoInfer<TSubmitMeta>
+  >,
   TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
 > = FieldApi<
@@ -149,7 +141,8 @@ abstract class TanStackFieldBase<
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > {
   name = input.required<TFieldName>()
@@ -167,7 +160,8 @@ abstract class TanStackFieldBase<
             AngularSourceFormErrorTypes<TSource>
           >,
           AngularParentFormData<TSource>,
-          AngularSourceFormErrorTypes<TSource>
+          AngularSourceFormErrorTypes<TSource>,
+          NoInfer<AngularSourceSubmitMeta<TSource>>
         >
       >
     >()
@@ -284,7 +278,8 @@ export class TanStackField<
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > extends TanStackFieldBase<
   TSource,
@@ -311,7 +306,8 @@ export class TanStackArrayField<
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > extends TanStackFieldBase<
   TSource,
