@@ -309,31 +309,18 @@
       "label": "Recommended Types",
       "collapsible": true,
       "defaultCollapsed": false,
-      "children": [
-        {
-          "label": "AnyFieldApi",
-          "to": "reference/type-aliases/AnyFieldApi"
-        },
-        {
-          "label": "FieldWithValue<TFieldValue>",
-          "to": "reference/type-aliases/FieldWithValue"
-        },
-        {
-          "label": "AnyFormApi",
-          "to": "reference/type-aliases/AnyFormApi"
-        }
-      ],
+      "children": [],
       "frameworks": [
         {
           "label": "react",
           "children": [
             {
-              "label": "AnyReactFormApi",
-              "to": "framework/react/reference/type-aliases/AnyReactFormApi"
+              "label": "ReactForm<TOptions>",
+              "to": "framework/react/reference/type-aliases/ReactForm"
             },
             {
-              "label": "ReactFormType<TOptions>",
-              "to": "framework/react/reference/type-aliases/ReactFormType"
+              "label": "ReactFormField<TValue>",
+              "to": "framework/react/reference/type-aliases/ReactFormField"
             }
           ]
         },
@@ -341,12 +328,12 @@
           "label": "preact",
           "children": [
             {
-              "label": "AnyPreactFormApi",
-              "to": "framework/preact/reference/type-aliases/AnyPreactFormApi"
+              "label": "PreactForm<TOptions>",
+              "to": "framework/preact/reference/type-aliases/PreactForm"
             },
             {
-              "label": "PreactFormType<TOptions>",
-              "to": "framework/preact/reference/type-aliases/PreactFormType"
+              "label": "PreactFormField<TValue>",
+              "to": "framework/preact/reference/type-aliases/PreactFormField"
             }
           ]
         },
@@ -354,12 +341,12 @@
           "label": "vue",
           "children": [
             {
-              "label": "AnyVueFormApi",
-              "to": "framework/vue/reference/type-aliases/AnyVueFormApi"
+              "label": "VueForm<TOptions>",
+              "to": "framework/vue/reference/type-aliases/VueForm"
             },
             {
-              "label": "VueFormType<TOptions>",
-              "to": "framework/vue/reference/type-aliases/VueFormType"
+              "label": "VueFormField<TValue>",
+              "to": "framework/vue/reference/type-aliases/VueFormField"
             }
           ]
         },
@@ -367,12 +354,12 @@
           "label": "angular",
           "children": [
             {
-              "label": "AnyAngularFormApi",
-              "to": "framework/angular/reference/type-aliases/AnyAngularFormApi"
+              "label": "AngularForm<TOptions>",
+              "to": "framework/angular/reference/type-aliases/AngularForm"
             },
             {
-              "label": "AngularFormType<TOptions>",
-              "to": "framework/angular/reference/type-aliases/AngularFormType"
+              "label": "AngularFormField<TValue>",
+              "to": "framework/angular/reference/type-aliases/AngularFormField"
             }
           ]
         },
@@ -380,12 +367,12 @@
           "label": "solid",
           "children": [
             {
-              "label": "AnySolidFormApi",
-              "to": "framework/solid/reference/type-aliases/AnySolidFormApi"
+              "label": "SolidForm<TOptions>",
+              "to": "framework/solid/reference/type-aliases/SolidForm"
             },
             {
-              "label": "SolidFormType<TOptions>",
-              "to": "framework/solid/reference/type-aliases/SolidFormType"
+              "label": "SolidFormField<TValue>",
+              "to": "framework/solid/reference/type-aliases/SolidFormField"
             }
           ]
         },
@@ -393,12 +380,12 @@
           "label": "lit",
           "children": [
             {
-              "label": "AnyLitFormApi",
-              "to": "framework/lit/reference/type-aliases/AnyLitFormApi"
+              "label": "LitForm<TOptions>",
+              "to": "framework/lit/reference/type-aliases/LitForm"
             },
             {
-              "label": "LitFormType<TOptions>",
-              "to": "framework/lit/reference/type-aliases/LitFormType"
+              "label": "LitFormField<TValue>",
+              "to": "framework/lit/reference/type-aliases/LitFormField"
             }
           ]
         },
@@ -406,8 +393,12 @@
           "label": "svelte",
           "children": [
             {
-              "label": "AnySvelteFormApi",
-              "to": "framework/svelte/reference/type-aliases/AnySvelteFormApi"
+              "label": "SvelteForm<TOptions>",
+              "to": "framework/svelte/reference/type-aliases/SvelteForm"
+            },
+            {
+              "label": "SvelteFormField<TValue>",
+              "to": "framework/svelte/reference/type-aliases/SvelteFormField"
             }
           ]
         }

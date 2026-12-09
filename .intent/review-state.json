@@ -1421,17 +1421,15 @@
       ]
     },
     "source:docs/config.json": {
-      "fingerprint": "8fd7bbe52d13a2017dbabbe85b97ebc66306c6bde9e6f42cc527978303956dfe",
+      "fingerprint": "79ba06abb68522145e6a0273f96a36b90758e1cc989124dfe674bf16914283c5",
       "snapshot": {
-        "docs/config.json": "f0f0e95a55545615bd04b9cb5c99d640170d294b4ece6cd2df386bab4bcf4f42"
+        "docs/config.json": "4c5e87d3faeac14e449618e5882b97d5bc88c450e5a38bd29f9bb0c8241e8c57"
       },
-      "head": "ea93e4ce77eb17a706e000f80ec1eb043f74fffe",
+      "head": "aced73b9c2d16d0436ca0ecafef4d1bd649eee83",
       "outcome": "no-change",
-      "reason": "The navigation additions expose Handling Submissions, Splitting Forms, and Default Options. Their content is mapped to existing skills; navigation labels and placement do not change skill task coverage or package ownership.",
+      "reason": "Reviewed docs/config.json replacing obsolete recommended-type links with AdapterForm and AdapterFormField for all seven adapters and removing old core links. Existing splitting-forms, app-forms, and form-context guidance already uses ReactForm and ReactFormField. The form-options, validation, listeners, and form-groups skills already cover onSubmitMeta defaults, per-attempt overrides, event narrowing, and group-to-parent forwarding; the three planning records match this coverage and package ownership. Navigation changes add no task or source evidence requiring guidance or planning edits. Checks passed: pnpm test:docs (181 navigation entries, no broken links), core and React test:types, and 30 public metadata browser checks across normal and Strict Mode. Other adapter runtime and server integration suites were not rerun.",
       "evidence": [
-        "Inspected the branch diff for docs/config.json and all three new guide destinations.",
-        "pnpm test:docs passed: 722 Markdown files and 183 navigation entries checked with no broken links.",
-        "Reviewed domain_map.yaml, skill_spec.md, and the synchronized skill_tree.yaml; no further navigation-specific guidance or source mapping is needed."
+        "Changed: docs/config.json at aced73b9c2d16d0436ca0ecafef4d1bd649eee83"
       ]
     },
     "source:docs/framework/angular/guides/async-initial-values.md": {
