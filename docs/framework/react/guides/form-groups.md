@@ -83,7 +83,7 @@ return (
 
 ## Form Group Validation
 
-Form groups have a distinct validation proceedure that we think makes sense for sub-forms:
+Form groups have a distinct validation procedure that we think makes sense for sub-forms:
 
 - Form groups can have their own validation:
 

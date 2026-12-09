@@ -305,7 +305,7 @@ While hooks are the future of React, higher-order components are still a powerfu
 
 > Why am I getting ESLint errors about hooks in `render`?
 
-ESLint looks for hooks in the top-level of a function, and `render` may not be recogized as a top-level component, depending on how you defined it.
+ESLint looks for hooks in the top-level of a function, and `render` may not be recognized as a top-level component, depending on how you defined it.
 
 ```tsx
 // This will cause ESLint errors with hooks usage
