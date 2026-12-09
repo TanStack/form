@@ -136,7 +136,7 @@ export interface FormValidatorServerContext<
    * - `'server'`: Form values are being validated on the server.
    */
   event: TEvents
-  submitMeta?: undefined
+  meta?: undefined
 }
 
 /**
@@ -157,7 +157,7 @@ export interface FormValidatorPreprocessContext<
    * - `'mount'`: The form is being constructed.
    */
   event: TEvents
-  submitMeta?: undefined
+  meta?: undefined
 }
 
 interface BaseFormValidatorClientContext<
@@ -185,7 +185,7 @@ export interface FormValidatorClientSubmitContext<
   TSubmitMeta,
 > extends BaseFormValidatorClientContext<TFormData, TSubmitMeta> {
   event: 'submit'
-  submitMeta: TSubmitMeta
+  meta: TSubmitMeta
 }
 
 export interface FormValidatorClientNonSubmitContext<
@@ -194,7 +194,7 @@ export interface FormValidatorClientNonSubmitContext<
   TSubmitMeta,
 > extends BaseFormValidatorClientContext<TFormData, TSubmitMeta> {
   event: TEvents
-  submitMeta?: undefined
+  meta?: undefined
 }
 
 /**
@@ -257,7 +257,7 @@ export interface ValidatorPredicateContext<
   TValue,
   TSubmitMeta = undefined,
 > {
-  submitMeta?: TSubmitMeta
+  meta?: TSubmitMeta
   /**
    * Identifies a form validator in predicates shared with field or form group
    * validators. Remains `'form'` when a field change or blur triggers validation.

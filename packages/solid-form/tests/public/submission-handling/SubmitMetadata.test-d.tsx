@@ -9,15 +9,15 @@ const { useAppForm, appFormOptions } = createFormHook({
 })
 const options = appFormOptions({
   defaultValues: { details: { name: '' } },
-  submitMeta: 'save' as Meta,
+  onSubmitMeta: 'save' as Meta,
   validators: [
     {
       triggers: ['change'],
       run: (context) => {
         if (context.event === 'submit') {
-          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+          expectTypeOf(context.meta).toEqualTypeOf<Meta>()
         } else {
-          expectTypeOf(context.submitMeta).toBeUndefined()
+          expectTypeOf(context.meta).toBeUndefined()
         }
         return null
       },
@@ -28,9 +28,9 @@ const options = appFormOptions({
       triggers: ['submit', 'change'],
       run: (context) => {
         if (context.event === 'submit') {
-          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+          expectTypeOf(context.meta).toEqualTypeOf<Meta>()
         } else {
-          expectTypeOf(context.submitMeta).toBeUndefined()
+          expectTypeOf(context.meta).toBeUndefined()
         }
       },
     },
@@ -44,11 +44,11 @@ export function SubmitMetadata() {
   const form = createForm(() =>
     formOptions({
       ...options,
-      onSubmit: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+      onSubmit: ({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf<Meta>()
       },
-      onSubmitInvalid: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+      onSubmitInvalid: ({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf<Meta>()
       },
     }),
   )
@@ -63,17 +63,17 @@ export function SubmitMetadata() {
         {
           run: (context) => {
             if (context.event === 'submit')
-              expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
-            else expectTypeOf(context.submitMeta).toBeUndefined()
+              expectTypeOf(context.meta).toEqualTypeOf<Meta>()
+            else expectTypeOf(context.meta).toBeUndefined()
             return null
           },
         },
       ]}
-      onSubmit={({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+      onSubmit={({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf<Meta>()
       }}
-      onSubmitInvalid={({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+      onSubmitInvalid={({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf<Meta>()
       }}
     >
       {(group) => {
@@ -85,8 +85,8 @@ export function SubmitMetadata() {
             name="name"
             validators={[
               {
-                run: ({ submitMeta }) => {
-                  expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                run: ({ meta }) => {
+                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
                   return null
                 },
               },
@@ -94,8 +94,8 @@ export function SubmitMetadata() {
             listeners={[
               {
                 triggers: ['submit'],
-                run: ({ submitMeta }) => {
-                  expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                run: ({ meta }) => {
+                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
                 },
               },
             ]}

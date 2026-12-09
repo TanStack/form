@@ -11,20 +11,20 @@ type Values = { title: string }
 type Meta = { intent: 'save' | 'publish' }
 
 const reusableOptions = {
-  skipOnSubmit: ({ submitMeta }) => {
-    expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
-    return submitMeta?.intent === 'save'
+  skipOnSubmit: ({ meta }) => {
+    expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
+    return meta?.intent === 'save'
   },
 } satisfies ValidatorOptions<Values, Values, 'change', ValidatorScope, Meta>
 const withOptions = createValidator(reusableOptions)
 const validator = withOptions(
   (context: FormValidatorClientContext<Values, 'submit' | 'change', Meta>) => {
     if (context.event === 'submit') {
-      expectTypeOf<Pick<typeof context, 'submitMeta'>>().toEqualTypeOf<{
-        submitMeta: Meta
+      expectTypeOf<Pick<typeof context, 'meta'>>().toEqualTypeOf<{
+        meta: Meta
       }>()
     } else {
-      expectTypeOf(context.submitMeta).toBeUndefined()
+      expectTypeOf(context.meta).toBeUndefined()
     }
     return null
   },
@@ -34,9 +34,9 @@ const validators = createValidators([reusableOptions])(
 )
 formOptions({
   defaultValues: { title: '' },
-  submitMeta: { intent: 'save' } as Meta,
+  onSubmitMeta: { intent: 'save' } as Meta,
   validators: [validator, ...validators],
-  onSubmit: ({ submitMeta }) => {
-    expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+  onSubmit: ({ meta }) => {
+    expectTypeOf(meta).toEqualTypeOf<Meta>()
   },
 })

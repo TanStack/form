@@ -52,7 +52,7 @@ export type ProfileForm = ReactForm<typeof profileOptions>
 
 `ProfileForm` retains this form's field paths and value types. Keep the options and type in a shared module so sections can import their contract without importing the parent component.
 
-When present, always define `defaultValues`, `validators`, and `submitMeta` in the shared options. These determine the form's inferred value, validation, and submission metadata types. Other options can be defined either in the shared options or where the form is created. Local options can still override the shared defaults with loaded values of the same shape.
+When present, always define `defaultValues`, `validators`, and `onSubmitMeta` in the shared options. These determine the form's inferred value, validation, and submission metadata types. Other options can be defined either in the shared options or where the form is created. Local options can still override the shared defaults with loaded values of the same shape.
 
 ## Extract a control by value type
 
@@ -151,7 +151,7 @@ The `form.Field` render prop provides the reactive field to `TextField`. Passing
 
 If the application already uses `useAppForm`, keep that hook and derive the type from its `appFormOptions`. `ReactForm<typeof options>` also preserves registered components from those options. Read [app forms](../app-forms/SKILL.md) when registering controls or sharing application defaults; ordinary component extraction does not require a registry.
 
-`ReactForm<typeof options>` preserves the metadata accepted by `handleSubmit`. Include a typed `submitMeta` default in those shared options when sections submit different actions. Omitting it gives the shared form an `undefined` metadata type; adding metadata only in the parent does not update that shared contract. Load `@tanstack/form-core#form-options` for metadata defaults and per-attempt overrides.
+`ReactForm<typeof options>` preserves the metadata accepted by `handleSubmit`. Include a typed `onSubmitMeta` default in those shared options when sections submit different actions. Omitting it gives the shared form an `undefined` metadata type; adding metadata only in the parent does not update that shared contract. Load `@tanstack/form-core#form-options` for metadata defaults and per-attempt overrides.
 
 When shared options omit `onSubmit`, `ReactForm<typeof options>` allows a handler to be supplied when the form is created with `useForm` or `useAppForm`. Its field errors can therefore include basic `ValidationIssue` objects even when the shared validators return custom properties. Narrow errors before reading those properties, or include the handler in shared options when descendants need its inferred error type.
 

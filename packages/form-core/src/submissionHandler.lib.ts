@@ -305,7 +305,7 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     const finishInvalidSubmission = async (
       failure: Omit<
         SubmitInvalidContext<unknown>,
-        'preventThrow' | 'signal' | 'submitMeta'
+        'preventThrow' | 'signal' | 'meta'
       >,
     ) => {
       const state = { shouldThrow: failure.reason === 'exception' }
@@ -313,7 +313,7 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
       await this.adapter.onSubmitInvalid({
         ...failure,
         value: submission.value,
-        submitMeta: submission.submitMeta,
+        meta: submission.submitMeta,
         signal: submission.signal,
         preventThrow: () => {
           state.shouldThrow = false
@@ -344,7 +344,7 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     try {
       const maybeError = await this.adapter.onSubmit({
         value: submission.value,
-        submitMeta: submission.submitMeta,
+        meta: submission.submitMeta,
         signal: submission.signal,
         validatorOutputs: validation.validatorOutputs,
         createValidationError,
@@ -411,7 +411,7 @@ export function createFormSubmissionHandler<TFormData>(
         return {
           values,
           submitMeta:
-            submitMeta === undefined ? form._options.submitMeta : submitMeta,
+            submitMeta === undefined ? form._options.onSubmitMeta : submitMeta,
           value: values,
           node: form._fieldRootNode,
           validators: form._validatorInstances,
@@ -466,7 +466,7 @@ export function createGroupSubmissionHandler<
         values,
         submitMeta:
           submitMeta === undefined
-            ? group.form._options.submitMeta
+            ? group.form._options.onSubmitMeta
             : submitMeta,
         value: getBy(values, group.name),
         node: group._groupField,

@@ -138,7 +138,7 @@ it.each(['form', 'group'] as const)(
         [
           owner,
           expect.objectContaining({
-            submitMeta: { intent: 'publish' },
+            meta: { intent: 'publish' },
             source: 'validators',
             reason: 'validation',
           }),
@@ -190,7 +190,7 @@ it.each(['form', 'group'] as const)(
         [
           owner,
           expect.objectContaining({
-            submitMeta: { intent: 'save' },
+            meta: { intent: 'save' },
             reason: 'validation',
             source: 'onSubmit',
           }),
@@ -207,7 +207,7 @@ it.each(['form', 'group'] as const)(
       .toEqual([
         owner,
         expect.objectContaining({
-          submitMeta: { intent: 'publish' },
+          meta: { intent: 'publish' },
           reason: 'exception',
           source: 'onSubmit',
         }),

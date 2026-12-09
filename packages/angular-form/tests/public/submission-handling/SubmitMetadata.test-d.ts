@@ -11,15 +11,15 @@ import type {
 type Meta = 'save' | 'publish'
 const options = formOptions({
   defaultValues: { details: { name: '' } },
-  submitMeta: 'save' as Meta,
+  onSubmitMeta: 'save' as Meta,
   validators: [
     {
       triggers: ['change'],
       run: (context) => {
         if (context.event === 'submit') {
-          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+          expectTypeOf(context.meta).toEqualTypeOf<Meta>()
         } else {
-          expectTypeOf(context.submitMeta).toBeUndefined()
+          expectTypeOf(context.meta).toBeUndefined()
         }
         return null
       },
@@ -30,9 +30,9 @@ const options = formOptions({
       triggers: ['submit', 'change'],
       run: (context) => {
         if (context.event === 'submit') {
-          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+          expectTypeOf(context.meta).toEqualTypeOf<Meta>()
         } else {
-          expectTypeOf(context.submitMeta).toBeUndefined()
+          expectTypeOf(context.meta).toBeUndefined()
         }
       },
     },
@@ -43,11 +43,11 @@ const options = formOptions({
 export class SubmitMetadata {
   form = injectForm({
     ...options,
-    onSubmit: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+    onSubmit: ({ meta }) => {
+      expectTypeOf(meta).toEqualTypeOf<Meta>()
     },
-    onSubmitInvalid: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+    onSubmitInvalid: ({ meta }) => {
+      expectTypeOf(meta).toEqualTypeOf<Meta>()
     },
   })
 

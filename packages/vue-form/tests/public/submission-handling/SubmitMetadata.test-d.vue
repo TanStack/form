@@ -12,15 +12,15 @@ const { useAppForm, appFormOptions } = createFormHook({
 })
 const options = appFormOptions({
   defaultValues: { details: { name: '' } },
-  submitMeta: 'save' as Meta,
+  onSubmitMeta: 'save' as Meta,
   validators: [
     {
       triggers: ['change'],
       run: (context) => {
         if (context.event === 'submit') {
-          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+          expectTypeOf(context.meta).toEqualTypeOf<Meta>()
         } else {
-          expectTypeOf(context.submitMeta).toBeUndefined()
+          expectTypeOf(context.meta).toBeUndefined()
         }
         return null
       },
@@ -31,9 +31,9 @@ const options = appFormOptions({
       triggers: ['submit', 'change'],
       run: (context) => {
         if (context.event === 'submit') {
-          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+          expectTypeOf(context.meta).toEqualTypeOf<Meta>()
         } else {
-          expectTypeOf(context.submitMeta).toBeUndefined()
+          expectTypeOf(context.meta).toBeUndefined()
         }
       },
     },
@@ -41,11 +41,11 @@ const options = appFormOptions({
 })
 const form = useForm({
   ...options,
-  onSubmit: ({ submitMeta }) => {
-    expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+  onSubmit: ({ meta }) => {
+    expectTypeOf(meta).toEqualTypeOf<Meta>()
   },
-  onSubmitInvalid: ({ submitMeta }) => {
-    expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+  onSubmitInvalid: ({ meta }) => {
+    expectTypeOf(meta).toEqualTypeOf<Meta>()
   },
 })
 const app = useAppForm(options)
@@ -62,21 +62,21 @@ form.handleSubmit('delete')
     name="details"
     :validators="[
       {
-        run: ({ submitMeta }) => {
-          expectTypeOf(submitMeta).toEqualTypeOf(expectedMeta)
+        run: ({ meta }) => {
+          expectTypeOf(meta).toEqualTypeOf(expectedMeta)
           return null
         },
       },
     ]"
     v-slot="{ group }"
     :on-submit="
-      ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf(expectedSubmitMeta)
+      ({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf(expectedSubmitMeta)
       }
     "
     :on-submit-invalid="
-      ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf(expectedSubmitMeta)
+      ({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf(expectedSubmitMeta)
       }
     "
   >
@@ -88,8 +88,8 @@ form.handleSubmit('delete')
       v-slot="{ field }"
       :validators="[
         {
-          run: ({ submitMeta }) => {
-            expectTypeOf(submitMeta).toEqualTypeOf(expectedMeta)
+          run: ({ meta }) => {
+            expectTypeOf(meta).toEqualTypeOf(expectedMeta)
             return null
           },
         },
@@ -97,8 +97,8 @@ form.handleSubmit('delete')
       :listeners="[
         {
           triggers: ['submit'],
-          run: ({ submitMeta }) => {
-            expectTypeOf(submitMeta).toEqualTypeOf(expectedMeta)
+          run: ({ meta }) => {
+            expectTypeOf(meta).toEqualTypeOf(expectedMeta)
           },
         },
       ]"

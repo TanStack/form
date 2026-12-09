@@ -7,31 +7,31 @@ type Meta = { intent: 'save' | 'publish' }
 
 const options = formOptions({
   defaultValues: { details: { title: '', subtitle: '' } },
-  submitMeta: { intent: 'save' } as Meta,
+  onSubmitMeta: { intent: 'save' } as Meta,
   validators: [
     {
       triggers: ['change', 'blur', 'mount', 'server'],
       skipOnSubmit: (context) => {
-        expectTypeOf(context.submitMeta).toEqualTypeOf<Meta | undefined>()
-        expectTypeOf<Pick<typeof context, 'submitMeta'>>().toEqualTypeOf<{
-          submitMeta?: Meta
+        expectTypeOf(context.meta).toEqualTypeOf<Meta | undefined>()
+        expectTypeOf<Pick<typeof context, 'meta'>>().toEqualTypeOf<{
+          meta?: Meta
         }>()
         expectTypeOf(context.formApi.handleSubmit)
           .parameter(0)
           .toEqualTypeOf<Meta | undefined>()
-        return context.submitMeta?.intent === 'save'
+        return context.meta?.intent === 'save'
       },
-      triggerDebounceMs: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+      triggerDebounceMs: ({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
         return 0
       },
       run: (context) => {
         if (context.event === 'submit') {
-          expectTypeOf<Pick<typeof context, 'submitMeta'>>().toEqualTypeOf<{
-            submitMeta: Meta
+          expectTypeOf<Pick<typeof context, 'meta'>>().toEqualTypeOf<{
+            meta: Meta
           }>()
         } else {
-          expectTypeOf(context.submitMeta).toBeUndefined()
+          expectTypeOf(context.meta).toBeUndefined()
         }
         if (context.event === 'mount' || context.event === 'server') {
           // @ts-expect-error Preprocess and server contexts have no client form.
@@ -51,19 +51,19 @@ const options = formOptions({
       triggers: [
         {
           trigger: 'submit',
-          when: ({ submitMeta }) => {
-            expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+          when: ({ meta }) => {
+            expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
             return true
           },
         },
       ],
       run: (context) => {
         if (context.event === 'submit') {
-          expectTypeOf<Pick<typeof context, 'submitMeta'>>().toEqualTypeOf<{
-            submitMeta: Meta
+          expectTypeOf<Pick<typeof context, 'meta'>>().toEqualTypeOf<{
+            meta: Meta
           }>()
         } else {
-          expectTypeOf(context.submitMeta).toBeUndefined()
+          expectTypeOf(context.meta).toBeUndefined()
         }
         expectTypeOf(context.formApi.handleSubmit)
           .parameter(0)
@@ -82,8 +82,8 @@ export function MetadataEventContexts() {
       name="details"
       validators={[
         {
-          skipOnSubmit: ({ submitMeta, groupApi }) => {
-            expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+          skipOnSubmit: ({ meta, groupApi }) => {
+            expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
             expectTypeOf(groupApi.handleSubmit)
               .parameter(0)
               .toEqualTypeOf<Meta | undefined>()
@@ -91,11 +91,11 @@ export function MetadataEventContexts() {
           },
           run: (context) => {
             if (context.event === 'submit') {
-              expectTypeOf<Pick<typeof context, 'submitMeta'>>().toEqualTypeOf<{
-                submitMeta: Meta
+              expectTypeOf<Pick<typeof context, 'meta'>>().toEqualTypeOf<{
+                meta: Meta
               }>()
             } else {
-              expectTypeOf(context.submitMeta).toBeUndefined()
+              expectTypeOf(context.meta).toBeUndefined()
             }
             expectTypeOf(context.groupApi.handleSubmit)
               .parameter(0)
@@ -112,8 +112,8 @@ export function MetadataEventContexts() {
             name="title"
             validators={[
               {
-                skipOnSubmit: ({ submitMeta, fieldApi }) => {
-                  expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                skipOnSubmit: ({ meta, fieldApi }) => {
+                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
                   expectTypeOf(fieldApi.form.handleSubmit)
                     .parameter(0)
                     .toEqualTypeOf<Meta | undefined>()
@@ -122,19 +122,19 @@ export function MetadataEventContexts() {
                 triggers: [
                   {
                     trigger: 'change',
-                    when: ({ submitMeta }) => {
-                      expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                    when: ({ meta }) => {
+                      expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
                       return true
                     },
                   },
                 ],
                 run: (context) => {
                   if (context.event === 'submit') {
-                    expectTypeOf<
-                      Pick<typeof context, 'submitMeta'>
-                    >().toEqualTypeOf<{ submitMeta: Meta }>()
+                    expectTypeOf<Pick<typeof context, 'meta'>>().toEqualTypeOf<{
+                      meta: Meta
+                    }>()
                   } else {
-                    expectTypeOf(context.submitMeta).toBeUndefined()
+                    expectTypeOf(context.meta).toBeUndefined()
                   }
                   expectTypeOf(context.fieldApi.form.handleSubmit)
                     .parameter(0)
@@ -147,17 +147,17 @@ export function MetadataEventContexts() {
             listeners={[
               {
                 triggers: ['submit', 'change'],
-                triggerDebounceMs: ({ submitMeta }) => {
-                  expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                triggerDebounceMs: ({ meta }) => {
+                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
                   return 0
                 },
                 run: (context) => {
                   if (context.event === 'submit') {
-                    expectTypeOf<
-                      Pick<typeof context, 'submitMeta'>
-                    >().toEqualTypeOf<{ submitMeta: Meta }>()
+                    expectTypeOf<Pick<typeof context, 'meta'>>().toEqualTypeOf<{
+                      meta: Meta
+                    }>()
                   } else {
-                    expectTypeOf(context.submitMeta).toBeUndefined()
+                    expectTypeOf(context.meta).toBeUndefined()
                   }
                   expectTypeOf(context.fieldApi.form.handleSubmit)
                     .parameter(0)
@@ -174,8 +174,8 @@ export function MetadataEventContexts() {
             name="details.subtitle"
             validators={[
               {
-                run: ({ submitMeta }) => {
-                  expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                run: ({ meta }) => {
+                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
 
                   return null
                 },
@@ -195,8 +195,8 @@ export function OmittedMetadataEvents() {
     defaultValues: { title: '' },
     validators: [
       {
-        run: ({ submitMeta }) => {
-          expectTypeOf(submitMeta).toBeUndefined()
+        run: ({ meta }) => {
+          expectTypeOf(meta).toBeUndefined()
           return null
         },
       },
@@ -204,8 +204,8 @@ export function OmittedMetadataEvents() {
     listeners: [
       {
         triggers: ['submit'],
-        run: ({ submitMeta }) => {
-          expectTypeOf(submitMeta).toBeUndefined()
+        run: ({ meta }) => {
+          expectTypeOf(meta).toBeUndefined()
           return null
         },
       },
@@ -222,8 +222,8 @@ const { useAppForm, appFormOptions } = createFormHook({
       listeners: [
         {
           triggers: ['submit'],
-          run: ({ submitMeta }) => {
-            expectTypeOf(submitMeta).toBeUnknown()
+          run: ({ meta }) => {
+            expectTypeOf(meta).toBeUnknown()
             return null
           },
         },
@@ -233,8 +233,8 @@ const { useAppForm, appFormOptions } = createFormHook({
       listeners: [
         {
           triggers: ['submit'],
-          run: ({ submitMeta }) => {
-            expectTypeOf(submitMeta).toBeUnknown()
+          run: ({ meta }) => {
+            expectTypeOf(meta).toBeUnknown()
             return null
           },
         },
@@ -246,11 +246,11 @@ const schemaOptions = appFormOptions.strictSchema(
   z.object({ title: z.string() }),
   {
     defaultValues: { title: '' },
-    submitMeta: null as Meta | null,
+    onSubmitMeta: null as Meta | null,
     validators: [
       {
-        run: ({ submitMeta }) => {
-          expectTypeOf(submitMeta).toEqualTypeOf<Meta | null>()
+        run: ({ meta }) => {
+          expectTypeOf(meta).toEqualTypeOf<Meta | null>()
           return null
         },
       },
@@ -266,9 +266,9 @@ export function AppMetadataEvents() {
         {
           run: (context) => {
             if (context.event === 'submit') {
-              expectTypeOf(context.submitMeta).toEqualTypeOf<Meta | null>()
+              expectTypeOf(context.meta).toEqualTypeOf<Meta | null>()
             } else {
-              expectTypeOf(context.submitMeta).toBeUndefined()
+              expectTypeOf(context.meta).toBeUndefined()
             }
             return null
           },
@@ -283,11 +283,11 @@ export function AppMetadataEvents() {
 export function RejectIncompatibleMetadataContexts() {
   const form = useForm({
     defaultValues: { title: '' },
-    submitMeta: 'save' as const,
+    onSubmitMeta: 'save' as const,
     validators: [
       {
         // @ts-expect-error Validators cannot change the inferred metadata type.
-        run: ({ submitMeta }: { submitMeta?: number }) => void submitMeta,
+        run: ({ meta }: { meta?: number }) => void meta,
       },
     ],
   })

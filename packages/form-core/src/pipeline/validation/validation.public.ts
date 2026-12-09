@@ -328,7 +328,7 @@ interface BaseValidationPredicateContext<
   formApi: FormApi<TFormData, any, TSubmitMeta>
   /** The current value in this validator's scope when the callback is evaluated. */
   value: TValue
-  submitMeta?: TSubmitMeta
+  meta?: TSubmitMeta
 }
 
 /**

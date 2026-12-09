@@ -43,7 +43,7 @@ export function createListenerPredicateContext(
     triggerFieldApi: (isFormContext(context)
       ? context.triggerFieldApi
       : context.fieldApi) as never,
-    submitMeta: context.event === 'submit' ? context.submitMeta : undefined,
+    meta: context.event === 'submit' ? context.submitMeta : undefined,
     formApi: context.formApi,
     value: getContextValue(context),
   }
@@ -55,7 +55,7 @@ export function createFormListenerContext(
 ) {
   return {
     event: input.event,
-    submitMeta: input.submitMeta,
+    meta: input.submitMeta,
     formApi: input.formApi,
     triggerFieldApi: input.triggerFieldApi,
     value: input.formApi.state.values,
@@ -71,7 +71,7 @@ export function createFieldListenerContext(
     value: input.fieldApi.value,
     fieldApi: input.fieldApi,
     event: input.event,
-    submitMeta: input.submitMeta,
+    meta: input.submitMeta,
     formApi: input.formApi,
     signal,
   }

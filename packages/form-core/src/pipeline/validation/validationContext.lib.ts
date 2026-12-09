@@ -67,7 +67,7 @@ export function createFormClientValidatorContext(
   const { value } = input
   return {
     event: input.event,
-    submitMeta: input.submitMeta,
+    meta: input.submitMeta,
     value,
     signal: input.signal,
     formApi: input.formApi,
@@ -115,7 +115,7 @@ export function createFieldValidatorContext(
 ) {
   return {
     event: input.event,
-    submitMeta: input.submitMeta,
+    meta: input.submitMeta,
     value: input.value,
     signal: input.signal,
     formApi: input.formApi,
@@ -133,7 +133,7 @@ export function createGroupValidatorContext(
   const { value } = input
   return {
     event: input.event,
-    submitMeta: input.submitMeta,
+    meta: input.submitMeta,
     value,
     signal: input.signal,
     formApi: input.formApi,

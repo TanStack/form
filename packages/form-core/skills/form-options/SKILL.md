@@ -79,7 +79,7 @@ Use the adapter's public package for imports when it already exports these helpe
 
 ## Type submission metadata
 
-Use `submitMeta` for information about the action being submitted, such as saving a draft or publishing. Keep editable data in `defaultValues`.
+Use `onSubmitMeta` for information about the action being submitted, such as saving a draft or publishing. Keep editable data in `defaultValues`.
 
 ```ts
 import { formOptions } from '@tanstack/form-core'
@@ -89,19 +89,19 @@ const defaultSubmitMeta: SubmitMeta = { intent: 'save' }
 
 export const articleOptions = formOptions({
   defaultValues: { title: '' },
-  submitMeta: defaultSubmitMeta,
-  onSubmit: ({ value, submitMeta }) => {
-    console.log(submitMeta.intent, value.title)
+  onSubmitMeta: defaultSubmitMeta,
+  onSubmit: ({ value, meta }) => {
+    console.log(meta.intent, value.title)
   },
-  onSubmitInvalid: ({ submitMeta, reason }) => {
-    console.error(submitMeta.intent, reason)
+  onSubmitInvalid: ({ meta, reason }) => {
+    console.error(meta.intent, reason)
   },
 })
 ```
 
 After creating the form with these options, call `form.handleSubmit({ intent: 'publish' })` to override metadata for one attempt. Use the adapter's form API, such as `controller.api` in Lit. Calling `form.handleSubmit()` or passing `undefined` uses the current form option's default. Other values, including `null`, `false`, and `0`, override the default when the declared metadata type accepts them. An override does not update the default.
 
-The `submitMeta` option determines the metadata type for callbacks and `handleSubmit`. Omitting it infers `undefined`; callbacks and later submission arguments cannot widen that type. Declare the intended union, as above, when more than one action is allowed. Both schema helpers and adapter options helpers preserve this type.
+The `onSubmitMeta` option determines the metadata type for callbacks and `handleSubmit`. Omitting it infers `undefined`; callbacks and later submission arguments cannot widen that type. Declare the intended union, as above, when more than one action is allowed. Both schema helpers and adapter options helpers preserve this type.
 
 Each attempt captures its metadata before listeners and validation start. Updating the default while async validation is pending affects later attempts. The captured metadata reaches that attempt's validators, submit listeners, `onSubmit`, and `onSubmitInvalid`. Other events receive `undefined`; read [validation](../validation/SKILL.md) for event narrowing and metadata-dependent checks.
 

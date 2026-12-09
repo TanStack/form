@@ -146,11 +146,11 @@ The last group's callback awaits `form.handleSubmit()`. Only the parent's `onSub
 
 ## Pass submission metadata between steps
 
-Configure the metadata type and default with the parent form's `submitMeta` option. Groups inherit that type and use the parent's current default when `group.handleSubmit()` omits metadata or receives `undefined`. A group cannot configure its own metadata default.
+Configure the metadata type and default with the parent form's `onSubmitMeta` option. Groups inherit that type and use the parent's current default when `group.handleSubmit()` omits metadata or receives `undefined`. A group cannot configure its own metadata default.
 
 Call `group.handleSubmit(metadata)` to override it for that attempt. Group validators, participating field validators and submit listeners, `onSubmit`, and `onSubmitInvalid` receive the captured metadata. This includes subfields rendered through either the form or group API. Group submission still excludes parent validators and parent submit listeners.
 
-A group override does not change the parent's default. To carry the action into final parent submission, forward it explicitly from the group's callback: `onSubmit={async ({ submitMeta }) => { await form.handleSubmit(submitMeta) }}`. Load `@tanstack/form-core#form-options` for typed defaults and `@tanstack/form-core#validation` for event narrowing and conditional checks.
+A group override does not change the parent's default. To carry the action into final parent submission, forward it explicitly from the group's callback: `onSubmit={async ({ meta }) => { await form.handleSubmit(meta) }}`. Load `@tanstack/form-core#form-options` for typed defaults and `@tanstack/form-core#validation` for event narrowing and conditional checks.
 
 ## Keep paths and lifecycle scoped
 

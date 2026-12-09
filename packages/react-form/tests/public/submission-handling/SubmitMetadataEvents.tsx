@@ -5,7 +5,7 @@ export type EventMetadata = { intent: 'save' | 'publish' }
 export type MetadataEventCallback = (
   source: string,
   event: string,
-  submitMeta: EventMetadata | undefined,
+  meta: EventMetadata | undefined,
 ) => void
 
 export function SubmitMetadataEvents({
@@ -15,18 +15,18 @@ export function SubmitMetadataEvents({
 }) {
   const form = useForm({
     defaultValues: { details: { relative: '', full: '' }, outside: '' },
-    submitMeta: { intent: 'save' } as EventMetadata,
+    onSubmitMeta: { intent: 'save' } as EventMetadata,
     validators: [
       {
-        run: ({ event, submitMeta }) => {
-          onEvent('form validator', event, submitMeta)
+        run: ({ event, meta }) => {
+          onEvent('form validator', event, meta)
           return null
         },
       },
       {
-        skipOnSubmit: ({ submitMeta }) => submitMeta?.intent === 'save',
-        run: ({ event, submitMeta }) => {
-          onEvent('publish form validator', event, submitMeta)
+        skipOnSubmit: ({ meta }) => meta?.intent === 'save',
+        run: ({ event, meta }) => {
+          onEvent('publish form validator', event, meta)
           return null
         },
       },
@@ -34,8 +34,8 @@ export function SubmitMetadataEvents({
     listeners: [
       {
         triggers: ['submit'],
-        run: ({ event, submitMeta }) => {
-          onEvent('form listener', event, submitMeta)
+        run: ({ event, meta }) => {
+          onEvent('form listener', event, meta)
           return null
         },
       },
@@ -48,15 +48,15 @@ export function SubmitMetadataEvents({
         name="details"
         validators={[
           {
-            run: ({ event, submitMeta }) => {
-              onEvent('group validator', event, submitMeta)
+            run: ({ event, meta }) => {
+              onEvent('group validator', event, meta)
               return null
             },
           },
           {
-            skipOnSubmit: ({ submitMeta }) => submitMeta?.intent === 'save',
-            run: ({ event, submitMeta }) => {
-              onEvent('publish group validator', event, submitMeta)
+            skipOnSubmit: ({ meta }) => meta?.intent === 'save',
+            run: ({ event, meta }) => {
+              onEvent('publish group validator', event, meta)
               return null
             },
           },
@@ -68,8 +68,8 @@ export function SubmitMetadataEvents({
               name="relative"
               validators={[
                 {
-                  run: ({ event, submitMeta }) => {
-                    onEvent('relative validator', event, submitMeta)
+                  run: ({ event, meta }) => {
+                    onEvent('relative validator', event, meta)
                     return null
                   },
                 },
@@ -77,8 +77,8 @@ export function SubmitMetadataEvents({
               listeners={[
                 {
                   triggers: ['submit'],
-                  run: ({ event, submitMeta }) => {
-                    onEvent('relative listener', event, submitMeta)
+                  run: ({ event, meta }) => {
+                    onEvent('relative listener', event, meta)
                     return null
                   },
                 },
@@ -86,13 +86,12 @@ export function SubmitMetadataEvents({
                   triggers: [
                     {
                       trigger: 'submit',
-                      when: ({ submitMeta }) =>
-                        submitMeta?.intent === 'publish',
+                      when: ({ meta }) => meta?.intent === 'publish',
                     },
                   ],
                   triggerDebounceMs: 60_000,
-                  run: ({ event, submitMeta }) => {
-                    onEvent('publish listener', event, submitMeta)
+                  run: ({ event, meta }) => {
+                    onEvent('publish listener', event, meta)
                     return null
                   },
                 },
@@ -104,8 +103,8 @@ export function SubmitMetadataEvents({
               name="details.full"
               validators={[
                 {
-                  run: ({ event, submitMeta }) => {
-                    onEvent('full validator', event, submitMeta)
+                  run: ({ event, meta }) => {
+                    onEvent('full validator', event, meta)
                     return null
                   },
                 },
@@ -113,8 +112,8 @@ export function SubmitMetadataEvents({
               listeners={[
                 {
                   triggers: ['submit'],
-                  run: ({ event, submitMeta }) => {
-                    onEvent('full listener', event, submitMeta)
+                  run: ({ event, meta }) => {
+                    onEvent('full listener', event, meta)
                     return null
                   },
                 },
@@ -137,8 +136,8 @@ export function SubmitMetadataEvents({
           {
             watchFields: ['details.relative'],
             triggers: ['submit'],
-            run: ({ event, submitMeta }) => {
-              onEvent('watching listener', event, submitMeta)
+            run: ({ event, meta }) => {
+              onEvent('watching listener', event, meta)
               return null
             },
           },

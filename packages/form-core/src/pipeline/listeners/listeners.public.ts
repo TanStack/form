@@ -46,7 +46,7 @@ export interface ListenerPredicateContext<
   triggerFieldApi?: UnknownFieldApi<TFormData, any, TSubmitMeta>
   /** The value in the listener's scope when the event occurred. */
   value: TValue
-  submitMeta?: TSubmitMeta
+  meta?: TSubmitMeta
 }
 
 /**

@@ -171,7 +171,7 @@ export interface FormResetOptions {
  * with `[]`. Callbacks that already started are still awaited, but their results
  * cannot update form state after cancellation.
  *
- * @param submitMeta - Metadata for this attempt. Omission or `undefined` uses
+ * @param meta - Metadata for this attempt. Omission or `undefined` uses
  * the current form option's default.
  * @returns A promise resolving to a flat array of issues and error maps from
  * field and form validation, plus validation errors returned by `onSubmit`.
@@ -179,7 +179,7 @@ export interface FormResetOptions {
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
 export type HandleSubmitFn<in out TFormData, TSubmitMeta = undefined> = (
-  submitMeta?: TSubmitMeta,
+  meta?: TSubmitMeta,
 ) => Promise<Array<FormattedValidationError<TFormData>>>
 
 /**

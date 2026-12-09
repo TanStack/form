@@ -1,9 +1,9 @@
 export interface SubmitEventContext<TSubmitMeta> {
   event: 'submit'
-  submitMeta: TSubmitMeta
+  meta: TSubmitMeta
 }
 
 export interface NonSubmitEventContext<TEvent extends string> {
   event: TEvent
-  submitMeta?: undefined
+  meta?: undefined
 }

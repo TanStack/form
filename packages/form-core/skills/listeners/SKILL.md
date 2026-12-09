@@ -133,17 +133,17 @@ Listener arrays determine evaluation order. Debounced callbacks and asynchronous
 import { formOptions } from '@tanstack/form-core'
 
 type SubmitMeta = { intent: 'save' | 'publish' }
-const submitMeta: SubmitMeta = { intent: 'save' }
+const onSubmitMeta: SubmitMeta = { intent: 'save' }
 
 export const articleOptions = formOptions({
   defaultValues: { title: '' },
-  submitMeta,
+  onSubmitMeta,
   listeners: [
     {
       triggers: ['change', 'submit'],
       run: (context) => {
         if (context.event === 'submit') {
-          console.log('Submission attempted', context.submitMeta.intent)
+          console.log('Submission attempted', context.meta.intent)
         }
       },
     },
@@ -151,7 +151,7 @@ export const articleOptions = formOptions({
 })
 ```
 
-Narrow `context.event` to `'submit'` before reading that attempt's typed metadata. Submit-trigger predicates receive optional metadata, so use optional access such as `submitMeta?.intent === 'publish'` in `when`. Change, blur, and lifecycle events receive `undefined`, including changes caused by a submit listener. Read [form options](../form-options/SKILL.md) for metadata defaults, inference, and per-attempt overrides.
+Narrow `context.event` to `'submit'` before reading that attempt's typed metadata. Submit-trigger predicates receive optional metadata, so use optional access such as `meta?.intent === 'publish'` in `when`. Change, blur, and lifecycle events receive `undefined`, including changes caused by a submit listener. Read [form options](../form-options/SKILL.md) for metadata defaults, inference, and per-attempt overrides.
 
 ## Check the behavior
 

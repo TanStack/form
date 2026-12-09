@@ -116,7 +116,7 @@ export interface FormOptions<
    */
   defaultValues: TFormData
   /** Default metadata used when a submission does not supply an override. */
-  submitMeta?: TSubmitMeta
+  onSubmitMeta?: TSubmitMeta
   /**
    * Identifies this form through `formApi.formId`.
    *

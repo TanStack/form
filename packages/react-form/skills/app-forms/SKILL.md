@@ -172,7 +172,7 @@ Configure shared behavior once in `createFormHook({ defaultOptions })`. Each opt
 
 Omitted local properties inherit defaults. A defined local `errorVisibility` replaces the shared policy; explicit `undefined` inherits it. Configure error boundaries and validators locally. Shared callbacks cannot assume a particular value shape; keep logic that needs inferred form or field values in local callbacks. Keep validator and listener array lengths constant.
 
-Shared listeners and invalid-submit callbacks receive `submitMeta` as `unknown`, because the hook serves forms with different metadata types. Narrow it before reading application properties, or keep action-specific logic in local callbacks. Configure a typed `submitMeta` default through `appFormOptions` or `useAppForm`; it is not a supported `defaultOptions` property. Load `@tanstack/form-core#form-options` for metadata inference and overrides.
+Shared listeners and invalid-submit callbacks receive `meta` as `unknown`, because the hook serves forms with different metadata types. Narrow it before reading application properties, or keep action-specific logic in local callbacks. Configure a typed `onSubmitMeta` default through `appFormOptions` or `useAppForm`; it is not a supported `defaultOptions` property. Load `@tanstack/form-core#form-options` for metadata inference and overrides.
 
 Listeners and invalid-submit callbacks accept bare defaults or `{ value, behaviour }` wrappers. Bare defaults use `replaceDefault`; wrappers require an explicit `behaviour`:
 

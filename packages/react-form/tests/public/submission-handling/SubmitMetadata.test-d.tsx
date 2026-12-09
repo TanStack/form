@@ -18,15 +18,15 @@ expectTypeOf<ReactForm<typeof omittedOptions>['handleSubmit']>()
 export function InferredSubmitMetadata() {
   const form = useForm({
     defaultValues: { title: '', details: { name: '' } },
-    submitMeta: { intent: 'save' } as Meta,
-    onSubmit: ({ submitMeta, formApi }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+    onSubmitMeta: { intent: 'save' } as Meta,
+    onSubmit: ({ meta, formApi }) => {
+      expectTypeOf(meta).toEqualTypeOf<Meta>()
       expectTypeOf(formApi.handleSubmit)
         .parameter(0)
         .toEqualTypeOf<Meta | undefined>()
     },
-    onSubmitInvalid: ({ submitMeta, formApi }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+    onSubmitInvalid: ({ meta, formApi }) => {
+      expectTypeOf(meta).toEqualTypeOf<Meta>()
       expectTypeOf(formApi.handleSubmit)
         .parameter(0)
         .toEqualTypeOf<Meta | undefined>()
@@ -52,8 +52,8 @@ export function InferredSubmitMetadata() {
       </form.Field>
       <form.FormGroup
         name="details"
-        onSubmit={({ submitMeta, formApi, groupApi }) => {
-          expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+        onSubmit={({ meta, formApi, groupApi }) => {
+          expectTypeOf(meta).toEqualTypeOf<Meta>()
           expectTypeOf(formApi.handleSubmit)
             .parameter(0)
             .toEqualTypeOf<Meta | undefined>()
@@ -61,8 +61,8 @@ export function InferredSubmitMetadata() {
             .parameter(0)
             .toEqualTypeOf<Meta | undefined>()
         }}
-        onSubmitInvalid={({ submitMeta, groupApi }) => {
-          expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+        onSubmitInvalid={({ meta, groupApi }) => {
+          expectTypeOf(meta).toEqualTypeOf<Meta>()
           expectTypeOf(groupApi.handleSubmit)
             .parameter(0)
             .toEqualTypeOf<Meta | undefined>()
@@ -86,7 +86,7 @@ export function InferredSubmitMetadata() {
         }}
       </form.FormGroup>
       {/* @ts-expect-error Groups cannot configure a metadata default. */}
-      <form.FormGroup name="details" submitMeta={{ intent: 'save' }}>
+      <form.FormGroup name="details" onSubmitMeta={{ intent: 'save' }}>
         {() => null}
       </form.FormGroup>
     </>
@@ -96,32 +96,32 @@ export function InferredSubmitMetadata() {
 export function OmittedAndNullableSubmitMetadata() {
   const omitted = useForm({
     defaultValues: { title: '' },
-    onSubmit: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toBeUndefined()
+    onSubmit: ({ meta }) => {
+      expectTypeOf(meta).toBeUndefined()
     },
-    onSubmitInvalid: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toBeUndefined()
+    onSubmitInvalid: ({ meta }) => {
+      expectTypeOf(meta).toBeUndefined()
     },
   })
   omitted.handleSubmit()
   omitted.handleSubmit(undefined)
-  // @ts-expect-error Omitting submitMeta infers undefined.
+  // @ts-expect-error Omitting onSubmitMeta infers undefined.
   omitted.handleSubmit({ intent: 'save' })
 
   const nullable = useForm({
     defaultValues: { title: '' },
-    submitMeta: null as Meta | null,
-    onSubmit: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta | null>()
+    onSubmitMeta: null as Meta | null,
+    onSubmit: ({ meta }) => {
+      expectTypeOf(meta).toEqualTypeOf<Meta | null>()
     },
     listeners: [
       {
         triggers: ['submit'],
         run: (context) => {
           if (context.event === 'submit') {
-            expectTypeOf(context.submitMeta).toEqualTypeOf<Meta | null>()
+            expectTypeOf(context.meta).toEqualTypeOf<Meta | null>()
           } else {
-            expectTypeOf(context.submitMeta).toBeUndefined()
+            expectTypeOf(context.meta).toBeUndefined()
           }
         },
       },
@@ -132,9 +132,9 @@ export function OmittedAndNullableSubmitMetadata() {
 
   const inferred = useForm({
     defaultValues: { title: '' },
-    submitMeta: { retries: 0 },
-    onSubmit: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<{ retries: number }>()
+    onSubmitMeta: { retries: 0 },
+    onSubmit: ({ meta }) => {
+      expectTypeOf(meta).toEqualTypeOf<{ retries: number }>()
     },
   })
   inferred.handleSubmit({ retries: 2 })
@@ -143,7 +143,7 @@ export function OmittedAndNullableSubmitMetadata() {
 
   const literal = useForm({
     defaultValues: { title: '' },
-    submitMeta: 'save' as const,
+    onSubmitMeta: 'save' as const,
   })
   // @ts-expect-error A literal stays narrow unless the consumer widens it.
   literal.handleSubmit('publish')
@@ -153,22 +153,22 @@ export function OmittedAndNullableSubmitMetadata() {
 const schema = z.object({ title: z.string() })
 const strictOptions = formOptions.strictSchema(schema, {
   defaultValues: { title: '' },
-  submitMeta: { intent: 'save' } as Meta,
-  onSubmit: ({ submitMeta, value }) => {
-    expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+  onSubmitMeta: { intent: 'save' } as Meta,
+  onSubmit: ({ meta, value }) => {
+    expectTypeOf(meta).toEqualTypeOf<Meta>()
     expectTypeOf(value).toEqualTypeOf<{ title: string }>()
   },
 })
 const looseOptions = formOptions.looseSchema(schema, {
   defaultValues: { title: null },
-  submitMeta: { intent: 'save' } as Meta,
-  onSubmitInvalid: ({ submitMeta }) => {
-    expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+  onSubmitMeta: { intent: 'save' } as Meta,
+  onSubmitInvalid: ({ meta }) => {
+    expectTypeOf(meta).toEqualTypeOf<Meta>()
   },
 })
 const sharedOptions = formOptions({
   defaultValues: { title: '' },
-  submitMeta: { intent: 'save' } as Meta,
+  onSubmitMeta: { intent: 'save' } as Meta,
 })
 
 const { useAppForm, appFormOptions } = createFormHook({
@@ -176,13 +176,13 @@ const { useAppForm, appFormOptions } = createFormHook({
   formComponents: {},
   defaultOptions: {
     forms: {
-      onSubmitInvalid: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toBeUnknown()
+      onSubmitInvalid: ({ meta }) => {
+        expectTypeOf(meta).toBeUnknown()
       },
     },
     formGroups: {
-      onSubmitInvalid: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toBeUnknown()
+      onSubmitInvalid: ({ meta }) => {
+        expectTypeOf(meta).toBeUnknown()
       },
     },
   },
@@ -224,22 +224,18 @@ export function ReusableSubmitMetadata() {
 export function CallbackCannotWidenSubmitMetadata() {
   const form = useForm({
     defaultValues: { title: '' },
-    submitMeta: 'save' as const,
-    onSubmit: ({
-      submitMeta,
-    }: {
-      submitMeta: 'save' | 'publish' | undefined
-    }) => {
-      void submitMeta
+    onSubmitMeta: 'save' as const,
+    onSubmit: ({ meta }: { meta: 'save' | 'publish' | undefined }) => {
+      void meta
     },
   })
   // @ts-expect-error A callback's wider parameter cannot widen inferred metadata.
   form.handleSubmit('publish')
   useForm({
     defaultValues: { title: '' },
-    submitMeta: 'save' as const,
+    onSubmitMeta: 'save' as const,
     // @ts-expect-error A callback cannot independently choose the metadata type.
-    onSubmit: ({ submitMeta }: { submitMeta: number }) => void submitMeta,
+    onSubmit: ({ meta }: { meta: number }) => void meta,
   })
   return null
 }

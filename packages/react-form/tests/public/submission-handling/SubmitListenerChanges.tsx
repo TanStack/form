@@ -12,12 +12,12 @@ export function SubmitListenerChanges({
 }) {
   const form = useForm({
     defaultValues: { title: '' },
-    submitMeta: { intent: 'save' } as EventMetadata,
+    onSubmitMeta: { intent: 'save' } as EventMetadata,
     validators: [
       {
         triggers: ['change', 'blur'],
-        run: ({ event, submitMeta }) => {
-          onEvent('form validator', event, submitMeta)
+        run: ({ event, meta }) => {
+          onEvent('form validator', event, meta)
           return null
         },
       },
@@ -25,8 +25,8 @@ export function SubmitListenerChanges({
     listeners: [
       {
         triggers: ['change', 'blur', 'submit', 'mount', 'reset'],
-        run: ({ event, submitMeta }) => {
-          onEvent('form listener', event, submitMeta)
+        run: ({ event, meta }) => {
+          onEvent('form listener', event, meta)
           return null
         },
       },
@@ -39,8 +39,8 @@ export function SubmitListenerChanges({
         validators={[
           {
             triggers: ['mount', 'change', 'blur'],
-            run: ({ event, submitMeta }) => {
-              onEvent('field validator', event, submitMeta)
+            run: ({ event, meta }) => {
+              onEvent('field validator', event, meta)
               return null
             },
           },
@@ -48,8 +48,8 @@ export function SubmitListenerChanges({
         listeners={[
           {
             triggers: ['change', 'blur', 'submit', 'mount', 'reset', 'unmount'],
-            run: ({ event, submitMeta, fieldApi }) => {
-              onEvent('field listener', event, submitMeta)
+            run: ({ event, meta, fieldApi }) => {
+              onEvent('field listener', event, meta)
               if (event === 'submit') {
                 fieldApi.handleChange('Changed during submit')
                 fieldApi.handleBlur()

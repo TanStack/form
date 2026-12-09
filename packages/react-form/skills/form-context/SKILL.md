@@ -80,7 +80,7 @@ export function ProfileEditor() {
 
 The provider's `form` prop and the returned hook use `ReactForm<typeof options>`. Keep options in a typed declaration so descendants retain field paths and value types. For registered components, derive the context from the application's `appFormOptions` rather than erasing those types.
 
-Include `submitMeta` in those shared options when descendants need typed submission actions. The provider and hook retain the shared form's `handleSubmit` metadata type. Follow the [shared options contract](../splitting-forms/SKILL.md#preserve-the-shared-options-contract) when defining that type.
+Include `onSubmitMeta` in those shared options when descendants need typed submission actions. The provider and hook retain the shared form's `handleSubmit` metadata type. Follow the [shared options contract](../splitting-forms/SKILL.md#preserve-the-shared-options-contract) when defining that type.
 
 When descendants read custom error properties, follow the [shared options contract](../splitting-forms/SKILL.md#preserve-the-shared-options-contract). A handler supplied later can add basic `ValidationIssue` errors to the shared form type.
 

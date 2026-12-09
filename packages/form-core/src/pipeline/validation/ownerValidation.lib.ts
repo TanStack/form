@@ -105,7 +105,7 @@ export function startFieldValidation(
     submission: options.submission,
     createPredicateContext: () => ({
       scope: 'field',
-      submitMeta,
+      meta: submitMeta,
       fieldApi: field,
       formApi: field.form,
       value: snapshot ? snapshot.value : field.value,
@@ -235,7 +235,7 @@ export function startFormValidation(
     submission: options.submission,
     createPredicateContext: () => ({
       scope: 'form',
-      submitMeta,
+      meta: submitMeta,
       formApi: form,
       fieldApi: options.fieldApiOverride ?? undefined,
       value: options.submission
@@ -314,7 +314,7 @@ export function startGroupValidation(
     submission: options.submission,
     createPredicateContext: () => ({
       scope: 'group',
-      submitMeta,
+      meta: submitMeta,
       formApi: group.form,
       fieldApi: options.triggerFieldApi,
       groupApi: group,

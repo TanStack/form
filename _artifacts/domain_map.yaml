@@ -37,7 +37,7 @@ skills:
       - looseSchema
       - defaultValues
       - option reuse
-      - submitMeta defaults and per-attempt overrides
+      - onSubmitMeta defaults and per-attempt overrides
     tasks:
       - Choose an options helper and preserve inferred values and callbacks when reusing options across forms.
       - Type complete or incomplete defaults from a schema's input type.
@@ -62,7 +62,7 @@ skills:
         priority: HIGH
         status: active
       - mistake: Infer submission metadata from a callback or later handleSubmit argument
-        mechanism: The submitMeta option determines the metadata type; omitting it infers undefined, and a literal default can remain narrow.
+        mechanism: The onSubmitMeta option determines the metadata type; omitting it infers undefined, and a literal default can remain narrow.
         correct_pattern: Declare the intended metadata type on the default and pass a compatible override to handleSubmit for each action.
         source: packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
         priority: HIGH
@@ -399,7 +399,7 @@ skills:
       - ReactFormField
       - typed form props
       - shared form instance
-      - shared submitMeta inference
+      - shared onSubmitMeta inference
       - appFormOptions
       - shared error types
     type: framework
@@ -422,9 +422,9 @@ skills:
         source: packages/react-form/src/types.public.ts
         priority: HIGH
         status: active
-      - mistake: Add submitMeta only where the parent form is created
-        mechanism: ReactForm derived from shared options without submitMeta retains an undefined metadata type.
-        correct_pattern: Include submitMeta with defaultValues and validators when those options define the shared form contract.
+      - mistake: Add onSubmitMeta only where the parent form is created
+        mechanism: ReactForm derived from shared options without onSubmitMeta retains an undefined metadata type.
+        correct_pattern: Include onSubmitMeta with defaultValues and validators when those options define the shared form contract.
         source: packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
         priority: HIGH
         status: active
@@ -447,7 +447,7 @@ skills:
       - asynchronous work, promises, and AbortSignal
       - explicit field unmount triggers and application-owned form exit policy
       - automatic event boundaries at form groups
-      - submitMeta and event narrowing
+      - onSubmitMeta and event narrowing
     failure_modes:
       - mistake: Use validation or rendering subscriptions for dependent value updates
         mechanism: Validators must not change values, and rendered state subscriptions serve a different task from event-driven side effects.

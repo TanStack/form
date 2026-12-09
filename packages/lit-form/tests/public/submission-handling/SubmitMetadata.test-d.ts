@@ -6,15 +6,15 @@ import type { LitForm } from '../../../src/index.js'
 type Meta = 'save' | 'publish'
 const options = formOptions({
   defaultValues: { details: { name: '' } },
-  submitMeta: 'save' as Meta,
+  onSubmitMeta: 'save' as Meta,
   validators: [
     {
       triggers: ['change'],
       run: (context) => {
         if (context.event === 'submit') {
-          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+          expectTypeOf(context.meta).toEqualTypeOf<Meta>()
         } else {
-          expectTypeOf(context.submitMeta).toBeUndefined()
+          expectTypeOf(context.meta).toBeUndefined()
         }
         return null
       },
@@ -25,9 +25,9 @@ const options = formOptions({
       triggers: ['submit', 'change'],
       run: (context) => {
         if (context.event === 'submit') {
-          expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+          expectTypeOf(context.meta).toEqualTypeOf<Meta>()
         } else {
-          expectTypeOf(context.submitMeta).toBeUndefined()
+          expectTypeOf(context.meta).toBeUndefined()
         }
       },
     },
@@ -37,8 +37,8 @@ const options = formOptions({
 export class SubmitMetadata extends LitElement {
   form = new TanStackFormController(this, {
     ...options,
-    onSubmit: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+    onSubmit: ({ meta }) => {
+      expectTypeOf(meta).toEqualTypeOf<Meta>()
     },
   })
 
@@ -52,11 +52,11 @@ export class SubmitMetadata extends LitElement {
     form.api.handleSubmit('delete')
     this.form.update({
       ...options,
-      onSubmit: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+      onSubmit: ({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf<Meta>()
       },
-      onSubmitInvalid: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+      onSubmitInvalid: ({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf<Meta>()
       },
     })
     this.form.formGroup(
@@ -64,17 +64,17 @@ export class SubmitMetadata extends LitElement {
         name: 'details',
         validators: [
           {
-            run: ({ submitMeta }) => {
-              expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+            run: ({ meta }) => {
+              expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
               return null
             },
           },
         ],
-        onSubmit: ({ submitMeta }) => {
-          expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+        onSubmit: ({ meta }) => {
+          expectTypeOf(meta).toEqualTypeOf<Meta>()
         },
-        onSubmitInvalid: ({ submitMeta }) => {
-          expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+        onSubmitInvalid: ({ meta }) => {
+          expectTypeOf(meta).toEqualTypeOf<Meta>()
         },
       },
       (group) => {
@@ -86,8 +86,8 @@ export class SubmitMetadata extends LitElement {
             name: 'name',
             validators: [
               {
-                run: ({ submitMeta }) => {
-                  expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                run: ({ meta }) => {
+                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
                   return null
                 },
               },
@@ -95,8 +95,8 @@ export class SubmitMetadata extends LitElement {
             listeners: [
               {
                 triggers: ['submit'],
-                run: ({ submitMeta }) => {
-                  expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+                run: ({ meta }) => {
+                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
                 },
               },
             ],

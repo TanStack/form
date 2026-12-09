@@ -9,15 +9,15 @@ export function MetadataAfterCallbacks() {
     validators: [
       {
         triggers: ['change'],
-        skipOnSubmit: ({ submitMeta }) => {
-          expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+        skipOnSubmit: ({ meta }) => {
+          expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
           return false
         },
         run: (context) => {
           if (context.event === 'submit') {
-            expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+            expectTypeOf(context.meta).toEqualTypeOf<Meta>()
           } else {
-            expectTypeOf(context.submitMeta).toBeUndefined()
+            expectTypeOf(context.meta).toBeUndefined()
           }
           return null
         },
@@ -28,20 +28,20 @@ export function MetadataAfterCallbacks() {
         triggers: ['submit'],
         run: (context) => {
           if (context.event === 'submit') {
-            expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+            expectTypeOf(context.meta).toEqualTypeOf<Meta>()
           } else {
-            expectTypeOf(context.submitMeta).toBeUndefined()
+            expectTypeOf(context.meta).toBeUndefined()
           }
         },
       },
     ],
-    onSubmit: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+    onSubmit: ({ meta }) => {
+      expectTypeOf(meta).toEqualTypeOf<Meta>()
     },
-    onSubmitInvalid: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+    onSubmitInvalid: ({ meta }) => {
+      expectTypeOf(meta).toEqualTypeOf<Meta>()
     },
-    submitMeta: { intent: 'save' } as Meta,
+    onSubmitMeta: { intent: 'save' } as Meta,
   })
   expectTypeOf(form.handleSubmit).parameter(0).toEqualTypeOf<Meta | undefined>()
   // @ts-expect-error Earlier callbacks do not widen the inferred metadata.
@@ -53,8 +53,8 @@ const options = formOptions({
   defaultValues: { title: '' },
   validators: [
     {
-      run: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+      run: ({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf<Meta>()
         return null
       },
     },
@@ -62,12 +62,12 @@ const options = formOptions({
   listeners: [
     {
       triggers: ['submit'],
-      run: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf<Meta | undefined>()
+      run: ({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
       },
     },
   ],
-  submitMeta: { intent: 'save' } as Meta,
+  onSubmitMeta: { intent: 'save' } as Meta,
 })
 
 export function SharedMetadataAfterCallbacks() {

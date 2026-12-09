@@ -12,15 +12,15 @@
   })
   const options = appFormOptions({
     defaultValues: { details: { name: '' } },
-    submitMeta: 'save' as Meta,
+    onSubmitMeta: 'save' as Meta,
     validators: [
       {
         triggers: ['change'],
         run: (context) => {
           if (context.event === 'submit') {
-            expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+            expectTypeOf(context.meta).toEqualTypeOf<Meta>()
           } else {
-            expectTypeOf(context.submitMeta).toBeUndefined()
+            expectTypeOf(context.meta).toBeUndefined()
           }
           return null
         },
@@ -31,9 +31,9 @@
         triggers: ['submit', 'change'],
         run: (context) => {
           if (context.event === 'submit') {
-            expectTypeOf(context.submitMeta).toEqualTypeOf<Meta>()
+            expectTypeOf(context.meta).toEqualTypeOf<Meta>()
           } else {
-            expectTypeOf(context.submitMeta).toBeUndefined()
+            expectTypeOf(context.meta).toBeUndefined()
           }
         },
       },
@@ -41,11 +41,11 @@
   })
   const form = createForm(() => ({
     ...options,
-    onSubmit: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+    onSubmit: ({ meta }) => {
+      expectTypeOf(meta).toEqualTypeOf<Meta>()
     },
-    onSubmitInvalid: ({ submitMeta }) => {
-      expectTypeOf(submitMeta).toEqualTypeOf<Meta>()
+    onSubmitInvalid: ({ meta }) => {
+      expectTypeOf(meta).toEqualTypeOf<Meta>()
     },
   }))
   const app = useAppForm(() => options)
@@ -61,17 +61,17 @@
   name="details"
   validators={[
     {
-      run: ({ submitMeta }) => {
-        expectTypeOf(submitMeta).toEqualTypeOf(expectedMeta)
+      run: ({ meta }) => {
+        expectTypeOf(meta).toEqualTypeOf(expectedMeta)
         return null
       },
     },
   ]}
-  onSubmit={({ submitMeta }) => {
-    expectTypeOf(submitMeta).toEqualTypeOf(expectedSubmitMeta)
+  onSubmit={({ meta }) => {
+    expectTypeOf(meta).toEqualTypeOf(expectedSubmitMeta)
   }}
-  onSubmitInvalid={({ submitMeta }) => {
-    expectTypeOf(submitMeta).toEqualTypeOf(expectedSubmitMeta)
+  onSubmitInvalid={({ meta }) => {
+    expectTypeOf(meta).toEqualTypeOf(expectedSubmitMeta)
   }}
 >
   {#snippet children(group)}
@@ -80,8 +80,8 @@
       name="name"
       validators={[
         {
-          run: ({ submitMeta }) => {
-            expectTypeOf(submitMeta).toEqualTypeOf(expectedMeta)
+          run: ({ meta }) => {
+            expectTypeOf(meta).toEqualTypeOf(expectedMeta)
             return null
           },
         },
@@ -89,8 +89,8 @@
       listeners={[
         {
           triggers: ['submit'],
-          run: ({ submitMeta }) => {
-            expectTypeOf(submitMeta).toEqualTypeOf(expectedMeta)
+          run: ({ meta }) => {
+            expectTypeOf(meta).toEqualTypeOf(expectedMeta)
           },
         },
       ]}

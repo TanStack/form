@@ -32,19 +32,19 @@ export function SubmitMetadataForm({
   const [result, setResult] = useState('Pending')
   const form = useForm({
     defaultValues: { details: { name: 'Name' }, other: { name: 'Other' } },
-    ...(defaultMeta === undefined ? {} : { submitMeta: defaultMeta }),
+    ...(defaultMeta === undefined ? {} : { onSubmitMeta: defaultMeta }),
     validators: [
       { triggers: [], run: () => validate() },
       {
         bailIfInvalid: true,
-        run: ({ submitMeta }) => {
-          onValidated?.('form', submitMeta)
+        run: ({ meta }) => {
+          onValidated?.('form', meta)
           return null
         },
       },
     ],
-    onSubmit: async ({ submitMeta, createValidationError }) => {
-      const error = await submit('form', submitMeta)
+    onSubmit: async ({ meta, createValidationError }) => {
+      const error = await submit('form', meta)
       return error ? createValidationError(error) : undefined
     },
     onSubmitInvalid: (context) => onInvalid('form', context),
@@ -91,14 +91,14 @@ export function SubmitMetadataForm({
           { triggers: [], run: () => validate() },
           {
             bailIfInvalid: true,
-            run: ({ submitMeta }) => {
-              onValidated?.('group', submitMeta)
+            run: ({ meta }) => {
+              onValidated?.('group', meta)
               return null
             },
           },
         ]}
-        onSubmit={async ({ submitMeta, createValidationError }) => {
-          const error = await submit('group', submitMeta)
+        onSubmit={async ({ meta, createValidationError }) => {
+          const error = await submit('group', meta)
           return error ? createValidationError(error) : undefined
         }}
         onSubmitInvalid={(context) => onInvalid('group', context)}
@@ -111,8 +111,8 @@ export function SubmitMetadataForm({
                 { run: () => validateField() },
                 {
                   bailIfInvalid: true,
-                  run: ({ submitMeta }) => {
-                    onFieldValidated?.(submitMeta)
+                  run: ({ meta }) => {
+                    onFieldValidated?.(meta)
                     return null
                   },
                 },
@@ -156,14 +156,14 @@ export function SubmitMetadataForm({
         name="other"
         validators={[
           {
-            run: ({ submitMeta }) => {
-              onValidated?.('other group', submitMeta)
+            run: ({ meta }) => {
+              onValidated?.('other group', meta)
               return null
             },
           },
         ]}
-        onSubmit={async ({ submitMeta, createValidationError }) => {
-          const error = await submit('other group', submitMeta)
+        onSubmit={async ({ meta, createValidationError }) => {
+          const error = await submit('other group', meta)
           return error ? createValidationError(error) : undefined
         }}
         onSubmitInvalid={(context) => onInvalid('other group', context)}
