@@ -127,11 +127,11 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7d574e69224ba7ce0d94ea57cb632318dd3e502a062e322d4b5d2672c211e401",
+      "fingerprint": "5952109cd1d9c11a29e721417a03ca0dfa8a0111bf973b8428452ad170d4b53a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "da41b1384f498eb61f2fb86a218e1be54883b0c15bc1f904978fa0766e9a680b",
         "_artifacts/skill_spec.md": "37c6e8fa9c844b2b6741513bd7b340deb723befb79c4ea4e3c5fba4c755c72d2",
-        "_artifacts/skill_tree.yaml": "323434a5d50a5db41441d7e9927d9064f74c7b2e661138f43b6ed931578e0aa6",
+        "_artifacts/skill_tree.yaml": "5a8bd508e38fb23a123bab158c6a7a73c14280ff6409043e65639e26e9234e61",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
@@ -332,14 +332,14 @@
         "packages/vue-form/src/types.public.ts": "8281bab4197c5dc6497a543507b0cf4fe81b171232f360a0fc6167198053842a",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "f1ff016feeb1ff351a3765eb6eb6b8a3cb8a7d06e3b3d8399cd47b77eba7b710"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
+      "head": "58ee05468747b17fe13e627cc81bc16ac79ca46a",
       "outcome": "updated",
-      "reason": "Registered the framework-agnostic form-core listeners skill, its form-effects domain, source evidence, developer tasks, failure modes, handoffs, package ownership, and verification limits. Updated the remaining-work gap and preserved prior metadata review content and unrelated adapter gaps.",
+      "reason": "Added the user-requested knip.json exclusion to review.ignore in _artifacts/skill_tree.yaml. Knip's repository analysis configuration does not change the published Form usage guidance or the task coverage in domain_map.yaml and skill_spec.md.",
       "evidence": [
-        "The skill tree is synchronized and package files include skills/listeners.",
-        "Intent validates all 12 published skills; the core build, publint, exact core example compilation, and React package type check pass.",
-        "All 50 focused React browser checks pass; temporary fixtures are preserved outside the working tree at /tmp/tanstack-listeners-evaluation-4euwbU/.",
-        "The final packed skill matches the guidance and Intent lists and loads it in an isolated consumer; fresh agent discovery and non-React adapter runtime execution remain unmeasured."
+        "Before the exclusion, intent:status and intent:review against local form-type-rework at 657360f95390fd2d3c9d9bf741ac6fb24622d04e reported source:knip.json as the sole pending item.",
+        "After the exclusion, both reports omit source:knip.json and report only planning:_artifacts, with _artifacts/skill_tree.yaml as its sole changed file. Status reports no authoring problems or stale generated files.",
+        "Inspected review.ignore handling in the installed Intent CLI and the planning inventory. Only the knip.json exclusion was added; published skills, mappings, task coverage, and the other two planning documents remain unchanged.",
+        "pnpm exec prettier --check _artifacts/skill_tree.yaml and git diff --check passed. Library code and examples were unchanged by this task, so runtime and type suites were not run."
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -574,18 +574,6 @@
         "pnpm --dir packages/react-form test:lib tests/public/submission-handling/submit-metadata.spec.tsx tests/public/submission-handling/submit-metadata-events.spec.tsx --coverage.enabled=false --no-passWithNoTests: 30 passed across normal and Strict Mode.",
         "pnpm exec tsc -p /tmp/submit-meta-intent-examples/tsconfig.json --pretty false: passed for the two exact new snippets and shared props, typed context, and group-to-parent forwarding under repository compiler defaults.",
         "pnpm exec intent validate: all 11 skill files passed; maintainer sync completed and the synchronized tree diff was inspected."
-      ]
-    },
-    "source:knip.json": {
-      "fingerprint": "cdc811f4ba5084f88682d39a2e371d83bfaacef65ca40c9ad7d1ef6e24345a96",
-      "snapshot": {
-        "knip.json": "0d31648cb241ba8ef2b7f06e8f549f12be26362fdf129bee6dc48d1176c40e1c"
-      },
-      "head": "72023c9b4496fc30536bbc69fbd9dc94ed6b57ec",
-      "outcome": "no-change",
-      "reason": "Trivial changes",
-      "evidence": [
-        "Changed: knip.json at 72023c9b4496fc30536bbc69fbd9dc94ed6b57ec"
       ]
     },
     "source:packages/react-form/skills/choosing-form-options-modes/SKILL.md": {

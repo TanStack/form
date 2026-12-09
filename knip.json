@@ -5,8 +5,11 @@
       "entry": ["kiira.config.ts"],
       "ignoreDependencies": ["kiira"]
     },
+    "packages/svelte-form": {
+      "entry": ["tests/**/*.test-d.svelte"]
+    },
     "packages/vue-form": {
-      "entry": ["tests/type-inference.vue"]
+      "entry": ["tests/type-inference.vue", "tests/**/*.test-d.vue"]
     },
     "examples/react/expo": {
       "ignoreDependencies": ["@tanstack/react-store", "use-sync-external-store"]
