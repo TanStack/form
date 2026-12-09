@@ -12,18 +12,21 @@ export type CreateForm = <
   const TValidatorConfig extends unknown[],
   TValidators,
   TSubmitReturn,
+  TSubmitMeta = undefined,
 >(
   options: () => FormOptions<
     TFormData,
     TValidatorConfig,
     TValidators,
     TSubmitReturn,
-    unknown
+    unknown,
+    TSubmitMeta
   >,
 ) => TanStackFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
-  DefaultSvelteFormComponentMap
+  DefaultSvelteFormComponentMap,
+  TSubmitMeta
 >
 
 function createFormImpl(options: () => AnyFormOptions) {

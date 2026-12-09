@@ -8,7 +8,12 @@ import type { AnySolidFormComponentMap } from './componentMap.public'
 import type { SolidAppFormApi } from './SolidAppFormApi.public'
 import type { SolidFormFieldProps } from '../Components.public'
 
-type AnySolidAppFormApi = SolidAppFormApi<any, any, AnySolidFormComponentMap>
+type AnySolidAppFormApi = SolidAppFormApi<
+  any,
+  any,
+  AnySolidFormComponentMap,
+  any
+>
 
 export function attachSolidAppFormComponents(
   form: AnyInternalFormApi,
@@ -30,7 +35,7 @@ export function attachSolidAppFormComponents(
   }
 
   resultForm.Field = function TanStackFormField(
-    props: SolidFormFieldProps<any, any, any, any, any, any, any, any>,
+    props: SolidFormFieldProps<any, any, any, any, any, any, any, any, any>,
   ) {
     const fieldOptions = mergeProps(props, { form })
     const fieldApi = createField(() => fieldOptions as never)
@@ -45,7 +50,7 @@ export function attachSolidAppFormComponents(
   } as never
 
   resultForm.ArrayField = function TanStackFormArrayField(
-    props: SolidFormFieldProps<any, any, any, any, any, any, any, any>,
+    props: SolidFormFieldProps<any, any, any, any, any, any, any, any, any>,
   ) {
     const fieldOptions = mergeProps(props, { form })
     const fieldApi = createArrayField(() => fieldOptions as never)

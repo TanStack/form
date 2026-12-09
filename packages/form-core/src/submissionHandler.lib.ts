@@ -46,7 +46,7 @@ import type {
 import type { Atom, ReadonlyAtom } from '@tanstack/store'
 
 type SubmissionContext<TValue> = Omit<
-  FormSubmitContext<TValue, Array<unknown>>,
+  FormSubmitContext<TValue, Array<unknown>, unknown>,
   'formApi'
 >
 
@@ -78,7 +78,7 @@ interface SubmissionHandlerAdapter<
   TValue,
   TInstance extends AnyValidatorInstance,
 > {
-  capture: () => SubmissionInput
+  capture: (submitMeta: unknown) => SubmissionInput
   /** Updates owner-specific state in the same batch as attempt registration. */
   onStart?: () => void
   /** Notifies submit listeners before field submit events and validation. */
@@ -103,7 +103,7 @@ interface SubmissionHandlerAdapter<
    * The returned promise is awaited to settle or rethrow.
    */
   onSubmitInvalid: (
-    context: SubmitInvalidContext & { value: TValue },
+    context: SubmitInvalidContext<unknown> & { value: TValue },
   ) => Awaitable<void>
   /**
    * Applies the submit error to form or group state, or clears prior submit
@@ -170,9 +170,9 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     }
   }
 
-  handleSubmit() {
+  handleSubmit(submitMeta?: unknown) {
     const submission = new SubmissionAttempt<FormattedValidationError<TValue>>(
-      this.adapter.capture(),
+      this.adapter.capture(submitMeta),
       this.finishSubmission,
     )
     void this.runSubmission(submission).catch((error) => submission.fail(error))
@@ -299,13 +299,17 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     validation: SubmissionValidation<TValue>,
   ): Promise<SubmissionOutcome<FormattedValidationError<TValue>>> {
     const finishInvalidSubmission = async (
-      failure: Omit<SubmitInvalidContext, 'preventThrow' | 'signal'>,
+      failure: Omit<
+        SubmitInvalidContext<unknown>,
+        'preventThrow' | 'signal' | 'submitMeta'
+      >,
     ) => {
       const state = { shouldThrow: failure.reason === 'exception' }
 
       await this.adapter.onSubmitInvalid({
         ...failure,
         value: submission.value,
+        submitMeta: submission.submitMeta,
         signal: submission.signal,
         preventThrow: () => {
           state.shouldThrow = false
@@ -336,6 +340,7 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     try {
       const maybeError = await this.adapter.onSubmit({
         value: submission.value,
+        submitMeta: submission.submitMeta,
         signal: submission.signal,
         validatorOutputs: validation.validatorOutputs,
         createValidationError,
@@ -397,10 +402,12 @@ export function createFormSubmissionHandler<TFormData>(
 ): FormSubmissionHandler<TFormData> {
   return new SubmissionHandler<TFormData, InternalFormValidatorInstance>(
     {
-      capture: () => {
+      capture: (submitMeta) => {
         const values = form._atoms.values.get()
         return {
           values,
+          submitMeta:
+            submitMeta === undefined ? form._options.submitMeta : submitMeta,
           value: values,
           node: form._fieldRootNode,
           validators: form._validatorInstances,
@@ -443,14 +450,19 @@ export function createGroupSubmissionHandler<
     TGroupValue,
     TGroupValidators,
     TFormError,
-    TSubmitReturn
+    TSubmitReturn,
+    any
   >,
 ): FormGroupSubmissionHandler<TGroupValue> {
   return new SubmissionHandler<TGroupValue, InternalGroupValidatorInstance>({
-    capture: () => {
+    capture: (submitMeta) => {
       const values = group.form.state.values
       return {
         values,
+        submitMeta:
+          submitMeta === undefined
+            ? group.form._options.submitMeta
+            : submitMeta,
         value: getBy(values, group.name),
         node: group._groupField,
         validators: group._validatorInstances,

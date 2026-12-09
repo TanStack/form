@@ -67,18 +67,21 @@ export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
   const TValidatorConfig extends unknown[],
   TValidators,
   TSubmitReturn,
+  TSubmitMeta = undefined,
 >(
   options: () => FormOptions<
     TFormData,
     TValidatorConfig,
     TValidators,
     TSubmitReturn,
-    unknown
+    unknown,
+    TSubmitMeta
   >,
 ) => SvelteAppFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents
+  TComponents,
+  TSubmitMeta
 >
 
 export interface AppFormHookResult<
@@ -87,5 +90,5 @@ export interface AppFormHookResult<
   appFormOptions: FormOptionsApi<TComponents>
   defineAppFieldGroup: DefineFieldGroupFn<TComponents['fieldComponents']>
   useAppForm: UseAppFormHook<TComponents>
-  useFormContext: () => SvelteAppFormApi<any, any, TComponents>
+  useFormContext: () => SvelteAppFormApi<any, any, TComponents, any>
 }

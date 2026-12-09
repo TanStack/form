@@ -41,7 +41,7 @@ export type ErrorVisibilityFn<in out TFormData> = (
  * `values` is `unknown` because the policy can be used with different form shapes.
  */
 export type ReusableErrorVisibilityState = Omit<
-  FormApi<any, any>['state'],
+  FormApi<any, any, any>['state'],
   'values'
 > & {
   /** Current form values, without assuming a particular form shape. */

@@ -6,7 +6,12 @@ import type { Component } from 'svelte'
 import type { AnySvelteFormComponentMap } from './componentMap.public'
 import type { SvelteAppFormApi } from './SvelteAppFormApi.public'
 
-type AnySvelteAppFormApi = SvelteAppFormApi<any, any, AnySvelteFormComponentMap>
+type AnySvelteAppFormApi = SvelteAppFormApi<
+  any,
+  any,
+  AnySvelteFormComponentMap,
+  any
+>
 
 export function attachSvelteAppFormComponents(
   form: AnyInternalFormApi,

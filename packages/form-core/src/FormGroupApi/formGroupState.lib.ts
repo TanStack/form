@@ -38,7 +38,8 @@ export function createFormGroupStateAtom<
     TGroupValue,
     TGroupValidators,
     TFormError,
-    TSubmitReturn
+    TSubmitReturn,
+    any
   >,
 ) {
   const groupMetaMarkers: DerivedMetaMarkers = {

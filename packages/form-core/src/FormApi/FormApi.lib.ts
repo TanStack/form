@@ -121,9 +121,10 @@ function notifyDevtoolsFieldValueUpdate(
   visitFieldAndAncestors(field, (current) => updateField(current))
 }
 
-export class InternalFormApi<TFormData> implements FormApi<
+export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   TFormData,
-  ScopedErrorTypes<any, any>
+  ScopedErrorTypes<any, any>,
+  TSubmitMeta
 > {
   readonly _watchingListenerFields: FieldWatchRegistry = new Map()
   readonly _watchingValidatorFields: FieldWatchRegistry = new Map()
@@ -738,5 +739,6 @@ export class InternalFormApi<TFormData> implements FormApi<
     return run?.collector.getErrors<TFormData>() ?? []
   }
 
-  handleSubmit = () => this._submissionHandler.handleSubmit()
+  handleSubmit = (submitMeta?: TSubmitMeta) =>
+    this._submissionHandler.handleSubmit(submitMeta)
 }

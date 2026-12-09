@@ -77,7 +77,8 @@ export interface FieldGroupFieldComponent<
       ScopedErrorTypes,
       unknown,
       ScopedErrorTypes,
-      TFieldComponents
+      TFieldComponents,
+      any
     >,
   ): ReactNode
 }
@@ -139,7 +140,8 @@ export interface FieldGroupArrayFieldComponent<
       ScopedErrorTypes,
       unknown,
       ScopedErrorTypes,
-      TFieldComponents
+      TFieldComponents,
+      any
     >,
   ): ReactNode
 }

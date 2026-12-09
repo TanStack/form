@@ -1,7 +1,6 @@
 import type {
   AnyFormOptions,
   FieldApi,
-  FormApi,
   FormOptions,
   GetSharedFormErrorTypes,
 } from '@tanstack/form-core'
@@ -43,20 +42,22 @@ import type { TanStackFormApi } from './formApiTypes.public'
  */
 export type SolidForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? TanStackFormApi<any, any, any>
+    ? TanStackFormApi<any, any, any, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
           infer TFormValidators,
           infer TSubmitReturn,
-          infer TComponents
+          infer TComponents,
+          infer TSubmitMeta
         >
       ? TanStackFormApi<
           TFormData,
           GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
           TComponents extends AnySolidFormComponentMap
             ? TComponents
-            : DefaultSolidFormComponentMap
+            : DefaultSolidFormComponentMap,
+          TSubmitMeta
         >
       : never
 
@@ -84,19 +85,5 @@ export type SolidForm<TOptions extends AnyFormOptions = any> =
  * ```
  */
 export type SolidFormField<TValue = any> = Accessor<
-  FieldApi<string, TValue, any, any, any>
+  FieldApi<string, TValue, any, any, any, any>
 >
-
-/**
- * The core form API for any form value and error types.
- *
- * @deprecated Use {@link SolidForm} for Solid form annotations.
- */
-export type AnyFormApi = FormApi<any, any>
-
-/**
- * A core field API for any field name, value, and error types.
- *
- * @deprecated Use {@link SolidFormField} for Solid field annotations.
- */
-export type AnyFieldApi = FieldApi<any, any, any, any, any>

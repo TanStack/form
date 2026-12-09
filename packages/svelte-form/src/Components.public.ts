@@ -72,7 +72,15 @@ export type TanStackFieldApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component<any>>,
-> = FieldApi<TFieldName, TFieldValue, TFieldError, TFormData, TFormError> &
+  TSubmitMeta = undefined,
+> = FieldApi<
+  TFieldName,
+  TFieldValue,
+  TFieldError,
+  TFormData,
+  TFormError,
+  TSubmitMeta
+> &
   FieldComponentsMatchingType<TFieldComponents, TFieldValue>
 
 interface SvelteSubscribeProps<TSourceData, TSelected> {
@@ -107,6 +115,7 @@ export interface SvelteFormFieldProps<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component<any>>,
+  TSubmitMeta = undefined,
 > extends FieldApiOptions<
   TFieldData,
   TFieldName,
@@ -124,7 +133,8 @@ export interface SvelteFormFieldProps<
         ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,
         TFormData,
         TFormError,
-        TFieldComponents
+        TFieldComponents,
+        TSubmitMeta
       >,
     ]
   >
@@ -134,6 +144,7 @@ export type SvelteFormFieldComponent<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component<any>>,
+  TSubmitMeta = undefined,
 > = (new <
   TFieldName extends DeepKeys<TFormData>,
   const TFieldValidators extends FieldValidators<
@@ -151,7 +162,8 @@ export type SvelteFormFieldComponent<
       never,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >
   >,
 ) => SvelteComponent) &
@@ -162,6 +174,7 @@ export type SvelteFormArrayFieldComponent<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component<any>>,
+  TSubmitMeta = undefined,
 > = (new <
   TFieldName extends DeepKeysWhereValueIncludes<TFormData, Array<any>>,
   const TFieldValidators extends FieldValidators<
@@ -179,7 +192,8 @@ export type SvelteFormArrayFieldComponent<
       never,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >
   >,
 ) => SvelteComponent) &
@@ -203,6 +217,7 @@ export type SvelteFormGroupFieldComponent<
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component<any>>,
+  TSubmitMeta = undefined,
 > = (new <
   TFieldName extends DeepKeys<TGroupValue>,
   const TFieldValidators extends FieldValidators<
@@ -220,7 +235,8 @@ export type SvelteFormGroupFieldComponent<
       TGroupError,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >
   >,
 ) => SvelteComponent) &
@@ -233,6 +249,7 @@ export type SvelteFormGroupArrayFieldComponent<
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component<any>>,
+  TSubmitMeta = undefined,
 > = (new <
   TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
   const TFieldValidators extends FieldValidators<
@@ -250,7 +267,8 @@ export type SvelteFormGroupArrayFieldComponent<
       TGroupError,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >
   >,
 ) => SvelteComponent) &
@@ -264,26 +282,30 @@ export interface SvelteFormGroupApi<
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component<any>>,
+  TSubmitMeta = undefined,
 > extends FormGroupApi<
   TFormData,
   TGroupName,
   TGroupValue,
   TGroupError,
-  TFormError
+  TFormError,
+  TSubmitMeta
 > {
   Field: SvelteFormGroupFieldComponent<
     TFormData,
     TGroupValue,
     TGroupError,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >
   ArrayField: SvelteFormGroupArrayFieldComponent<
     TFormData,
     TGroupValue,
     TGroupError,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >
   Subscribe: SvelteFormGroupSubscribeComponent<TGroupValue, TGroupError>
 }
@@ -296,6 +318,7 @@ export interface SvelteFormGroupProps<
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component<any>>,
   TSubmitReturn = void,
+  TSubmitMeta = undefined,
 > extends Omit<
   FormGroupOptions<
     TFormData,
@@ -303,7 +326,8 @@ export interface SvelteFormGroupProps<
     TGroupValue,
     TGroupValidators,
     TFormError,
-    TSubmitReturn
+    TSubmitReturn,
+    TSubmitMeta
   >,
   'form'
 > {
@@ -318,7 +342,8 @@ export interface SvelteFormGroupProps<
           NoInfer<TSubmitReturn>
         >,
         TFormError,
-        TFieldComponents
+        TFieldComponents,
+        TSubmitMeta
       >,
     ]
   >
@@ -328,6 +353,7 @@ export type SvelteFormGroupComponent<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component<any>>,
+  TSubmitMeta = undefined,
 > = (new <
   TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
@@ -342,7 +368,8 @@ export type SvelteFormGroupComponent<
       TGroupValidators,
       TFormError,
       TFieldComponents,
-      TSubmitReturn
+      TSubmitReturn,
+      TSubmitMeta
     >
   >,
 ) => SvelteComponent) &
@@ -356,13 +383,25 @@ export interface SvelteTanStackFormComponents<
     never,
     never
   >,
+  TSubmitMeta = undefined,
 > extends SvelteFieldComponentsType<TFieldComponents> {
-  Field: SvelteFormFieldComponent<TFormData, TFormError, TFieldComponents>
+  Field: SvelteFormFieldComponent<
+    TFormData,
+    TFormError,
+    TFieldComponents,
+    TSubmitMeta
+  >
   ArrayField: SvelteFormArrayFieldComponent<
     TFormData,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >
   Subscribe: SvelteFormSubscribeComponent<TFormData, TFormError>
-  FormGroup: SvelteFormGroupComponent<TFormData, TFormError, TFieldComponents>
+  FormGroup: SvelteFormGroupComponent<
+    TFormData,
+    TFormError,
+    TFieldComponents,
+    TSubmitMeta
+  >
 }

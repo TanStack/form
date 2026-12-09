@@ -24,13 +24,15 @@ export function next(options: NextServerValidateOptions = {}) {
     const TValidatorConfig extends unknown[],
     TValidators,
     TSubmitReturn,
+    TSubmitMeta = undefined,
   >(
     formOptions: FormOptions<
       TFormData,
       TValidatorConfig,
       TValidators,
       TSubmitReturn,
-      unknown
+      unknown,
+      TSubmitMeta
     >,
   ): NextServerValidate<TFormData, TValidators> => {
     return async (formData: FormData) => {

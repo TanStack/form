@@ -12,6 +12,7 @@ export type VueAppFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TComponents extends AnyVueFormComponentMap,
-> = TanStackFormApi<TFormData, TFormError, TComponents> & {
+  TSubmitMeta = undefined,
+> = TanStackFormApi<TFormData, TFormError, TComponents, TSubmitMeta> & {
   AppForm: AppFormComponent
 }

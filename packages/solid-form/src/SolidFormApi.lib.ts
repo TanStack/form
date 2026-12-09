@@ -28,7 +28,7 @@ import type {
 } from './Components.public'
 
 export interface InternalSolidFormApi
-  extends AnyInternalFormApi, SolidTanStackFormComponents<any, any, any> {}
+  extends AnyInternalFormApi, SolidTanStackFormComponents<any, any, any, any> {}
 
 export function attachSolidFormComponents(
   form: AnyInternalFormApi,
@@ -37,7 +37,7 @@ export function attachSolidFormComponents(
   const solidFormApi = form as InternalSolidFormApi
 
   solidFormApi.Field = function TanStackFormField(
-    props: SolidFormFieldProps<any, any, any, any, any, any, any, any>,
+    props: SolidFormFieldProps<any, any, any, any, any, any, any, any, any>,
   ) {
     const fieldOptions = mergeProps(props, { form })
     const fieldApi = createField(() => fieldOptions as never)
@@ -47,7 +47,7 @@ export function attachSolidFormComponents(
   } as never
 
   solidFormApi.ArrayField = function TanStackFormArrayField(
-    props: SolidFormFieldProps<any, any, any, any, any, any, any, any>,
+    props: SolidFormFieldProps<any, any, any, any, any, any, any, any, any>,
   ) {
     const fieldOptions = mergeProps(props, { form })
     const fieldApi = createArrayField(() => fieldOptions as never)
@@ -66,7 +66,7 @@ export function attachSolidFormComponents(
   }
 
   solidFormApi.FormGroup = function TanStackFormGroup(
-    props: SolidFormGroupProps<any, any, any, any, any, any, any>,
+    props: SolidFormGroupProps<any, any, any, any, any, any, any, any>,
   ) {
     const group = attachSolidFormGroupComponents(
       new InternalFormGroupApi({ ...props, form } as never),

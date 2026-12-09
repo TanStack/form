@@ -11,7 +11,9 @@ const usePreactId =
   (() => undefined)
 
 export interface InternalPreactFormApi
-  extends AnyInternalFormApi, PreactTanStackFormComponents<any, any, any> {}
+  extends
+    AnyInternalFormApi,
+    PreactTanStackFormComponents<any, any, any, any> {}
 
 export function initializeForm(options: AnyFormOptions): InternalPreactFormApi {
   const form = new InternalFormApi(options)

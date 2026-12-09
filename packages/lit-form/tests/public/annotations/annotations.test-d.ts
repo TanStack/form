@@ -18,13 +18,15 @@ declare const controller: LitForm
 
 test('erases controller values and errors while preserving core-object shims', () => {
   expectTypeOf<LitForm>().toEqualTypeOf<
-    TanStackFormController<any, any, any, any, any>
+    TanStackFormController<any, any, any, any, any, any>
   >()
   expectTypeOf<LitForm<any>>().toEqualTypeOf<LitForm>()
-  expectTypeOf<LitForm['api']>().toEqualTypeOf<FormApi<any, any>>()
-  expectTypeOf<AnyFormApi>().toEqualTypeOf<FormApi<any, any>>()
-  expectTypeOf<AnyFieldApi>().toEqualTypeOf<FieldApi<any, any, any, any, any>>()
-  expectTypeOf<AnyFieldApi['name']>().toBeAny()
+  expectTypeOf<LitForm['api']>().toEqualTypeOf<FormApi<any, any, any>>()
+  expectTypeOf<AnyFormApi>().toEqualTypeOf<FormApi<any, any, any>>()
+  expectTypeOf<AnyFieldApi>().toEqualTypeOf<
+    FieldApi<string, any, any, any, any, any>
+  >()
+  expectTypeOf<AnyFieldApi['name']>().toEqualTypeOf<string>()
 
   const api: AnyFormApi = controller.api
   // @ts-expect-error A core form object is not a Lit controller.
@@ -38,12 +40,12 @@ test('erases controller values and errors while preserving core-object shims', (
 
 test('keeps canonical field names as strings when the value is erased', () => {
   expectTypeOf<LitFormField>().toEqualTypeOf<
-    FieldApi<string, any, any, any, any>
+    FieldApi<string, any, any, any, any, any>
   >()
   expectTypeOf<LitFormField<any>>().toEqualTypeOf<LitFormField>()
   expectTypeOf<LitFormField['name']>().toEqualTypeOf<string>()
   expectTypeOf<LitFormField['value']>().toBeAny()
-  expectTypeOf<LitFormField['form']>().toEqualTypeOf<FormApi<any, any>>()
+  expectTypeOf<LitFormField['form']>().toEqualTypeOf<FormApi<any, any, any>>()
   expectTypeOf<LitFormField['errors']>().toEqualTypeOf<Array<ValidationIssue>>()
 })
 

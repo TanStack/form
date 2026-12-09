@@ -11,7 +11,7 @@ import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
 import type { SvelteTanStackFormComponents } from './Components.public'
 
 export interface InternalSvelteFormApi
-  extends AnyInternalFormApi, SvelteTanStackFormComponents<any, any, any> {
+  extends AnyInternalFormApi, SvelteTanStackFormComponents<any, any, any, any> {
   _Subscribe: Component<any>
   useSelector: <TSelected = any>(
     selector?: (state: any) => TSelected,

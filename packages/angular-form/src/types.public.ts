@@ -40,15 +40,20 @@ import type {
  */
 export type AngularForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? FormApi<any, any>
+    ? FormApi<any, any, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
           infer TValidators,
           infer TSubmitReturn,
-          any
+          any,
+          infer TSubmitMeta
         >
-      ? FormApi<TFormData, GetSharedFormErrorTypes<TValidators, TSubmitReturn>>
+      ? FormApi<
+          TFormData,
+          GetSharedFormErrorTypes<TValidators, TSubmitReturn>,
+          TSubmitMeta
+        >
       : never
 
 /**
@@ -82,19 +87,6 @@ export type AngularFormField<TValue = any> = FieldApi<
   TValue,
   any,
   any,
+  any,
   any
 >
-
-/**
- * The core form API for any form value and error types.
- *
- * @deprecated Use {@link AngularForm} for Angular form annotations.
- */
-export type AnyFormApi = FormApi<any, any>
-
-/**
- * A core field API for any field name, value, and error types.
- *
- * @deprecated Use {@link AngularFormField} for Angular field annotations.
- */
-export type AnyFieldApi = FieldApi<any, any, any, any, any>

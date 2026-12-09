@@ -9,6 +9,7 @@ export type SolidAppFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TComponents extends AnySolidFormComponentMap,
-> = TanStackFormApi<TFormData, TFormError, TComponents> & {
+  TSubmitMeta = undefined,
+> = TanStackFormApi<TFormData, TFormError, TComponents, TSubmitMeta> & {
   AppForm: AppFormComponent
 }

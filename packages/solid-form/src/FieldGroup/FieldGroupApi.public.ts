@@ -32,7 +32,8 @@ export interface FieldGroupFieldComponent<
       ScopedErrorTypes,
       unknown,
       ScopedErrorTypes,
-      TFieldComponents
+      TFieldComponents,
+      any
     >,
   ): JSX.Element
 }
@@ -54,7 +55,8 @@ export interface FieldGroupArrayFieldComponent<
       ScopedErrorTypes,
       unknown,
       ScopedErrorTypes,
-      TFieldComponents
+      TFieldComponents,
+      any
     >,
   ): JSX.Element
 }

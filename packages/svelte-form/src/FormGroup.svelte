@@ -18,6 +18,7 @@
     const TGroupValidators extends FormGroupValidators<TGroupValue>,
     TFormError extends ScopedErrorTypes,
     TSubmitReturn = void,
+    TSubmitMeta = undefined,
   >(
     options: () => FormGroupOptions<
       TFormData,
@@ -25,14 +26,16 @@
       TGroupValue,
       TGroupValidators,
       TFormError,
-      TSubmitReturn
+      TSubmitReturn,
+      TSubmitMeta
     >,
   ): FormGroupApi<
     TFormData,
     TGroupName,
     TGroupValue,
     ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>,
-    TFormError
+    TFormError,
+    TSubmitMeta
   > {
     const group = new InternalFormGroupApi(options() as never)
 

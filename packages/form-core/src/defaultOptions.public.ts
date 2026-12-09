@@ -84,7 +84,7 @@ type ComposeOptions<TOptions, TKeys extends keyof TOptions> = {
  */
 export type DefaultFormOptions = ComposeOptions<
   Pick<
-    FormOptions<unknown, [], unknown, void, unknown>,
+    FormOptions<unknown, [], unknown, void, unknown, unknown>,
     'errorVisibility' | 'listeners' | 'onSubmitInvalid'
   >,
   'listeners' | 'onSubmitInvalid'
@@ -133,7 +133,9 @@ export type DefaultFormGroupOptions = ComposeOptions<
       string,
       unknown,
       FormGroupValidators<unknown>,
-      ScopedErrorTypes
+      ScopedErrorTypes,
+      void,
+      unknown
     >,
     'onSubmitInvalid'
   >,

@@ -9,6 +9,7 @@ export type SvelteAppFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TComponents extends AnySvelteFormComponentMap,
-> = TanStackFormApi<TFormData, TFormError, TComponents> & {
+  TSubmitMeta = undefined,
+> = TanStackFormApi<TFormData, TFormError, TComponents, TSubmitMeta> & {
   AppForm: AppFormComponent
 }

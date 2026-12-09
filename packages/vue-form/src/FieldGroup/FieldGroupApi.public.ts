@@ -60,7 +60,8 @@ export type FieldGroupFieldComponent<
         >,
         unknown,
         ScopedErrorTypes,
-        TFieldComponents
+        TFieldComponents,
+        unknown
       >
     }
   }
@@ -110,7 +111,8 @@ export type FieldGroupArrayFieldComponent<
         >,
         unknown,
         ScopedErrorTypes,
-        TFieldComponents
+        TFieldComponents,
+        unknown
       >
     }
   }

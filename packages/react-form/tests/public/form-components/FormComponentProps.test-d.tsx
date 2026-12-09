@@ -33,7 +33,7 @@ function NullableForm(_props: { form: ReactForm | null }) {
   return null
 }
 
-function BroadErrors(_props: { form: FormApi<any, ScopedErrorTypes> }) {
+function BroadErrors(_props: { form: FormApi<any, ScopedErrorTypes, any> }) {
   return null
 }
 
@@ -158,7 +158,8 @@ function SpecificOptions(_props: { form: ReactForm<typeof specificOptions> }) {
 function SpecificErrors(_props: {
   form: FormApi<
     any,
-    ScopedErrorTypes<{ message: string; code: 'specific' }, never>
+    ScopedErrorTypes<{ message: string; code: 'specific' }, never>,
+    any
   >
 }) {
   return null

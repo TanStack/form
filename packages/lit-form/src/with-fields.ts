@@ -35,7 +35,8 @@ export type LitFieldGroupApi<TFieldData> = LitFieldMethods<
   TFieldData,
   ScopedErrorTypes,
   unknown,
-  ScopedErrorTypes
+  ScopedErrorTypes,
+  any
 > &
   LitSubscribeMethod<TFieldData> &
   FormApiFieldMethods<TFieldData> &
@@ -62,6 +63,7 @@ export type FieldGroupFieldBindingsOf<TFieldGroup, TFormData> =
 
 type AnyLitForm<TFormData = any> = TanStackFormController<
   TFormData,
+  any,
   any,
   any,
   any,

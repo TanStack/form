@@ -4,6 +4,7 @@
   import type {
     FieldApi,
     FieldApiOptions,
+    FormApi,
     FieldValidators,
     ScopedErrorTypes,
     ToFieldError,
@@ -62,6 +63,7 @@
     TGroupError extends ScopedErrorTypes,
     TFormData,
     TFormError extends ScopedErrorTypes,
+    TSubmitMeta = undefined,
   >(
     options: () => FieldApiOptions<
       TFieldData,
@@ -71,14 +73,17 @@
       TGroupError,
       TFormData,
       TFormError
-    > & { form: AnyInternalFormApi },
+    > & {
+      form: AnyInternalFormApi & FormApi<TFormData, TFormError, TSubmitMeta>
+    },
     array = false,
   ): FieldApi<
     TFieldName,
     TFieldValue,
     ToFieldError<TFieldValidators, TGroupError, TFormError>,
     TFormData,
-    TFormError
+    TFormError,
+    TSubmitMeta
   > {
     const initialForm = options().form
     const resetVersion = useSelector(initialForm._atoms.resetVersion)

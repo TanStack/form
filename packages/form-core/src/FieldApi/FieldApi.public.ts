@@ -55,6 +55,20 @@ export interface FieldState<out TFieldValue, in out TFieldError> {
 }
 
 /**
+ * A core field API with a string name and erased value and error types.
+ *
+ * @deprecated Use your adapter's annotation:
+ * - `ReactFormField`
+ * - `SolidFormField`
+ * - `AngularFormField`
+ * - `SvelteFormField`
+ * - `VueFormField`.
+ * - `PreactFormField`
+ * - `LitFormField`
+ */
+export type AnyFieldApi = FieldApi<string, any, any, any, any, any>
+
+/**
  * A field that could come from anywhere.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
@@ -63,7 +77,8 @@ export interface FieldState<out TFieldValue, in out TFieldError> {
 export type UnknownFieldApi<
   TFormData = unknown,
   TFormError extends ScopedErrorTypes = any,
-> = FieldApi<string, unknown, any, TFormData, TFormError>
+  TSubmitMeta = undefined,
+> = FieldApi<string, unknown, any, TFormData, TFormError, TSubmitMeta>
 
 type FieldArrayElement<TFieldValue> = TryGetArrayElementType<TFieldValue>
 
@@ -118,11 +133,12 @@ export interface FieldApi<
   in out TFieldError,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > {
   /**
    * The form that owns this field.
    */
-  form: FormApi<TFormData, TFormError>
+  form: FormApi<TFormData, TFormError, TSubmitMeta>
 
   /**
    * The name of the field.

@@ -1,7 +1,6 @@
 import type {
   AnyFormOptions,
   FieldApi,
-  FormApi,
   FormOptions,
   GetSharedFormErrorTypes,
 } from '@tanstack/form-core'
@@ -41,13 +40,14 @@ import type { TanStackFormController } from './tanstack-form-controller.js'
  */
 export type LitForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? TanStackFormController<any, any, any, any, any>
+    ? TanStackFormController<any, any, any, any, any, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
           infer TValidators,
           infer TSubmitReturn,
-          any
+          any,
+          infer TSubmitMeta
         >
       ? // Erase configuration generics so component-level submit handlers remain
         // assignable through update(), while preserving shared public errors.
@@ -56,7 +56,8 @@ export type LitForm<TOptions extends AnyFormOptions = any> =
           any,
           any,
           any,
-          GetSharedFormErrorTypes<TValidators, TSubmitReturn>
+          GetSharedFormErrorTypes<TValidators, TSubmitReturn>,
+          TSubmitMeta
         >
       : never
 
@@ -86,18 +87,11 @@ export type LitForm<TOptions extends AnyFormOptions = any> =
  * }
  * ```
  */
-export type LitFormField<TValue = any> = FieldApi<string, TValue, any, any, any>
-
-/**
- * The core form API exposed by a Lit form controller's `api` property.
- *
- * @deprecated Use {@link LitForm} for Lit form controller annotations.
- */
-export type AnyFormApi = FormApi<any, any>
-
-/**
- * A core field API for any field name, value, and error types.
- *
- * @deprecated Use {@link LitFormField} for Lit field annotations.
- */
-export type AnyFieldApi = FieldApi<any, any, any, any, any>
+export type LitFormField<TValue = any> = FieldApi<
+  string,
+  TValue,
+  any,
+  any,
+  any,
+  any
+>

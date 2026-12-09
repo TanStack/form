@@ -66,6 +66,7 @@ export type UseAppFormHook<TComponents extends AnySolidFormComponentMap> = <
   const TValidatorConfig extends unknown[],
   TValidators,
   TSubmitReturn,
+  TSubmitMeta = undefined,
 >(
   options: Accessor<
     FormOptions<
@@ -73,13 +74,15 @@ export type UseAppFormHook<TComponents extends AnySolidFormComponentMap> = <
       TValidatorConfig,
       TValidators,
       TSubmitReturn,
-      unknown
+      unknown,
+      TSubmitMeta
     >
   >,
 ) => SolidAppFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents
+  TComponents,
+  TSubmitMeta
 >
 
 export interface AppFormHookResult<
@@ -88,5 +91,5 @@ export interface AppFormHookResult<
   appFormOptions: FormOptionsApi<TComponents>
   defineAppFieldGroup: DefineFieldGroupFn<TComponents['fieldComponents']>
   useAppForm: UseAppFormHook<TComponents>
-  useFormContext: () => SolidAppFormApi<any, any, TComponents>
+  useFormContext: () => SolidAppFormApi<any, any, TComponents, any>
 }

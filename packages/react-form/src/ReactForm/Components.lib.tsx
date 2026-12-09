@@ -17,7 +17,7 @@ import type {
 } from './Components.public'
 
 type AnyFieldComponent = FunctionComponent<
-  ReactFormFieldProps<any, any, any, any, never, any, any, any>
+  ReactFormFieldProps<any, any, any, any, never, any, any, any, any>
 >
 
 export function createFieldComponent(
@@ -75,7 +75,7 @@ export function createSubscribeComponent(
 }
 
 type AnyFormGroupComponent = FunctionComponent<
-  ReactFormGroupProps<any, any, any, any, any, any, any>
+  ReactFormGroupProps<any, any, any, any, any, any, any, any>
 >
 
 export function createFormGroupComponent(
@@ -83,7 +83,7 @@ export function createFormGroupComponent(
 ): AnyFormGroupComponent {
   const TanStackFormGroup: AnyFormGroupComponent = (props) => {
     const groupRef =
-      useRef<InternalFormGroupApi<any, any, any, any, any, any>>(null)
+      useRef<InternalFormGroupApi<any, any, any, any, any, any, any>>(null)
 
     if (!groupRef.current) {
       groupRef.current = attachReactFormGroupComponents(
@@ -116,10 +116,11 @@ export function createFormGroupComponent(
 }
 
 function attachReactFormGroupComponents(
-  group: InternalFormGroupApi<any, any, any, any, any, any>,
+  group: InternalFormGroupApi<any, any, any, any, any, any, any>,
   form: InternalReactFormApi,
 ) {
   type FormGroupComponents = InternalFormGroupApi<
+    any,
     any,
     any,
     any,

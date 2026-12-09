@@ -42,19 +42,25 @@ type InferredFormValidators<TValidators> = TValidators &
 // Validators need context when the options are first made. However, the same context
 // can break when spreading or reusing form options.
 // This type removes the constraint so that it keeps playing nice when spread.
-type InferredFormOptions<TFormData, TValidators, TSubmitReturn, TPayload> =
-  Omit<
-    FormOptions<
-      TFormData,
-      [],
-      TValidators,
-      FormOptionsSubmitReturn<TSubmitReturn>,
-      TPayload
-    >,
-    'validators' | OmittedSubmitKey<TSubmitReturn>
-  > & {
-    validators?: NoInfer<InferredFormValidators<TValidators>>
-  }
+type InferredFormOptions<
+  TFormData,
+  TValidators,
+  TSubmitReturn,
+  TPayload,
+  TSubmitMeta = undefined,
+> = Omit<
+  FormOptions<
+    TFormData,
+    [],
+    TValidators,
+    FormOptionsSubmitReturn<TSubmitReturn>,
+    TPayload,
+    TSubmitMeta
+  >,
+  'validators' | OmittedSubmitKey<TSubmitReturn>
+> & {
+  validators?: NoInfer<InferredFormValidators<TValidators>>
+}
 
 /**
  * Configures a form's initial values, validation, listeners, and submission.
@@ -74,6 +80,7 @@ export interface FormOptions<
   TValidators,
   TSubmitReturn,
   out TPayload,
+  TSubmitMeta = undefined,
 > {
   /**
    * INTERNAL USE ONLY
@@ -108,6 +115,8 @@ export interface FormOptions<
    * ```
    */
   defaultValues: TFormData
+  /** Default metadata used when a submission does not supply an override. */
+  submitMeta?: TSubmitMeta
   /**
    * Identifies this form through `formApi.formId`.
    *
@@ -233,7 +242,8 @@ export interface FormOptions<
   onSubmit?: FormOptionsOnSubmitFn<
     TFormData,
     TryGetValidatorOutputs<TValidators>,
-    TSubmitReturn
+    TSubmitReturn,
+    NoInfer<TSubmitMeta>
   >
   /**
    * Handles a failed submission, including submission validation failures,
@@ -258,7 +268,8 @@ export interface FormOptions<
         NoInfer<TFormData>,
         NoInfer<
           GetFormErrorTypes<TValidators, FormOptionsSubmitReturn<TSubmitReturn>>
-        >
+        >,
+        NoInfer<TSubmitMeta>
       >
     // explicit undefined is tsconfig-dependent, so leave this
     | undefined
@@ -280,6 +291,7 @@ export type FormOptionsStrictSchemaFn<out TPayload> = <
   const TValidatorConfig extends unknown[],
   TValidators,
   TSubmitReturn = typeof omittedSubmitReturn,
+  TSubmitMeta = undefined,
 >(
   schema: TSchema,
   options: FormOptions<
@@ -287,13 +299,15 @@ export type FormOptionsStrictSchemaFn<out TPayload> = <
     TValidatorConfig,
     TValidators,
     TSubmitReturn,
-    unknown
+    unknown,
+    TSubmitMeta
   >,
 ) => InferredFormOptions<
   NoInfer<StandardSchemaInput<TSchema>>,
   TValidators,
   TSubmitReturn,
-  TPayload
+  TPayload,
+  TSubmitMeta
 >
 
 type LooseSchemaFormOptions<
@@ -302,13 +316,15 @@ type LooseSchemaFormOptions<
   TValidatorConfig extends unknown[],
   TValidators,
   TSubmitReturn,
+  TSubmitMeta = undefined,
 > = Omit<
   FormOptions<
     InferUnion<TFormData, TSchemaInput>,
     TValidatorConfig,
     TValidators,
     TSubmitReturn,
-    unknown
+    unknown,
+    TSubmitMeta
   >,
   'defaultValues'
 > & {
@@ -333,6 +349,7 @@ export type FormOptionsLooseSchemaFn<out TPayload> = <
   const TValidatorConfig extends unknown[],
   TValidators,
   TSubmitReturn = typeof omittedSubmitReturn,
+  TSubmitMeta = undefined,
 >(
   schema: TSchema,
   options: LooseSchemaFormOptions<
@@ -340,13 +357,15 @@ export type FormOptionsLooseSchemaFn<out TPayload> = <
     TFormData,
     TValidatorConfig,
     TValidators,
-    TSubmitReturn
+    TSubmitReturn,
+    TSubmitMeta
   >,
 ) => InferredFormOptions<
   InferUnion<TFormData, StandardSchemaInput<TSchema>>,
   TValidators,
   TSubmitReturn,
-  TPayload
+  TPayload,
+  TSubmitMeta
 >
 
 /**
@@ -369,15 +388,23 @@ export interface FormOptionsApi<out TPayload> {
     const TValidatorConfig extends unknown[],
     TValidators,
     TSubmitReturn = typeof omittedSubmitReturn,
+    TSubmitMeta = undefined,
   >(
     options: FormOptions<
       TFormData,
       TValidatorConfig,
       TValidators,
       TSubmitReturn,
-      unknown
+      unknown,
+      TSubmitMeta
     >,
-  ): InferredFormOptions<TFormData, TValidators, TSubmitReturn, TPayload>
+  ): InferredFormOptions<
+    TFormData,
+    TValidators,
+    TSubmitReturn,
+    TPayload,
+    TSubmitMeta
+  >
 
   /**
    * Defines form options whose values follow a Standard Schema's input type.
@@ -450,9 +477,9 @@ formOptions.looseSchema = (_schema, opts) => opts as never
  * values, validators, or submission results.
  */
 export type AnyFormOptions = Omit<
-  FormOptions<any, any, any, any, any>,
+  FormOptions<any, any, any, any, any, any>,
   'onSubmit' | 'onSubmitInvalid'
 > & {
-  onSubmit?: FormOptionsOnSubmitFn<any, any, any>
-  onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<any, any> | undefined
+  onSubmit?: FormOptionsOnSubmitFn<any, any, any, any>
+  onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<any, any, any> | undefined
 }

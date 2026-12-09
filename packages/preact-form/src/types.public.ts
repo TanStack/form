@@ -1,7 +1,6 @@
 import type {
   AnyFormOptions,
   FieldApi,
-  FormApi,
   FormOptions,
   GetSharedFormErrorTypes,
 } from '@tanstack/form-core'
@@ -42,20 +41,22 @@ import type { TanStackFormApi } from './PreactForm/formApiTypes.public'
  */
 export type PreactForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? TanStackFormApi<any, any, any>
+    ? TanStackFormApi<any, any, any, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
           infer TFormValidators,
           infer TSubmitReturn,
-          infer TComponents
+          infer TComponents,
+          infer TSubmitMeta
         >
       ? TanStackFormApi<
           TFormData,
           GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
           TComponents extends AnyPreactFormComponentMap
             ? TComponents
-            : DefaultPreactFormComponentMap
+            : DefaultPreactFormComponentMap,
+          TSubmitMeta
         >
       : never
 
@@ -87,19 +88,6 @@ export type PreactFormField<TValue = any> = FieldApi<
   TValue,
   any,
   any,
+  any,
   any
 >
-
-/**
- * The core form API for any form value and error types.
- *
- * @deprecated Use {@link PreactForm} for Preact form annotations.
- */
-export type AnyFormApi = FormApi<any, any>
-
-/**
- * A field API for any field name, value, and error types.
- *
- * @deprecated Use {@link PreactFormField} for Preact field annotations.
- */
-export type AnyFieldApi = FieldApi<any, any, any, any, any>

@@ -27,7 +27,23 @@ import type {
 } from '@tanstack/form-core/internals'
 
 export type AngularFieldSource =
-  FormApi<any, any> | InternalFormGroupApi<any, any, any, any, any, any>
+  | FormApi<any, any, any>
+  | InternalFormGroupApi<any, any, any, any, any, any, any>
+
+type AngularSourceSubmitMeta<TSource extends AngularFieldSource> =
+  TSource extends FormApi<any, any, infer TSubmitMeta>
+    ? TSubmitMeta
+    : TSource extends InternalFormGroupApi<
+          any,
+          any,
+          any,
+          any,
+          any,
+          any,
+          infer TSubmitMeta
+        >
+      ? TSubmitMeta
+      : never
 
 export type AngularFieldData<TSource extends AngularFieldSource> =
   TSource extends InternalFormGroupApi<
@@ -36,17 +52,26 @@ export type AngularFieldData<TSource extends AngularFieldSource> =
     infer TGroupValue,
     any,
     any,
+    any,
     any
   >
     ? TGroupValue
-    : TSource extends FormApi<infer TFormData, any>
+    : TSource extends FormApi<infer TFormData, any, any>
       ? TFormData
       : never
 
 type AngularParentFormData<TSource extends AngularFieldSource> =
-  TSource extends InternalFormGroupApi<infer TFormData, any, any, any, any, any>
+  TSource extends InternalFormGroupApi<
+    infer TFormData,
+    any,
+    any,
+    any,
+    any,
+    any,
+    any
+  >
     ? TFormData
-    : TSource extends FormApi<infer TFormData, any>
+    : TSource extends FormApi<infer TFormData, any, any>
       ? TFormData
       : never
 
@@ -57,10 +82,11 @@ type AngularSourceFormErrorTypes<TSource extends AngularFieldSource> =
     any,
     any,
     infer TFormErrorTypes,
+    any,
     any
   >
     ? TFormErrorTypes
-    : TSource extends FormApi<any, infer TFormError>
+    : TSource extends FormApi<any, infer TFormError, any>
       ? TFormError
       : never
 
@@ -71,7 +97,8 @@ type AngularSourceGroupErrorTypes<TSource extends AngularFieldSource> =
     any,
     infer TGroupValidators,
     any,
-    infer TSubmitReturn
+    infer TSubmitReturn,
+    any
   >
     ? ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>
     : never
@@ -94,7 +121,8 @@ type AngularSourceFieldApi<
     AngularSourceFormErrorTypes<TSource>
   >,
   AngularParentFormData<TSource>,
-  AngularSourceFormErrorTypes<TSource>
+  AngularSourceFormErrorTypes<TSource>,
+  AngularSourceSubmitMeta<TSource>
 >
 
 export type TanStackFieldApi<
@@ -103,12 +131,14 @@ export type TanStackFieldApi<
   TFieldValue extends DeepValue<TFormData, TFieldName>,
   TFieldValidators extends FieldValidators<TFormData, TFieldName, TFieldValue>,
   TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > = FieldApi<
   TFieldName,
   TFieldValue,
   ToFieldError<TFieldValidators, never, TFormError>,
   TFormData,
-  TFormError
+  TFormError,
+  TSubmitMeta
 >
 
 @Directive()

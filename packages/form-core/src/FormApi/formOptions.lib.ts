@@ -25,13 +25,13 @@ type InternalFormValidator<TFormData> = Omit<
 // Funky form options are cool and all, but just using `any` killed our type inference internally.
 // This is hacky, but it should do.
 export type FormOptionsOfType<TFormData> = Omit<
-  FormOptions<TFormData, any, any, any, any>,
+  FormOptions<TFormData, any, any, any, any, any>,
   'validators' | 'listeners' | 'onSubmit' | 'onSubmitInvalid'
 > & {
   validators?: ReadonlyArray<InternalFormValidator<NoInfer<TFormData>>>
   listeners?: FormListeners<NoInfer<TFormData>, any>
-  onSubmit?: FormOptionsOnSubmitFn<NoInfer<TFormData>, any, any>
-  onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<NoInfer<TFormData>, any>
+  onSubmit?: FormOptionsOnSubmitFn<NoInfer<TFormData>, any, any, any>
+  onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<NoInfer<TFormData>, any, any>
 }
 export type InternalFormOptions<TFormData> = FormOptionsOfType<TFormData> & {
   formId: string

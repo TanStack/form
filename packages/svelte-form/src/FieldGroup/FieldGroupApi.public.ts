@@ -38,7 +38,8 @@ export type FieldGroupFieldComponent<
       ScopedErrorTypes,
       unknown,
       ScopedErrorTypes,
-      TFieldComponents
+      TFieldComponents,
+      any
     >
   >,
 ) => SvelteComponent) &
@@ -64,7 +65,8 @@ export type FieldGroupArrayFieldComponent<
       ScopedErrorTypes,
       unknown,
       ScopedErrorTypes,
-      TFieldComponents
+      TFieldComponents,
+      any
     >
   >,
 ) => SvelteComponent) &

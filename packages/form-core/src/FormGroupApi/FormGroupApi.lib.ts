@@ -60,6 +60,7 @@ export type AnyInternalFormGroupApi = InternalFormGroupApi<
   any,
   any,
   any,
+  any,
   any
 >
 export type InternalGroupValidatorInstance = ValidatorInstance<'group'>
@@ -71,14 +72,17 @@ export class InternalFormGroupApi<
   const TGroupValidators extends FormGroupValidators<TGroupValue>,
   TFormError extends ScopedErrorTypes,
   TSubmitReturn,
+  TSubmitMeta = undefined,
 > implements FormGroupApi<
   TFormData,
   TGroupName,
   TGroupValue,
   ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>,
-  TFormError
+  TFormError,
+  TSubmitMeta
 > {
-  readonly form: FormApi<TFormData, TFormError> & InternalFormApi<any>
+  readonly form: FormApi<TFormData, TFormError, TSubmitMeta> &
+    InternalFormApi<any, TSubmitMeta>
   /** The trie node occupied by this form group. */
   _groupField: AnyInternalFieldApi
   _options: FormGroupOptions<
@@ -87,7 +91,8 @@ export class InternalFormGroupApi<
     TGroupValue,
     TGroupValidators,
     TFormError,
-    TSubmitReturn
+    TSubmitReturn,
+    TSubmitMeta
   >
   /** Stable runtime instances correlated with `_options.validators` by slot. */
   _validatorInstances: ValidatorInstances<'group'> = null
@@ -137,7 +142,8 @@ export class InternalFormGroupApi<
       TGroupValue,
       TGroupValidators,
       TFormError,
-      TSubmitReturn
+      TSubmitReturn,
+      TSubmitMeta
     >,
   ) {
     this.form = options.form as never
@@ -188,7 +194,8 @@ export class InternalFormGroupApi<
       TGroupValue,
       TGroupValidators,
       TFormError,
-      TSubmitReturn
+      TSubmitReturn,
+      TSubmitMeta
     >,
   ) => {
     batch(() => {
@@ -209,7 +216,8 @@ export class InternalFormGroupApi<
         TGroupValue,
         TGroupValidators,
         TFormError,
-        TSubmitReturn
+        TSubmitReturn,
+        TSubmitMeta
       >,
       'validators'
     >,
@@ -324,8 +332,10 @@ export class InternalFormGroupApi<
     return run?.collector.getErrors<TGroupValue>() ?? []
   }
 
-  handleSubmit = (): Promise<Array<FormattedValidationError<TGroupValue>>> => {
-    return this._submissionHandler.handleSubmit()
+  handleSubmit = (
+    submitMeta?: TSubmitMeta,
+  ): Promise<Array<FormattedValidationError<TGroupValue>>> => {
+    return this._submissionHandler.handleSubmit(submitMeta)
   }
 
   _setSubmissionAttempts(attempts: number): void {

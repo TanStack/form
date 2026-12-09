@@ -42,8 +42,8 @@ export type FieldGroupForm<
     never
   >,
   TFormData = any,
-> = FormApi<TFormData, any> &
-  PreactTanStackFormComponents<TFormData, any, TFieldComponents>
+> = FormApi<TFormData, any, any> &
+  PreactTanStackFormComponents<TFormData, any, TFieldComponents, any>
 
 export type FieldGroupFieldBindingsOf<TFieldGroup, TFormData> =
   FieldGroupFieldsOf<TFieldGroup> extends FieldGroupFields

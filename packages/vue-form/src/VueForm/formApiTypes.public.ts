@@ -10,14 +10,31 @@ type ExtendedFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component>,
-> = FormApi<TFormData, TFormError> &
-  VueTanStackFormComponents<TFormData, TFormError, TFieldComponents>
+  TSubmitMeta = undefined,
+> = FormApi<TFormData, TFormError, TSubmitMeta> &
+  VueTanStackFormComponents<
+    TFormData,
+    TFormError,
+    TFieldComponents,
+    TSubmitMeta
+  >
 
 export type TanStackFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TComponents extends AnyVueFormComponentMap = DefaultVueFormComponentMap,
+  TSubmitMeta = undefined,
 > = unknown extends TComponents['formComponents']
-  ? ExtendedFormApi<TFormData, TFormError, TComponents['fieldComponents']>
-  : ExtendedFormApi<TFormData, TFormError, TComponents['fieldComponents']> &
+  ? ExtendedFormApi<
+      TFormData,
+      TFormError,
+      TComponents['fieldComponents'],
+      TSubmitMeta
+    >
+  : ExtendedFormApi<
+      TFormData,
+      TFormError,
+      TComponents['fieldComponents'],
+      TSubmitMeta
+    > &
       TComponents['formComponents']

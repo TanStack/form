@@ -11,7 +11,7 @@ export function createFieldView(
   fieldApi: ShallowRef<AnyInternalFieldApi>,
   selection: ShallowRef<unknown>,
   meta: ShallowRef<AnyFieldMeta>,
-): FieldApi<any, any, any, any, any> {
+): FieldApi<any, any, any, any, any, any> {
   return {
     get form() {
       return fieldApi.value.form

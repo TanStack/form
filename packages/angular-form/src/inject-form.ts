@@ -44,15 +44,21 @@ export function injectForm<
   const TValidatorConfig extends unknown[],
   TValidators,
   TSubmitReturn,
+  TSubmitMeta = undefined,
 >(
   options: FormOptions<
     TFormData,
     TValidatorConfig,
     TValidators,
     TSubmitReturn,
-    unknown
+    unknown,
+    TSubmitMeta
   >,
-): FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>> {
+): FormApi<
+  TFormData,
+  GetFormErrorTypes<TValidators, TSubmitReturn>,
+  TSubmitMeta
+> {
   const form = new InternalFormApi<TFormData>(options)
   const destroyRef = inject(DestroyRef)
   const changeDetector = inject(ChangeDetectorRef, { optional: true })
