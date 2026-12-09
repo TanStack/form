@@ -1,6 +1,7 @@
 import type {
   AnyFormOptions,
   FieldApi,
+  FormApi,
   FormOptions,
   GetSharedFormErrorTypes,
 } from '@tanstack/form-core'
@@ -87,3 +88,17 @@ export type SolidForm<TOptions extends AnyFormOptions = any> =
 export type SolidFormField<TValue = any> = Accessor<
   FieldApi<string, TValue, any, any, any, any>
 >
+
+/**
+ * The core form API for any form value and error types.
+ *
+ * @deprecated Use {@link SolidForm} for Solid form annotations.
+ */
+export type AnyFormApi = FormApi<any, any, any>
+
+/**
+ * A core field API for any field name, value, and error types.
+ *
+ * @deprecated Use {@link SolidFormField} for Solid field annotations.
+ */
+export type AnyFieldApi = FieldApi<any, any, any, any, any, any>

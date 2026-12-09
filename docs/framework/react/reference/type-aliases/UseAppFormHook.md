@@ -4,7 +4,7 @@ title: UseAppFormHook
 ---
 
 ```ts
-type UseAppFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn>(options) => ReactFormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TComponents>;
+type UseAppFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn>(options) => TanStackFormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TComponents>;
 ```
 
 Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:90](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L90)
@@ -41,4 +41,4 @@ Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:90](https:
 
 ## Returns
 
-[`ReactFormApi`](ReactFormApi.md)\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TComponents`\>
+[`TanStackFormApi`](TanStackFormApi.md)\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TComponents`\>

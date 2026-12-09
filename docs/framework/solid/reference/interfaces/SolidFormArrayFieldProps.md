@@ -45,7 +45,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:111](https://github.co
 
 ##### fieldApi
 
-[`SolidFieldApi`](../type-aliases/SolidFieldApi.md)\<`TFieldName`, `TFieldValue`, `FallbackToValidationIssue`\<
+[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldName`, `TFieldValue`, `FallbackToValidationIssue`\<
   \| `ExtractValidatorSelfError`\<`NoInfer`\<`TFieldValidators`\>, `FieldValidators`\<`any`, `any`, `any`\>\>
   \| `ExtractSubfieldError`\<`TFormError`\>\>, `TFormData`, `TFormError`, `Record`\<`never`, `never`\>\>
 

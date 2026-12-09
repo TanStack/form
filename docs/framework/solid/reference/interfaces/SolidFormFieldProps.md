@@ -61,7 +61,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:111](https://github.co
 
 ##### fieldApi
 
-[`SolidFieldApi`](../type-aliases/SolidFieldApi.md)\<`TFieldName`, `TFieldValue`, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TGroupError`, `TFormError`\>, `TFormData`, `TFormError`, `TFieldComponents`\>
+[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldName`, `TFieldValue`, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TGroupError`, `TFormError`\>, `TFormData`, `TFormError`, `TFieldComponents`\>
 
 #### Returns
 

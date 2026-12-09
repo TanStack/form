@@ -1,6 +1,7 @@
 import type {
   AnyFormOptions,
   FieldApi,
+  FormApi,
   FormOptions,
   GetSharedFormErrorTypes,
 } from '@tanstack/form-core'
@@ -95,3 +96,17 @@ export type LitFormField<TValue = any> = FieldApi<
   any,
   any
 >
+
+/**
+ * The core form API exposed by a Lit form controller's `api` property.
+ *
+ * @deprecated Use {@link LitForm} for Lit form controller annotations.
+ */
+export type AnyFormApi = FormApi<any, any, any>
+
+/**
+ * A core field API for any field name, value, and error types.
+ *
+ * @deprecated Use {@link LitFormField} for Lit field annotations.
+ */
+export type AnyFieldApi = FieldApi<any, any, any, any, any, any>

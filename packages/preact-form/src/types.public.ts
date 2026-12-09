@@ -1,6 +1,7 @@
 import type {
   AnyFormOptions,
   FieldApi,
+  FormApi,
   FormOptions,
   GetSharedFormErrorTypes,
 } from '@tanstack/form-core'
@@ -91,3 +92,17 @@ export type PreactFormField<TValue = any> = FieldApi<
   any,
   any
 >
+
+/**
+ * The core form API for any form value and error types.
+ *
+ * @deprecated Use {@link PreactForm} for Preact form annotations.
+ */
+export type AnyFormApi = FormApi<any, any, any>
+
+/**
+ * A field API for any field name, value, and error types.
+ *
+ * @deprecated Use {@link PreactFormField} for Preact field annotations.
+ */
+export type AnyFieldApi = FieldApi<any, any, any, any, any, any>

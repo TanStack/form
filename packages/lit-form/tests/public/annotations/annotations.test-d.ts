@@ -24,9 +24,9 @@ test('erases controller values and errors while preserving core-object shims', (
   expectTypeOf<LitForm['api']>().toEqualTypeOf<FormApi<any, any, any>>()
   expectTypeOf<AnyFormApi>().toEqualTypeOf<FormApi<any, any, any>>()
   expectTypeOf<AnyFieldApi>().toEqualTypeOf<
-    FieldApi<string, any, any, any, any, any>
+    FieldApi<any, any, any, any, any, any>
   >()
-  expectTypeOf<AnyFieldApi['name']>().toEqualTypeOf<string>()
+  expectTypeOf<AnyFieldApi['name']>().toBeAny()
 
   const api: AnyFormApi = controller.api
   // @ts-expect-error A core form object is not a Lit controller.

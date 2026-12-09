@@ -203,20 +203,6 @@ export type ResetFn<in out TFormData> = (
   opts?: FormResetOptions,
 ) => void
 
-/**
- * A core form API with its value, error, and submit metadata types erased.
- *
- * @deprecated Use your adapter's annotation:
- * - `ReactForm`
- * - `SolidForm`
- * - `AngularForm`
- * - `SvelteForm`
- * - `VueForm`
- * - `PreactForm`
- * - `LitForm`
- */
-export type AnyFormApi = FormApi<any, any, any>
-
 export interface FormApi<
   in out TFormData,
   // TODO in out?

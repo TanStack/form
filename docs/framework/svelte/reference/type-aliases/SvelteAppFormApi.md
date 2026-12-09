@@ -4,7 +4,7 @@ title: SvelteAppFormApi
 ---
 
 ```ts
-type SvelteAppFormApi<TFormData, TFormError, TComponents> = SvelteFormApi<TFormData, TFormError, TComponents> & object;
+type SvelteAppFormApi<TFormData, TFormError, TComponents> = TanStackFormApi<TFormData, TFormError, TComponents> & object;
 ```
 
 Defined in: [packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts:8](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts#L8)

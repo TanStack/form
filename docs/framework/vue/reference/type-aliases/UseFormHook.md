@@ -4,7 +4,7 @@ title: UseFormHook
 ---
 
 ```ts
-type UseFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn>(options) => VueFormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TComponents>;
+type UseFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn>(options) => TanStackFormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TComponents>;
 ```
 
 Defined in: [packages/vue-form/src/VueForm/useForm.public.ts:13](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/useForm.public.ts#L13)
@@ -41,4 +41,4 @@ Defined in: [packages/vue-form/src/VueForm/useForm.public.ts:13](https://github.
 
 ## Returns
 
-[`VueFormApi`](VueFormApi.md)\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TComponents`\>
+[`TanStackFormApi`](TanStackFormApi.md)\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TComponents`\>

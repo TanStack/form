@@ -76,11 +76,9 @@ title: "@tanstack/form-core"
 
 ## Type Aliases
 
-- [AnyFieldApi](type-aliases/AnyFieldApi.md)
 - [AnyFieldGroupFieldSlot](type-aliases/AnyFieldGroupFieldSlot.md)
 - [AnyFieldListener](type-aliases/AnyFieldListener.md)
 - [AnyFieldMeta](type-aliases/AnyFieldMeta.md)
-- [AnyFormApi](type-aliases/AnyFormApi.md)
 - [AnyFormListener](type-aliases/AnyFormListener.md)
 - [AnyFormOptions](type-aliases/AnyFormOptions.md)
 - [ArrayFieldElement](type-aliases/ArrayFieldElement.md)
@@ -132,7 +130,6 @@ title: "@tanstack/form-core"
 - [FieldValidateResult](type-aliases/FieldValidateResult.md)
 - [FieldValidatorFn](type-aliases/FieldValidatorFn.md)
 - [FieldValidators](type-aliases/FieldValidators.md)
-- [FieldWithValue](type-aliases/FieldWithValue.md)
 - [FilterFieldValuesFn](type-aliases/FilterFieldValuesFn.md)
 - [FormattedValidationError](type-aliases/FormattedValidationError.md)
 - [FormattedValidationResult](type-aliases/FormattedValidationResult.md)
@@ -197,6 +194,7 @@ title: "@tanstack/form-core"
 - [TryGetArrayElementType](type-aliases/TryGetArrayElementType.md)
 - [TStandardSchemaValidatorIssue](type-aliases/TStandardSchemaValidatorIssue.md)
 - [TStandardSchemaValidatorValue](type-aliases/TStandardSchemaValidatorValue.md)
+- [UnknownFieldApi](type-aliases/UnknownFieldApi.md)
 - [UpdateFn](type-aliases/UpdateFn.md)
 - [Updater](type-aliases/Updater.md)
 - [ValidationDebounceFn](type-aliases/ValidationDebounceFn.md)

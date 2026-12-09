@@ -55,20 +55,6 @@ export interface FieldState<out TFieldValue, in out TFieldError> {
 }
 
 /**
- * A core field API with a string name and erased value and error types.
- *
- * @deprecated Use your adapter's annotation:
- * - `ReactFormField`
- * - `SolidFormField`
- * - `AngularFormField`
- * - `SvelteFormField`
- * - `VueFormField`.
- * - `PreactFormField`
- * - `LitFormField`
- */
-export type AnyFieldApi = FieldApi<string, any, any, any, any, any>
-
-/**
  * A field that could come from anywhere.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.

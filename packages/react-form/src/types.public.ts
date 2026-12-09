@@ -1,6 +1,7 @@
 import type {
   AnyFormOptions,
   FieldApi,
+  FormApi,
   FormOptions,
   FormOptionsApi,
   GetSharedFormErrorTypes,
@@ -104,3 +105,17 @@ export type ReactFormField<TValue = any> = FieldApi<
   any,
   any
 >
+
+/**
+ * The core form API for any form value and error types.
+ *
+ * @deprecated Use {@link ReactForm} for React form annotations.
+ */
+export type AnyFormApi = FormApi<any, any, any>
+
+/**
+ * A field API for any field name, value, and error types.
+ *
+ * @deprecated Use {@link ReactFormField} for React field annotations.
+ */
+export type AnyFieldApi = FieldApi<any, any, any, any, any, any>

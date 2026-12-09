@@ -3,7 +3,7 @@ id: SvelteFormSelectors
 title: SvelteFormSelectors
 ---
 
-Defined in: [packages/svelte-form/src/formApiTypes.public.ts:14](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/formApiTypes.public.ts#L14)
+Defined in: [packages/svelte-form/src/formApiTypes.public.ts:9](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/formApiTypes.public.ts#L9)
 
 ## Type Parameters
 
@@ -23,7 +23,7 @@ Defined in: [packages/svelte-form/src/formApiTypes.public.ts:14](https://github.
 useSelector: <TSelected>(selector?) => object;
 ```
 
-Defined in: [packages/svelte-form/src/formApiTypes.public.ts:18](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/formApiTypes.public.ts#L18)
+Defined in: [packages/svelte-form/src/formApiTypes.public.ts:13](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/formApiTypes.public.ts#L13)
 
 #### Type Parameters
 

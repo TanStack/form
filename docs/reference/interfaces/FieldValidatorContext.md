@@ -3,7 +3,7 @@ id: FieldValidatorContext
 title: FieldValidatorContext
 ---
 
-Defined in: [pipeline/validation/validation.public.ts:576](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L576)
+Defined in: [pipeline/validation/validation.public.ts:573](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L573)
 
 Values and helpers passed to a field validation function.
 
@@ -35,7 +35,7 @@ Library-managed. Do not specify explicitly.
 event: "mount" | ValidationTrigger;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:582](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L582)
+Defined in: [pipeline/validation/validation.public.ts:579](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L579)
 
 The event that caused this validation run.
 
@@ -47,7 +47,7 @@ The event that caused this validation run.
 fieldApi: FieldApi<TFieldName, TFieldValue, any, TFormData, any>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:588](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L588)
+Defined in: [pipeline/validation/validation.public.ts:585](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L585)
 
 The field being validated, including when a watched field caused the event.
 
@@ -59,7 +59,7 @@ The field being validated, including when a watched field caused the event.
 formApi: FormApi<TFormData, any>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:586](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L586)
+Defined in: [pipeline/validation/validation.public.ts:583](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L583)
 
 The owning form. Read other field values here for cross-field validation.
 
@@ -71,7 +71,7 @@ The owning form. Read other field values here for cross-field validation.
 signal: AbortSignal;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:584](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L584)
+Defined in: [pipeline/validation/validation.public.ts:581](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L581)
 
 Aborted when this run is cancelled. Pass it to asynchronous work such as `fetch`.
 
@@ -83,6 +83,6 @@ Aborted when this run is cancelled. Pass it to asynchronous work such as `fetch`
 value: TFieldValue;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:590](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L590)
+Defined in: [pipeline/validation/validation.public.ts:587](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L587)
 
 The current value of the field being validated.

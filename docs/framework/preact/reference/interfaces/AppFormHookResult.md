@@ -29,7 +29,7 @@ Defined in: [packages/preact-form/src/AppForm/createFormHookTypes.public.ts:118]
 Defines reusable form options that retain the components registered with
 `createFormHook`.
 
-Use the result with `PreactFormType` when a child component needs the type
+Use the result with `PreactForm` when a child component needs the type
 of one known App Form, including its registered field and form components.
 
 #### Example
@@ -39,7 +39,7 @@ const profileOptions = appFormOptions({
   defaultValues: { name: '' },
 })
 
-type ProfileForm = PreactFormType<typeof profileOptions>
+type ProfileForm = PreactForm<typeof profileOptions>
 
 function NameField({ form }: { form: ProfileForm }) {
   return (

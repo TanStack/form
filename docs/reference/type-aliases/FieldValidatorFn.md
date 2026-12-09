@@ -7,7 +7,7 @@ title: FieldValidatorFn
 type FieldValidatorFn<TFormData, TFieldName, TFieldValue> = ValidatorFn<FieldValidatorContext<TFieldName, TFieldValue, TFormData>, FieldValidateResult>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:603](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L603)
+Defined in: [pipeline/validation/validation.public.ts:600](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L600)
 
 Validates a field's value and reports errors owned by that field.
 

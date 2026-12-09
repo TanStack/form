@@ -3,7 +3,7 @@ id: ServerFormValidatorContext
 title: ServerFormValidatorContext
 ---
 
-Defined in: [pipeline/validation/validation.public.ts:482](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L482)
+Defined in: [pipeline/validation/validation.public.ts:479](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L479)
 
 Values and helpers passed to a server form validation function.
 
@@ -23,7 +23,7 @@ Library-managed. Do not specify explicitly.
 createErrorMap: CreateErrorMapFn<TFormData>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:494](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L494)
+Defined in: [pipeline/validation/validation.public.ts:491](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L491)
 
 Builds a mutable error map from optional form and field errors.
 
@@ -35,7 +35,7 @@ Builds a mutable error map from optional form and field errors.
 createOutput: CreateOutputFn;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:498](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L498)
+Defined in: [pipeline/validation/validation.public.ts:495](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L495)
 
 Creates a successful result to return data in this validator's server `validatorOutputs` entry.
 
@@ -47,7 +47,7 @@ Creates a successful result to return data in this validator's server `validator
 event: "server" | ValidationTrigger;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:484](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L484)
+Defined in: [pipeline/validation/validation.public.ts:481](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L481)
 
 The validation event. `serverValidate` supplies `'server'`.
 
@@ -59,7 +59,7 @@ The validation event. `serverValidate` supplies `'server'`.
 formApi: FormApi<TFormData, any> | undefined;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:488](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L488)
+Defined in: [pipeline/validation/validation.public.ts:485](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L485)
 
 `undefined` during server validation, where no client form instance exists.
 
@@ -71,7 +71,7 @@ Defined in: [pipeline/validation/validation.public.ts:488](https://github.com/Ta
 parseIssues: ParseIssuesFn<TFormData>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:496](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L496)
+Defined in: [pipeline/validation/validation.public.ts:493](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L493)
 
 Converts Standard Schema issues into a mutable error map using the server values.
 
@@ -83,7 +83,7 @@ Converts Standard Schema issues into a mutable error map using the server values
 signal: AbortSignal;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:486](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L486)
+Defined in: [pipeline/validation/validation.public.ts:483](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L483)
 
 Aborted when this run is cancelled. Pass it to asynchronous work such as `fetch`.
 
@@ -92,10 +92,10 @@ Aborted when this run is cancelled. Pass it to asynchronous work such as `fetch`
 ### triggerFieldApi?
 
 ```ts
-optional triggerFieldApi?: AnyFieldApi;
+optional triggerFieldApi?: UnknownFieldApi<TFormData>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:490](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L490)
+Defined in: [pipeline/validation/validation.public.ts:487](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L487)
 
 Absent during server validation, which is not triggered by a client field.
 
@@ -107,6 +107,6 @@ Absent during server validation, which is not triggered by a client field.
 value: TFormData;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:492](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L492)
+Defined in: [pipeline/validation/validation.public.ts:489](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L489)
 
 The complete form values passed to server validation.

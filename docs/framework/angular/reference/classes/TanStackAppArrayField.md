@@ -53,7 +53,7 @@ Defined in: [app-field.ts:56](https://github.com/TanStack/form/blob/main/package
 errorBoundary: InputSignal<boolean | undefined>;
 ```
 
-Defined in: [tanstack-field.ts:146](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L146)
+Defined in: [tanstack-field.ts:145](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L145)
 
 #### Inherited from
 
@@ -67,7 +67,7 @@ Defined in: [tanstack-field.ts:146](https://github.com/TanStack/form/blob/main/p
 errorVisibility: InputSignal<ErrorVisibilityFn<AngularParentFormData<TSource>> | undefined>;
 ```
 
-Defined in: [tanstack-field.ts:145](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L145)
+Defined in: [tanstack-field.ts:144](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L144)
 
 #### Inherited from
 
@@ -81,7 +81,7 @@ Defined in: [tanstack-field.ts:145](https://github.com/TanStack/form/blob/main/p
 protected readonly isArrayField: true = true;
 ```
 
-Defined in: [tanstack-field.ts:294](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L294)
+Defined in: [tanstack-field.ts:293](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L293)
 
 #### Inherited from
 
@@ -100,7 +100,7 @@ listeners: InputSignal<
 | undefined>;
 ```
 
-Defined in: [tanstack-field.ts:128](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L128)
+Defined in: [tanstack-field.ts:127](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L127)
 
 #### Inherited from
 
@@ -114,7 +114,7 @@ Defined in: [tanstack-field.ts:128](https://github.com/TanStack/form/blob/main/p
 name: InputSignal<TFieldName>;
 ```
 
-Defined in: [tanstack-field.ts:126](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L126)
+Defined in: [tanstack-field.ts:125](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L125)
 
 #### Inherited from
 
@@ -128,7 +128,7 @@ Defined in: [tanstack-field.ts:126](https://github.com/TanStack/form/blob/main/p
 tanstackArrayField: InputSignal<TSource>;
 ```
 
-Defined in: [tanstack-field.ts:293](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L293)
+Defined in: [tanstack-field.ts:292](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L292)
 
 #### Inherited from
 
@@ -142,7 +142,7 @@ Defined in: [tanstack-field.ts:293](https://github.com/TanStack/form/blob/main/p
 validators: InputSignal<NoInfer<TFieldValidators> | undefined>;
 ```
 
-Defined in: [tanstack-field.ts:127](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L127)
+Defined in: [tanstack-field.ts:126](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L126)
 
 #### Inherited from
 
@@ -158,7 +158,7 @@ Defined in: [tanstack-field.ts:127](https://github.com/TanStack/form/blob/main/p
 get api(): AngularSourceFieldApi<TSource, TFieldName, TFieldValue, TFieldValidators>;
 ```
 
-Defined in: [tanstack-field.ts:186](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L186)
+Defined in: [tanstack-field.ts:185](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L185)
 
 ##### Returns
 
@@ -176,7 +176,7 @@ Defined in: [tanstack-field.ts:186](https://github.com/TanStack/form/blob/main/p
 protected getSource(): TSource;
 ```
 
-Defined in: [tanstack-field.ts:295](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L295)
+Defined in: [tanstack-field.ts:294](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L294)
 
 #### Returns
 

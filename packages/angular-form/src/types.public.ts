@@ -90,3 +90,17 @@ export type AngularFormField<TValue = any> = FieldApi<
   any,
   any
 >
+
+/**
+ * The core form API for any form value and error types.
+ *
+ * @deprecated Use {@link AngularForm} for Angular form annotations.
+ */
+export type AnyFormApi = FormApi<any, any, any>
+
+/**
+ * A core field API for any field name, value, and error types.
+ *
+ * @deprecated Use {@link AngularFormField} for Angular field annotations.
+ */
+export type AnyFieldApi = FieldApi<any, any, any, any, any, any>

@@ -3,7 +3,7 @@ id: FieldValidator
 title: FieldValidator
 ---
 
-Defined in: [pipeline/validation/validation.public.ts:615](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L615)
+Defined in: [pipeline/validation/validation.public.ts:612](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L612)
 
 Configures validation of a field's value, optionally reacting to related fields.
 
@@ -169,7 +169,7 @@ validation. Configure submission separately with `skipOnSubmit`.
 optional watchFields?: DeepKeys<TFormData>[];
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:633](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L633)
+Defined in: [pipeline/validation/validation.public.ts:630](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L630)
 
 Other field paths whose change or blur events can run this validator.
 

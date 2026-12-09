@@ -26,7 +26,7 @@ Library-managed. Do not specify explicitly.
 ### fieldApi?
 
 ```ts
-optional fieldApi?: AnyFieldApi;
+optional fieldApi?: UnknownFieldApi<TFormData>;
 ```
 
 Defined in: [pipeline/validation/formValidators.public.ts:243](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L243)

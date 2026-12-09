@@ -6,7 +6,7 @@ title: VueFormFieldComponent
 ```ts
 type VueFormFieldComponent<TFormData, TFormError, TFieldComponents> = <TFieldName, TFieldValidators>(props) => VueComponentInstance<VueFormFieldProps<TFormData, TFieldName, DeepValue<TFormData, TFieldName>, TFieldValidators, never, TFormData, TFormError, TFieldComponents>, {
   default: {
-     field: VueFieldApi<TFieldName, DeepValue<TFormData, TFieldName>, ToFieldError<NoInfer<TFieldValidators>, never, TFormError>, TFormData, TFormError, TFieldComponents>;
+     field: TanStackFieldApi<TFieldName, DeepValue<TFormData, TFieldName>, ToFieldError<NoInfer<TFieldValidators>, never, TFormError>, TFormData, TFormError, TFieldComponents>;
   };
 }>;
 ```
@@ -37,6 +37,6 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:121](https://git
 
 `VueComponentInstance`\<[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `never`, `TFormData`, `TFormError`, `TFieldComponents`\>, \{
   `default`: \{
-     `field`: [`VueFieldApi`](VueFieldApi.md)\<`TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `never`, `TFormError`\>, `TFormData`, `TFormError`, `TFieldComponents`\>;
+     `field`: [`TanStackFieldApi`](TanStackFieldApi.md)\<`TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `never`, `TFormError`\>, `TFormData`, `TFormError`, `TFieldComponents`\>;
   \};
 \}\>

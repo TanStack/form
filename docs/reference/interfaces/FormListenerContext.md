@@ -45,7 +45,7 @@ promise to keep it attached to this invocation's lifetime.
 ### triggerFieldApi?
 
 ```ts
-optional triggerFieldApi?: AnyFieldApi;
+optional triggerFieldApi?: UnknownFieldApi<TFormData, TFormError>;
 ```
 
 Defined in: [pipeline/listeners/formListeners.public.ts:16](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/formListeners.public.ts#L16)

@@ -20,9 +20,9 @@ test('erases form values and errors while preserving the core-object shims', () 
   expectTypeOf<AngularForm<any>>().toEqualTypeOf<AngularForm>()
   expectTypeOf<AnyFormApi>().toEqualTypeOf<FormApi<any, any, any>>()
   expectTypeOf<AnyFieldApi>().toEqualTypeOf<
-    FieldApi<string, any, any, any, any, any>
+    FieldApi<any, any, any, any, any, any>
   >()
-  expectTypeOf<AnyFieldApi['name']>().toEqualTypeOf<string>()
+  expectTypeOf<AnyFieldApi['name']>().toBeAny()
 })
 
 test('keeps canonical field names as strings when the value is erased', () => {

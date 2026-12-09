@@ -7,7 +7,7 @@ title: HandleSubmitFn
 type HandleSubmitFn<TFormData> = () => Promise<FormattedValidationError<TFormData>[]>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:191](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L191)
+Defined in: [FormApi/FormApi.public.ts:179](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L179)
 
 Validates the form and calls `onSubmit` when validation succeeds.
 
