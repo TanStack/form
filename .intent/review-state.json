@@ -3,14 +3,14 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "36ed84621184f69cc6359be77693f66a13fa5bcf14dccc9c75297e4a89029eac",
+      "fingerprint": "c00b59ac453dc1b863a41e8f4e8342d0ee4224baf4428bf16e836ee121686aef",
       "snapshot": {
         "examples/react/basic-splitting-form/src/sharedForm.ts": "38b1c538d02c1f2238e3c85f82d56b6528d2034ccbf07cc8df596cacb17a71c9",
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
-        "packages/angular-form/src/types.public.ts": "ca52d10e7fa9d700f5f1ed7a8e9a1e75aab0ff16ddd31c71fc436a40d16d0b75",
+        "packages/angular-form/src/types.public.ts": "703237b1264ca6c6e466983f392b0c3d7e3e5b05b218f865b5984e89883d2605",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "638209ed3799d474c8ac69e976af0f2a674ab5b458b067792afa51f29c3d308b",
         "packages/form-core/skills/form-options/SKILL.md": "893fbf165f2c4035565b8c9a96da7d16310e21236efc9f5838b5216ec6ae4ad6",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "f09bc32f8dc686865ec146d3ddbe08aecaa870aaa912043d6401608596e8a5d1",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "1249654e8de0b83caec02f35581132e675214230c0a2dc4621037f53bcaf53f1",
         "packages/form-core/src/FormApi/formOptions.public.ts": "289e968caa574006351130570ae0f5f366a253add4c53691010c699aac83f4f8",
         "packages/form-core/src/FormApi/formSubmit.public.ts": "17a7a3d429387ddafa8eaade8dd01c6989e329b0c335fb0d570d0e217498045b",
         "packages/form-core/src/submissionAttempt.lib.ts": "e7011760dc71946af069b6eeed773cca85f2ff42d640b4d759e756086713dc4e",
@@ -19,33 +19,32 @@
         "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "ef7d2859d34ef70abfc4e110f2baa5a61ac63aa822f9f9daabc06a8c80946dfe",
         "packages/form-core/tests/validation.test-d.ts": "3badef1cd3f7d06f1f7657851b4f75ed9880d6d380a31bd4ac8f77ed71c5b8cf",
         "packages/lit-form/src/tanstack-form-controller.ts": "c1ca49f8f221dd77ac379cc7338998ff2a0d3da413a53c2719b822e5b49e143f",
-        "packages/lit-form/src/types.public.ts": "a80f21cd765bec20a2e89d977446774c9bf3e5a214d0df7f853f556abc40110e",
+        "packages/lit-form/src/types.public.ts": "c310f473529976a913ca950ee0b1f8295dc232e938f9b53d0b0d7b6cd303ff8b",
         "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "a3dd2d3d970e6dda808017b401fbe6e316f2a8a495ef55fc3731919089594e4d",
         "packages/preact-form/src/PreactForm/useForm.public.ts": "afec03711189e3bf20e8ec0f7de46a82b6060ebe043ae2c4139990751298018a",
-        "packages/preact-form/src/types.public.ts": "b7ea41c951c64a231c3464d4578c3214586f357f0eeb3e8c3eec8e7d27b0989a",
+        "packages/preact-form/src/types.public.ts": "133fb790b620e969f4a4d8750c6d00d9b86970119e87bef839a64d7018f25c2b",
         "packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "5332aa3f5364f9737a97f59cc1c3df703dee5479590f6c28ceef242b32a3b19c",
         "packages/react-form/src/ReactForm/useForm.public.ts": "3aa991e9bde2d36ce98c4c5405c26cae62d5a1bc0c5de756f5f835297e9bb73a",
-        "packages/react-form/src/types.public.ts": "620f1ebe87678b13ee4ad829be2d5a0eb4d500b4ddfb44c78aa604900a410ebf",
+        "packages/react-form/src/types.public.ts": "aec90759e3c6a918c0a89c5168ec91177548b8131f176817e16ad3b4362646f9",
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "ea445996cb6848f93d5abce5a80c1b6c2b6b00adaa23e3826a3281093a4db2ca",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataForm.tsx": "69380f7946d71166871cfbdc83c3cf7ab8a0eff511b8c4f88ff0eeb9faa9985c",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataOrder.test-d.tsx": "6263e29706009b41be1c673668f291928e54bfed8e462cd5965929c242ad355f",
         "packages/react-form/tests/public/submission-handling/submit-metadata.spec.tsx": "7cc3d8d1e60db6dd397d7109f8bae749100a91f5962823889045730b1639217e",
         "packages/solid-form/src/createForm.public.ts": "8c0762db018959258661d84dbae8a3df6aba8c88ef041f5444f3806aa7d122fa",
-        "packages/solid-form/src/types.public.ts": "2884c5934efa1957dfc14d386712ef4fbfdf2a6e96485e080dcd5acb6b4ed8e4",
+        "packages/solid-form/src/types.public.ts": "0d2b635bdd29ae9cc1162f4c2d3cc5ad54d2abe8937883bd8a54f64ab6925207",
         "packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "a2801800e18b65a74ce54c9fdc8f1d522748ca0aa4350af6b1f968bffe404e28",
         "packages/svelte-form/src/createForm.public.ts": "ac5fa580d9b737db16bc8cfda5d1a4239565119072c31f6319c2c78c3c1b4fdd",
-        "packages/svelte-form/src/types.public.ts": "53cdcbde7403a026bd13b045cfaf0771449c6933b81ec96109ec48ef13bb81a8",
+        "packages/svelte-form/src/types.public.ts": "bb14d58c1054faaa272841d5b93f23cce1d24e8bc84cedb015111d0ad7619ec7",
         "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "d47811c10d5bc7bd9e9564152d299767463886f7b2be2467530f45dc1756d1e0",
         "packages/vue-form/src/VueForm/useForm.public.ts": "ea0285fcb3b63ecb6ec903d51a67d2224128b54c26cd248454c725314b8b781b",
-        "packages/vue-form/src/types.public.ts": "8281bab4197c5dc6497a543507b0cf4fe81b171232f360a0fc6167198053842a",
+        "packages/vue-form/src/types.public.ts": "33cd9376006edc263c595d57056b3ee26449e05efe5911e1060c8d6a1a042111",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "f1ff016feeb1ff351a3765eb6eb6b8a3cb8a7d06e3b3d8399cd47b77eba7b710"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
-      "outcome": "updated",
-      "reason": "Added a conditional handoff to the framework-agnostic listeners skill for dependent updates and autosave. Existing options and submission-metadata guidance remains as previously reviewed.",
+      "head": "48037fa33b2c48c95aa961609e08d1abecf11905",
+      "outcome": "no-change",
+      "reason": "Reviewed submit-meta against local alpha at 340fed95fe27f2e43d1da95d404891a38b642115. The merge removes deprecated AnyFormApi/AnyFieldApi declarations from core and retains compatibility aliases in all seven adapters; the published skills already use adapter annotations and inferred options, so their value, error, context, component, and subscription guidance remains accurate. The unmapped Angular and Lit annotation tests assert erased compatibility-alias names while recommended AngularFormField and LitFormField retain string names; these compatibility checks add no guidance task or source evidence needed by existing workflows. Existing form-options, validation, listeners, form-groups, splitting-forms, form-context, and app-forms guidance already covers captured submitMeta, defaults and overrides, event narrowing, group forwarding, and unknown shared metadata. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: task coverage, ownership, prerequisites, and source mappings remain accurate. Checks passed: Intent status with zero problems or stale files; core and React builds; core, React, Angular, and Lit type suites; all 30 focused metadata browser checks across normal and Strict Mode; five exact current metadata/listener examples and a shared-props/context/group-forwarding example compiled through public source entry points. Reused the existing listener runtime evidence after checking the merge introduces no listener runtime changes. Other adapter runtime suites, server execution, and fresh consumer discovery were not rerun.",
       "evidence": [
-        "The packed core package contains the new listener skill and its relative links resolve.",
-        "No option examples or library behavior changed in this handoff."
+        "Changed: packages/angular-form/src/types.public.ts, packages/form-core/src/FormApi/FormApi.public.ts, packages/lit-form/src/types.public.ts, packages/preact-form/src/types.public.ts, packages/react-form/src/types.public.ts, packages/solid-form/src/types.public.ts, packages/svelte-form/src/types.public.ts, packages/vue-form/src/types.public.ts at 48037fa33b2c48c95aa961609e08d1abecf11905"
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
@@ -78,14 +77,14 @@
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "b058b1c48f88a0fa9d6eb850ece21e8cae48e4f83515f24372def21f5301053f",
+      "fingerprint": "a4c88cb40134b00bc996c84795f6a1759291814adff10db70ee80807ef1b77a3",
       "snapshot": {
         "docs/framework/react/guides/handling-submissions.md": "578aa031a2157b363cbfdbd8d4d85fc24f64c91a214c668fba877fe0249fafeb",
         "docs/framework/react/guides/showing-errors.md": "e29ef3af10de27b726486cddab6c71a50772ea1ca4860cdf551af8775d426e3f",
         "docs/overview.md": "d0da1b9af7e03229c48c326c074911aed518726270203ec9d120a8a70cc1eb30",
         "examples/react/basic/src/index.tsx": "d465e5e0adfa91c78e309a28d6f838d0c09d491ae2ceb66619365ff675ffdae8",
         "packages/form-core/skills/validation/SKILL.md": "90f965506b5f89e3c1a19f317a9feffb36a5cce64926745d3b04f46db6f93af1",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "25856026d0407fd6bef9aa9b5af81312ce5d4cc89714ab16d3ecbfe661c334cf",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "f8ead608a8436864b987f05748b2099a874ecd5da6335c2c7c689159589f717b",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "009a155d136f7b88e7832c827e90ce0503a0398fad7bbeaac7de6fa2ba237b01",
         "packages/form-core/src/FormApi/errorVisibility.public.ts": "249f22d944b5e4611417a15e1b28d71436b0b225e7f071af844b9e875e840694",
         "packages/form-core/src/pipeline/eventContext.lib.ts": "42c78b1e9140c748b72eaf1b0915bff1175124b861c6c47be51bde5193b073ec",
@@ -118,16 +117,15 @@
         "packages/react-form/tests/public/validation-execution/submit-only-validation.spec.tsx": "748ff2eea362005f301722e5374bff8a03dea1f33e42edb2a37d5385d5963289",
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
-      "outcome": "updated",
-      "reason": "Added a handoff to listeners for value-changing side effects while preserving validation scheduling, metadata, and error guidance.",
+      "head": "48037fa33b2c48c95aa961609e08d1abecf11905",
+      "outcome": "no-change",
+      "reason": "Reviewed submit-meta against local alpha at 340fed95fe27f2e43d1da95d404891a38b642115. The merge removes deprecated AnyFormApi/AnyFieldApi declarations from core and retains compatibility aliases in all seven adapters; the published skills already use adapter annotations and inferred options, so their value, error, context, component, and subscription guidance remains accurate. The unmapped Angular and Lit annotation tests assert erased compatibility-alias names while recommended AngularFormField and LitFormField retain string names; these compatibility checks add no guidance task or source evidence needed by existing workflows. Existing form-options, validation, listeners, form-groups, splitting-forms, form-context, and app-forms guidance already covers captured submitMeta, defaults and overrides, event narrowing, group forwarding, and unknown shared metadata. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: task coverage, ownership, prerequisites, and source mappings remain accurate. Checks passed: Intent status with zero problems or stale files; core and React builds; core, React, Angular, and Lit type suites; all 30 focused metadata browser checks across normal and Strict Mode; five exact current metadata/listener examples and a shared-props/context/group-forwarding example compiled through public source entry points. Reused the existing listener runtime evidence after checking the merge introduces no listener runtime changes. Other adapter runtime suites, server execution, and fresh consumer discovery were not rerun.",
       "evidence": [
-        "Reviewed the side-effect boundary against the public listener API and existing validation guidance.",
-        "All 50 focused public React behavior checks pass, and the React package type check passes."
+        "Changed: packages/form-core/src/FieldApi/FieldApi.public.ts at 48037fa33b2c48c95aa961609e08d1abecf11905"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "5952109cd1d9c11a29e721417a03ca0dfa8a0111bf973b8428452ad170d4b53a",
+      "fingerprint": "a6c96184ae1d6c697577752c5d4c9d94cb27dafe84ecf56628200264d731b561",
       "snapshot": {
         "_artifacts/domain_map.yaml": "da41b1384f498eb61f2fb86a218e1be54883b0c15bc1f904978fa0766e9a680b",
         "_artifacts/skill_spec.md": "37c6e8fa9c844b2b6741513bd7b340deb723befb79c4ea4e3c5fba4c755c72d2",
@@ -167,7 +165,7 @@
         "examples/react/standard-schema/package.json": "dcf4c41100c1f67e4abe7829daf02e1863caeb24225e7b71008ac7fb6d738843",
         "examples/react/standard-schema/src/index.tsx": "9ab503f0dc2a91b786e7076341c09413c9bd30ace457e9be2aeab0905b0aa669",
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
-        "packages/angular-form/src/types.public.ts": "ca52d10e7fa9d700f5f1ed7a8e9a1e75aab0ff16ddd31c71fc436a40d16d0b75",
+        "packages/angular-form/src/types.public.ts": "703237b1264ca6c6e466983f392b0c3d7e3e5b05b218f865b5984e89883d2605",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "638209ed3799d474c8ac69e976af0f2a674ab5b458b067792afa51f29c3d308b",
         "packages/form-core/skills/form-options/SKILL.md": "893fbf165f2c4035565b8c9a96da7d16310e21236efc9f5838b5216ec6ae4ad6",
         "packages/form-core/skills/listeners/SKILL.md": "4ea8e99a537908afacf6922fc306d7b073119a96816a85f3a144b3d718ac152e",
@@ -175,12 +173,12 @@
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
         "packages/form-core/skills/validation/SKILL.md": "90f965506b5f89e3c1a19f317a9feffb36a5cce64926745d3b04f46db6f93af1",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "5b8f2bd4b7c86d5c88af8e64b0fbe42ec29da056f37affde9e61df36f86a9a6c",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "25856026d0407fd6bef9aa9b5af81312ce5d4cc89714ab16d3ecbfe661c334cf",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "f8ead608a8436864b987f05748b2099a874ecd5da6335c2c7c689159589f717b",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "009a155d136f7b88e7832c827e90ce0503a0398fad7bbeaac7de6fa2ba237b01",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
         "packages/form-core/src/FormApi/FormApi.lib.ts": "9917f91935a6b550d693777b9caa16b2acb2b6837fda2d49bc3dbefb0dbe6908",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "f09bc32f8dc686865ec146d3ddbe08aecaa870aaa912043d6401608596e8a5d1",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "1249654e8de0b83caec02f35581132e675214230c0a2dc4621037f53bcaf53f1",
         "packages/form-core/src/FormApi/array-methods.lib.ts": "64fd1f3c401f1781009a3b672048d02049d5ee3769120d228061c39ec1f82631",
         "packages/form-core/src/FormApi/errorVisibility.public.ts": "249f22d944b5e4611417a15e1b28d71436b0b225e7f071af844b9e875e840694",
         "packages/form-core/src/FormApi/formOptions.lib.ts": "291fb1e96752cb9ec53715753c3f934cd48b499390fef48070ef7eccbc7c7ee0",
@@ -214,10 +212,10 @@
         "packages/form-core/tests/validation.test-d.ts": "3badef1cd3f7d06f1f7657851b4f75ed9880d6d380a31bd4ac8f77ed71c5b8cf",
         "packages/form-core/tests/validation/submitMetadata.test-d.ts": "5b869c301b1445e58476c3386fdbfbbd3c6d0fc2b8933be53ce175639d948964",
         "packages/lit-form/src/tanstack-form-controller.ts": "c1ca49f8f221dd77ac379cc7338998ff2a0d3da413a53c2719b822e5b49e143f",
-        "packages/lit-form/src/types.public.ts": "a80f21cd765bec20a2e89d977446774c9bf3e5a214d0df7f853f556abc40110e",
+        "packages/lit-form/src/types.public.ts": "c310f473529976a913ca950ee0b1f8295dc232e938f9b53d0b0d7b6cd303ff8b",
         "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "a3dd2d3d970e6dda808017b401fbe6e316f2a8a495ef55fc3731919089594e4d",
         "packages/preact-form/src/PreactForm/useForm.public.ts": "afec03711189e3bf20e8ec0f7de46a82b6060ebe043ae2c4139990751298018a",
-        "packages/preact-form/src/types.public.ts": "b7ea41c951c64a231c3464d4578c3214586f357f0eeb3e8c3eec8e7d27b0989a",
+        "packages/preact-form/src/types.public.ts": "133fb790b620e969f4a4d8750c6d00d9b86970119e87bef839a64d7018f25c2b",
         "packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "5332aa3f5364f9737a97f59cc1c3df703dee5479590f6c28ceef242b32a3b19c",
         "packages/react-form/skills/app-forms/SKILL.md": "11aff3e7315ee449e750605d21fcc2aa20ad9c4767a5808bde327aac8fd18abf",
         "packages/react-form/skills/arrays/SKILL.md": "bcc29ace3efc8283a0fab418623d688cb43a6089870cfef7a733a819905a7c0d",
@@ -245,7 +243,7 @@
         "packages/react-form/src/ReactForm/useForm.public.ts": "3aa991e9bde2d36ce98c4c5405c26cae62d5a1bc0c5de756f5f835297e9bb73a",
         "packages/react-form/src/Subscribe.public.tsx": "0950e879f9d69e6168f8ce62d7bfcacfe3c60ed2daff4b1d3ded7f68dd374263",
         "packages/react-form/src/index.ts": "462c13672142e50906dbdc4b892365145b8e15c8b8dc51ef697eea5f1719d5cf",
-        "packages/react-form/src/types.public.ts": "620f1ebe87678b13ee4ad829be2d5a0eb4d500b4ddfb44c78aa604900a410ebf",
+        "packages/react-form/src/types.public.ts": "aec90759e3c6a918c0a89c5168ec91177548b8131f176817e16ad3b4362646f9",
         "packages/react-form/tests/FormGroup.test-d.tsx": "e06c34d8ba270fddad6e064fd4c17f3f3e2bf0ae0571b6b98871c18938c57264",
         "packages/react-form/tests/any-api-assignability.test-d.tsx": "c4767222768373731a371aa6a44e2dfefecad843132b001462b690874fef2a95",
         "packages/react-form/tests/public/array-field-subscriptions/AppArrayMetaSubscriptions.tsx": "da3ba4a6a7b65c364eba06c7ce03c0e51d2e20181365ece9b07732d5ceacf7c5",
@@ -323,35 +321,32 @@
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1",
         "packages/solid-form/src/createForm.public.ts": "8c0762db018959258661d84dbae8a3df6aba8c88ef041f5444f3806aa7d122fa",
-        "packages/solid-form/src/types.public.ts": "2884c5934efa1957dfc14d386712ef4fbfdf2a6e96485e080dcd5acb6b4ed8e4",
+        "packages/solid-form/src/types.public.ts": "0d2b635bdd29ae9cc1162f4c2d3cc5ad54d2abe8937883bd8a54f64ab6925207",
         "packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "a2801800e18b65a74ce54c9fdc8f1d522748ca0aa4350af6b1f968bffe404e28",
         "packages/svelte-form/src/createForm.public.ts": "ac5fa580d9b737db16bc8cfda5d1a4239565119072c31f6319c2c78c3c1b4fdd",
-        "packages/svelte-form/src/types.public.ts": "53cdcbde7403a026bd13b045cfaf0771449c6933b81ec96109ec48ef13bb81a8",
+        "packages/svelte-form/src/types.public.ts": "bb14d58c1054faaa272841d5b93f23cce1d24e8bc84cedb015111d0ad7619ec7",
         "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "d47811c10d5bc7bd9e9564152d299767463886f7b2be2467530f45dc1756d1e0",
         "packages/vue-form/src/VueForm/useForm.public.ts": "ea0285fcb3b63ecb6ec903d51a67d2224128b54c26cd248454c725314b8b781b",
-        "packages/vue-form/src/types.public.ts": "8281bab4197c5dc6497a543507b0cf4fe81b171232f360a0fc6167198053842a",
+        "packages/vue-form/src/types.public.ts": "33cd9376006edc263c595d57056b3ee26449e05efe5911e1060c8d6a1a042111",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "f1ff016feeb1ff351a3765eb6eb6b8a3cb8a7d06e3b3d8399cd47b77eba7b710"
       },
-      "head": "58ee05468747b17fe13e627cc81bc16ac79ca46a",
-      "outcome": "updated",
-      "reason": "Added the user-requested knip.json exclusion to review.ignore in _artifacts/skill_tree.yaml. Knip's repository analysis configuration does not change the published Form usage guidance or the task coverage in domain_map.yaml and skill_spec.md.",
+      "head": "48037fa33b2c48c95aa961609e08d1abecf11905",
+      "outcome": "no-change",
+      "reason": "Reviewed submit-meta against local alpha at 340fed95fe27f2e43d1da95d404891a38b642115. The merge removes deprecated AnyFormApi/AnyFieldApi declarations from core and retains compatibility aliases in all seven adapters; the published skills already use adapter annotations and inferred options, so their value, error, context, component, and subscription guidance remains accurate. The unmapped Angular and Lit annotation tests assert erased compatibility-alias names while recommended AngularFormField and LitFormField retain string names; these compatibility checks add no guidance task or source evidence needed by existing workflows. Existing form-options, validation, listeners, form-groups, splitting-forms, form-context, and app-forms guidance already covers captured submitMeta, defaults and overrides, event narrowing, group forwarding, and unknown shared metadata. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: task coverage, ownership, prerequisites, and source mappings remain accurate. Checks passed: Intent status with zero problems or stale files; core and React builds; core, React, Angular, and Lit type suites; all 30 focused metadata browser checks across normal and Strict Mode; five exact current metadata/listener examples and a shared-props/context/group-forwarding example compiled through public source entry points. Reused the existing listener runtime evidence after checking the merge introduces no listener runtime changes. Other adapter runtime suites, server execution, and fresh consumer discovery were not rerun.",
       "evidence": [
-        "Before the exclusion, intent:status and intent:review against local form-type-rework at 657360f95390fd2d3c9d9bf741ac6fb24622d04e reported source:knip.json as the sole pending item.",
-        "After the exclusion, both reports omit source:knip.json and report only planning:_artifacts, with _artifacts/skill_tree.yaml as its sole changed file. Status reports no authoring problems or stale generated files.",
-        "Inspected review.ignore handling in the installed Intent CLI and the planning inventory. Only the knip.json exclusion was added; published skills, mappings, task coverage, and the other two planning documents remain unchanged.",
-        "pnpm exec prettier --check _artifacts/skill_tree.yaml and git diff --check passed. Library code and examples were unchanged by this task, so runtime and type suites were not run."
+        "Changed: packages/angular-form/src/types.public.ts, packages/form-core/src/FieldApi/FieldApi.public.ts, packages/form-core/src/FormApi/FormApi.public.ts, packages/lit-form/src/types.public.ts, packages/preact-form/src/types.public.ts, packages/react-form/src/types.public.ts, packages/solid-form/src/types.public.ts, packages/svelte-form/src/types.public.ts, packages/vue-form/src/types.public.ts at 48037fa33b2c48c95aa961609e08d1abecf11905"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "a8ab17b45e0881b49eb44b16b01d0dce16e904d33676c820320260fe9ef2558d",
+      "fingerprint": "98e504996e4f421691bb13e8597374016e82dfb8d76c9c73bdc5b6a14bd235a6",
       "snapshot": {
         "docs/framework/react/guides/default-options.md": "6975b9241f3018669ef1d0eebff73c4d6324ab48fc0f521883febda83ab03da9",
         "examples/react/large-form/src/hooks/form.tsx": "21dd65b4578aaa11e1125e1b6d4c377b70de2ad2552862b8ff4843c277968195",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "5b8f2bd4b7c86d5c88af8e64b0fbe42ec29da056f37affde9e61df36f86a9a6c",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "25856026d0407fd6bef9aa9b5af81312ce5d4cc89714ab16d3ecbfe661c334cf",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "f8ead608a8436864b987f05748b2099a874ecd5da6335c2c7c689159589f717b",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
         "packages/form-core/src/FormApi/FormApi.lib.ts": "9917f91935a6b550d693777b9caa16b2acb2b6837fda2d49bc3dbefb0dbe6908",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "f09bc32f8dc686865ec146d3ddbe08aecaa870aaa912043d6401608596e8a5d1",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "1249654e8de0b83caec02f35581132e675214230c0a2dc4621037f53bcaf53f1",
         "packages/form-core/src/FormApi/formOptions.lib.ts": "291fb1e96752cb9ec53715753c3f934cd48b499390fef48070ef7eccbc7c7ee0",
         "packages/form-core/src/FormApi/formOptions.public.ts": "289e968caa574006351130570ae0f5f366a253add4c53691010c699aac83f4f8",
         "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "b829371186c216c4e632d5aed80265b19bb28c47727f77f6a167c4a8580fc780",
@@ -366,7 +361,7 @@
         "packages/react-form/src/AppForm/helpers/fieldComponent.public.ts": "5136dfc04448f083317539fd136a76da43139d81a49a8dccb7de9d2298dc9153",
         "packages/react-form/src/AppForm/helpers/formComponent.public.ts": "85a617d6c9664b563f85c110ab263af6e2965618001854525f67cef540a1a6b7",
         "packages/react-form/src/AppForm/initializeAppForm.lib.ts": "059b8944aa4903978e169d402abc56bc32bb05a411a68370c82125100c52bc4b",
-        "packages/react-form/src/types.public.ts": "620f1ebe87678b13ee4ad829be2d5a0eb4d500b4ddfb44c78aa604900a410ebf",
+        "packages/react-form/src/types.public.ts": "aec90759e3c6a918c0a89c5168ec91177548b8131f176817e16ad3b4362646f9",
         "packages/react-form/tests/public/field-components/DiscriminatedFieldProps.test-d.tsx": "ddf0aaed783b428c5c5b9e08c24a0e92287182209b5adfd055cd0ba1d1b4a4b9",
         "packages/react-form/tests/public/field-components/FieldComponentInference.test-d.tsx": "db89384e04a8f7bf62f332e74c5dd876c6064546335e71f64ee19e05ffc56043",
         "packages/react-form/tests/public/field-components/FieldComponentInjection.test-d.tsx": "d4adc968a22eec12bbf50b845a67c4b1662e59545bcd9b64eb8bdc0d0089525b",
@@ -399,12 +394,11 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
-      "outcome": "updated",
-      "reason": "Added an Intent handoff to the core listener skill for execution semantics and cancellation. Shared default composition and application-hook guidance remain owned here and unchanged by this addition.",
+      "head": "48037fa33b2c48c95aa961609e08d1abecf11905",
+      "outcome": "no-change",
+      "reason": "Reviewed submit-meta against local alpha at 340fed95fe27f2e43d1da95d404891a38b642115. The merge removes deprecated AnyFormApi/AnyFieldApi declarations from core and retains compatibility aliases in all seven adapters; the published skills already use adapter annotations and inferred options, so their value, error, context, component, and subscription guidance remains accurate. The unmapped Angular and Lit annotation tests assert erased compatibility-alias names while recommended AngularFormField and LitFormField retain string names; these compatibility checks add no guidance task or source evidence needed by existing workflows. Existing form-options, validation, listeners, form-groups, splitting-forms, form-context, and app-forms guidance already covers captured submitMeta, defaults and overrides, event narrowing, group forwarding, and unknown shared metadata. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: task coverage, ownership, prerequisites, and source mappings remain accurate. Checks passed: Intent status with zero problems or stale files; core and React builds; core, React, Angular, and Lit type suites; all 30 focused metadata browser checks across normal and Strict Mode; five exact current metadata/listener examples and a shared-props/context/group-forwarding example compiled through public source entry points. Reused the existing listener runtime evidence after checking the merge introduces no listener runtime changes. Other adapter runtime suites, server execution, and fresh consumer discovery were not rerun.",
       "evidence": [
-        "All eight React skills pass Intent validation.",
-        "The new core skill describes array evaluation order, asynchronous completion, and submission independence; default composition remains in app-forms."
+        "Changed: packages/form-core/src/FieldApi/FieldApi.public.ts, packages/form-core/src/FormApi/FormApi.public.ts, packages/react-form/src/types.public.ts at 48037fa33b2c48c95aa961609e08d1abecf11905"
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
@@ -482,7 +476,7 @@
       ]
     },
     "skill:packages/react-form/skills/form-context/SKILL.md": {
-      "fingerprint": "02c3eca4cc22817054739c17f8d1a24a94d234ec69c28f4d52afc89a1aaa8b24",
+      "fingerprint": "4042449b15c39110bcc00ee295a875e06d894f449a599a21ba2a4644e5532604",
       "snapshot": {
         "packages/form-core/src/FormApi/formOptions.public.ts": "289e968caa574006351130570ae0f5f366a253add4c53691010c699aac83f4f8",
         "packages/form-core/src/validation/state.public.ts": "6c65c4e3faca3436d86c11f036e264c7db1979537ecb74de5ef911e1ee801122",
@@ -492,28 +486,19 @@
         "packages/react-form/src/AppForm/helpers/getFormHookHelpers.public.ts": "a4f7146f886ec062cc0f25c9198437367fe1aaf9a2bc1f8f887e9d20cf20df28",
         "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "d35540b4e8a46076aeb576fbe83c32b977473da080a3f8bf07d9dc26ee196edf",
         "packages/react-form/src/ReactForm/useForm.public.ts": "3aa991e9bde2d36ce98c4c5405c26cae62d5a1bc0c5de756f5f835297e9bb73a",
-        "packages/react-form/src/types.public.ts": "620f1ebe87678b13ee4ad829be2d5a0eb4d500b4ddfb44c78aa604900a410ebf",
+        "packages/react-form/src/types.public.ts": "aec90759e3c6a918c0a89c5168ec91177548b8131f176817e16ad3b4362646f9",
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "ea445996cb6848f93d5abce5a80c1b6c2b6b00adaa23e3826a3281093a4db2ca",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
-      "outcome": "updated",
-      "reason": "Documented that typed providers and hooks retain the metadata contract of their shared ReactForm options, and linked the shared-options contract. Added public metadata type evidence; compiled a provider/consumer using the published public context factory.",
+      "head": "48037fa33b2c48c95aa961609e08d1abecf11905",
+      "outcome": "no-change",
+      "reason": "Reviewed submit-meta against local alpha at 340fed95fe27f2e43d1da95d404891a38b642115. The merge removes deprecated AnyFormApi/AnyFieldApi declarations from core and retains compatibility aliases in all seven adapters; the published skills already use adapter annotations and inferred options, so their value, error, context, component, and subscription guidance remains accurate. The unmapped Angular and Lit annotation tests assert erased compatibility-alias names while recommended AngularFormField and LitFormField retain string names; these compatibility checks add no guidance task or source evidence needed by existing workflows. Existing form-options, validation, listeners, form-groups, splitting-forms, form-context, and app-forms guidance already covers captured submitMeta, defaults and overrides, event narrowing, group forwarding, and unknown shared metadata. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: task coverage, ownership, prerequisites, and source mappings remain accurate. Checks passed: Intent status with zero problems or stale files; core and React builds; core, React, Angular, and Lit type suites; all 30 focused metadata browser checks across normal and Strict Mode; five exact current metadata/listener examples and a shared-props/context/group-forwarding example compiled through public source entry points. Reused the existing listener runtime evidence after checking the merge introduces no listener runtime changes. Other adapter runtime suites, server execution, and fresh consumer discovery were not rerun.",
       "evidence": [
-        "packages/react-form/skills/form-context/SKILL.md",
-        "packages/react-form/src/types.public.ts",
-        "packages/react-form/src/AppForm/helpers/formContext.public.ts",
-        "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx",
-        "/tmp/submit-meta-intent-examples/shared-and-group.tsx",
-        "pnpm --dir packages/form-core test:types --pretty false: passed.",
-        "pnpm --dir packages/react-form test:types --pretty false: passed, including metadata inference, event narrowing, property order, and existing public error/annotation cases.",
-        "pnpm --dir packages/react-form test:lib tests/public/submission-handling/submit-metadata.spec.tsx tests/public/submission-handling/submit-metadata-events.spec.tsx --coverage.enabled=false --no-passWithNoTests: 30 passed across normal and Strict Mode.",
-        "pnpm exec tsc -p /tmp/submit-meta-intent-examples/tsconfig.json --pretty false: passed for the two exact new snippets and shared props, typed context, and group-to-parent forwarding under repository compiler defaults.",
-        "pnpm exec intent validate: all 11 skill files passed; maintainer sync completed and the synchronized tree diff was inspected."
+        "Changed: packages/react-form/src/types.public.ts at 48037fa33b2c48c95aa961609e08d1abecf11905"
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "54b5c4f84c417b2e083e8d4eba73580369b06c81b427145c8675d68dbbd10aa1",
+      "fingerprint": "3531e859febec5d40ceba79c5311d7a6738f49942232db4cfc26cea4ea774119",
       "snapshot": {
         "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
         "docs/migrate-from-v1.md": "63744b54ddb807b8ba2acd3a571912863be4afd97f7677bb7927e112abcd1f5e",
@@ -522,19 +507,18 @@
         "packages/react-form/src/ReactForm/Components.lib.tsx": "c39983d3435e0873c3f8a74102ab9bba6551817cb39a6d1225e654d2bd9c2271",
         "packages/react-form/src/ReactForm/Components.public.ts": "28638adbccb121f58046a6b647aeead2f9423d63fa97bc16eeb6edb2dede9609",
         "packages/react-form/src/Subscribe.public.tsx": "0950e879f9d69e6168f8ce62d7bfcacfe3c60ed2daff4b1d3ded7f68dd374263",
-        "packages/react-form/src/types.public.ts": "620f1ebe87678b13ee4ad829be2d5a0eb4d500b4ddfb44c78aa604900a410ebf",
+        "packages/react-form/src/types.public.ts": "aec90759e3c6a918c0a89c5168ec91177548b8131f176817e16ad3b4362646f9",
         "packages/react-form/tests/public/array-field-subscriptions/AppArrayMetaSubscriptions.tsx": "da3ba4a6a7b65c364eba06c7ce03c0e51d2e20181365ece9b07732d5ceacf7c5",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "d28e8e3dc6c16a32f82f26a4724af3cfcac46a057767b90917f8957b14ec2481",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayMetaSubscription.tsx": "9a88b9d63ef90fa9da640ef7bf3242735e9e19ca31c40a21b6a8f47f5166d330",
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
-      "outcome": "updated",
-      "reason": "Added an Intent handoff for event-driven side effects while keeping rendered state subscriptions and all existing examples in this React skill.",
+      "head": "48037fa33b2c48c95aa961609e08d1abecf11905",
+      "outcome": "no-change",
+      "reason": "Reviewed submit-meta against local alpha at 340fed95fe27f2e43d1da95d404891a38b642115. The merge removes deprecated AnyFormApi/AnyFieldApi declarations from core and retains compatibility aliases in all seven adapters; the published skills already use adapter annotations and inferred options, so their value, error, context, component, and subscription guidance remains accurate. The unmapped Angular and Lit annotation tests assert erased compatibility-alias names while recommended AngularFormField and LitFormField retain string names; these compatibility checks add no guidance task or source evidence needed by existing workflows. Existing form-options, validation, listeners, form-groups, splitting-forms, form-context, and app-forms guidance already covers captured submitMeta, defaults and overrides, event narrowing, group forwarding, and unknown shared metadata. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: task coverage, ownership, prerequisites, and source mappings remain accurate. Checks passed: Intent status with zero problems or stale files; core and React builds; core, React, Angular, and Lit type suites; all 30 focused metadata browser checks across normal and Strict Mode; five exact current metadata/listener examples and a shared-props/context/group-forwarding example compiled through public source entry points. Reused the existing listener runtime evidence after checking the merge introduces no listener runtime changes. Other adapter runtime suites, server execution, and fresh consumer discovery were not rerun.",
       "evidence": [
-        "All eight React skills pass Intent validation.",
-        "Only the task-routing paragraph changed; the public React checks and package type check pass."
+        "Changed: packages/react-form/src/types.public.ts at 48037fa33b2c48c95aa961609e08d1abecf11905"
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
@@ -1062,7 +1046,7 @@
       ]
     },
     "skill:packages/react-form/skills/splitting-forms/SKILL.md": {
-      "fingerprint": "7222cb7b1f7dcb16001a6326b74c0d5760cfc578d1092a99cf97e33f0a24fef2",
+      "fingerprint": "518f832709fe4fe45ff6d5ee7d1179aaaa10653930ff5ff2424d183f4e6e79c1",
       "snapshot": {
         "docs/framework/react/guides/handling-submissions.md": "578aa031a2157b363cbfdbd8d4d85fc24f64c91a214c668fba877fe0249fafeb",
         "docs/framework/react/guides/splitting-forms.md": "aa9dd754733c21d4e2265defb67798ab6f1b12549faceda1bc3dd03aa15356c2",
@@ -1079,27 +1063,18 @@
         "packages/react-form/src/AppForm/createFormHook.public.ts": "5e07d73f7a9f94eb851bb87c91a585bbcc81b33925e30ed17e401a7284f6b05f",
         "packages/react-form/src/ReactForm/formApiTypes.public.ts": "519eaa5a16afb74fb9b603b5b0a2409fae8668236cfeaecd83de8618d4824a74",
         "packages/react-form/src/index.ts": "462c13672142e50906dbdc4b892365145b8e15c8b8dc51ef697eea5f1719d5cf",
-        "packages/react-form/src/types.public.ts": "620f1ebe87678b13ee4ad829be2d5a0eb4d500b4ddfb44c78aa604900a410ebf",
+        "packages/react-form/src/types.public.ts": "aec90759e3c6a918c0a89c5168ec91177548b8131f176817e16ad3b4362646f9",
         "packages/react-form/tests/any-api-assignability.test-d.tsx": "c4767222768373731a371aa6a44e2dfefecad843132b001462b690874fef2a95",
         "packages/react-form/tests/public/form-options/SharedSubmitErrors.test-d.tsx": "f08326d6298de37725d4a1b501d88abbf310afb4ed7fe193afbcb85d735ebae2",
         "packages/react-form/tests/public/shared-form/WithValidators.test-d.tsx": "2011b4a17107a4fdfbca6bf67318de783a0bbd98ab692e84ec50c2e8e4e8c44d",
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "ea445996cb6848f93d5abce5a80c1b6c2b6b00adaa23e3826a3281093a4db2ca",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
-      "outcome": "updated",
-      "reason": "Corrected the shared-options requirement to include submitMeta alongside defaultValues and validators. Explained that metadata added only at parent creation cannot update a ReactForm type derived from options without it. Added public metadata type mapping.",
+      "head": "48037fa33b2c48c95aa961609e08d1abecf11905",
+      "outcome": "no-change",
+      "reason": "Reviewed submit-meta against local alpha at 340fed95fe27f2e43d1da95d404891a38b642115. The merge removes deprecated AnyFormApi/AnyFieldApi declarations from core and retains compatibility aliases in all seven adapters; the published skills already use adapter annotations and inferred options, so their value, error, context, component, and subscription guidance remains accurate. The unmapped Angular and Lit annotation tests assert erased compatibility-alias names while recommended AngularFormField and LitFormField retain string names; these compatibility checks add no guidance task or source evidence needed by existing workflows. Existing form-options, validation, listeners, form-groups, splitting-forms, form-context, and app-forms guidance already covers captured submitMeta, defaults and overrides, event narrowing, group forwarding, and unknown shared metadata. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: task coverage, ownership, prerequisites, and source mappings remain accurate. Checks passed: Intent status with zero problems or stale files; core and React builds; core, React, Angular, and Lit type suites; all 30 focused metadata browser checks across normal and Strict Mode; five exact current metadata/listener examples and a shared-props/context/group-forwarding example compiled through public source entry points. Reused the existing listener runtime evidence after checking the merge introduces no listener runtime changes. Other adapter runtime suites, server execution, and fresh consumer discovery were not rerun.",
       "evidence": [
-        "packages/react-form/skills/splitting-forms/SKILL.md",
-        "packages/react-form/src/types.public.ts",
-        "packages/react-form/src/ReactForm/formApiTypes.public.ts",
-        "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx",
-        "/tmp/submit-meta-intent-examples/shared-and-group.tsx",
-        "pnpm --dir packages/form-core test:types --pretty false: passed.",
-        "pnpm --dir packages/react-form test:types --pretty false: passed, including metadata inference, event narrowing, property order, and existing public error/annotation cases.",
-        "pnpm --dir packages/react-form test:lib tests/public/submission-handling/submit-metadata.spec.tsx tests/public/submission-handling/submit-metadata-events.spec.tsx --coverage.enabled=false --no-passWithNoTests: 30 passed across normal and Strict Mode.",
-        "pnpm exec tsc -p /tmp/submit-meta-intent-examples/tsconfig.json --pretty false: passed for the two exact new snippets and shared props, typed context, and group-to-parent forwarding under repository compiler defaults.",
-        "pnpm exec intent validate: all 11 skill files passed; maintainer sync completed and the synchronized tree diff was inspected."
+        "Changed: packages/react-form/src/types.public.ts at 48037fa33b2c48c95aa961609e08d1abecf11905"
       ]
     },
     "source:packages/preact-form/src/AppForm/createFormHookTypes.public.ts": {
@@ -3791,17 +3766,15 @@
       ]
     },
     "source:packages/angular-form/tests/public/annotations/annotations.test-d.ts": {
-      "fingerprint": "3bc873e127096a1442f2bc7a7b76be2e41b8475c1b99e6b4ad4a17fc2ea5f017",
+      "fingerprint": "2fe853484b7ee8f02d20f47b4e5139a81e130d6c2b5388c75972dffd0cbd0074",
       "snapshot": {
-        "packages/angular-form/tests/public/annotations/annotations.test-d.ts": "9b460b0dcbcdc67b047f02429dd5054945e3b7c72754433ae136dd9f729dd248"
+        "packages/angular-form/tests/public/annotations/annotations.test-d.ts": "4992af846e58902d30e4206671778930502ffbc37370b0c405669a7a23aa47f0"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
+      "head": "48037fa33b2c48c95aa961609e08d1abecf11905",
       "outcome": "no-change",
-      "reason": "Annotation assertions now include the metadata-erasure parameter and the core AnyFieldApi shim has a string name. Published guidance already recommends adapter annotations and does not promise any-typed names for deprecated shims; no additional guidance or task is needed.",
+      "reason": "Reviewed submit-meta against local alpha at 340fed95fe27f2e43d1da95d404891a38b642115. The merge removes deprecated AnyFormApi/AnyFieldApi declarations from core and retains compatibility aliases in all seven adapters; the published skills already use adapter annotations and inferred options, so their value, error, context, component, and subscription guidance remains accurate. The unmapped Angular and Lit annotation tests assert erased compatibility-alias names while recommended AngularFormField and LitFormField retain string names; these compatibility checks add no guidance task or source evidence needed by existing workflows. Existing form-options, validation, listeners, form-groups, splitting-forms, form-context, and app-forms guidance already covers captured submitMeta, defaults and overrides, event narrowing, group forwarding, and unknown shared metadata. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: task coverage, ownership, prerequisites, and source mappings remain accurate. Checks passed: Intent status with zero problems or stale files; core and React builds; core, React, Angular, and Lit type suites; all 30 focused metadata browser checks across normal and Strict Mode; five exact current metadata/listener examples and a shared-props/context/group-forwarding example compiled through public source entry points. Reused the existing listener runtime evidence after checking the merge introduces no listener runtime changes. Other adapter runtime suites, server execution, and fresh consumer discovery were not rerun.",
       "evidence": [
-        "packages/angular-form/tests/public/annotations/annotations.test-d.ts",
-        "Reviewed against 657360f95390fd2d3c9d9bf741ac6fb24622d04e with the current published guidance and all three planning records.",
-        "Inspected the annotation diff alongside the core deprecated aliases and adapter types.public.ts. This adapter type suite was not run; core and React type suites passed."
+        "Changed: packages/angular-form/tests/public/annotations/annotations.test-d.ts at 48037fa33b2c48c95aa961609e08d1abecf11905"
       ]
     },
     "source:packages/angular-form/tests/public/annotations/removed-exports.test-d.ts": {
@@ -4031,17 +4004,15 @@
       ]
     },
     "source:packages/lit-form/tests/public/annotations/annotations.test-d.ts": {
-      "fingerprint": "1864b2c04239f2f9485d7bb18faf16146291711598644f11d2bce259d6eb9043",
+      "fingerprint": "7feba10bf92abf53a5568699bc8d3edf4c9ecc8bcebd440334d4db3d79f000b3",
       "snapshot": {
-        "packages/lit-form/tests/public/annotations/annotations.test-d.ts": "0b73b17f82a3f03402cc7b463f6608d9158d2dc185334a7bad8d5d7c47dbd69d"
+        "packages/lit-form/tests/public/annotations/annotations.test-d.ts": "b803421ba264ea73dfec1b02d228b9c702fd1ba1b9320337bb3a7ebe1052631d"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
+      "head": "48037fa33b2c48c95aa961609e08d1abecf11905",
       "outcome": "no-change",
-      "reason": "Annotation assertions now include the metadata-erasure parameter and the core AnyFieldApi shim has a string name. Published guidance already recommends adapter annotations and does not promise any-typed names for deprecated shims; no additional guidance or task is needed.",
+      "reason": "Reviewed submit-meta against local alpha at 340fed95fe27f2e43d1da95d404891a38b642115. The merge removes deprecated AnyFormApi/AnyFieldApi declarations from core and retains compatibility aliases in all seven adapters; the published skills already use adapter annotations and inferred options, so their value, error, context, component, and subscription guidance remains accurate. The unmapped Angular and Lit annotation tests assert erased compatibility-alias names while recommended AngularFormField and LitFormField retain string names; these compatibility checks add no guidance task or source evidence needed by existing workflows. Existing form-options, validation, listeners, form-groups, splitting-forms, form-context, and app-forms guidance already covers captured submitMeta, defaults and overrides, event narrowing, group forwarding, and unknown shared metadata. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: task coverage, ownership, prerequisites, and source mappings remain accurate. Checks passed: Intent status with zero problems or stale files; core and React builds; core, React, Angular, and Lit type suites; all 30 focused metadata browser checks across normal and Strict Mode; five exact current metadata/listener examples and a shared-props/context/group-forwarding example compiled through public source entry points. Reused the existing listener runtime evidence after checking the merge introduces no listener runtime changes. Other adapter runtime suites, server execution, and fresh consumer discovery were not rerun.",
       "evidence": [
-        "packages/lit-form/tests/public/annotations/annotations.test-d.ts",
-        "Reviewed against 657360f95390fd2d3c9d9bf741ac6fb24622d04e with the current published guidance and all three planning records.",
-        "Inspected the annotation diff alongside the core deprecated aliases and adapter types.public.ts. This adapter type suite was not run; core and React type suites passed."
+        "Changed: packages/lit-form/tests/public/annotations/annotations.test-d.ts at 48037fa33b2c48c95aa961609e08d1abecf11905"
       ]
     },
     "source:packages/lit-form/tests/types.spec.ts": {
@@ -5364,11 +5335,11 @@
       ]
     },
     "skill:packages/form-core/skills/listeners/SKILL.md": {
-      "fingerprint": "cb58ec61382956d100cea7f3e9ad768d1595805e142366ba548ec233ff068955",
+      "fingerprint": "ac8fa65de65956028dfb65f34d4e884f03162cf43cc4e0aa81650b1837faccd2",
       "snapshot": {
         "packages/form-core/skills/listeners/SKILL.md": "4ea8e99a537908afacf6922fc306d7b073119a96816a85f3a144b3d718ac152e",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "5b8f2bd4b7c86d5c88af8e64b0fbe42ec29da056f37affde9e61df36f86a9a6c",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "25856026d0407fd6bef9aa9b5af81312ce5d4cc89714ab16d3ecbfe661c334cf",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "f8ead608a8436864b987f05748b2099a874ecd5da6335c2c7c689159589f717b",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "009a155d136f7b88e7832c827e90ce0503a0398fad7bbeaac7de6fa2ba237b01",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
         "packages/form-core/src/FormApi/FormApi.lib.ts": "9917f91935a6b550d693777b9caa16b2acb2b6837fda2d49bc3dbefb0dbe6908",
@@ -5395,16 +5366,11 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "21afd8a60876165a0a69aabfa04a981bfc7abdc56c39c252ff10359cee702af0",
         "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx": "b3eba324c0782aa9743f0e9982bfa013f9bbe25ee2bb10250a53d224b38f2470"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
-      "outcome": "updated",
-      "reason": "Added framework-agnostic listener guidance with core-only examples for dependent updates, cancellable autosave, and typed submission metadata. Inspected event selection, watched-field ownership, pipeline cancellation, lifecycle handling, and form-group boundaries. The skill describes explicit unmount handling and does not promise that listener work delays submission.",
+      "head": "48037fa33b2c48c95aa961609e08d1abecf11905",
+      "outcome": "no-change",
+      "reason": "Reviewed submit-meta against local alpha at 340fed95fe27f2e43d1da95d404891a38b642115. The merge removes deprecated AnyFormApi/AnyFieldApi declarations from core and retains compatibility aliases in all seven adapters; the published skills already use adapter annotations and inferred options, so their value, error, context, component, and subscription guidance remains accurate. The unmapped Angular and Lit annotation tests assert erased compatibility-alias names while recommended AngularFormField and LitFormField retain string names; these compatibility checks add no guidance task or source evidence needed by existing workflows. Existing form-options, validation, listeners, form-groups, splitting-forms, form-context, and app-forms guidance already covers captured submitMeta, defaults and overrides, event narrowing, group forwarding, and unknown shared metadata. Reviewed domain_map.yaml, skill_spec.md, and skill_tree.yaml together: task coverage, ownership, prerequisites, and source mappings remain accurate. Checks passed: Intent status with zero problems or stale files; core and React builds; core, React, Angular, and Lit type suites; all 30 focused metadata browser checks across normal and Strict Mode; five exact current metadata/listener examples and a shared-props/context/group-forwarding example compiled through public source entry points. Reused the existing listener runtime evidence after checking the merge introduces no listener runtime changes. Other adapter runtime suites, server execution, and fresh consumer discovery were not rerun.",
       "evidence": [
-        "Intent validates all four core skills; the core build and publint pass.",
-        "All three exact examples compile against the packed public core declarations with framework ambient types excluded.",
-        "All 50 focused public React browser checks pass across normal and Strict Mode, including 12 disposable checks of dependent updates, debounce, supersession, reset, submission independence, watched contexts, and an explicit field-unmount trigger.",
-        "The React package type check passes with the disposable fixtures included.",
-        "The packed skill matches final guidance and is listed and loaded by Intent in a disposable consumer with an explicit core source allowlist.",
-        "Fresh consumer agent discovery and non-React adapter runtime execution were not evaluated."
+        "Changed: packages/form-core/src/FieldApi/FieldApi.public.ts at 48037fa33b2c48c95aa961609e08d1abecf11905"
       ]
     }
   }
