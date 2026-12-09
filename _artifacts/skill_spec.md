@@ -9,7 +9,7 @@ The first batch covers shared form configuration and validation in `@tanstack/fo
 | Form configuration | `form-options`         | core      | Inline versus shared options, inferred defaults, schema helpers, typed submission metadata.        |
 | Validation         | `schema-validation`    | core      | Standard Schema providers, issue routing, transforms, parsed submission output.                    |
 | Validation         | `validation`           | core      | Interaction and submission timing, predicates, async checks, errors, watches, submission metadata. |
-| Form side effects  | `listeners`            | core      | Dependent updates, event scope, watches, debounce, async cancellation, submission metadata.       |
+| Form side effects  | `listeners`            | core      | Dependent updates, event scope, watches, debounce, async cancellation, submission metadata.        |
 | Form configuration | `async-initial-values` | framework | Async defaults, touched edits, refetch policies, record changes, reset.                            |
 | React composition  | `app-forms`            | framework | Registered field/form controls, injected props, value matching, shared defaults, error inference.  |
 | React composition  | `splitting-forms`      | framework | Typed form props, value-specific field controls, shared options, one parent form instance.         |
@@ -43,15 +43,15 @@ The four core skills ship under `packages/form-core/skills/<name>/SKILL.md`; Rea
 
 The domain map records the source and remedy for each assessed failure:
 
-| Skill               | Failure modes                                                                                                                            |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `form-options`      | Supplying library-managed generics; assuming schema helpers validate; losing value or metadata inference in shared options.              |
-| `schema-validation` | Expecting transforms in editable values; returning parsed data without `createOutput`.                                                   |
-| `validation`        | Using v1 configuration; confusing triggers, submission, and visibility; reading metadata without checking the event or optional context. |
+| Skill               | Failure modes                                                                                                                                                         |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `form-options`      | Supplying library-managed generics; assuming schema helpers validate; losing value or metadata inference in shared options.                                           |
+| `schema-validation` | Expecting transforms in editable values; returning parsed data without `createOutput`.                                                                                |
+| `validation`        | Using v1 configuration; confusing triggers, submission, and visibility; reading metadata without checking the event or optional context.                              |
 | `listeners`         | Confusing watched context with the event source; awaiting listener work through submission; assuming unmount cancellation or parent form notifications across groups. |
-| `app-forms`         | Treating explicit undefined like omission for replacement defaults; sharing validators or error boundaries as hook defaults.             |
-| `splitting-forms`   | Creating a separate form; erasing field types; expecting concrete errors from `ReactFormField`; omitting shared `onSubmitMeta`.            |
-| `form-context`      | Assuming shared form errors have only the validators' custom properties when a submission handler can be supplied later.                 |
+| `app-forms`         | Treating explicit undefined like omission for replacement defaults; sharing validators or error boundaries as hook defaults.                                          |
+| `splitting-forms`   | Creating a separate form; erasing field types; expecting concrete errors from `ReactFormField`; omitting shared `onSubmitMeta`.                                       |
+| `form-context`      | Assuming shared form errors have only the validators' custom properties when a submission handler can be supplied later.                                              |
 
 Editable input and parsed output have different types and lifetimes. The options and schema skills explain that boundary together. Validation timing and error visibility are separate policies, so the schema skill routes scheduling questions to the validation skill.
 
@@ -59,13 +59,13 @@ Editable input and parsed output have different types and lifetimes. The options
 
 Reuse the existing checks. This batch changes guidance and packaging, so it does not add runtime tests that duplicate established behavior.
 
-| Task                                                               | Observable success                                                                                                                   | Existing check                                                                                                                    |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Share options while allowing schema unions and incomplete defaults | Adapter callbacks retain value and output types; invalid strict defaults fail type checks.                                           | Core `FormApi/formOptions.public.test-d.ts`; React `public/shared-form/WithValidators.test-d.tsx`.                                |
-| Validate a schema and save transformed data                        | Output types differ from editable input; invalid values block submission, including values from an unmounted wizard step.            | React `public/form-options/ValidatorOutputs.test-d.tsx`; `public/submission-handling/group-submission.spec.tsx`.                  |
-| Configure validation and delayed error visibility                  | Mount errors and pending validation are visible when configured; hidden errors block submission and become visible after an attempt. | React `public/validation-execution/mount-validation.spec.tsx`; `public/error-visibility/error-visibility.spec.tsx`.               |
-| Select a typed action for form or group submission                 | Defaults and overrides reach the attempt's callbacks, validators, and listeners; interaction events carry no metadata.               | React `public/submission-handling/SubmitMetadata*.test-d.tsx`, `submit-metadata.spec.tsx`, and `submit-metadata-events.spec.tsx`. |
-| Clear a dependent selection and debounce draft saves               | Country changes clear city; city edits remain; superseded or reset saves cannot apply completion effects; submission proceeds independently. | Disposable checks of the exact core skill examples through the React public API. |
+| Task                                                               | Observable success                                                                                                                           | Existing check                                                                                                                    |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Share options while allowing schema unions and incomplete defaults | Adapter callbacks retain value and output types; invalid strict defaults fail type checks.                                                   | Core `FormApi/formOptions.public.test-d.ts`; React `public/shared-form/WithValidators.test-d.tsx`.                                |
+| Validate a schema and save transformed data                        | Output types differ from editable input; invalid values block submission, including values from an unmounted wizard step.                    | React `public/form-options/ValidatorOutputs.test-d.tsx`; `public/submission-handling/group-submission.spec.tsx`.                  |
+| Configure validation and delayed error visibility                  | Mount errors and pending validation are visible when configured; hidden errors block submission and become visible after an attempt.         | React `public/validation-execution/mount-validation.spec.tsx`; `public/error-visibility/error-visibility.spec.tsx`.               |
+| Select a typed action for form or group submission                 | Defaults and overrides reach the attempt's callbacks, validators, and listeners; interaction events carry no metadata.                       | React `public/submission-handling/SubmitMetadata*.test-d.tsx`, `submit-metadata.spec.tsx`, and `submit-metadata-events.spec.tsx`. |
+| Clear a dependent selection and debounce draft saves               | Country changes clear city; city edits remain; superseded or reset saves cannot apply completion effects; submission proceeds independently. | Disposable checks of the exact core skill examples through the React public API.                                                  |
 
 Compile all TypeScript skill examples against the public core entry point and installed schema providers. Run Intent structural validation and maintainer checks separately from runtime and type checks. Record the actual outcomes below after execution.
 
@@ -78,7 +78,7 @@ Keep task success and observed skill loading as separate results. These prompts 
 | `form-options`      | “Share the signup configuration across two TanStack forms. The account type can be personal or business, and age starts empty.”    | “Style this React form's submit button.”                  |
 | `schema-validation` | “Use our existing Valibot schema with TanStack Form and submit its parsed result.”                                                 | “Design a database schema for account storage.”           |
 | `validation`        | “Validate this TanStack form on blur and after the first submit, debounce the username lookup, and hide errors until interaction.” | “Replace this React input with a different UI component.” |
-| `listeners`         | “Clear the selected city when country changes, and debounce draft saving in our TanStack form.”                                  | “Show a live character count beside this input.”           |
+| `listeners`         | “Clear the selected city when country changes, and debounce draft saving in our TanStack form.”                                    | “Show a live character count beside this input.”          |
 
 ## Remaining work
 
