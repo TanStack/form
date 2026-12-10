@@ -1328,5 +1328,46 @@ describe('form group api', () => {
       expect(step1Group.state.meta.isGroupValid).toBe(true)
       expect(step1Group.state.meta.isValid).toBe(true)
     })
+
+    it('should reset isSubmitting when a group onSubmit listener throws', async () => {
+      let shouldThrow = true
+      const onGroupSubmit = vi.fn()
+
+      const form = new FormApi({
+        defaultValues: {
+          step1: { name: 'Ada' },
+        },
+      })
+
+      const step1Group = new FormGroupApi({
+        name: 'step1',
+        form,
+        listeners: {
+          onSubmit: () => {
+            if (shouldThrow) {
+              throw new Error('Group submit listener failed')
+            }
+          },
+        },
+        onGroupSubmit,
+      })
+
+      form.mount()
+      step1Group.mount()
+
+      await expect(step1Group.handleSubmit()).rejects.toThrow(
+        'Group submit listener failed',
+      )
+      expect(onGroupSubmit).not.toHaveBeenCalled()
+      expect(step1Group.state.meta.isSubmitting).toBe(false)
+      expect(step1Group.state.meta.isSubmitSuccessful).toBe(false)
+
+      shouldThrow = false
+      await step1Group.handleSubmit()
+
+      expect(onGroupSubmit).toHaveBeenCalledTimes(1)
+      expect(step1Group.state.meta.isSubmitting).toBe(false)
+      expect(step1Group.state.meta.isSubmitSuccessful).toBe(true)
+    })
   })
 })

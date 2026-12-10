@@ -4523,4 +4523,72 @@ describe('form transform', () => {
 
     expect(field.state.meta.errorMap.onChange).toBe('Error')
   })
+
+  it('should reset isSubmitting when a form-level onSubmit listener throws', async () => {
+    let shouldThrow = true
+    const onSubmit = vi.fn()
+
+    const form = new FormApi({
+      defaultValues: { name: 'Ada' },
+      listeners: {
+        onSubmit: () => {
+          if (shouldThrow) {
+            throw new Error('Submit listener failed')
+          }
+        },
+      },
+      onSubmit,
+    })
+    form.mount()
+
+    await expect(form.handleSubmit()).rejects.toThrow('Submit listener failed')
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(form.state.isSubmitting).toBe(false)
+    expect(form.state.isSubmitSuccessful).toBe(false)
+
+    shouldThrow = false
+    await form.handleSubmit()
+
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+    expect(form.state.isSubmitting).toBe(false)
+    expect(form.state.isSubmitSuccessful).toBe(true)
+  })
+
+  it('should reset isSubmitting when a field-level onSubmit listener throws', async () => {
+    let shouldThrow = true
+    const onSubmit = vi.fn()
+
+    const form = new FormApi({
+      defaultValues: { name: 'Ada' },
+      onSubmit,
+    })
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      listeners: {
+        onSubmit: () => {
+          if (shouldThrow) {
+            throw new Error('Field submit listener failed')
+          }
+        },
+      },
+    })
+    field.mount()
+
+    await expect(form.handleSubmit()).rejects.toThrow(
+      'Field submit listener failed',
+    )
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(form.state.isSubmitting).toBe(false)
+    expect(form.state.isSubmitSuccessful).toBe(false)
+
+    shouldThrow = false
+    await form.handleSubmit()
+
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+    expect(form.state.isSubmitting).toBe(false)
+    expect(form.state.isSubmitSuccessful).toBe(true)
+  })
 })

@@ -2468,21 +2468,21 @@ export class FormGroupApi<
       return
     }
 
-    batch(() => {
-      void Object.values(this.getRelatedFields()).forEach((field) => {
-        field.options.listeners?.onGroupSubmit?.({
-          value: field.state.value,
-          fieldApi: field,
+    try {
+      batch(() => {
+        void Object.values(this.getRelatedFields()).forEach((field) => {
+          field.options.listeners?.onGroupSubmit?.({
+            value: field.state.value,
+            fieldApi: field,
+          })
         })
       })
-    })
 
-    this.options.listeners?.onSubmit?.({
-      groupApi: this,
-      value: this.state.value,
-    })
+      this.options.listeners?.onSubmit?.({
+        groupApi: this,
+        value: this.state.value,
+      })
 
-    try {
       // Run the submit code
       await this.options.onGroupSubmit?.({
         value: this.state.value,
