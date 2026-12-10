@@ -84,9 +84,7 @@
     TFieldName,
     TFieldValue,
     ToFieldError<TFieldValidators, TGroupError, TFormError>,
-    TFormData,
-    TFormError,
-    TSubmitMeta
+    FormApi<TFormData, TFormError, TSubmitMeta>
   > {
     const initialForm = options().form
     const resetVersion = useSelector(initialForm._atoms.resetVersion)

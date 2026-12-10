@@ -5,6 +5,7 @@ import type {
   FieldApi,
   FieldApiOptions,
   FieldValidators,
+  FormApi,
   FormGroupApi,
   FormGroupOptions,
   FormGroupState,
@@ -74,9 +75,7 @@ export type TanStackFieldApi<
   TFieldName,
   TFieldValue,
   TFieldError,
-  TFormData,
-  TFormError,
-  TSubmitMeta
+  FormApi<TFormData, TFormError, TSubmitMeta>
 > &
   FieldComponentsMatchingType<TFieldComponents, TFieldValue>
 

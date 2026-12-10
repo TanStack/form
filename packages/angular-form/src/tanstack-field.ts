@@ -107,9 +107,11 @@ type AngularSourceFieldApi<
     AngularSourceGroupErrorTypes<TSource>,
     AngularSourceFormErrorTypes<TSource>
   >,
-  AngularParentFormData<TSource>,
-  AngularSourceFormErrorTypes<TSource>,
-  AngularSourceSubmitMeta<TSource>
+  FormApi<
+    AngularParentFormData<TSource>,
+    AngularSourceFormErrorTypes<TSource>,
+    AngularSourceSubmitMeta<TSource>
+  >
 >
 
 export type TanStackFieldApi<
@@ -128,9 +130,7 @@ export type TanStackFieldApi<
   TFieldName,
   TFieldValue,
   ToFieldError<TFieldValidators, never, TFormError>,
-  TFormData,
-  TFormError,
-  TSubmitMeta
+  FormApi<TFormData, TFormError, TSubmitMeta>
 >
 
 @Directive()

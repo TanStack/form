@@ -222,9 +222,7 @@ interface BaseFieldListenerContext<
     TFieldName,
     TFieldValue,
     TFieldError,
-    TFormData,
-    TFormError,
-    TSubmitMeta
+    FormApi<TFormData, TFormError, TSubmitMeta>
   >
   /** The form that owns the field. */
   formApi: FormApi<TFormData, TFormError, TSubmitMeta>

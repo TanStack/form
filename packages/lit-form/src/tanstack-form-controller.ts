@@ -86,9 +86,7 @@ type LitFieldRenderApi<
   TFieldName,
   TFieldValue,
   ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,
-  TFormData,
-  TFormError,
-  TSubmitMeta
+  FormApi<TFormData, TFormError, TSubmitMeta>
 >
 
 export interface LitFieldMethods<

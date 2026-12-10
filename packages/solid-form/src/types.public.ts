@@ -86,7 +86,7 @@ export type SolidForm<TOptions extends AnyFormOptions = any> =
  * ```
  */
 export type SolidFormField<TValue = any> = Accessor<
-  FieldApi<string, TValue, any, any, any, any>
+  FieldApi<string, TValue, any, FormApi<any, any, any>>
 >
 
 /**
@@ -101,4 +101,4 @@ export type AnyFormApi = FormApi<any, any, any>
  *
  * @deprecated Use {@link SolidFormField} for Solid field annotations.
  */
-export type AnyFieldApi = FieldApi<any, any, any, any, any, any>
+export type AnyFieldApi = FieldApi<any, any, any, FormApi<any, any, any>>

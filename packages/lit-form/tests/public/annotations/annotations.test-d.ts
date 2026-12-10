@@ -24,7 +24,7 @@ test('erases controller values and errors while preserving core-object shims', (
   expectTypeOf<LitForm['api']>().toEqualTypeOf<FormApi<any, any, any>>()
   expectTypeOf<AnyFormApi>().toEqualTypeOf<FormApi<any, any, any>>()
   expectTypeOf<AnyFieldApi>().toEqualTypeOf<
-    FieldApi<any, any, any, any, any, any>
+    FieldApi<any, any, any, FormApi<any, any, any>>
   >()
   expectTypeOf<AnyFieldApi['name']>().toBeAny()
 
@@ -40,7 +40,7 @@ test('erases controller values and errors while preserving core-object shims', (
 
 test('keeps canonical field names as strings when the value is erased', () => {
   expectTypeOf<LitFormField>().toEqualTypeOf<
-    FieldApi<string, any, any, any, any, any>
+    FieldApi<string, any, any, FormApi<any, any, any>>
   >()
   expectTypeOf<LitFormField<any>>().toEqualTypeOf<LitFormField>()
   expectTypeOf<LitFormField['name']>().toEqualTypeOf<string>()

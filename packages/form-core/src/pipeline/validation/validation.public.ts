@@ -388,7 +388,12 @@ export interface FieldValidationPredicateContext<
 > {
   groupApi?: never
   /** The field being validated. */
-  fieldApi: FieldApi<string, TFieldValue, any, TFormData, any, TSubmitMeta>
+  fieldApi: FieldApi<
+    string,
+    TFieldValue,
+    any,
+    FormApi<TFormData, any, TSubmitMeta>
+  >
 }
 
 /**
@@ -718,7 +723,12 @@ interface BaseFieldValidatorContext<
   /** The owning form. Read other field values here for cross-field validation. */
   formApi: FormApi<TFormData, any, TSubmitMeta>
   /** The field being validated, including when a watched field caused the event. */
-  fieldApi: FieldApi<TFieldName, TFieldValue, any, TFormData, any, TSubmitMeta>
+  fieldApi: FieldApi<
+    TFieldName,
+    TFieldValue,
+    any,
+    FormApi<TFormData, any, TSubmitMeta>
+  >
   /** The current value of the field being validated. */
   value: TFieldValue
 }

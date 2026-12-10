@@ -1,4 +1,4 @@
-import type { AnyFieldMeta, FieldApi } from '@tanstack/form-core'
+import type { AnyFieldMeta, FieldApi, FormApi } from '@tanstack/form-core'
 import type { AnyInternalFieldApi } from '@tanstack/form-core/internals'
 import type { ShallowRef } from 'vue'
 
@@ -11,7 +11,7 @@ export function createFieldView(
   fieldApi: ShallowRef<AnyInternalFieldApi>,
   selection: ShallowRef<unknown>,
   meta: ShallowRef<AnyFieldMeta>,
-): FieldApi<any, any, any, any, any, any> {
+): FieldApi<any, any, any, FormApi<any, any, any>> {
   return {
     get form() {
       return fieldApi.value.form

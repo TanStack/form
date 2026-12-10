@@ -15,7 +15,7 @@ import {
 } from './fieldSubscriptions.lib'
 import { createFieldView } from './fieldView.lib'
 import { useField } from './useField.lib'
-import type { FieldApi } from '@tanstack/form-core'
+import type { FieldApi, FormApi } from '@tanstack/form-core'
 import type { Component, InjectionKey, Slots } from 'vue'
 import type {
   AnyFieldApiOptions,
@@ -27,7 +27,7 @@ import type { InternalVueFormApi } from './VueFormApi.lib'
 export function attachVueFormComponents(
   form: AnyInternalFormApi,
   fieldComponents: Record<string, Component> | null,
-  fieldContext?: InjectionKey<FieldApi<any, any, any, any, any, any>>,
+  fieldContext?: InjectionKey<FieldApi<any, any, any, FormApi<any, any, any>>>,
 ): InternalVueFormApi {
   const resultForm = form as InternalVueFormApi
   resultForm.Field = createFieldComponent(
@@ -51,7 +51,7 @@ function createFieldComponent(
   form: AnyInternalFormApi,
   fieldComponents: Record<string, Component> | null,
   array: boolean,
-  fieldContext?: InjectionKey<FieldApi<any, any, any, any, any, any>>,
+  fieldContext?: InjectionKey<FieldApi<any, any, any, FormApi<any, any, any>>>,
 ) {
   return defineComponent(
     (_props, context) => {

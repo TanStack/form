@@ -88,9 +88,7 @@ export type PreactFormField<TValue = any> = FieldApi<
   string,
   TValue,
   any,
-  any,
-  any,
-  any
+  FormApi<any, any, any>
 >
 
 /**
@@ -105,4 +103,4 @@ export type AnyFormApi = FormApi<any, any, any>
  *
  * @deprecated Use {@link PreactFormField} for Preact field annotations.
  */
-export type AnyFieldApi = FieldApi<any, any, any, any, any, any>
+export type AnyFieldApi = FieldApi<any, any, any, FormApi<any, any, any>>

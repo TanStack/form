@@ -64,7 +64,7 @@ export type UnknownFieldApi<
   TFormData = unknown,
   TFormError extends ScopedErrorTypes = any,
   TSubmitMeta = undefined,
-> = FieldApi<string, unknown, any, TFormData, TFormError, TSubmitMeta>
+> = FieldApi<string, unknown, any, FormApi<TFormData, TFormError, TSubmitMeta>>
 
 type FieldArrayElement<TFieldValue> = TryGetArrayElementType<TFieldValue>
 
@@ -117,14 +117,12 @@ export interface FieldApi<
   out TFieldName,
   in out TFieldValue,
   in out TFieldError,
-  in out TFormData,
-  in out TFormError extends ScopedErrorTypes,
-  TSubmitMeta = undefined,
+  in out TForm,
 > {
   /**
    * The form that owns this field.
    */
-  form: FormApi<TFormData, TFormError, TSubmitMeta>
+  form: TForm
 
   /**
    * The name of the field.
