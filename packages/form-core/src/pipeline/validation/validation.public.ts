@@ -365,7 +365,7 @@ export interface FormGroupValidationPredicateContext<
   TSubmitMeta
 > {
   /** The form group whose value is being validated. */
-  groupApi: FormGroupApi<any, any, TGroupValue, any, any, TSubmitMeta>
+  groupApi: FormGroupApi<any, TGroupValue, any, FormApi<any, any, TSubmitMeta>>
   /** The field that triggered validation, when available. */
   fieldApi?: UnknownFieldApi<unknown, any, TSubmitMeta>
 }
@@ -622,7 +622,7 @@ interface BaseFormGroupValidatorContext<in out TGroupValue, TSubmitMeta> {
   /** The owning form, including values outside this group. */
   formApi: FormApi<any, any, TSubmitMeta>
   /** The group whose value is being validated. */
-  groupApi: FormGroupApi<any, any, TGroupValue, any, any, TSubmitMeta>
+  groupApi: FormGroupApi<any, TGroupValue, any, FormApi<any, any, TSubmitMeta>>
   /** The field that caused validation, when available. */
   triggerFieldApi?: UnknownFieldApi<unknown, any, TSubmitMeta>
   /** The group's current value, without the surrounding form values. */

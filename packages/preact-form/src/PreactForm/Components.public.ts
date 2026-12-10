@@ -297,12 +297,10 @@ export interface PreactFormGroupApi<
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
   TSubmitMeta = undefined,
 > extends FormGroupApi<
-  TFormData,
   TGroupName,
   TGroupValue,
   TGroupError,
-  TFormError,
-  TSubmitMeta
+  FormApi<TFormData, TFormError, TSubmitMeta>
 > {
   Field: PreactFormGroupFieldComponent<
     TFormData,

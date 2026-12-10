@@ -304,12 +304,10 @@ export interface SolidFormGroupApi<
   TFieldComponents extends Record<string, Component<any>>,
   TSubmitMeta = undefined,
 > extends FormGroupApi<
-  TFormData,
   TGroupName,
   TGroupValue,
   TGroupError,
-  TFormError,
-  TSubmitMeta
+  FormApi<TFormData, TFormError, TSubmitMeta>
 > {
   Field: SolidFormGroupFieldComponent<
     TFormData,

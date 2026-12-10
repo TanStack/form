@@ -1,6 +1,12 @@
 import type { AnyInternalFieldApi } from './FieldApi/FieldApi.lib'
 import type { FieldUpdateOptions } from './types.public'
 
+export type SubmitMetaOf<TForm> = unknown extends TForm
+  ? any
+  : TForm extends { handleSubmit: (meta?: infer TSubmitMeta) => unknown }
+    ? TSubmitMeta
+    : never
+
 export interface FieldApiOverrideOptions {
   /**
    * @private

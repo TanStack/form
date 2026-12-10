@@ -5,7 +5,6 @@ import { useForm } from '../src'
 import type {
   DeepKeys,
   FieldApi,
-  FormApi,
   FormGroupApi,
   ScopedErrorTypes,
   StandardSchemaV1Issue,
@@ -13,12 +12,12 @@ import type {
 } from '../src'
 
 type FieldErrorOf<TField> =
-  TField extends FieldApi<any, any, infer TFieldError, FormApi<any, any, any>>
+  TField extends FieldApi<any, any, infer TFieldError, any>
     ? TFieldError
     : never
 
 type FormGroupErrorTypesOf<TGroup> =
-  TGroup extends FormGroupApi<any, any, any, infer TGroupErrorTypes, any>
+  TGroup extends FormGroupApi<any, any, infer TGroupErrorTypes, any>
     ? TGroupErrorTypes
     : never
 

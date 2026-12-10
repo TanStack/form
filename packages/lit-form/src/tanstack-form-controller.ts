@@ -179,12 +179,10 @@ export type LitFormGroupApi<
   TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
 > = FormGroupApi<
-  TFormData,
   TGroupName,
   TGroupValue,
   TGroupError,
-  TFormError,
-  TSubmitMeta
+  FormApi<TFormData, TFormError, TSubmitMeta>
 > &
   LitFieldMethods<
     TGroupValue,

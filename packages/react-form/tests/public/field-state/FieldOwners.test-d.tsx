@@ -1,7 +1,12 @@
 import React from 'react'
 import { expectTypeOf } from 'vitest'
 import { createFormHook, useForm } from '../../../src'
-import type { FormApi, ScopedErrorTypes } from '../../../src'
+import type {
+  FormApi,
+  FormGroupApi,
+  HandleSubmitFn,
+  ScopedErrorTypes,
+} from '../../../src'
 
 type Values = {
   title: string
@@ -92,6 +97,10 @@ export function FieldAndGroupOwners() {
         onSubmit={({ value, groupApi, formApi }) => {
           expectTypeOf(value).toEqualTypeOf<Values['details']>()
           expectTypeOf(groupApi.value).toEqualTypeOf<Values['details']>()
+          expectTypeOf(groupApi.form).toEqualTypeOf<Owner>()
+          expectTypeOf(groupApi.handleSubmit).toEqualTypeOf<
+            HandleSubmitFn<Values['details'], Meta>
+          >()
           expectTypeOf(formApi).toEqualTypeOf<Owner>()
         }}
       >
@@ -99,6 +108,16 @@ export function FieldAndGroupOwners() {
           expectTypeOf(group.value).toEqualTypeOf<Values['details']>()
           expectTypeOf(group.state.errors).toEqualTypeOf<Array<GroupError>>()
           expectTypeOf(group.form).toEqualTypeOf<Owner>()
+          const groupWithUnknownOwner: FormGroupApi<
+            any,
+            Values['details'],
+            ScopedErrorTypes<GroupError, GroupFieldError>,
+            unknown
+          > = group
+          groupWithUnknownOwner.handleSubmit({ intent: 'publish' })
+          expectTypeOf(group.handleSubmit).toEqualTypeOf<
+            HandleSubmitFn<Values['details'], Meta>
+          >()
           expectTypeOf(group.form.getFieldValue(group.name)).toEqualTypeOf<
             Values['details']
           >()

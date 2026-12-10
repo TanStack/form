@@ -77,12 +77,10 @@ export class InternalFormGroupApi<
   TSubmitReturn,
   TSubmitMeta = undefined,
 > implements FormGroupApi<
-  TFormData,
   TGroupName,
   TGroupValue,
   ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>,
-  TFormError,
-  TSubmitMeta
+  FormApi<TFormData, TFormError, TSubmitMeta>
 > {
   readonly form: FormApi<TFormData, TFormError, TSubmitMeta> &
     InternalFormApi<any, TSubmitMeta>

@@ -370,12 +370,10 @@ export interface VueFormGroupApi<
   in out TFieldComponents extends Record<string, Component>,
   TSubmitMeta = undefined,
 > extends FormGroupApi<
-  TFormData,
   TGroupName,
   TGroupValue,
   TGroupError,
-  TFormError,
-  TSubmitMeta
+  FormApi<TFormData, TFormError, TSubmitMeta>
 > {
   Field: VueFormGroupFieldComponent<
     TFormData,

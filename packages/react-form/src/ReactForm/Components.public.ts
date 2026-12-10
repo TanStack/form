@@ -333,12 +333,10 @@ export interface ReactFormGroupApi<
   in out TFieldComponents extends ReactComponentTree,
   TSubmitMeta = undefined,
 > extends FormGroupApi<
-  TFormData,
   TGroupName,
   TGroupValue,
   TGroupError,
-  TFormError,
-  TSubmitMeta
+  FormApi<TFormData, TFormError, TSubmitMeta>
 > {
   Field: ReactFormGroupFieldComponent<
     TFormData,

@@ -293,12 +293,10 @@ export interface SvelteFormGroupApi<
   TFieldComponents extends Record<string, Component<any>>,
   TSubmitMeta = undefined,
 > extends FormGroupApi<
-  TFormData,
   TGroupName,
   TGroupValue,
   TGroupError,
-  TFormError,
-  TSubmitMeta
+  FormApi<TFormData, TFormError, TSubmitMeta>
 > {
   Field: SvelteFormGroupFieldComponent<
     TFormData,

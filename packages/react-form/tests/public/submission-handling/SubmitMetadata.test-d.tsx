@@ -142,7 +142,7 @@ export function OmittedAndNullableSubmitMetadata() {
   inferred.handleSubmit({ retries: 'two' })
 
   const literal = useForm({
-    defaultValues: { title: '' },
+    defaultValues: { title: '', details: { name: '' } },
     onSubmitMeta: 'save' as const,
   })
   // @ts-expect-error A literal stays narrow unless the consumer widens it.
@@ -190,7 +190,42 @@ export function OmittedAndNullableSubmitMetadata() {
           return null
         }}
       </nullable.FormGroup>
+      <literal.FormGroup name="details">
+        {(group) => {
+          expectTypeOf(group.handleSubmit)
+            .parameter(0)
+            .toEqualTypeOf<'save' | undefined>()
+          group.handleSubmit()
+          group.handleSubmit('save')
+          // @ts-expect-error Groups preserve the owner's literal metadata type.
+          group.handleSubmit('publish')
+          return null
+        }}
+      </literal.FormGroup>
     </>
+  )
+}
+
+export function UnknownSubmitMetadata() {
+  const form = useForm({
+    defaultValues: { details: { name: '' } },
+    onSubmitMeta: undefined as unknown,
+  })
+
+  return (
+    <form.FormGroup
+      name="details"
+      onSubmit={({ meta, groupApi }) => {
+        expectTypeOf(meta).toBeUnknown()
+        expectTypeOf(groupApi.handleSubmit).parameter(0).toBeUnknown()
+      }}
+    >
+      {(group) => {
+        expectTypeOf(group.handleSubmit).parameter(0).toBeUnknown()
+        expectTypeOf(group.form.handleSubmit).parameter(0).toBeUnknown()
+        return null
+      }}
+    </form.FormGroup>
   )
 }
 

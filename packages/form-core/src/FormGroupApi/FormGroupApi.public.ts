@@ -14,6 +14,7 @@ import type {
   ToFormGroupOutputs,
 } from '../pipeline/validation/validation.public'
 import type { Awaitable } from '../types.public'
+import type { SubmitMetaOf } from '../types.lib'
 import type { ReadonlyAtom } from '@tanstack/store'
 import type { DynamicValidatorTriggers } from '../pipeline/events.public'
 import type { FormattedValidationError } from '../validation/results/results.public'
@@ -65,12 +66,10 @@ export interface FormGroupSubmitContext<
    * be equal.
    */
   groupApi: FormGroupApi<
-    TFormData,
     TGroupName,
     TGroupValue,
     TGroupError,
-    TFormError,
-    TSubmitMeta
+    FormApi<TFormData, TFormError, TSubmitMeta>
   >
   /**
    * Outputs from this submission's group validators, in validators array order.
@@ -131,12 +130,10 @@ export interface FormGroupSubmitInvalidContext<
   formApi: FormApi<TFormData, TFormError, TSubmitMeta>
   /** The group API handling the failed submission. */
   groupApi: FormGroupApi<
-    TFormData,
     TGroupName,
     TGroupValue,
     TGroupError,
-    TFormError,
-    TSubmitMeta
+    FormApi<TFormData, TFormError, TSubmitMeta>
   >
 }
 
@@ -315,14 +312,12 @@ export interface FormGroupState<
 }
 
 export interface FormGroupApi<
-  in out TFormData,
   in out TGroupName,
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
-  in out TFormError extends ScopedErrorTypes,
-  TSubmitMeta = undefined,
+  in out TForm,
 > {
-  readonly form: FormApi<TFormData, TFormError, TSubmitMeta>
+  readonly form: TForm
   readonly name: TGroupName
 
   atom: ReadonlyAtom<FormGroupState<TGroupValue, TGroupError>>
@@ -338,6 +333,6 @@ export interface FormGroupApi<
    * Exceptions reject after submission state is cleaned up, unless
    * `onSubmitInvalid` calls `preventThrow()`.
    */
-  handleSubmit: HandleSubmitFn<TGroupValue, TSubmitMeta>
+  handleSubmit: HandleSubmitFn<TGroupValue, SubmitMetaOf<TForm>>
   reset: () => void
 }
