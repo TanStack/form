@@ -4,7 +4,7 @@ import type { FieldApi, FormApi, ScopedErrorTypes } from '@tanstack/form-core'
 @Injectable({ providedIn: null })
 export class TanStackFieldInjectable<
   TFieldValue,
-  TFieldName = any,
+  _TFieldName = any,
   TFieldError = any,
   TFormData = any,
   TFormErrorTypes extends ScopedErrorTypes = any,
@@ -12,7 +12,6 @@ export class TanStackFieldInjectable<
 > {
   _api = signal<
     FieldApi<
-      TFieldName,
       TFieldValue,
       TFieldError,
       FormApi<TFormData, TFormErrorTypes, TSubmitMeta>

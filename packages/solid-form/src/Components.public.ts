@@ -61,7 +61,7 @@ type FieldComponentsMatchingType<
     : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
 export type TanStackFieldApi<
-  TFieldName,
+  _TFieldName,
   TFieldValue,
   TFieldError,
   TFormData,
@@ -70,7 +70,6 @@ export type TanStackFieldApi<
   TSubmitMeta = undefined,
 > = Accessor<
   FieldApi<
-    TFieldName,
     TFieldValue,
     TFieldError,
     FormApi<TFormData, TFormError, TSubmitMeta>

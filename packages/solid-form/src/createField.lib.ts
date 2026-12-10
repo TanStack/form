@@ -92,7 +92,7 @@ function createInternalField(
 
 export function createField(
   options: Accessor<InternalFieldProps>,
-): Accessor<FieldApi<any, any, any, FormApi<any, any, any>>> {
+): Accessor<FieldApi<any, any, FormApi<any, any, any>>> {
   const fieldApi = createInternalField(options)
   const state = createFieldSelector(
     fieldApi,
@@ -115,7 +115,7 @@ export function createField(
 
 export function createArrayField(
   options: Accessor<InternalFieldProps>,
-): Accessor<FieldApi<any, any, any, FormApi<any, any, any>>> {
+): Accessor<FieldApi<any, any, FormApi<any, any, any>>> {
   const fieldApi = createInternalField(options)
   const arrayState = createFieldSelector(
     fieldApi,

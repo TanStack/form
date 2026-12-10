@@ -25,13 +25,13 @@ export function ArrayFieldSubscriptions() {
         ]}
       >
         {(field) => {
-          expectTypeOf(field.name).toEqualTypeOf<'items'>()
+          expectTypeOf(field.name).toEqualTypeOf<string>()
           expectTypeOf(field.value).toEqualTypeOf<Array<string>>()
           expectTypeOf(field.errors).toEqualTypeOf<
             Array<{ message: string; fromArray: true }>
           >()
           return (
-            <form.Field name={`${field.name}[0]`}>
+            <form.Field name="items[0]">
               {(item) => {
                 expectTypeOf(item.value).toEqualTypeOf<string>()
                 return null

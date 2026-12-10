@@ -203,7 +203,7 @@ export interface Listener<
 }
 
 interface BaseFieldListenerContext<
-  out TFieldName,
+  out _TFieldName,
   in out TFieldValue,
   in out TFieldError,
   in out TFormData,
@@ -219,7 +219,6 @@ interface BaseFieldListenerContext<
    * `watchFields`.
    */
   fieldApi: FieldApi<
-    TFieldName,
     TFieldValue,
     TFieldError,
     FormApi<TFormData, TFormError, TSubmitMeta>

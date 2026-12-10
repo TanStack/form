@@ -53,7 +53,7 @@ export function FieldAndGroupOwners() {
           expectTypeOf(field.form).toEqualTypeOf<Owner>()
           expectTypeOf(field.errors).toEqualTypeOf<Array<FormFieldError>>()
           expectTypeOf(
-            field.form.getFieldValue(field.name),
+            field.form.getFieldValue('title'),
           ).toEqualTypeOf<string>()
           field.handleChange('Title')
           field.handleChange((value) => {

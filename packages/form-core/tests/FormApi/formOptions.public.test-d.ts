@@ -1046,8 +1046,7 @@ describe('formOptions listener inference', () => {
                 }>()
                 expectTypeOf(formApi.state.values).toEqualTypeOf<typeof value>()
                 expectTypeOf(triggerFieldApi).toEqualTypeOf<
-                  | FieldApi<string, unknown, any, FormApi<typeof value, any>>
-                  | undefined
+                  FieldApi<unknown, any, FormApi<typeof value, any>> | undefined
                 >()
                 return value.age > 0
               },

@@ -7,15 +7,10 @@ export const FormContext = Symbol(
   'TanStackForm.FormContext',
 ) as InjectionKey<InternalVueFormApi>
 export const FieldContext = Symbol('TanStackForm.FieldContext') as InjectionKey<
-  FieldApi<any, any, any, FormApi<any, any, any>>
+  FieldApi<any, any, FormApi<any, any, any>>
 >
 
-export function useFieldContext(): FieldApi<
-  any,
-  any,
-  any,
-  FormApi<any, any, any>
-> {
+export function useFieldContext(): FieldApi<any, any, FormApi<any, any, any>> {
   const field = inject(FieldContext)
   if (field === undefined) {
     throw new Error(

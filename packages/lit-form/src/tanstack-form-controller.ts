@@ -83,7 +83,6 @@ type LitFieldRenderApi<
   TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
 > = FieldApi<
-  TFieldName,
   TFieldValue,
   ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,
   FormApi<TFormData, TFormError, TSubmitMeta>

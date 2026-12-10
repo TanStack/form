@@ -156,7 +156,7 @@ export class InternalFieldApi<
   TFormData,
   TFieldName extends DeepKeys<TFormData>,
   TFieldValue extends DeepValue<TFormData, TFieldName>,
-> implements FieldApi<any, any, any, FormApi<any, any, any>> {
+> implements FieldApi<any, any, FormApi<any, any, any>> {
   readonly _isRoot = false
   // Every field currently creates a store, even if there are no errors yet and there's nothing to render.
   // Perhaps if there's demand, we can change this sometime.

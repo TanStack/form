@@ -87,7 +87,6 @@ export type VueForm<TOptions extends AnyFormOptions = any> =
  * ```
  */
 export type VueFormField<TValue = any> = FieldApi<
-  string,
   TValue,
   any,
   FormApi<any, any, any>
@@ -105,4 +104,4 @@ export type AnyFormApi = FormApi<any, any, any>
  *
  * @deprecated Use {@link VueFormField} for Vue field annotations.
  */
-export type AnyFieldApi = FieldApi<any, any, any, FormApi<any, any, any>>
+export type AnyFieldApi = FieldApi<any, any, FormApi<any, any, any>>

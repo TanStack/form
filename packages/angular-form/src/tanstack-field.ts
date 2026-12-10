@@ -100,7 +100,6 @@ type AngularSourceFieldApi<
     NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > = FieldApi<
-  TFieldName,
   TFieldValue,
   ToFieldError<
     TFieldValidators,
@@ -127,7 +126,6 @@ export type TanStackFieldApi<
   TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
 > = FieldApi<
-  TFieldName,
   TFieldValue,
   ToFieldError<TFieldValidators, never, TFormError>,
   FormApi<TFormData, TFormError, TSubmitMeta>
