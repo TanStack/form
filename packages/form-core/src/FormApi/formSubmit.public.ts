@@ -7,7 +7,10 @@ import type {
   ValidationFailure,
   ValidationOutput,
 } from '../validation/results/results.public'
-import type { StandardSchemaV1 } from '../validation/results/standardSchema.public'
+import type {
+  SchemaParsingContext,
+  StandardSchemaV1,
+} from '../validation/results/standardSchema.public'
 import type { ParseValidatorCondition } from '../pipeline/validation/formValidators.public'
 import type { submitErrorSymbol } from '../submissionError.lib'
 import type { FormApi } from './FormApi.public'
@@ -100,7 +103,10 @@ export type ParseSubmitIssuesFn<TFormData> = (
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
-export interface BaseSubmitContext<TFormData, TSubmitMeta = undefined> {
+export interface BaseSubmitContext<
+  TFormData,
+  TSubmitMeta = undefined,
+> extends SchemaParsingContext<TFormData, CreatedSubmitErrorMap<TFormData>> {
   /** Metadata selected when this submission attempt started. */
   meta: TSubmitMeta
   /**

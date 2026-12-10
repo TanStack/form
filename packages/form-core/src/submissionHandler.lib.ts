@@ -4,6 +4,10 @@ import { getBy } from './utils.lib'
 import { createErrorMap } from './validation/results/createErrorMap.lib'
 import { parseIssuesFactory } from './validation/results/parseIssues.lib'
 import {
+  createSchemaErrorMap,
+  createSchemaParsingHelpers,
+} from './validation/results/standardSchema.lib'
+import {
   getValidationErrors,
   isErrorResult,
 } from './validation/results/errors.lib'
@@ -23,6 +27,7 @@ import type {
   InternalFormValidatorInstance,
 } from './FormApi/FormApi.lib'
 import type {
+  CreatedSubmitErrorMap,
   FormSubmitContext,
   SubmitInvalidContext,
 } from './FormApi/formSubmit.public'
@@ -350,6 +355,10 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
         createValidationError,
         createErrorMap: withSubmitError(createErrorMap),
         parseIssues: withSubmitError(parseIssuesFactory(submission.value)),
+        ...createSchemaParsingHelpers<TValue, CreatedSubmitErrorMap<TValue>>(
+          submission.value,
+          withSubmitError(createSchemaErrorMap),
+        ),
       })
 
       submitError = isSubmitError<TValue>(maybeError)

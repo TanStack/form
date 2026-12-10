@@ -18,7 +18,14 @@ describe.each([
     { target: 'self', onField: false, onSelf: true },
     { target: 'field-and-self', onField: true, onSelf: true },
   ] as const)('target $target', ({ target, onField, onSelf }) => {
-    it.each(['schema', 'parsed', 'mutable', 'plain'] as const)(
+    it.each([
+      'schema',
+      'parsed',
+      'mutable',
+      'plain',
+      'parseWithSchema',
+      'parseWithSchemaAsync',
+    ] as const)(
       'routes %s errors in both validation results and stored errors',
       async (source) => {
         const screen = await render(
@@ -27,14 +34,20 @@ describe.each([
         await screen.getByRole('button', { name: `Validate ${owner}` }).click()
 
         const nameErrors =
-          source === 'schema' || source === 'parsed'
+          source === 'schema' ||
+          source === 'parsed' ||
+          source === 'parseWithSchema' ||
+          source === 'parseWithSchemaAsync'
             ? [
                 { message: 'Name A', path: ['name'] },
                 { message: 'Name B', path: ['name'] },
               ]
             : [{ message: 'Name A' }, { message: 'Name B' }]
         const emailErrors =
-          source === 'schema' || source === 'parsed'
+          source === 'schema' ||
+          source === 'parsed' ||
+          source === 'parseWithSchema' ||
+          source === 'parseWithSchemaAsync'
             ? [{ message: 'Email A', path: ['email'] }]
             : [{ message: 'Email A' }]
         const formErrors = onSelf
@@ -68,65 +81,69 @@ describe.each([
       },
     )
 
-    it('routes the edited map while keeping the original mapping available for inspection', async () => {
-      const screen = await render(<Component target={target} source="edited" />)
-      await screen.getByRole('button', { name: `Validate ${owner}` }).click()
+    it.each(['edited', 'editedSchema'] as const)(
+      'routes the %s map while keeping the original mapping available for inspection',
+      async (source) => {
+        const screen = await render(
+          <Component target={target} source={source} />,
+        )
+        await screen.getByRole('button', { name: `Validate ${owner}` }).click()
 
-      await expect
-        .element(screen.getByRole('status', { name: 'Parsed map' }))
-        .toHaveTextContent(
-          JSON.stringify({
-            form: [{ message: 'Check details' }],
-            fields: {
-              name: [
-                { message: 'Name A', path: ['name'] },
-                { message: 'Name B', path: ['name'] },
-              ],
-              email: [{ message: 'Email A', path: ['email'] }],
-            },
-          }),
-        )
+        await expect
+          .element(screen.getByRole('status', { name: 'Parsed map' }))
+          .toHaveTextContent(
+            JSON.stringify({
+              form: [{ message: 'Check details' }],
+              fields: {
+                name: [
+                  { message: 'Name A', path: ['name'] },
+                  { message: 'Name B', path: ['name'] },
+                ],
+                email: [{ message: 'Email A', path: ['email'] }],
+              },
+            }),
+          )
 
-      const formErrors = onSelf
-        ? [
-            { message: 'Check details' },
-            { message: 'Added form error' },
-            { message: 'Extra error' },
-            { message: 'Replacement name' },
-          ]
-        : [{ message: 'Check details' }, { message: 'Added form error' }]
-      await expect
-        .element(screen.getByRole('status', { name: 'Validation result' }))
-        .toHaveTextContent(
-          JSON.stringify([
-            {
-              form: formErrors,
-              fields: onField
-                ? {
-                    extra: [{ message: 'Extra error' }],
-                    name: [{ message: 'Replacement name' }],
-                  }
-                : {},
-            },
-          ]),
-        )
-      await expect
-        .element(screen.getByRole('status', { name: 'Owner errors' }))
-        .toHaveTextContent(JSON.stringify(formErrors))
-      await expect
-        .element(screen.getByRole('status', { name: 'Name errors' }))
-        .toHaveTextContent(
-          JSON.stringify(onField ? [{ message: 'Replacement name' }] : []),
-        )
-      await expect
-        .element(screen.getByRole('status', { name: 'Email errors' }))
-        .toHaveTextContent('[]')
-      await expect
-        .element(screen.getByRole('status', { name: 'Extra errors' }))
-        .toHaveTextContent(
-          JSON.stringify(onField ? [{ message: 'Extra error' }] : []),
-        )
-    })
+        const formErrors = onSelf
+          ? [
+              { message: 'Check details' },
+              { message: 'Added form error' },
+              { message: 'Extra error' },
+              { message: 'Replacement name' },
+            ]
+          : [{ message: 'Check details' }, { message: 'Added form error' }]
+        const nameErrors = [{ message: 'Replacement name' }]
+        await expect
+          .element(screen.getByRole('status', { name: 'Validation result' }))
+          .toHaveTextContent(
+            JSON.stringify([
+              {
+                form: formErrors,
+                fields: onField
+                  ? {
+                      extra: [{ message: 'Extra error' }],
+                      name: nameErrors,
+                    }
+                  : {},
+              },
+            ]),
+          )
+        await expect
+          .element(screen.getByRole('status', { name: 'Owner errors' }))
+          .toHaveTextContent(JSON.stringify(formErrors))
+        await expect
+          .element(screen.getByRole('status', { name: 'Name errors' }))
+          .toHaveTextContent(JSON.stringify(onField ? nameErrors : []))
+        await expect
+          .element(screen.getByRole('status', { name: 'Email errors' }))
+          .toHaveTextContent('[]')
+        await expect
+          .element(screen.getByRole('status', { name: 'Extra errors' }))
+          .toHaveTextContent(
+            JSON.stringify(onField ? [{ message: 'Extra error' }] : []),
+          )
+      },
+    )
 
     it('keeps ordinary issue paths as metadata on owner errors', async () => {
       const screen = await render(

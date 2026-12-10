@@ -1,6 +1,10 @@
 import { createErrorMap } from '../../validation/results/createErrorMap.lib'
 import { parseIssuesFactory } from '../../validation/results/parseIssues.lib'
 import { createOutput } from '../../validation/results/validationOutput.lib'
+import {
+  createSchemaErrorMap,
+  createSchemaParsingHelpers,
+} from '../../validation/results/standardSchema.lib'
 import type { ClientSideEvents } from '../events.public'
 import type {
   FormValidatorPreprocessContext,
@@ -40,6 +44,7 @@ function createResultHelpers(value: any) {
     createErrorMap,
     parseIssues: parseIssuesFactory(value),
     createOutput,
+    ...createSchemaParsingHelpers(value, createSchemaErrorMap),
   }
 }
 
@@ -100,6 +105,7 @@ export function createFieldValidatorContext(input: FieldContextInput) {
     signal: input.signal,
     formApi: input.formApi,
     fieldApi: input.fieldApi,
+    ...createSchemaParsingHelpers(input.value, (issues) => issues.slice()),
   }
 }
 

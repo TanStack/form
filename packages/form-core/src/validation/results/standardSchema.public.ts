@@ -107,3 +107,38 @@ interface StandardSchemaV1Types<out TInput = unknown, out TOutput = TInput> {
 
 export type StandardSchemaInput<TSchema extends StandardSchemaV1<any, any>> =
   TSchema extends StandardSchemaV1<infer TInput, any> ? TInput : never
+
+export interface ParseResultSuccess<TOutput> {
+  success: true
+  value: TOutput
+  errors?: undefined
+}
+export interface ParseResultFailure<TErrors> {
+  success: false
+  errors: TErrors
+}
+
+export type ParseResult<TOutput, TErrors> =
+  ParseResultSuccess<TOutput> | ParseResultFailure<TErrors>
+
+export type ParseWithSchema<TValue, TErrors> = <TOutput>(
+  schema: StandardSchemaV1<TValue, TOutput>,
+  customValue?: TValue,
+) => ParseResult<TOutput, TErrors>
+
+export type ParseWithSchemaAsync<TValue, TErrors> = <TOutput>(
+  schema: StandardSchemaV1<TValue, TOutput>,
+  customValue?: TValue,
+) => Promise<ParseResult<TOutput, TErrors>>
+
+export interface SchemaParsingContext<TValue, TErrors> {
+  /**
+   * Parses the context value or a supplied replacement without changing form
+   * values. Return the failure's `errors` to report them. Successful output
+   * stays local unless a validator returns it with `createOutput`.
+   * Throws for promise-like schema results; use `parseWithSchemaAsync` instead.
+   */
+  parseWithSchema: ParseWithSchema<TValue, TErrors>
+  /** Parses with synchronous or asynchronous schemas and always returns a promise. */
+  parseWithSchemaAsync: ParseWithSchemaAsync<TValue, TErrors>
+}

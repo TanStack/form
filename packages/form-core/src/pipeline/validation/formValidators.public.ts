@@ -4,6 +4,7 @@ import type {
   FieldErrorTarget,
   FormValidationResult,
   ParseIssuesFn,
+  ValidationErrorMapHelper,
 } from '../../validation/results/results.public'
 import type {
   ClientSideEvents,
@@ -17,7 +18,10 @@ import type {
 import type { FormApi } from '../../FormApi/FormApi.public'
 import type { UnknownFieldApi } from '../../FieldApi/FieldApi.public'
 import type { Awaitable } from '../../types.public'
-import type { StandardSchemaV1 } from '../../validation/results/standardSchema.public'
+import type {
+  SchemaParsingContext,
+  StandardSchemaV1,
+} from '../../validation/results/standardSchema.public'
 import type { ValidationDebounceFn } from './validation.public'
 
 // ===================================
@@ -28,7 +32,10 @@ import type { ValidationDebounceFn } from './validation.public'
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
-interface BaseFormValidatorContext<TFormData> {
+interface BaseFormValidatorContext<TFormData> extends SchemaParsingContext<
+  TFormData,
+  ValidationErrorMapHelper<TFormData>
+> {
   /**
    * Builds a mutable error map for the form and its field paths from optional
    * initial errors. Return the created map to report its errors.

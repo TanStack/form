@@ -18,12 +18,25 @@ const schema: StandardSchemaV1<{ name: string; email: string; extra: string }> =
     },
   }
 
+const syncSchema: typeof schema = {
+  '~standard': { ...schema['~standard'], validate: () => ({ issues }) },
+}
+
 export function GroupErrorRouting({
   target,
   source,
 }: {
   target?: FieldErrorTarget
-  source: 'schema' | 'parsed' | 'edited' | 'mutable' | 'plain' | 'ordinary'
+  source:
+    | 'schema'
+    | 'parsed'
+    | 'edited'
+    | 'mutable'
+    | 'plain'
+    | 'ordinary'
+    | 'parseWithSchema'
+    | 'parseWithSchemaAsync'
+    | 'editedSchema'
 }) {
   const [result, setResult] = useState('')
   const [inspection, setInspection] = useState('')
@@ -42,7 +55,30 @@ export function GroupErrorRouting({
             run:
               source === 'schema'
                 ? schema
-                : async ({ parseIssues, createErrorMap }) => {
+                : async ({
+                    parseIssues,
+                    createErrorMap,
+                    parseWithSchema,
+                    parseWithSchemaAsync,
+                  }) => {
+                    if (source === 'parseWithSchemaAsync') {
+                      return (await parseWithSchemaAsync(schema)).errors
+                    }
+                    if (source === 'parseWithSchema') {
+                      return parseWithSchema(syncSchema).errors
+                    }
+                    if (source === 'editedSchema') {
+                      const parsed = parseWithSchema(syncSchema)
+                      if (!parsed.errors) return undefined
+                      const errors = parsed.errors
+                      setInspection(JSON.stringify(errors))
+                      errors.addFormError('Added form error')
+                      delete errors.fields.email
+                      delete errors.fields.name
+                      errors.addFieldError('extra', 'Extra error')
+                      errors.addFieldError('name', 'Replacement name')
+                      return errors
+                    }
                     if (source === 'ordinary') return issues
                     if (source === 'parsed' || source === 'edited') {
                       const errors = parseIssues(issues)
