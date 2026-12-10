@@ -182,8 +182,9 @@ validator index in `schemaOutputs` during submit, for example
 `schemaOutputs[0]`. `value` remains the raw editable state rather than the
 parsed output.
 
-For custom schema routing, call a schema's safe-parse API inside `run` and pass
-its issues to the provided `parseIssues` helper.
+To inspect parsed results inside `run`, call `parseWithSchema(schema)` or
+`await parseWithSchemaAsync(schema)`. Return `result.errors` on failure to route
+issues by their paths; use `result.value` on success.
 
 ## Validate related fields
 

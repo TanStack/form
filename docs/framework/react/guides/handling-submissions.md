@@ -112,21 +112,11 @@ Instead of returning early, we can use the provided helper functions to return v
 ```ts fixture=reactHook
 const form = useForm({
   defaultValues: { username: '' },
-  onSubmit: async ({
-    value,
-    createValidationError,
-    createErrorMap,
-    parseIssues,
-  }) => {
+  onSubmit: async ({ value, createValidationError }) => {
     const isTaken = await isUsernameTaken(value)
     if (isTaken) {
       // Returning this error tells the form that the submission failed
       const error = createValidationError('Username is taken!')
-      // `onSubmit` gets the same createErrorMap and parseIssues
-      //  helpers as validators
-      const errorMap = createErrorMap()
-      const issues = parseIssues([])
-
       return error
     }
 

@@ -100,17 +100,17 @@ export const customOptions = formOptions({
   defaultValues: { name: '' },
   validators: [
     {
-      run: async ({ value, parseIssues, createOutput }) => {
-        const result = await schema.safeParseAsync(value)
-        if (!result.success) return parseIssues(result.error.issues)
-        return createOutput(result.data)
+      run: async ({ parseWithSchemaAsync, createOutput }) => {
+        const result = await parseWithSchemaAsync(schema)
+        if (!result.success) return result.errors
+        return createOutput(result.value)
       },
     },
   ],
 })
 ```
 
-`parseIssues` preserves schema field paths. `createOutput` marks parsed data as successful output. Returning parsed data directly can be interpreted as a validation error. Prefer direct `run: schema` when no custom work is needed.
+`parseWithSchema` and `parseWithSchemaAsync` return typed parsed values or mutable error maps. Return the result's `errors` on failure to preserve schema field paths. `createOutput` marks parsed data as successful output. Returning parsed data directly can be interpreted as a validation error. Prefer direct `run: schema` when no custom work is needed.
 
 ## Check the result
 
