@@ -14,6 +14,7 @@ sources:
   - TanStack/form:docs/framework/react/guides/handling-submissions.md
   - TanStack/form:examples/react/basic/src/index.tsx
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
+  - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/validation.public.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/formValidators.public.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/ownerValidation.lib.ts

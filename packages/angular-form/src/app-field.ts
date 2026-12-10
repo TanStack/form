@@ -3,7 +3,10 @@ import { TanStackFieldInjectable } from './injectable'
 import { TanStackArrayField, TanStackField } from './tanstack-field'
 import type { AngularFieldData, AngularFieldSource } from './tanstack-field'
 import type { DeepKeys, DeepValue, FieldValidators } from '@tanstack/form-core'
-import type { AngularSourceSubmitMeta } from './sourceTypes.lib'
+import type {
+  AngularParentFormData,
+  AngularSourceSubmitMeta,
+} from './sourceTypes.lib'
 
 @Directive({
   selector: '[tanstack-app-field]',
@@ -16,8 +19,8 @@ export class TanStackAppField<
   TFieldValue extends DeepValue<AngularFieldData<TSource>, TFieldName>,
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
-    TFieldName,
     TFieldValue,
+    AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > extends TanStackField<TSource, TFieldName, TFieldValue, TFieldValidators> {
@@ -42,8 +45,8 @@ export class TanStackAppArrayField<
   TFieldValue extends DeepValue<AngularFieldData<TSource>, TFieldName>,
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
-    TFieldName,
     TFieldValue,
+    AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > extends TanStackArrayField<

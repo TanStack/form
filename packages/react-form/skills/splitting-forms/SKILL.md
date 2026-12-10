@@ -15,12 +15,17 @@ sources:
   - TanStack/form:docs/framework/react/guides/splitting-forms.md
   - TanStack/form:docs/framework/react/guides/handling-submissions.md
   - TanStack/form:examples/react/basic-splitting-form/src/*
+  - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
+  - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts
+  - TanStack/form:packages/form-core/src/types.lib.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/react-form/src/index.ts
   - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:packages/react-form/src/ReactForm/formApiTypes.public.ts
+  - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
   - TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts
   - TanStack/form:packages/react-form/tests/any-api-assignability.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/field-state/FieldOwners.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/form-options/SharedSubmitErrors.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/shared-form/WithValidators.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
@@ -83,7 +88,9 @@ export function TextField({
 }
 ```
 
-`ReactFormField<string>` preserves the string value for reads and updates. Its `name` is a `string`; the specific field path, error types, and owning form types are erased. Keep logic that needs those specific types at the concrete field or form boundary. A number-valued field cannot be passed to this text control.
+`ReactFormField<string>` preserves the string value for reads and updates while erasing error types and owning form types. Keep logic that needs those specific types at the concrete field or form boundary. A number-valued field cannot be passed to this text control.
+
+Field and form-group APIs expose `name` as `string`, including concrete fields and groups. Field creation still checks the supplied path and infers its value type. Use known paths or typed path expressions when rendering subfields; `field.name` does not retain a literal path type.
 
 ## Pass the existing form into sections
 

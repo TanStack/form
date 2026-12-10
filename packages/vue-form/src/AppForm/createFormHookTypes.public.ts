@@ -6,6 +6,7 @@ import type { VueAppFormApi } from './VueAppFormApi.public'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
 import type { Component } from 'vue'
 import type {
+  FormApi,
   FormOptions,
   FormOptionsApi,
   GetFormErrorTypes,
@@ -78,15 +79,17 @@ export type UseAppFormHook<TComponents extends AnyVueFormComponentMap> = <
     TSubmitMeta
   >,
 ) => VueAppFormApi<
-  TFormData,
-  GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents,
-  TSubmitMeta
+  FormApi<
+    TFormData,
+    GetFormErrorTypes<TValidators, TSubmitReturn>,
+    TSubmitMeta
+  >,
+  TComponents
 >
 
 export interface AppFormHookResult<TComponents extends AnyVueFormComponentMap> {
   appFormOptions: FormOptionsApi<TComponents>
   defineAppFieldGroup: DefineFieldGroupFn<TComponents['fieldComponents']>
   useAppForm: UseAppFormHook<TComponents>
-  useFormContext: () => VueAppFormApi<any, any, TComponents, any>
+  useFormContext: () => VueAppFormApi<FormApi<any, any, any>, TComponents>
 }

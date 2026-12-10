@@ -52,13 +52,11 @@ type AcceptsRegisteredForm<
   TFieldComponents extends ReactComponentTree,
 > =
   TanStackFormApi<
-    any,
-    any,
+    FormApi<any, any, any>,
     ReactFormComponentMap<
       BoundFormComponents<TFormComponents>,
       TFieldComponents
-    >,
-    any
+    >
   > extends NonNullable<TForm>
     ? true
     : false

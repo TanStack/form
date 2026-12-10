@@ -7,6 +7,7 @@ import type {
   FormApiFieldMethods,
   FormState,
   ScopedErrorTypes,
+  ValidationIssue,
 } from '@tanstack/form-core'
 import type { Component, JSX } from 'solid-js'
 import type {
@@ -26,11 +27,11 @@ export interface FieldGroupFieldComponent<
       DeepValue<TFieldData, TFieldName>,
       FieldValidators<
         TFieldData,
-        TFieldName,
         DeepValue<TFieldData, TFieldName>,
+        unknown,
         any
       >,
-      ScopedErrorTypes,
+      ValidationIssue,
       unknown,
       ScopedErrorTypes,
       TFieldComponents,
@@ -50,11 +51,11 @@ export interface FieldGroupArrayFieldComponent<
       DeepValue<TFieldData, TFieldName>,
       FieldValidators<
         TFieldData,
-        TFieldName,
         DeepValue<TFieldData, TFieldName>,
+        unknown,
         any
       >,
-      ScopedErrorTypes,
+      ValidationIssue,
       unknown,
       ScopedErrorTypes,
       TFieldComponents,

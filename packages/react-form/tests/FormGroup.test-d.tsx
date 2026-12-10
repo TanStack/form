@@ -12,12 +12,10 @@ import type {
 } from '../src'
 
 type FieldErrorOf<TField> =
-  TField extends FieldApi<any, any, infer TFieldError, any, any, any>
-    ? TFieldError
-    : never
+  TField extends FieldApi<any, infer TFieldError, any> ? TFieldError : never
 
 type FormGroupErrorTypesOf<TGroup> =
-  TGroup extends FormGroupApi<any, any, any, infer TGroupErrorTypes, any>
+  TGroup extends FormGroupApi<any, infer TGroupErrorTypes, any>
     ? TGroupErrorTypes
     : never
 

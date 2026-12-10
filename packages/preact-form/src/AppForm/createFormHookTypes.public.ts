@@ -6,6 +6,7 @@ import type { PreactAppFormApi } from './PreactAppFormApi.public'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
 import type { FunctionComponent } from 'preact/compat'
 import type {
+  FormApi,
   FormOptions,
   FormOptionsApi,
   GetFormErrorTypes,
@@ -79,10 +80,12 @@ export type UseAppFormHook<
     TSubmitMeta
   >,
 ) => PreactAppFormApi<
-  TFormData,
-  GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents,
-  TSubmitMeta
+  FormApi<
+    TFormData,
+    GetFormErrorTypes<TValidators, TSubmitReturn>,
+    TSubmitMeta
+  >,
+  TComponents
 >
 
 /**
@@ -199,5 +202,5 @@ export interface AppFormHookResult<
    * }
    * ```
    */
-  useFormContext: () => PreactAppFormApi<any, any, TComponents, any>
+  useFormContext: () => PreactAppFormApi<FormApi<any, any, any>, TComponents>
 }

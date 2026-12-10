@@ -51,7 +51,7 @@ export type FieldGroupForm<
   >,
   TFormData = any,
 > = FormApi<TFormData, any, any> &
-  SvelteTanStackFormComponents<TFormData, any, TFieldComponents, any>
+  SvelteTanStackFormComponents<FormApi<TFormData, any, any>, TFieldComponents>
 export type FieldGroupFieldBindingsOf<TGroup, TData> =
   FieldGroupFieldsOf<TGroup> extends FieldGroupFields
     ? FieldGroupFieldBindings<FieldGroupFieldsOf<TGroup>, TData>

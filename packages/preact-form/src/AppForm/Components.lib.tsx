@@ -10,6 +10,7 @@ import {
 import { Subscribe } from '../Subscribe.public'
 import { FieldContext, FormContext } from './contexts.lib'
 import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
+import type { FormApi } from '@tanstack/form-core'
 import type { FunctionComponent } from 'preact/compat'
 import type {
   AppFormComponent,
@@ -24,10 +25,8 @@ import type {
 import type { InternalPreactFormApi } from '../PreactForm/PreactFormApi.lib'
 
 type AnyPreactAppFormApi = PreactAppFormApi<
-  any,
-  any,
-  AnyPreactFormComponentMap,
-  any
+  FormApi<any, any, any>,
+  AnyPreactFormComponentMap
 >
 
 export function attachPreactAppFormComponents(

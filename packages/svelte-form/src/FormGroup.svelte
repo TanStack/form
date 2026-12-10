@@ -3,6 +3,7 @@
   import { useSelector } from '@tanstack/svelte-store'
   import { withComponentProps } from './utils.lib.js'
   import type {
+    FormApi,
     FormGroupApi,
     FormGroupOptions,
     FormGroupValidators,
@@ -33,12 +34,9 @@
       TSubmitMeta
     >,
   ): FormGroupApi<
-    TFormData,
-    TGroupName,
     TGroupValue,
     ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>,
-    TFormError,
-    TSubmitMeta
+    FormApi<TFormData, TFormError, TSubmitMeta>
   > {
     const group = new InternalFormGroupApi(options() as never)
 

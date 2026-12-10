@@ -11,6 +11,7 @@ import type {
   DeepKeys,
   DeepValue,
   ErrorVisibilityFn,
+  ExtractSubfieldError,
   FieldApi,
   FieldListeners,
   FieldValidators,
@@ -25,7 +26,10 @@ import type {
   AnyInternalFormApi,
   InternalBaseFieldMeta,
 } from '@tanstack/form-core/internals'
-import type { AngularSourceSubmitMeta } from './sourceTypes.lib'
+import type {
+  AngularParentFormData,
+  AngularSourceSubmitMeta,
+} from './sourceTypes.lib'
 
 export type AngularFieldSource =
   | FormApi<any, any, any>
@@ -42,21 +46,6 @@ export type AngularFieldData<TSource extends AngularFieldSource> =
     any
   >
     ? TGroupValue
-    : TSource extends FormApi<infer TFormData, any, any>
-      ? TFormData
-      : never
-
-type AngularParentFormData<TSource extends AngularFieldSource> =
-  TSource extends InternalFormGroupApi<
-    infer TFormData,
-    any,
-    any,
-    any,
-    any,
-    any,
-    any
-  >
-    ? TFormData
     : TSource extends FormApi<infer TFormData, any, any>
       ? TFormData
       : never
@@ -89,27 +78,28 @@ type AngularSourceGroupErrorTypes<TSource extends AngularFieldSource> =
     ? ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>
     : never
 
+type AngularSourceInheritedFieldError<TSource extends AngularFieldSource> =
+  | ExtractSubfieldError<AngularSourceGroupErrorTypes<TSource>>
+  | ExtractSubfieldError<AngularSourceFormErrorTypes<TSource>>
+
 type AngularSourceFieldApi<
   TSource extends AngularFieldSource,
   TFieldName extends DeepKeys<AngularFieldData<TSource>>,
   TFieldValue extends DeepValue<AngularFieldData<TSource>, TFieldName>,
   TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
-    TFieldName,
     TFieldValue,
+    AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > = FieldApi<
-  TFieldName,
   TFieldValue,
-  ToFieldError<
-    TFieldValidators,
-    AngularSourceGroupErrorTypes<TSource>,
-    AngularSourceFormErrorTypes<TSource>
-  >,
-  AngularParentFormData<TSource>,
-  AngularSourceFormErrorTypes<TSource>,
-  AngularSourceSubmitMeta<TSource>
+  ToFieldError<TFieldValidators, AngularSourceInheritedFieldError<TSource>>,
+  FormApi<
+    AngularParentFormData<TSource>,
+    AngularSourceFormErrorTypes<TSource>,
+    AngularSourceSubmitMeta<TSource>
+  >
 >
 
 export type TanStackFieldApi<
@@ -118,19 +108,16 @@ export type TanStackFieldApi<
   TFieldValue extends DeepValue<TFormData, TFieldName>,
   TFieldValidators extends FieldValidators<
     TFormData,
-    TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
 > = FieldApi<
-  TFieldName,
   TFieldValue,
-  ToFieldError<TFieldValidators, never, TFormError>,
-  TFormData,
-  TFormError,
-  TSubmitMeta
+  ToFieldError<TFieldValidators, ExtractSubfieldError<TFormError>>,
+  FormApi<TFormData, TFormError, TSubmitMeta>
 >
 
 @Directive()
@@ -140,8 +127,8 @@ abstract class TanStackFieldBase<
   TFieldValue extends DeepValue<AngularFieldData<TSource>, TFieldName>,
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
-    TFieldName,
     TFieldValue,
+    AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > {
@@ -152,12 +139,10 @@ abstract class TanStackFieldBase<
       NoInfer<
         FieldListeners<
           AngularFieldData<TSource>,
-          TFieldName,
           TFieldValue,
           ToFieldError<
             TFieldValidators,
-            AngularSourceGroupErrorTypes<TSource>,
-            AngularSourceFormErrorTypes<TSource>
+            AngularSourceInheritedFieldError<TSource>
           >,
           AngularParentFormData<TSource>,
           AngularSourceFormErrorTypes<TSource>,
@@ -277,8 +262,8 @@ export class TanStackField<
   TFieldValue extends DeepValue<AngularFieldData<TSource>, TFieldName>,
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
-    TFieldName,
     TFieldValue,
+    AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > extends TanStackFieldBase<
@@ -305,8 +290,8 @@ export class TanStackArrayField<
   TFieldValue extends DeepValue<AngularFieldData<TSource>, TFieldName>,
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
-    TFieldName,
     TFieldValue,
+    AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > extends TanStackFieldBase<

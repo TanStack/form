@@ -106,7 +106,7 @@ export type DefaultFieldOptions = ComposeOptions<
       unknown,
       string,
       unknown,
-      FieldValidators<unknown, string, unknown, unknown>,
+      FieldValidators<unknown, unknown, unknown, unknown>,
       never,
       unknown,
       ScopedErrorTypes,

@@ -89,12 +89,9 @@ export type LitForm<TOptions extends AnyFormOptions = any> =
  * ```
  */
 export type LitFormField<TValue = any> = FieldApi<
-  string,
   TValue,
   any,
-  any,
-  any,
-  any
+  FormApi<any, any, any>
 >
 
 /**
@@ -109,4 +106,4 @@ export type AnyFormApi = FormApi<any, any, any>
  *
  * @deprecated Use {@link LitFormField} for Lit field annotations.
  */
-export type AnyFieldApi = FieldApi<any, any, any, any, any, any>
+export type AnyFieldApi = FieldApi<any, any, FormApi<any, any, any>>

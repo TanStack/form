@@ -6,6 +6,7 @@ import type { SvelteAppFormApi } from './SvelteAppFormApi.public'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
 import type { Component } from 'svelte'
 import type {
+  FormApi,
   FormOptions,
   FormOptionsApi,
   GetFormErrorTypes,
@@ -78,10 +79,12 @@ export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
     TSubmitMeta
   >,
 ) => SvelteAppFormApi<
-  TFormData,
-  GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents,
-  TSubmitMeta
+  FormApi<
+    TFormData,
+    GetFormErrorTypes<TValidators, TSubmitReturn>,
+    TSubmitMeta
+  >,
+  TComponents
 >
 
 export interface AppFormHookResult<
@@ -90,5 +93,5 @@ export interface AppFormHookResult<
   appFormOptions: FormOptionsApi<TComponents>
   defineAppFieldGroup: DefineFieldGroupFn<TComponents['fieldComponents']>
   useAppForm: UseAppFormHook<TComponents>
-  useFormContext: () => SvelteAppFormApi<any, any, TComponents, any>
+  useFormContext: () => SvelteAppFormApi<FormApi<any, any, any>, TComponents>
 }

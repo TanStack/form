@@ -5,7 +5,12 @@ import {
   createValidator,
   createValidators,
 } from '../../src/pipeline/validation/validation.public'
-import type { AnyFormOptions, FieldApi, UnknownFieldApi } from '../../src'
+import type {
+  AnyFormOptions,
+  FieldApi,
+  FormApi,
+  UnknownFieldApi,
+} from '../../src'
 import type { OnSubmitError } from '../../src/FormApi/formSubmit.public'
 import type { ServerFormState } from '../../src/FormApi/formServerState.public'
 import type { StandardSchemaV1Issue } from '../../src/validation/results/standardSchema.public'
@@ -1041,7 +1046,7 @@ describe('formOptions listener inference', () => {
                 }>()
                 expectTypeOf(formApi.state.values).toEqualTypeOf<typeof value>()
                 expectTypeOf(triggerFieldApi).toEqualTypeOf<
-                  FieldApi<string, unknown, any, typeof value, any> | undefined
+                  FieldApi<unknown, any, FormApi<typeof value, any>> | undefined
                 >()
                 return value.age > 0
               },

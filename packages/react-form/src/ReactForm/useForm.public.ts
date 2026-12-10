@@ -1,6 +1,7 @@
 import { initializeForm, useInternalForm } from './ReactFormApi.lib'
 import type {
   AnyFormOptions,
+  FormApi,
   FormOptions,
   GetFormErrorTypes,
 } from '@tanstack/form-core'
@@ -27,10 +28,12 @@ export type UseFormHook<in out TComponents extends AnyReactFormComponentMap> = <
     TSubmitMeta
   >,
 ) => TanStackFormApi<
-  TFormData,
-  GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents,
-  TSubmitMeta
+  FormApi<
+    TFormData,
+    GetFormErrorTypes<TValidators, TSubmitReturn>,
+    TSubmitMeta
+  >,
+  TComponents
 >
 
 function useFormHook(options: AnyFormOptions) {

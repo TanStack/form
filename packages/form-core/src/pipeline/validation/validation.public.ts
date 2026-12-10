@@ -365,7 +365,7 @@ export interface FormGroupValidationPredicateContext<
   TSubmitMeta
 > {
   /** The form group whose value is being validated. */
-  groupApi: FormGroupApi<any, any, TGroupValue, any, any, TSubmitMeta>
+  groupApi: FormGroupApi<TGroupValue, any, FormApi<any, any, TSubmitMeta>>
   /** The field that triggered validation, when available. */
   fieldApi?: UnknownFieldApi<unknown, any, TSubmitMeta>
 }
@@ -388,7 +388,7 @@ export interface FieldValidationPredicateContext<
 > {
   groupApi?: never
   /** The field being validated. */
-  fieldApi: FieldApi<string, TFieldValue, any, TFormData, any, TSubmitMeta>
+  fieldApi: FieldApi<TFieldValue, any, FormApi<TFormData, any, TSubmitMeta>>
 }
 
 /**
@@ -617,7 +617,7 @@ interface BaseFormGroupValidatorContext<in out TGroupValue, TSubmitMeta> {
   /** The owning form, including values outside this group. */
   formApi: FormApi<any, any, TSubmitMeta>
   /** The group whose value is being validated. */
-  groupApi: FormGroupApi<any, any, TGroupValue, any, any, TSubmitMeta>
+  groupApi: FormGroupApi<TGroupValue, any, FormApi<any, any, TSubmitMeta>>
   /** The field that caused validation, when available. */
   triggerFieldApi?: UnknownFieldApi<unknown, any, TSubmitMeta>
   /** The group's current value, without the surrounding form values. */
@@ -708,7 +708,6 @@ export type FormGroupValidators<
 > = ReadonlyArray<FormGroupValidator<TGroupValue, TSubmitMeta>>
 
 interface BaseFieldValidatorContext<
-  in out TFieldName,
   in out TFieldValue,
   in out TFormData,
   TSubmitMeta,
@@ -718,62 +717,50 @@ interface BaseFieldValidatorContext<
   /** The owning form. Read other field values here for cross-field validation. */
   formApi: FormApi<TFormData, any, TSubmitMeta>
   /** The field being validated, including when a watched field caused the event. */
-  fieldApi: FieldApi<TFieldName, TFieldValue, any, TFormData, any, TSubmitMeta>
+  fieldApi: FieldApi<TFieldValue, any, FormApi<TFormData, any, TSubmitMeta>>
   /** The current value of the field being validated. */
   value: TFieldValue
 }
 
 interface FieldValidatorSubmitContext<
-  in out TFieldName,
   in out TFieldValue,
   in out TFormData,
   TSubmitMeta,
 >
   extends
-    BaseFieldValidatorContext<TFieldName, TFieldValue, TFormData, TSubmitMeta>,
+    BaseFieldValidatorContext<TFieldValue, TFormData, TSubmitMeta>,
     SubmitEventContext<TSubmitMeta> {}
 
 interface FieldValidatorNonSubmitContext<
-  in out TFieldName,
   in out TFieldValue,
   in out TFormData,
   TSubmitMeta,
   TEvent extends ClientValidationTrigger | 'mount',
 >
   extends
-    BaseFieldValidatorContext<TFieldName, TFieldValue, TFormData, TSubmitMeta>,
+    BaseFieldValidatorContext<TFieldValue, TFormData, TSubmitMeta>,
     NonSubmitEventContext<TEvent> {}
 
 type FieldValidatorEventContext<
-  TFieldName,
   TFieldValue,
   TFormData,
   TSubmitMeta,
   TEvent extends ClientValidationTrigger | 'mount',
 > = TEvent extends 'submit'
-  ? FieldValidatorSubmitContext<TFieldName, TFieldValue, TFormData, TSubmitMeta>
-  : FieldValidatorNonSubmitContext<
-      TFieldName,
-      TFieldValue,
-      TFormData,
-      TSubmitMeta,
-      TEvent
-    >
+  ? FieldValidatorSubmitContext<TFieldValue, TFormData, TSubmitMeta>
+  : FieldValidatorNonSubmitContext<TFieldValue, TFormData, TSubmitMeta, TEvent>
 
 /**
  * Values and helpers passed to a field validation function.
  *
- * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
 export type FieldValidatorContext<
-  TFieldName,
   TFieldValue,
   TFormData,
   TSubmitMeta = undefined,
 > = FieldValidatorEventContext<
-  TFieldName,
   TFieldValue,
   TFormData,
   TSubmitMeta,
@@ -787,34 +774,31 @@ export type FieldValidatorContext<
  * arrays. Issue paths do not route errors to other fields.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  */
 export type FieldValidatorFn<
   TFormData,
-  TFieldName,
   TFieldValue,
   TSubmitMeta = undefined,
 > = ValidatorFn<
-  FieldValidatorContext<TFieldName, TFieldValue, TFormData, TSubmitMeta>,
+  FieldValidatorContext<TFieldValue, TFormData, TSubmitMeta>,
   FieldValidateResult
 >
 
 /**
  * Configures validation of a field's value, optionally reacting to related fields.
  *
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TFieldName - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldData - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  */
 export interface FieldValidator<
-  in out TFormData,
-  in out TFieldName,
+  in out TFieldData,
   in out TFieldValue,
+  in out TFormData,
   TSubmitMeta = undefined,
 > extends Validator<
   TFormData,
-  | FieldValidatorFn<TFormData, TFieldName, TFieldValue, TSubmitMeta>
+  | FieldValidatorFn<TFormData, TFieldValue, TSubmitMeta>
   | StandardSchemaV1<TFieldValue, any>,
   TFieldValue,
   ConfigurableValidationTrigger,
@@ -827,23 +811,22 @@ export interface FieldValidator<
    * Events must still match an enabled entry in `triggers`. The validator
    * receives its own field's value, even when a watched field caused the event.
    */
-  watchFields?: Array<DeepKeys<TFormData>>
+  watchFields?: Array<DeepKeys<TFieldData>>
 }
 
 /**
  * Field validators in configuration order.
  *
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TFieldName - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldData - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  */
 export type FieldValidators<
-  TFormData,
-  TFieldName,
+  TFieldData,
   TFieldValue,
+  TFormData,
   TSubmitMeta = undefined,
 > = ReadonlyArray<
-  FieldValidator<TFormData, TFieldName, TFieldValue, TSubmitMeta>
+  FieldValidator<TFieldData, TFieldValue, TFormData, TSubmitMeta>
 >
 
 // Scalars and branded returns share the runtime success classification. Error

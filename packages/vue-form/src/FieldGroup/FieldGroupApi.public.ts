@@ -3,11 +3,13 @@ import type {
   DeepKeysWhereValueIncludes,
   DeepValue,
   FieldValidators,
+  FormApi,
   FormApiArrayMethods,
   FormApiFieldMethods,
   FormState,
   ScopedErrorTypes,
   ToFieldError,
+  ValidationIssue,
 } from '@tanstack/form-core'
 import type { Component, PublicProps } from 'vue'
 import type { ReadonlyAtom } from '@tanstack/vue-store'
@@ -28,11 +30,11 @@ export type FieldGroupFieldComponent<
     DeepValue<TFieldData, TFieldName>,
     FieldValidators<
       TFieldData,
-      TFieldName,
       DeepValue<TFieldData, TFieldName>,
+      unknown,
       any
     >,
-    ScopedErrorTypes,
+    ValidationIssue,
     unknown,
     ScopedErrorTypes,
     TFieldComponents,
@@ -46,11 +48,11 @@ export type FieldGroupFieldComponent<
     DeepValue<TFieldData, TFieldName>,
     FieldValidators<
       TFieldData,
-      TFieldName,
       DeepValue<TFieldData, TFieldName>,
+      unknown,
       any
     >,
-    ScopedErrorTypes,
+    ValidationIssue,
     unknown,
     ScopedErrorTypes,
     TFieldComponents,
@@ -59,22 +61,18 @@ export type FieldGroupFieldComponent<
   {
     default: {
       field: TanStackFieldApi<
-        TFieldName,
         DeepValue<TFieldData, TFieldName>,
         ToFieldError<
           FieldValidators<
             TFieldData,
-            TFieldName,
             DeepValue<TFieldData, TFieldName>,
+            unknown,
             any
           >,
-          ScopedErrorTypes,
-          ScopedErrorTypes
+          ValidationIssue
         >,
-        unknown,
-        ScopedErrorTypes,
-        TFieldComponents,
-        unknown
+        FormApi<unknown, ScopedErrorTypes, unknown>,
+        TFieldComponents
       >
     }
   }
@@ -92,11 +90,11 @@ export type FieldGroupArrayFieldComponent<
     DeepValue<TFieldData, TFieldName>,
     FieldValidators<
       TFieldData,
-      TFieldName,
       DeepValue<TFieldData, TFieldName>,
+      unknown,
       any
     >,
-    ScopedErrorTypes,
+    ValidationIssue,
     unknown,
     ScopedErrorTypes,
     TFieldComponents,
@@ -110,11 +108,11 @@ export type FieldGroupArrayFieldComponent<
     DeepValue<TFieldData, TFieldName>,
     FieldValidators<
       TFieldData,
-      TFieldName,
       DeepValue<TFieldData, TFieldName>,
+      unknown,
       any
     >,
-    ScopedErrorTypes,
+    ValidationIssue,
     unknown,
     ScopedErrorTypes,
     TFieldComponents,
@@ -123,22 +121,18 @@ export type FieldGroupArrayFieldComponent<
   {
     default: {
       field: TanStackFieldApi<
-        TFieldName,
         DeepValue<TFieldData, TFieldName>,
         ToFieldError<
           FieldValidators<
             TFieldData,
-            TFieldName,
             DeepValue<TFieldData, TFieldName>,
+            unknown,
             any
           >,
-          ScopedErrorTypes,
-          ScopedErrorTypes
+          ValidationIssue
         >,
-        unknown,
-        ScopedErrorTypes,
-        TFieldComponents,
-        unknown
+        FormApi<unknown, ScopedErrorTypes, unknown>,
+        TFieldComponents
       >
     }
   }

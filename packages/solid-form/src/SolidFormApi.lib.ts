@@ -28,7 +28,7 @@ import type {
 } from './Components.public'
 
 export interface InternalSolidFormApi
-  extends AnyInternalFormApi, SolidTanStackFormComponents<any, any, any, any> {}
+  extends AnyInternalFormApi, SolidTanStackFormComponents<any, any> {}
 
 export function attachSolidFormComponents(
   form: AnyInternalFormApi,

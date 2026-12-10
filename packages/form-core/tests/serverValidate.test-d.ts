@@ -180,7 +180,7 @@ describe('server validation types', () => {
   })
 
   it('rejects server triggers on field and group validators', () => {
-    const fieldValidators: FieldValidators<Values, 'name', string> = [
+    const fieldValidators: FieldValidators<Values, string, Values> = [
       {
         run: () => undefined,
         triggers: [

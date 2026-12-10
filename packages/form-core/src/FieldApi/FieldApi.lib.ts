@@ -39,6 +39,7 @@ import type {
 import type { InternalRootFieldApi } from './RootFieldApi.lib'
 import type { NameSegment } from '../utils.lib'
 import type { AnyInternalFormApi } from '../FormApi/FormApi.lib'
+import type { FormApi } from '../FormApi/FormApi.public'
 import type {
   FieldListenerTriggers,
   FieldListeners,
@@ -97,7 +98,7 @@ export type AnyFieldApiOptions = Omit<
 > & {
   // error types would become something like `ValidationIssue[]` for adapter compat.
   // breaks our intended internal usage, though.
-  listeners?: FieldListeners<any, any, any, any, any, any, any>
+  listeners?: FieldListeners<any, any, any, any, any, any>
 }
 export type AnyFieldValidator = FieldValidator<any, any, any, any>
 
@@ -155,7 +156,7 @@ export class InternalFieldApi<
   TFormData,
   TFieldName extends DeepKeys<TFormData>,
   TFieldValue extends DeepValue<TFormData, TFieldName>,
-> implements FieldApi<any, any, any, any, any, any> {
+> implements FieldApi<any, any, FormApi<any, any, any>> {
   readonly _isRoot = false
   // Every field currently creates a store, even if there are no errors yet and there's nothing to render.
   // Perhaps if there's demand, we can change this sometime.

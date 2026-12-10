@@ -14,6 +14,7 @@ import type {
   ToFormGroupOutputs,
 } from '../pipeline/validation/validation.public'
 import type { Awaitable } from '../types.public'
+import type { SubmitMetaOf } from '../types.lib'
 import type { ReadonlyAtom } from '@tanstack/store'
 import type { DynamicValidatorTriggers } from '../pipeline/events.public'
 import type { FormattedValidationError } from '../validation/results/results.public'
@@ -26,7 +27,6 @@ import type { FormattedValidationError } from '../validation/results/results.pub
  * - Field paths in error maps and Standard Schema issues are relative to the group.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TGroupName - Library-managed. Do not specify explicitly.
  * @typeParam TGroupValue - Library-managed. Do not specify explicitly.
  * @typeParam TOutputs - Library-managed. Do not specify explicitly.
  * @typeParam TGroupError - Library-managed. Do not specify explicitly.
@@ -34,7 +34,6 @@ import type { FormattedValidationError } from '../validation/results/results.pub
  */
 export interface FormGroupSubmitContext<
   in out TFormData,
-  in out TGroupName,
   in out TGroupValue,
   out TOutputs,
   in out TGroupError extends ScopedErrorTypes,
@@ -65,12 +64,9 @@ export interface FormGroupSubmitContext<
    * be equal.
    */
   groupApi: FormGroupApi<
-    TFormData,
-    TGroupName,
     TGroupValue,
     TGroupError,
-    TFormError,
-    TSubmitMeta
+    FormApi<TFormData, TFormError, TSubmitMeta>
   >
   /**
    * Outputs from this submission's group validators, in validators array order.
@@ -119,7 +115,6 @@ export interface FormGroupSubmitContext<
  */
 export interface FormGroupSubmitInvalidContext<
   in out TFormData,
-  in out TGroupName,
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
@@ -131,18 +126,14 @@ export interface FormGroupSubmitInvalidContext<
   formApi: FormApi<TFormData, TFormError, TSubmitMeta>
   /** The group API handling the failed submission. */
   groupApi: FormGroupApi<
-    TFormData,
-    TGroupName,
     TGroupValue,
     TGroupError,
-    TFormError,
-    TSubmitMeta
+    FormApi<TFormData, TFormError, TSubmitMeta>
   >
 }
 
 export type FormGroupSubmitFn<
   in out TFormData,
-  in out TGroupName,
   in out TGroupValue,
   in out TGroupValidators extends FormGroupValidators<
     TGroupValue,
@@ -154,7 +145,6 @@ export type FormGroupSubmitFn<
 > = (
   context: FormGroupSubmitContext<
     TFormData,
-    TGroupName,
     TGroupValue,
     ToFormGroupOutputs<NoInfer<TGroupValidators>>,
     ToFormGroupErrorTypes<NoInfer<TGroupValidators>, never>,
@@ -177,7 +167,6 @@ export type FormGroupSubmitFn<
  * `handleSubmit()`. Exceptions caused in this callback are not caught.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TGroupName - Library-managed. Do not specify explicitly.
  * @typeParam TGroupValue - Library-managed. Do not specify explicitly.
  * @typeParam TGroupError - Library-managed. Do not specify explicitly.
  * @typeParam TFormError - Library-managed. Do not specify explicitly.
@@ -196,7 +185,6 @@ export type FormGroupSubmitFn<
  */
 export type FormGroupOnSubmitInvalidFn<
   TFormData,
-  TGroupName,
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
@@ -204,7 +192,6 @@ export type FormGroupOnSubmitInvalidFn<
 > = (
   context: FormGroupSubmitInvalidContext<
     TFormData,
-    TGroupName,
     TGroupValue,
     TGroupError,
     TFormError,
@@ -259,7 +246,6 @@ export interface FormGroupOptions<
    */
   onSubmit?: FormGroupSubmitFn<
     TFormData,
-    TGroupName,
     TGroupValue,
     TGroupValidators,
     TFormError,
@@ -285,7 +271,6 @@ export interface FormGroupOptions<
   onSubmitInvalid?:
     | FormGroupOnSubmitInvalidFn<
         TFormData,
-        TGroupName,
         TGroupValue,
         NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>,
         TFormError,
@@ -315,15 +300,12 @@ export interface FormGroupState<
 }
 
 export interface FormGroupApi<
-  in out TFormData,
-  in out TGroupName,
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
-  in out TFormError extends ScopedErrorTypes,
-  TSubmitMeta = undefined,
+  in out TForm,
 > {
-  readonly form: FormApi<TFormData, TFormError, TSubmitMeta>
-  readonly name: TGroupName
+  readonly form: TForm
+  readonly name: string
 
   atom: ReadonlyAtom<FormGroupState<TGroupValue, TGroupError>>
   readonly state: FormGroupState<TGroupValue, TGroupError>
@@ -338,6 +320,6 @@ export interface FormGroupApi<
    * Exceptions reject after submission state is cleaned up, unless
    * `onSubmitInvalid` calls `preventThrow()`.
    */
-  handleSubmit: HandleSubmitFn<TGroupValue, TSubmitMeta>
+  handleSubmit: HandleSubmitFn<TGroupValue, SubmitMetaOf<TForm>>
   reset: () => void
 }

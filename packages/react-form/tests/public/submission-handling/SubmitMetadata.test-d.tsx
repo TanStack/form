@@ -95,7 +95,7 @@ export function InferredSubmitMetadata() {
 
 export function OmittedAndNullableSubmitMetadata() {
   const omitted = useForm({
-    defaultValues: { title: '' },
+    defaultValues: { title: '', details: { name: '' } },
     onSubmit: ({ meta }) => {
       expectTypeOf(meta).toBeUndefined()
     },
@@ -109,7 +109,7 @@ export function OmittedAndNullableSubmitMetadata() {
   omitted.handleSubmit({ intent: 'save' })
 
   const nullable = useForm({
-    defaultValues: { title: '' },
+    defaultValues: { title: '', details: { name: '' } },
     onSubmitMeta: null as Meta | null,
     onSubmit: ({ meta }) => {
       expectTypeOf(meta).toEqualTypeOf<Meta | null>()
@@ -142,12 +142,91 @@ export function OmittedAndNullableSubmitMetadata() {
   inferred.handleSubmit({ retries: 'two' })
 
   const literal = useForm({
-    defaultValues: { title: '' },
+    defaultValues: { title: '', details: { name: '' } },
     onSubmitMeta: 'save' as const,
   })
   // @ts-expect-error A literal stays narrow unless the consumer widens it.
   literal.handleSubmit('publish')
-  return null
+  return (
+    <>
+      <omitted.FormGroup
+        name="details"
+        onSubmit={({ meta }) => {
+          expectTypeOf(meta).toBeUndefined()
+        }}
+      >
+        {(group) => {
+          expectTypeOf(group.handleSubmit).parameter(0).toBeUndefined()
+          expectTypeOf(group.form.handleSubmit).parameter(0).toBeUndefined()
+          group.handleSubmit()
+          group.handleSubmit(undefined)
+          // @ts-expect-error Group metadata stays undefined when omitted by the form.
+          group.handleSubmit({ intent: 'save' })
+          return null
+        }}
+      </omitted.FormGroup>
+      <nullable.FormGroup
+        name="details"
+        onSubmit={({ meta }) => {
+          expectTypeOf(meta).toEqualTypeOf<Meta | null>()
+        }}
+        onSubmitInvalid={({ meta }) => {
+          expectTypeOf(meta).toEqualTypeOf<Meta | null>()
+        }}
+      >
+        {(group) => {
+          expectTypeOf(group.handleSubmit)
+            .parameter(0)
+            .toEqualTypeOf<Meta | null | undefined>()
+          expectTypeOf(group.form.handleSubmit)
+            .parameter(0)
+            .toEqualTypeOf<Meta | null | undefined>()
+          group.handleSubmit()
+          group.handleSubmit(undefined)
+          group.handleSubmit(null)
+          group.handleSubmit({ intent: 'publish' })
+          // @ts-expect-error Nullable metadata still rejects other values.
+          group.handleSubmit({ intent: 'delete' })
+          return null
+        }}
+      </nullable.FormGroup>
+      <literal.FormGroup name="details">
+        {(group) => {
+          expectTypeOf(group.handleSubmit)
+            .parameter(0)
+            .toEqualTypeOf<'save' | undefined>()
+          group.handleSubmit()
+          group.handleSubmit('save')
+          // @ts-expect-error Groups preserve the owner's literal metadata type.
+          group.handleSubmit('publish')
+          return null
+        }}
+      </literal.FormGroup>
+    </>
+  )
+}
+
+export function UnknownSubmitMetadata() {
+  const form = useForm({
+    defaultValues: { details: { name: '' } },
+    onSubmitMeta: undefined as unknown,
+  })
+
+  return (
+    <form.FormGroup
+      name="details"
+      onSubmit={({ meta, groupApi }) => {
+        expectTypeOf(meta).toBeUnknown()
+        expectTypeOf(groupApi.handleSubmit).parameter(0).toBeUnknown()
+      }}
+    >
+      {(group) => {
+        expectTypeOf(group.handleSubmit).parameter(0).toBeUnknown()
+        expectTypeOf(group.form.handleSubmit).parameter(0).toBeUnknown()
+        return null
+      }}
+    </form.FormGroup>
+  )
 }
 
 const schema = z.object({ title: z.string() })

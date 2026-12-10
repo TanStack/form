@@ -9,6 +9,7 @@ import {
 } from '../src'
 import type {
   ErrorVisibilityFieldState,
+  ExtractSubfieldError,
   FieldApi,
   FieldApiOptions,
   FieldErrors,
@@ -49,7 +50,7 @@ function defineFormValidators<
 }
 
 function defineFieldValidators<
-  const TValidators extends FieldValidators<TestFormData, 'name', string>,
+  const TValidators extends FieldValidators<TestFormData, string, TestFormData>,
 >(validators: TValidators): TValidators {
   return validators
 }
@@ -76,8 +77,8 @@ type TestFieldErrors<
 > = FieldErrors<
   ToFieldError<
     TFieldValidators,
-    ToFormGroupErrorTypes<TGroupValidators, never>,
-    GetFormErrorTypes<TFormValidators, TSubmitReturn>
+    | ExtractSubfieldError<ToFormGroupErrorTypes<TGroupValidators, never>>
+    | ExtractSubfieldError<GetFormErrorTypes<TFormValidators, TSubmitReturn>>
   >
 >
 
@@ -359,7 +360,7 @@ describe('ErrorVisibility', () => {
       'name',
       string,
       typeof emptyFieldValidators,
-      ScopedErrorTypes<never, never>,
+      never,
       TestFormData,
       GetFormErrorTypes<typeof emptyFormValidators, unknown>
     > = {
@@ -1564,7 +1565,7 @@ describe('validator type transforms', () => {
       },
     ])
 
-    type Error = ToFieldError<typeof vs, never, ScopedErrorTypes<never, never>>
+    type Error = ToFieldError<typeof vs, never>
 
     expectTypeOf<Error>().toEqualTypeOf<{
       message: string
@@ -1573,9 +1574,7 @@ describe('validator type transforms', () => {
   })
 
   it('should fall back only after resolving all field error sources', () => {
-    expectTypeOf<
-      ToFieldError<[], never, ScopedErrorTypes<never, never>>
-    >().toEqualTypeOf<ValidationIssue>()
+    expectTypeOf<ToFieldError<[], never>>().toEqualTypeOf<ValidationIssue>()
 
     type FormFieldError = {
       message: string
@@ -1583,7 +1582,11 @@ describe('validator type transforms', () => {
     }
 
     expectTypeOf<
-      ToFieldError<any, any, ScopedErrorTypes<never, FormFieldError>>
+      ToFieldError<
+        any,
+        | ExtractSubfieldError<any>
+        | ExtractSubfieldError<ScopedErrorTypes<never, FormFieldError>>
+      >
     >().toEqualTypeOf<FormFieldError>()
   })
 
@@ -1596,10 +1599,27 @@ describe('validator type transforms', () => {
     expectTypeOf<
       ToFieldError<
         [],
-        ScopedErrorTypes<GroupError, GroupFieldError>,
-        ScopedErrorTypes<FormError, FormFieldError>
+        | ExtractSubfieldError<ScopedErrorTypes<GroupError, GroupFieldError>>
+        | ExtractSubfieldError<ScopedErrorTypes<FormError, FormFieldError>>
       >
     >().toEqualTypeOf<GroupFieldError | FormFieldError>()
+  })
+
+  it('preserves broad and empty inherited field error fallbacks', () => {
+    expectTypeOf<ExtractSubfieldError<any>>().toEqualTypeOf<never>()
+    expectTypeOf<ExtractSubfieldError<never>>().toEqualTypeOf<never>()
+    expectTypeOf<
+      ExtractSubfieldError<ScopedErrorTypes<any, any>>
+    >().toEqualTypeOf<never>()
+    expectTypeOf<
+      ExtractSubfieldError<ScopedErrorTypes>
+    >().toEqualTypeOf<ValidationIssue>()
+
+    expectTypeOf<ToFieldError<any, never>>().toEqualTypeOf<ValidationIssue>()
+    expectTypeOf<ToFieldError<never, never>>().toEqualTypeOf<ValidationIssue>()
+    expectTypeOf<
+      ToFieldError<FieldValidators<any, any, any, any>, never>
+    >().toEqualTypeOf<ValidationIssue>()
   })
 
   it('should transform group validators', () => {

@@ -64,7 +64,7 @@ export type UnknownFieldApi<
   TFormData = unknown,
   TFormError extends ScopedErrorTypes = any,
   TSubmitMeta = undefined,
-> = FieldApi<string, unknown, any, TFormData, TFormError, TSubmitMeta>
+> = FieldApi<unknown, any, FormApi<TFormData, TFormError, TSubmitMeta>>
 
 type FieldArrayElement<TFieldValue> = TryGetArrayElementType<TFieldValue>
 
@@ -114,22 +114,19 @@ type FieldHandleChangeFn<in out TFieldValue> = (
 type FieldVoidFn = () => void
 
 export interface FieldApi<
-  out TFieldName,
   in out TFieldValue,
   in out TFieldError,
-  in out TFormData,
-  in out TFormError extends ScopedErrorTypes,
-  TSubmitMeta = undefined,
+  in out TForm,
 > {
   /**
    * The form that owns this field.
    */
-  form: FormApi<TFormData, TFormError, TSubmitMeta>
+  form: TForm
 
   /**
    * The name of the field.
    */
-  get name(): TFieldName
+  get name(): string
 
   /**
    * Swap two elements in this field's array.
@@ -218,11 +215,11 @@ export interface FieldApiOptions<
   in out TFieldValue,
   in out TFieldValidators extends FieldValidators<
     TFieldData,
-    TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
-  in out TGroupError extends ScopedErrorTypes,
+  in out TInheritedFieldError,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
@@ -237,9 +234,8 @@ export interface FieldApiOptions<
   listeners?:
     | FieldListeners<
         TFieldData,
-        TFieldName,
         TFieldValue,
-        NoInfer<ToFieldError<TFieldValidators, TGroupError, TFormError>>,
+        NoInfer<ToFieldError<TFieldValidators, TInheritedFieldError>>,
         TFormData,
         TFormError,
         NoInfer<TSubmitMeta>

@@ -13,6 +13,7 @@ requires: []
 sources:
   - TanStack/form:packages/react-form/src/FieldGroup/withFields.public.ts
   - TanStack/form:packages/react-form/src/FieldGroup/FieldGroupApi.public.ts
+  - TanStack/form:packages/react-form/tests/FieldGroupApi.test-d.tsx
   - TanStack/form:docs/framework/react/guides/field-groups.md
   - TanStack/form:examples/react/field-groups/src/fieldGroups/*
   - TanStack/form:examples/react/large-form/src/features/people/emergency-contact.tsx

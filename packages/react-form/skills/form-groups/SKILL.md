@@ -13,10 +13,18 @@ requires: []
 sources:
   - TanStack/form:examples/react/multi-step-wizard/src/features/wizard/*
   - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts
+  - TanStack/form:packages/form-core/src/FieldApi/fieldOptions.lib.ts
+  - TanStack/form:packages/form-core/src/types.lib.ts
   - TanStack/form:packages/form-core/src/submissionHandler.lib.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
+  - TanStack/form:packages/react-form/src/ReactForm/Components.lib.tsx
   - TanStack/form:packages/react-form/tests/FormGroup.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/field-state/FieldOwners.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/validation-errors/GroupErrors.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.tsx
+  - TanStack/form:packages/react-form/tests/public/validation-execution/group-field-validator-owners.spec.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataForm.tsx
@@ -155,6 +163,8 @@ A group override does not change the parent's default. To carry the action into 
 ## Keep paths and lifecycle scoped
 
 For a group named `shipping`, `<group.Field name="street">` edits `shipping.street`. Rendering `<form.Field name="shipping.street">` is also supported. Render only one field consumer for that path.
+
+For fields rendered through `group.Field` or `group.ArrayField`, validator `watchFields` paths are relative to the group. Their validator callbacks receive the field's value, while `formApi` and `fieldApi.form` refer to the root form and retain its value and submission metadata types. For example, a shipping field can watch `street` and read it through `formApi.getFieldValue('shipping.street')`. Subfields rendered through `form.Field` use full form paths for watches too.
 
 Group validator values, submission `value`, schema issue paths, and error-map field paths are relative to the group. A group error targets `street`. A parent form error targets `shipping.street`. The `form` entry in a group error map targets the group itself.
 

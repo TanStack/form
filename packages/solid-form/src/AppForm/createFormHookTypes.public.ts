@@ -6,6 +6,7 @@ import type {
 import type { SolidAppFormApi } from './SolidAppFormApi.public'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
 import type {
+  FormApi,
   FormOptions,
   FormOptionsApi,
   GetFormErrorTypes,
@@ -79,10 +80,12 @@ export type UseAppFormHook<TComponents extends AnySolidFormComponentMap> = <
     >
   >,
 ) => SolidAppFormApi<
-  TFormData,
-  GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents,
-  TSubmitMeta
+  FormApi<
+    TFormData,
+    GetFormErrorTypes<TValidators, TSubmitReturn>,
+    TSubmitMeta
+  >,
+  TComponents
 >
 
 export interface AppFormHookResult<
@@ -91,5 +94,5 @@ export interface AppFormHookResult<
   appFormOptions: FormOptionsApi<TComponents>
   defineAppFieldGroup: DefineFieldGroupFn<TComponents['fieldComponents']>
   useAppForm: UseAppFormHook<TComponents>
-  useFormContext: () => SolidAppFormApi<any, any, TComponents, any>
+  useFormContext: () => SolidAppFormApi<FormApi<any, any, any>, TComponents>
 }

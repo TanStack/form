@@ -58,11 +58,11 @@
     TFieldValue,
     const TFieldValidators extends FieldValidators<
       TFieldData,
-      TFieldName,
       TFieldValue,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
-    TGroupError extends ScopedErrorTypes,
+    TInheritedFieldError,
     TFormData,
     TFormError extends ScopedErrorTypes,
     TSubmitMeta = undefined,
@@ -72,7 +72,7 @@
       TFieldName,
       TFieldValue,
       TFieldValidators,
-      TGroupError,
+      TInheritedFieldError,
       TFormData,
       TFormError,
       NoInfer<TSubmitMeta>
@@ -81,12 +81,9 @@
     },
     array = false,
   ): FieldApi<
-    TFieldName,
     TFieldValue,
-    ToFieldError<TFieldValidators, TGroupError, TFormError>,
-    TFormData,
-    TFormError,
-    TSubmitMeta
+    ToFieldError<TFieldValidators, TInheritedFieldError>,
+    FormApi<TFormData, TFormError, TSubmitMeta>
   > {
     const initialForm = options().form
     const resetVersion = useSelector(initialForm._atoms.resetVersion)
