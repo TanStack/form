@@ -219,7 +219,7 @@ export interface FieldApiOptions<
     TFieldValue,
     NoInfer<TSubmitMeta>
   >,
-  in out TGroupError extends ScopedErrorTypes,
+  in out TInheritedFieldError,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
@@ -236,7 +236,7 @@ export interface FieldApiOptions<
         TFieldData,
         TFieldName,
         TFieldValue,
-        NoInfer<ToFieldError<TFieldValidators, TGroupError, TFormError>>,
+        NoInfer<ToFieldError<TFieldValidators, TInheritedFieldError>>,
         TFormData,
         TFormError,
         NoInfer<TSubmitMeta>

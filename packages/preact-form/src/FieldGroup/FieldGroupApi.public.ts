@@ -7,6 +7,7 @@ import type {
   FormApiFieldMethods,
   FormState,
   ScopedErrorTypes,
+  ValidationIssue,
 } from '@tanstack/form-core'
 import type { FunctionComponent } from 'preact/compat'
 import type { CrossVersionPreactNode } from '../preactTypes.public'
@@ -34,7 +35,7 @@ export interface FieldGroupFieldComponent<
         DeepValue<TFieldData, TFieldName>,
         any
       >,
-      ScopedErrorTypes,
+      ValidationIssue,
       unknown,
       ScopedErrorTypes,
       TFieldComponents,
@@ -58,7 +59,7 @@ export interface FieldGroupArrayFieldComponent<
         DeepValue<TFieldData, TFieldName>,
         any
       >,
-      ScopedErrorTypes,
+      ValidationIssue,
       unknown,
       ScopedErrorTypes,
       TFieldComponents,

@@ -8,6 +8,7 @@ import type {
   FormState,
   ScopedErrorTypes,
   ToFieldError,
+  ValidationIssue,
 } from '@tanstack/form-core'
 import type { Component, PublicProps } from 'vue'
 import type { ReadonlyAtom } from '@tanstack/vue-store'
@@ -32,7 +33,7 @@ export type FieldGroupFieldComponent<
       DeepValue<TFieldData, TFieldName>,
       any
     >,
-    ScopedErrorTypes,
+    ValidationIssue,
     unknown,
     ScopedErrorTypes,
     TFieldComponents,
@@ -50,7 +51,7 @@ export type FieldGroupFieldComponent<
       DeepValue<TFieldData, TFieldName>,
       any
     >,
-    ScopedErrorTypes,
+    ValidationIssue,
     unknown,
     ScopedErrorTypes,
     TFieldComponents,
@@ -68,8 +69,7 @@ export type FieldGroupFieldComponent<
             DeepValue<TFieldData, TFieldName>,
             any
           >,
-          ScopedErrorTypes,
-          ScopedErrorTypes
+          ValidationIssue
         >,
         unknown,
         ScopedErrorTypes,
@@ -96,7 +96,7 @@ export type FieldGroupArrayFieldComponent<
       DeepValue<TFieldData, TFieldName>,
       any
     >,
-    ScopedErrorTypes,
+    ValidationIssue,
     unknown,
     ScopedErrorTypes,
     TFieldComponents,
@@ -114,7 +114,7 @@ export type FieldGroupArrayFieldComponent<
       DeepValue<TFieldData, TFieldName>,
       any
     >,
-    ScopedErrorTypes,
+    ValidationIssue,
     unknown,
     ScopedErrorTypes,
     TFieldComponents,
@@ -132,8 +132,7 @@ export type FieldGroupArrayFieldComponent<
             DeepValue<TFieldData, TFieldName>,
             any
           >,
-          ScopedErrorTypes,
-          ScopedErrorTypes
+          ValidationIssue
         >,
         unknown,
         ScopedErrorTypes,

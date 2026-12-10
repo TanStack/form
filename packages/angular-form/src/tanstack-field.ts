@@ -11,6 +11,7 @@ import type {
   DeepKeys,
   DeepValue,
   ErrorVisibilityFn,
+  ExtractSubfieldError,
   FieldApi,
   FieldListeners,
   FieldValidators,
@@ -89,6 +90,10 @@ type AngularSourceGroupErrorTypes<TSource extends AngularFieldSource> =
     ? ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>
     : never
 
+type AngularSourceInheritedFieldError<TSource extends AngularFieldSource> =
+  | ExtractSubfieldError<AngularSourceGroupErrorTypes<TSource>>
+  | ExtractSubfieldError<AngularSourceFormErrorTypes<TSource>>
+
 type AngularSourceFieldApi<
   TSource extends AngularFieldSource,
   TFieldName extends DeepKeys<AngularFieldData<TSource>>,
@@ -101,11 +106,7 @@ type AngularSourceFieldApi<
   >,
 > = FieldApi<
   TFieldValue,
-  ToFieldError<
-    TFieldValidators,
-    AngularSourceGroupErrorTypes<TSource>,
-    AngularSourceFormErrorTypes<TSource>
-  >,
+  ToFieldError<TFieldValidators, AngularSourceInheritedFieldError<TSource>>,
   FormApi<
     AngularParentFormData<TSource>,
     AngularSourceFormErrorTypes<TSource>,
@@ -127,7 +128,7 @@ export type TanStackFieldApi<
   TSubmitMeta = undefined,
 > = FieldApi<
   TFieldValue,
-  ToFieldError<TFieldValidators, never, TFormError>,
+  ToFieldError<TFieldValidators, ExtractSubfieldError<TFormError>>,
   FormApi<TFormData, TFormError, TSubmitMeta>
 >
 
@@ -154,8 +155,7 @@ abstract class TanStackFieldBase<
           TFieldValue,
           ToFieldError<
             TFieldValidators,
-            AngularSourceGroupErrorTypes<TSource>,
-            AngularSourceFormErrorTypes<TSource>
+            AngularSourceInheritedFieldError<TSource>
           >,
           AngularParentFormData<TSource>,
           AngularSourceFormErrorTypes<TSource>,

@@ -2,6 +2,7 @@ import type {
   DeepKeys,
   DeepKeysWhereValueIncludes,
   DeepValue,
+  ExtractSubfieldError,
   FieldApi,
   FieldApiOptions,
   FieldValidators,
@@ -126,7 +127,7 @@ export interface PreactFormFieldProps<
     TFieldValue,
     NoInfer<TSubmitMeta>
   >,
-  in out TGroupError extends ScopedErrorTypes,
+  in out TInheritedFieldError,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
@@ -136,7 +137,7 @@ export interface PreactFormFieldProps<
   TFieldName,
   TFieldValue,
   TFieldValidators,
-  TGroupError,
+  TInheritedFieldError,
   TFormData,
   TFormError,
   NoInfer<TSubmitMeta>
@@ -145,7 +146,7 @@ export interface PreactFormFieldProps<
     fieldApi: TanStackFieldApi<
       TFieldName,
       TFieldValue,
-      ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,
+      ToFieldError<NoInfer<TFieldValidators>, TInheritedFieldError>,
       TFormData,
       TFormError,
       TFieldComponents,
@@ -174,7 +175,7 @@ export type PreactFormFieldComponent<
       TFieldName,
       DeepValue<TFormData, TFieldName>,
       TFieldValidators,
-      never,
+      ExtractSubfieldError<TFormError>,
       TFormData,
       TFormError,
       TFieldComponents,
@@ -203,7 +204,7 @@ export type PreactFormArrayFieldComponent<
       TFieldName,
       DeepValue<TFormData, TFieldName>,
       TFieldValidators,
-      never,
+      ExtractSubfieldError<TFormError>,
       TFormData,
       TFormError,
       TFieldComponents,
@@ -228,7 +229,7 @@ export type PreactFormGroupSubscribeComponent<
 export interface PreactFormGroupFieldComponent<
   in out TFormData,
   in out TGroupValue,
-  in out TGroupError extends ScopedErrorTypes,
+  in out TInheritedFieldError,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
   TSubmitMeta = undefined,
@@ -247,7 +248,7 @@ export interface PreactFormGroupFieldComponent<
       TFieldName,
       DeepValue<TGroupValue, TFieldName>,
       TFieldValidators,
-      TGroupError,
+      TInheritedFieldError,
       TFormData,
       TFormError,
       TFieldComponents,
@@ -259,7 +260,7 @@ export interface PreactFormGroupFieldComponent<
 export type PreactFormGroupArrayFieldComponent<
   in out TFormData,
   in out TGroupValue,
-  in out TGroupError extends ScopedErrorTypes,
+  in out TInheritedFieldError,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
   TSubmitMeta = undefined,
@@ -278,7 +279,7 @@ export type PreactFormGroupArrayFieldComponent<
       TFieldName,
       DeepValue<TGroupValue, TFieldName>,
       TFieldValidators,
-      TGroupError,
+      TInheritedFieldError,
       TFormData,
       TFormError,
       TFieldComponents,
@@ -303,7 +304,7 @@ export interface PreactFormGroupApi<
   Field: PreactFormGroupFieldComponent<
     TFormData,
     TGroupValue,
-    TGroupError,
+    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
     TFormError,
     TFieldComponents,
     TSubmitMeta
@@ -311,7 +312,7 @@ export interface PreactFormGroupApi<
   ArrayField: PreactFormGroupArrayFieldComponent<
     TFormData,
     TGroupValue,
-    TGroupError,
+    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
     TFormError,
     TFieldComponents,
     TSubmitMeta

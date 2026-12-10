@@ -178,7 +178,7 @@ type ExtractSubmitFieldError<TSubmitReturn> = unknown extends TSubmitReturn
   ? ValidationIssue
   : ParseSubmitFieldError<TSubmitReturn>
 
-type ExtractSubfieldError<TError extends ScopedErrorTypes> =
+export type ExtractSubfieldError<TError extends ScopedErrorTypes> =
   unknown extends TError['subfieldError'] ? never : TError['subfieldError']
 
 /**
@@ -273,18 +273,15 @@ export type FallbackToValidationIssue<TError> = [TError] extends [never]
  * Falls back to `ValidationIssue` when no specific error type is inferred.
  *
  * @typeParam TFieldValidators - Library-managed. Do not specify explicitly.
- * @typeParam TGroupError - Library-managed. Do not specify explicitly.
- * @typeParam TFormError - Library-managed. Do not specify explicitly.
+ * @typeParam TInheritedFieldError - Library-managed. Do not specify explicitly.
  */
 export type ToFieldError<
   TFieldValidators extends FieldValidators<any, any, any, any>,
-  TGroupError extends ScopedErrorTypes,
-  TFormError extends ScopedErrorTypes,
+  TInheritedFieldError,
 > = FallbackToValidationIssue<
   | ExtractValidatorSelfError<
       TFieldValidators,
       FieldValidators<any, any, any, any>
     >
-  | ExtractSubfieldError<TGroupError>
-  | ExtractSubfieldError<TFormError>
+  | TInheritedFieldError
 >

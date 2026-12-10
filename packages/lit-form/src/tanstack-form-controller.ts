@@ -10,6 +10,7 @@ import type {
   DeepKeys,
   DeepKeysWhereValueIncludes,
   DeepValue,
+  ExtractSubfieldError,
   FieldApi,
   FieldApiOptions,
   FieldValidators,
@@ -53,7 +54,7 @@ type LitFieldOptions<
     TFieldValue,
     NoInfer<TSubmitMeta>
   >,
-  TGroupError extends ScopedErrorTypes,
+  TInheritedFieldError,
   TFormData,
   TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
@@ -62,7 +63,7 @@ type LitFieldOptions<
   TFieldName,
   TFieldValue,
   TFieldValidators,
-  TGroupError,
+  TInheritedFieldError,
   TFormData,
   TFormError,
   NoInfer<TSubmitMeta>
@@ -78,19 +79,19 @@ type LitFieldRenderApi<
     TFieldValue,
     NoInfer<TSubmitMeta>
   >,
-  TGroupError extends ScopedErrorTypes,
+  TInheritedFieldError,
   TFormData,
   TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
 > = FieldApi<
   TFieldValue,
-  ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,
+  ToFieldError<NoInfer<TFieldValidators>, TInheritedFieldError>,
   FormApi<TFormData, TFormError, TSubmitMeta>
 >
 
 export interface LitFieldMethods<
   TFieldData,
-  TGroupError extends ScopedErrorTypes,
+  TInheritedFieldError,
   TFormData,
   TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
@@ -109,7 +110,7 @@ export interface LitFieldMethods<
       TFieldName,
       DeepValue<TFieldData, TFieldName>,
       TFieldValidators,
-      TGroupError,
+      TInheritedFieldError,
       TFormData,
       TFormError,
       NoInfer<TSubmitMeta>
@@ -120,7 +121,7 @@ export interface LitFieldMethods<
         TFieldName,
         DeepValue<TFieldData, TFieldName>,
         TFieldValidators,
-        TGroupError,
+        TInheritedFieldError,
         TFormData,
         TFormError,
         TSubmitMeta
@@ -142,7 +143,7 @@ export interface LitFieldMethods<
       TFieldName,
       DeepValue<TFieldData, TFieldName>,
       TFieldValidators,
-      TGroupError,
+      TInheritedFieldError,
       TFormData,
       TFormError,
       NoInfer<TSubmitMeta>
@@ -153,7 +154,7 @@ export interface LitFieldMethods<
         TFieldName,
         DeepValue<TFieldData, TFieldName>,
         TFieldValidators,
-        TGroupError,
+        TInheritedFieldError,
         TFormData,
         TFormError,
         TSubmitMeta
@@ -184,7 +185,7 @@ export type LitFormGroupApi<
 > &
   LitFieldMethods<
     TGroupValue,
-    TGroupError,
+    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
     TFormData,
     TFormError,
     TSubmitMeta
@@ -236,7 +237,13 @@ export class TanStackFormController<
 >
   implements
     ReactiveController,
-    LitFieldMethods<TFormData, never, TFormData, TFormError, TSubmitMeta>,
+    LitFieldMethods<
+      TFormData,
+      ExtractSubfieldError<TFormError>,
+      TFormData,
+      TFormError,
+      TSubmitMeta
+    >,
     LitSubscribeMethod<FormState<TFormData, TFormError>>
 {
   readonly #form: InternalFormApi<TFormData>
@@ -311,7 +318,7 @@ export class TanStackFormController<
       TFieldName,
       DeepValue<TFormData, TFieldName>,
       TFieldValidators,
-      never,
+      ExtractSubfieldError<TFormError>,
       TFormData,
       TFormError,
       NoInfer<TSubmitMeta>
@@ -322,7 +329,7 @@ export class TanStackFormController<
         TFieldName,
         DeepValue<TFormData, TFieldName>,
         TFieldValidators,
-        never,
+        ExtractSubfieldError<TFormError>,
         TFormData,
         TFormError,
         TSubmitMeta
@@ -351,7 +358,7 @@ export class TanStackFormController<
       TFieldName,
       DeepValue<TFormData, TFieldName>,
       TFieldValidators,
-      never,
+      ExtractSubfieldError<TFormError>,
       TFormData,
       TFormError,
       NoInfer<TSubmitMeta>
@@ -362,7 +369,7 @@ export class TanStackFormController<
         TFieldName,
         DeepValue<TFormData, TFieldName>,
         TFieldValidators,
-        never,
+        ExtractSubfieldError<TFormError>,
         TFormData,
         TFormError,
         TSubmitMeta

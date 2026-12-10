@@ -7,6 +7,7 @@ import type {
   FormApiFieldMethods,
   FormState,
   ScopedErrorTypes,
+  ValidationIssue,
 } from '@tanstack/form-core'
 import type { FunctionComponent, ReactNode } from 'react'
 import type {
@@ -75,7 +76,7 @@ export interface FieldGroupFieldComponent<
         DeepValue<TFieldData, TFieldName>,
         any
       >,
-      ScopedErrorTypes,
+      ValidationIssue,
       unknown,
       ScopedErrorTypes,
       TFieldComponents,
@@ -139,7 +140,7 @@ export interface FieldGroupArrayFieldComponent<
         DeepValue<TFieldData, TFieldName>,
         any
       >,
-      ScopedErrorTypes,
+      ValidationIssue,
       unknown,
       ScopedErrorTypes,
       TFieldComponents,
