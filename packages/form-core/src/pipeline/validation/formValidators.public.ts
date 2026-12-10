@@ -3,7 +3,6 @@ import type {
   CreateOutputFn,
   FieldErrorTarget,
   FormValidationResult,
-  ParseIssuesFn,
   ValidationErrorMapHelper,
 } from '../../validation/results/results.public'
 import type {
@@ -77,25 +76,6 @@ interface BaseFormValidatorContext<TFormData> extends SchemaParsingContext<
    * ```
    */
   createErrorMap: CreateErrorMapFn<TFormData>
-  /**
-   * Converts Standard Schema issues into a mutable error map to return from
-   * this validator.
-   *
-   * Issues with field paths are grouped in `fields`, and issues without a
-   * field path go in `form`. The validator's `fieldErrorTarget` option applies
-   * when the map is returned, including edits made after parsing.
-   *
-   * @example
-   * ```ts
-   * run: ({ value, parseIssues }) => {
-   *   const result = schema.safeParse(value)
-   *   if (!result.success) {
-   *     return parseIssues(result.error.issues)
-   *   }
-   * }
-   * ```
-   */
-  parseIssues: ParseIssuesFn<TFormData>
   /**
    * Use this to return custom data when validation succeeds. The data is
    * available in `validatorOutputs` during submission or server validation.

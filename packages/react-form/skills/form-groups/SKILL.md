@@ -180,7 +180,7 @@ The example reports a failed final submission and provides Back navigation. For 
 
 Render step status with `group.Subscribe` or `useSelector(group.atom, selector)`. Its state has group-relative `values`, `errors`, `submissionAttempts`, and submission flags. `form.Subscribe` reports parent state. Imperative reads of `group.state` do not subscribe React. Read [subscriptions](../subscriptions/SKILL.md) when choosing a reactive read.
 
-For callback validators or server failures, return the result of `createErrorMap`, `createValidationError`, or `parseIssues` from the group's `onSubmit`. Merely calling a helper does not report its errors. Render group-level messages through `group.Subscribe` selecting `state.errors`, and field messages through `field.errors`.
+For callback validators or server failures, return the result of `createErrorMap` or `createValidationError`, or a schema parsing result's `errors`, from the group's `onSubmit`. Merely calling a helper does not report its errors. Render group-level messages through `group.Subscribe` selecting `state.errors`, and field messages through `field.errors`.
 
 When no group-level error type is inferred, `group.state.errors` and subscribed errors fall back to `ValidationIssue[]`. This includes groups without validators and groups whose validators report only subfield errors. Specific inferred group-level error types retain their custom properties.
 

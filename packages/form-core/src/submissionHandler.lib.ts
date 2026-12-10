@@ -2,7 +2,6 @@ import { batch, createAtom } from '@tanstack/store'
 import { SubmissionAttempt } from './submissionAttempt.lib'
 import { getBy } from './utils.lib'
 import { createErrorMap } from './validation/results/createErrorMap.lib'
-import { parseIssuesFactory } from './validation/results/parseIssues.lib'
 import {
   createSchemaErrorMap,
   createSchemaParsingHelpers,
@@ -354,7 +353,6 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
         validatorOutputs: validation.validatorOutputs,
         createValidationError,
         createErrorMap: withSubmitError(createErrorMap),
-        parseIssues: withSubmitError(parseIssuesFactory(submission.value)),
         ...createSchemaParsingHelpers<TValue, CreatedSubmitErrorMap<TValue>>(
           submission.value,
           withSubmitError(createSchemaErrorMap),

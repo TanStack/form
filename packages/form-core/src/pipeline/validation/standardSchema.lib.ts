@@ -1,13 +1,13 @@
 import { mapResult } from '../utils.lib'
 import { createOutput } from '../../validation/results/validationOutput.lib'
-import { parseIssuesFactory } from '../../validation/results/parseIssues.lib'
+import { parseIssuesToErrorMap } from '../../validation/results/parseIssues.lib'
 import type {
   StandardSchemaV1,
   StandardSchemaV1Issue,
 } from '../../validation/results/standardSchema.public'
 import type { ValidatorScope } from './validation.public'
 import type {
-  ParsedStandardSchemaIssues,
+  ValidationErrorMap,
   ValidationOutput,
 } from '../../validation/results/results.public'
 import type { Awaitable } from '../../types.public'
@@ -28,7 +28,11 @@ export function parseStandardSchema<TOutput>(
   { scope }: { scope: ValidatorScope },
 ): Awaitable<
   | ValidationOutput<TOutput>
-  | ParsedStandardSchemaIssues<any>
+  | ValidationErrorMap<
+      any,
+      Array<StandardSchemaV1Issue>,
+      Array<StandardSchemaV1Issue>
+    >
   | ReadonlyArray<StandardSchemaV1Issue>
 > {
   return mapResult(schema['~standard'].validate(value), (result) => {
@@ -40,8 +44,6 @@ export function parseStandardSchema<TOutput>(
       return result.issues
     }
 
-    // This could sit outside mapResult, but it's a cheap function. Outside it'd
-    // create the closure on every result, even if successful.
-    return parseIssuesFactory(value)(result.issues)
+    return parseIssuesToErrorMap(result.issues, value)
   })
 }

@@ -1,7 +1,5 @@
-import type { PARSED_ISSUES } from '../validation/results/parseIssues.lib'
 import type {
   FormValidationFailure,
-  ParseIssuesFn,
   ValidationErrorMap,
   ValidationErrorMapHelper,
   ValidationFailure,
@@ -17,13 +15,8 @@ import type { FormApi } from './FormApi.public'
 import type { ScopedErrorTypes } from '../validation/state.public'
 import type { Awaitable } from '../types.public'
 
-type UnwrapValidatorFunction<TOutput> = TOutput extends {
-  readonly [PARSED_ISSUES]: true
-}
-  ? never
-  : TOutput extends ValidationOutput<infer T>
-    ? T
-    : undefined
+type UnwrapValidatorFunction<TOutput> =
+  TOutput extends ValidationOutput<infer T> ? T : undefined
 
 // Make sure TSkipOnSubmit is distributed so that we get boolean -> possibly undefined
 type GetValidatorRunOutput<TRun, TSkipOnSubmit> = TSkipOnSubmit extends true
@@ -70,8 +63,6 @@ export type CreateValidationErrorFn<TFormData> = <
   error: TError,
 ) => OnSubmitError<TError>
 
-type ParsedSubmitIssues<TFormData> = ReturnType<ParseIssuesFn<TFormData>>
-
 export type CreatedSubmitErrorMap<TFormData> =
   ValidationErrorMapHelper<TFormData> &
     OnSubmitError<ValidationErrorMapHelper<TFormData>>
@@ -86,16 +77,6 @@ export type CreateSubmitErrorMapFn<TFormData> = (
     ValidationErrorMap<TFormData, ValidationFailure, ValidationFailure>
   >,
 ) => CreatedSubmitErrorMap<TFormData>
-
-/**
- * Converts Standard Schema issues into a mutable error map to return from `onSubmit`.
- *
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
- */
-export type ParseSubmitIssuesFn<TFormData> = (
-  issues: Parameters<ParseIssuesFn<TFormData>>[0],
-) => ParsedSubmitIssues<TFormData> &
-  OnSubmitError<ParsedSubmitIssues<TFormData>>
 
 /**
  * Provides the cancellation signal and error helpers for form and form group
@@ -133,8 +114,10 @@ export interface BaseSubmitContext<
    *
    * - If you want to build or edit errors by field, use
    *   {@link BaseSubmitContext.createErrorMap | createErrorMap}.
-   * - If you want to return Standard Schema errors, use
-   *   {@link BaseSubmitContext.parseIssues | parseIssues}.
+   * - To parse a Standard Schema, use
+   *   {@link SchemaParsingContext.parseWithSchema | parseWithSchema} or
+   *   {@link SchemaParsingContext.parseWithSchemaAsync | parseWithSchemaAsync}
+   *   and return the result's `errors` on failure.
    *
    * @example
    * ```ts
@@ -155,8 +138,10 @@ export interface BaseSubmitContext<
    *
    * - If you already have errors ready to return, use
    *   {@link BaseSubmitContext.createValidationError | createValidationError}.
-   * - If you want to return Standard Schema errors, use
-   *   {@link BaseSubmitContext.parseIssues | parseIssues}.
+   * - To parse a Standard Schema, use
+   *   {@link SchemaParsingContext.parseWithSchema | parseWithSchema} or
+   *   {@link SchemaParsingContext.parseWithSchemaAsync | parseWithSchemaAsync}
+   *   and return the result's `errors` on failure.
    * - Add errors with `addFormError` and `addFieldError`.
    * - Return the map from `onSubmit` to report its errors.
    * - The `form` entry targets the submitting form or group.
@@ -178,34 +163,6 @@ export interface BaseSubmitContext<
    * ```
    */
   createErrorMap: CreateSubmitErrorMapFn<TFormData>
-  /**
-   * Converts Standard Schema issues into a mutable error map to return from
-   * `onSubmit`.
-   *
-   * - If you want to return your own error messages or an existing error map, use
-   *   {@link BaseSubmitContext.createValidationError | createValidationError}.
-   * - If you want to build or edit errors by field, use
-   *   {@link BaseSubmitContext.createErrorMap | createErrorMap}.
-   * - Uses the captured submission values to resolve field paths.
-   * - Issues without a field path become form or group errors.
-   * - For a group, issue paths are relative to the group.
-   * - Return the map to report its errors. An empty map indicates success.
-   *
-   * @example
-   * ```ts
-   * formOptions({
-   *   defaultValues: { name: '' },
-   *   onSubmit: async ({ value, parseIssues }) => {
-   *     const result = parseSchema(mySchema, value)
-   *     if (!result.success) {
-   *       return parseIssues(result.issues)
-   *     }
-   *     await saveProfile(result.data)
-   *   },
-   * })
-   * ```
-   */
-  parseIssues: ParseSubmitIssuesFn<TFormData>
 }
 
 /**
@@ -269,8 +226,8 @@ export interface FormSubmitContext<
 /**
  * Handles a form submission after submission validation succeeds.
  *
- * Return a result from `createValidationError`, `createErrorMap`, or `parseIssues`
- * to report validation errors from the submission handler.
+ * Return a result from `createValidationError` or `createErrorMap`, or a schema
+ * parsing result's `errors`, to report validation errors from the submission handler.
  *
  * A returned promise is awaited before submission finishes.
  *

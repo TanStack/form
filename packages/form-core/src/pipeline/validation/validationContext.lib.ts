@@ -1,5 +1,4 @@
 import { createErrorMap } from '../../validation/results/createErrorMap.lib'
-import { parseIssuesFactory } from '../../validation/results/parseIssues.lib'
 import { createOutput } from '../../validation/results/validationOutput.lib'
 import {
   createSchemaErrorMap,
@@ -42,7 +41,6 @@ interface GroupContextInput {
 function createResultHelpers(value: any) {
   return {
     createErrorMap,
-    parseIssues: parseIssuesFactory(value),
     createOutput,
     ...createSchemaParsingHelpers(value, createSchemaErrorMap),
   }

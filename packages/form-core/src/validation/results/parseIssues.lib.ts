@@ -1,6 +1,6 @@
 import { isNil } from '../../utils.lib'
 import type { StandardSchemaV1Issue } from './standardSchema.public'
-import type { ParseIssuesFn, ValidationFieldMap } from './results.public'
+import type { ValidationFieldMap } from './results.public'
 
 export function parseIssuesToErrorMap<TFormData>(
   issues: ReadonlyArray<StandardSchemaV1Issue>,
@@ -42,8 +42,7 @@ function getPathFromIssue(
     const segment =
       typeof pathSegment === 'object' ? pathSegment.key : pathSegment
 
-    // Some schemas return arbitrary Map keys or null for Sets. Keep issues
-    // with unsupported paths on the form or group instead of coercing the key.
+    // Keep issues with paths that cannot name a field on the form or group.
     if (typeof segment !== 'string' && typeof segment !== 'number') return ''
     if (segment === '') continue
 
@@ -64,19 +63,4 @@ function getPathFromIssue(
   }
 
   return path
-}
-
-export const PARSED_ISSUES = Symbol('PARSED_ISSUES')
-
-export function parseIssuesFactory<TFormData>(
-  value: TFormData,
-): ParseIssuesFn<TFormData> {
-  return (issues) => {
-    const map = parseIssuesToErrorMap<TFormData>(issues, value)
-
-    return {
-      [PARSED_ISSUES]: true,
-      ...map,
-    }
-  }
 }

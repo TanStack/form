@@ -16,7 +16,6 @@ import type {
   FieldErrorTarget,
   FieldValidateResult,
   FormGroupValidateResult,
-  ParseIssuesFn,
   SuccessfulValidationResult,
   ValidationErrorMap,
   ValidationErrorMapHelper,
@@ -556,8 +555,6 @@ interface BaseFormValidationContext<
   value: TFormData
   /** Builds a mutable error map from optional form and field errors. */
   createErrorMap: CreateErrorMapFn<TFormData>
-  /** Converts Standard Schema issues into a mutable error map using the form values. */
-  parseIssues: ParseIssuesFn<TFormData>
   /** Creates a successful result to return data in this validator's `validatorOutputs` entry. */
   createOutput: CreateOutputFn
 }
@@ -641,8 +638,6 @@ interface BaseFormGroupValidatorContext<
   value: TGroupValue
   /** Builds a mutable error map from optional group errors and errors at group-relative field paths. */
   createErrorMap: CreateErrorMapFn<TGroupValue>
-  /** Converts Standard Schema issues into a mutable error map using the group's values and field paths. */
-  parseIssues: ParseIssuesFn<TGroupValue>
   /** Creates a successful result to return data in this validator's `validatorOutputs` entry. */
   createOutput: CreateOutputFn
 }
