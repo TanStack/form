@@ -4,10 +4,10 @@ title: ClientValidationTriggerOption
 ---
 
 ```ts
-type ClientValidationTriggerOption<TFormData, TValue, TScope> = ValidationTriggerOption<TFormData, TValue, ConfigurableValidationTrigger, TScope>;
+type ClientValidationTriggerOption<TFormData, TValue, TScope, TSubmitMeta> = ValidationTriggerOption<TFormData, TValue, ConfigurableValidationTrigger, TScope, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:421](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L421)
+Defined in: [pipeline/validation/validation.public.ts:505](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L505)
 
 A change or blur trigger, optionally enabled by a condition.
 
@@ -30,3 +30,7 @@ Library-managed. Do not specify explicitly.
 `TScope` *extends* [`ValidatorScope`](ValidatorScope.md) = [`ValidatorScope`](ValidatorScope.md)
 
 Library-managed. Do not specify explicitly.
+
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`

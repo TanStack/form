@@ -4,28 +4,24 @@ title: ReactFormGroupArrayFieldComponent
 ---
 
 ```ts
-type ReactFormGroupArrayFieldComponent<TFormData, TGroupValue, TGroupError, TFormError, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ReactNode;
+type ReactFormGroupArrayFieldComponent<TGroupValue, TInheritedFieldError, TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:273](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L273)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:288](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L288)
 
 ## Type Parameters
-
-### TFormData
-
-`TFormData`
 
 ### TGroupValue
 
 `TGroupValue`
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* `ScopedErrorTypes`
+`TInheritedFieldError`
 
-### TFormError
+### TForm
 
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -39,13 +35,13 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:273](https:/
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>\>
+`TFieldValidators` *extends* `FieldValidators`\<`TGroupValue`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `FormDataOf`\<`TForm`\>, `NoInfer`\<`SubmitMetaOf`\<`TForm`\>\>\>
 
 ## Parameters
 
 ### props
 
-[`ReactFormArrayFieldProps`](../interfaces/ReactFormArrayFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`, `TFieldComponents`\>
+[`ReactFormArrayFieldProps`](../interfaces/ReactFormArrayFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TInheritedFieldError`, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\>
 
 ## Returns
 

@@ -4,10 +4,10 @@ title: DefaultFormGroupOptions
 ---
 
 ```ts
-type DefaultFormGroupOptions = ComposeOptions<Pick<FormGroupOptions<unknown, string, unknown, FormGroupValidators<unknown>, ScopedErrorTypes>, "onSubmitInvalid">, "onSubmitInvalid">;
+type DefaultFormGroupOptions = ComposeOptions<Pick<FormGroupOptions<unknown, string, unknown, FormGroupValidators<unknown, unknown>, ScopedErrorTypes, void, unknown>, "onSubmitInvalid">, "onSubmitInvalid">;
 ```
 
-Defined in: [defaultOptions.public.ts:129](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L129)
+Defined in: [defaultOptions.public.ts:130](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L130)
 
 Define reusable form group options.
 

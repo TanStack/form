@@ -11,7 +11,7 @@ type AppFormComponent = (props) => VueComponentInstance<{
 }>;
 ```
 
-Defined in: [packages/vue-form/src/AppForm/VueAppFormApi.public.ts:7](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/VueAppFormApi.public.ts#L7)
+Defined in: [packages/vue-form/src/AppForm/VueAppFormApi.public.ts:6](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/VueAppFormApi.public.ts#L6)
 
 ## Parameters
 

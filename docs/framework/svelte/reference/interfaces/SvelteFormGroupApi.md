@@ -3,21 +3,13 @@ id: SvelteFormGroupApi
 title: SvelteFormGroupApi
 ---
 
-Defined in: [packages/svelte-form/src/Components.public.ts:260](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L260)
+Defined in: [packages/svelte-form/src/Components.public.ts:274](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L274)
 
 ## Extends
 
-- `FormGroupApi`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupError`, `TFormError`\>
+- `FormGroupApi`\<`TGroupValue`, `TGroupError`, `TForm`\>
 
 ## Type Parameters
-
-### TFormData
-
-`TFormData`
-
-### TGroupName
-
-`TGroupName`
 
 ### TGroupValue
 
@@ -27,9 +19,9 @@ Defined in: [packages/svelte-form/src/Components.public.ts:260](https://github.c
 
 `TGroupError` *extends* `ScopedErrorTypes`
 
-### TFormError
+### TForm
 
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -40,20 +32,24 @@ Defined in: [packages/svelte-form/src/Components.public.ts:260](https://github.c
 ### ArrayField
 
 ```ts
-ArrayField: SvelteFormGroupArrayFieldComponent<TFormData, TGroupValue, TGroupError, TFormError, TFieldComponents>;
+ArrayField: SvelteFormGroupArrayFieldComponent<TGroupValue, 
+  | ExtractSubfieldError<TGroupError>
+| ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:281](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L281)
+Defined in: [packages/svelte-form/src/Components.public.ts:287](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L287)
 
 ***
 
 ### Field
 
 ```ts
-Field: SvelteFormGroupFieldComponent<TFormData, TGroupValue, TGroupError, TFormError, TFieldComponents>;
+Field: SvelteFormGroupFieldComponent<TGroupValue, 
+  | ExtractSubfieldError<TGroupError>
+| ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:274](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L274)
+Defined in: [packages/svelte-form/src/Components.public.ts:280](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L280)
 
 ***
 
@@ -63,4 +59,4 @@ Defined in: [packages/svelte-form/src/Components.public.ts:274](https://github.c
 Subscribe: SvelteFormGroupSubscribeComponent<TGroupValue, TGroupError>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:288](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L288)
+Defined in: [packages/svelte-form/src/Components.public.ts:294](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L294)

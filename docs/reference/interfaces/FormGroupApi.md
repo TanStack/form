@@ -3,17 +3,9 @@ id: FormGroupApi
 title: FormGroupApi
 ---
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:300](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L300)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:302](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L302)
 
 ## Type Parameters
-
-### TFormData
-
-`TFormData`
-
-### TGroupName
-
-`TGroupName`
 
 ### TGroupValue
 
@@ -23,9 +15,9 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:300](https://github.com/TanStac
 
 `TGroupError` *extends* [`ScopedErrorTypes`](ScopedErrorTypes.md)
 
-### TFormError
+### TForm
 
-`TFormError` *extends* [`ScopedErrorTypes`](ScopedErrorTypes.md)
+`TForm`
 
 ## Properties
 
@@ -42,7 +34,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:310](https://github.com/TanStac
 ### form
 
 ```ts
-readonly form: FormApi<TFormData, TFormError>;
+readonly form: TForm;
 ```
 
 Defined in: [FormGroupApi/FormGroupApi.public.ts:307](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L307)
@@ -52,7 +44,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:307](https://github.com/TanStac
 ### handleSubmit
 
 ```ts
-handleSubmit: () => Promise<FormattedValidationError<TGroupValue>[]>;
+handleSubmit: HandleSubmitFn<TGroupValue, SubmitMetaOf<TForm>>;
 ```
 
 Defined in: [FormGroupApi/FormGroupApi.public.ts:323](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L323)
@@ -62,16 +54,12 @@ Submits the group and returns a flat array of issues and error maps.
 Exceptions reject after submission state is cleaned up, unless
 `onSubmitInvalid` calls `preventThrow()`.
 
-#### Returns
-
-`Promise`\<[`FormattedValidationError`](../type-aliases/FormattedValidationError.md)\<`TGroupValue`\>[]\>
-
 ***
 
 ### name
 
 ```ts
-readonly name: TGroupName;
+readonly name: string;
 ```
 
 Defined in: [FormGroupApi/FormGroupApi.public.ts:308](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L308)

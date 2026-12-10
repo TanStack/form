@@ -3,7 +3,7 @@ id: BaseValidator
 title: BaseValidator
 ---
 
-Defined in: [pipeline/validation/validation.public.ts:23](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L23)
+Defined in: [pipeline/validation/validation.public.ts:27](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L27)
 
 A validation function or Standard Schema with an optional rule to stop after earlier failures.
 
@@ -29,7 +29,7 @@ Library-managed. Do not specify explicitly.
 optional bailIfInvalid?: boolean;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:35](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L35)
+Defined in: [pipeline/validation/validation.public.ts:39](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L39)
 
 If `true`, skips this and subsequent validators when earlier validation has failed.
 
@@ -49,6 +49,6 @@ false
 run: TValidator;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:27](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L27)
+Defined in: [pipeline/validation/validation.public.ts:31](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L31)
 
 The function or Standard Schema that validates the value in this validator's scope.

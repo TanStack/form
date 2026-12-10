@@ -4,16 +4,12 @@ title: TanStackFieldApi
 ---
 
 ```ts
-type TanStackFieldApi<TFieldName, TFieldValue, TFieldError, TFormData, TFormError, TFieldComponents> = FieldApi<TFieldName, TFieldValue, TFieldError, TFormData, TFormError> & FieldComponentsMatchingType<TFieldComponents, TFieldValue>;
+type TanStackFieldApi<TFieldValue, TFieldError, TForm, TFieldComponents> = FieldApi<TFieldValue, TFieldError, TForm> & FieldComponentsMatchingType<TFieldComponents, TFieldValue>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:68](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L68)
+Defined in: [packages/svelte-form/src/Components.public.ts:75](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L75)
 
 ## Type Parameters
-
-### TFieldName
-
-`TFieldName`
 
 ### TFieldValue
 
@@ -23,13 +19,9 @@ Defined in: [packages/svelte-form/src/Components.public.ts:68](https://github.co
 
 `TFieldError`
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 

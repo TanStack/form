@@ -3,11 +3,11 @@ id: PreactFormFieldProps
 title: PreactFormFieldProps
 ---
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:113](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L113)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:118](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L118)
 
 ## Extends
 
-- `FieldApiOptions`\<`TFieldData`, `TFieldName`, `TFieldValue`, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`\>
+- `FieldApiOptions`\<`TFieldData`, `TFieldName`, `TFieldValue`, `TFieldValidators`, `TInheritedFieldError`, `TFormData`, `TFormError`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ## Type Parameters
 
@@ -25,11 +25,11 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:113](https
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `TFieldName`, `TFieldValue`\>
+`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `TFieldValue`, `TFormData`, `NoInfer`\<`TSubmitMeta`\>\>
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* `ScopedErrorTypes`
+`TInheritedFieldError`
 
 ### TFormData
 
@@ -43,6 +43,10 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:113](https
 
 `TFieldComponents` *extends* `Record`\<`string`, `FunctionComponent`\<`any`\>\>
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### children
@@ -51,13 +55,13 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:113](https
 children: (fieldApi) => ComponentChildren;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:135](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L135)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:143](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L143)
 
 #### Parameters
 
 ##### fieldApi
 
-[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldName`, `TFieldValue`, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TGroupError`, `TFormError`\>, `TFormData`, `TFormError`, `TFieldComponents`\>
+[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldValue`, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TInheritedFieldError`\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>, `TFieldComponents`\>
 
 #### Returns
 

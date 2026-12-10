@@ -3,17 +3,13 @@ id: SolidFormGroupComponent
 title: SolidFormGroupComponent
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:355](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L355)
+Defined in: [packages/solid-form/src/Components.public.ts:356](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L356)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormErrorTypes
-
-`TFormErrorTypes` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -33,11 +29,11 @@ Defined in: [packages/solid-form/src/Components.public.ts:360](https://github.co
 
 ### TGroupValue
 
-`TGroupValue`
+`TGroupValue` *extends* `unknown`
 
 ### TGroupValidators
 
-`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`\>
+`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`, `NoInfer`\<`SubmitMetaOf`\<`TForm`\>\>\>
 
 ### TSubmitReturn
 
@@ -47,7 +43,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:360](https://github.co
 
 ### props
 
-[`SolidFormGroupProps`](SolidFormGroupProps.md)\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormErrorTypes`, `TFieldComponents`, `TSubmitReturn`\>
+[`SolidFormGroupProps`](SolidFormGroupProps.md)\<`FormDataOf`\<`TForm`\>, `TGroupName`, `TGroupValue`, `TGroupValidators`, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `TSubmitReturn`, `SubmitMetaOf`\<`TForm`\>\>
 
 ## Returns
 

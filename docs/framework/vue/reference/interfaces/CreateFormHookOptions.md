@@ -3,7 +3,7 @@ id: CreateFormHookOptions
 title: CreateFormHookOptions
 ---
 
-Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:47](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L47)
+Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:48](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L48)
 
 Configures the components and reusable defaults returned by
 `createFormHook`.
@@ -60,7 +60,7 @@ Library-managed. Do not specify explicitly.
 optional defaultOptions?: TanStackFormDefaultOptions;
 ```
 
-Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:62](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L62)
+Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:63](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L63)
 
 Setup-time defaults for forms, rendered fields and array fields, and form
 groups. Field defaults also apply to group subfields rendered through

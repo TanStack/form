@@ -3,7 +3,7 @@ id: ListenerTriggerConfig
 title: ListenerTriggerConfig
 ---
 
-Defined in: [pipeline/listeners/listeners.public.ts:68](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L68)
+Defined in: [pipeline/listeners/listeners.public.ts:81](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L81)
 
 Configures a listener trigger with an optional condition.
 
@@ -27,6 +27,10 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### trigger
@@ -35,7 +39,7 @@ Library-managed. Do not specify explicitly.
 trigger: TTriggers;
 ```
 
-Defined in: [pipeline/listeners/listeners.public.ts:74](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L74)
+Defined in: [pipeline/listeners/listeners.public.ts:88](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L88)
 
 The event to match before evaluating `when`.
 
@@ -46,10 +50,10 @@ The event to match before evaluating `when`.
 ```ts
 optional when?: 
   | boolean
-| ListenerPredicateFn<TFormData, TValue>;
+| ListenerPredicateFn<TFormData, TValue, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/listeners/listeners.public.ts:87](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L87)
+Defined in: [pipeline/listeners/listeners.public.ts:101](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L101)
 
 Whether the listener is enabled when `trigger` occurs.
 

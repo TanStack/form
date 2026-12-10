@@ -7,7 +7,7 @@ title: createValidators
 function createValidators<TFormData, TContextValue, TOptions>(options): <TRuns>(...runs) => ValidatorsFromOptionsAndRuns<TFormData, TContextValue, TOptions, TRuns>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:224](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L224)
+Defined in: [pipeline/validation/validation.public.ts:250](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L250)
 
 Creates a reusable configuration for an ordered set of validators.
 
@@ -27,7 +27,7 @@ Library-managed. Do not specify explicitly.
 
 ### TOptions
 
-`TOptions` *extends* readonly \[[`ValidatorOptions`](../type-aliases/ValidatorOptions.md)\<`TFormData`, `TContextValue`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), [`ValidatorScope`](../type-aliases/ValidatorScope.md)\>, [`ValidatorOptions`](../type-aliases/ValidatorOptions.md)\<`TFormData`, `TContextValue`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), [`ValidatorScope`](../type-aliases/ValidatorScope.md)\>\] = readonly \[[`ValidatorOptions`](../type-aliases/ValidatorOptions.md)\<`TFormData`, `TContextValue`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), [`ValidatorScope`](../type-aliases/ValidatorScope.md)\>, [`ValidatorOptions`](../type-aliases/ValidatorOptions.md)\<`TFormData`, `TContextValue`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), [`ValidatorScope`](../type-aliases/ValidatorScope.md)\>\]
+`TOptions` *extends* readonly \[[`ValidatorOptions`](../type-aliases/ValidatorOptions.md)\<`TFormData`, `TContextValue`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), [`ValidatorScope`](../type-aliases/ValidatorScope.md), `any`\>, [`ValidatorOptions`](../type-aliases/ValidatorOptions.md)\<`TFormData`, `TContextValue`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), [`ValidatorScope`](../type-aliases/ValidatorScope.md), `any`\>\] = readonly \[[`ValidatorOptions`](../type-aliases/ValidatorOptions.md)\<`TFormData`, `TContextValue`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), [`ValidatorScope`](../type-aliases/ValidatorScope.md), `any`\>, [`ValidatorOptions`](../type-aliases/ValidatorOptions.md)\<`TFormData`, `TContextValue`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), [`ValidatorScope`](../type-aliases/ValidatorScope.md), `any`\>\]
 
 Library-managed. Do not specify explicitly.
 

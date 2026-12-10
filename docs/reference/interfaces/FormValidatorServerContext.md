@@ -140,6 +140,16 @@ The event that caused this validation run.
 
 ***
 
+### meta?
+
+```ts
+optional meta?: undefined;
+```
+
+Defined in: [pipeline/validation/formValidators.public.ts:139](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L139)
+
+***
+
 ### parseIssues
 
 ```ts

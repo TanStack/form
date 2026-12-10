@@ -3,7 +3,7 @@ id: TanStackFormController
 title: TanStackFormController
 ---
 
-Defined in: [tanstack-form-controller.ts:197](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L197)
+Defined in: [tanstack-form-controller.ts:221](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L221)
 
 Owns a form for a Lit reactive-controller host and provides Lit-specific
 field, form-group, and subscription render helpers.
@@ -65,10 +65,14 @@ Library-managed. Do not specify explicitly.
 
 `TFormError` *extends* `ScopedErrorTypes` = `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Implements
 
 - `ReactiveController`
-- [`LitFieldMethods`](../interfaces/LitFieldMethods.md)\<`TFormData`, `never`, `TFormData`, `TFormError`\>
+- [`LitFieldMethods`](../interfaces/LitFieldMethods.md)\<`TFormData`, `ExtractSubfieldError`\<`TFormError`\>, `TFormData`, `TFormError`, `TSubmitMeta`\>
 - [`LitSubscribeMethod`](../interfaces/LitSubscribeMethod.md)\<`FormState`\<`TFormData`, `TFormError`\>\>
 
 ## Constructors
@@ -76,10 +80,10 @@ Library-managed. Do not specify explicitly.
 ### Constructor
 
 ```ts
-new TanStackFormController<TFormData, TValidatorConfig, TValidators, TSubmitReturn, TFormError>(host, options): TanStackFormController<TFormData, TValidatorConfig, TValidators, TSubmitReturn, TFormError>;
+new TanStackFormController<TFormData, TValidatorConfig, TValidators, TSubmitReturn, TFormError, TSubmitMeta>(host, options): TanStackFormController<TFormData, TValidatorConfig, TValidators, TSubmitReturn, TFormError, TSubmitMeta>;
 ```
 
-Defined in: [tanstack-form-controller.ts:224](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L224)
+Defined in: [tanstack-form-controller.ts:255](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L255)
 
 #### Parameters
 
@@ -91,14 +95,14 @@ The Lit host that owns the controller and form lifecycle.
 
 ##### options
 
-`FormOptions`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`\>
+`FormOptions`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`, `TSubmitMeta`\>
 
 The initial form options. `defaultValues` drive form value
 inference.
 
 #### Returns
 
-`TanStackFormController`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `TFormError`\>
+`TanStackFormController`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `TFormError`, `TSubmitMeta`\>
 
 ## Accessors
 
@@ -107,14 +111,14 @@ inference.
 #### Get Signature
 
 ```ts
-get api(): FormApi<TFormData, TFormError>;
+get api(): FormApi<TFormData, TFormError, TSubmitMeta>;
 ```
 
-Defined in: [tanstack-form-controller.ts:215](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L215)
+Defined in: [tanstack-form-controller.ts:246](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L246)
 
 ##### Returns
 
-`FormApi`\<`TFormData`, `TFormError`\>
+`FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>
 
 ## Methods
 
@@ -124,7 +128,7 @@ Defined in: [tanstack-form-controller.ts:215](https://github.com/TanStack/form/b
 arrayField<TFieldName, TFieldValidators>(options, render): unknown;
 ```
 
-Defined in: [tanstack-form-controller.ts:303](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L303)
+Defined in: [tanstack-form-controller.ts:340](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L340)
 
 #### Type Parameters
 
@@ -134,17 +138,17 @@ Defined in: [tanstack-form-controller.ts:303](https://github.com/TanStack/form/b
 
 ##### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>\>
+`TFieldValidators` *extends* `FieldValidators`\<`TFormData`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFormData`, `NoInfer`\<`TSubmitMeta`\>\>
 
 #### Parameters
 
 ##### options
 
-`LitFieldOptions`\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `never`, `TFormData`, `TFormError`\>
+`LitFieldOptions`\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `ExtractSubfieldError`\<`TFormError`\>, `TFormData`, `TFormError`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ##### render
 
-`RenderCallback`\<`LitFieldRenderApi`\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `never`, `TFormData`, `TFormError`\>\>
+`RenderCallback`\<`LitFieldRenderApi`\<`TFormData`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `ExtractSubfieldError`\<`TFormError`\>, `TFormData`, `TFormError`, `TSubmitMeta`\>\>
 
 #### Returns
 
@@ -162,7 +166,7 @@ Defined in: [tanstack-form-controller.ts:303](https://github.com/TanStack/form/b
 field<TFieldName, TFieldValidators>(options, render): unknown;
 ```
 
-Defined in: [tanstack-form-controller.ts:266](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L266)
+Defined in: [tanstack-form-controller.ts:301](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L301)
 
 #### Type Parameters
 
@@ -172,17 +176,17 @@ Defined in: [tanstack-form-controller.ts:266](https://github.com/TanStack/form/b
 
 ##### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>\>
+`TFieldValidators` *extends* `FieldValidators`\<`TFormData`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFormData`, `NoInfer`\<`TSubmitMeta`\>\>
 
 #### Parameters
 
 ##### options
 
-`LitFieldOptions`\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `never`, `TFormData`, `TFormError`\>
+`LitFieldOptions`\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `ExtractSubfieldError`\<`TFormError`\>, `TFormData`, `TFormError`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ##### render
 
-`RenderCallback`\<`LitFieldRenderApi`\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `never`, `TFormData`, `TFormError`\>\>
+`RenderCallback`\<`LitFieldRenderApi`\<`TFormData`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `ExtractSubfieldError`\<`TFormError`\>, `TFormData`, `TFormError`, `TSubmitMeta`\>\>
 
 #### Returns
 
@@ -200,7 +204,7 @@ Defined in: [tanstack-form-controller.ts:266](https://github.com/TanStack/form/b
 formGroup<TGroupName, TGroupValue, TGroupValidators, TGroupSubmitReturn>(options, render): unknown;
 ```
 
-Defined in: [tanstack-form-controller.ts:348](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L348)
+Defined in: [tanstack-form-controller.ts:387](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L387)
 
 #### Type Parameters
 
@@ -214,7 +218,7 @@ Defined in: [tanstack-form-controller.ts:348](https://github.com/TanStack/form/b
 
 ##### TGroupValidators
 
-`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`\>
+`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ##### TGroupSubmitReturn
 
@@ -224,11 +228,11 @@ Defined in: [tanstack-form-controller.ts:348](https://github.com/TanStack/form/b
 
 ##### options
 
-`Omit`\<`FormGroupOptions`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TGroupSubmitReturn`\>, `"form"`\>
+`Omit`\<`FormGroupOptions`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TGroupSubmitReturn`, `TSubmitMeta`\>, `"form"`\>
 
 ##### render
 
-`RenderCallback`\<[`LitFormGroupApi`](../type-aliases/LitFormGroupApi.md)\<`TFormData`, `TGroupName`, `TGroupValue`, `ToFormGroupErrorTypes`\<`TGroupValidators`, `NoInfer`\<`TGroupSubmitReturn`\>\>, `TFormError`\>\>
+`RenderCallback`\<[`LitFormGroupApi`](../type-aliases/LitFormGroupApi.md)\<`TGroupValue`, `ToFormGroupErrorTypes`\<`TGroupValidators`, `NoInfer`\<`TGroupSubmitReturn`\>\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>\>\>
 
 #### Returns
 
@@ -242,7 +246,7 @@ Defined in: [tanstack-form-controller.ts:348](https://github.com/TanStack/form/b
 hostConnected(): void;
 ```
 
-Defined in: [tanstack-form-controller.ts:239](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L239)
+Defined in: [tanstack-form-controller.ts:271](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L271)
 
 Called when the host is connected to the component tree. For custom
 element hosts, this corresponds to the `connectedCallback()` lifecycle,
@@ -266,7 +270,7 @@ ReactiveController.hostConnected
 hostDisconnected(): void;
 ```
 
-Defined in: [tanstack-form-controller.ts:244](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L244)
+Defined in: [tanstack-form-controller.ts:276](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L276)
 
 Called when the host is disconnected from the component tree. For custom
 element hosts, this corresponds to the `disconnectedCallback()` lifecycle,
@@ -294,7 +298,7 @@ subscribe<TSelected>(
    when?): unknown;
 ```
 
-Defined in: [tanstack-form-controller.ts:340](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L340)
+Defined in: [tanstack-form-controller.ts:379](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L379)
 
 #### Type Parameters
 
@@ -332,7 +336,7 @@ Defined in: [tanstack-form-controller.ts:340](https://github.com/TanStack/form/b
 update(options): void;
 ```
 
-Defined in: [tanstack-form-controller.ts:254](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L254)
+Defined in: [tanstack-form-controller.ts:288](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L288)
 
 Updates reactive form options without replacing the form instance.
 
@@ -340,7 +344,7 @@ Updates reactive form options without replacing the form instance.
 
 ##### options
 
-`FormOptions`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`\>
+`FormOptions`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`, `TSubmitMeta`\>
 
 #### Returns
 

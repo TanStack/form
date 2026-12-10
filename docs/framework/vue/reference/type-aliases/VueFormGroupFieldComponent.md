@@ -4,32 +4,28 @@ title: VueFormGroupFieldComponent
 ---
 
 ```ts
-type VueFormGroupFieldComponent<TFormData, TGroupValue, TGroupError, TFormError, TFieldComponents> = <TFieldName, TFieldValidators>(props) => VueComponentInstance<VueFormFieldProps<TGroupValue, TFieldName, DeepValue<TGroupValue, TFieldName>, TFieldValidators, TGroupError, TFormData, TFormError, TFieldComponents>, {
+type VueFormGroupFieldComponent<TGroupValue, TInheritedFieldError, TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => VueComponentInstance<VueFormFieldProps<TGroupValue, TFieldName, DeepValue<TGroupValue, TFieldName>, TFieldValidators, TInheritedFieldError, FormDataOf<TForm>, FormErrorTypesOf<TForm>, TFieldComponents, SubmitMetaOf<TForm>>, {
   default: {
-     field: TanStackFieldApi<TFieldName, DeepValue<TGroupValue, TFieldName>, ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>, TFormData, TFormError, TFieldComponents>;
+     field: TanStackFieldApi<DeepValue<TGroupValue, TFieldName>, ToFieldError<NoInfer<TFieldValidators>, TInheritedFieldError>, FormApi<FormDataOf<TForm>, FormErrorTypesOf<TForm>, SubmitMetaOf<TForm>>, TFieldComponents>;
   };
 }>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:234](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L234)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:256](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L256)
 
 ## Type Parameters
-
-### TFormData
-
-`TFormData`
 
 ### TGroupValue
 
 `TGroupValue`
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* `ScopedErrorTypes`
+`TInheritedFieldError`
 
-### TFormError
+### TForm
 
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -39,12 +35,12 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:234](https://git
 
 ### props
 
-[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`, `TFieldComponents`\> & `PublicProps`
+[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TInheritedFieldError`, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\> & `PublicProps`
 
 ## Returns
 
-`VueComponentInstance`\<[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`, `TFieldComponents`\>, \{
+`VueComponentInstance`\<[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TInheritedFieldError`, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\>, \{
   `default`: \{
-     `field`: [`TanStackFieldApi`](TanStackFieldApi.md)\<`TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TGroupError`, `TFormError`\>, `TFormData`, `TFormError`, `TFieldComponents`\>;
+     `field`: [`TanStackFieldApi`](TanStackFieldApi.md)\<`DeepValue`\<`TGroupValue`, `TFieldName`\>, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TInheritedFieldError`\>, `FormApi`\<`FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `SubmitMetaOf`\<`TForm`\>\>, `TFieldComponents`\>;
   \};
 \}\>

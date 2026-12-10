@@ -4,10 +4,10 @@ title: FieldValidatorFn
 ---
 
 ```ts
-type FieldValidatorFn<TFormData, TFieldName, TFieldValue> = ValidatorFn<FieldValidatorContext<TFieldName, TFieldValue, TFormData>, FieldValidateResult>;
+type FieldValidatorFn<TFormData, TFieldValue, TSubmitMeta> = ValidatorFn<FieldValidatorContext<TFieldValue, TFormData, TSubmitMeta>, FieldValidateResult>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:600](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L600)
+Defined in: [pipeline/validation/validation.public.ts:779](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L779)
 
 Validates a field's value and reports errors owned by that field.
 
@@ -22,14 +22,12 @@ arrays. Issue paths do not route errors to other fields.
 
 Library-managed. Do not specify explicitly.
 
-### TFieldName
-
-`TFieldName`
-
-Library-managed. Do not specify explicitly.
-
 ### TFieldValue
 
 `TFieldValue`
 
 Library-managed. Do not specify explicitly.
+
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`

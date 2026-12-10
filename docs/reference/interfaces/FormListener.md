@@ -3,13 +3,13 @@ id: FormListener
 title: FormListener
 ---
 
-Defined in: [pipeline/listeners/formListeners.public.ts:32](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/formListeners.public.ts#L32)
+Defined in: [pipeline/listeners/formListeners.public.ts:78](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/formListeners.public.ts#L78)
 
 Configuration shared by form and field listeners.
 
 ## Extends
 
-- [`Listener`](Listener.md)\<[`FormListenerTriggers`](../type-aliases/FormListenerTriggers.md), `TFormData`, `TFormData`\>
+- [`Listener`](Listener.md)\<[`FormListenerTriggers`](../type-aliases/FormListenerTriggers.md), `TFormData`, `TFormData`, `TSubmitMeta`\>
 
 ## Type Parameters
 
@@ -25,15 +25,21 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
+Library-managed. Do not specify explicitly.
+
 ## Properties
 
 ### run
 
 ```ts
-run: FormListenerFn<TFormData, TFormError>;
+run: FormListenerFn<TFormData, TFormError, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/listeners/formListeners.public.ts:36](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/formListeners.public.ts#L36)
+Defined in: [pipeline/listeners/formListeners.public.ts:83](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/formListeners.public.ts#L83)
 
 ***
 
@@ -42,10 +48,10 @@ Defined in: [pipeline/listeners/formListeners.public.ts:36](https://github.com/T
 ```ts
 optional triggerDebounceMs?: 
   | number
-| ListenerDebounceFn<TFormData, TFormData>;
+| ListenerDebounceFn<TFormData, TFormData, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/listeners/listeners.public.ts:161](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L161)
+Defined in: [pipeline/listeners/listeners.public.ts:181](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L181)
 
 The debounce delay in milliseconds before the listener runs.
 
@@ -69,10 +75,10 @@ immediately. Lifecycle and submission events always run immediately.
 ### triggers
 
 ```ts
-triggers: ListenerTriggerOption<FormListenerTriggers, TFormData, TFormData>[];
+triggers: ListenerTriggerOption<FormListenerTriggers, TFormData, TFormData, TSubmitMeta>[];
 ```
 
-Defined in: [pipeline/listeners/listeners.public.ts:179](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L179)
+Defined in: [pipeline/listeners/listeners.public.ts:200](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L200)
 
 The events that can invoke the listener.
 

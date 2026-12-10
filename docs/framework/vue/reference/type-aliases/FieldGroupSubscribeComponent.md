@@ -9,7 +9,7 @@ type FieldGroupSubscribeComponent = <TSelected>(props) => VueComponentInstance<F
 }>;
 ```
 
-Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:125](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L125)
+Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:147](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L147)
 
 ## Parameters
 

@@ -7,7 +7,7 @@ title: SolidFormGroupSubscribeComponent
 type SolidFormGroupSubscribeComponent<TGroupValue, TGroupErrorTypes> = <TSelected>(props) => JSX.Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:201](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L201)
+Defined in: [packages/solid-form/src/Components.public.ts:221](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L221)
 
 ## Type Parameters
 

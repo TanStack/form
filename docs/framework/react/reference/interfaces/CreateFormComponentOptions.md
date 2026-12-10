@@ -3,7 +3,7 @@ id: CreateFormComponentOptions
 title: CreateFormComponentOptions
 ---
 
-Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:183](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L183)
+Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:182](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L182)
 
 ## Type Parameters
 
@@ -23,7 +23,7 @@ Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:183
 component: TComponent;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:187](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L187)
+Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:186](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L186)
 
 ***
 
@@ -33,4 +33,4 @@ Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:187
 replaceProperty: InjectableFormPropKey<GetProps<TComponent>, TPropKey>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:188](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L188)
+Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:187](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L187)

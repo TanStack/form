@@ -4,20 +4,16 @@ title: ReactFormArrayFieldComponent
 ---
 
 ```ts
-type ReactFormArrayFieldComponent<TFormData, TFormError, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ReactNode;
+type ReactFormArrayFieldComponent<TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:206](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L206)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:216](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L216)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -31,13 +27,13 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:206](https:/
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>\>
+`TFieldValidators` *extends* `FieldValidators`\<`FormDataOf`\<`TForm`\>, `DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `FormDataOf`\<`TForm`\>, `NoInfer`\<`SubmitMetaOf`\<`TForm`\>\>\>
 
 ## Parameters
 
 ### props
 
-[`ReactFormArrayFieldProps`](../interfaces/ReactFormArrayFieldProps.md)\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `never`, `TFormData`, `TFormError`, `TFieldComponents`\>
+[`ReactFormArrayFieldProps`](../interfaces/ReactFormArrayFieldProps.md)\<`FormDataOf`\<`TForm`\>, `TFieldName`, `DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `TFieldValidators`, `ExtractSubfieldError`\<`FormErrorTypesOf`\<`TForm`\>\>, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\>
 
 ## Returns
 

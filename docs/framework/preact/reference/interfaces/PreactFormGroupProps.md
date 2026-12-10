@@ -3,11 +3,11 @@ id: PreactFormGroupProps
 title: PreactFormGroupProps
 ---
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:299](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L299)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:304](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L304)
 
 ## Extends
 
-- `Omit`\<`FormGroupOptions`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`\>, `"form"`\>
+- `Omit`\<`FormGroupOptions`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`, `TSubmitMeta`\>, `"form"`\>
 
 ## Type Parameters
 
@@ -25,7 +25,7 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:299](https
 
 ### TGroupValidators
 
-`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`\>
+`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ### TFormError
 
@@ -39,6 +39,10 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:299](https
 
 `TSubmitReturn` = `void`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### children
@@ -47,13 +51,13 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:299](https
 children: (groupApi) => ComponentChildren;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:318](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L318)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:328](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L328)
 
 #### Parameters
 
 ##### groupApi
 
-[`PreactFormGroupApi`](PreactFormGroupApi.md)\<`TFormData`, `TGroupName`, `TGroupValue`, `ToFormGroupErrorTypes`\<`NoInfer`\<`TGroupValidators`\>, `NoInfer`\<`TSubmitReturn`\>\>, `TFormError`, `TFieldComponents`\>
+[`PreactFormGroupApi`](PreactFormGroupApi.md)\<`TGroupValue`, `ToFormGroupErrorTypes`\<`NoInfer`\<`TGroupValidators`\>, `NoInfer`\<`TSubmitReturn`\>\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>, `TFieldComponents`\>
 
 #### Returns
 

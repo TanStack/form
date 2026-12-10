@@ -4,28 +4,24 @@ title: PreactFormGroupArrayFieldComponent
 ---
 
 ```ts
-type PreactFormGroupArrayFieldComponent<TFormData, TGroupValue, TGroupError, TFormError, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ComponentChildren;
+type PreactFormGroupArrayFieldComponent<TGroupValue, TInheritedFieldError, TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ComponentChildren;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:240](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L240)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:252](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L252)
 
 ## Type Parameters
-
-### TFormData
-
-`TFormData`
 
 ### TGroupValue
 
 `TGroupValue`
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* `ScopedErrorTypes`
+`TInheritedFieldError`
 
-### TFormError
+### TForm
 
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -39,13 +35,13 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:240](https
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>\>
+`TFieldValidators` *extends* `FieldValidators`\<`TGroupValue`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `FormDataOf`\<`TForm`\>, `NoInfer`\<`SubmitMetaOf`\<`TForm`\>\>\>
 
 ## Parameters
 
 ### props
 
-[`PreactFormFieldProps`](../interfaces/PreactFormFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`, `TFieldComponents`\>
+[`PreactFormFieldProps`](../interfaces/PreactFormFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TInheritedFieldError`, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\>
 
 ## Returns
 

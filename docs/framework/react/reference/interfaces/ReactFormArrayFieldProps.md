@@ -3,11 +3,11 @@ id: ReactFormArrayFieldProps
 title: ReactFormArrayFieldProps
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:145](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L145)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:151](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L151)
 
 ## Extends
 
-- [`ReactFormFieldProps`](ReactFormFieldProps.md)\<`TFieldData`, `TFieldName`, `TFieldValue`, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`, `TFieldComponents`\>
+- [`ReactFormFieldProps`](ReactFormFieldProps.md)\<`TFieldData`, `TFieldName`, `TFieldValue`, `TFieldValidators`, `TInheritedFieldError`, `TFormData`, `TFormError`, `TFieldComponents`, `TSubmitMeta`\>
 
 ## Type Parameters
 
@@ -25,11 +25,11 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:145](https:/
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `TFieldName`, `TFieldValue`\>
+`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `TFieldValue`, `TFormData`, `NoInfer`\<`TSubmitMeta`\>\>
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* `ScopedErrorTypes`
+`TInheritedFieldError`
 
 ### TFormData
 
@@ -43,6 +43,10 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:145](https:/
 
 `TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### children
@@ -51,16 +55,15 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:145](https:/
 children: (fieldApi) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:133](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L133)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:141](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L141)
 
 #### Parameters
 
 ##### fieldApi
 
-[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldName`, `TFieldValue`, `NoInfer`\<`FallbackToValidationIssue`\<
-  \| `ExtractValidatorSelfError`\<`TFieldValidators`, `FieldValidators`\<`any`, `any`, `any`\>\>
-  \| `ExtractSubfieldError`\<`TGroupError`\>
-  \| `ExtractSubfieldError`\<`TFormError`\>\>\>, `TFormData`, `TFormError`, `TFieldComponents`\>
+[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldValue`, `NoInfer`\<`FallbackToValidationIssue`\<
+  \| `TInheritedFieldError`
+  \| `ExtractValidatorSelfError`\<`TFieldValidators`, `FieldValidators`\<`any`, `any`, `any`, `any`\>\>\>\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>, `TFieldComponents`\>
 
 #### Returns
 
@@ -78,7 +81,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:133](https:/
 optional subscribeToMeta?: boolean;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:177](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L177)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:186](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L186)
 
 Whether `ArrayField` also re-renders when the array field's meta changes.
 

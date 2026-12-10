@@ -4,10 +4,10 @@ title: ValidationPredicateContext
 ---
 
 ```ts
-type ValidationPredicateContext<TFormData, TValue, TScope> = TScope extends "form" ? FormValidationPredicateContext<TFormData> : TScope extends "group" ? FormGroupValidationPredicateContext<TValue> : TScope extends "field" ? FieldValidationPredicateContext<TFormData, TValue> : never;
+type ValidationPredicateContext<TFormData, TValue, TScope, TSubmitMeta> = TScope extends "form" ? FormValidationPredicateContext<TFormData, TSubmitMeta> : TScope extends "group" ? FormGroupValidationPredicateContext<TValue, TSubmitMeta> : TScope extends "field" ? FieldValidationPredicateContext<TFormData, TValue, TSubmitMeta> : never;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:327](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L327)
+Defined in: [pipeline/validation/validation.public.ts:401](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L401)
 
 Context for validator conditions and delay callbacks, narrowed by `scope`.
 
@@ -30,3 +30,7 @@ Library-managed. Do not specify explicitly.
 `TScope` *extends* [`ValidatorScope`](ValidatorScope.md) = [`ValidatorScope`](ValidatorScope.md)
 
 Library-managed. Do not specify explicitly.
+
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`

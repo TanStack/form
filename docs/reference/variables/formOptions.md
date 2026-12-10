@@ -7,7 +7,7 @@ title: formOptions
 const formOptions: FormOptionsApi<unknown>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:441](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L441)
+Defined in: [FormApi/formOptions.public.ts:470](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L470)
 
 Defines reusable form options with inferred values, validators, and callback
 types.

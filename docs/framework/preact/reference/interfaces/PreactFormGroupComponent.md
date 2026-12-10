@@ -3,17 +3,13 @@ id: PreactFormGroupComponent
 title: PreactFormGroupComponent
 ---
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:330](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L330)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:338](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L338)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -23,7 +19,7 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:330](https
 PreactFormGroupComponent<TGroupName, TGroupValue, TGroupValidators, TSubmitReturn>(props): ComponentChildren;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:335](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L335)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:342](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L342)
 
 ## Type Parameters
 
@@ -33,11 +29,11 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:335](https
 
 ### TGroupValue
 
-`TGroupValue`
+`TGroupValue` *extends* `unknown`
 
 ### TGroupValidators
 
-`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`\>
+`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`, `NoInfer`\<`SubmitMetaOf`\<`TForm`\>\>\>
 
 ### TSubmitReturn
 
@@ -47,7 +43,7 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:335](https
 
 ### props
 
-[`PreactFormGroupProps`](PreactFormGroupProps.md)\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TFieldComponents`, `TSubmitReturn`\>
+[`PreactFormGroupProps`](PreactFormGroupProps.md)\<`FormDataOf`\<`TForm`\>, `TGroupName`, `TGroupValue`, `TGroupValidators`, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `TSubmitReturn`, `SubmitMetaOf`\<`TForm`\>\>
 
 ## Returns
 

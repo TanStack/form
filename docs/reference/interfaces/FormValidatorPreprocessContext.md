@@ -3,7 +3,7 @@ id: FormValidatorPreprocessContext
 title: FormValidatorPreprocessContext
 ---
 
-Defined in: [pipeline/validation/formValidators.public.ts:147](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L147)
+Defined in: [pipeline/validation/formValidators.public.ts:148](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L148)
 
 Form values and result helpers passed to a validator during initial validation.
 
@@ -132,11 +132,21 @@ BaseFormValidatorContext.createOutput
 event: TEvents;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:158](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L158)
+Defined in: [pipeline/validation/formValidators.public.ts:159](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L159)
 
 The event that caused this validation run.
 
 - `'mount'`: The form is being constructed.
+
+***
+
+### meta?
+
+```ts
+optional meta?: undefined;
+```
+
+Defined in: [pipeline/validation/formValidators.public.ts:160](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L160)
 
 ***
 
@@ -180,6 +190,6 @@ BaseFormValidatorContext.parseIssues
 value: TFormData;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:152](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L152)
+Defined in: [pipeline/validation/formValidators.public.ts:153](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L153)
 
 The complete form values being validated during initialization.

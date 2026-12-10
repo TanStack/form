@@ -4,7 +4,7 @@ title: LitForm
 ---
 
 ```ts
-type LitForm<TOptions> = unknown extends TOptions ? TanStackFormController<any, any, any, any, any> : TOptions extends FormOptions<infer TFormData, any, infer TValidators, infer TSubmitReturn, any> ? TanStackFormController<TFormData, any, any, any, GetSharedFormErrorTypes<TValidators, TSubmitReturn>> : never;
+type LitForm<TOptions> = unknown extends TOptions ? TanStackFormController<any, any, any, any, any, any> : TOptions extends FormOptions<infer TFormData, any, infer TValidators, infer TSubmitReturn, any, infer TSubmitMeta> ? TanStackFormController<TFormData, any, any, any, GetSharedFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta> : never;
 ```
 
 Defined in: [types.public.ts:42](https://github.com/TanStack/form/blob/main/packages/lit-form/src/types.public.ts#L42)

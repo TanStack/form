@@ -4,10 +4,10 @@ title: FormOptionsStrictSchemaFn
 ---
 
 ```ts
-type FormOptionsStrictSchemaFn<TPayload> = <TSchema, TValidatorConfig, TValidators, TSubmitReturn>(schema, options) => InferredFormOptions<NoInfer<StandardSchemaInput<TSchema>>, TValidators, TSubmitReturn, TPayload>;
+type FormOptionsStrictSchemaFn<TPayload> = <TSchema, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(schema, options) => InferredFormOptions<NoInfer<StandardSchemaInput<TSchema>>, TValidators, TSubmitReturn, TPayload, TSubmitMeta>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:278](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L278)
+Defined in: [FormApi/formOptions.public.ts:291](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L291)
 
 Function type for creating form options whose default values match a Standard
 Schema's input type.
@@ -46,6 +46,10 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### schema
@@ -54,10 +58,10 @@ Library-managed. Do not specify explicitly.
 
 ### options
 
-[`FormOptions`](../interfaces/FormOptions.md)\<`NoInfer`\<[`StandardSchemaInput`](StandardSchemaInput.md)\<`TSchema`\>\>, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`\>
+[`FormOptions`](../interfaces/FormOptions.md)\<`NoInfer`\<[`StandardSchemaInput`](StandardSchemaInput.md)\<`TSchema`\>\>, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`, `TSubmitMeta`\>
 
 ## Returns
 
-`InferredFormOptions`\<`NoInfer`\<[`StandardSchemaInput`](StandardSchemaInput.md)\<`TSchema`\>\>, `TValidators`, `TSubmitReturn`, `TPayload`\>
+`InferredFormOptions`\<`NoInfer`\<[`StandardSchemaInput`](StandardSchemaInput.md)\<`TSchema`\>\>, `TValidators`, `TSubmitReturn`, `TPayload`, `TSubmitMeta`\>
 
 The supplied options object unchanged.

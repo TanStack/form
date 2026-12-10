@@ -7,7 +7,7 @@ title: WithoutFunction
 type WithoutFunction<T> = { [K in keyof T as T[K] extends Function ? never : K]: T[K] };
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:25](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L25)
+Defined in: [packages/svelte-form/src/Components.public.ts:32](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L32)
 
 ## Type Parameters
 

@@ -4,20 +4,16 @@ title: PreactFormArrayFieldComponent
 ---
 
 ```ts
-type PreactFormArrayFieldComponent<TFormData, TFormError, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ComponentChildren;
+type PreactFormArrayFieldComponent<TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ComponentChildren;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:173](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L173)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:180](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L180)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -31,13 +27,13 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:173](https
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>\>
+`TFieldValidators` *extends* `FieldValidators`\<`FormDataOf`\<`TForm`\>, `DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `FormDataOf`\<`TForm`\>, `NoInfer`\<`SubmitMetaOf`\<`TForm`\>\>\>
 
 ## Parameters
 
 ### props
 
-[`PreactFormFieldProps`](../interfaces/PreactFormFieldProps.md)\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `never`, `TFormData`, `TFormError`, `TFieldComponents`\>
+[`PreactFormFieldProps`](../interfaces/PreactFormFieldProps.md)\<`FormDataOf`\<`TForm`\>, `TFieldName`, `DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `TFieldValidators`, `ExtractSubfieldError`\<`FormErrorTypesOf`\<`TForm`\>\>, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\>
 
 ## Returns
 

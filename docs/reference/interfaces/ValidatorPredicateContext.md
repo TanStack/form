@@ -3,7 +3,7 @@ id: ValidatorPredicateContext
 title: ValidatorPredicateContext
 ---
 
-Defined in: [pipeline/validation/formValidators.public.ts:231](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L231)
+Defined in: [pipeline/validation/formValidators.public.ts:255](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L255)
 
 Current form state passed to `when` and `skipOnSubmit` callbacks.
 
@@ -21,15 +21,19 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### fieldApi?
 
 ```ts
-optional fieldApi?: UnknownFieldApi<TFormData>;
+optional fieldApi?: UnknownFieldApi<TFormData, any, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:243](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L243)
+Defined in: [pipeline/validation/formValidators.public.ts:272](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L272)
 
 The field that triggered validation. `undefined` when no field triggered
 the run.
@@ -39,12 +43,22 @@ the run.
 ### formApi
 
 ```ts
-formApi: FormApi<TFormData, any>;
+formApi: FormApi<TFormData, any, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:238](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L238)
+Defined in: [pipeline/validation/formValidators.public.ts:267](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L267)
 
 The owning form calling this function.
+
+***
+
+### meta?
+
+```ts
+optional meta?: TSubmitMeta;
+```
+
+Defined in: [pipeline/validation/formValidators.public.ts:260](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L260)
 
 ***
 
@@ -54,7 +68,7 @@ The owning form calling this function.
 scope: "form";
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:236](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L236)
+Defined in: [pipeline/validation/formValidators.public.ts:265](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L265)
 
 Identifies a form validator in predicates shared with field or form group
 validators. Remains `'form'` when a field change or blur triggers validation.
@@ -67,6 +81,6 @@ validators. Remains `'form'` when a field change or blur triggers validation.
 value: TValue;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:247](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L247)
+Defined in: [pipeline/validation/formValidators.public.ts:276](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L276)
 
 The current value when the condition is evaluated.

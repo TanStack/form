@@ -3,11 +3,11 @@ id: SvelteFormGroupProps
 title: SvelteFormGroupProps
 ---
 
-Defined in: [packages/svelte-form/src/Components.public.ts:291](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L291)
+Defined in: [packages/svelte-form/src/Components.public.ts:297](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L297)
 
 ## Extends
 
-- `Omit`\<`FormGroupOptions`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`\>, `"form"`\>
+- `Omit`\<`FormGroupOptions`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`, `TSubmitMeta`\>, `"form"`\>
 
 ## Type Parameters
 
@@ -25,7 +25,7 @@ Defined in: [packages/svelte-form/src/Components.public.ts:291](https://github.c
 
 ### TGroupValidators
 
-`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`\>
+`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ### TFormError
 
@@ -39,12 +39,16 @@ Defined in: [packages/svelte-form/src/Components.public.ts:291](https://github.c
 
 `TSubmitReturn` = `void`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### children
 
 ```ts
-children: Snippet<[SvelteFormGroupApi<TFormData, TGroupName, TGroupValue, ToFormGroupErrorTypes<NoInfer<TGroupValidators>, NoInfer<TSubmitReturn>>, TFormError, TFieldComponents>]>;
+children: Snippet<[SvelteFormGroupApi<TGroupValue, ToFormGroupErrorTypes<NoInfer<TGroupValidators>, NoInfer<TSubmitReturn>>, FormApi<TFormData, TFormError, TSubmitMeta>, TFieldComponents>]>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:310](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L310)
+Defined in: [packages/svelte-form/src/Components.public.ts:321](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L321)

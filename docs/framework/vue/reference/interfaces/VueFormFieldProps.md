@@ -3,11 +3,11 @@ id: VueFormFieldProps
 title: VueFormFieldProps
 ---
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:96](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L96)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:101](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L101)
 
 ## Extends
 
-- `FieldApiOptions`\<`TFieldData`, `TFieldName`, `TFieldValue`, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`\>
+- `FieldApiOptions`\<`TFieldData`, `TFieldName`, `TFieldValue`, `TFieldValidators`, `TInheritedFieldError`, `TFormData`, `TFormError`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ## Type Parameters
 
@@ -25,11 +25,11 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:96](https://gith
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `TFieldName`, `TFieldValue`\>
+`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `TFieldValue`, `TFormData`, `NoInfer`\<`TSubmitMeta`\>\>
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* `ScopedErrorTypes`
+`TInheritedFieldError`
 
 ### TFormData
 
@@ -43,6 +43,10 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:96](https://gith
 
 `TFieldComponents` *extends* `Record`\<`string`, `Component`\>
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### \[fieldComponentsType\]?
@@ -51,4 +55,4 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:96](https://gith
 readonly optional [fieldComponentsType]?: TFieldComponents;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:118](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L118)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:126](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L126)

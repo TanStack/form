@@ -3,7 +3,7 @@ id: FormSubmitInvalidContext
 title: FormSubmitInvalidContext
 ---
 
-Defined in: [FormApi/formSubmit.public.ts:339](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L339)
+Defined in: [FormApi/formSubmit.public.ts:347](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L347)
 
 Gives `onSubmitInvalid` the submitted values, form instance, and details of a
 validation failure or exception.
@@ -16,7 +16,7 @@ to suppress the submission's exception.
 
 ## Extends
 
-- [`SubmitInvalidContext`](SubmitInvalidContext.md)
+- [`SubmitInvalidContext`](SubmitInvalidContext.md)\<`TSubmitMeta`\>
 
 ## Type Parameters
 
@@ -32,6 +32,10 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### error
@@ -40,7 +44,7 @@ Library-managed. Do not specify explicitly.
 error: unknown;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:310](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L310)
+Defined in: [FormApi/formSubmit.public.ts:318](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L318)
 
 The exception from validation or `onSubmit`. Always `undefined` when
 `reason` is `validation`.
@@ -56,13 +60,29 @@ An exception can also be `undefined`; check `reason` to distinguish the cases.
 ### formApi
 
 ```ts
-formApi: FormApi<TFormData, TFormError>;
+formApi: FormApi<TFormData, TFormError, TSubmitMeta>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:354](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L354)
+Defined in: [FormApi/formSubmit.public.ts:363](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L363)
 
 The form whose submission failed. Use `formApi.state` to inspect current
 values and validation state, including edits made since submission started.
+
+***
+
+### meta
+
+```ts
+meta: TSubmitMeta;
+```
+
+Defined in: [FormApi/formSubmit.public.ts:291](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L291)
+
+Metadata selected when this submission attempt started.
+
+#### Inherited from
+
+[`SubmitInvalidContext`](SubmitInvalidContext.md).[`meta`](SubmitInvalidContext.md#meta)
 
 ***
 
@@ -72,7 +92,7 @@ values and validation state, including edits made since submission started.
 preventThrow: () => void;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:324](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L324)
+Defined in: [FormApi/formSubmit.public.ts:332](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L332)
 
 Prevents this submission's exception from rejecting `handleSubmit()`.
 
@@ -103,7 +123,7 @@ collected validation errors, or an empty array.
 reason: "exception" | "validation";
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:297](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L297)
+Defined in: [FormApi/formSubmit.public.ts:305](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L305)
 
 How submission failed:
 - `validation` for reported validation errors
@@ -121,7 +141,7 @@ How submission failed:
 signal: AbortSignal;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:291](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L291)
+Defined in: [FormApi/formSubmit.public.ts:299](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L299)
 
 The same signal passed to this attempt's `onSubmit`, if it ran.
 
@@ -141,7 +161,7 @@ signal does not change `reason` or automatically suppress exceptions.
 source: "onSubmit" | "validators";
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:303](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L303)
+Defined in: [FormApi/formSubmit.public.ts:311](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L311)
 
 Where submission failed:
 - `validators` failed during field and form or form-group validation
@@ -159,7 +179,7 @@ Where submission failed:
 value: TFormData;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:349](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L349)
+Defined in: [FormApi/formSubmit.public.ts:358](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L358)
 
 The form values captured when this submission started, without schema
 transformations applied.

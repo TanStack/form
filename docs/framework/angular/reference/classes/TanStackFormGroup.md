@@ -21,7 +21,7 @@ Defined in: [form-group.ts:25](https://github.com/TanStack/form/blob/main/packag
 
 ### TGroupValidators
 
-`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`\>
+`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ### TFormError
 
@@ -31,19 +31,23 @@ Defined in: [form-group.ts:25](https://github.com/TanStack/form/blob/main/packag
 
 `TSubmitReturn` = `void`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Constructors
 
 ### Constructor
 
 ```ts
-new TanStackFormGroup<TFormData, TGroupName, TGroupValue, TGroupValidators, TFormError, TSubmitReturn>(): TanStackFormGroup<TFormData, TGroupName, TGroupValue, TGroupValidators, TFormError, TSubmitReturn>;
+new TanStackFormGroup<TFormData, TGroupName, TGroupValue, TGroupValidators, TFormError, TSubmitReturn, TSubmitMeta>(): TanStackFormGroup<TFormData, TGroupName, TGroupValue, TGroupValidators, TFormError, TSubmitReturn, TSubmitMeta>;
 ```
 
-Defined in: [form-group.ts:85](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L85)
+Defined in: [form-group.ts:91](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L91)
 
 #### Returns
 
-`TanStackFormGroup`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`\>
+`TanStackFormGroup`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`, `TSubmitMeta`\>
 
 ## Properties
 
@@ -53,7 +57,7 @@ Defined in: [form-group.ts:85](https://github.com/TanStack/form/blob/main/packag
 name: InputSignal<TGroupName>;
 ```
 
-Defined in: [form-group.ts:34](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L34)
+Defined in: [form-group.ts:39](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L39)
 
 ***
 
@@ -61,11 +65,11 @@ Defined in: [form-group.ts:34](https://github.com/TanStack/form/blob/main/packag
 
 ```ts
 onSubmit: InputSignal<
-  | FormGroupSubmitFn<TFormData, TGroupName, TGroupValue, TGroupValidators, TFormError, TSubmitReturn>
+  | FormGroupSubmitFn<TFormData, TGroupValue, TGroupValidators, TFormError, TSubmitReturn, NoInfer<TSubmitMeta>>
 | undefined>;
 ```
 
-Defined in: [form-group.ts:36](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L36)
+Defined in: [form-group.ts:41](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L41)
 
 ***
 
@@ -73,21 +77,21 @@ Defined in: [form-group.ts:36](https://github.com/TanStack/form/blob/main/packag
 
 ```ts
 onSubmitInvalid: InputSignal<
-  | FormGroupOnSubmitInvalidFn<TFormData, TGroupName, TGroupValue, NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>, TFormError>
+  | FormGroupOnSubmitInvalidFn<TFormData, TGroupValue, NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>, TFormError, NoInfer<TSubmitMeta>>
 | undefined>;
 ```
 
-Defined in: [form-group.ts:47](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L47)
+Defined in: [form-group.ts:52](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L52)
 
 ***
 
 ### tanstackFormGroup
 
 ```ts
-tanstackFormGroup: InputSignal<FormApi<TFormData, TFormError>>;
+tanstackFormGroup: InputSignal<FormApi<TFormData, TFormError, TSubmitMeta>>;
 ```
 
-Defined in: [form-group.ts:33](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L33)
+Defined in: [form-group.ts:37](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L37)
 
 ***
 
@@ -97,7 +101,7 @@ Defined in: [form-group.ts:33](https://github.com/TanStack/form/blob/main/packag
 validators: InputSignal<NoInfer<TGroupValidators> | undefined>;
 ```
 
-Defined in: [form-group.ts:35](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L35)
+Defined in: [form-group.ts:40](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L40)
 
 ## Accessors
 
@@ -106,11 +110,11 @@ Defined in: [form-group.ts:35](https://github.com/TanStack/form/blob/main/packag
 #### Get Signature
 
 ```ts
-get api(): InternalFormGroupApi<TFormData, TGroupName, TGroupValue, TGroupValidators, TFormError, TSubmitReturn>;
+get api(): InternalFormGroupApi<TFormData, TGroupName, TGroupValue, TGroupValidators, TFormError, TSubmitReturn, TSubmitMeta>;
 ```
 
-Defined in: [form-group.ts:78](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L78)
+Defined in: [form-group.ts:84](https://github.com/TanStack/form/blob/main/packages/angular-form/src/form-group.ts#L84)
 
 ##### Returns
 
-`InternalFormGroupApi`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`\>
+`InternalFormGroupApi`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`, `TSubmitMeta`\>

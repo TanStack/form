@@ -4,7 +4,7 @@ title: PreactForm
 ---
 
 ```ts
-type PreactForm<TOptions> = unknown extends TOptions ? TanStackFormApi<any, any, any> : TOptions extends FormOptions<infer TFormData, any, infer TFormValidators, infer TSubmitReturn, infer TComponents> ? TanStackFormApi<TFormData, GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>, TComponents extends AnyPreactFormComponentMap ? TComponents : DefaultPreactFormComponentMap> : never;
+type PreactForm<TOptions> = unknown extends TOptions ? TanStackFormApi<FormApi<any, any, any>, any> : TOptions extends FormOptions<infer TFormData, any, infer TFormValidators, infer TSubmitReturn, infer TComponents, infer TSubmitMeta> ? TanStackFormApi<FormApi<TFormData, GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>, TSubmitMeta>, TComponents extends AnyPreactFormComponentMap ? TComponents : DefaultPreactFormComponentMap> : never;
 ```
 
 Defined in: [packages/preact-form/src/types.public.ts:43](https://github.com/TanStack/form/blob/main/packages/preact-form/src/types.public.ts#L43)

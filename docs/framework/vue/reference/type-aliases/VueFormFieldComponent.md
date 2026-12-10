@@ -4,24 +4,20 @@ title: VueFormFieldComponent
 ---
 
 ```ts
-type VueFormFieldComponent<TFormData, TFormError, TFieldComponents> = <TFieldName, TFieldValidators>(props) => VueComponentInstance<VueFormFieldProps<TFormData, TFieldName, DeepValue<TFormData, TFieldName>, TFieldValidators, never, TFormData, TFormError, TFieldComponents>, {
+type VueFormFieldComponent<TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => VueComponentInstance<VueFormFieldProps<FormDataOf<TForm>, TFieldName, DeepValue<FormDataOf<TForm>, TFieldName>, TFieldValidators, ExtractSubfieldError<FormErrorTypesOf<TForm>>, FormDataOf<TForm>, FormErrorTypesOf<TForm>, TFieldComponents, SubmitMetaOf<TForm>>, {
   default: {
-     field: TanStackFieldApi<TFieldName, DeepValue<TFormData, TFieldName>, ToFieldError<NoInfer<TFieldValidators>, never, TFormError>, TFormData, TFormError, TFieldComponents>;
+     field: TanStackFieldApi<DeepValue<FormDataOf<TForm>, TFieldName>, ToFieldError<NoInfer<TFieldValidators>, ExtractSubfieldError<FormErrorTypesOf<TForm>>>, FormApi<FormDataOf<TForm>, FormErrorTypesOf<TForm>, SubmitMetaOf<TForm>>, TFieldComponents>;
   };
 }>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:121](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L121)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:129](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L129)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -31,12 +27,12 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:121](https://git
 
 ### props
 
-[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `never`, `TFormData`, `TFormError`, `TFieldComponents`\> & `PublicProps`
+[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`FormDataOf`\<`TForm`\>, `TFieldName`, `DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `TFieldValidators`, `ExtractSubfieldError`\<`FormErrorTypesOf`\<`TForm`\>\>, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\> & `PublicProps`
 
 ## Returns
 
-`VueComponentInstance`\<[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `never`, `TFormData`, `TFormError`, `TFieldComponents`\>, \{
+`VueComponentInstance`\<[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`FormDataOf`\<`TForm`\>, `TFieldName`, `DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `TFieldValidators`, `ExtractSubfieldError`\<`FormErrorTypesOf`\<`TForm`\>\>, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\>, \{
   `default`: \{
-     `field`: [`TanStackFieldApi`](TanStackFieldApi.md)\<`TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `never`, `TFormError`\>, `TFormData`, `TFormError`, `TFieldComponents`\>;
+     `field`: [`TanStackFieldApi`](TanStackFieldApi.md)\<`DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `ExtractSubfieldError`\<`FormErrorTypesOf`\<`TForm`\>\>\>, `FormApi`\<`FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `SubmitMetaOf`\<`TForm`\>\>, `TFieldComponents`\>;
   \};
 \}\>

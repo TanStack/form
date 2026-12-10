@@ -7,7 +7,7 @@ title: ValidatorFn
 type ValidatorFn<TParameter, TReturn> = (...args) => TReturn | Promise<TReturn>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:504](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L504)
+Defined in: [pipeline/validation/validation.public.ts:610](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L610)
 
 A validation callback that can return a result immediately or asynchronously.
 

@@ -4,10 +4,10 @@ title: VueFormField
 ---
 
 ```ts
-type VueFormField<TValue> = FieldApi<string, TValue, any, any, any>;
+type VueFormField<TValue> = FieldApi<TValue, any, FormApi<any, any, any>>;
 ```
 
-Defined in: [packages/vue-form/src/types.public.ts:87](https://github.com/TanStack/form/blob/main/packages/vue-form/src/types.public.ts#L87)
+Defined in: [packages/vue-form/src/types.public.ts:91](https://github.com/TanStack/form/blob/main/packages/vue-form/src/types.public.ts#L91)
 
 A type helper for fields passed to reusable Vue components.
 

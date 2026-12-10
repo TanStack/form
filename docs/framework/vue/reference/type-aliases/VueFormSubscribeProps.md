@@ -7,7 +7,7 @@ title: VueFormSubscribeProps
 type VueFormSubscribeProps<TFormData, TFormError, TSelected> = VueSubscribeProps<FormState<TFormData, TFormError>, TSelected>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:80](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L80)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:85](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L85)
 
 ## Type Parameters
 

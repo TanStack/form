@@ -13,19 +13,13 @@ form and group APIs, and error helpers after group submission validation succeed
 
 ## Extends
 
-- [`BaseSubmitContext`](BaseSubmitContext.md)\<`TGroupValue`\>
+- [`BaseSubmitContext`](BaseSubmitContext.md)\<`TGroupValue`, `TSubmitMeta`\>
 
 ## Type Parameters
 
 ### TFormData
 
 `TFormData`
-
-Library-managed. Do not specify explicitly.
-
-### TGroupName
-
-`TGroupName`
 
 Library-managed. Do not specify explicitly.
 
@@ -53,6 +47,10 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### createErrorMap
@@ -61,7 +59,7 @@ Library-managed. Do not specify explicitly.
 createErrorMap: CreateSubmitErrorMapFn<TGroupValue>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:172](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L172)
+Defined in: [FormApi/formSubmit.public.ts:174](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L174)
 
 Builds a mutable map of submission errors from optional initial errors.
 
@@ -102,7 +100,7 @@ formOptions({
 createValidationError: CreateValidationErrorFn<TGroupValue>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:144](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L144)
+Defined in: [FormApi/formSubmit.public.ts:146](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L146)
 
 Wraps existing errors so `onSubmit` can return them as validation errors.
 Calling this helper alone does not update validation state.
@@ -138,7 +136,7 @@ formOptions({
 ### formApi
 
 ```ts
-formApi: FormApi<TFormData, TFormError>;
+formApi: FormApi<TFormData, TFormError, TSubmitMeta>;
 ```
 
 Defined in: [FormGroupApi/FormGroupApi.public.ts:58](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L58)
@@ -155,7 +153,7 @@ from the group values in `formApi.state.values`.
 ### groupApi
 
 ```ts
-groupApi: FormGroupApi<TFormData, TGroupName, TGroupValue, TGroupError, TFormError>;
+groupApi: FormGroupApi<TGroupValue, TGroupError, FormApi<TFormData, TFormError, TSubmitMeta>>;
 ```
 
 Defined in: [FormGroupApi/FormGroupApi.public.ts:66](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L66)
@@ -169,13 +167,29 @@ be equal.
 
 ***
 
+### meta
+
+```ts
+meta: TSubmitMeta;
+```
+
+Defined in: [FormApi/formSubmit.public.ts:105](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L105)
+
+Metadata selected when this submission attempt started.
+
+#### Inherited from
+
+[`BaseSubmitContext`](BaseSubmitContext.md).[`meta`](BaseSubmitContext.md#meta)
+
+***
+
 ### parseIssues
 
 ```ts
 parseIssues: ParseSubmitIssuesFn<TGroupValue>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:200](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L200)
+Defined in: [FormApi/formSubmit.public.ts:202](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L202)
 
 Converts Standard Schema issues into a mutable error map to return from
 `onSubmit`.
@@ -216,7 +230,7 @@ formOptions({
 signal: AbortSignal;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:118](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L118)
+Defined in: [FormApi/formSubmit.public.ts:120](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L120)
 
 Signals when this submission attempt is invalidated.
 
@@ -244,7 +258,7 @@ that supports cancellation.
 validatorOutputs: TOutputs;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:100](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L100)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:98](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L98)
 
 Outputs from this submission's group validators, in validators array order.
 

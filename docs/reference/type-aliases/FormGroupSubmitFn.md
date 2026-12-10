@@ -4,10 +4,10 @@ title: FormGroupSubmitFn
 ---
 
 ```ts
-type FormGroupSubmitFn<TFormData, TGroupName, TGroupValue, TGroupValidators, TFormError, TSubmitReturn> = (context) => TSubmitReturn;
+type FormGroupSubmitFn<TFormData, TGroupValue, TGroupValidators, TFormError, TSubmitReturn, TSubmitMeta> = (context) => TSubmitReturn;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:139](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L139)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:135](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L135)
 
 ## Type Parameters
 
@@ -15,17 +15,13 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:139](https://github.com/TanStac
 
 `TFormData`
 
-### TGroupName
-
-`TGroupName`
-
 ### TGroupValue
 
 `TGroupValue`
 
 ### TGroupValidators
 
-`TGroupValidators` *extends* [`FormGroupValidators`](FormGroupValidators.md)\<`TGroupValue`\>
+`TGroupValidators` *extends* [`FormGroupValidators`](FormGroupValidators.md)\<`TGroupValue`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ### TFormError
 
@@ -35,11 +31,15 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:139](https://github.com/TanStac
 
 `TSubmitReturn`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### context
 
-[`FormGroupSubmitContext`](../interfaces/FormGroupSubmitContext.md)\<`TFormData`, `TGroupName`, `TGroupValue`, [`ToFormGroupOutputs`](ToFormGroupOutputs.md)\<`NoInfer`\<`TGroupValidators`\>\>, [`ToFormGroupErrorTypes`](ToFormGroupErrorTypes.md)\<`NoInfer`\<`TGroupValidators`\>, `never`\>, `TFormError`\>
+[`FormGroupSubmitContext`](../interfaces/FormGroupSubmitContext.md)\<`TFormData`, `TGroupValue`, [`ToFormGroupOutputs`](ToFormGroupOutputs.md)\<`NoInfer`\<`TGroupValidators`\>\>, [`ToFormGroupErrorTypes`](ToFormGroupErrorTypes.md)\<`NoInfer`\<`TGroupValidators`\>, `never`\>, `TFormError`, `TSubmitMeta`\>
 
 ## Returns
 

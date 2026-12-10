@@ -3,17 +3,13 @@ id: SolidFormArrayFieldComponent
 title: SolidFormArrayFieldComponent
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:166](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L166)
+Defined in: [packages/solid-form/src/Components.public.ts:182](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L182)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -23,7 +19,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:166](https://github.co
 SolidFormArrayFieldComponent<TFieldName, TFieldValidators>(props): Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:171](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L171)
+Defined in: [packages/solid-form/src/Components.public.ts:186](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L186)
 
 ## Type Parameters
 
@@ -33,13 +29,13 @@ Defined in: [packages/solid-form/src/Components.public.ts:171](https://github.co
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>\>
+`TFieldValidators` *extends* `FieldValidators`\<`FormDataOf`\<`TForm`\>, `DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `FormDataOf`\<`TForm`\>, `NoInfer`\<`SubmitMetaOf`\<`TForm`\>\>\>
 
 ## Parameters
 
 ### props
 
-[`SolidFormFieldProps`](SolidFormFieldProps.md)\<`TFormData`, `TFieldName`, `DeepValue`\<`TFormData`, `TFieldName`\>, `TFieldValidators`, `never`, `TFormData`, `TFormError`, `TFieldComponents`\>
+[`SolidFormFieldProps`](SolidFormFieldProps.md)\<`FormDataOf`\<`TForm`\>, `TFieldName`, `DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `TFieldValidators`, `ExtractSubfieldError`\<`FormErrorTypesOf`\<`TForm`\>\>, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\>
 
 ## Returns
 

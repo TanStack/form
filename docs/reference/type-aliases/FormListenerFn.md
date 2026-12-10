@@ -4,10 +4,10 @@ title: FormListenerFn
 ---
 
 ```ts
-type FormListenerFn<TFormData, TFormError> = (context) => void;
+type FormListenerFn<TFormData, TFormError, TSubmitMeta> = (context) => void;
 ```
 
-Defined in: [pipeline/listeners/formListeners.public.ts:26](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/formListeners.public.ts#L26)
+Defined in: [pipeline/listeners/formListeners.public.ts:70](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/formListeners.public.ts#L70)
 
 ## Type Parameters
 
@@ -19,11 +19,15 @@ Defined in: [pipeline/listeners/formListeners.public.ts:26](https://github.com/T
 
 `TFormError` *extends* [`ScopedErrorTypes`](../interfaces/ScopedErrorTypes.md)
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### context
 
-[`FormListenerContext`](../interfaces/FormListenerContext.md)\<`TFormData`, `TFormError`\>
+[`FormListenerContext`](FormListenerContext.md)\<`TFormData`, `TFormError`, `TSubmitMeta`\>
 
 ## Returns
 

@@ -4,10 +4,10 @@ title: UseAppFormHook
 ---
 
 ```ts
-type UseAppFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn>(options) => VueAppFormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TComponents>;
+type UseAppFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(options) => VueAppFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, TComponents>;
 ```
 
-Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:65](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L65)
+Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:66](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/createFormHookTypes.public.ts#L66)
 
 ## Type Parameters
 
@@ -33,12 +33,16 @@ Defined in: [packages/vue-form/src/AppForm/createFormHookTypes.public.ts:65](htt
 
 `TSubmitReturn`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### options
 
-`FormOptions`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`\>
+`FormOptions`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`, `TSubmitMeta`\>
 
 ## Returns
 
-[`VueAppFormApi`](VueAppFormApi.md)\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TComponents`\>
+[`VueAppFormApi`](VueAppFormApi.md)\<`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TSubmitMeta`\>, `TComponents`\>

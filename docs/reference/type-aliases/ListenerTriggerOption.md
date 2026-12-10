@@ -4,12 +4,12 @@ title: ListenerTriggerOption
 ---
 
 ```ts
-type ListenerTriggerOption<TTriggers, TFormData, TValue> = 
+type ListenerTriggerOption<TTriggers, TFormData, TValue, TSubmitMeta> = 
   | TTriggers
-| ListenerTriggerConfig<TTriggers, TFormData, TValue>;
+| ListenerTriggerConfig<TTriggers, TFormData, TValue, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/listeners/listeners.public.ts:112](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L112)
+Defined in: [pipeline/listeners/listeners.public.ts:126](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L126)
 
 A listener event, optionally paired with a condition that enables it.
 
@@ -36,6 +36,10 @@ Library-managed. Do not specify explicitly.
 `TValue`
 
 Library-managed. Do not specify explicitly.
+
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
 
 ## Example
 

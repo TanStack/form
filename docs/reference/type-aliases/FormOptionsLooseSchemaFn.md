@@ -4,10 +4,10 @@ title: FormOptionsLooseSchemaFn
 ---
 
 ```ts
-type FormOptionsLooseSchemaFn<TPayload> = <TSchema, TFormData, TValidatorConfig, TValidators, TSubmitReturn>(schema, options) => InferredFormOptions<InferUnion<TFormData, StandardSchemaInput<TSchema>>, TValidators, TSubmitReturn, TPayload>;
+type FormOptionsLooseSchemaFn<TPayload> = <TSchema, TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(schema, options) => InferredFormOptions<InferUnion<TFormData, StandardSchemaInput<TSchema>>, TValidators, TSubmitReturn, TPayload, TSubmitMeta>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:330](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L330)
+Defined in: [FormApi/formOptions.public.ts:348](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L348)
 
 Function type for creating form options from a Standard Schema with defaults
 that may omit properties or contain `null` or `undefined`.
@@ -52,6 +52,10 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### schema
@@ -60,10 +64,10 @@ Library-managed. Do not specify explicitly.
 
 ### options
 
-`LooseSchemaFormOptions`\<[`StandardSchemaInput`](StandardSchemaInput.md)\<`TSchema`\>, `TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`\>
+`LooseSchemaFormOptions`\<[`StandardSchemaInput`](StandardSchemaInput.md)\<`TSchema`\>, `TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `TSubmitMeta`\>
 
 ## Returns
 
-`InferredFormOptions`\<[`InferUnion`](InferUnion.md)\<`TFormData`, [`StandardSchemaInput`](StandardSchemaInput.md)\<`TSchema`\>\>, `TValidators`, `TSubmitReturn`, `TPayload`\>
+`InferredFormOptions`\<[`InferUnion`](InferUnion.md)\<`TFormData`, [`StandardSchemaInput`](StandardSchemaInput.md)\<`TSchema`\>\>, `TValidators`, `TSubmitReturn`, `TPayload`, `TSubmitMeta`\>
 
 The supplied options object unchanged.

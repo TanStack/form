@@ -4,7 +4,7 @@ title: injectForm
 ---
 
 ```ts
-function injectForm<TFormData, TValidatorConfig, TValidators, TSubmitReturn>(options): FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>>;
+function injectForm<TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(options): FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>;
 ```
 
 Defined in: [inject-form.ts:42](https://github.com/TanStack/form/blob/main/packages/angular-form/src/inject-form.ts#L42)
@@ -41,18 +41,22 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### options
 
-`FormOptions`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`\>
+`FormOptions`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`, `TSubmitMeta`\>
 
 The initial form options. `defaultValues` drive form value
 inference.
 
 ## Returns
 
-`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>\>
+`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TSubmitMeta`\>
 
 The mounted form API registered for injection-context cleanup.
 

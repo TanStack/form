@@ -3,7 +3,7 @@ id: LitSubscribeMethod
 title: LitSubscribeMethod
 ---
 
-Defined in: [tanstack-form-controller.ts:147](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L147)
+Defined in: [tanstack-form-controller.ts:166](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L166)
 
 ## Type Parameters
 
@@ -22,7 +22,7 @@ subscribe<TSelected>(
    when?): unknown;
 ```
 
-Defined in: [tanstack-form-controller.ts:148](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L148)
+Defined in: [tanstack-form-controller.ts:167](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L167)
 
 #### Type Parameters
 

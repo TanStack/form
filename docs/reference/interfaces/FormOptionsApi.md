@@ -3,7 +3,7 @@ id: FormOptionsApi
 title: FormOptionsApi
 ---
 
-Defined in: [FormApi/formOptions.public.ts:358](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L358)
+Defined in: [FormApi/formOptions.public.ts:379](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L379)
 
 The form-options helper type used by `formOptions` and adapter helpers such
 as `appFormOptions` to retain registered component types.
@@ -17,10 +17,10 @@ as `appFormOptions` to retain registered component types.
 Library-managed. Do not specify explicitly.
 
 ```ts
-FormOptionsApi<TFormData, TValidatorConfig, TValidators, TSubmitReturn>(options): InferredFormOptions<TFormData, TValidators, TSubmitReturn, TPayload>;
+FormOptionsApi<TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(options): InferredFormOptions<TFormData, TValidators, TSubmitReturn, TPayload, TSubmitMeta>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:367](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L367)
+Defined in: [FormApi/formOptions.public.ts:388](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L388)
 
 Infers form values, validator settings, and callback types for reusable
 options.
@@ -49,15 +49,19 @@ Library-managed. Do not specify explicitly.
 
 `TSubmitReturn` = *typeof* `omittedSubmitReturn`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### options
 
-[`FormOptions`](FormOptions.md)\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`\>
+[`FormOptions`](FormOptions.md)\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`, `TSubmitMeta`\>
 
 ## Returns
 
-`InferredFormOptions`\<`TFormData`, `TValidators`, `TSubmitReturn`, `TPayload`\>
+`InferredFormOptions`\<`TFormData`, `TValidators`, `TSubmitReturn`, `TPayload`, `TSubmitMeta`\>
 
 ## Properties
 
@@ -67,7 +71,7 @@ Library-managed. Do not specify explicitly.
 looseSchema: FormOptionsLooseSchemaFn<TPayload>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:418](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L418)
+Defined in: [FormApi/formOptions.public.ts:447](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L447)
 
 Defines form options from a Standard Schema's input type while allowing
 defaults to omit properties or use `null` or `undefined`.
@@ -96,7 +100,7 @@ const profileOptions = formOptions.looseSchema(schema, {
 strictSchema: FormOptionsStrictSchemaFn<TPayload>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:398](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L398)
+Defined in: [FormApi/formOptions.public.ts:427](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L427)
 
 Defines form options whose values follow a Standard Schema's input type.
 Default values must match that type, including any required properties.

@@ -4,10 +4,10 @@ title: ListenerDebounceFn
 ---
 
 ```ts
-type ListenerDebounceFn<TFormData, TValue> = (context) => number;
+type ListenerDebounceFn<TFormData, TValue, TSubmitMeta> = (context) => number;
 ```
 
-Defined in: [pipeline/listeners/listeners.public.ts:135](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L135)
+Defined in: [pipeline/listeners/listeners.public.ts:150](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/listeners.public.ts#L150)
 
 Calculates a listener's debounce delay from the current event context.
 
@@ -30,11 +30,15 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### context
 
-[`ListenerPredicateContext`](../interfaces/ListenerPredicateContext.md)\<`TFormData`, `TValue`\>
+[`ListenerPredicateContext`](../interfaces/ListenerPredicateContext.md)\<`TFormData`, `TValue`, `TSubmitMeta`\>
 
 ## Returns
 

@@ -3,13 +3,13 @@ id: FormGroupValidationPredicateContext
 title: FormGroupValidationPredicateContext
 ---
 
-Defined in: [pipeline/validation/validation.public.ts:296](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L296)
+Defined in: [pipeline/validation/validation.public.ts:358](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L358)
 
 Current form group state available to validator conditions and delay callbacks.
 
 ## Extends
 
-- `BaseValidationPredicateContext`\<`any`, `TGroupValue`, `"group"`\>
+- `BaseValidationPredicateContext`\<`any`, `TGroupValue`, `"group"`, `TSubmitMeta`\>
 
 ## Type Parameters
 
@@ -19,15 +19,19 @@ Current form group state available to validator conditions and delay callbacks.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### fieldApi?
 
 ```ts
-optional fieldApi?: UnknownFieldApi;
+optional fieldApi?: UnknownFieldApi<unknown, any, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:302](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L302)
+Defined in: [pipeline/validation/validation.public.ts:370](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L370)
 
 The field that triggered validation, when available.
 
@@ -36,10 +40,10 @@ The field that triggered validation, when available.
 ### formApi
 
 ```ts
-formApi: FormApi<any, any>;
+formApi: FormApi<any, any, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:273](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L273)
+Defined in: [pipeline/validation/validation.public.ts:328](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L328)
 
 The owning form, including its complete values and state.
 
@@ -54,12 +58,28 @@ BaseValidationPredicateContext.formApi
 ### groupApi
 
 ```ts
-groupApi: FormGroupApi<any, any, TGroupValue, any, any>;
+groupApi: FormGroupApi<TGroupValue, any, FormApi<any, any, TSubmitMeta>>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:300](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L300)
+Defined in: [pipeline/validation/validation.public.ts:368](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L368)
 
 The form group whose value is being validated.
+
+***
+
+### meta?
+
+```ts
+optional meta?: TSubmitMeta;
+```
+
+Defined in: [pipeline/validation/validation.public.ts:331](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L331)
+
+#### Inherited from
+
+```ts
+BaseValidationPredicateContext.meta
+```
 
 ***
 
@@ -69,7 +89,7 @@ The form group whose value is being validated.
 scope: "group";
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:271](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L271)
+Defined in: [pipeline/validation/validation.public.ts:326](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L326)
 
 Identifies whether `value` belongs to a form, form group, or field.
 
@@ -87,7 +107,7 @@ BaseValidationPredicateContext.scope
 value: TGroupValue;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:275](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L275)
+Defined in: [pipeline/validation/validation.public.ts:330](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L330)
 
 The current value in this validator's scope when the callback is evaluated.
 

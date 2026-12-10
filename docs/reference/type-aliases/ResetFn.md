@@ -7,7 +7,7 @@ title: ResetFn
 type ResetFn<TFormData> = (values?, opts?) => void;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:199](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L199)
+Defined in: [FormApi/FormApi.public.ts:201](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L201)
 
 Resets form values, field metadata, validation errors, and submission state.
 

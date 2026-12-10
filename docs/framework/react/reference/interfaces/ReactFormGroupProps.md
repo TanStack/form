@@ -3,11 +3,11 @@ id: ReactFormGroupProps
 title: ReactFormGroupProps
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:332](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L332)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:340](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L340)
 
 ## Extends
 
-- `Omit`\<`FormGroupOptions`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`\>, `"form"`\>
+- `Omit`\<`FormGroupOptions`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`, `TSubmitMeta`\>, `"form"`\>
 
 ## Type Parameters
 
@@ -25,7 +25,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:332](https:/
 
 ### TGroupValidators
 
-`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`\>
+`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ### TFormError
 
@@ -39,6 +39,10 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:332](https:/
 
 `TSubmitReturn` = `void`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### children
@@ -47,13 +51,13 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:332](https:/
 children: (groupApi) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:351](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L351)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:364](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L364)
 
 #### Parameters
 
 ##### groupApi
 
-[`ReactFormGroupApi`](ReactFormGroupApi.md)\<`TFormData`, `TGroupName`, `TGroupValue`, `ToFormGroupErrorTypes`\<`NoInfer`\<`TGroupValidators`\>, `NoInfer`\<`TSubmitReturn`\>\>, `TFormError`, `TFieldComponents`\>
+[`ReactFormGroupApi`](ReactFormGroupApi.md)\<`TGroupValue`, `ToFormGroupErrorTypes`\<`NoInfer`\<`TGroupValidators`\>, `NoInfer`\<`TSubmitReturn`\>\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>, `TFieldComponents`\>
 
 #### Returns
 

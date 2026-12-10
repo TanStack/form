@@ -4,10 +4,10 @@ title: AnyFormApi
 ---
 
 ```ts
-type AnyFormApi = FormApi<any, any>;
+type AnyFormApi = FormApi<any, any, any>;
 ```
 
-Defined in: [packages/react-form/src/types.public.ts:111](https://github.com/TanStack/form/blob/main/packages/react-form/src/types.public.ts#L111)
+Defined in: [packages/react-form/src/types.public.ts:113](https://github.com/TanStack/form/blob/main/packages/react-form/src/types.public.ts#L113)
 
 The core form API for any form value and error types.
 

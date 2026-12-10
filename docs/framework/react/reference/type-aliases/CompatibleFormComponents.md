@@ -7,7 +7,7 @@ title: CompatibleFormComponents
 type CompatibleFormComponents<TComponents, TFormComponents, TFieldComponents> = { [K in keyof TComponents]: CompatibleFormComponent<TComponents[K], TFormComponents, TFieldComponents> };
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:82](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L82)
+Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:81](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L81)
 
 ## Type Parameters
 

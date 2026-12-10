@@ -3,14 +3,14 @@ id: FormSubmitContext
 title: FormSubmitContext
 ---
 
-Defined in: [FormApi/formSubmit.public.ts:210](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L210)
+Defined in: [FormApi/formSubmit.public.ts:212](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L212)
 
 Gives the form's `onSubmit` callback its submitted values, validator outputs,
 form API, and error helpers after submission validation succeeds.
 
 ## Extends
 
-- [`BaseSubmitContext`](BaseSubmitContext.md)\<`TFormData`\>
+- [`BaseSubmitContext`](BaseSubmitContext.md)\<`TFormData`, `TSubmitMeta`\>
 
 ## Type Parameters
 
@@ -26,6 +26,10 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### createErrorMap
@@ -34,7 +38,7 @@ Library-managed. Do not specify explicitly.
 createErrorMap: CreateSubmitErrorMapFn<TFormData>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:172](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L172)
+Defined in: [FormApi/formSubmit.public.ts:174](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L174)
 
 Builds a mutable map of submission errors from optional initial errors.
 
@@ -75,7 +79,7 @@ formOptions({
 createValidationError: CreateValidationErrorFn<TFormData>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:144](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L144)
+Defined in: [FormApi/formSubmit.public.ts:146](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L146)
 
 Wraps existing errors so `onSubmit` can return them as validation errors.
 Calling this helper alone does not update validation state.
@@ -111,10 +115,10 @@ formOptions({
 ### formApi
 
 ```ts
-formApi: FormApi<TFormData, ScopedErrorTypes<never, never>>;
+formApi: FormApi<TFormData, ScopedErrorTypes<never, never>, TSubmitMeta>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:229](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L229)
+Defined in: [FormApi/formSubmit.public.ts:232](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L232)
 
 The form handling this submission.
 
@@ -125,13 +129,29 @@ be equal.
 
 ***
 
+### meta
+
+```ts
+meta: TSubmitMeta;
+```
+
+Defined in: [FormApi/formSubmit.public.ts:105](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L105)
+
+Metadata selected when this submission attempt started.
+
+#### Inherited from
+
+[`BaseSubmitContext`](BaseSubmitContext.md).[`meta`](BaseSubmitContext.md#meta)
+
+***
+
 ### parseIssues
 
 ```ts
 parseIssues: ParseSubmitIssuesFn<TFormData>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:200](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L200)
+Defined in: [FormApi/formSubmit.public.ts:202](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L202)
 
 Converts Standard Schema issues into a mutable error map to return from
 `onSubmit`.
@@ -172,7 +192,7 @@ formOptions({
 signal: AbortSignal;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:118](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L118)
+Defined in: [FormApi/formSubmit.public.ts:120](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L120)
 
 Signals when this submission attempt is invalidated.
 
@@ -200,7 +220,7 @@ that supports cancellation.
 validatorOutputs: TValidatorOutputs;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:257](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L257)
+Defined in: [FormApi/formSubmit.public.ts:260](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L260)
 
 Outputs from this submission's form validators, in validators array order.
 
@@ -237,7 +257,7 @@ formOptions({
 value: TFormData;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:221](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L221)
+Defined in: [FormApi/formSubmit.public.ts:224](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L224)
 
 The form values captured when this submission started, without schema
 transformations applied.

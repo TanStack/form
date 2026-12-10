@@ -4,20 +4,14 @@ title: LitFormGroupApi
 ---
 
 ```ts
-type LitFormGroupApi<TFormData, TGroupName, TGroupValue, TGroupError, TFormError> = FormGroupApi<TFormData, TGroupName, TGroupValue, TGroupError, TFormError> & LitFieldMethods<TGroupValue, TGroupError, TFormData, TFormError> & LitSubscribeMethod<FormGroupState<TGroupValue, TGroupError>>;
+type LitFormGroupApi<TGroupValue, TGroupError, TForm> = FormGroupApi<TGroupValue, TGroupError, TForm> & LitFieldMethods<TGroupValue, 
+  | ExtractSubfieldError<TGroupError>
+| ExtractSubfieldError<FormErrorTypesOf<TForm>>, FormDataOf<TForm>, FormErrorTypesOf<TForm>, SubmitMetaOf<TForm>> & LitSubscribeMethod<FormGroupState<TGroupValue, TGroupError>>;
 ```
 
-Defined in: [tanstack-form-controller.ts:155](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L155)
+Defined in: [tanstack-form-controller.ts:174](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L174)
 
 ## Type Parameters
-
-### TFormData
-
-`TFormData`
-
-### TGroupName
-
-`TGroupName`
 
 ### TGroupValue
 
@@ -27,6 +21,6 @@ Defined in: [tanstack-form-controller.ts:155](https://github.com/TanStack/form/b
 
 `TGroupError` *extends* `ScopedErrorTypes`
 
-### TFormError
+### TForm
 
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`

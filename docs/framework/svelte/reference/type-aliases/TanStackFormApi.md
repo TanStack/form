@@ -4,20 +4,16 @@ title: TanStackFormApi
 ---
 
 ```ts
-type TanStackFormApi<TFormData, TFormError, TComponents> = unknown extends TComponents["formComponents"] ? ExtendedFormApi<TFormData, TFormError, TComponents["fieldComponents"]> : ExtendedFormApi<TFormData, TFormError, TComponents["fieldComponents"]> & TComponents["formComponents"];
+type TanStackFormApi<TForm, TComponents> = unknown extends TComponents["formComponents"] ? ExtendedFormApi<TForm, TComponents["fieldComponents"]> : ExtendedFormApi<TForm, TComponents["fieldComponents"]> & TComponents["formComponents"];
 ```
 
-Defined in: [packages/svelte-form/src/formApiTypes.public.ts:26](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/formApiTypes.public.ts#L26)
+Defined in: [packages/svelte-form/src/formApiTypes.public.ts:29](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/formApiTypes.public.ts#L29)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TComponents
 

@@ -4,7 +4,7 @@ title: DefaultFieldOptions
 ---
 
 ```ts
-type DefaultFieldOptions = ComposeOptions<Pick<FieldApiOptions<unknown, string, unknown, FieldValidators<unknown, string, unknown>, never, unknown, ScopedErrorTypes>, "errorVisibility" | "listeners">, "listeners">;
+type DefaultFieldOptions = ComposeOptions<Pick<FieldApiOptions<unknown, string, unknown, FieldValidators<unknown, unknown, unknown, unknown>, never, unknown, ScopedErrorTypes, unknown>, "errorVisibility" | "listeners">, "listeners">;
 ```
 
 Defined in: [defaultOptions.public.ts:103](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L103)

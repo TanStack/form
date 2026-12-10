@@ -4,7 +4,7 @@ title: AngularForm
 ---
 
 ```ts
-type AngularForm<TOptions> = unknown extends TOptions ? FormApi<any, any> : TOptions extends FormOptions<infer TFormData, any, infer TValidators, infer TSubmitReturn, any> ? FormApi<TFormData, GetSharedFormErrorTypes<TValidators, TSubmitReturn>> : never;
+type AngularForm<TOptions> = unknown extends TOptions ? FormApi<any, any, any> : TOptions extends FormOptions<infer TFormData, any, infer TValidators, infer TSubmitReturn, any, infer TSubmitMeta> ? FormApi<TFormData, GetSharedFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta> : never;
 ```
 
 Defined in: [types.public.ts:41](https://github.com/TanStack/form/blob/main/packages/angular-form/src/types.public.ts#L41)

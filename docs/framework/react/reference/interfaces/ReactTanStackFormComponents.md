@@ -3,17 +3,13 @@ id: ReactTanStackFormComponents
 title: ReactTanStackFormComponents
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:386](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L386)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:400](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L400)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -24,20 +20,20 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:386](https:/
 ### ArrayField
 
 ```ts
-ArrayField: ReactFormArrayFieldComponent<TFormData, TFormError, TFieldComponents>;
+ArrayField: ReactFormArrayFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:396](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L396)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:409](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L409)
 
 ***
 
 ### Field
 
 ```ts
-Field: ReactFormFieldComponent<TFormData, TFormError, TFieldComponents>;
+Field: ReactFormFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:394](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L394)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:407](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L407)
 
 TODO docs
 
@@ -46,17 +42,17 @@ TODO docs
 ### FormGroup
 
 ```ts
-FormGroup: ReactFormGroupComponent<TFormData, TFormError, TFieldComponents>;
+FormGroup: ReactFormGroupComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:404](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L404)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:416](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L416)
 
 ***
 
 ### Subscribe
 
 ```ts
-Subscribe: ReactFormSubscribeComponent<TFormData, TFormError>;
+Subscribe: ReactFormSubscribeComponent<FormDataOf<TForm>, FormErrorTypesOf<TForm>>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:402](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L402)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:411](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L411)

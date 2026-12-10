@@ -4,10 +4,10 @@ title: ValidationDebounceFn
 ---
 
 ```ts
-type ValidationDebounceFn<TFormData, TValue, TScope> = (context) => number;
+type ValidationDebounceFn<TFormData, TValue, TScope, TSubmitMeta> = (context) => number;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:360](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L360)
+Defined in: [pipeline/validation/validation.public.ts:438](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L438)
 
 Chooses the delay in milliseconds before change or blur validation runs.
 
@@ -31,11 +31,15 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### context
 
-[`ValidationPredicateContext`](ValidationPredicateContext.md)\<`TFormData`, `TValue`, `TScope`\>
+[`ValidationPredicateContext`](ValidationPredicateContext.md)\<`TFormData`, `TValue`, `TScope`, `TSubmitMeta`\>
 
 ## Returns
 

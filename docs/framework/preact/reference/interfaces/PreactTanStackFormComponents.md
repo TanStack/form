@@ -3,17 +3,13 @@ id: PreactTanStackFormComponents
 title: PreactTanStackFormComponents
 ---
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:353](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L353)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:364](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L364)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -24,20 +20,20 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:353](https
 ### ArrayField
 
 ```ts
-ArrayField: PreactFormArrayFieldComponent<TFormData, TFormError, TFieldComponents>;
+ArrayField: PreactFormArrayFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:363](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L363)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:373](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L373)
 
 ***
 
 ### Field
 
 ```ts
-Field: PreactFormFieldComponent<TFormData, TFormError, TFieldComponents>;
+Field: PreactFormFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:361](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L361)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:371](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L371)
 
 TODO docs
 
@@ -46,17 +42,17 @@ TODO docs
 ### FormGroup
 
 ```ts
-FormGroup: PreactFormGroupComponent<TFormData, TFormError, TFieldComponents>;
+FormGroup: PreactFormGroupComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:371](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L371)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:380](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L380)
 
 ***
 
 ### Subscribe
 
 ```ts
-Subscribe: PreactFormSubscribeComponent<TFormData, TFormError>;
+Subscribe: PreactFormSubscribeComponent<FormDataOf<TForm>, FormErrorTypesOf<TForm>>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:369](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L369)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:375](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L375)

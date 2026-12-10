@@ -4,10 +4,10 @@ title: FormOptionsOnSubmitFn
 ---
 
 ```ts
-type FormOptionsOnSubmitFn<TFormData, TValidatorOutputs, TSubmitReturn> = (context) => TSubmitReturn;
+type FormOptionsOnSubmitFn<TFormData, TValidatorOutputs, TSubmitReturn, TSubmitMeta> = (context) => TSubmitReturn;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:271](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L271)
+Defined in: [FormApi/formSubmit.public.ts:274](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L274)
 
 Handles a form submission after submission validation succeeds.
 
@@ -34,11 +34,15 @@ Library-managed. Do not specify explicitly.
 
 `TSubmitReturn`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### context
 
-`NoInfer`\<[`FormSubmitContext`](../interfaces/FormSubmitContext.md)\<`TFormData`, `TValidatorOutputs`\>\>
+`NoInfer`\<[`FormSubmitContext`](../interfaces/FormSubmitContext.md)\<`TFormData`, `TValidatorOutputs`, `TSubmitMeta`\>\>
 
 ## Returns
 

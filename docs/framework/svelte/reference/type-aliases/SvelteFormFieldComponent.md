@@ -4,20 +4,16 @@ title: SvelteFormFieldComponent
 ---
 
 ```ts
-type SvelteFormFieldComponent<TFormData, TFormError, TFieldComponents> = <TFieldName, TFieldValidators>(options) => SvelteComponent & Component<any> & WithoutFunction<Component>;
+type SvelteFormFieldComponent<TForm, TFieldComponents> = <TFieldName, TFieldValidators>(options) => SvelteComponent & Component<any> & WithoutFunction<Component>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:133](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L133)
+Defined in: [packages/svelte-form/src/Components.public.ts:143](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L143)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 

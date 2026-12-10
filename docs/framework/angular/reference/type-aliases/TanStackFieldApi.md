@@ -4,10 +4,10 @@ title: TanStackFieldApi
 ---
 
 ```ts
-type TanStackFieldApi<TFormData, TFieldName, TFieldValue, TFieldValidators, TFormError> = FieldApi<TFieldName, TFieldValue, ToFieldError<TFieldValidators, never, TFormError>, TFormData, TFormError>;
+type TanStackFieldApi<TFormData, TFieldName, TFieldValue, TFieldValidators, TFormError, TSubmitMeta> = FieldApi<TFieldValue, ToFieldError<TFieldValidators, ExtractSubfieldError<TFormError>>, FormApi<TFormData, TFormError, TSubmitMeta>>;
 ```
 
-Defined in: [tanstack-field.ts:100](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L100)
+Defined in: [tanstack-field.ts:105](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L105)
 
 ## Type Parameters
 
@@ -25,8 +25,12 @@ Defined in: [tanstack-field.ts:100](https://github.com/TanStack/form/blob/main/p
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFormData`, `TFieldName`, `TFieldValue`\>
+`TFieldValidators` *extends* `FieldValidators`\<`TFormData`, `TFieldValue`, `TFormData`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ### TFormError
 
 `TFormError` *extends* `ScopedErrorTypes`
+
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`

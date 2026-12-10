@@ -3,25 +3,21 @@ id: SolidFormGroupFieldComponent
 title: SolidFormGroupFieldComponent
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:208](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L208)
+Defined in: [packages/solid-form/src/Components.public.ts:228](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L228)
 
 ## Type Parameters
-
-### TFormData
-
-`TFormData`
 
 ### TGroupValue
 
 `TGroupValue`
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* `ScopedErrorTypes`
+`TInheritedFieldError`
 
-### TFormError
+### TForm
 
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -31,7 +27,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:208](https://github.co
 SolidFormGroupFieldComponent<TFieldName, TFieldValidators>(props): Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:215](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L215)
+Defined in: [packages/solid-form/src/Components.public.ts:234](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L234)
 
 ## Type Parameters
 
@@ -41,13 +37,13 @@ Defined in: [packages/solid-form/src/Components.public.ts:215](https://github.co
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>\>
+`TFieldValidators` *extends* `FieldValidators`\<`TGroupValue`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `FormDataOf`\<`TForm`\>, `NoInfer`\<`SubmitMetaOf`\<`TForm`\>\>\>
 
 ## Parameters
 
 ### props
 
-[`SolidFormFieldProps`](SolidFormFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`, `TFieldComponents`\>
+[`SolidFormFieldProps`](SolidFormFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TInheritedFieldError`, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\>
 
 ## Returns
 

@@ -4,10 +4,10 @@ title: UseFormHook
 ---
 
 ```ts
-type UseFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn>(options) => TanStackFormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TComponents>;
+type UseFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(options) => TanStackFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, TComponents>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/useForm.public.ts:13](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/useForm.public.ts#L13)
+Defined in: [packages/react-form/src/ReactForm/useForm.public.ts:14](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/useForm.public.ts#L14)
 
 ## Type Parameters
 
@@ -33,12 +33,16 @@ Defined in: [packages/react-form/src/ReactForm/useForm.public.ts:13](https://git
 
 `TSubmitReturn` = `void`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### options
 
-`FormOptions`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`\>
+`FormOptions`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`, `TSubmitMeta`\>
 
 ## Returns
 
-[`TanStackFormApi`](TanStackFormApi.md)\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TComponents`\>
+[`TanStackFormApi`](TanStackFormApi.md)\<`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TSubmitMeta`\>, `TComponents`\>

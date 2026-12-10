@@ -3,7 +3,7 @@ id: FormGroupOptions
 title: FormGroupOptions
 ---
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:204](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L204)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:202](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L202)
 
 ## Type Parameters
 
@@ -21,7 +21,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:204](https://github.com/TanStac
 
 ### TGroupValidators
 
-`TGroupValidators` *extends* [`FormGroupValidators`](../type-aliases/FormGroupValidators.md)\<`TGroupValue`\>
+`TGroupValidators` *extends* [`FormGroupValidators`](../type-aliases/FormGroupValidators.md)\<`TGroupValue`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ### TFormError
 
@@ -31,15 +31,19 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:204](https://github.com/TanStac
 
 `TSubmitReturn` = `void`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### form
 
 ```ts
-form: FormApi<TFormData, TFormError>;
+form: FormApi<TFormData, TFormError, TSubmitMeta>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:212](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L212)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:214](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L214)
 
 ***
 
@@ -49,17 +53,17 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:212](https://github.com/TanStac
 name: TGroupName;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:213](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L213)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:215](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L215)
 
 ***
 
 ### onSubmit?
 
 ```ts
-optional onSubmit?: FormGroupSubmitFn<TFormData, TGroupName, TGroupValue, TGroupValidators, TFormError, TSubmitReturn>;
+optional onSubmit?: FormGroupSubmitFn<TFormData, TGroupValue, TGroupValidators, TFormError, TSubmitReturn, NoInfer<TSubmitMeta>>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:245](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L245)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:247](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L247)
 
 Called after group submission validation succeeds. The callback is awaited
 before submission finishes.
@@ -80,10 +84,10 @@ before submission finishes.
 ### onSubmitInvalid?
 
 ```ts
-optional onSubmitInvalid?: FormGroupOnSubmitInvalidFn<TFormData, TGroupName, TGroupValue, NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>, TFormError>;
+optional onSubmitInvalid?: FormGroupOnSubmitInvalidFn<TFormData, TGroupValue, NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>, TFormError, NoInfer<TSubmitMeta>>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:269](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L269)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:271](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L271)
 
 Called when group validation fails or validation or submission throws. The
 callback is awaited before submission finishes.
@@ -106,7 +110,7 @@ callback is awaited before submission finishes.
 ### validators?
 
 ```ts
-optional validators?: { [K in string | number | symbol]: TGroupValidators[K] & Record<Exclude<keyof TGroupValidators[K], keyof FormGroupValidator<TGroupValue>>, never> };
+optional validators?: { [K in string | number | symbol]: TGroupValidators[K] & Record<Exclude<keyof TGroupValidators[K], keyof FormGroupValidator<TGroupValue, NoInfer<TSubmitMeta>>>, never> };
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:218](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L218)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:220](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L220)

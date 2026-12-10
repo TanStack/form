@@ -4,10 +4,10 @@ title: PreactAppFormApi
 ---
 
 ```ts
-type PreactAppFormApi<TFormData, TFormError, TComponents> = TanStackFormApi<TFormData, TFormError, TComponents> & object;
+type PreactAppFormApi<TForm, TComponents> = TanStackFormApi<TForm, TComponents> & object;
 ```
 
-Defined in: [packages/preact-form/src/AppForm/PreactAppFormApi.public.tsx:11](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/PreactAppFormApi.public.tsx#L11)
+Defined in: [packages/preact-form/src/AppForm/PreactAppFormApi.public.tsx:10](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/PreactAppFormApi.public.tsx#L10)
 
 ## Type Declaration
 
@@ -19,13 +19,9 @@ AppForm: AppFormComponent;
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TComponents
 

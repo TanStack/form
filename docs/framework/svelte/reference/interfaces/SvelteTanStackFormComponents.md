@@ -3,7 +3,7 @@ id: SvelteTanStackFormComponents
 title: SvelteTanStackFormComponents
 ---
 
-Defined in: [packages/svelte-form/src/Components.public.ts:352](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L352)
+Defined in: [packages/svelte-form/src/Components.public.ts:364](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L364)
 
 ## Extends
 
@@ -11,13 +11,9 @@ Defined in: [packages/svelte-form/src/Components.public.ts:352](https://github.c
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -44,37 +40,37 @@ SvelteFieldComponentsType.[fieldComponentsSymbol]
 ### ArrayField
 
 ```ts
-ArrayField: SvelteFormArrayFieldComponent<TFormData, TFormError, TFieldComponents>;
+ArrayField: SvelteFormArrayFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:361](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L361)
+Defined in: [packages/svelte-form/src/Components.public.ts:372](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L372)
 
 ***
 
 ### Field
 
 ```ts
-Field: SvelteFormFieldComponent<TFormData, TFormError, TFieldComponents>;
+Field: SvelteFormFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:360](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L360)
+Defined in: [packages/svelte-form/src/Components.public.ts:371](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L371)
 
 ***
 
 ### FormGroup
 
 ```ts
-FormGroup: SvelteFormGroupComponent<TFormData, TFormError, TFieldComponents>;
+FormGroup: SvelteFormGroupComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:367](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L367)
+Defined in: [packages/svelte-form/src/Components.public.ts:377](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L377)
 
 ***
 
 ### Subscribe
 
 ```ts
-Subscribe: SvelteFormSubscribeComponent<TFormData, TFormError>;
+Subscribe: SvelteFormSubscribeComponent<FormDataOf<TForm>, FormErrorTypesOf<TForm>>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:366](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L366)
+Defined in: [packages/svelte-form/src/Components.public.ts:373](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L373)

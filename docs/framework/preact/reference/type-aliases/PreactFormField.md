@@ -4,10 +4,10 @@ title: PreactFormField
 ---
 
 ```ts
-type PreactFormField<TValue> = FieldApi<string, TValue, any, any, any>;
+type PreactFormField<TValue> = FieldApi<TValue, any, FormApi<any, any, any>>;
 ```
 
-Defined in: [packages/preact-form/src/types.public.ts:85](https://github.com/TanStack/form/blob/main/packages/preact-form/src/types.public.ts#L85)
+Defined in: [packages/preact-form/src/types.public.ts:89](https://github.com/TanStack/form/blob/main/packages/preact-form/src/types.public.ts#L89)
 
 A type helper for fields passed to reusable Preact components.
 

@@ -7,4 +7,4 @@ title: FieldGroupFormState
 type FieldGroupFormState = FormState<unknown, ScopedErrorTypes>;
 ```
 
-Defined in: [packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts:90](https://github.com/TanStack/form/blob/main/packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts#L90)
+Defined in: [packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts:95](https://github.com/TanStack/form/blob/main/packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts#L95)

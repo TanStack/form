@@ -9,7 +9,7 @@ type VueFormGroupSubscribeComponent<TGroupValue, TGroupError> = <TSelected>(prop
 }>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:223](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L223)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:245](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L245)
 
 ## Type Parameters
 

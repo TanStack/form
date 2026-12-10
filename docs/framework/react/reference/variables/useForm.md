@@ -7,7 +7,7 @@ title: useForm
 const useForm: UseFormHook<DefaultReactFormComponentMap>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/useForm.public.ts:70](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/useForm.public.ts#L70)
+Defined in: [packages/react-form/src/ReactForm/useForm.public.ts:76](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/useForm.public.ts#L76)
 
 Creates a React form whose instance and lifecycle are owned by the current
 component.

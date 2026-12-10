@@ -11,43 +11,35 @@ Defined in: [injectable.ts:5](https://github.com/TanStack/form/blob/main/package
 
 `TFieldValue`
 
-### TFieldName
-
-`TFieldName` = `any`
-
 ### TFieldError
 
 `TFieldError` = `any`
 
-### TFormData
+### TForm
 
-`TFormData` = `any`
-
-### TFormErrorTypes
-
-`TFormErrorTypes` *extends* `ScopedErrorTypes` = `any`
+`TForm` = `FormApi`\<`any`, `any`, `any`\>
 
 ## Constructors
 
 ### Constructor
 
 ```ts
-new TanStackFieldInjectable<TFieldValue, TFieldName, TFieldError, TFormData, TFormErrorTypes>(): TanStackFieldInjectable<TFieldValue, TFieldName, TFieldError, TFormData, TFormErrorTypes>;
+new TanStackFieldInjectable<TFieldValue, TFieldError, TForm>(): TanStackFieldInjectable<TFieldValue, TFieldError, TForm>;
 ```
 
 #### Returns
 
-`TanStackFieldInjectable`\<`TFieldValue`, `TFieldName`, `TFieldError`, `TFormData`, `TFormErrorTypes`\>
+`TanStackFieldInjectable`\<`TFieldValue`, `TFieldError`, `TForm`\>
 
 ## Properties
 
 ### \_api
 
 ```ts
-_api: WritableSignal<FieldApi<TFieldName, TFieldValue, TFieldError, TFormData, TFormErrorTypes>>;
+_api: WritableSignal<FieldApi<TFieldValue, TFieldError, TForm>>;
 ```
 
-Defined in: [injectable.ts:12](https://github.com/TanStack/form/blob/main/packages/angular-form/src/injectable.ts#L12)
+Defined in: [injectable.ts:10](https://github.com/TanStack/form/blob/main/packages/angular-form/src/injectable.ts#L10)
 
 ## Accessors
 
@@ -56,11 +48,11 @@ Defined in: [injectable.ts:12](https://github.com/TanStack/form/blob/main/packag
 #### Get Signature
 
 ```ts
-get api(): FieldApi<TFieldName, TFieldValue, TFieldError, TFormData, TFormErrorTypes>;
+get api(): FieldApi<TFieldValue, TFieldError, TForm>;
 ```
 
-Defined in: [injectable.ts:16](https://github.com/TanStack/form/blob/main/packages/angular-form/src/injectable.ts#L16)
+Defined in: [injectable.ts:12](https://github.com/TanStack/form/blob/main/packages/angular-form/src/injectable.ts#L12)
 
 ##### Returns
 
-`FieldApi`\<`TFieldName`, `TFieldValue`, `TFieldError`, `TFormData`, `TFormErrorTypes`\>
+`FieldApi`\<`TFieldValue`, `TFieldError`, `TForm`\>

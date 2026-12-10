@@ -4,10 +4,10 @@ title: VueAppFormApi
 ---
 
 ```ts
-type VueAppFormApi<TFormData, TFormError, TComponents> = TanStackFormApi<TFormData, TFormError, TComponents> & object;
+type VueAppFormApi<TForm, TComponents> = TanStackFormApi<TForm, TComponents> & object;
 ```
 
-Defined in: [packages/vue-form/src/AppForm/VueAppFormApi.public.ts:11](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/VueAppFormApi.public.ts#L11)
+Defined in: [packages/vue-form/src/AppForm/VueAppFormApi.public.ts:10](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/VueAppFormApi.public.ts#L10)
 
 ## Type Declaration
 
@@ -19,13 +19,9 @@ AppForm: AppFormComponent;
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TComponents
 

@@ -3,7 +3,7 @@ id: LitFieldMethods
 title: LitFieldMethods
 ---
 
-Defined in: [tanstack-form-controller.ts:80](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L80)
+Defined in: [tanstack-form-controller.ts:94](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L94)
 
 ## Type Parameters
 
@@ -11,9 +11,9 @@ Defined in: [tanstack-form-controller.ts:80](https://github.com/TanStack/form/bl
 
 `TFieldData`
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* `ScopedErrorTypes`
+`TInheritedFieldError`
 
 ### TFormData
 
@@ -23,6 +23,10 @@ Defined in: [tanstack-form-controller.ts:80](https://github.com/TanStack/form/bl
 
 `TFormError` *extends* `ScopedErrorTypes`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Methods
 
 ### arrayField()
@@ -31,7 +35,7 @@ Defined in: [tanstack-form-controller.ts:80](https://github.com/TanStack/form/bl
 arrayField<TFieldName, TFieldValidators>(options, render): unknown;
 ```
 
-Defined in: [tanstack-form-controller.ts:116](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L116)
+Defined in: [tanstack-form-controller.ts:133](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L133)
 
 #### Type Parameters
 
@@ -41,17 +45,17 @@ Defined in: [tanstack-form-controller.ts:116](https://github.com/TanStack/form/b
 
 ##### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `TFieldName`, `DeepValue`\<`TFieldData`, `TFieldName`\>\>
+`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `TFormData`, `NoInfer`\<`TSubmitMeta`\>\>
 
 #### Parameters
 
 ##### options
 
-`LitFieldOptions`\<`TFieldData`, `TFieldName`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`\>
+`LitFieldOptions`\<`TFieldData`, `TFieldName`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `TFieldValidators`, `TInheritedFieldError`, `TFormData`, `TFormError`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ##### render
 
-`RenderCallback`\<`LitFieldRenderApi`\<`TFieldData`, `TFieldName`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`\>\>
+`RenderCallback`\<`LitFieldRenderApi`\<`TFieldData`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `TFieldValidators`, `TInheritedFieldError`, `TFormData`, `TFormError`, `TSubmitMeta`\>\>
 
 #### Returns
 
@@ -65,7 +69,7 @@ Defined in: [tanstack-form-controller.ts:116](https://github.com/TanStack/form/b
 field<TFieldName, TFieldValidators>(options, render): unknown;
 ```
 
-Defined in: [tanstack-form-controller.ts:86](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L86)
+Defined in: [tanstack-form-controller.ts:101](https://github.com/TanStack/form/blob/main/packages/lit-form/src/tanstack-form-controller.ts#L101)
 
 #### Type Parameters
 
@@ -75,17 +79,17 @@ Defined in: [tanstack-form-controller.ts:86](https://github.com/TanStack/form/bl
 
 ##### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `TFieldName`, `DeepValue`\<`TFieldData`, `TFieldName`\>\>
+`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `TFormData`, `NoInfer`\<`TSubmitMeta`\>\>
 
 #### Parameters
 
 ##### options
 
-`LitFieldOptions`\<`TFieldData`, `TFieldName`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`\>
+`LitFieldOptions`\<`TFieldData`, `TFieldName`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `TFieldValidators`, `TInheritedFieldError`, `TFormData`, `TFormError`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ##### render
 
-`RenderCallback`\<`LitFieldRenderApi`\<`TFieldData`, `TFieldName`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`\>\>
+`RenderCallback`\<`LitFieldRenderApi`\<`TFieldData`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `TFieldValidators`, `TInheritedFieldError`, `TFormData`, `TFormError`, `TSubmitMeta`\>\>
 
 #### Returns
 

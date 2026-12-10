@@ -21,6 +21,10 @@ Provides the cancellation signal and error helpers for form and form group
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### createErrorMap
@@ -29,7 +33,7 @@ Library-managed. Do not specify explicitly.
 createErrorMap: CreateSubmitErrorMapFn<TFormData>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:172](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L172)
+Defined in: [FormApi/formSubmit.public.ts:174](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L174)
 
 Builds a mutable map of submission errors from optional initial errors.
 
@@ -66,7 +70,7 @@ formOptions({
 createValidationError: CreateValidationErrorFn<TFormData>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:144](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L144)
+Defined in: [FormApi/formSubmit.public.ts:146](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L146)
 
 Wraps existing errors so `onSubmit` can return them as validation errors.
 Calling this helper alone does not update validation state.
@@ -95,13 +99,25 @@ formOptions({
 
 ***
 
+### meta
+
+```ts
+meta: TSubmitMeta;
+```
+
+Defined in: [FormApi/formSubmit.public.ts:105](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L105)
+
+Metadata selected when this submission attempt started.
+
+***
+
 ### parseIssues
 
 ```ts
 parseIssues: ParseSubmitIssuesFn<TFormData>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:200](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L200)
+Defined in: [FormApi/formSubmit.public.ts:202](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L202)
 
 Converts Standard Schema issues into a mutable error map to return from
 `onSubmit`.
@@ -138,7 +154,7 @@ formOptions({
 signal: AbortSignal;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:118](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L118)
+Defined in: [FormApi/formSubmit.public.ts:120](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L120)
 
 Signals when this submission attempt is invalidated.
 

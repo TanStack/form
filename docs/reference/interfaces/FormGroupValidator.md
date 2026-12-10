@@ -3,15 +3,15 @@ id: FormGroupValidator
 title: FormGroupValidator
 ---
 
-Defined in: [pipeline/validation/validation.public.ts:549](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L549)
+Defined in: [pipeline/validation/validation.public.ts:687](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L687)
 
 Configures validation of a form group's value.
 
 ## Extends
 
 - [`Validator`](Validator.md)\<`TGroupValue`, 
-  \| [`FormGroupValidatorFn`](../type-aliases/FormGroupValidatorFn.md)\<`TGroupValue`\>
-  \| [`StandardSchemaV1`](../type-aliases/StandardSchemaV1.md)\<`TGroupValue`, `any`\>, `TGroupValue`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), `"group"`\>
+  \| [`FormGroupValidatorFn`](../type-aliases/FormGroupValidatorFn.md)\<`TGroupValue`, `TSubmitMeta`\>
+  \| [`StandardSchemaV1`](../type-aliases/StandardSchemaV1.md)\<`TGroupValue`, `any`\>, `TGroupValue`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), `"group"`, `TSubmitMeta`\>
 
 ## Type Parameters
 
@@ -21,6 +21,10 @@ Configures validation of a form group's value.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### bailIfInvalid?
@@ -29,7 +33,7 @@ Library-managed. Do not specify explicitly.
 optional bailIfInvalid?: boolean;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:35](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L35)
+Defined in: [pipeline/validation/validation.public.ts:39](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L39)
 
 If `true`, skips this and subsequent validators when earlier validation has failed.
 
@@ -51,11 +55,11 @@ false
 
 ```ts
 run: 
-  | FormGroupValidatorFn<TGroupValue>
+  | FormGroupValidatorFn<TGroupValue, TSubmitMeta>
 | StandardSchemaV1<TGroupValue, any>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:27](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L27)
+Defined in: [pipeline/validation/validation.public.ts:31](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L31)
 
 The function or Standard Schema that validates the value in this validator's scope.
 
@@ -70,10 +74,10 @@ The function or Standard Schema that validates the value in this validator's sco
 ```ts
 optional skipOnSubmit?: 
   | boolean
-| ValidationPredicateFn<TGroupValue, TGroupValue, "group">;
+| ValidationPredicateFn<TGroupValue, TGroupValue, "group", TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:62](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L62)
+Defined in: [pipeline/validation/validation.public.ts:67](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L67)
 
 Whether this validator runs during a submission attempt, independently of `triggers`.
 
@@ -97,10 +101,10 @@ false
 ```ts
 optional triggerDebounceMs?: 
   | number
-| ValidationDebounceFn<TGroupValue, TGroupValue, "group">;
+| ValidationDebounceFn<TGroupValue, TGroupValue, "group", TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:73](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L73)
+Defined in: [pipeline/validation/validation.public.ts:79](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L79)
 
 The delay in milliseconds before validation runs for change or blur events.
 
@@ -127,12 +131,12 @@ optional triggers?: (
   | "change"
   | "blur"
   | "mount"
-  | ValidationTriggerConfig<TGroupValue, TGroupValue, "change", "group">
-  | ValidationTriggerConfig<TGroupValue, TGroupValue, "blur", "group">
-  | ValidationTriggerConfig<TGroupValue, TGroupValue, "mount", "group">)[];
+  | ValidationTriggerConfig<TGroupValue, TGroupValue, "change", "group", TSubmitMeta>
+  | ValidationTriggerConfig<TGroupValue, TGroupValue, "blur", "group", TSubmitMeta>
+  | ValidationTriggerConfig<TGroupValue, TGroupValue, "mount", "group", TSubmitMeta>)[];
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:83](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L83)
+Defined in: [pipeline/validation/validation.public.ts:89](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L89)
 
 Mount, change, and blur events that can run this validator, optionally with conditions.
 

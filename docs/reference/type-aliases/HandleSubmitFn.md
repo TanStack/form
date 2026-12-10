@@ -4,10 +4,10 @@ title: HandleSubmitFn
 ---
 
 ```ts
-type HandleSubmitFn<TFormData> = () => Promise<FormattedValidationError<TFormData>[]>;
+type HandleSubmitFn<TFormData, TSubmitMeta> = (meta?) => Promise<FormattedValidationError<TFormData>[]>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:179](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L179)
+Defined in: [FormApi/FormApi.public.ts:181](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L181)
 
 Validates the form and calls `onSubmit` when validation succeeds.
 
@@ -26,6 +26,19 @@ Validates the form and calls `onSubmit` when validation succeeds.
 `TFormData`
 
 Library-managed. Do not specify explicitly.
+
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
+## Parameters
+
+### meta?
+
+`TSubmitMeta`
+
+Metadata for this attempt. Omission or `undefined` uses
+the current form option's default.
 
 ## Returns
 

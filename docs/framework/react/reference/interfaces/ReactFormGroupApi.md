@@ -3,21 +3,13 @@ id: ReactFormGroupApi
 title: ReactFormGroupApi
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:301](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L301)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:317](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L317)
 
 ## Extends
 
-- `FormGroupApi`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupError`, `TFormError`\>
+- `FormGroupApi`\<`TGroupValue`, `TGroupError`, `TForm`\>
 
 ## Type Parameters
-
-### TFormData
-
-`TFormData`
-
-### TGroupName
-
-`TGroupName`
 
 ### TGroupValue
 
@@ -27,9 +19,9 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:301](https:/
 
 `TGroupError` *extends* `ScopedErrorTypes`
 
-### TFormError
+### TForm
 
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -40,20 +32,24 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:301](https:/
 ### ArrayField
 
 ```ts
-ArrayField: ReactFormGroupArrayFieldComponent<TFormData, TGroupValue, TGroupError, TFormError, TFieldComponents>;
+ArrayField: ReactFormGroupArrayFieldComponent<TGroupValue, 
+  | ExtractSubfieldError<TGroupError>
+| ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:322](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L322)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:330](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L330)
 
 ***
 
 ### Field
 
 ```ts
-Field: ReactFormGroupFieldComponent<TFormData, TGroupValue, TGroupError, TFormError, TFieldComponents>;
+Field: ReactFormGroupFieldComponent<TGroupValue, 
+  | ExtractSubfieldError<TGroupError>
+| ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:315](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L315)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:323](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L323)
 
 ***
 
@@ -63,4 +59,4 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:315](https:/
 Subscribe: ReactFormGroupSubscribeComponent<TGroupValue, TGroupError>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:329](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L329)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:337](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L337)

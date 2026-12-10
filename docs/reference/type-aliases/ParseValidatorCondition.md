@@ -7,7 +7,7 @@ title: ParseValidatorCondition
 type ParseValidatorCondition<TCondition> = TCondition extends (...args) => boolean ? boolean : TCondition;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:274](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L274)
+Defined in: [pipeline/validation/formValidators.public.ts:303](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L303)
 
 Treats callback conditions as variable booleans when inferring validator
 events and submission outputs.

@@ -3,7 +3,7 @@ id: FieldGroupApi
 title: FieldGroupApi
 ---
 
-Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:132](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L132)
+Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:154](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L154)
 
 ## Extends
 
@@ -27,7 +27,7 @@ Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:132](https
 ArrayField: FieldGroupArrayFieldComponent<TFieldData, TFieldComponents>;
 ```
 
-Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:142](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L142)
+Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:164](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L164)
 
 ***
 
@@ -37,7 +37,7 @@ Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:142](https
 atom: ReadonlyAtom<TFieldData>;
 ```
 
-Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:140](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L140)
+Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:162](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L162)
 
 ***
 
@@ -47,7 +47,7 @@ Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:140](https
 Field: FieldGroupFieldComponent<TFieldData, TFieldComponents>;
 ```
 
-Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:141](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L141)
+Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:163](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L163)
 
 ***
 
@@ -57,4 +57,4 @@ Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:141](https
 Subscribe: FieldGroupSubscribeComponent;
 ```
 
-Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:143](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L143)
+Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:165](https://github.com/TanStack/form/blob/main/packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts#L165)

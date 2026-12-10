@@ -4,28 +4,24 @@ title: SvelteFormGroupArrayFieldComponent
 ---
 
 ```ts
-type SvelteFormGroupArrayFieldComponent<TFormData, TGroupValue, TGroupError, TFormError, TFieldComponents> = <TFieldName, TFieldValidators>(options) => SvelteComponent & Component<any> & WithoutFunction<Component>;
+type SvelteFormGroupArrayFieldComponent<TGroupValue, TInheritedFieldError, TForm, TFieldComponents> = <TFieldName, TFieldValidators>(options) => SvelteComponent & Component<any> & WithoutFunction<Component>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:230](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L230)
+Defined in: [packages/svelte-form/src/Components.public.ts:243](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L243)
 
 ## Type Parameters
-
-### TFormData
-
-`TFormData`
 
 ### TGroupValue
 
 `TGroupValue`
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* `ScopedErrorTypes`
+`TInheritedFieldError`
 
-### TFormError
+### TForm
 
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 

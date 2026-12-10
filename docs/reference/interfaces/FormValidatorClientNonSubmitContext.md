@@ -1,16 +1,13 @@
 ---
-id: FormValidatorClientContext
-title: FormValidatorClientContext
+id: FormValidatorClientNonSubmitContext
+title: FormValidatorClientNonSubmitContext
 ---
 
-Defined in: [pipeline/validation/formValidators.public.ts:168](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L168)
-
-Form values, result helpers, and form access passed to a validator for change,
-blur, or submission events.
+Defined in: [pipeline/validation/formValidators.public.ts:191](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L191)
 
 ## Extends
 
-- `BaseFormValidatorContext`\<`TFormData`\>
+- `BaseFormValidatorClientContext`\<`TFormData`, `TSubmitMeta`\>
 
 ## Type Parameters
 
@@ -18,13 +15,13 @@ blur, or submission events.
 
 `TFormData`
 
-Library-managed. Do not specify explicitly.
-
 ### TEvents
 
 `TEvents` *extends* [`ClientSideEvents`](../type-aliases/ClientSideEvents.md)
 
-Library-managed. Do not specify explicitly.
+### TSubmitMeta
+
+`TSubmitMeta`
 
 ## Properties
 
@@ -79,7 +76,7 @@ formOptions({
 #### Inherited from
 
 ```ts
-BaseFormValidatorContext.createErrorMap
+BaseFormValidatorClientContext.createErrorMap
 ```
 
 ***
@@ -122,7 +119,7 @@ formOptions({
 #### Inherited from
 
 ```ts
-BaseFormValidatorContext.createOutput
+BaseFormValidatorClientContext.createOutput
 ```
 
 ***
@@ -133,25 +130,35 @@ BaseFormValidatorContext.createOutput
 event: TEvents;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:181](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L181)
-
-The event that caused this validation run.
-
-- `'change'`: A form value changed.
-- `'blur'`: A field was blurred.
-- `'submit'`: A form submission was attempted.
+Defined in: [pipeline/validation/formValidators.public.ts:196](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L196)
 
 ***
 
 ### formApi
 
 ```ts
-formApi: FormApi<TFormData, any>;
+formApi: FormApi<TFormData, any, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:183](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L183)
+Defined in: [pipeline/validation/formValidators.public.ts:170](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L170)
 
 The form instance that owns this validator.
+
+#### Inherited from
+
+```ts
+BaseFormValidatorClientContext.formApi
+```
+
+***
+
+### meta?
+
+```ts
+optional meta?: undefined;
+```
+
+Defined in: [pipeline/validation/formValidators.public.ts:197](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L197)
 
 ***
 
@@ -184,7 +191,7 @@ run: ({ value, parseIssues }) => {
 #### Inherited from
 
 ```ts
-BaseFormValidatorContext.parseIssues
+BaseFormValidatorClientContext.parseIssues
 ```
 
 ***
@@ -195,23 +202,35 @@ BaseFormValidatorContext.parseIssues
 signal: AbortSignal;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:188](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L188)
+Defined in: [pipeline/validation/formValidators.public.ts:175](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L175)
 
 Aborted when this validation run is cancelled. Pass it to asynchronous work
 such as `fetch` to cancel that work too.
+
+#### Inherited from
+
+```ts
+BaseFormValidatorClientContext.signal
+```
 
 ***
 
 ### triggerFieldApi?
 
 ```ts
-optional triggerFieldApi?: UnknownFieldApi<TFormData>;
+optional triggerFieldApi?: UnknownFieldApi<TFormData, any, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:193](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L193)
+Defined in: [pipeline/validation/formValidators.public.ts:180](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L180)
 
 The field whose change or blur triggered validation. `undefined` when no
 field triggered the run.
+
+#### Inherited from
+
+```ts
+BaseFormValidatorClientContext.triggerFieldApi
+```
 
 ***
 
@@ -221,6 +240,12 @@ field triggered the run.
 value: TFormData;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:173](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L173)
+Defined in: [pipeline/validation/formValidators.public.ts:168](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L168)
 
 The complete form values being validated in this run.
+
+#### Inherited from
+
+```ts
+BaseFormValidatorClientContext.value
+```

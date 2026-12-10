@@ -7,7 +7,7 @@ title: createValidator
 function createValidator<TOptions>(options): <TValidator>(run) => CreatedValidator<TOptions, TValidator>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:194](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L194)
+Defined in: [pipeline/validation/validation.public.ts:214](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L214)
 
 Creates a reusable configuration to apply to validation functions or Standard Schemas.
 
@@ -15,7 +15,7 @@ Creates a reusable configuration to apply to validation functions or Standard Sc
 
 ### TOptions
 
-`TOptions` *extends* [`ValidatorOptions`](../type-aliases/ValidatorOptions.md)\<`any`, `any`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), [`ValidatorScope`](../type-aliases/ValidatorScope.md)\>
+`TOptions` *extends* [`ValidatorOptions`](../type-aliases/ValidatorOptions.md)\<`any`, `any`, [`ConfigurableValidationTrigger`](../type-aliases/ConfigurableValidationTrigger.md), [`ValidatorScope`](../type-aliases/ValidatorScope.md), `any`\>
 
 Library-managed. Do not specify explicitly.
 

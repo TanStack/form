@@ -4,10 +4,10 @@ title: FormGroupOnSubmitInvalidFn
 ---
 
 ```ts
-type FormGroupOnSubmitInvalidFn<TFormData, TGroupName, TGroupValue, TGroupError, TFormError> = (context) => Awaitable<void>;
+type FormGroupOnSubmitInvalidFn<TFormData, TGroupValue, TGroupError, TFormError, TSubmitMeta> = (context) => Awaitable<void>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:188](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L188)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:186](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L186)
 
 Handles validation failures and exceptions during a form group submission.
 
@@ -21,12 +21,6 @@ rejected during either stage. A returned promise is awaited before
 ### TFormData
 
 `TFormData`
-
-Library-managed. Do not specify explicitly.
-
-### TGroupName
-
-`TGroupName`
 
 Library-managed. Do not specify explicitly.
 
@@ -48,11 +42,15 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### context
 
-[`FormGroupSubmitInvalidContext`](../interfaces/FormGroupSubmitInvalidContext.md)\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupError`, `TFormError`\>
+[`FormGroupSubmitInvalidContext`](../interfaces/FormGroupSubmitInvalidContext.md)\<`TFormData`, `TGroupValue`, `TGroupError`, `TFormError`, `TSubmitMeta`\>
 
 ## Returns
 

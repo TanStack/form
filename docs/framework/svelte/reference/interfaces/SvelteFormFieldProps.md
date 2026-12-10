@@ -3,11 +3,11 @@ id: SvelteFormFieldProps
 title: SvelteFormFieldProps
 ---
 
-Defined in: [packages/svelte-form/src/Components.public.ts:101](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L101)
+Defined in: [packages/svelte-form/src/Components.public.ts:106](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L106)
 
 ## Extends
 
-- `FieldApiOptions`\<`TFieldData`, `TFieldName`, `TFieldValue`, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`\>
+- `FieldApiOptions`\<`TFieldData`, `TFieldName`, `TFieldValue`, `TFieldValidators`, `TInheritedFieldError`, `TFormData`, `TFormError`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ## Type Parameters
 
@@ -25,11 +25,11 @@ Defined in: [packages/svelte-form/src/Components.public.ts:101](https://github.c
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `TFieldName`, `TFieldValue`\>
+`TFieldValidators` *extends* `FieldValidators`\<`TFieldData`, `TFieldValue`, `TFormData`, `NoInfer`\<`TSubmitMeta`\>\>
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* `ScopedErrorTypes`
+`TInheritedFieldError`
 
 ### TFormData
 
@@ -43,15 +43,18 @@ Defined in: [packages/svelte-form/src/Components.public.ts:101](https://github.c
 
 `TFieldComponents` *extends* `Record`\<`string`, `Component`\<`any`\>\>
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### children
 
 ```ts
-children: Snippet<[TanStackFieldApi<TFieldName, TFieldValue, FallbackToValidationIssue<
-  | ExtractValidatorSelfError<NoInfer<TFieldValidators>, FieldValidators<any, any, any>>
-  | ExtractSubfieldError<TGroupError>
-| ExtractSubfieldError<TFormError>>, TFormData, TFormError, TFieldComponents>]>;
+children: Snippet<[TanStackFieldApi<TFieldValue, FallbackToValidationIssue<
+  | TInheritedFieldError
+| ExtractValidatorSelfError<NoInfer<TFieldValidators>, FieldValidators<any, any, any, any>>>, FormApi<TFormData, TFormError, TSubmitMeta>, TFieldComponents>]>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:119](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L119)
+Defined in: [packages/svelte-form/src/Components.public.ts:131](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L131)

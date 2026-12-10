@@ -3,7 +3,7 @@ id: AppFormHookResult
 title: AppFormHookResult
 ---
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:84](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L84)
+Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:90](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L90)
 
 ## Type Parameters
 
@@ -19,7 +19,7 @@ Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:84](
 appFormOptions: FormOptionsApi<TComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:87](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L87)
+Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:93](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L93)
 
 ***
 
@@ -29,7 +29,7 @@ Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:87](
 defineAppFieldGroup: DefineFieldGroupFn<TComponents["fieldComponents"]>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:88](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L88)
+Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:94](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L94)
 
 ***
 
@@ -39,18 +39,18 @@ Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:88](
 useAppForm: UseAppFormHook<TComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:89](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L89)
+Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:95](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L95)
 
 ***
 
 ### useFormContext
 
 ```ts
-useFormContext: () => SvelteAppFormApi<any, any, TComponents>;
+useFormContext: () => SvelteAppFormApi<FormApi<any, any, any>, TComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:90](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L90)
+Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:96](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L96)
 
 #### Returns
 
-[`SvelteAppFormApi`](../type-aliases/SvelteAppFormApi.md)\<`any`, `any`, `TComponents`\>
+[`SvelteAppFormApi`](../type-aliases/SvelteAppFormApi.md)\<`FormApi`\<`any`, `any`, `any`\>, `TComponents`\>

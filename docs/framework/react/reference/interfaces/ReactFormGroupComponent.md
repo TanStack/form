@@ -3,17 +3,13 @@ id: ReactFormGroupComponent
 title: ReactFormGroupComponent
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:363](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L363)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:374](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L374)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -23,7 +19,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:363](https:/
 ReactFormGroupComponent<TGroupName, TGroupValue, TGroupValidators, TSubmitReturn>(props): ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:368](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L368)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:378](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L378)
 
 ## Type Parameters
 
@@ -33,11 +29,11 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:368](https:/
 
 ### TGroupValue
 
-`TGroupValue`
+`TGroupValue` *extends* `unknown`
 
 ### TGroupValidators
 
-`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`\>
+`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`, `NoInfer`\<`SubmitMetaOf`\<`TForm`\>\>\>
 
 ### TSubmitReturn
 
@@ -47,7 +43,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:368](https:/
 
 ### props
 
-[`ReactFormGroupProps`](ReactFormGroupProps.md)\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TFieldComponents`, `TSubmitReturn`\>
+[`ReactFormGroupProps`](ReactFormGroupProps.md)\<`FormDataOf`\<`TForm`\>, `TGroupName`, `TGroupValue`, `TGroupValidators`, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `TSubmitReturn`, `SubmitMetaOf`\<`TForm`\>\>
 
 ## Returns
 

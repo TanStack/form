@@ -4,10 +4,10 @@ title: SolidFormField
 ---
 
 ```ts
-type SolidFormField<TValue> = Accessor<FieldApi<string, TValue, any, any, any>>;
+type SolidFormField<TValue> = Accessor<FieldApi<TValue, any, FormApi<any, any, any>>>;
 ```
 
-Defined in: [packages/solid-form/src/types.public.ts:86](https://github.com/TanStack/form/blob/main/packages/solid-form/src/types.public.ts#L86)
+Defined in: [packages/solid-form/src/types.public.ts:90](https://github.com/TanStack/form/blob/main/packages/solid-form/src/types.public.ts#L90)
 
 A type helper for field accessors passed to reusable Solid components.
 

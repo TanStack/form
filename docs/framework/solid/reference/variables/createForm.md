@@ -7,7 +7,7 @@ title: createForm
 const createForm: CreateFormHook;
 ```
 
-Defined in: [packages/solid-form/src/createForm.public.ts:67](https://github.com/TanStack/form/blob/main/packages/solid-form/src/createForm.public.ts#L67)
+Defined in: [packages/solid-form/src/createForm.public.ts:73](https://github.com/TanStack/form/blob/main/packages/solid-form/src/createForm.public.ts#L73)
 
 Creates a Solid form whose instance and lifecycle are owned by the current
 reactive owner.

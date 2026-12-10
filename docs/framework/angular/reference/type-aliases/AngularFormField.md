@@ -4,10 +4,10 @@ title: AngularFormField
 ---
 
 ```ts
-type AngularFormField<TValue> = FieldApi<string, TValue, any, any, any>;
+type AngularFormField<TValue> = FieldApi<TValue, any, FormApi<any, any, any>>;
 ```
 
-Defined in: [types.public.ts:80](https://github.com/TanStack/form/blob/main/packages/angular-form/src/types.public.ts#L80)
+Defined in: [types.public.ts:85](https://github.com/TanStack/form/blob/main/packages/angular-form/src/types.public.ts#L85)
 
 A type helper for fields passed to reusable Angular components.
 

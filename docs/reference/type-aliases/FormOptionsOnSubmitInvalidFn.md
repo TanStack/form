@@ -4,10 +4,10 @@ title: FormOptionsOnSubmitInvalidFn
 ---
 
 ```ts
-type FormOptionsOnSubmitInvalidFn<TFormData, TFormError> = (context) => Awaitable<void>;
+type FormOptionsOnSubmitInvalidFn<TFormData, TFormError, TSubmitMeta> = (context) => Awaitable<void>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:402](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L402)
+Defined in: [FormApi/formSubmit.public.ts:411](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L411)
 
 Handles validation failures and exceptions during a form submission.
 
@@ -33,11 +33,15 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### context
 
-[`FormSubmitInvalidContext`](../interfaces/FormSubmitInvalidContext.md)\<`TFormData`, `TFormError`\>
+[`FormSubmitInvalidContext`](../interfaces/FormSubmitInvalidContext.md)\<`TFormData`, `TFormError`, `TSubmitMeta`\>
 
 ## Returns
 

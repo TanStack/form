@@ -4,7 +4,7 @@ title: injectSelector
 ---
 
 ```ts
-function injectSelector<TFormData, TFormError, TSelected>(
+function injectSelector<TFormData, TFormError, TSelected, TSubmitMeta>(
    form, 
    selector?, 
 options?): Signal<TSelected>;
@@ -28,11 +28,15 @@ Selects form state as an Angular signal.
 
 `TSelected` = `NoInfer`\<`FormState`\<`TFormData`, `TFormError`\>\>
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### form
 
-`FormApi`\<`TFormData`, `TFormError`\>
+`FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>
 
 ### selector?
 

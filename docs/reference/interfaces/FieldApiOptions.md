@@ -3,7 +3,7 @@ id: FieldApiOptions
 title: FieldApiOptions
 ---
 
-Defined in: [FieldApi/FieldApi.public.ts:213](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L213)
+Defined in: [FieldApi/FieldApi.public.ts:212](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L212)
 
 ## Type Parameters
 
@@ -21,11 +21,11 @@ Defined in: [FieldApi/FieldApi.public.ts:213](https://github.com/TanStack/form/b
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* [`FieldValidators`](../type-aliases/FieldValidators.md)\<`TFieldData`, `TFieldName`, `TFieldValue`\>
+`TFieldValidators` *extends* [`FieldValidators`](../type-aliases/FieldValidators.md)\<`TFieldData`, `TFieldValue`, `TFormData`, `NoInfer`\<`TSubmitMeta`\>\>
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* [`ScopedErrorTypes`](ScopedErrorTypes.md)
+`TInheritedFieldError`
 
 ### TFormData
 
@@ -35,6 +35,10 @@ Defined in: [FieldApi/FieldApi.public.ts:213](https://github.com/TanStack/form/b
 
 `TFormError` *extends* [`ScopedErrorTypes`](ScopedErrorTypes.md)
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### errorBoundary?
@@ -43,7 +47,7 @@ Defined in: [FieldApi/FieldApi.public.ts:213](https://github.com/TanStack/form/b
 optional errorBoundary?: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:231](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L231)
+Defined in: [FieldApi/FieldApi.public.ts:232](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L232)
 
 Route descendant field errors from form and form group validators to this field.
 
@@ -55,20 +59,19 @@ Route descendant field errors from form and form group validators to this field.
 optional errorVisibility?: ErrorVisibilityFn<TFormData>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:227](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L227)
+Defined in: [FieldApi/FieldApi.public.ts:228](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L228)
 
 ***
 
 ### listeners?
 
 ```ts
-optional listeners?: FieldListeners<TFieldData, TFieldName, TFieldValue, NoInfer<FallbackToValidationIssue<
-  | ExtractValidatorSelfError<TFieldValidators, FieldValidators<any, any, any>>
-  | ExtractSubfieldError<TGroupError>
-| ExtractSubfieldError<TFormError>>>, TFormData, TFormError>;
+optional listeners?: FieldListeners<TFieldData, TFieldValue, NoInfer<FallbackToValidationIssue<
+  | TInheritedFieldError
+| ExtractValidatorSelfError<TFieldValidators, FieldValidators<any, any, any, any>>>>, TFormData, TFormError, NoInfer<TSubmitMeta>>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:233](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L233)
+Defined in: [FieldApi/FieldApi.public.ts:234](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L234)
 
 ***
 
@@ -78,7 +81,7 @@ Defined in: [FieldApi/FieldApi.public.ts:233](https://github.com/TanStack/form/b
 name: TFieldName;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:226](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L226)
+Defined in: [FieldApi/FieldApi.public.ts:227](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L227)
 
 ***
 
@@ -88,4 +91,4 @@ Defined in: [FieldApi/FieldApi.public.ts:226](https://github.com/TanStack/form/b
 optional validators?: TFieldValidators;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:232](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L232)
+Defined in: [FieldApi/FieldApi.public.ts:233](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L233)

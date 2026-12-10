@@ -3,25 +3,21 @@ id: ReactFormGroupFieldComponent
 title: ReactFormGroupFieldComponent
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:245](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L245)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:259](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L259)
 
 ## Type Parameters
-
-### TFormData
-
-`TFormData`
 
 ### TGroupValue
 
 `TGroupValue`
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* `ScopedErrorTypes`
+`TInheritedFieldError`
 
-### TFormError
+### TForm
 
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -31,7 +27,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:245](https:/
 ReactFormGroupFieldComponent<TFieldName, TFieldValidators>(props): ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:252](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L252)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:265](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L265)
 
 ## Type Parameters
 
@@ -41,13 +37,13 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:252](https:/
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>\>
+`TFieldValidators` *extends* `FieldValidators`\<`TGroupValue`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `FormDataOf`\<`TForm`\>, `NoInfer`\<`SubmitMetaOf`\<`TForm`\>\>\>
 
 ## Parameters
 
 ### props
 
-[`ReactFormFieldProps`](ReactFormFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TGroupError`, `TFormData`, `TFormError`, `TFieldComponents`\>
+[`ReactFormFieldProps`](ReactFormFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TInheritedFieldError`, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\>
 
 ## Returns
 

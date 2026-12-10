@@ -3,7 +3,7 @@ id: AppFormHookResult
 title: AppFormHookResult
 ---
 
-Defined in: [packages/preact-form/src/AppForm/createFormHookTypes.public.ts:91](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/createFormHookTypes.public.ts#L91)
+Defined in: [packages/preact-form/src/AppForm/createFormHookTypes.public.ts:97](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/createFormHookTypes.public.ts#L97)
 
 App Form hooks and helpers bound to the components registered with
 `createFormHook`.
@@ -24,7 +24,7 @@ Library-managed. Do not specify explicitly.
 appFormOptions: FormOptionsApi<TComponents>;
 ```
 
-Defined in: [packages/preact-form/src/AppForm/createFormHookTypes.public.ts:118](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/createFormHookTypes.public.ts#L118)
+Defined in: [packages/preact-form/src/AppForm/createFormHookTypes.public.ts:124](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/createFormHookTypes.public.ts#L124)
 
 Defines reusable form options that retain the components registered with
 `createFormHook`.
@@ -58,7 +58,7 @@ function NameField({ form }: { form: ProfileForm }) {
 defineAppFieldGroup: DefineFieldGroupFn<TComponents["fieldComponents"]>;
 ```
 
-Defined in: [packages/preact-form/src/AppForm/createFormHookTypes.public.ts:150](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/createFormHookTypes.public.ts#L150)
+Defined in: [packages/preact-form/src/AppForm/createFormHookTypes.public.ts:156](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/createFormHookTypes.public.ts#L156)
 
 Defines a reusable field group whose fields expose the field components
 registered with `createFormHook`.
@@ -99,7 +99,7 @@ function ContactFields({
 useAppForm: UseAppFormHook<TComponents>;
 ```
 
-Defined in: [packages/preact-form/src/AppForm/createFormHookTypes.public.ts:175](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/createFormHookTypes.public.ts#L175)
+Defined in: [packages/preact-form/src/AppForm/createFormHookTypes.public.ts:181](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/createFormHookTypes.public.ts#L181)
 
 Creates a Preact form API extended with the field and form components
 registered with `createFormHook`.
@@ -130,10 +130,10 @@ function ProfileForm() {
 ### useFormContext
 
 ```ts
-useFormContext: () => PreactAppFormApi<any, any, TComponents>;
+useFormContext: () => PreactAppFormApi<FormApi<any, any, any>, TComponents>;
 ```
 
-Defined in: [packages/preact-form/src/AppForm/createFormHookTypes.public.ts:199](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/createFormHookTypes.public.ts#L199)
+Defined in: [packages/preact-form/src/AppForm/createFormHookTypes.public.ts:205](https://github.com/TanStack/form/blob/main/packages/preact-form/src/AppForm/createFormHookTypes.public.ts#L205)
 
 Reads the current App Form API from the nearest `form.AppForm` provider.
 
@@ -142,7 +142,7 @@ throws when called outside a `form.AppForm` subtree.
 
 #### Returns
 
-[`PreactAppFormApi`](../type-aliases/PreactAppFormApi.md)\<`any`, `any`, `TComponents`\>
+[`PreactAppFormApi`](../type-aliases/PreactAppFormApi.md)\<`FormApi`\<`any`, `any`, `any`\>, `TComponents`\>
 
 #### Example
 

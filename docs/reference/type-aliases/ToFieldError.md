@@ -4,13 +4,12 @@ title: ToFieldError
 ---
 
 ```ts
-type ToFieldError<TFieldValidators, TGroupError, TFormError> = FallbackToValidationIssue<
-  | ExtractValidatorSelfError<TFieldValidators, FieldValidators<any, any, any>>
-  | ExtractSubfieldError<TGroupError>
-| ExtractSubfieldError<TFormError>>;
+type ToFieldError<TFieldValidators, TInheritedFieldError> = FallbackToValidationIssue<
+  | ExtractValidatorSelfError<TFieldValidators, FieldValidators<any, any, any, any>>
+| TInheritedFieldError>;
 ```
 
-Defined in: [validation/state.public.ts:279](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L279)
+Defined in: [validation/state.public.ts:278](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L278)
 
 Combines a field's own issue types with errors routed from its group and form.
 
@@ -20,18 +19,12 @@ Falls back to `ValidationIssue` when no specific error type is inferred.
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* [`FieldValidators`](FieldValidators.md)\<`any`, `any`, `any`\>
+`TFieldValidators` *extends* [`FieldValidators`](FieldValidators.md)\<`any`, `any`, `any`, `any`\>
 
 Library-managed. Do not specify explicitly.
 
-### TGroupError
+### TInheritedFieldError
 
-`TGroupError` *extends* [`ScopedErrorTypes`](../interfaces/ScopedErrorTypes.md)
-
-Library-managed. Do not specify explicitly.
-
-### TFormError
-
-`TFormError` *extends* [`ScopedErrorTypes`](../interfaces/ScopedErrorTypes.md)
+`TInheritedFieldError`
 
 Library-managed. Do not specify explicitly.

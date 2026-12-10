@@ -4,10 +4,10 @@ title: FormValidatorFn
 ---
 
 ```ts
-type FormValidatorFn<TFormData, TEvents> = (context) => Awaitable<FormValidationResult<TFormData>>;
+type FormValidatorFn<TFormData, TEvents, TSubmitMeta> = (context) => Awaitable<FormValidationResult<TFormData>>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:218](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L218)
+Defined in: [pipeline/validation/formValidators.public.ts:238](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L238)
 
 Validates the complete form values with a context selected from its configured events.
 
@@ -25,11 +25,15 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Parameters
 
 ### context
 
-`GetValidatorContext`\<`TFormData`, `TEvents`\>
+`GetValidatorContext`\<`TFormData`, `TEvents`, `TSubmitMeta`\>
 
 ## Returns
 

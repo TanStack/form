@@ -3,11 +3,11 @@ id: VueFormGroupProps
 title: VueFormGroupProps
 ---
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:365](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L365)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:387](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L387)
 
 ## Extends
 
-- `Omit`\<`FormGroupOptions`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`\>, `"form"`\>
+- `Omit`\<`FormGroupOptions`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupValidators`, `TFormError`, `TSubmitReturn`, `TSubmitMeta`\>, `"form"`\>
 
 ## Type Parameters
 
@@ -25,7 +25,7 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:365](https://git
 
 ### TGroupValidators
 
-`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`\>
+`TGroupValidators` *extends* `FormGroupValidators`\<`TGroupValue`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ### TFormError
 
@@ -39,6 +39,10 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:365](https://git
 
 `TSubmitReturn` = `void`
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### \[fieldComponentsType\]?
@@ -47,4 +51,4 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:365](https://git
 readonly optional [fieldComponentsType]?: TFieldComponents;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:384](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L384)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:411](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L411)

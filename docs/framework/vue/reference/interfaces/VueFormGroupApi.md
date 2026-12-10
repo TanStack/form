@@ -3,21 +3,13 @@ id: VueFormGroupApi
 title: VueFormGroupApi
 ---
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:334](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L334)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:364](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L364)
 
 ## Extends
 
-- `FormGroupApi`\<`TFormData`, `TGroupName`, `TGroupValue`, `TGroupError`, `TFormError`\>
+- `FormGroupApi`\<`TGroupValue`, `TGroupError`, `TForm`\>
 
 ## Type Parameters
-
-### TFormData
-
-`TFormData`
-
-### TGroupName
-
-`TGroupName`
 
 ### TGroupValue
 
@@ -27,9 +19,9 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:334](https://git
 
 `TGroupError` *extends* `ScopedErrorTypes`
 
-### TFormError
+### TForm
 
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -40,20 +32,24 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:334](https://git
 ### ArrayField
 
 ```ts
-ArrayField: VueFormGroupArrayFieldComponent<TFormData, TGroupValue, TGroupError, TFormError, TFieldComponents>;
+ArrayField: VueFormGroupArrayFieldComponent<TGroupValue, 
+  | ExtractSubfieldError<TGroupError>
+| ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:355](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L355)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:377](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L377)
 
 ***
 
 ### Field
 
 ```ts
-Field: VueFormGroupFieldComponent<TFormData, TGroupValue, TGroupError, TFormError, TFieldComponents>;
+Field: VueFormGroupFieldComponent<TGroupValue, 
+  | ExtractSubfieldError<TGroupError>
+| ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:348](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L348)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:370](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L370)
 
 ***
 
@@ -63,4 +59,4 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:348](https://git
 Subscribe: VueFormGroupSubscribeComponent<TGroupValue, TGroupError>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:362](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L362)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:384](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L384)

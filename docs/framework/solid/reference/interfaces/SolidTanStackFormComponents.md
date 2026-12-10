@@ -3,17 +3,13 @@ id: SolidTanStackFormComponents
 title: SolidTanStackFormComponents
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:378](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L378)
+Defined in: [packages/solid-form/src/Components.public.ts:382](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L382)
 
 ## Type Parameters
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormErrorTypes
-
-`TFormErrorTypes` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 
@@ -24,37 +20,37 @@ Defined in: [packages/solid-form/src/Components.public.ts:378](https://github.co
 ### ArrayField
 
 ```ts
-ArrayField: SolidFormArrayFieldComponent<TFormData, TFormErrorTypes, TFieldComponents>;
+ArrayField: SolidFormArrayFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:387](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L387)
+Defined in: [packages/solid-form/src/Components.public.ts:390](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L390)
 
 ***
 
 ### Field
 
 ```ts
-Field: SolidFormFieldComponent<TFormData, TFormErrorTypes, TFieldComponents>;
+Field: SolidFormFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:386](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L386)
+Defined in: [packages/solid-form/src/Components.public.ts:389](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L389)
 
 ***
 
 ### FormGroup
 
 ```ts
-FormGroup: SolidFormGroupComponent<TFormData, TFormErrorTypes, TFieldComponents>;
+FormGroup: SolidFormGroupComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:393](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L393)
+Defined in: [packages/solid-form/src/Components.public.ts:395](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L395)
 
 ***
 
 ### Subscribe
 
 ```ts
-Subscribe: SolidFormSubscribeComponent<TFormData, TFormErrorTypes>;
+Subscribe: SolidFormSubscribeComponent<FormDataOf<TForm>, FormErrorTypesOf<TForm>>;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:392](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L392)
+Defined in: [packages/solid-form/src/Components.public.ts:391](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L391)

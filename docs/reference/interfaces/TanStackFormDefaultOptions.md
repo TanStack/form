@@ -3,7 +3,7 @@ id: TanStackFormDefaultOptions
 title: TanStackFormDefaultOptions
 ---
 
-Defined in: [defaultOptions.public.ts:175](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L175)
+Defined in: [defaultOptions.public.ts:178](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L178)
 
 Collects reusable behavior for a form, its rendered fields, and its form groups.
 
@@ -42,10 +42,10 @@ defaultOptions: {
 ### fields?
 
 ```ts
-optional fields?: ComposeOptions<Pick<FieldApiOptions<unknown, string, unknown, FieldValidators<unknown, string, unknown>, never, unknown, ScopedErrorTypes<ValidationIssue, ValidationIssue>>, "listeners" | "errorVisibility">, "listeners">;
+optional fields?: ComposeOptions<Pick<FieldApiOptions<unknown, string, unknown, FieldValidators<unknown, unknown, unknown, unknown>, never, unknown, ScopedErrorTypes<ValidationIssue, ValidationIssue>, unknown>, "listeners" | "errorVisibility">, "listeners">;
 ```
 
-Defined in: [defaultOptions.public.ts:196](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L196)
+Defined in: [defaultOptions.public.ts:199](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L199)
 
 Define reusable field options.
 
@@ -61,10 +61,10 @@ Put behavior that needs specific value types in the local field options.
 ### formGroups?
 
 ```ts
-optional formGroups?: ComposeOptions<Pick<FormGroupOptions<unknown, string, unknown, FormGroupValidators<unknown>, ScopedErrorTypes<ValidationIssue, ValidationIssue>, void>, "onSubmitInvalid">, "onSubmitInvalid">;
+optional formGroups?: ComposeOptions<Pick<FormGroupOptions<unknown, string, unknown, FormGroupValidators<unknown, unknown>, ScopedErrorTypes<ValidationIssue, ValidationIssue>, void, unknown>, "onSubmitInvalid">, "onSubmitInvalid">;
 ```
 
-Defined in: [defaultOptions.public.ts:207](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L207)
+Defined in: [defaultOptions.public.ts:210](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L210)
 
 Define reusable form group options.
 
@@ -80,10 +80,10 @@ Put behavior that needs specific value types in the local form-group options.
 ### forms?
 
 ```ts
-optional forms?: ComposeOptions<Pick<FormOptions<unknown, [], unknown, void, unknown>, "listeners" | "onSubmitInvalid" | "errorVisibility">, "listeners" | "onSubmitInvalid">;
+optional forms?: ComposeOptions<Pick<FormOptions<unknown, [], unknown, void, unknown, unknown>, "listeners" | "onSubmitInvalid" | "errorVisibility">, "listeners" | "onSubmitInvalid">;
 ```
 
-Defined in: [defaultOptions.public.ts:185](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L185)
+Defined in: [defaultOptions.public.ts:188](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L188)
 
 Define reusable form options.
 - Supports `errorVisibility`, `listeners`, and `onSubmitInvalid`.

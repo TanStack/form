@@ -3,11 +3,11 @@ id: SolidFormArrayFieldProps
 title: SolidFormArrayFieldProps
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:123](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L123)
+Defined in: [packages/solid-form/src/Components.public.ts:131](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L131)
 
 ## Extends
 
-- [`SolidFormFieldProps`](SolidFormFieldProps.md)\<`TFormData`, `TFieldName`, `TFieldValue`, `TFieldValidators`, `never`, `TFormData`, `TFormError`, `Record`\<`never`, `never`\>\>
+- [`SolidFormFieldProps`](SolidFormFieldProps.md)\<`TFormData`, `TFieldName`, `TFieldValue`, `TFieldValidators`, `ExtractSubfieldError`\<`TFormError`\>, `TFormData`, `TFormError`, `Record`\<`never`, `never`\>, `TSubmitMeta`\>
 
 ## Type Parameters
 
@@ -25,11 +25,15 @@ Defined in: [packages/solid-form/src/Components.public.ts:123](https://github.co
 
 ### TFieldValidators
 
-`TFieldValidators` *extends* `FieldValidators`\<`TFormData`, `TFieldName`, `TFieldValue`\>
+`TFieldValidators` *extends* `FieldValidators`\<`TFormData`, `TFieldValue`, `TFormData`, `NoInfer`\<`TSubmitMeta`\>\>
 
 ### TFormError
 
 `TFormError` *extends* `ScopedErrorTypes`
+
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
 
 ## Properties
 
@@ -39,15 +43,15 @@ Defined in: [packages/solid-form/src/Components.public.ts:123](https://github.co
 children: (fieldApi) => Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:111](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L111)
+Defined in: [packages/solid-form/src/Components.public.ts:121](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L121)
 
 #### Parameters
 
 ##### fieldApi
 
-[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldName`, `TFieldValue`, `FallbackToValidationIssue`\<
-  \| `ExtractValidatorSelfError`\<`NoInfer`\<`TFieldValidators`\>, `FieldValidators`\<`any`, `any`, `any`\>\>
-  \| `ExtractSubfieldError`\<`TFormError`\>\>, `TFormData`, `TFormError`, `Record`\<`never`, `never`\>\>
+[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldValue`, `FallbackToValidationIssue`\<
+  \| `ExtractSubfieldError`\<`TFormError`\>
+  \| `ExtractValidatorSelfError`\<`NoInfer`\<`TFieldValidators`\>, `FieldValidators`\<`any`, `any`, `any`, `any`\>\>\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>, `Record`\<`never`, `never`\>\>
 
 #### Returns
 

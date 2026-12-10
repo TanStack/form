@@ -3,7 +3,7 @@ id: FormComponentRegistration
 title: FormComponentRegistration
 ---
 
-Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:178](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L178)
+Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:177](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L177)
 
 A component prepared by `formComponent.create()` to receive a form API through a
 selected prop.
@@ -69,7 +69,7 @@ Library-managed. Do not specify explicitly.
 FormComponentRegistration(props): ReactNode | Promise<ReactNode>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:178](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L178)
+Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:177](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L177)
 
 A component prepared by `formComponent.create()` to receive a form API through a
 selected prop.

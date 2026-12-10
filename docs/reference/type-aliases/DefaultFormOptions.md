@@ -4,7 +4,7 @@ title: DefaultFormOptions
 ---
 
 ```ts
-type DefaultFormOptions = ComposeOptions<Pick<FormOptions<unknown, [], unknown, void, unknown>, "errorVisibility" | "listeners" | "onSubmitInvalid">, "listeners" | "onSubmitInvalid">;
+type DefaultFormOptions = ComposeOptions<Pick<FormOptions<unknown, [], unknown, void, unknown, unknown>, "errorVisibility" | "listeners" | "onSubmitInvalid">, "listeners" | "onSubmitInvalid">;
 ```
 
 Defined in: [defaultOptions.public.ts:85](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L85)

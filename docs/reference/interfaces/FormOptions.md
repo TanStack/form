@@ -3,7 +3,7 @@ id: FormOptions
 title: FormOptions
 ---
 
-Defined in: [FormApi/formOptions.public.ts:71](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L71)
+Defined in: [FormApi/formOptions.public.ts:77](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L77)
 
 Configures a form's initial values, validation, listeners, and submission.
 
@@ -41,6 +41,10 @@ Library-managed. Do not specify explicitly.
 
 Library-managed. Do not specify explicitly.
 
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
+
 ## Properties
 
 ### \[formOptionsTypePayloadSymbol\]?
@@ -49,7 +53,7 @@ Library-managed. Do not specify explicitly.
 readonly optional [formOptionsTypePayloadSymbol]?: TPayload;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:83](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L83)
+Defined in: [FormApi/formOptions.public.ts:90](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L90)
 
 INTERNAL USE ONLY
 
@@ -63,7 +67,7 @@ A custom type payload that adapters need for things like form composition. Not a
 defaultValues: TFormData;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:110](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L110)
+Defined in: [FormApi/formOptions.public.ts:117](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L117)
 
 The values your form starts with.
 
@@ -99,7 +103,7 @@ formOptions({
 optional errorVisibility?: ErrorVisibilityFn<NoInfer<TFormData>>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:135](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L135)
+Defined in: [FormApi/formOptions.public.ts:144](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L144)
 
 Controls when fields expose validation errors. Return `true` to show errors
 or `false` to hide them. This only affects their visibility and does not
@@ -126,7 +130,7 @@ formOptions({
 optional formId?: string;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:117](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L117)
+Defined in: [FormApi/formOptions.public.ts:126](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L126)
 
 Identifies this form through `formApi.formId`.
 
@@ -138,10 +142,10 @@ preserved across option updates. Supplying a new `formId` replaces it.
 ### listeners?
 
 ```ts
-optional listeners?: FormListeners<NoInfer<TFormData>, NoInfer<GetFormErrorTypes<TValidators, unknown>>>;
+optional listeners?: FormListeners<NoInfer<TFormData>, NoInfer<GetFormErrorTypes<TValidators, unknown>>, NoInfer<TSubmitMeta>>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:194](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L194)
+Defined in: [FormApi/formOptions.public.ts:204](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L204)
 
 Callbacks for change, blur, submit, mount, and reset events.
 
@@ -170,10 +174,10 @@ formOptions({
 ### onSubmit?
 
 ```ts
-optional onSubmit?: FormOptionsOnSubmitFn<TFormData, TryGetValidatorOutputs<TValidators>, TSubmitReturn>;
+optional onSubmit?: FormOptionsOnSubmitFn<TFormData, TryGetValidatorOutputs<TValidators>, TSubmitReturn, NoInfer<TSubmitMeta>>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:233](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L233)
+Defined in: [FormApi/formOptions.public.ts:244](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L244)
 
 Handles submission after field and form submission validation succeeds.
 A returned promise is awaited before submission finishes.
@@ -204,10 +208,10 @@ formOptions({
 ### onSubmitInvalid?
 
 ```ts
-optional onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<NoInfer<TFormData>, NoInfer<GetFormErrorTypes<TValidators, FormOptionsSubmitReturn<TSubmitReturn>>>>;
+optional onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<NoInfer<TFormData>, NoInfer<GetFormErrorTypes<TValidators, FormOptionsSubmitReturn<TSubmitReturn>>>, NoInfer<TSubmitMeta>>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:256](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L256)
+Defined in: [FormApi/formOptions.public.ts:268](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L268)
 
 Handles a failed submission, including submission validation failures,
 errors returned from `onSubmit`, and exceptions during validation or
@@ -229,6 +233,18 @@ formOptions({
 
 ***
 
+### onSubmitMeta?
+
+```ts
+optional onSubmitMeta?: TSubmitMeta;
+```
+
+Defined in: [FormApi/formOptions.public.ts:119](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L119)
+
+Default metadata used when a submission does not supply an override.
+
+***
+
 ### serverState?
 
 ```ts
@@ -237,7 +253,7 @@ optional serverState?:
   | null;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:208](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L208)
+Defined in: [FormApi/formOptions.public.ts:219](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L219)
 
 Used by server-side rendering (SSR) integrations to restore form state
 from the server on the client.
@@ -247,10 +263,10 @@ from the server on the client.
 ### validators?
 
 ```ts
-optional validators?: TValidators & FormOptionsValidators<NoInfer<TFormData>, TValidatorConfig, NoInfer<TValidators>>;
+optional validators?: TValidators & FormOptionsValidators<NoInfer<TFormData>, TValidatorConfig, NoInfer<TValidators>, NoInfer<TSubmitMeta>>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:166](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L166)
+Defined in: [FormApi/formOptions.public.ts:175](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L175)
 
 An ordered array of validators for the complete form values.
 

@@ -7,7 +7,7 @@ title: PreactFormGroupSubscribeProps
 type PreactFormGroupSubscribeProps<TGroupValue, TFormError, TSelected> = PreactSubscribeProps<FormGroupState<TGroupValue, TFormError>, TSelected>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:199](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L199)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:210](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L210)
 
 ## Type Parameters
 

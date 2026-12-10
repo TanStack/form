@@ -4,10 +4,10 @@ title: LitFormField
 ---
 
 ```ts
-type LitFormField<TValue> = FieldApi<string, TValue, any, any, any>;
+type LitFormField<TValue> = FieldApi<TValue, any, FormApi<any, any, any>>;
 ```
 
-Defined in: [types.public.ts:89](https://github.com/TanStack/form/blob/main/packages/lit-form/src/types.public.ts#L89)
+Defined in: [types.public.ts:91](https://github.com/TanStack/form/blob/main/packages/lit-form/src/types.public.ts#L91)
 
 A type helper for fields passed to reusable Lit components.
 

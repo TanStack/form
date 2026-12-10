@@ -4,16 +4,12 @@ title: TanStackFieldApi
 ---
 
 ```ts
-type TanStackFieldApi<TFieldName, TFieldValue, TFieldError, TFormData, TFormError, TFieldComponents> = FieldApi<TFieldName, TFieldValue, TFieldError, TFormData, TFormError> & FieldComponentsMatchingType<TFieldComponents, TFieldValue>;
+type TanStackFieldApi<TFieldValue, TFieldError, TForm, TFieldComponents> = FieldApi<TFieldValue, TFieldError, TForm> & FieldComponentsMatchingType<TFieldComponents, TFieldValue>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:65](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L65)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:72](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L72)
 
 ## Type Parameters
-
-### TFieldName
-
-`TFieldName`
 
 ### TFieldValue
 
@@ -23,13 +19,9 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:65](https://gith
 
 `TFieldError`
 
-### TFormData
+### TForm
 
-`TFormData`
-
-### TFormError
-
-`TFormError` *extends* `ScopedErrorTypes`
+`TForm`
 
 ### TFieldComponents
 

@@ -4,10 +4,10 @@ title: FormListeners
 ---
 
 ```ts
-type FormListeners<TFormData, TFormError> = FormListener<TFormData, TFormError>[];
+type FormListeners<TFormData, TFormError, TSubmitMeta> = FormListener<TFormData, TFormError, TSubmitMeta>[];
 ```
 
-Defined in: [pipeline/listeners/formListeners.public.ts:39](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/formListeners.public.ts#L39)
+Defined in: [pipeline/listeners/formListeners.public.ts:86](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/listeners/formListeners.public.ts#L86)
 
 ## Type Parameters
 
@@ -18,3 +18,7 @@ Defined in: [pipeline/listeners/formListeners.public.ts:39](https://github.com/T
 ### TFormError
 
 `TFormError` *extends* [`ScopedErrorTypes`](../interfaces/ScopedErrorTypes.md)
+
+### TSubmitMeta
+
+`TSubmitMeta` = `undefined`
