@@ -1,6 +1,7 @@
 import { createInternalForm, initializeForm } from './SolidFormApi.lib'
 import type {
   AnyFormOptions,
+  FormApi,
   FormOptions,
   GetFormErrorTypes,
 } from '@tanstack/form-core'
@@ -26,10 +27,12 @@ export type CreateFormHook = <
     >
   >,
 ) => TanStackFormApi<
-  TFormData,
-  GetFormErrorTypes<TValidators, TSubmitReturn>,
-  DefaultSolidFormComponentMap,
-  TSubmitMeta
+  FormApi<
+    TFormData,
+    GetFormErrorTypes<TValidators, TSubmitReturn>,
+    TSubmitMeta
+  >,
+  DefaultSolidFormComponentMap
 >
 
 function createFormHook(options: Accessor<AnyFormOptions>) {

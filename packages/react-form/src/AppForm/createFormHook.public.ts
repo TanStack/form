@@ -14,6 +14,7 @@ import type {
 import type { TanStackFormApi } from '../ReactForm/formApiTypes.public'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
 import type {
+  FormApi,
   FormOptions,
   FormOptionsApi,
   GetFormErrorTypes,
@@ -106,10 +107,12 @@ export type UseAppFormHook<
     TSubmitMeta
   >,
 ) => TanStackFormApi<
-  TFormData,
-  GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents,
-  TSubmitMeta
+  FormApi<
+    TFormData,
+    GetFormErrorTypes<TValidators, TSubmitReturn>,
+    TSubmitMeta
+  >,
+  TComponents
 >
 
 /**

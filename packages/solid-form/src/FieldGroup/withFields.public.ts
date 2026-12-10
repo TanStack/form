@@ -39,7 +39,7 @@ export type FieldGroupForm<
   >,
   TFormData = any,
 > = FormApi<TFormData, any, any> &
-  SolidTanStackFormComponents<TFormData, any, TFieldComponents, any>
+  SolidTanStackFormComponents<FormApi<TFormData, any, any>, TFieldComponents>
 
 export type FieldGroupFieldBindingsOf<TFieldGroup, TFormData> =
   FieldGroupFieldsOf<TFieldGroup> extends FieldGroupFields

@@ -2,15 +2,14 @@ import { attachSvelteFormComponents } from '../createForm.svelte'
 import { withComponentProps } from '../utils.lib.js'
 import AppForm from './AppForm.svelte'
 import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
+import type { FormApi } from '@tanstack/form-core'
 import type { Component } from 'svelte'
 import type { AnySvelteFormComponentMap } from './componentMap.public'
 import type { SvelteAppFormApi } from './SvelteAppFormApi.public'
 
 type AnySvelteAppFormApi = SvelteAppFormApi<
-  any,
-  any,
-  AnySvelteFormComponentMap,
-  any
+  FormApi<any, any, any>,
+  AnySvelteFormComponentMap
 >
 
 export function attachSvelteAppFormComponents(

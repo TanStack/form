@@ -187,59 +187,58 @@ export interface ReactFormArrayFieldProps<
 }
 
 export type ReactFormFieldComponent<
-  in out TFormData,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends ReactComponentTree,
-  TSubmitMeta = undefined,
 > = {
   <
-    TFieldName extends DeepKeys<TFormData>,
+    TFieldName extends DeepKeys<FormDataOf<TForm>>,
     const TFieldValidators extends FieldValidators<
-      TFormData,
-      DeepValue<TFormData, TFieldName>,
-      TFormData,
-      NoInfer<TSubmitMeta>
+      FormDataOf<TForm>,
+      DeepValue<FormDataOf<TForm>, TFieldName>,
+      FormDataOf<TForm>,
+      NoInfer<SubmitMetaOf<TForm>>
     >,
   >(
     props: ReactFormFieldProps<
-      TFormData,
+      FormDataOf<TForm>,
       TFieldName,
-      DeepValue<TFormData, TFieldName>,
+      DeepValue<FormDataOf<TForm>, TFieldName>,
       TFieldValidators,
-      ExtractSubfieldError<TFormError>,
-      TFormData,
-      TFormError,
+      ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+      FormDataOf<TForm>,
+      FormErrorTypesOf<TForm>,
       TFieldComponents,
-      TSubmitMeta
+      SubmitMetaOf<TForm>
     >,
   ): ReactNode
 }
 
 export type ReactFormArrayFieldComponent<
-  in out TFormData,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends ReactComponentTree,
-  TSubmitMeta = undefined,
 > = {
   <
-    TFieldName extends DeepKeysWhereValueIncludes<TFormData, Array<any>>,
+    TFieldName extends DeepKeysWhereValueIncludes<
+      FormDataOf<TForm>,
+      Array<any>
+    >,
     const TFieldValidators extends FieldValidators<
-      TFormData,
-      DeepValue<TFormData, TFieldName>,
-      TFormData,
-      NoInfer<TSubmitMeta>
+      FormDataOf<TForm>,
+      DeepValue<FormDataOf<TForm>, TFieldName>,
+      FormDataOf<TForm>,
+      NoInfer<SubmitMetaOf<TForm>>
     >,
   >(
     props: ReactFormArrayFieldProps<
-      TFormData,
+      FormDataOf<TForm>,
       TFieldName,
-      DeepValue<TFormData, TFieldName>,
+      DeepValue<FormDataOf<TForm>, TFieldName>,
       TFieldValidators,
-      ExtractSubfieldError<TFormError>,
-      TFormData,
-      TFormError,
+      ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+      FormDataOf<TForm>,
+      FormErrorTypesOf<TForm>,
       TFieldComponents,
-      TSubmitMeta
+      SubmitMetaOf<TForm>
     >,
   ): ReactNode
 }
@@ -258,20 +257,18 @@ export type ReactFormGroupSubscribeComponent<
 ) => ReactNode
 
 export interface ReactFormGroupFieldComponent<
-  in out TFormData,
   in out TGroupValue,
   in out TInheritedFieldError,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends ReactComponentTree,
-  TSubmitMeta = undefined,
 > {
   <
     TFieldName extends DeepKeys<TGroupValue>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       DeepValue<TGroupValue, TFieldName>,
-      TFormData,
-      NoInfer<TSubmitMeta>
+      FormDataOf<TForm>,
+      NoInfer<SubmitMetaOf<TForm>>
     >,
   >(
     props: ReactFormFieldProps<
@@ -280,29 +277,27 @@ export interface ReactFormGroupFieldComponent<
       DeepValue<TGroupValue, TFieldName>,
       TFieldValidators,
       TInheritedFieldError,
-      TFormData,
-      TFormError,
+      FormDataOf<TForm>,
+      FormErrorTypesOf<TForm>,
       TFieldComponents,
-      TSubmitMeta
+      SubmitMetaOf<TForm>
     >,
   ): ReactNode
 }
 
 export type ReactFormGroupArrayFieldComponent<
-  in out TFormData,
   in out TGroupValue,
   in out TInheritedFieldError,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends ReactComponentTree,
-  TSubmitMeta = undefined,
 > = {
   <
     TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       DeepValue<TGroupValue, TFieldName>,
-      TFormData,
-      NoInfer<TSubmitMeta>
+      FormDataOf<TForm>,
+      NoInfer<SubmitMetaOf<TForm>>
     >,
   >(
     props: ReactFormArrayFieldProps<
@@ -311,10 +306,10 @@ export type ReactFormGroupArrayFieldComponent<
       DeepValue<TGroupValue, TFieldName>,
       TFieldValidators,
       TInheritedFieldError,
-      TFormData,
-      TFormError,
+      FormDataOf<TForm>,
+      FormErrorTypesOf<TForm>,
       TFieldComponents,
-      TSubmitMeta
+      SubmitMetaOf<TForm>
     >,
   ): ReactNode
 }
@@ -326,22 +321,18 @@ export interface ReactFormGroupApi<
   in out TFieldComponents extends ReactComponentTree,
 > extends FormGroupApi<TGroupValue, TGroupError, TForm> {
   Field: ReactFormGroupFieldComponent<
-    FormDataOf<TForm>,
     TGroupValue,
     | ExtractSubfieldError<TGroupError>
     | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
-    FormErrorTypesOf<TForm>,
-    TFieldComponents,
-    SubmitMetaOf<TForm>
+    TForm,
+    TFieldComponents
   >
   ArrayField: ReactFormGroupArrayFieldComponent<
-    FormDataOf<TForm>,
     TGroupValue,
     | ExtractSubfieldError<TGroupError>
     | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
-    FormErrorTypesOf<TForm>,
-    TFieldComponents,
-    SubmitMetaOf<TForm>
+    TForm,
+    TFieldComponents
   >
   Subscribe: ReactFormGroupSubscribeComponent<TGroupValue, TGroupError>
 }
@@ -381,62 +372,46 @@ export interface ReactFormGroupProps<
 }
 
 export interface ReactFormGroupComponent<
-  in out TFormData,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends ReactComponentTree,
-  TSubmitMeta = undefined,
 > {
   <
-    TGroupName extends DeepKeys<TFormData>,
-    TGroupValue extends DeepValue<TFormData, TGroupName>,
+    TGroupName extends DeepKeys<FormDataOf<TForm>>,
+    TGroupValue extends DeepValue<FormDataOf<TForm>, TGroupName>,
     const TGroupValidators extends FormGroupValidators<
       TGroupValue,
-      NoInfer<TSubmitMeta>
+      NoInfer<SubmitMetaOf<TForm>>
     >,
     TSubmitReturn = void,
   >(
     props: ReactFormGroupProps<
-      TFormData,
+      FormDataOf<TForm>,
       TGroupName,
       TGroupValue,
       TGroupValidators,
-      TFormError,
+      FormErrorTypesOf<TForm>,
       TFieldComponents,
       TSubmitReturn,
-      TSubmitMeta
+      SubmitMetaOf<TForm>
     >,
   ): ReactNode
 }
 
 export interface ReactTanStackFormComponents<
-  in out TFormData,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends ReactComponentTree,
-  TSubmitMeta = undefined,
 > {
   /**
    * TODO docs
    */
-  Field: ReactFormFieldComponent<
-    TFormData,
-    TFormError,
-    TFieldComponents,
-    TSubmitMeta
+  Field: ReactFormFieldComponent<TForm, TFieldComponents>
+
+  ArrayField: ReactFormArrayFieldComponent<TForm, TFieldComponents>
+
+  Subscribe: ReactFormSubscribeComponent<
+    FormDataOf<TForm>,
+    FormErrorTypesOf<TForm>
   >
 
-  ArrayField: ReactFormArrayFieldComponent<
-    TFormData,
-    TFormError,
-    TFieldComponents,
-    TSubmitMeta
-  >
-
-  Subscribe: ReactFormSubscribeComponent<TFormData, TFormError>
-
-  FormGroup: ReactFormGroupComponent<
-    TFormData,
-    TFormError,
-    TFieldComponents,
-    TSubmitMeta
-  >
+  FormGroup: ReactFormGroupComponent<TForm, TFieldComponents>
 }

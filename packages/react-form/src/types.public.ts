@@ -27,10 +27,12 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
     infer TSubmitMeta
   >
     ? TanStackFormApi<
-        TFormData,
-        GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
-        ComponentOrDefault<TComponents>,
-        TSubmitMeta
+        FormApi<
+          TFormData,
+          GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
+          TSubmitMeta
+        >,
+        ComponentOrDefault<TComponents>
       >
     : never
 
@@ -67,11 +69,11 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
 export type ReactForm<
   TOptions extends AnyFormOptions | FormOptionsApi<unknown> = any,
 > = unknown extends TOptions
-  ? TanStackFormApi<any, any, any, any>
+  ? TanStackFormApi<FormApi<any, any, any>, any>
   : TOptions extends AnyFormOptions
     ? OptionsInferredForm<TOptions>
     : TOptions extends FormOptionsApi<infer TComponents>
-      ? TanStackFormApi<any, any, ComponentOrDefault<TComponents>, any>
+      ? TanStackFormApi<FormApi<any, any, any>, ComponentOrDefault<TComponents>>
       : never
 
 /**

@@ -34,7 +34,7 @@ export type FieldGroupForm<
   TFieldComponents extends Record<string, Component> = Record<never, never>,
   TFormData = any,
 > = FormApi<TFormData, any, any> &
-  VueTanStackFormComponents<TFormData, any, TFieldComponents, any>
+  VueTanStackFormComponents<FormApi<TFormData, any, any>, TFieldComponents>
 
 export type FieldGroupFieldBindingsOf<TFieldGroup, TFormData> =
   FieldGroupFieldsOf<TFieldGroup> extends FieldGroupFields

@@ -3,16 +3,15 @@ import { attachSolidFormComponents } from '../SolidFormApi.lib'
 import { createArrayField, createField } from '../createField.lib'
 import { FieldContext, FormContext } from './contexts.lib'
 import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
+import type { FormApi } from '@tanstack/form-core'
 import type { Component } from 'solid-js'
 import type { AnySolidFormComponentMap } from './componentMap.public'
 import type { SolidAppFormApi } from './SolidAppFormApi.public'
 import type { SolidFormFieldProps } from '../Components.public'
 
 type AnySolidAppFormApi = SolidAppFormApi<
-  any,
-  any,
-  AnySolidFormComponentMap,
-  any
+  FormApi<any, any, any>,
+  AnySolidFormComponentMap
 >
 
 export function attachSolidAppFormComponents(

@@ -151,59 +151,58 @@ export interface PreactFormFieldProps<
 }
 
 export type PreactFormFieldComponent<
-  in out TFormData,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
-  TSubmitMeta = undefined,
 > = {
   <
-    TFieldName extends DeepKeys<TFormData>,
+    TFieldName extends DeepKeys<FormDataOf<TForm>>,
     const TFieldValidators extends FieldValidators<
-      TFormData,
-      DeepValue<TFormData, TFieldName>,
-      TFormData,
-      NoInfer<TSubmitMeta>
+      FormDataOf<TForm>,
+      DeepValue<FormDataOf<TForm>, TFieldName>,
+      FormDataOf<TForm>,
+      NoInfer<SubmitMetaOf<TForm>>
     >,
   >(
     props: PreactFormFieldProps<
-      TFormData,
+      FormDataOf<TForm>,
       TFieldName,
-      DeepValue<TFormData, TFieldName>,
+      DeepValue<FormDataOf<TForm>, TFieldName>,
       TFieldValidators,
-      ExtractSubfieldError<TFormError>,
-      TFormData,
-      TFormError,
+      ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+      FormDataOf<TForm>,
+      FormErrorTypesOf<TForm>,
       TFieldComponents,
-      TSubmitMeta
+      SubmitMetaOf<TForm>
     >,
   ): CrossVersionPreactNode
 }
 
 export type PreactFormArrayFieldComponent<
-  in out TFormData,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
-  TSubmitMeta = undefined,
 > = {
   <
-    TFieldName extends DeepKeysWhereValueIncludes<TFormData, Array<any>>,
+    TFieldName extends DeepKeysWhereValueIncludes<
+      FormDataOf<TForm>,
+      Array<any>
+    >,
     const TFieldValidators extends FieldValidators<
-      TFormData,
-      DeepValue<TFormData, TFieldName>,
-      TFormData,
-      NoInfer<TSubmitMeta>
+      FormDataOf<TForm>,
+      DeepValue<FormDataOf<TForm>, TFieldName>,
+      FormDataOf<TForm>,
+      NoInfer<SubmitMetaOf<TForm>>
     >,
   >(
     props: PreactFormFieldProps<
-      TFormData,
+      FormDataOf<TForm>,
       TFieldName,
-      DeepValue<TFormData, TFieldName>,
+      DeepValue<FormDataOf<TForm>, TFieldName>,
       TFieldValidators,
-      ExtractSubfieldError<TFormError>,
-      TFormData,
-      TFormError,
+      ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+      FormDataOf<TForm>,
+      FormErrorTypesOf<TForm>,
       TFieldComponents,
-      TSubmitMeta
+      SubmitMetaOf<TForm>
     >,
   ): CrossVersionPreactNode
 }
@@ -222,20 +221,18 @@ export type PreactFormGroupSubscribeComponent<
 ) => CrossVersionPreactNode
 
 export interface PreactFormGroupFieldComponent<
-  in out TFormData,
   in out TGroupValue,
   in out TInheritedFieldError,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
-  TSubmitMeta = undefined,
 > {
   <
     TFieldName extends DeepKeys<TGroupValue>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       DeepValue<TGroupValue, TFieldName>,
-      TFormData,
-      NoInfer<TSubmitMeta>
+      FormDataOf<TForm>,
+      NoInfer<SubmitMetaOf<TForm>>
     >,
   >(
     props: PreactFormFieldProps<
@@ -244,29 +241,27 @@ export interface PreactFormGroupFieldComponent<
       DeepValue<TGroupValue, TFieldName>,
       TFieldValidators,
       TInheritedFieldError,
-      TFormData,
-      TFormError,
+      FormDataOf<TForm>,
+      FormErrorTypesOf<TForm>,
       TFieldComponents,
-      TSubmitMeta
+      SubmitMetaOf<TForm>
     >,
   ): CrossVersionPreactNode
 }
 
 export type PreactFormGroupArrayFieldComponent<
-  in out TFormData,
   in out TGroupValue,
   in out TInheritedFieldError,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
-  TSubmitMeta = undefined,
 > = {
   <
     TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       DeepValue<TGroupValue, TFieldName>,
-      TFormData,
-      NoInfer<TSubmitMeta>
+      FormDataOf<TForm>,
+      NoInfer<SubmitMetaOf<TForm>>
     >,
   >(
     props: PreactFormFieldProps<
@@ -275,10 +270,10 @@ export type PreactFormGroupArrayFieldComponent<
       DeepValue<TGroupValue, TFieldName>,
       TFieldValidators,
       TInheritedFieldError,
-      TFormData,
-      TFormError,
+      FormDataOf<TForm>,
+      FormErrorTypesOf<TForm>,
       TFieldComponents,
-      TSubmitMeta
+      SubmitMetaOf<TForm>
     >,
   ): CrossVersionPreactNode
 }
@@ -290,22 +285,18 @@ export interface PreactFormGroupApi<
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
 > extends FormGroupApi<TGroupValue, TGroupError, TForm> {
   Field: PreactFormGroupFieldComponent<
-    FormDataOf<TForm>,
     TGroupValue,
     | ExtractSubfieldError<TGroupError>
     | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
-    FormErrorTypesOf<TForm>,
-    TFieldComponents,
-    SubmitMetaOf<TForm>
+    TForm,
+    TFieldComponents
   >
   ArrayField: PreactFormGroupArrayFieldComponent<
-    FormDataOf<TForm>,
     TGroupValue,
     | ExtractSubfieldError<TGroupError>
     | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
-    FormErrorTypesOf<TForm>,
-    TFieldComponents,
-    SubmitMetaOf<TForm>
+    TForm,
+    TFieldComponents
   >
   Subscribe: PreactFormGroupSubscribeComponent<TGroupValue, TGroupError>
 }
@@ -345,62 +336,46 @@ export interface PreactFormGroupProps<
 }
 
 export interface PreactFormGroupComponent<
-  in out TFormData,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
-  TSubmitMeta = undefined,
 > {
   <
-    TGroupName extends DeepKeys<TFormData>,
-    TGroupValue extends DeepValue<TFormData, TGroupName>,
+    TGroupName extends DeepKeys<FormDataOf<TForm>>,
+    TGroupValue extends DeepValue<FormDataOf<TForm>, TGroupName>,
     const TGroupValidators extends FormGroupValidators<
       TGroupValue,
-      NoInfer<TSubmitMeta>
+      NoInfer<SubmitMetaOf<TForm>>
     >,
     TSubmitReturn = void,
   >(
     props: PreactFormGroupProps<
-      TFormData,
+      FormDataOf<TForm>,
       TGroupName,
       TGroupValue,
       TGroupValidators,
-      TFormError,
+      FormErrorTypesOf<TForm>,
       TFieldComponents,
       TSubmitReturn,
-      TSubmitMeta
+      SubmitMetaOf<TForm>
     >,
   ): CrossVersionPreactNode
 }
 
 export interface PreactTanStackFormComponents<
-  in out TFormData,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
-  TSubmitMeta = undefined,
 > {
   /**
    * TODO docs
    */
-  Field: PreactFormFieldComponent<
-    TFormData,
-    TFormError,
-    TFieldComponents,
-    TSubmitMeta
+  Field: PreactFormFieldComponent<TForm, TFieldComponents>
+
+  ArrayField: PreactFormArrayFieldComponent<TForm, TFieldComponents>
+
+  Subscribe: PreactFormSubscribeComponent<
+    FormDataOf<TForm>,
+    FormErrorTypesOf<TForm>
   >
 
-  ArrayField: PreactFormArrayFieldComponent<
-    TFormData,
-    TFormError,
-    TFieldComponents,
-    TSubmitMeta
-  >
-
-  Subscribe: PreactFormSubscribeComponent<TFormData, TFormError>
-
-  FormGroup: PreactFormGroupComponent<
-    TFormData,
-    TFormError,
-    TFieldComponents,
-    TSubmitMeta
-  >
+  FormGroup: PreactFormGroupComponent<TForm, TFieldComponents>
 }

@@ -146,7 +146,10 @@ function SpecificCore(_props: { form: FormApi<{ name: string }, any> }) {
 }
 
 function SpecificReact(_props: {
-  form: TanStackFormApi<{ name: string }, any, DefaultReactFormComponentMap>
+  form: TanStackFormApi<
+    FormApi<{ name: string }, any, undefined>,
+    DefaultReactFormComponentMap
+  >
 }) {
   return null
 }

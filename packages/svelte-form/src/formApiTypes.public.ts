@@ -1,4 +1,8 @@
-import type { FormApi, FormState, ScopedErrorTypes } from '@tanstack/form-core'
+import type { FormState, ScopedErrorTypes } from '@tanstack/form-core'
+import type {
+  FormDataOf,
+  FormErrorTypesOf,
+} from '@tanstack/form-core/internals'
 import type { Component } from 'svelte'
 import type { SvelteTanStackFormComponents } from './Components.public'
 import type {
@@ -16,35 +20,16 @@ export interface SvelteFormSelectors<
 }
 
 type ExtendedFormApi<
-  TFormData,
-  TFormError extends ScopedErrorTypes,
+  TForm,
   TFieldComponents extends Record<string, Component<any>>,
-  TSubmitMeta = undefined,
-> = FormApi<TFormData, TFormError, TSubmitMeta> &
-  SvelteTanStackFormComponents<
-    TFormData,
-    TFormError,
-    TFieldComponents,
-    TSubmitMeta
-  > &
-  SvelteFormSelectors<TFormData, TFormError>
+> = TForm &
+  SvelteTanStackFormComponents<TForm, TFieldComponents> &
+  SvelteFormSelectors<FormDataOf<TForm>, FormErrorTypesOf<TForm>>
 
 export type TanStackFormApi<
-  TFormData,
-  TFormError extends ScopedErrorTypes,
+  TForm,
   TComponents extends AnySvelteFormComponentMap = DefaultSvelteFormComponentMap,
-  TSubmitMeta = undefined,
 > = unknown extends TComponents['formComponents']
-  ? ExtendedFormApi<
-      TFormData,
-      TFormError,
-      TComponents['fieldComponents'],
-      TSubmitMeta
-    >
-  : ExtendedFormApi<
-      TFormData,
-      TFormError,
-      TComponents['fieldComponents'],
-      TSubmitMeta
-    > &
+  ? ExtendedFormApi<TForm, TComponents['fieldComponents']>
+  : ExtendedFormApi<TForm, TComponents['fieldComponents']> &
       TComponents['formComponents']

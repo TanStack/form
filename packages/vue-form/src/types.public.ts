@@ -43,7 +43,7 @@ import type { TanStackFormApi } from './VueForm/formApiTypes.public'
  */
 export type VueForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? TanStackFormApi<any, any, any, any>
+    ? TanStackFormApi<FormApi<any, any, any>, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
@@ -53,12 +53,14 @@ export type VueForm<TOptions extends AnyFormOptions = any> =
           infer TSubmitMeta
         >
       ? TanStackFormApi<
-          TFormData,
-          GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
+          FormApi<
+            TFormData,
+            GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
+            TSubmitMeta
+          >,
           TComponents extends AnyVueFormComponentMap
             ? TComponents
-            : DefaultVueFormComponentMap,
-          TSubmitMeta
+            : DefaultVueFormComponentMap
         >
       : never
 

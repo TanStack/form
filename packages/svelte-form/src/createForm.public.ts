@@ -1,6 +1,7 @@
 import { createInternalForm, initializeForm } from './createForm.svelte'
 import type {
   AnyFormOptions,
+  FormApi,
   FormOptions,
   GetFormErrorTypes,
 } from '@tanstack/form-core'
@@ -23,10 +24,12 @@ export type CreateForm = <
     TSubmitMeta
   >,
 ) => TanStackFormApi<
-  TFormData,
-  GetFormErrorTypes<TValidators, TSubmitReturn>,
-  DefaultSvelteFormComponentMap,
-  TSubmitMeta
+  FormApi<
+    TFormData,
+    GetFormErrorTypes<TValidators, TSubmitReturn>,
+    TSubmitMeta
+  >,
+  DefaultSvelteFormComponentMap
 >
 
 function createFormImpl(options: () => AnyFormOptions) {

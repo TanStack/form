@@ -43,7 +43,7 @@ import type { TanStackFormApi } from './formApiTypes.public'
  */
 export type SolidForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? TanStackFormApi<any, any, any, any>
+    ? TanStackFormApi<FormApi<any, any, any>, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
@@ -53,12 +53,14 @@ export type SolidForm<TOptions extends AnyFormOptions = any> =
           infer TSubmitMeta
         >
       ? TanStackFormApi<
-          TFormData,
-          GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
+          FormApi<
+            TFormData,
+            GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
+            TSubmitMeta
+          >,
           TComponents extends AnySolidFormComponentMap
             ? TComponents
-            : DefaultSolidFormComponentMap,
-          TSubmitMeta
+            : DefaultSolidFormComponentMap
         >
       : never
 

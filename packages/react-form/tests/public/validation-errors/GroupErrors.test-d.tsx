@@ -55,6 +55,19 @@ export function GroupValidatorErrors() {
 
         return (
           <>
+            <form.Subscribe
+              selector={(state) => [state.values.details, state.errors]}
+            >
+              {(selected) => {
+                expectTypeOf(selected).toEqualTypeOf<
+                  readonly [
+                    { name: string; aliases: Array<string> },
+                    Array<{ message: string; formOnly: true }>,
+                  ]
+                >()
+                return null
+              }}
+            </form.Subscribe>
             <group.Field
               name="name"
               validators={[

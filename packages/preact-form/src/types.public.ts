@@ -42,7 +42,7 @@ import type { TanStackFormApi } from './PreactForm/formApiTypes.public'
  */
 export type PreactForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? TanStackFormApi<any, any, any, any>
+    ? TanStackFormApi<FormApi<any, any, any>, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
@@ -52,12 +52,14 @@ export type PreactForm<TOptions extends AnyFormOptions = any> =
           infer TSubmitMeta
         >
       ? TanStackFormApi<
-          TFormData,
-          GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
+          FormApi<
+            TFormData,
+            GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
+            TSubmitMeta
+          >,
           TComponents extends AnyPreactFormComponentMap
             ? TComponents
-            : DefaultPreactFormComponentMap,
-          TSubmitMeta
+            : DefaultPreactFormComponentMap
         >
       : never
 
