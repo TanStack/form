@@ -28,7 +28,7 @@ export function createFormGroupStateAtom<
   TFormData,
   TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
-  TGroupValidators extends FormGroupValidators<TGroupValue>,
+  TGroupValidators extends FormGroupValidators<TGroupValue, any>,
   TFormError extends ScopedErrorTypes,
   TSubmitReturn,
 >(
@@ -38,7 +38,8 @@ export function createFormGroupStateAtom<
     TGroupValue,
     TGroupValidators,
     TFormError,
-    TSubmitReturn
+    TSubmitReturn,
+    any
   >,
 ) {
   const groupMetaMarkers: DerivedMetaMarkers = {

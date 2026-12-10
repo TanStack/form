@@ -44,6 +44,8 @@ sources:
   - TanStack/form:packages/react-form/tests/public/form-options/default-options.spec.tsx
   - TanStack/form:packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx
   - TanStack/form:packages/react-form/tests/submit-return.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx
 ---
 
 Define reusable controls, prepare the props that should receive a field or form, and register them once at module scope. This workflow is self-contained; no other skill is required. Preserve an existing application form hook when one already exists.
@@ -170,6 +172,8 @@ Configure shared behavior once in `createFormHook({ defaultOptions })`. Each opt
 
 Omitted local properties inherit defaults. A defined local `errorVisibility` replaces the shared policy; explicit `undefined` inherits it. Configure error boundaries and validators locally. Shared callbacks cannot assume a particular value shape; keep logic that needs inferred form or field values in local callbacks. Keep validator and listener array lengths constant.
 
+Shared listeners and invalid-submit callbacks receive `meta` as `unknown`, because the hook serves forms with different metadata types. Narrow it before reading application properties, or keep action-specific logic in local callbacks. Configure a typed `onSubmitMeta` default through `appFormOptions` or `useAppForm`; it is not a supported `defaultOptions` property. Load `@tanstack/form-core#form-options` for metadata inference and overrides.
+
 Listeners and invalid-submit callbacks accept bare defaults or `{ value, behaviour }` wrappers. Bare defaults use `replaceDefault`; wrappers require an explicit `behaviour`:
 
 | `behaviour`      | When both default and local options are defined                                                              |
@@ -180,7 +184,7 @@ Listeners and invalid-submit callbacks accept bare defaults or `{ value, behavio
 
 Explicit local `undefined` disables the default with `replaceDefault`, including bare defaults. With `defaultFirst` or `localFirst`, it contributes no local listeners or callback, so the default still runs. To inherit a replacement default, omit the local property instead of passing `undefined`.
 
-Composed invalid-submit callbacks run sequentially and stop if the first throws or rejects. Listener composition selects array order; asynchronous or debounced listeners can finish in a different order.
+Composed invalid-submit callbacks run sequentially and stop if the first throws or rejects. Listener composition selects array order; asynchronous or debounced listeners can finish in a different order. Load `@tanstack/form-core#listeners` through Intent for listener triggers, watched fields, side effects, and cancellation.
 
 The example shares an error-visibility policy across application forms: show a field's errors after blur or a submission attempt. Visibility controls exposed errors; hidden errors still block submission.
 

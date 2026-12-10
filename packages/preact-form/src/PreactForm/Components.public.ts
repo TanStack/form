@@ -82,7 +82,15 @@ export type TanStackFieldApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, FunctionComponent<any>>,
-> = FieldApi<TFieldName, TFieldValue, TFieldError, TFormData, TFormError> &
+  TSubmitMeta = undefined,
+> = FieldApi<
+  TFieldName,
+  TFieldValue,
+  TFieldError,
+  TFormData,
+  TFormError,
+  TSubmitMeta
+> &
   FieldComponentsMatchingType<TFieldComponents, TFieldValue>
 
 /**
@@ -117,12 +125,14 @@ export interface PreactFormFieldProps<
   in out TFieldValidators extends FieldValidators<
     TFieldData,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<TSubmitMeta>
   >,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
+  TSubmitMeta = undefined,
 > extends FieldApiOptions<
   TFieldData,
   TFieldName,
@@ -130,7 +140,8 @@ export interface PreactFormFieldProps<
   TFieldValidators,
   TGroupError,
   TFormData,
-  TFormError
+  TFormError,
+  NoInfer<TSubmitMeta>
 > {
   children: (
     fieldApi: TanStackFieldApi<
@@ -139,7 +150,8 @@ export interface PreactFormFieldProps<
       ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ) => CrossVersionPreactNode
 }
@@ -148,13 +160,15 @@ export type PreactFormFieldComponent<
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
+  TSubmitMeta = undefined,
 > = {
   <
     TFieldName extends DeepKeys<TFormData>,
     const TFieldValidators extends FieldValidators<
       TFormData,
       TFieldName,
-      DeepValue<TFormData, TFieldName>
+      DeepValue<TFormData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: PreactFormFieldProps<
@@ -165,7 +179,8 @@ export type PreactFormFieldComponent<
       never,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ): CrossVersionPreactNode
 }
@@ -174,13 +189,15 @@ export type PreactFormArrayFieldComponent<
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
+  TSubmitMeta = undefined,
 > = {
   <
     TFieldName extends DeepKeysWhereValueIncludes<TFormData, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TFormData,
       TFieldName,
-      DeepValue<TFormData, TFieldName>
+      DeepValue<TFormData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: PreactFormFieldProps<
@@ -191,7 +208,8 @@ export type PreactFormArrayFieldComponent<
       never,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ): CrossVersionPreactNode
 }
@@ -215,13 +233,15 @@ export interface PreactFormGroupFieldComponent<
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
+  TSubmitMeta = undefined,
 > {
   <
     TFieldName extends DeepKeys<TGroupValue>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       TFieldName,
-      DeepValue<TGroupValue, TFieldName>
+      DeepValue<TGroupValue, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: PreactFormFieldProps<
@@ -232,7 +252,8 @@ export interface PreactFormGroupFieldComponent<
       TGroupError,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ): CrossVersionPreactNode
 }
@@ -243,13 +264,15 @@ export type PreactFormGroupArrayFieldComponent<
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
+  TSubmitMeta = undefined,
 > = {
   <
     TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       TFieldName,
-      DeepValue<TGroupValue, TFieldName>
+      DeepValue<TGroupValue, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: PreactFormFieldProps<
@@ -260,7 +283,8 @@ export type PreactFormGroupArrayFieldComponent<
       TGroupError,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ): CrossVersionPreactNode
 }
@@ -272,26 +296,30 @@ export interface PreactFormGroupApi<
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
+  TSubmitMeta = undefined,
 > extends FormGroupApi<
   TFormData,
   TGroupName,
   TGroupValue,
   TGroupError,
-  TFormError
+  TFormError,
+  TSubmitMeta
 > {
   Field: PreactFormGroupFieldComponent<
     TFormData,
     TGroupValue,
     TGroupError,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >
   ArrayField: PreactFormGroupArrayFieldComponent<
     TFormData,
     TGroupValue,
     TGroupError,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >
   Subscribe: PreactFormGroupSubscribeComponent<TGroupValue, TGroupError>
 }
@@ -300,10 +328,14 @@ export interface PreactFormGroupProps<
   in out TFormData,
   in out TGroupName,
   in out TGroupValue,
-  in out TGroupValidators extends FormGroupValidators<TGroupValue>,
+  in out TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
   in out TSubmitReturn = void,
+  TSubmitMeta = undefined,
 > extends Omit<
   FormGroupOptions<
     TFormData,
@@ -311,7 +343,8 @@ export interface PreactFormGroupProps<
     TGroupValue,
     TGroupValidators,
     TFormError,
-    TSubmitReturn
+    TSubmitReturn,
+    TSubmitMeta
   >,
   'form'
 > {
@@ -322,7 +355,8 @@ export interface PreactFormGroupProps<
       TGroupValue,
       ToFormGroupErrorTypes<NoInfer<TGroupValidators>, NoInfer<TSubmitReturn>>,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ) => CrossVersionPreactNode
 }
@@ -331,11 +365,15 @@ export interface PreactFormGroupComponent<
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
+  TSubmitMeta = undefined,
 > {
   <
     TGroupName extends DeepKeys<TFormData>,
     TGroupValue extends DeepValue<TFormData, TGroupName>,
-    const TGroupValidators extends FormGroupValidators<TGroupValue>,
+    const TGroupValidators extends FormGroupValidators<
+      TGroupValue,
+      NoInfer<TSubmitMeta>
+    >,
     TSubmitReturn = void,
   >(
     props: PreactFormGroupProps<
@@ -345,7 +383,8 @@ export interface PreactFormGroupComponent<
       TGroupValidators,
       TFormError,
       TFieldComponents,
-      TSubmitReturn
+      TSubmitReturn,
+      TSubmitMeta
     >,
   ): CrossVersionPreactNode
 }
@@ -354,19 +393,31 @@ export interface PreactTanStackFormComponents<
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
+  TSubmitMeta = undefined,
 > {
   /**
    * TODO docs
    */
-  Field: PreactFormFieldComponent<TFormData, TFormError, TFieldComponents>
+  Field: PreactFormFieldComponent<
+    TFormData,
+    TFormError,
+    TFieldComponents,
+    TSubmitMeta
+  >
 
   ArrayField: PreactFormArrayFieldComponent<
     TFormData,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >
 
   Subscribe: PreactFormSubscribeComponent<TFormData, TFormError>
 
-  FormGroup: PreactFormGroupComponent<TFormData, TFormError, TFieldComponents>
+  FormGroup: PreactFormGroupComponent<
+    TFormData,
+    TFormError,
+    TFieldComponents,
+    TSubmitMeta
+  >
 }

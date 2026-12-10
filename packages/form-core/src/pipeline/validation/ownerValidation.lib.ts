@@ -80,6 +80,8 @@ export function startFieldValidation(
   event: 'mount' | 'change' | 'blur' | 'submit',
   options: FieldValidationOptions,
 ): ClientValidationRun<InternalFieldValidatorInstance> | undefined {
+  const submitMeta =
+    event === 'submit' ? options.submission?.submitMeta : undefined
   const applyResults = options.onResult !== false
   const snapshot = options.submission?.fieldsToValidate.get(field)
 
@@ -103,6 +105,7 @@ export function startFieldValidation(
     submission: options.submission,
     createPredicateContext: () => ({
       scope: 'field',
+      meta: submitMeta,
       fieldApi: field,
       formApi: field.form,
       value: snapshot ? snapshot.value : field.value,
@@ -110,6 +113,7 @@ export function startFieldValidation(
     createContext: (definition, signal) =>
       createFieldValidatorContext(definition, {
         event,
+        submitMeta,
         signal,
         value: snapshot ? snapshot.value : field.value,
         fieldApi: field,
@@ -215,6 +219,8 @@ export function startFormValidation(
   event: ClientSideEvents,
   options: FormValidationOptions,
 ): ClientValidationRun<InternalFormValidatorInstance> | undefined {
+  const submitMeta =
+    event === 'submit' ? options.submission?.submitMeta : undefined
   const applyResults = options.onResult !== false
   const invalidate = event === 'change' && applyResults
   const runOptions: ClientValidationOptions<InternalFormValidatorInstance> = {
@@ -229,6 +235,7 @@ export function startFormValidation(
     submission: options.submission,
     createPredicateContext: () => ({
       scope: 'form',
+      meta: submitMeta,
       formApi: form,
       fieldApi: options.fieldApiOverride ?? undefined,
       value: options.submission
@@ -238,6 +245,7 @@ export function startFormValidation(
     createContext: (definition, signal) =>
       createFormClientValidatorContext(definition, {
         event,
+        submitMeta,
         value: options.submission
           ? options.submission.value
           : form._atoms.values.get(),
@@ -290,6 +298,8 @@ export function startGroupValidation(
   event: ClientValidationTrigger | 'mount',
   options: GroupValidationOptions,
 ): ClientValidationRun<InternalGroupValidatorInstance> | undefined {
+  const submitMeta =
+    event === 'submit' ? options.submission?.submitMeta : undefined
   const groupField = group._groupField
   const invalidate = event === 'change'
   const runOptions: ClientValidationOptions<InternalGroupValidatorInstance> = {
@@ -304,6 +314,7 @@ export function startGroupValidation(
     submission: options.submission,
     createPredicateContext: () => ({
       scope: 'group',
+      meta: submitMeta,
       formApi: group.form,
       fieldApi: options.triggerFieldApi,
       groupApi: group,
@@ -312,6 +323,7 @@ export function startGroupValidation(
     createContext: (definition, signal) =>
       createGroupValidatorContext(definition, {
         event,
+        submitMeta,
         formApi: group.form,
         groupApi: group,
         triggerFieldApi: options.triggerFieldApi,

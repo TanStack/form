@@ -11,20 +11,15 @@ import type {
   FormListenerContextInput,
   ListenerContext,
 } from './listenerContext.lib'
-import type { FieldListenerTriggers } from './listeners.public'
 import type {
   AnyListenerInstance,
   ListenerDefinition,
 } from './ListenerInstance.lib'
 import type { PipelineEntry } from '../state.lib'
 
-interface FormInputContext extends FormListenerContextInput {
-  event: FieldListenerTriggers
-}
+type FormInputContext = FormListenerContextInput
 
-interface FieldInputContext extends FieldListenerContextInput {
-  event: FieldListenerTriggers
-}
+type FieldInputContext = FieldListenerContextInput
 
 type InputContext = FormInputContext | FieldInputContext
 

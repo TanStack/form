@@ -18,12 +18,12 @@ const useReactId =
 
 export class InternalReactFormApi
   extends InternalFormApi<any>
-  implements ReactTanStackFormComponents<any, any, any>
+  implements ReactTanStackFormComponents<any, any, any, any>
 {
-  Field: ReactTanStackFormComponents<any, any, any>['Field']
-  ArrayField: ReactTanStackFormComponents<any, any, any>['ArrayField']
-  Subscribe: ReactTanStackFormComponents<any, any, any>['Subscribe']
-  FormGroup: ReactTanStackFormComponents<any, any, any>['FormGroup']
+  Field: ReactTanStackFormComponents<any, any, any, any>['Field']
+  ArrayField: ReactTanStackFormComponents<any, any, any, any>['ArrayField']
+  Subscribe: ReactTanStackFormComponents<any, any, any, any>['Subscribe']
+  FormGroup: ReactTanStackFormComponents<any, any, any, any>['FormGroup']
 
   constructor(
     options: AnyFormOptions,

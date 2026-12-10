@@ -23,6 +23,8 @@ sources:
 
 Find the value rendered by the component, choose its state source, and subscribe where the output is needed. These examples are self-contained; no other skill is required.
 
+For event-driven side effects such as clearing a dependent field or saving a draft, load `@tanstack/form-core#listeners` through Intent. Keep rendered output in the subscriptions described here.
+
 ## Use Subscribe for rendered state
 
 ```tsx

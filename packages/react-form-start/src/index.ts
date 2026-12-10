@@ -74,6 +74,7 @@ export type StartServerValidateAction<
 export type StartCreateServerValidate<
   TOnInvalidReturn = never,
   TOnValidReturn = never,
+  TSubmitMeta = undefined,
 > = <
   TFormData,
   const TValidatorConfig extends unknown[],
@@ -85,7 +86,8 @@ export type StartCreateServerValidate<
     TValidatorConfig,
     TFormValidators,
     TSubmitReturn,
-    unknown
+    unknown,
+    TSubmitMeta
   >,
   options?: StartCreateServerValidateOptions<TFormData>,
 ) => StartServerValidateAction<
@@ -167,13 +169,15 @@ export function start<TOnInvalidReturn = never, TOnValidReturn = never>(
     const TValidatorConfig extends unknown[],
     TFormValidators,
     TSubmitReturn,
+    TSubmitMeta = undefined,
   >(
     formOptions: FormOptions<
       TFormData,
       TValidatorConfig,
       TFormValidators,
       TSubmitReturn,
-      unknown
+      unknown,
+      TSubmitMeta
     >,
     formValidateOptions?: StartCreateServerValidateOptions<TFormData>,
   ): StartServerValidateAction<

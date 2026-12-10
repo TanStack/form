@@ -68,18 +68,21 @@ export type UseAppFormHook<
   const TValidatorConfig extends unknown[],
   TValidators,
   TSubmitReturn,
+  TSubmitMeta = undefined,
 >(
   options: FormOptions<
     TFormData,
     TValidatorConfig,
     TValidators,
     TSubmitReturn,
-    unknown
+    unknown,
+    TSubmitMeta
   >,
 ) => PreactAppFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents
+  TComponents,
+  TSubmitMeta
 >
 
 /**
@@ -196,5 +199,5 @@ export interface AppFormHookResult<
    * }
    * ```
    */
-  useFormContext: () => PreactAppFormApi<any, any, TComponents>
+  useFormContext: () => PreactAppFormApi<any, any, TComponents, any>
 }

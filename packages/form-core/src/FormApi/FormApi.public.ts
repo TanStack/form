@@ -171,14 +171,16 @@ export interface FormResetOptions {
  * with `[]`. Callbacks that already started are still awaited, but their results
  * cannot update form state after cancellation.
  *
+ * @param meta - Metadata for this attempt. Omission or `undefined` uses
+ * the current form option's default.
  * @returns A promise resolving to a flat array of issues and error maps from
  * field and form validation, plus validation errors returned by `onSubmit`.
  * Strings become issue objects. The array is empty if no errors are produced.
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
-export type HandleSubmitFn<in out TFormData> = () => Promise<
-  Array<FormattedValidationError<TFormData>>
->
+export type HandleSubmitFn<in out TFormData, TSubmitMeta = undefined> = (
+  meta?: TSubmitMeta,
+) => Promise<Array<FormattedValidationError<TFormData>>>
 
 /**
  * Resets form values, field metadata, validation errors, and submission state.
@@ -205,6 +207,7 @@ export interface FormApi<
   in out TFormData,
   // TODO in out?
   TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 >
   extends FormApiFieldMethods<TFormData>, FormApiArrayMethods<TFormData> {
   /**
@@ -275,7 +278,7 @@ export interface FormApi<
    * its validation helpers. Strings become issue objects. The array is empty
    * if no errors are produced.
    */
-  handleSubmit: HandleSubmitFn<TFormData>
+  handleSubmit: HandleSubmitFn<TFormData, TSubmitMeta>
   /**
    * Reset form values, metadata, validation state, and mounted fields.
    *

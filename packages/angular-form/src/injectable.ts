@@ -8,9 +8,17 @@ export class TanStackFieldInjectable<
   TFieldError = any,
   TFormData = any,
   TFormErrorTypes extends ScopedErrorTypes = any,
+  TSubmitMeta = any,
 > {
   _api = signal<
-    FieldApi<TFieldName, TFieldValue, TFieldError, TFormData, TFormErrorTypes>
+    FieldApi<
+      TFieldName,
+      TFieldValue,
+      TFieldError,
+      TFormData,
+      TFormErrorTypes,
+      TSubmitMeta
+    >
   >(null as never)
 
   get api() {

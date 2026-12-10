@@ -47,10 +47,16 @@ type LitFieldOptions<
   TFieldData,
   TFieldName,
   TFieldValue,
-  TFieldValidators extends FieldValidators<TFieldData, TFieldName, TFieldValue>,
+  TFieldValidators extends FieldValidators<
+    TFieldData,
+    TFieldName,
+    TFieldValue,
+    NoInfer<TSubmitMeta>
+  >,
   TGroupError extends ScopedErrorTypes,
   TFormData,
   TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > = FieldApiOptions<
   TFieldData,
   TFieldName,
@@ -58,23 +64,31 @@ type LitFieldOptions<
   TFieldValidators,
   TGroupError,
   TFormData,
-  TFormError
+  TFormError,
+  NoInfer<TSubmitMeta>
 >
 
 type LitFieldRenderApi<
   TFieldData,
   TFieldName,
   TFieldValue,
-  TFieldValidators extends FieldValidators<TFieldData, TFieldName, TFieldValue>,
+  TFieldValidators extends FieldValidators<
+    TFieldData,
+    TFieldName,
+    TFieldValue,
+    NoInfer<TSubmitMeta>
+  >,
   TGroupError extends ScopedErrorTypes,
   TFormData,
   TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > = FieldApi<
   TFieldName,
   TFieldValue,
   ToFieldError<NoInfer<TFieldValidators>, TGroupError, TFormError>,
   TFormData,
-  TFormError
+  TFormError,
+  TSubmitMeta
 >
 
 export interface LitFieldMethods<
@@ -82,13 +96,15 @@ export interface LitFieldMethods<
   TGroupError extends ScopedErrorTypes,
   TFormData,
   TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > {
   field<
     const TFieldName extends DeepKeys<TFieldData>,
     const TFieldValidators extends FieldValidators<
       TFieldData,
       TFieldName,
-      DeepValue<TFieldData, TFieldName>
+      DeepValue<TFieldData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     options: LitFieldOptions<
@@ -98,7 +114,8 @@ export interface LitFieldMethods<
       TFieldValidators,
       TGroupError,
       TFormData,
-      TFormError
+      TFormError,
+      NoInfer<TSubmitMeta>
     >,
     render: RenderCallback<
       LitFieldRenderApi<
@@ -108,7 +125,8 @@ export interface LitFieldMethods<
         TFieldValidators,
         TGroupError,
         TFormData,
-        TFormError
+        TFormError,
+        TSubmitMeta
       >
     >,
   ): unknown
@@ -118,7 +136,8 @@ export interface LitFieldMethods<
     const TFieldValidators extends FieldValidators<
       TFieldData,
       TFieldName,
-      DeepValue<TFieldData, TFieldName>
+      DeepValue<TFieldData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     options: LitFieldOptions<
@@ -128,7 +147,8 @@ export interface LitFieldMethods<
       TFieldValidators,
       TGroupError,
       TFormData,
-      TFormError
+      TFormError,
+      NoInfer<TSubmitMeta>
     >,
     render: RenderCallback<
       LitFieldRenderApi<
@@ -138,7 +158,8 @@ export interface LitFieldMethods<
         TFieldValidators,
         TGroupError,
         TFormData,
-        TFormError
+        TFormError,
+        TSubmitMeta
       >
     >,
   ): unknown
@@ -158,8 +179,22 @@ export type LitFormGroupApi<
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
-> = FormGroupApi<TFormData, TGroupName, TGroupValue, TGroupError, TFormError> &
-  LitFieldMethods<TGroupValue, TGroupError, TFormData, TFormError> &
+  TSubmitMeta = undefined,
+> = FormGroupApi<
+  TFormData,
+  TGroupName,
+  TGroupValue,
+  TGroupError,
+  TFormError,
+  TSubmitMeta
+> &
+  LitFieldMethods<
+    TGroupValue,
+    TGroupError,
+    TFormData,
+    TFormError,
+    TSubmitMeta
+  > &
   LitSubscribeMethod<FormGroupState<TGroupValue, TGroupError>>
 
 /**
@@ -203,16 +238,17 @@ export class TanStackFormController<
     TValidators,
     TSubmitReturn
   >,
+  TSubmitMeta = undefined,
 >
   implements
     ReactiveController,
-    LitFieldMethods<TFormData, never, TFormData, TFormError>,
+    LitFieldMethods<TFormData, never, TFormData, TFormError, TSubmitMeta>,
     LitSubscribeMethod<FormState<TFormData, TFormError>>
 {
   readonly #form: InternalFormApi<TFormData>
   #unmount?: () => void
 
-  get api(): FormApi<TFormData, TFormError> {
+  get api(): FormApi<TFormData, TFormError, TSubmitMeta> {
     return this.#form as never
   }
 
@@ -228,7 +264,8 @@ export class TanStackFormController<
       TValidatorConfig,
       TValidators,
       TSubmitReturn,
-      unknown
+      unknown,
+      TSubmitMeta
     >,
   ) {
     this.#form = new InternalFormApi(options)
@@ -251,13 +288,16 @@ export class TanStackFormController<
   }
 
   /** Updates reactive form options without replacing the form instance. */
+  // TODO this expects users to rebuild all options everytime. We should limit this
+  // to defaultValues or something.
   update(
     options: FormOptions<
       TFormData,
       TValidatorConfig,
       TValidators,
       TSubmitReturn,
-      unknown
+      unknown,
+      TSubmitMeta
     >,
   ) {
     this.#form._update(options)
@@ -268,7 +308,8 @@ export class TanStackFormController<
     const TFieldValidators extends FieldValidators<
       TFormData,
       TFieldName,
-      DeepValue<TFormData, TFieldName>
+      DeepValue<TFormData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     options: LitFieldOptions<
@@ -278,7 +319,8 @@ export class TanStackFormController<
       TFieldValidators,
       never,
       TFormData,
-      TFormError
+      TFormError,
+      NoInfer<TSubmitMeta>
     >,
     render: RenderCallback<
       LitFieldRenderApi<
@@ -288,7 +330,8 @@ export class TanStackFormController<
         TFieldValidators,
         never,
         TFormData,
-        TFormError
+        TFormError,
+        TSubmitMeta
       >
     >,
   ): unknown {
@@ -305,7 +348,8 @@ export class TanStackFormController<
     const TFieldValidators extends FieldValidators<
       TFormData,
       TFieldName,
-      DeepValue<TFormData, TFieldName>
+      DeepValue<TFormData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     options: LitFieldOptions<
@@ -315,7 +359,8 @@ export class TanStackFormController<
       TFieldValidators,
       never,
       TFormData,
-      TFormError
+      TFormError,
+      NoInfer<TSubmitMeta>
     >,
     render: RenderCallback<
       LitFieldRenderApi<
@@ -325,7 +370,8 @@ export class TanStackFormController<
         TFieldValidators,
         never,
         TFormData,
-        TFormError
+        TFormError,
+        TSubmitMeta
       >
     >,
   ): unknown {
@@ -348,7 +394,10 @@ export class TanStackFormController<
   formGroup<
     const TGroupName extends DeepKeys<TFormData>,
     TGroupValue extends DeepValue<TFormData, TGroupName>,
-    const TGroupValidators extends FormGroupValidators<TGroupValue>,
+    const TGroupValidators extends FormGroupValidators<
+      TGroupValue,
+      NoInfer<TSubmitMeta>
+    >,
     TGroupSubmitReturn = void,
   >(
     options: Omit<
@@ -358,7 +407,8 @@ export class TanStackFormController<
         TGroupValue,
         TGroupValidators,
         TFormError,
-        TGroupSubmitReturn
+        TGroupSubmitReturn,
+        TSubmitMeta
       >,
       'form'
     >,
@@ -368,7 +418,8 @@ export class TanStackFormController<
         TGroupName,
         TGroupValue,
         ToFormGroupErrorTypes<TGroupValidators, NoInfer<TGroupSubmitReturn>>,
-        TFormError
+        TFormError,
+        TSubmitMeta
       >
     >,
   ): unknown {
@@ -586,14 +637,15 @@ type AnyInternalFormGroupApi = InternalFormGroupApi<
   any,
   any,
   any,
+  any,
   any
 > &
-  LitFieldMethods<any, any, any, any> &
+  LitFieldMethods<any, any, any, any, any> &
   LitSubscribeMethod<any>
 
 class FormGroupDirective extends AsyncDirective {
   #form?: AnyInternalFormApi
-  #options?: Omit<FormGroupOptions<any, any, any, any, any, any>, 'form'>
+  #options?: Omit<FormGroupOptions<any, any, any, any, any, any, any>, 'form'>
   #renderCallback?: AnyRender
   #group?: AnyInternalFormGroupApi
   #unsubscribe?: () => void
@@ -619,7 +671,7 @@ class FormGroupDirective extends AsyncDirective {
 
   render(
     form: AnyInternalFormApi,
-    options: Omit<FormGroupOptions<any, any, any, any, any, any>, 'form'>,
+    options: Omit<FormGroupOptions<any, any, any, any, any, any, any>, 'form'>,
     renderCallback: AnyRender,
   ) {
     void form
@@ -686,7 +738,7 @@ class FormGroupDirective extends AsyncDirective {
 }
 
 function attachGroupMethods(
-  group: InternalFormGroupApi<any, any, any, any, any, any>,
+  group: InternalFormGroupApi<any, any, any, any, any, any, any>,
   form: AnyInternalFormApi,
 ): AnyInternalFormGroupApi {
   const result = group as AnyInternalFormGroupApi

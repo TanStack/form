@@ -7,14 +7,31 @@ type ExtendedFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, FunctionComponent<any>>,
-> = FormApi<TFormData, TFormError> &
-  PreactTanStackFormComponents<TFormData, TFormError, TFieldComponents>
+  TSubmitMeta = undefined,
+> = FormApi<TFormData, TFormError, TSubmitMeta> &
+  PreactTanStackFormComponents<
+    TFormData,
+    TFormError,
+    TFieldComponents,
+    TSubmitMeta
+  >
 
 export type TanStackFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TComponents extends AnyPreactFormComponentMap,
+  TSubmitMeta = undefined,
 > = unknown extends TComponents['formComponents']
-  ? ExtendedFormApi<TFormData, TFormError, TComponents['fieldComponents']>
-  : ExtendedFormApi<TFormData, TFormError, TComponents['fieldComponents']> &
+  ? ExtendedFormApi<
+      TFormData,
+      TFormError,
+      TComponents['fieldComponents'],
+      TSubmitMeta
+    >
+  : ExtendedFormApi<
+      TFormData,
+      TFormError,
+      TComponents['fieldComponents'],
+      TSubmitMeta
+    > &
       TComponents['formComponents']

@@ -4,6 +4,7 @@
   import type {
     FieldApi,
     FieldApiOptions,
+    FormApi,
     FieldValidators,
     ScopedErrorTypes,
     ToFieldError,
@@ -15,6 +16,7 @@
   } from '@tanstack/form-core/internals'
 
   interface InternalFieldOptions extends FieldApiOptions<
+    any,
     any,
     any,
     any,
@@ -57,11 +59,13 @@
     const TFieldValidators extends FieldValidators<
       TFieldData,
       TFieldName,
-      TFieldValue
+      TFieldValue,
+      NoInfer<TSubmitMeta>
     >,
     TGroupError extends ScopedErrorTypes,
     TFormData,
     TFormError extends ScopedErrorTypes,
+    TSubmitMeta = undefined,
   >(
     options: () => FieldApiOptions<
       TFieldData,
@@ -70,15 +74,19 @@
       TFieldValidators,
       TGroupError,
       TFormData,
-      TFormError
-    > & { form: AnyInternalFormApi },
+      TFormError,
+      NoInfer<TSubmitMeta>
+    > & {
+      form: AnyInternalFormApi & FormApi<TFormData, TFormError, TSubmitMeta>
+    },
     array = false,
   ): FieldApi<
     TFieldName,
     TFieldValue,
     ToFieldError<TFieldValidators, TGroupError, TFormError>,
     TFormData,
-    TFormError
+    TFormError,
+    TSubmitMeta
   > {
     const initialForm = options().form
     const resetVersion = useSelector(initialForm._atoms.resetVersion)

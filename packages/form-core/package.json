@@ -42,6 +42,7 @@
   "files": [
     "dist/",
     "skills/form-options",
+    "skills/listeners",
     "skills/schema-validation",
     "skills/validation"
   ],

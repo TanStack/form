@@ -1,8 +1,8 @@
 ---
 name: form-options
 description: Use when choosing or sharing typed TanStack Form options, defining
-  initial values, or deciding between formOptions, strictSchema, and looseSchema
-  in any framework adapter.
+  initial values or submission metadata, or deciding between formOptions,
+  strictSchema, and looseSchema in any framework adapter.
 metadata:
   purpose: Choose reusable form options that preserve value and callback inference across framework adapters.
   type: core
@@ -11,11 +11,36 @@ metadata:
 sources:
   - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
   - TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts
+  - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
+  - TanStack/form:packages/form-core/src/submissionAttempt.lib.ts
+  - TanStack/form:packages/form-core/src/submissionHandler.lib.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/form-core/tests/FormApi/formOptions.public.test-d.ts
   - TanStack/form:packages/form-core/tests/validation.test-d.ts
   - TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts
   - TanStack/form:packages/react-form/src/types.public.ts
+  - TanStack/form:packages/angular-form/src/inject-form.ts
+  - TanStack/form:packages/angular-form/src/types.public.ts
+  - TanStack/form:packages/lit-form/src/tanstack-form-controller.ts
+  - TanStack/form:packages/lit-form/src/types.public.ts
+  - TanStack/form:packages/preact-form/src/PreactForm/useForm.public.ts
+  - TanStack/form:packages/preact-form/src/types.public.ts
+  - TanStack/form:packages/solid-form/src/createForm.public.ts
+  - TanStack/form:packages/solid-form/src/types.public.ts
+  - TanStack/form:packages/svelte-form/src/createForm.public.ts
+  - TanStack/form:packages/svelte-form/src/types.public.ts
+  - TanStack/form:packages/vue-form/src/VueForm/useForm.public.ts
+  - TanStack/form:packages/vue-form/src/types.public.ts
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataOrder.test-d.tsx
+  - TanStack/form:packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts
+  - TanStack/form:packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts
+  - TanStack/form:packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
+  - TanStack/form:packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
+  - TanStack/form:packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte
+  - TanStack/form:packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataForm.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/submit-metadata.spec.tsx
   - TanStack/form:examples/react/basic-splitting-form/src/sharedForm.ts
 ---
 
@@ -51,6 +76,34 @@ export const profileOptions = formOptions({
 Pass the result to the adapter's form creation API. Spread it before local overrides when extending it. JavaScript spread replaces properties, including entire validator arrays.
 
 Use the adapter's public package for imports when it already exports these helpers. The core import above shows the shared API. Preserve an existing adapter helper such as `appFormOptions` when it carries registered component types.
+
+## Type submission metadata
+
+Use `onSubmitMeta` for information about the action being submitted, such as saving a draft or publishing. Keep editable data in `defaultValues`.
+
+```ts
+import { formOptions } from '@tanstack/form-core'
+
+type SubmitMeta = { intent: 'save' | 'publish' }
+const defaultSubmitMeta: SubmitMeta = { intent: 'save' }
+
+export const articleOptions = formOptions({
+  defaultValues: { title: '' },
+  onSubmitMeta: defaultSubmitMeta,
+  onSubmit: ({ value, meta }) => {
+    console.log(meta.intent, value.title)
+  },
+  onSubmitInvalid: ({ meta, reason }) => {
+    console.error(meta.intent, reason)
+  },
+})
+```
+
+After creating the form with these options, call `form.handleSubmit({ intent: 'publish' })` to override metadata for one attempt. Use the adapter's form API, such as `controller.api` in Lit. Calling `form.handleSubmit()` or passing `undefined` uses the current form option's default. Other values, including `null`, `false`, and `0`, override the default when the declared metadata type accepts them. An override does not update the default.
+
+The `onSubmitMeta` option determines the metadata type for callbacks and `handleSubmit`. Omitting it infers `undefined`; callbacks and later submission arguments cannot widen that type. Declare the intended union, as above, when more than one action is allowed. Both schema helpers and adapter options helpers preserve this type.
+
+Each attempt captures its metadata before listeners and validation start. Updating the default while async validation is pending affects later attempts. The captured metadata reaches that attempt's validators, submit listeners, `onSubmit`, and `onSubmitInvalid`. Other events receive `undefined`; read [validation](../validation/SKILL.md) for event narrowing and metadata-dependent checks.
 
 ## Type complete schema defaults
 
@@ -90,7 +143,7 @@ export const registrationOptions = formOptions.looseSchema(schema, {
 
 The editable `value.age` includes `null`. Successful schema output has a numeric `age`. Loose defaults do not make the schema accept empty values.
 
-When adding schema validation or using transformed output, read [schema validation](../schema-validation/SKILL.md). When selecting triggers or error visibility, read [validation](../validation/SKILL.md).
+When adding schema validation or using transformed output, read [schema validation](../schema-validation/SKILL.md). When selecting validation triggers or error visibility, read [validation](../validation/SKILL.md). For dependent field updates or autosave, read [listeners](../listeners/SKILL.md).
 
 ## Common mistakes
 

@@ -34,7 +34,7 @@ export function attachPreactFormComponents(
 }
 
 type AnyFieldComponent = FunctionComponent<
-  PreactFormFieldProps<any, any, any, any, never, any, any, any>
+  PreactFormFieldProps<any, any, any, any, never, any, any, any, any>
 >
 
 function createFieldComponent(
@@ -88,7 +88,7 @@ function createSubscribeComponent(
 }
 
 type AnyFormGroupComponent = FunctionComponent<
-  PreactFormGroupProps<any, any, any, any, any, any, any>
+  PreactFormGroupProps<any, any, any, any, any, any, any, any>
 >
 
 function createFormGroupComponent(
@@ -96,7 +96,9 @@ function createFormGroupComponent(
 ): AnyFormGroupComponent {
   const TanStackFormGroup: AnyFormGroupComponent = (props) => {
     const groupRef =
-      Preact.useRef<InternalFormGroupApi<any, any, any, any, any, any>>(null)
+      Preact.useRef<InternalFormGroupApi<any, any, any, any, any, any, any>>(
+        null,
+      )
 
     if (!groupRef.current) {
       groupRef.current = attachPreactFormGroupComponents(
@@ -122,10 +124,11 @@ function createFormGroupComponent(
 }
 
 function attachPreactFormGroupComponents(
-  group: InternalFormGroupApi<any, any, any, any, any, any>,
+  group: InternalFormGroupApi<any, any, any, any, any, any, any>,
   form: InternalPreactFormApi,
 ) {
   type FormGroupComponents = InternalFormGroupApi<
+    any,
     any,
     any,
     any,

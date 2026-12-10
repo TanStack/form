@@ -100,7 +100,9 @@ export type ParseSubmitIssuesFn<TFormData> = (
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
-export interface BaseSubmitContext<TFormData> {
+export interface BaseSubmitContext<TFormData, TSubmitMeta = undefined> {
+  /** Metadata selected when this submission attempt started. */
+  meta: TSubmitMeta
   /**
    * Signals when this submission attempt is invalidated.
    *
@@ -210,7 +212,8 @@ export interface BaseSubmitContext<TFormData> {
 export interface FormSubmitContext<
   TFormData,
   TValidatorOutputs extends readonly unknown[],
-> extends BaseSubmitContext<TFormData> {
+  TSubmitMeta = undefined,
+> extends BaseSubmitContext<TFormData, TSubmitMeta> {
   /**
    * The form values captured when this submission started, without schema
    * transformations applied.
@@ -226,7 +229,7 @@ export interface FormSubmitContext<
    * **Important:** A user may edit fields during submission. `value` and `formApi.state.values` may not
    * be equal.
    */
-  formApi: FormApi<TFormData, ScopedErrorTypes<never, never>>
+  formApi: FormApi<TFormData, ScopedErrorTypes<never, never>, TSubmitMeta>
   /**
    * Outputs from this submission's form validators, in validators array order.
    *
@@ -272,15 +275,20 @@ export type FormOptionsOnSubmitFn<
   TFormData,
   TValidatorOutputs extends readonly unknown[],
   TSubmitReturn,
+  TSubmitMeta = undefined,
 > = (
-  context: NoInfer<FormSubmitContext<TFormData, TValidatorOutputs>>,
+  context: NoInfer<
+    FormSubmitContext<TFormData, TValidatorOutputs, TSubmitMeta>
+  >,
 ) => TSubmitReturn
 
 /**
  * Identifies why a form or form-group submission failed and lets
  * `onSubmitInvalid` suppress its exception.
  */
-export interface SubmitInvalidContext {
+export interface SubmitInvalidContext<TSubmitMeta = undefined> {
+  /** Metadata selected when this submission attempt started. */
+  meta: TSubmitMeta
   /**
    * The same signal passed to this attempt's `onSubmit`, if it ran.
    *
@@ -339,7 +347,8 @@ export interface SubmitInvalidContext {
 export interface FormSubmitInvalidContext<
   in out TFormData,
   TFormError extends ScopedErrorTypes,
-> extends SubmitInvalidContext {
+  TSubmitMeta = undefined,
+> extends SubmitInvalidContext<TSubmitMeta> {
   /**
    * The form values captured when this submission started, without schema
    * transformations applied.
@@ -351,7 +360,7 @@ export interface FormSubmitInvalidContext<
    * The form whose submission failed. Use `formApi.state` to inspect current
    * values and validation state, including edits made since submission started.
    */
-  formApi: FormApi<TFormData, TFormError>
+  formApi: FormApi<TFormData, TFormError, TSubmitMeta>
 }
 
 /**
@@ -402,6 +411,7 @@ export interface FormSubmitInvalidContext<
 export type FormOptionsOnSubmitInvalidFn<
   in out TFormData,
   TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > = (
-  context: FormSubmitInvalidContext<TFormData, TFormError>,
+  context: FormSubmitInvalidContext<TFormData, TFormError, TSubmitMeta>,
 ) => Awaitable<void>

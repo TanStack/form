@@ -25,9 +25,11 @@ import type {
   AnyInternalFormApi,
   InternalBaseFieldMeta,
 } from '@tanstack/form-core/internals'
+import type { AngularSourceSubmitMeta } from './sourceTypes.lib'
 
 export type AngularFieldSource =
-  FormApi<any, any> | InternalFormGroupApi<any, any, any, any, any, any>
+  | FormApi<any, any, any>
+  | InternalFormGroupApi<any, any, any, any, any, any, any>
 
 export type AngularFieldData<TSource extends AngularFieldSource> =
   TSource extends InternalFormGroupApi<
@@ -36,17 +38,26 @@ export type AngularFieldData<TSource extends AngularFieldSource> =
     infer TGroupValue,
     any,
     any,
+    any,
     any
   >
     ? TGroupValue
-    : TSource extends FormApi<infer TFormData, any>
+    : TSource extends FormApi<infer TFormData, any, any>
       ? TFormData
       : never
 
 type AngularParentFormData<TSource extends AngularFieldSource> =
-  TSource extends InternalFormGroupApi<infer TFormData, any, any, any, any, any>
+  TSource extends InternalFormGroupApi<
+    infer TFormData,
+    any,
+    any,
+    any,
+    any,
+    any,
+    any
+  >
     ? TFormData
-    : TSource extends FormApi<infer TFormData, any>
+    : TSource extends FormApi<infer TFormData, any, any>
       ? TFormData
       : never
 
@@ -57,10 +68,11 @@ type AngularSourceFormErrorTypes<TSource extends AngularFieldSource> =
     any,
     any,
     infer TFormErrorTypes,
+    any,
     any
   >
     ? TFormErrorTypes
-    : TSource extends FormApi<any, infer TFormError>
+    : TSource extends FormApi<any, infer TFormError, any>
       ? TFormError
       : never
 
@@ -71,7 +83,8 @@ type AngularSourceGroupErrorTypes<TSource extends AngularFieldSource> =
     any,
     infer TGroupValidators,
     any,
-    infer TSubmitReturn
+    infer TSubmitReturn,
+    any
   >
     ? ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>
     : never
@@ -83,7 +96,8 @@ type AngularSourceFieldApi<
   TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > = FieldApi<
   TFieldName,
@@ -94,21 +108,29 @@ type AngularSourceFieldApi<
     AngularSourceFormErrorTypes<TSource>
   >,
   AngularParentFormData<TSource>,
-  AngularSourceFormErrorTypes<TSource>
+  AngularSourceFormErrorTypes<TSource>,
+  AngularSourceSubmitMeta<TSource>
 >
 
 export type TanStackFieldApi<
   TFormData,
   TFieldName extends DeepKeys<TFormData>,
   TFieldValue extends DeepValue<TFormData, TFieldName>,
-  TFieldValidators extends FieldValidators<TFormData, TFieldName, TFieldValue>,
+  TFieldValidators extends FieldValidators<
+    TFormData,
+    TFieldName,
+    TFieldValue,
+    NoInfer<TSubmitMeta>
+  >,
   TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > = FieldApi<
   TFieldName,
   TFieldValue,
   ToFieldError<TFieldValidators, never, TFormError>,
   TFormData,
-  TFormError
+  TFormError,
+  TSubmitMeta
 >
 
 @Directive()
@@ -119,7 +141,8 @@ abstract class TanStackFieldBase<
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > {
   name = input.required<TFieldName>()
@@ -137,7 +160,8 @@ abstract class TanStackFieldBase<
             AngularSourceFormErrorTypes<TSource>
           >,
           AngularParentFormData<TSource>,
-          AngularSourceFormErrorTypes<TSource>
+          AngularSourceFormErrorTypes<TSource>,
+          NoInfer<AngularSourceSubmitMeta<TSource>>
         >
       >
     >()
@@ -254,7 +278,8 @@ export class TanStackField<
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > extends TanStackFieldBase<
   TSource,
@@ -281,7 +306,8 @@ export class TanStackArrayField<
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > extends TanStackFieldBase<
   TSource,

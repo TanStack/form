@@ -82,7 +82,15 @@ export type TanStackFieldApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends ReactComponentTree,
-> = FieldApi<TFieldName, TFieldValue, TFieldError, TFormData, TFormError> &
+  TSubmitMeta = undefined,
+> = FieldApi<
+  TFieldName,
+  TFieldValue,
+  TFieldError,
+  TFormData,
+  TFormError,
+  TSubmitMeta
+> &
   FieldComponentsMatchingType<TFieldComponents, TFieldValue>
 
 /**
@@ -115,12 +123,14 @@ export interface ReactFormFieldProps<
   in out TFieldValidators extends FieldValidators<
     TFieldData,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<TSubmitMeta>
   >,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends ReactComponentTree,
+  TSubmitMeta = undefined,
 > extends FieldApiOptions<
   TFieldData,
   TFieldName,
@@ -128,7 +138,8 @@ export interface ReactFormFieldProps<
   TFieldValidators,
   TGroupError,
   TFormData,
-  TFormError
+  TFormError,
+  NoInfer<TSubmitMeta>
 > {
   children: (
     fieldApi: TanStackFieldApi<
@@ -137,7 +148,8 @@ export interface ReactFormFieldProps<
       NoInfer<ToFieldError<TFieldValidators, TGroupError, TFormError>>,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ) => ReactNode
 }
@@ -149,12 +161,14 @@ export interface ReactFormArrayFieldProps<
   in out TFieldValidators extends FieldValidators<
     TFieldData,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<TSubmitMeta>
   >,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends ReactComponentTree,
+  TSubmitMeta = undefined,
 > extends ReactFormFieldProps<
   TFieldData,
   TFieldName,
@@ -163,7 +177,8 @@ export interface ReactFormArrayFieldProps<
   TGroupError,
   TFormData,
   TFormError,
-  TFieldComponents
+  TFieldComponents,
+  TSubmitMeta
 > {
   /**
    * Whether `ArrayField` also re-renders when the array field's meta changes.
@@ -181,13 +196,15 @@ export type ReactFormFieldComponent<
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends ReactComponentTree,
+  TSubmitMeta = undefined,
 > = {
   <
     TFieldName extends DeepKeys<TFormData>,
     const TFieldValidators extends FieldValidators<
       TFormData,
       TFieldName,
-      DeepValue<TFormData, TFieldName>
+      DeepValue<TFormData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: ReactFormFieldProps<
@@ -198,7 +215,8 @@ export type ReactFormFieldComponent<
       never,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ): ReactNode
 }
@@ -207,13 +225,15 @@ export type ReactFormArrayFieldComponent<
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends ReactComponentTree,
+  TSubmitMeta = undefined,
 > = {
   <
     TFieldName extends DeepKeysWhereValueIncludes<TFormData, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TFormData,
       TFieldName,
-      DeepValue<TFormData, TFieldName>
+      DeepValue<TFormData, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: ReactFormArrayFieldProps<
@@ -224,7 +244,8 @@ export type ReactFormArrayFieldComponent<
       never,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ): ReactNode
 }
@@ -248,13 +269,15 @@ export interface ReactFormGroupFieldComponent<
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends ReactComponentTree,
+  TSubmitMeta = undefined,
 > {
   <
     TFieldName extends DeepKeys<TGroupValue>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       TFieldName,
-      DeepValue<TGroupValue, TFieldName>
+      DeepValue<TGroupValue, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: ReactFormFieldProps<
@@ -265,7 +288,8 @@ export interface ReactFormGroupFieldComponent<
       TGroupError,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ): ReactNode
 }
@@ -276,13 +300,15 @@ export type ReactFormGroupArrayFieldComponent<
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends ReactComponentTree,
+  TSubmitMeta = undefined,
 > = {
   <
     TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       TFieldName,
-      DeepValue<TGroupValue, TFieldName>
+      DeepValue<TGroupValue, TFieldName>,
+      NoInfer<TSubmitMeta>
     >,
   >(
     props: ReactFormArrayFieldProps<
@@ -293,7 +319,8 @@ export type ReactFormGroupArrayFieldComponent<
       TGroupError,
       TFormData,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ): ReactNode
 }
@@ -305,26 +332,30 @@ export interface ReactFormGroupApi<
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends ReactComponentTree,
+  TSubmitMeta = undefined,
 > extends FormGroupApi<
   TFormData,
   TGroupName,
   TGroupValue,
   TGroupError,
-  TFormError
+  TFormError,
+  TSubmitMeta
 > {
   Field: ReactFormGroupFieldComponent<
     TFormData,
     TGroupValue,
     TGroupError,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >
   ArrayField: ReactFormGroupArrayFieldComponent<
     TFormData,
     TGroupValue,
     TGroupError,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >
   Subscribe: ReactFormGroupSubscribeComponent<TGroupValue, TGroupError>
 }
@@ -333,10 +364,14 @@ export interface ReactFormGroupProps<
   in out TFormData,
   in out TGroupName,
   in out TGroupValue,
-  in out TGroupValidators extends FormGroupValidators<TGroupValue>,
+  in out TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends ReactComponentTree,
   in out TSubmitReturn = void,
+  TSubmitMeta = undefined,
 > extends Omit<
   FormGroupOptions<
     TFormData,
@@ -344,7 +379,8 @@ export interface ReactFormGroupProps<
     TGroupValue,
     TGroupValidators,
     TFormError,
-    TSubmitReturn
+    TSubmitReturn,
+    TSubmitMeta
   >,
   'form'
 > {
@@ -355,7 +391,8 @@ export interface ReactFormGroupProps<
       TGroupValue,
       ToFormGroupErrorTypes<NoInfer<TGroupValidators>, NoInfer<TSubmitReturn>>,
       TFormError,
-      TFieldComponents
+      TFieldComponents,
+      TSubmitMeta
     >,
   ) => ReactNode
 }
@@ -364,11 +401,15 @@ export interface ReactFormGroupComponent<
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends ReactComponentTree,
+  TSubmitMeta = undefined,
 > {
   <
     TGroupName extends DeepKeys<TFormData>,
     TGroupValue extends DeepValue<TFormData, TGroupName>,
-    const TGroupValidators extends FormGroupValidators<TGroupValue>,
+    const TGroupValidators extends FormGroupValidators<
+      TGroupValue,
+      NoInfer<TSubmitMeta>
+    >,
     TSubmitReturn = void,
   >(
     props: ReactFormGroupProps<
@@ -378,7 +419,8 @@ export interface ReactFormGroupComponent<
       TGroupValidators,
       TFormError,
       TFieldComponents,
-      TSubmitReturn
+      TSubmitReturn,
+      TSubmitMeta
     >,
   ): ReactNode
 }
@@ -387,19 +429,31 @@ export interface ReactTanStackFormComponents<
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends ReactComponentTree,
+  TSubmitMeta = undefined,
 > {
   /**
    * TODO docs
    */
-  Field: ReactFormFieldComponent<TFormData, TFormError, TFieldComponents>
+  Field: ReactFormFieldComponent<
+    TFormData,
+    TFormError,
+    TFieldComponents,
+    TSubmitMeta
+  >
 
   ArrayField: ReactFormArrayFieldComponent<
     TFormData,
     TFormError,
-    TFieldComponents
+    TFieldComponents,
+    TSubmitMeta
   >
 
   Subscribe: ReactFormSubscribeComponent<TFormData, TFormError>
 
-  FormGroup: ReactFormGroupComponent<TFormData, TFormError, TFieldComponents>
+  FormGroup: ReactFormGroupComponent<
+    TFormData,
+    TFormError,
+    TFieldComponents,
+    TSubmitMeta
+  >
 }

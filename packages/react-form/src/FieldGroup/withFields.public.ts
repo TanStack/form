@@ -37,8 +37,8 @@ export type FieldGroupFieldComponentsOf<TFieldGroup> =
 export type FieldGroupForm<
   TFieldComponents extends ReactComponentTree = Record<never, never>,
   TFormData = any,
-> = FormApi<TFormData, any> &
-  ReactTanStackFormComponents<TFormData, any, TFieldComponents>
+> = FormApi<TFormData, any, any> &
+  ReactTanStackFormComponents<TFormData, any, TFieldComponents, any>
 
 export type FieldGroupFieldBindingsOf<TFieldGroup, TFormData> =
   FieldGroupFieldsOf<TFieldGroup> extends FieldGroupFields

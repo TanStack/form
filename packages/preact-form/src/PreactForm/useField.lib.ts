@@ -16,6 +16,7 @@ interface InternalFieldProps extends PreactFormFieldProps<
   any,
   any,
   any,
+  any,
   any
 > {
   form: AnyInternalFormApi

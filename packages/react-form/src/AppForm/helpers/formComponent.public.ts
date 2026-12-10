@@ -57,7 +57,8 @@ type AcceptsRegisteredForm<
     ReactFormComponentMap<
       BoundFormComponents<TFormComponents>,
       TFieldComponents
-    >
+    >,
+    any
   > extends NonNullable<TForm>
     ? true
     : false
@@ -93,7 +94,7 @@ export type CompatibleFormComponents<
 
 type AcceptsAnyForm<T> = unknown extends T
   ? false
-  : [NonNullable<T>] extends [FormApi<infer TFormData, infer TFormError>]
+  : [NonNullable<T>] extends [FormApi<infer TFormData, infer TFormError, any>]
     ? unknown extends TFormData
       ? ScopedErrorTypes extends TFormError
         ? true

@@ -255,11 +255,11 @@ type ToValidatorErrorTypes<
  * @typeParam TGroupValidators - Library-managed. Do not specify explicitly.
  */
 export type ToFormGroupErrorTypes<
-  TGroupValidators extends FormGroupValidators<any>,
+  TGroupValidators extends FormGroupValidators<any, any>,
   TSubmitReturn,
 > = ToValidatorErrorTypes<
   TGroupValidators,
-  FormGroupValidators<any>,
+  FormGroupValidators<any, any>,
   TSubmitReturn
 >
 
@@ -277,11 +277,14 @@ export type FallbackToValidationIssue<TError> = [TError] extends [never]
  * @typeParam TFormError - Library-managed. Do not specify explicitly.
  */
 export type ToFieldError<
-  TFieldValidators extends FieldValidators<any, any, any>,
+  TFieldValidators extends FieldValidators<any, any, any, any>,
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
 > = FallbackToValidationIssue<
-  | ExtractValidatorSelfError<TFieldValidators, FieldValidators<any, any, any>>
+  | ExtractValidatorSelfError<
+      TFieldValidators,
+      FieldValidators<any, any, any, any>
+    >
   | ExtractSubfieldError<TGroupError>
   | ExtractSubfieldError<TFormError>
 >

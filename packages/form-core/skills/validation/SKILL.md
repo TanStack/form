@@ -16,8 +16,23 @@ sources:
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/validation.public.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/formValidators.public.ts
+  - TanStack/form:packages/form-core/src/pipeline/validation/ownerValidation.lib.ts
+  - TanStack/form:packages/form-core/src/pipeline/validation/validationContext.lib.ts
+  - TanStack/form:packages/form-core/src/pipeline/eventContext.lib.ts
+  - TanStack/form:packages/form-core/src/pipeline/listeners/formListeners.public.ts
+  - TanStack/form:packages/form-core/src/pipeline/listeners/listeners.public.ts
+  - TanStack/form:packages/form-core/src/pipeline/listeners/listenerContext.lib.ts
+  - TanStack/form:packages/form-core/src/pipeline/listeners/listeners.lib.ts
+  - TanStack/form:packages/form-core/src/FieldApi/fieldEvents.lib.ts
+  - TanStack/form:packages/form-core/src/submissionHandler.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/errorVisibility.public.ts
   - TanStack/form:packages/form-core/tests/validation.test-d.ts
+  - TanStack/form:packages/form-core/tests/validation/submitMetadata.test-d.ts
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataOrder.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitListenerChanges.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx
   - TanStack/form:packages/react-form/tests/public/error-visibility/*
   - TanStack/form:packages/react-form/tests/public/validation-execution/*
   - TanStack/form:packages/react-form/tests/public/submission-handling/group-submission.spec.tsx
@@ -93,6 +108,39 @@ export const contactOptions = formOptions.strictSchema(schema, {
 
 Predicates and debounce callbacks must be synchronous and have no side effects. They can inspect values, touched state, or submission attempts. Their call count is unspecified. Validation-state reads in predicates have no ordering guarantee. Use `bailIfInvalid` when a check depends on earlier validation succeeding.
 
+## Validate for the selected submission action
+
+Form, field, and form-group validators receive the attempt's `meta` on submission. Narrow `context.event` to `'submit'` before using metadata that is required only for submission. Other events, including mount and server validation, receive `undefined`.
+
+```ts
+import { formOptions } from '@tanstack/form-core'
+
+type SubmitMeta = { intent: 'save' | 'publish' }
+const defaultSubmitMeta: SubmitMeta = { intent: 'save' }
+
+export const articleOptions = formOptions({
+  defaultValues: { title: '' },
+  onSubmitMeta: defaultSubmitMeta,
+  validators: [
+    {
+      skipOnSubmit: ({ meta }) => meta?.intent === 'save',
+      run: (context) => {
+        if (context.event === 'submit' && !context.value.title.trim()) {
+          return context.createErrorMap({
+            fields: { title: 'Enter a title before publishing' },
+          })
+        }
+        return undefined
+      },
+    },
+  ],
+})
+```
+
+This check allows saving an incomplete draft and requires a title when submitting with `{ intent: 'publish' }`. Predicate contexts expose optional `meta`, so use optional access in `skipOnSubmit`. Change and blur predicates and debounce callbacks receive `undefined`, even when a listener causes those events during a submission.
+
+Form and field listener `run` contexts also expose `event`: narrow it to `'submit'` to read that attempt's typed metadata. Submit-trigger `when` predicates receive optional metadata, including listeners watching another field. These additions preserve the existing validation scope: parent submission runs parent and field validators; group submission runs that group's validators and fields.
+
 ## Order inexpensive and expensive checks
 
 ```ts
@@ -138,7 +186,7 @@ For a form validator, return a form message for a form-wide error. Use the conte
 
 For a cross-field rule on one field, set that validator's `watchFields` to the other field paths. Its `run` still receives its own field's value; read the other values from `formApi`. Use a form validator and an error map when the rule belongs to the complete form.
 
-For schemas, transforms, or custom parsing, read [schema validation](../schema-validation/SKILL.md). Do not change form values inside a validator.
+For schemas, transforms, or custom parsing, read [schema validation](../schema-validation/SKILL.md). Do not change form values inside a validator. Use [listeners](../listeners/SKILL.md) for dependent field updates and other event-driven side effects.
 
 ## Control error visibility separately
 

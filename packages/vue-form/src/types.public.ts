@@ -43,20 +43,22 @@ import type { TanStackFormApi } from './VueForm/formApiTypes.public'
  */
 export type VueForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? TanStackFormApi<any, any, any>
+    ? TanStackFormApi<any, any, any, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
           infer TFormValidators,
           infer TSubmitReturn,
-          infer TComponents
+          infer TComponents,
+          infer TSubmitMeta
         >
       ? TanStackFormApi<
           TFormData,
           GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
           TComponents extends AnyVueFormComponentMap
             ? TComponents
-            : DefaultVueFormComponentMap
+            : DefaultVueFormComponentMap,
+          TSubmitMeta
         >
       : never
 
@@ -84,18 +86,25 @@ export type VueForm<TOptions extends AnyFormOptions = any> =
  * </script>
  * ```
  */
-export type VueFormField<TValue = any> = FieldApi<string, TValue, any, any, any>
+export type VueFormField<TValue = any> = FieldApi<
+  string,
+  TValue,
+  any,
+  any,
+  any,
+  any
+>
 
 /**
  * The core form API for any form value and error types.
  *
  * @deprecated Use {@link VueForm} for Vue form annotations.
  */
-export type AnyFormApi = FormApi<any, any>
+export type AnyFormApi = FormApi<any, any, any>
 
 /**
  * A core field API for any field name, value, and error types.
  *
  * @deprecated Use {@link VueFormField} for Vue field annotations.
  */
-export type AnyFieldApi = FieldApi<any, any, any, any, any>
+export type AnyFieldApi = FieldApi<any, any, any, any, any, any>

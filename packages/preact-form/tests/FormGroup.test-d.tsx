@@ -11,7 +11,7 @@ import type {
 } from '../src'
 
 type FieldErrorOf<TField> =
-  TField extends FieldApi<any, any, infer TFieldError, any, any>
+  TField extends FieldApi<any, any, infer TFieldError, any, any, any>
     ? TFieldError
     : never
 

@@ -63,7 +63,8 @@ export interface FieldState<out TFieldValue, in out TFieldError> {
 export type UnknownFieldApi<
   TFormData = unknown,
   TFormError extends ScopedErrorTypes = any,
-> = FieldApi<string, unknown, any, TFormData, TFormError>
+  TSubmitMeta = undefined,
+> = FieldApi<string, unknown, any, TFormData, TFormError, TSubmitMeta>
 
 type FieldArrayElement<TFieldValue> = TryGetArrayElementType<TFieldValue>
 
@@ -118,11 +119,12 @@ export interface FieldApi<
   in out TFieldError,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > {
   /**
    * The form that owns this field.
    */
-  form: FormApi<TFormData, TFormError>
+  form: FormApi<TFormData, TFormError, TSubmitMeta>
 
   /**
    * The name of the field.
@@ -217,11 +219,13 @@ export interface FieldApiOptions<
   in out TFieldValidators extends FieldValidators<
     TFieldData,
     TFieldName,
-    TFieldValue
+    TFieldValue,
+    NoInfer<TSubmitMeta>
   >,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > {
   name: TFieldName
   errorVisibility?: ErrorVisibilityFn<TFormData>
@@ -237,7 +241,8 @@ export interface FieldApiOptions<
         TFieldValue,
         NoInfer<ToFieldError<TFieldValidators, TGroupError, TFormError>>,
         TFormData,
-        TFormError
+        TFormError,
+        NoInfer<TSubmitMeta>
       >
     // explicit undefined is tsconfig-dependent, so leave this
     | undefined

@@ -12,6 +12,7 @@ export type PreactAppFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TComponents extends AnyPreactFormComponentMap,
-> = TanStackFormApi<TFormData, TFormError, TComponents> & {
+  TSubmitMeta = undefined,
+> = TanStackFormApi<TFormData, TFormError, TComponents, TSubmitMeta> & {
   AppForm: AppFormComponent
 }

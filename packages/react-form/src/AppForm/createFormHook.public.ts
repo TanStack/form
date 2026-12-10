@@ -95,18 +95,21 @@ export type UseAppFormHook<
   TValidators,
   // void lets omitted onSubmit resolve to no error type
   TSubmitReturn = void,
+  TSubmitMeta = undefined,
 >(
   options: FormOptions<
     TFormData,
     TValidatorConfig,
     TValidators,
     TSubmitReturn,
-    unknown
+    unknown,
+    TSubmitMeta
   >,
 ) => TanStackFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents
+  TComponents,
+  TSubmitMeta
 >
 
 /**
@@ -219,7 +222,7 @@ export function createFormHook<
   const initializeAppForm = createAppFormInitializer(createOptions)
 
   function useExtendedForm(
-    hookOptions: FormOptions<any, any, any, any, unknown>,
+    hookOptions: FormOptions<any, any, any, any, unknown, any>,
   ) {
     const form = useInternalForm(hookOptions, initializeAppForm)
     return form

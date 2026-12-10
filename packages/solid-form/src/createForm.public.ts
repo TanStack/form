@@ -13,6 +13,7 @@ export type CreateFormHook = <
   const TValidatorConfig extends unknown[],
   TValidators,
   TSubmitReturn,
+  TSubmitMeta = undefined,
 >(
   options: Accessor<
     FormOptions<
@@ -20,13 +21,15 @@ export type CreateFormHook = <
       TValidatorConfig,
       TValidators,
       TSubmitReturn,
-      unknown
+      unknown,
+      TSubmitMeta
     >
   >,
 ) => TanStackFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
-  DefaultSolidFormComponentMap
+  DefaultSolidFormComponentMap,
+  TSubmitMeta
 >
 
 function createFormHook(options: Accessor<AnyFormOptions>) {

@@ -8,8 +8,9 @@ export function injectSelector<
   TFormData,
   TFormError extends ScopedErrorTypes,
   const TSelected = NoInfer<FormState<TFormData, TFormError>>,
+  TSubmitMeta = undefined,
 >(
-  form: FormApi<TFormData, TFormError>,
+  form: FormApi<TFormData, TFormError, TSubmitMeta>,
   selector: (state: NoInfer<FormState<TFormData, TFormError>>) => TSelected = (
     state,
   ) => state as never,

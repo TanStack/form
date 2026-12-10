@@ -67,23 +67,26 @@ export type UseAppFormHook<TComponents extends AnyVueFormComponentMap> = <
   const TValidatorConfig extends unknown[],
   TValidators,
   TSubmitReturn,
+  TSubmitMeta = undefined,
 >(
   options: FormOptions<
     TFormData,
     TValidatorConfig,
     TValidators,
     TSubmitReturn,
-    unknown
+    unknown,
+    TSubmitMeta
   >,
 ) => VueAppFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents
+  TComponents,
+  TSubmitMeta
 >
 
 export interface AppFormHookResult<TComponents extends AnyVueFormComponentMap> {
   appFormOptions: FormOptionsApi<TComponents>
   defineAppFieldGroup: DefineFieldGroupFn<TComponents['fieldComponents']>
   useAppForm: UseAppFormHook<TComponents>
-  useFormContext: () => VueAppFormApi<any, any, TComponents>
+  useFormContext: () => VueAppFormApi<any, any, TComponents, any>
 }

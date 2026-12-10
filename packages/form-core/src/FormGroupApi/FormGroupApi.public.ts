@@ -3,7 +3,7 @@ import type {
   ScopedErrorTypes,
   ToFormGroupErrorTypes,
 } from '../validation/state.public'
-import type { FormApi } from '../FormApi/FormApi.public'
+import type { FormApi, HandleSubmitFn } from '../FormApi/FormApi.public'
 import type {
   BaseSubmitContext,
   SubmitInvalidContext,
@@ -39,7 +39,8 @@ export interface FormGroupSubmitContext<
   out TOutputs,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
-> extends BaseSubmitContext<TGroupValue> {
+  TSubmitMeta = undefined,
+> extends BaseSubmitContext<TGroupValue, TSubmitMeta> {
   /**
    * The group values captured when this submission started, without schema
    * transformations applied.
@@ -55,7 +56,7 @@ export interface FormGroupSubmitContext<
    * **Important:** A user may edit fields during submission. `value` may differ
    * from the group values in `formApi.state.values`.
    */
-  formApi: FormApi<TFormData, TFormError>
+  formApi: FormApi<TFormData, TFormError, TSubmitMeta>
   /**
    * The group handling this submission.
    *
@@ -68,7 +69,8 @@ export interface FormGroupSubmitContext<
     TGroupName,
     TGroupValue,
     TGroupError,
-    TFormError
+    TFormError,
+    TSubmitMeta
   >
   /**
    * Outputs from this submission's group validators, in validators array order.
@@ -121,18 +123,20 @@ export interface FormGroupSubmitInvalidContext<
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
-> extends SubmitInvalidContext {
+  TSubmitMeta = undefined,
+> extends SubmitInvalidContext<TSubmitMeta> {
   /** The group values for the failed submission. */
   value: TGroupValue
   /** The parent form API handling the failed submission. */
-  formApi: FormApi<TFormData, TFormError>
+  formApi: FormApi<TFormData, TFormError, TSubmitMeta>
   /** The group API handling the failed submission. */
   groupApi: FormGroupApi<
     TFormData,
     TGroupName,
     TGroupValue,
     TGroupError,
-    TFormError
+    TFormError,
+    TSubmitMeta
   >
 }
 
@@ -140,9 +144,13 @@ export type FormGroupSubmitFn<
   in out TFormData,
   in out TGroupName,
   in out TGroupValue,
-  in out TGroupValidators extends FormGroupValidators<TGroupValue>,
+  in out TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   in out TFormError extends ScopedErrorTypes,
   out TSubmitReturn,
+  TSubmitMeta = undefined,
 > = (
   context: FormGroupSubmitContext<
     TFormData,
@@ -150,7 +158,8 @@ export type FormGroupSubmitFn<
     TGroupValue,
     ToFormGroupOutputs<NoInfer<TGroupValidators>>,
     ToFormGroupErrorTypes<NoInfer<TGroupValidators>, never>,
-    TFormError
+    TFormError,
+    TSubmitMeta
   >,
 ) => TSubmitReturn
 
@@ -191,13 +200,15 @@ export type FormGroupOnSubmitInvalidFn<
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > = (
   context: FormGroupSubmitInvalidContext<
     TFormData,
     TGroupName,
     TGroupValue,
     TGroupError,
-    TFormError
+    TFormError,
+    TSubmitMeta
   >,
 ) => Awaitable<void>
 
@@ -205,11 +216,15 @@ export interface FormGroupOptions<
   in out TFormData,
   in out TGroupName,
   in out TGroupValue,
-  in out TGroupValidators extends FormGroupValidators<TGroupValue>,
+  in out TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   in out TFormError extends ScopedErrorTypes,
   in out TSubmitReturn = void,
+  TSubmitMeta = undefined,
 > {
-  form: FormApi<TFormData, TFormError>
+  form: FormApi<TFormData, TFormError, TSubmitMeta>
   name: TGroupName
 
   // FormOptions-style inference from each validator's triggers could be added
@@ -223,7 +238,7 @@ export interface FormGroupOptions<
       Record<
         Exclude<
           keyof TGroupValidators[K],
-          keyof FormGroupValidator<TGroupValue>
+          keyof FormGroupValidator<TGroupValue, NoInfer<TSubmitMeta>>
         >,
         never
       >
@@ -248,7 +263,8 @@ export interface FormGroupOptions<
     TGroupValue,
     TGroupValidators,
     TFormError,
-    TSubmitReturn
+    TSubmitReturn,
+    NoInfer<TSubmitMeta>
   >
   /**
    * Called when group validation fails or validation or submission throws. The
@@ -272,7 +288,8 @@ export interface FormGroupOptions<
         TGroupName,
         TGroupValue,
         NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>,
-        TFormError
+        TFormError,
+        NoInfer<TSubmitMeta>
       >
     // explicit undefined is tsconfig-dependent, so leave this
     | undefined
@@ -303,8 +320,9 @@ export interface FormGroupApi<
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > {
-  readonly form: FormApi<TFormData, TFormError>
+  readonly form: FormApi<TFormData, TFormError, TSubmitMeta>
   readonly name: TGroupName
 
   atom: ReadonlyAtom<FormGroupState<TGroupValue, TGroupError>>
@@ -320,6 +338,6 @@ export interface FormGroupApi<
    * Exceptions reject after submission state is cleaned up, unless
    * `onSubmitInvalid` calls `preventThrow()`.
    */
-  handleSubmit: () => Promise<Array<FormattedValidationError<TGroupValue>>>
+  handleSubmit: HandleSubmitFn<TGroupValue, TSubmitMeta>
   reset: () => void
 }

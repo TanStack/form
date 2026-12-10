@@ -6,7 +6,7 @@ import type { AnyFormOptions } from '@tanstack/form-core'
 import type { VueTanStackFormComponents } from './Components.public'
 
 export interface InternalVueFormApi
-  extends AnyInternalFormApi, VueTanStackFormComponents<any, any, any> {}
+  extends AnyInternalFormApi, VueTanStackFormComponents<any, any, any, any> {}
 
 export function initializeForm(options: AnyFormOptions): InternalVueFormApi {
   return attachVueFormComponents(new InternalFormApi(options), null)

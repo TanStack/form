@@ -1,18 +1,21 @@
 import type { AnyInternalFieldApi } from '../../FieldApi/FieldApi.lib'
-import type { UnknownFieldApi } from '../../FieldApi/FieldApi.public'
 import type { AnyInternalFormApi } from '../../FormApi/FormApi.lib'
-import type { FormListenerContext } from './formListeners.public'
+import type { FormListenerTriggers } from './formListeners.public'
 import type {
-  FieldListenerContext,
+  FieldListenerTriggers,
   ListenerPredicateContext,
 } from './listeners.public'
 
 export interface FormListenerContextInput {
+  event: FormListenerTriggers
+  submitMeta?: unknown
   triggerFieldApi?: AnyInternalFieldApi
   formApi: AnyInternalFormApi
 }
 
 export interface FieldListenerContextInput {
+  event: FieldListenerTriggers
+  submitMeta?: unknown
   fieldApi: AnyInternalFieldApi
   formApi: AnyInternalFormApi
 }
@@ -20,7 +23,8 @@ export interface FieldListenerContextInput {
 type InputContext = FormListenerContextInput | FieldListenerContextInput
 
 export type ListenerContext =
-  FormListenerContext<any, any> | FieldListenerContext<any, any, any, any, any>
+  | ReturnType<typeof createFormListenerContext>
+  | ReturnType<typeof createFieldListenerContext>
 
 function isFormContext(ctx: InputContext): ctx is FormListenerContextInput {
   return 'triggerFieldApi' in ctx
@@ -34,11 +38,12 @@ function getContextValue(context: InputContext) {
 
 export function createListenerPredicateContext(
   context: InputContext,
-): ListenerPredicateContext<any, any> {
+): ListenerPredicateContext<any, any, unknown> {
   return {
     triggerFieldApi: (isFormContext(context)
       ? context.triggerFieldApi
       : context.fieldApi) as never,
+    meta: context.event === 'submit' ? context.submitMeta : undefined,
     formApi: context.formApi,
     value: getContextValue(context),
   }
@@ -47,10 +52,12 @@ export function createListenerPredicateContext(
 export function createFormListenerContext(
   input: FormListenerContextInput,
   signal: AbortSignal,
-): FormListenerContext<any, any> {
+) {
   return {
+    event: input.event,
+    meta: input.submitMeta,
     formApi: input.formApi,
-    triggerFieldApi: input.triggerFieldApi as never,
+    triggerFieldApi: input.triggerFieldApi,
     value: input.formApi.state.values,
     signal,
   }
@@ -59,10 +66,12 @@ export function createFormListenerContext(
 export function createFieldListenerContext(
   input: FieldListenerContextInput,
   signal: AbortSignal,
-): FieldListenerContext<any, any, any, any, any> {
+) {
   return {
     value: input.fieldApi.value,
     fieldApi: input.fieldApi,
+    event: input.event,
+    meta: input.submitMeta,
     formApi: input.formApi,
     signal,
   }

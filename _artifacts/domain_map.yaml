@@ -11,6 +11,9 @@ domains:
   - name: Validation
     slug: validation
     description: Validate editable values, expose errors, and obtain submission output.
+  - name: Form side effects
+    slug: form-effects
+    description: Respond to form and field events with dependent updates and asynchronous work.
   - name: React composition
     slug: react-composition
     description: Share typed form access, registered controls, reusable field sections, and scoped wizard steps.
@@ -34,9 +37,11 @@ skills:
       - looseSchema
       - defaultValues
       - option reuse
+      - onSubmitMeta defaults and per-attempt overrides
     tasks:
       - Choose an options helper and preserve inferred values and callbacks when reusing options across forms.
       - Type complete or incomplete defaults from a schema's input type.
+      - Type submission actions and select metadata for each attempt without changing editable values or later defaults.
     failure_modes:
       - mistake: Supply explicit library-managed generic arguments
         mechanism: Form creation and options helpers infer connected value, validator, and callback types through multiple generic parameters.
@@ -54,6 +59,12 @@ skills:
         mechanism: Untyped callbacks lose context, while empty arrays and literals can restrict editable values.
         correct_pattern: Use formOptions at declaration and widen defaults or select a schema helper.
         source: packages/form-core/tests/FormApi/formOptions.public.test-d.ts
+        priority: HIGH
+        status: active
+      - mistake: Infer submission metadata from a callback or later handleSubmit argument
+        mechanism: The onSubmitMeta option determines the metadata type; omitting it infers undefined, and a literal default can remain narrow.
+        correct_pattern: Declare the intended metadata type on the default and pass a compatible override to handleSubmit for each action.
+        source: packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
         priority: HIGH
         status: active
   - name: schema-validation
@@ -106,10 +117,12 @@ skills:
       - watchFields
       - createErrorMap
       - errorVisibility
+      - event narrowing and submission metadata
     tasks:
       - Configure interaction and submission validation without changing validator array lengths or confusing error visibility with validity.
       - Reuse scheduling policies and place expensive async checks after inexpensive validation.
       - Target field errors from form validators and watch dependencies for field rules.
+      - Use captured submission metadata in validators and distinguish submit events from interaction events.
     failure_modes:
       - mistake: Reuse v1 event-keyed validator configuration
         mechanism: The current API uses ordered run objects and separate trigger policies.
@@ -128,6 +141,12 @@ skills:
         mechanism: Error visibility controls exposed errors without changing validity.
         correct_pattern: Configure errorVisibility separately and check invalid submission.
         source: packages/react-form/tests/public/error-visibility/SubmissionVisibility.tsx
+        priority: HIGH
+        status: active
+      - mistake: Read submission metadata as if every event carried an attempt
+        mechanism: Validator and listener run contexts carry metadata on submit; other events receive undefined, and predicate contexts expose optional metadata.
+        correct_pattern: Narrow run contexts by event and use optional access in metadata-dependent predicates such as skipOnSubmit.
+        source: packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx
         priority: HIGH
         status: active
   - name: async-initial-values
@@ -177,6 +196,7 @@ skills:
       - defaultOptions.forms, defaultOptions.fields, and defaultOptions.formGroups
       - replacement and ordered composition of default listeners and invalid-submit callbacks
       - error type inference and ValidationIssue fallback
+      - unknown metadata in shared listeners and invalid-submit callbacks
     type: framework
     failure_modes:
       - mistake: Reuse v1 app component wiring
@@ -218,6 +238,7 @@ skills:
       - ReactForm
       - nearest form owner
       - shared error types
+      - shared submission metadata type
     type: framework
     failure_modes:
       - mistake: Treat context access as a subscription
@@ -340,6 +361,7 @@ skills:
       - group.handleSubmit
       - group.Subscribe
       - group error types and ValidationIssue fallback
+      - parent metadata defaults and explicit forwarding to final submission
       - relative field paths
       - step navigation
       - complete form validation
@@ -377,6 +399,7 @@ skills:
       - ReactFormField
       - typed form props
       - shared form instance
+      - shared onSubmitMeta inference
       - appFormOptions
       - shared error types
     type: framework
@@ -399,7 +422,77 @@ skills:
         source: packages/react-form/src/types.public.ts
         priority: HIGH
         status: active
+      - mistake: Add onSubmitMeta only where the parent form is created
+        mechanism: ReactForm derived from shared options without onSubmitMeta retains an undefined metadata type.
+        correct_pattern: Include onSubmitMeta with defaultValues and validators when those options define the shared form contract.
+        source: packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
+        priority: HIGH
+        status: active
+  - name: listeners
+    slug: listeners
+    domain: form-effects
+    description: Configure form and field side effects through shared listener triggers, watched fields, and cancellation.
+    type: core
+    packages:
+      - '@tanstack/form-core'
+    tasks:
+      - Configure dependent field updates and cancellable autosave through shared form and field listeners.
+      - Choose listener scope and read the listening field's context when a watched field changes.
+      - Distinguish submission attempts from successful submission and narrow typed submission metadata.
+    covers:
+      - listener arrays with triggers and run
+      - when predicates and triggerDebounceMs
+      - watchFields and listener ownership
+      - dependent value updates and change loops
+      - asynchronous work, promises, and AbortSignal
+      - explicit field unmount triggers and application-owned form exit policy
+      - automatic event boundaries at form groups
+      - onSubmitMeta and event narrowing
+    failure_modes:
+      - mistake: Use validation or rendering subscriptions for dependent value updates
+        mechanism: Validators must not change values, and rendered state subscriptions serve a different task from event-driven side effects.
+        correct_pattern: Configure listeners for side effects, validators for errors, and adapter subscriptions for rendered output.
+        source: packages/form-core/src/pipeline/listeners/listeners.public.ts
+        priority: HIGH
+        status: active
+      - mistake: Treat a watched event as the listening field's replacement context
+        mechanism: A field listener retains its own value and fieldApi; its predicates also identify the listening field through triggerFieldApi.
+        correct_pattern: Read dependencies through formApi, or use a form listener when the exact triggering field must select the operation.
+        source: packages/form-core/src/pipeline/listeners/listenerContext.lib.ts
+        priority: HIGH
+        status: active
+      - mistake: Await autosave implicitly through handleSubmit or rely on listener array completion order
+        mechanism: Returned listener promises do not delay validation or submission, and debounced or asynchronous callbacks can finish in a different order.
+        correct_pattern: Return asynchronous work, await dependent operations inside one callback, and put required submission saves in onSubmit.
+        source: packages/form-core/src/pipeline/listeners/listeners.lib.ts
+        priority: HIGH
+        status: active
+      - mistake: Apply an obsolete asynchronous result or assume unmount alone aborts autosave
+        mechanism: Cancellation is cooperative; unmount must trigger a new execution of the same field listener to replace pending work, and form listeners have no unmount trigger.
+        correct_pattern: Forward the invocation signal and check it after awaiting; use an explicit field unmount trigger or application lifecycle cancellation for work that must stop on exit.
+        source: packages/form-core/src/FormApi/FormApi.lib.ts
+        priority: HIGH
+        status: active
+      - mistake: Expect a parent form listener to receive automatic events from inside a form group
+        mechanism: Automatic change and blur notifications stop at the owning group, and group submission excludes parent form listeners.
+        correct_pattern: Attach a field listener and use explicit watched paths when dependencies cross groups.
+        source: packages/react-form/tests/public/group-events/group-events.spec.tsx
+        priority: HIGH
+        status: active
+      - mistake: Assume a submit listener means validation succeeded
+        mechanism: Submit listeners run for attempts before validation; other events carry no submission metadata.
+        correct_pattern: Save valid data in onSubmit, narrow listener contexts by event, and use optional metadata access in predicates.
+        source: packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx
+        priority: HIGH
+        status: active
 tensions:
+  - name: Event side effects versus validation and rendering
+    skills:
+      - listeners
+      - validation
+      - subscriptions
+    description: Dependent value updates, validity checks, and reactive rendered output need different APIs.
+    implication: Use listeners for side effects, validators for errors, and the adapter's subscriptions for rendered state.
   - name: Editable input versus parsed output
     skills:
       - form-options
@@ -443,6 +536,24 @@ tensions:
     description: Typed props check each component boundary, while a context hook cannot establish provider compatibility from its type.
     implication: Prefer typed props for extracted sections; use context when avoiding intermediate props is needed and keep provider compatibility explicit.
 cross_references:
+  - from: listeners
+    to: validation
+    reason: Listener return values do not affect validity or guarantee successful submission.
+  - from: listeners
+    to: form-options
+    reason: Shared options preserve callback inference and define submission metadata defaults and overrides.
+  - from: form-options
+    to: listeners
+    reason: Shared options can configure dependent field updates and autosave.
+  - from: validation
+    to: listeners
+    reason: Value-changing side effects belong in listeners rather than validators.
+  - from: app-forms
+    to: listeners
+    reason: Shared listener composition uses the core event, scope, and cancellation behavior.
+  - from: subscriptions
+    to: listeners
+    reason: Event-driven side effects are a separate task from rendered subscriptions.
   - from: form-options
     to: schema-validation
     reason: Selecting a schema helper does not register validation.
@@ -521,7 +632,7 @@ cross_references:
 gaps:
   - skill: future adapter batches
     question: Which adapter tasks should follow the shared core batch?
-    context: The React batch now covers asynchronous defaults, registered components, typed form splitting, context, arrays, field groups, subscriptions, and form-group wizard submission. Other adapters, server integrations, and standalone listener workflows remain unassessed.
+    context: The React batch covers asynchronous defaults, registered components, typed form splitting, context, arrays, field groups, subscriptions, and form-group wizard submission. Shared listener guidance now covers side effects across adapters. Other adapter workflows and server integrations remain unassessed.
     status: open
   - skill: consumer evaluation
     question: Do fresh consumer agents discover and complete these tasks through Intent?
@@ -530,6 +641,10 @@ gaps:
   - skill: broader consumer evaluation
     question: How do adjacent non-load tasks, repeated prompts, and other agents behave?
     context: The first evaluation covers one positive task per skill. Negative activation tasks, repeats, and a without-skill comparison remain unmeasured.
+    status: open
+  - skill: Listener consumer evaluation
+    question: Do fresh consumers discover and correctly apply framework-agnostic listener guidance?
+    context: The listener examples and public behavior checks can be verified directly. Fresh consumer discovery, repeated prompts, and a without-skill comparison remain unmeasured.
     status: open
   - skill: React consumer evaluation
     question: Do fresh consumers discover and complete the six React tasks?

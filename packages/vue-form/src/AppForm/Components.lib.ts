@@ -6,7 +6,7 @@ import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
 import type { AnyVueFormComponentMap } from './componentMap.public'
 import type { VueAppFormApi } from './VueAppFormApi.public'
 
-type AnyVueAppFormApi = VueAppFormApi<any, any, AnyVueFormComponentMap>
+type AnyVueAppFormApi = VueAppFormApi<any, any, AnyVueFormComponentMap, any>
 
 export function attachVueAppFormComponents(
   form: AnyInternalFormApi,

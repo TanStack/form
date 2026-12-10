@@ -23,7 +23,12 @@ import type {
 } from '../PreactForm/Components.public'
 import type { InternalPreactFormApi } from '../PreactForm/PreactFormApi.lib'
 
-type AnyPreactAppFormApi = PreactAppFormApi<any, any, AnyPreactFormComponentMap>
+type AnyPreactAppFormApi = PreactAppFormApi<
+  any,
+  any,
+  AnyPreactFormComponentMap,
+  any
+>
 
 export function attachPreactAppFormComponents(
   form: AnyInternalFormApi,
@@ -67,7 +72,7 @@ function createAppForm(form: AnyInternalFormApi): AppFormComponent {
 }
 
 type AnyFieldComponent = FunctionComponent<
-  PreactFormFieldProps<any, any, any, any, never, any, any, any>
+  PreactFormFieldProps<any, any, any, any, never, any, any, any, any>
 >
 
 function createFieldWithContext(
@@ -93,7 +98,7 @@ function createFieldWithContext(
 }
 
 type AnyFormGroupComponent = FunctionComponent<
-  PreactFormGroupProps<any, any, any, any, any, any, any>
+  PreactFormGroupProps<any, any, any, any, any, any, any, any>
 >
 
 function createFormGroupWithContext(
@@ -101,7 +106,9 @@ function createFormGroupWithContext(
 ): AnyFormGroupComponent {
   const TanStackFormGroup: AnyFormGroupComponent = (props) => {
     const groupRef =
-      Preact.useRef<InternalFormGroupApi<any, any, any, any, any, any>>(null)
+      Preact.useRef<InternalFormGroupApi<any, any, any, any, any, any, any>>(
+        null,
+      )
 
     if (!groupRef.current) {
       groupRef.current = attachAppFormGroupComponents(
@@ -127,10 +134,11 @@ function createFormGroupWithContext(
 }
 
 function attachAppFormGroupComponents(
-  group: InternalFormGroupApi<any, any, any, any, any, any>,
+  group: InternalFormGroupApi<any, any, any, any, any, any, any>,
   form: InternalPreactFormApi,
 ) {
   type GroupWithComponents = InternalFormGroupApi<
+    any,
     any,
     any,
     any,

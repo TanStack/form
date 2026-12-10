@@ -13,9 +13,16 @@ requires: []
 sources:
   - TanStack/form:examples/react/multi-step-wizard/src/features/wizard/*
   - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts
+  - TanStack/form:packages/form-core/src/submissionHandler.lib.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
   - TanStack/form:packages/react-form/tests/FormGroup.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataForm.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/submit-metadata.spec.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/group-submission.spec.tsx
   - TanStack/form:packages/react-form/tests/public/group-events/FullPathGroupField.tsx
 ---
@@ -136,6 +143,14 @@ The two address steps have the same value shape, so they share one rendered grou
 `group.handleSubmit()` validates the group's fields and group validators. Invalid results prevent its `onSubmit` callback, so navigation belongs in that callback. Group submission leaves unrelated fields and parent validators out of that attempt. Omit `triggers` or use `triggers: []` for submission-only validation. This applies to form, field, and form-group validators; `skipOnSubmit` controls whether they run on submission.
 
 The last group's callback awaits `form.handleSubmit()`. Only the parent's `onSubmit` saves the complete form. A successful group submission does not prove the complete form is valid. Do not use the group's `isSubmitSuccessful` to declare the wizard complete.
+
+## Pass submission metadata between steps
+
+Configure the metadata type and default with the parent form's `onSubmitMeta` option. Groups inherit that type and use the parent's current default when `group.handleSubmit()` omits metadata or receives `undefined`. A group cannot configure its own metadata default.
+
+Call `group.handleSubmit(metadata)` to override it for that attempt. Group validators, participating field validators and submit listeners, `onSubmit`, and `onSubmitInvalid` receive the captured metadata. This includes subfields rendered through either the form or group API. Group submission still excludes parent validators and parent submit listeners.
+
+A group override does not change the parent's default. To carry the action into final parent submission, forward it explicitly from the group's callback: `onSubmit={async ({ meta }) => { await form.handleSubmit(meta) }}`. Load `@tanstack/form-core#form-options` for typed defaults and `@tanstack/form-core#validation` for event narrowing and conditional checks.
 
 ## Keep paths and lifecycle scoped
 

@@ -16,21 +16,25 @@ declare const unknownField: AngularFormField<unknown>
 declare const neverField: AngularFormField<never>
 
 test('erases form values and errors while preserving the core-object shims', () => {
-  expectTypeOf<AngularForm>().toEqualTypeOf<FormApi<any, any>>()
+  expectTypeOf<AngularForm>().toEqualTypeOf<FormApi<any, any, any>>()
   expectTypeOf<AngularForm<any>>().toEqualTypeOf<AngularForm>()
-  expectTypeOf<AnyFormApi>().toEqualTypeOf<FormApi<any, any>>()
-  expectTypeOf<AnyFieldApi>().toEqualTypeOf<FieldApi<any, any, any, any, any>>()
+  expectTypeOf<AnyFormApi>().toEqualTypeOf<FormApi<any, any, any>>()
+  expectTypeOf<AnyFieldApi>().toEqualTypeOf<
+    FieldApi<any, any, any, any, any, any>
+  >()
   expectTypeOf<AnyFieldApi['name']>().toBeAny()
 })
 
 test('keeps canonical field names as strings when the value is erased', () => {
   expectTypeOf<AngularFormField>().toEqualTypeOf<
-    FieldApi<string, any, any, any, any>
+    FieldApi<string, any, any, any, any, any>
   >()
   expectTypeOf<AngularFormField<any>>().toEqualTypeOf<AngularFormField>()
   expectTypeOf<AngularFormField['name']>().toEqualTypeOf<string>()
   expectTypeOf<AngularFormField['value']>().toBeAny()
-  expectTypeOf<AngularFormField['form']>().toEqualTypeOf<FormApi<any, any>>()
+  expectTypeOf<AngularFormField['form']>().toEqualTypeOf<
+    FormApi<any, any, any>
+  >()
   expectTypeOf<AngularFormField['errors']>().toEqualTypeOf<
     Array<ValidationIssue>
   >()

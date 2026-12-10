@@ -16,18 +16,21 @@ export type UseFormHook<in out TComponents extends AnyReactFormComponentMap> = <
   TValidators,
   // void lets omitted onSubmit resolve to no error type
   TSubmitReturn = void,
+  TSubmitMeta = undefined,
 >(
   options: FormOptions<
     TFormData,
     TValidatorConfig,
     TValidators,
     TSubmitReturn,
-    unknown
+    unknown,
+    TSubmitMeta
   >,
 ) => TanStackFormApi<
   TFormData,
   GetFormErrorTypes<TValidators, TSubmitReturn>,
-  TComponents
+  TComponents,
+  TSubmitMeta
 >
 
 function useFormHook(options: AnyFormOptions) {

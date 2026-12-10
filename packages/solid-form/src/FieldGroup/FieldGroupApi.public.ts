@@ -27,12 +27,14 @@ export interface FieldGroupFieldComponent<
       FieldValidators<
         TFieldData,
         TFieldName,
-        DeepValue<TFieldData, TFieldName>
+        DeepValue<TFieldData, TFieldName>,
+        any
       >,
       ScopedErrorTypes,
       unknown,
       ScopedErrorTypes,
-      TFieldComponents
+      TFieldComponents,
+      any
     >,
   ): JSX.Element
 }
@@ -49,12 +51,14 @@ export interface FieldGroupArrayFieldComponent<
       FieldValidators<
         TFieldData,
         TFieldName,
-        DeepValue<TFieldData, TFieldName>
+        DeepValue<TFieldData, TFieldName>,
+        any
       >,
       ScopedErrorTypes,
       unknown,
       ScopedErrorTypes,
-      TFieldComponents
+      TFieldComponents,
+      any
     >,
   ): JSX.Element
 }

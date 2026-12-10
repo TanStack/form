@@ -22,6 +22,8 @@ interface SubmissionField {
 }
 
 export interface SubmissionInput {
+  /** Metadata selected when the attempt starts. */
+  submitMeta: unknown
   /**
    * Full form value reference used to capture each participating field's value.
    */
@@ -77,6 +79,8 @@ export class SubmissionAttempt<TError = any> {
    * Doesn't clonee it.
    */
   readonly value: any
+  /** Metadata captured before submission notifications and validation. */
+  readonly submitMeta: unknown
   private readonly onFinish: (
     attempt: SubmissionAttempt<TError>,
     successful: boolean,
@@ -125,6 +129,7 @@ export class SubmissionAttempt<TError = any> {
     onFinish: (attempt: SubmissionAttempt<TError>, successful: boolean) => void,
   ) {
     this.value = input.value
+    this.submitMeta = input.submitMeta
     this.validators = input.validators?.slice() ?? null
     this.onFinish = onFinish
     this.signal = this.controller.signal

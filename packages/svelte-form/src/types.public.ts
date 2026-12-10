@@ -43,20 +43,22 @@ import type { TanStackFormApi } from './formApiTypes.public'
  */
 export type SvelteForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? TanStackFormApi<any, any, any>
+    ? TanStackFormApi<any, any, any, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
           infer TFormValidators,
           infer TSubmitReturn,
-          infer TComponents
+          infer TComponents,
+          infer TSubmitMeta
         >
       ? TanStackFormApi<
           TFormData,
           GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
           TComponents extends AnySvelteFormComponentMap
             ? TComponents
-            : DefaultSvelteFormComponentMap
+            : DefaultSvelteFormComponentMap,
+          TSubmitMeta
         >
       : never
 
@@ -89,6 +91,7 @@ export type SvelteFormField<TValue = any> = FieldApi<
   TValue,
   any,
   any,
+  any,
   any
 >
 
@@ -97,11 +100,11 @@ export type SvelteFormField<TValue = any> = FieldApi<
  *
  * @deprecated Use {@link SvelteForm} for Svelte form annotations.
  */
-export type AnyFormApi = FormApi<any, any>
+export type AnyFormApi = FormApi<any, any, any>
 
 /**
  * A core field API for any field name, value, and error types.
  *
  * @deprecated Use {@link SvelteFormField} for Svelte field annotations.
  */
-export type AnyFieldApi = FieldApi<any, any, any, any, any>
+export type AnyFieldApi = FieldApi<any, any, any, any, any, any>

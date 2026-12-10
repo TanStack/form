@@ -67,13 +67,15 @@ export async function validateServerValues<
   const TValidatorConfig extends unknown[],
   TValidators,
   TSubmitReturn,
+  TSubmitMeta = undefined,
 >(
   options: FormOptions<
     TFormData,
     TValidatorConfig,
     TValidators,
     TSubmitReturn,
-    unknown
+    unknown,
+    TSubmitMeta
   >,
   values: TFormData,
 ): Promise<ServerValidateResult<TFormData, TValidators>> {

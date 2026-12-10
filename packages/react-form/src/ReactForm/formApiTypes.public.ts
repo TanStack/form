@@ -9,14 +9,31 @@ type ExtendedFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends ReactComponentTree,
-> = FormApi<TFormData, TFormError> &
-  ReactTanStackFormComponents<TFormData, TFormError, TFieldComponents>
+  TSubmitMeta = undefined,
+> = FormApi<TFormData, TFormError, TSubmitMeta> &
+  ReactTanStackFormComponents<
+    TFormData,
+    TFormError,
+    TFieldComponents,
+    TSubmitMeta
+  >
 
 export type TanStackFormApi<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TComponents extends AnyReactFormComponentMap,
+  TSubmitMeta = undefined,
 > = unknown extends TComponents['formComponents']
-  ? ExtendedFormApi<TFormData, TFormError, TComponents['fieldComponents']>
-  : ExtendedFormApi<TFormData, TFormError, TComponents['fieldComponents']> &
+  ? ExtendedFormApi<
+      TFormData,
+      TFormError,
+      TComponents['fieldComponents'],
+      TSubmitMeta
+    >
+  : ExtendedFormApi<
+      TFormData,
+      TFormError,
+      TComponents['fieldComponents'],
+      TSubmitMeta
+    > &
       TComponents['formComponents']

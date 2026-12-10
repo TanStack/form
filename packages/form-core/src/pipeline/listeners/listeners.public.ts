@@ -1,3 +1,7 @@
+import type {
+  NonSubmitEventContext,
+  SubmitEventContext,
+} from '../eventContext.lib'
 import type { FormListenerTriggers } from './formListeners.public'
 import type { FormApi } from '../../FormApi/FormApi.public'
 import type { FieldApi, UnknownFieldApi } from '../../FieldApi/FieldApi.public'
@@ -25,9 +29,13 @@ export type FieldListenerTriggers = FormListenerTriggers | 'unmount'
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TValue - Library-managed. Do not specify explicitly.
  */
-export interface ListenerPredicateContext<in out TFormData, out TValue> {
+export interface ListenerPredicateContext<
+  in out TFormData,
+  out TValue,
+  TSubmitMeta = undefined,
+> {
   /** The form associated with the listener event. */
-  formApi: FormApi<TFormData, any>
+  formApi: FormApi<TFormData, any, TSubmitMeta>
   /**
    * The field associated with the listener event, when available.
    *
@@ -35,9 +43,10 @@ export interface ListenerPredicateContext<in out TFormData, out TValue> {
    * the event came from one of its `watchFields`. It is `undefined` for
    * form-level `'mount'`, `'reset'`, and `'submit'` events.
    */
-  triggerFieldApi?: UnknownFieldApi<TFormData>
+  triggerFieldApi?: UnknownFieldApi<TFormData, any, TSubmitMeta>
   /** The value in the listener's scope when the event occurred. */
   value: TValue
+  meta?: TSubmitMeta
 }
 
 /**
@@ -54,8 +63,12 @@ export interface ListenerPredicateContext<in out TFormData, out TValue> {
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TValue - Library-managed. Do not specify explicitly.
  */
-export type ListenerPredicateFn<in out TFormData, in out TValue> = (
-  context: ListenerPredicateContext<TFormData, TValue>,
+export type ListenerPredicateFn<
+  in out TFormData,
+  in out TValue,
+  TSubmitMeta = undefined,
+> = (
+  context: ListenerPredicateContext<TFormData, TValue, TSubmitMeta>,
 ) => boolean
 
 /**
@@ -69,6 +82,7 @@ export interface ListenerTriggerConfig<
   out TTriggers extends FieldListenerTriggers,
   in out TFormData,
   in out TValue,
+  TSubmitMeta = undefined,
 > {
   /** The event to match before evaluating `when`. */
   trigger: TTriggers
@@ -84,7 +98,7 @@ export interface ListenerTriggerConfig<
    *
    * @default true
    */
-  when?: boolean | ListenerPredicateFn<TFormData, TValue>
+  when?: boolean | ListenerPredicateFn<TFormData, TValue, TSubmitMeta>
 }
 
 /**
@@ -113,7 +127,8 @@ export type ListenerTriggerOption<
   TTriggers extends FieldListenerTriggers,
   TFormData,
   TValue,
-> = TTriggers | ListenerTriggerConfig<TTriggers, TFormData, TValue>
+  TSubmitMeta = undefined,
+> = TTriggers | ListenerTriggerConfig<TTriggers, TFormData, TValue, TSubmitMeta>
 
 /**
  * Calculates a listener's debounce delay from the current event context.
@@ -132,8 +147,12 @@ export type ListenerTriggerOption<
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TValue - Library-managed. Do not specify explicitly.
  */
-export type ListenerDebounceFn<in out TFormData, in out TValue> = (
-  context: ListenerPredicateContext<TFormData, TValue>,
+export type ListenerDebounceFn<
+  in out TFormData,
+  in out TValue,
+  TSubmitMeta = undefined,
+> = (
+  context: ListenerPredicateContext<TFormData, TValue, TSubmitMeta>,
 ) => number
 
 /**
@@ -147,6 +166,7 @@ export interface Listener<
   out TTriggers extends FieldListenerTriggers,
   in out TFormData,
   in out TValue,
+  TSubmitMeta = undefined,
 > {
   /**
    * The debounce delay in milliseconds before the listener runs.
@@ -158,7 +178,8 @@ export interface Listener<
    *
    * @default 0
    */
-  triggerDebounceMs?: number | ListenerDebounceFn<TFormData, TValue>
+  triggerDebounceMs?:
+    number | ListenerDebounceFn<TFormData, TValue, TSubmitMeta>
   /**
    * The events that can invoke the listener.
    *
@@ -176,24 +197,18 @@ export interface Listener<
    * ],
    * ```
    */
-  triggers: Array<ListenerTriggerOption<TTriggers, TFormData, TValue>>
+  triggers: Array<
+    ListenerTriggerOption<TTriggers, TFormData, TValue, TSubmitMeta>
+  >
 }
 
-/**
- * Context passed to a field listener.
- *
- * @typeParam TFieldName - Library-managed. Do not specify explicitly.
- * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
- * @typeParam TFieldError - Library-managed. Do not specify explicitly.
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TFormError - Library-managed. Do not specify explicitly.
- */
-export interface FieldListenerContext<
+interface BaseFieldListenerContext<
   out TFieldName,
   in out TFieldValue,
   in out TFieldError,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta,
 > {
   /** The listening field's value when the callback begins executing. */
   value: TFieldValue
@@ -208,10 +223,11 @@ export interface FieldListenerContext<
     TFieldValue,
     TFieldError,
     TFormData,
-    TFormError
+    TFormError,
+    TSubmitMeta
   >
   /** The form that owns the field. */
-  formApi: FormApi<TFormData, TFormError>
+  formApi: FormApi<TFormData, TFormError, TSubmitMeta>
   /**
    * Aborted when this invocation is canceled or replaced by a newer one.
    *
@@ -220,6 +236,98 @@ export interface FieldListenerContext<
    */
   signal: AbortSignal
 }
+
+interface FieldListenerSubmitContext<
+  out TFieldName,
+  in out TFieldValue,
+  in out TFieldError,
+  in out TFormData,
+  in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta,
+>
+  extends
+    BaseFieldListenerContext<
+      TFieldName,
+      TFieldValue,
+      TFieldError,
+      TFormData,
+      TFormError,
+      TSubmitMeta
+    >,
+    SubmitEventContext<TSubmitMeta> {}
+
+interface FieldListenerNonSubmitContext<
+  out TFieldName,
+  in out TFieldValue,
+  in out TFieldError,
+  in out TFormData,
+  in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta,
+  TEvent extends FieldListenerTriggers,
+>
+  extends
+    BaseFieldListenerContext<
+      TFieldName,
+      TFieldValue,
+      TFieldError,
+      TFormData,
+      TFormError,
+      TSubmitMeta
+    >,
+    NonSubmitEventContext<TEvent> {}
+
+type FieldListenerEventContext<
+  TFieldName,
+  TFieldValue,
+  TFieldError,
+  TFormData,
+  TFormError extends ScopedErrorTypes,
+  TSubmitMeta,
+  TEvent extends FieldListenerTriggers,
+> = TEvent extends 'submit'
+  ? FieldListenerSubmitContext<
+      TFieldName,
+      TFieldValue,
+      TFieldError,
+      TFormData,
+      TFormError,
+      TSubmitMeta
+    >
+  : FieldListenerNonSubmitContext<
+      TFieldName,
+      TFieldValue,
+      TFieldError,
+      TFormData,
+      TFormError,
+      TSubmitMeta,
+      TEvent
+    >
+
+/**
+ * Context passed to a field listener.
+ *
+ * @typeParam TFieldName - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldError - Library-managed. Do not specify explicitly.
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ * @typeParam TFormError - Library-managed. Do not specify explicitly.
+ */
+export type FieldListenerContext<
+  TFieldName,
+  TFieldValue,
+  TFieldError,
+  TFormData,
+  TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
+> = FieldListenerEventContext<
+  TFieldName,
+  TFieldValue,
+  TFieldError,
+  TFormData,
+  TFormError,
+  TSubmitMeta,
+  FieldListenerTriggers
+>
 
 /**
  * A callback invoked when a field listener runs.
@@ -250,18 +358,20 @@ export type FieldListenerFn<
   in out TFieldError,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > = (
   context: FieldListenerContext<
     TFieldName,
     TFieldValue,
     TFieldError,
     TFormData,
-    TFormError
+    TFormError,
+    TSubmitMeta
   >,
 ) => void
 
 /** A field listener with type-erased field and form types. */
-export type AnyFieldListener = FieldListener<any, any, any, any, any, any>
+export type AnyFieldListener = FieldListener<any, any, any, any, any, any, any>
 
 /**
  * A listener configured on a field.
@@ -301,7 +411,13 @@ export interface FieldListener<
   in out TFieldError,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
-> extends Listener<FieldListenerTriggers, TFieldData, TFieldValue> {
+  TSubmitMeta = undefined,
+> extends Listener<
+  FieldListenerTriggers,
+  TFieldData,
+  TFieldValue,
+  TSubmitMeta
+> {
   /**
    * Called when an enabled field trigger occurs.
    *
@@ -324,7 +440,8 @@ export interface FieldListener<
     TFieldValue,
     TFieldError,
     TFormData,
-    TFormError
+    TFormError,
+    TSubmitMeta
   >
   /**
    * Other fields whose matching events should also invoke this listener.
@@ -379,6 +496,7 @@ export type FieldListeners<
   TFieldError,
   TFormData,
   TFormError extends ScopedErrorTypes,
+  TSubmitMeta = undefined,
 > = Array<
   FieldListener<
     TFieldData,
@@ -386,6 +504,7 @@ export type FieldListeners<
     TFieldValue,
     TFieldError,
     TFormData,
-    TFormError
+    TFormError,
+    TSubmitMeta
   >
 >

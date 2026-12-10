@@ -26,11 +26,17 @@ export type FieldGroupFieldComponent<
     TFieldData,
     TFieldName,
     DeepValue<TFieldData, TFieldName>,
-    FieldValidators<TFieldData, TFieldName, DeepValue<TFieldData, TFieldName>>,
+    FieldValidators<
+      TFieldData,
+      TFieldName,
+      DeepValue<TFieldData, TFieldName>,
+      any
+    >,
     ScopedErrorTypes,
     unknown,
     ScopedErrorTypes,
-    TFieldComponents
+    TFieldComponents,
+    any
   > &
     PublicProps,
 ) => VueComponentInstance<
@@ -38,11 +44,17 @@ export type FieldGroupFieldComponent<
     TFieldData,
     TFieldName,
     DeepValue<TFieldData, TFieldName>,
-    FieldValidators<TFieldData, TFieldName, DeepValue<TFieldData, TFieldName>>,
+    FieldValidators<
+      TFieldData,
+      TFieldName,
+      DeepValue<TFieldData, TFieldName>,
+      any
+    >,
     ScopedErrorTypes,
     unknown,
     ScopedErrorTypes,
-    TFieldComponents
+    TFieldComponents,
+    any
   >,
   {
     default: {
@@ -53,14 +65,16 @@ export type FieldGroupFieldComponent<
           FieldValidators<
             TFieldData,
             TFieldName,
-            DeepValue<TFieldData, TFieldName>
+            DeepValue<TFieldData, TFieldName>,
+            any
           >,
           ScopedErrorTypes,
           ScopedErrorTypes
         >,
         unknown,
         ScopedErrorTypes,
-        TFieldComponents
+        TFieldComponents,
+        unknown
       >
     }
   }
@@ -76,11 +90,17 @@ export type FieldGroupArrayFieldComponent<
     TFieldData,
     TFieldName,
     DeepValue<TFieldData, TFieldName>,
-    FieldValidators<TFieldData, TFieldName, DeepValue<TFieldData, TFieldName>>,
+    FieldValidators<
+      TFieldData,
+      TFieldName,
+      DeepValue<TFieldData, TFieldName>,
+      any
+    >,
     ScopedErrorTypes,
     unknown,
     ScopedErrorTypes,
-    TFieldComponents
+    TFieldComponents,
+    any
   > &
     PublicProps,
 ) => VueComponentInstance<
@@ -88,11 +108,17 @@ export type FieldGroupArrayFieldComponent<
     TFieldData,
     TFieldName,
     DeepValue<TFieldData, TFieldName>,
-    FieldValidators<TFieldData, TFieldName, DeepValue<TFieldData, TFieldName>>,
+    FieldValidators<
+      TFieldData,
+      TFieldName,
+      DeepValue<TFieldData, TFieldName>,
+      any
+    >,
     ScopedErrorTypes,
     unknown,
     ScopedErrorTypes,
-    TFieldComponents
+    TFieldComponents,
+    any
   >,
   {
     default: {
@@ -103,14 +129,16 @@ export type FieldGroupArrayFieldComponent<
           FieldValidators<
             TFieldData,
             TFieldName,
-            DeepValue<TFieldData, TFieldName>
+            DeepValue<TFieldData, TFieldName>,
+            any
           >,
           ScopedErrorTypes,
           ScopedErrorTypes
         >,
         unknown,
         ScopedErrorTypes,
-        TFieldComponents
+        TFieldComponents,
+        unknown
       >
     }
   }

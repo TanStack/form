@@ -23,12 +23,14 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
     any,
     infer TFormValidators,
     infer TSubmitReturn,
-    infer TComponents
+    infer TComponents,
+    infer TSubmitMeta
   >
     ? TanStackFormApi<
         TFormData,
         GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
-        ComponentOrDefault<TComponents>
+        ComponentOrDefault<TComponents>,
+        TSubmitMeta
       >
     : never
 
@@ -65,11 +67,11 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
 export type ReactForm<
   TOptions extends AnyFormOptions | FormOptionsApi<unknown> = any,
 > = unknown extends TOptions
-  ? TanStackFormApi<any, any, any>
+  ? TanStackFormApi<any, any, any, any>
   : TOptions extends AnyFormOptions
     ? OptionsInferredForm<TOptions>
     : TOptions extends FormOptionsApi<infer TComponents>
-      ? TanStackFormApi<any, any, ComponentOrDefault<TComponents>>
+      ? TanStackFormApi<any, any, ComponentOrDefault<TComponents>, any>
       : never
 
 /**
@@ -100,6 +102,7 @@ export type ReactFormField<TValue = any> = FieldApi<
   TValue,
   any,
   any,
+  any,
   any
 >
 
@@ -108,11 +111,11 @@ export type ReactFormField<TValue = any> = FieldApi<
  *
  * @deprecated Use {@link ReactForm} for React form annotations.
  */
-export type AnyFormApi = FormApi<any, any>
+export type AnyFormApi = FormApi<any, any, any>
 
 /**
  * A field API for any field name, value, and error types.
  *
  * @deprecated Use {@link ReactFormField} for React field annotations.
  */
-export type AnyFieldApi = FieldApi<any, any, any, any, any>
+export type AnyFieldApi = FieldApi<any, any, any, any, any, any>

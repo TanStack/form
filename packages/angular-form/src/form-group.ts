@@ -26,11 +26,16 @@ export class TanStackFormGroup<
   TFormData,
   const TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
-  const TGroupValidators extends FormGroupValidators<TGroupValue>,
+  const TGroupValidators extends FormGroupValidators<
+    TGroupValue,
+    NoInfer<TSubmitMeta>
+  >,
   TFormError extends ScopedErrorTypes,
   TSubmitReturn = void,
+  TSubmitMeta = undefined,
 > {
-  tanstackFormGroup = input.required<FormApi<TFormData, TFormError>>()
+  tanstackFormGroup =
+    input.required<FormApi<TFormData, TFormError, TSubmitMeta>>()
   name = input.required<TGroupName>()
   validators = input<NoInfer<TGroupValidators>>()
   onSubmit =
@@ -41,7 +46,8 @@ export class TanStackFormGroup<
         TGroupValue,
         TGroupValidators,
         TFormError,
-        TSubmitReturn
+        TSubmitReturn,
+        NoInfer<TSubmitMeta>
       >
     >()
   onSubmitInvalid =
@@ -51,7 +57,8 @@ export class TanStackFormGroup<
         TGroupName,
         TGroupValue,
         NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>,
-        TFormError
+        TFormError,
+        NoInfer<TSubmitMeta>
       >
     >()
 
@@ -62,7 +69,8 @@ export class TanStackFormGroup<
     TGroupValue,
     TGroupValidators,
     TFormError,
-    TSubmitReturn
+    TSubmitReturn,
+    TSubmitMeta
   > | null = null
 
   private getOptions() {
