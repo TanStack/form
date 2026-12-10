@@ -3,7 +3,7 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "a222c61bf00e965ac82b36558e233610516825a04a7315ba0dfa1b7a47e594d8",
+      "fingerprint": "108797ae7d002b5dfa327117db21e75831af18cecdb687022876d60aab6109b1",
       "snapshot": {
         "examples/react/basic-splitting-form/src/sharedForm.ts": "38b1c538d02c1f2238e3c85f82d56b6528d2034ccbf07cc8df596cacb17a71c9",
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
@@ -20,7 +20,7 @@
         "packages/form-core/tests/validation.test-d.ts": "3badef1cd3f7d06f1f7657851b4f75ed9880d6d380a31bd4ac8f77ed71c5b8cf",
         "packages/lit-form/src/tanstack-form-controller.ts": "c1ca49f8f221dd77ac379cc7338998ff2a0d3da413a53c2719b822e5b49e143f",
         "packages/lit-form/src/types.public.ts": "c310f473529976a913ca950ee0b1f8295dc232e938f9b53d0b0d7b6cd303ff8b",
-        "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "6fed2245353e990c26cc649a5610b5bdd3d04c9edd7f16296c9a40d72827ca71",
+        "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "f9459970f7d55d4d38f6a0839923ecbf18fa5804d189d2a36e261eb4d1a06350",
         "packages/preact-form/src/PreactForm/useForm.public.ts": "afec03711189e3bf20e8ec0f7de46a82b6060ebe043ae2c4139990751298018a",
         "packages/preact-form/src/types.public.ts": "133fb790b620e969f4a4d8750c6d00d9b86970119e87bef839a64d7018f25c2b",
         "packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "31da5801a2f93d565855bc152bc107364a78476ed1fb1772e2a60e2702d39e69",
@@ -40,11 +40,11 @@
         "packages/vue-form/src/types.public.ts": "33cd9376006edc263c595d57056b3ee26449e05efe5911e1060c8d6a1a042111",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "30fda41b3f82fe7e338a9f7c2df838d29411b35b",
+      "head": "1071a974fd79f9cdb5e97a99033e1756674c5bc2",
       "outcome": "no-change",
       "reason": "Trivial changes",
       "evidence": [
-        "Changed: packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts at 30fda41b3f82fe7e338a9f7c2df838d29411b35b"
+        "Changed: packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts at 1071a974fd79f9cdb5e97a99033e1756674c5bc2"
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
@@ -122,7 +122,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2f8954ee18616279172a386b0241698c34fafb65d5d758ab4250bc8dd27bafdd",
+      "fingerprint": "40bdbfcafbc2539ebfe634f38159ad2aba073eb723b9b0e599538e6695cff962",
       "snapshot": {
         "_artifacts/domain_map.yaml": "c22e6797fec13ccb093de7ce498ec6dd3b20e0edba0ce6a0cd7fbe95309890d3",
         "_artifacts/skill_spec.md": "1d7d1cd436b9a8df92e15c28df26bcb9940e2a761a6737be9736a9ca0e243fcb",
@@ -210,7 +210,7 @@
         "packages/form-core/tests/validation/submitMetadata.test-d.ts": "693966f28e9c74657814785e7bcc3243707c549e56b17367bdc24ff841c11698",
         "packages/lit-form/src/tanstack-form-controller.ts": "c1ca49f8f221dd77ac379cc7338998ff2a0d3da413a53c2719b822e5b49e143f",
         "packages/lit-form/src/types.public.ts": "c310f473529976a913ca950ee0b1f8295dc232e938f9b53d0b0d7b6cd303ff8b",
-        "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "6fed2245353e990c26cc649a5610b5bdd3d04c9edd7f16296c9a40d72827ca71",
+        "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "f9459970f7d55d4d38f6a0839923ecbf18fa5804d189d2a36e261eb4d1a06350",
         "packages/preact-form/src/PreactForm/useForm.public.ts": "afec03711189e3bf20e8ec0f7de46a82b6060ebe043ae2c4139990751298018a",
         "packages/preact-form/src/types.public.ts": "133fb790b620e969f4a4d8750c6d00d9b86970119e87bef839a64d7018f25c2b",
         "packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "31da5801a2f93d565855bc152bc107364a78476ed1fb1772e2a60e2702d39e69",
@@ -327,11 +327,11 @@
         "packages/vue-form/src/types.public.ts": "33cd9376006edc263c595d57056b3ee26449e05efe5911e1060c8d6a1a042111",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "30fda41b3f82fe7e338a9f7c2df838d29411b35b",
+      "head": "1071a974fd79f9cdb5e97a99033e1756674c5bc2",
       "outcome": "no-change",
       "reason": "Trivial changes",
       "evidence": [
-        "Changed: packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts at 30fda41b3f82fe7e338a9f7c2df838d29411b35b"
+        "Changed: packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts at 1071a974fd79f9cdb5e97a99033e1756674c5bc2"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
