@@ -30,7 +30,10 @@ import type {
   AnyFieldApiOptions,
   AnyInternalFieldApi,
   AnyInternalFormApi,
+  FormDataOf,
+  FormErrorTypesOf,
   InternalBaseFieldMeta,
+  SubmitMetaOf,
 } from '@tanstack/form-core/internals'
 import type { ReactiveController, ReactiveControllerHost } from 'lit'
 import type { Part, PartInfo } from 'lit/directive.js'
@@ -169,22 +172,17 @@ export interface LitSubscribeMethod<TState> {
 }
 
 export type LitFormGroupApi<
-  TFormData,
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
-  TFormError extends ScopedErrorTypes,
-  TSubmitMeta = undefined,
-> = FormGroupApi<
-  TGroupValue,
-  TGroupError,
-  FormApi<TFormData, TFormError, TSubmitMeta>
-> &
+  TForm,
+> = FormGroupApi<TGroupValue, TGroupError, TForm> &
   LitFieldMethods<
     TGroupValue,
-    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
-    TFormData,
-    TFormError,
-    TSubmitMeta
+    | ExtractSubfieldError<TGroupError>
+    | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+    FormDataOf<TForm>,
+    FormErrorTypesOf<TForm>,
+    SubmitMetaOf<TForm>
   > &
   LitSubscribeMethod<FormGroupState<TGroupValue, TGroupError>>
 
@@ -409,11 +407,9 @@ export class TanStackFormController<
     >,
     render: RenderCallback<
       LitFormGroupApi<
-        TFormData,
         TGroupValue,
         ToFormGroupErrorTypes<TGroupValidators, NoInfer<TGroupSubmitReturn>>,
-        TFormError,
-        TSubmitMeta
+        FormApi<TFormData, TFormError, TSubmitMeta>
       >
     >,
   ): unknown {

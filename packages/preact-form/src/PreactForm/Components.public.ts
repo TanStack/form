@@ -1,4 +1,9 @@
 import type {
+  FormDataOf,
+  FormErrorTypesOf,
+  SubmitMetaOf,
+} from '@tanstack/form-core/internals'
+import type {
   DeepKeys,
   DeepKeysWhereValueIncludes,
   DeepValue,
@@ -279,32 +284,28 @@ export type PreactFormGroupArrayFieldComponent<
 }
 
 export interface PreactFormGroupApi<
-  in out TFormData,
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
-  TSubmitMeta = undefined,
-> extends FormGroupApi<
-  TGroupValue,
-  TGroupError,
-  FormApi<TFormData, TFormError, TSubmitMeta>
-> {
+> extends FormGroupApi<TGroupValue, TGroupError, TForm> {
   Field: PreactFormGroupFieldComponent<
-    TFormData,
+    FormDataOf<TForm>,
     TGroupValue,
-    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
-    TFormError,
+    | ExtractSubfieldError<TGroupError>
+    | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+    FormErrorTypesOf<TForm>,
     TFieldComponents,
-    TSubmitMeta
+    SubmitMetaOf<TForm>
   >
   ArrayField: PreactFormGroupArrayFieldComponent<
-    TFormData,
+    FormDataOf<TForm>,
     TGroupValue,
-    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
-    TFormError,
+    | ExtractSubfieldError<TGroupError>
+    | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+    FormErrorTypesOf<TForm>,
     TFieldComponents,
-    TSubmitMeta
+    SubmitMetaOf<TForm>
   >
   Subscribe: PreactFormGroupSubscribeComponent<TGroupValue, TGroupError>
 }
@@ -335,12 +336,10 @@ export interface PreactFormGroupProps<
 > {
   children: (
     groupApi: PreactFormGroupApi<
-      TFormData,
       TGroupValue,
       ToFormGroupErrorTypes<NoInfer<TGroupValidators>, NoInfer<TSubmitReturn>>,
-      TFormError,
-      TFieldComponents,
-      TSubmitMeta
+      FormApi<TFormData, TFormError, TSubmitMeta>,
+      TFieldComponents
     >,
   ) => CrossVersionPreactNode
 }

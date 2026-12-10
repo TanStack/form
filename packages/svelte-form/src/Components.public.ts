@@ -1,4 +1,9 @@
 import type {
+  FormDataOf,
+  FormErrorTypesOf,
+  SubmitMetaOf,
+} from '@tanstack/form-core/internals'
+import type {
   DeepKeys,
   DeepKeysWhereValueIncludes,
   DeepValue,
@@ -275,32 +280,28 @@ export type SvelteFormGroupArrayFieldComponent<
   WithoutFunction<Component>
 
 export interface SvelteFormGroupApi<
-  TFormData,
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
-  TFormError extends ScopedErrorTypes,
+  TForm,
   TFieldComponents extends Record<string, Component<any>>,
-  TSubmitMeta = undefined,
-> extends FormGroupApi<
-  TGroupValue,
-  TGroupError,
-  FormApi<TFormData, TFormError, TSubmitMeta>
-> {
+> extends FormGroupApi<TGroupValue, TGroupError, TForm> {
   Field: SvelteFormGroupFieldComponent<
-    TFormData,
+    FormDataOf<TForm>,
     TGroupValue,
-    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
-    TFormError,
+    | ExtractSubfieldError<TGroupError>
+    | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+    FormErrorTypesOf<TForm>,
     TFieldComponents,
-    TSubmitMeta
+    SubmitMetaOf<TForm>
   >
   ArrayField: SvelteFormGroupArrayFieldComponent<
-    TFormData,
+    FormDataOf<TForm>,
     TGroupValue,
-    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
-    TFormError,
+    | ExtractSubfieldError<TGroupError>
+    | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+    FormErrorTypesOf<TForm>,
     TFieldComponents,
-    TSubmitMeta
+    SubmitMetaOf<TForm>
   >
   Subscribe: SvelteFormGroupSubscribeComponent<TGroupValue, TGroupError>
 }
@@ -332,15 +333,13 @@ export interface SvelteFormGroupProps<
   children: Snippet<
     [
       SvelteFormGroupApi<
-        TFormData,
         TGroupValue,
         ToFormGroupErrorTypes<
           NoInfer<TGroupValidators>,
           NoInfer<TSubmitReturn>
         >,
-        TFormError,
-        TFieldComponents,
-        TSubmitMeta
+        FormApi<TFormData, TFormError, TSubmitMeta>,
+        TFieldComponents
       >,
     ]
   >

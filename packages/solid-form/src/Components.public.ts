@@ -1,4 +1,9 @@
 import type {
+  FormDataOf,
+  FormErrorTypesOf,
+  SubmitMetaOf,
+} from '@tanstack/form-core/internals'
+import type {
   DeepKeys,
   DeepKeysWhereValueIncludes,
   DeepValue,
@@ -284,62 +289,42 @@ export interface SolidFormGroupArrayFieldComponent<
 }
 
 export interface SolidFormGroupApi<
-  TFormData,
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
-  TFormError extends ScopedErrorTypes,
+  TForm,
   TFieldComponents extends Record<string, Component<any>>,
-  TSubmitMeta = undefined,
-> extends FormGroupApi<
-  TGroupValue,
-  TGroupError,
-  FormApi<TFormData, TFormError, TSubmitMeta>
-> {
+> extends FormGroupApi<TGroupValue, TGroupError, TForm> {
   Field: SolidFormGroupFieldComponent<
-    TFormData,
+    FormDataOf<TForm>,
     TGroupValue,
-    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
-    TFormError,
+    | ExtractSubfieldError<TGroupError>
+    | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+    FormErrorTypesOf<TForm>,
     TFieldComponents,
-    TSubmitMeta
+    SubmitMetaOf<TForm>
   >
   ArrayField: SolidFormGroupArrayFieldComponent<
-    TFormData,
+    FormDataOf<TForm>,
     TGroupValue,
-    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
-    TFormError,
+    | ExtractSubfieldError<TGroupError>
+    | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+    FormErrorTypesOf<TForm>,
     TFieldComponents,
-    TSubmitMeta
+    SubmitMetaOf<TForm>
   >
   Subscribe: SolidFormGroupSubscribeComponent<TGroupValue, TGroupError>
 }
 
 export type SolidFormGroupAccessor<
-  TFormData,
   TGroupValue,
   TGroupErrorTypes extends ScopedErrorTypes,
-  TFormErrorTypes extends ScopedErrorTypes,
+  TForm,
   TFieldComponents extends Record<string, Component<any>>,
-  TSubmitMeta = undefined,
 > = Accessor<
-  SolidFormGroupApi<
-    TFormData,
-    TGroupValue,
-    TGroupErrorTypes,
-    TFormErrorTypes,
-    TFieldComponents,
-    TSubmitMeta
-  >
+  SolidFormGroupApi<TGroupValue, TGroupErrorTypes, TForm, TFieldComponents>
 > &
   Pick<
-    SolidFormGroupApi<
-      TFormData,
-      TGroupValue,
-      TGroupErrorTypes,
-      TFormErrorTypes,
-      TFieldComponents,
-      TSubmitMeta
-    >,
+    SolidFormGroupApi<TGroupValue, TGroupErrorTypes, TForm, TFieldComponents>,
     'Field' | 'ArrayField' | 'Subscribe'
   >
 
@@ -369,12 +354,10 @@ export interface SolidFormGroupProps<
 > {
   children: (
     groupApi: SolidFormGroupAccessor<
-      TFormData,
       TGroupValue,
       ToFormGroupErrorTypes<NoInfer<TGroupValidators>, NoInfer<TSubmitReturn>>,
-      TFormError,
-      TFieldComponents,
-      TSubmitMeta
+      FormApi<TFormData, TFormError, TSubmitMeta>,
+      TFieldComponents
     >,
   ) => JSX.Element
 }

@@ -1,4 +1,9 @@
 import type {
+  FormDataOf,
+  FormErrorTypesOf,
+  SubmitMetaOf,
+} from '@tanstack/form-core/internals'
+import type {
   DeepKeys,
   DeepKeysWhereValueIncludes,
   DeepValue,
@@ -349,32 +354,28 @@ export type VueFormGroupArrayFieldComponent<
 >
 
 export interface VueFormGroupApi<
-  in out TFormData,
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
-  in out TFormError extends ScopedErrorTypes,
+  in out TForm,
   in out TFieldComponents extends Record<string, Component>,
-  TSubmitMeta = undefined,
-> extends FormGroupApi<
-  TGroupValue,
-  TGroupError,
-  FormApi<TFormData, TFormError, TSubmitMeta>
-> {
+> extends FormGroupApi<TGroupValue, TGroupError, TForm> {
   Field: VueFormGroupFieldComponent<
-    TFormData,
+    FormDataOf<TForm>,
     TGroupValue,
-    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
-    TFormError,
+    | ExtractSubfieldError<TGroupError>
+    | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+    FormErrorTypesOf<TForm>,
     TFieldComponents,
-    TSubmitMeta
+    SubmitMetaOf<TForm>
   >
   ArrayField: VueFormGroupArrayFieldComponent<
-    TFormData,
+    FormDataOf<TForm>,
     TGroupValue,
-    ExtractSubfieldError<TGroupError> | ExtractSubfieldError<TFormError>,
-    TFormError,
+    | ExtractSubfieldError<TGroupError>
+    | ExtractSubfieldError<FormErrorTypesOf<TForm>>,
+    FormErrorTypesOf<TForm>,
     TFieldComponents,
-    TSubmitMeta
+    SubmitMetaOf<TForm>
   >
   Subscribe: VueFormGroupSubscribeComponent<TGroupValue, TGroupError>
 }
@@ -445,15 +446,13 @@ export type VueFormGroupComponent<
   {
     default: {
       group: VueFormGroupApi<
-        TFormData,
         TGroupValue,
         ToFormGroupErrorTypes<
           NoInfer<TGroupValidators>,
           NoInfer<TSubmitReturn>
         >,
-        TFormError,
-        TFieldComponents,
-        TSubmitMeta
+        FormApi<TFormData, TFormError, TSubmitMeta>,
+        TFieldComponents
       >
     }
   }

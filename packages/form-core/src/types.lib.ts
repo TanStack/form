@@ -1,5 +1,18 @@
 import type { AnyInternalFieldApi } from './FieldApi/FieldApi.lib'
+import type { FormApi } from './FormApi/FormApi.public'
 import type { FieldUpdateOptions } from './types.public'
+
+export type FormDataOf<TForm> = unknown extends TForm
+  ? any
+  : TForm extends FormApi<infer TFormData, any, any>
+    ? TFormData
+    : never
+
+export type FormErrorTypesOf<TForm> = unknown extends TForm
+  ? any
+  : TForm extends FormApi<any, infer TFormError, any>
+    ? TFormError
+    : never
 
 export type SubmitMetaOf<TForm> = unknown extends TForm
   ? any

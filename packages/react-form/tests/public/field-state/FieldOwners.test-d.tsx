@@ -5,6 +5,7 @@ import type {
   FormApi,
   FormGroupApi,
   HandleSubmitFn,
+  ReactFormGroupApi,
   ScopedErrorTypes,
 } from '../../../src'
 
@@ -20,6 +21,11 @@ type GroupError = { message: string; source: 'group' }
 type GroupFieldError = { message: string; source: 'group-field' }
 type FieldError = { message: string; source: 'field' }
 type Owner = FormApi<Values, ScopedErrorTypes<FormError, FormFieldError>, Meta>
+
+type GroupErrorsOf<TGroup> =
+  TGroup extends ReactFormGroupApi<any, infer TGroupError, any, any>
+    ? TGroupError
+    : never
 
 export function FieldAndGroupOwners() {
   const form = useForm({
@@ -108,6 +114,17 @@ export function FieldAndGroupOwners() {
           expectTypeOf(group.value).toEqualTypeOf<Values['details']>()
           expectTypeOf(group.state.errors).toEqualTypeOf<Array<GroupError>>()
           expectTypeOf(group.form).toEqualTypeOf<Owner>()
+          expectTypeOf<GroupErrorsOf<typeof group>>().toEqualTypeOf<
+            ScopedErrorTypes<GroupError, GroupFieldError>
+          >()
+          expectTypeOf(group).toExtend<
+            ReactFormGroupApi<
+              Values['details'],
+              ScopedErrorTypes<GroupError, GroupFieldError>,
+              any,
+              {}
+            >
+          >()
           const groupWithUnknownOwner: FormGroupApi<
             Values['details'],
             ScopedErrorTypes<GroupError, GroupFieldError>,
@@ -176,6 +193,40 @@ export function FieldAndGroupOwners() {
         }}
       </form.FormGroup>
     </>
+  )
+}
+
+export function GroupWithAnyOwner({
+  group,
+}: {
+  group: ReactFormGroupApi<
+    Values['details'],
+    ScopedErrorTypes<GroupError, GroupFieldError>,
+    any,
+    {}
+  >
+}) {
+  return (
+    <group.Field
+      name="name"
+      listeners={[
+        {
+          triggers: ['change'],
+          run: ({ value, fieldApi }) => {
+            expectTypeOf(value).toEqualTypeOf<string>()
+            expectTypeOf(fieldApi.errors).toEqualTypeOf<
+              Array<GroupFieldError>
+            >()
+          },
+        },
+      ]}
+    >
+      {(field) => {
+        expectTypeOf(field.value).toEqualTypeOf<string>()
+        expectTypeOf(field.errors).toEqualTypeOf<Array<GroupFieldError>>()
+        return null
+      }}
+    </group.Field>
   )
 }
 
