@@ -363,6 +363,7 @@ skills:
       - group error types and ValidationIssue fallback
       - parent metadata defaults and explicit forwarding to final submission
       - relative field paths
+      - root form reads and group-relative validator watches
       - step navigation
       - complete form validation
       - unmounted steps
@@ -385,6 +386,12 @@ skills:
         source: packages/react-form/src/ReactForm/Components.public.ts
         priority: HIGH
         status: active
+      - mistake: Read root form values through group-relative paths
+        mechanism: Group field validators watch relative paths, but formApi and fieldApi.form refer to the root form.
+        correct_pattern: Use relative watchFields with group.Field or group.ArrayField and full paths for reads through the root form API. Fields rendered through form.Field use full watch paths too.
+        source: packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.test-d.tsx
+        priority: HIGH
+        status: active
   - name: splitting-forms
     slug: splitting-forms
     domain: react-composition
@@ -402,6 +409,7 @@ skills:
       - shared onSubmitMeta inference
       - appFormOptions
       - shared error types
+      - string field and group names with checked creation paths
     type: framework
     failure_modes:
       - mistake: Create another form inside an extracted section
@@ -417,7 +425,7 @@ skills:
         priority: HIGH
         status: active
       - mistake: Expect ReactFormField to retain concrete error types
-        mechanism: The utility preserves the value type and keeps name as string while erasing the specific field path, errors, and owning form types.
+        mechanism: The utility preserves the value type while erasing errors and owning form types. Field and group names are strings even on concrete APIs; creation still checks paths.
         correct_pattern: Keep logic needing specific errors or form paths at the concrete field or form boundary.
         source: packages/react-form/src/types.public.ts
         priority: HIGH

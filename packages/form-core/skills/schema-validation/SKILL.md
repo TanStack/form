@@ -15,9 +15,11 @@ sources:
   - TanStack/form:examples/react/standard-schema/src/index.tsx
   - TanStack/form:examples/react/next-server-actions-zod/src/app/shared-code.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/standardSchema.lib.ts
+  - TanStack/form:packages/form-core/src/pipeline/validation/validation.public.ts
   - TanStack/form:packages/form-core/src/validation/results/parseIssues.lib.ts
   - TanStack/form:packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx
   - TanStack/form:packages/form-core/tests/validation-output.test.ts
+  - TanStack/form:packages/form-core/tests/validation-output.test-d.ts
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmissionWizard.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/group-submission.spec.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/submission-handling.spec.tsx
