@@ -2100,6 +2100,46 @@ describe('form api', () => {
     expect(onSubmitInvalid).toHaveBeenCalledTimes(1) // not called again
   })
 
+  it('should not call onSubmit again when handleSubmit is called while a submission is pending', async () => {
+    vi.useRealTimers()
+    const pending: Array<() => void> = []
+    const onSubmit = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          pending.push(resolve)
+        }),
+    )
+    const onSubmitInvalid = vi.fn()
+
+    const form = new FormApi({
+      defaultValues: { name: 'Ada' },
+      onSubmit,
+      onSubmitInvalid,
+    })
+    form.mount()
+
+    const first = form.handleSubmit()
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    expect(form.state.isSubmitting).toBe(true)
+    expect(form.state.canSubmit).toBe(false)
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+
+    const second = form.handleSubmit()
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+    expect(onSubmitInvalid).toHaveBeenCalledTimes(1)
+    expect(form.state.isSubmitting).toBe(true)
+
+    pending.forEach((resolve) => resolve())
+    await Promise.all([first, second])
+
+    expect(form.state.isSubmitting).toBe(false)
+    expect(form.state.isSubmitted).toBe(true)
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+  })
+
   it('should run all types of async validation on fields during submit', async () => {
     vi.useFakeTimers()
 
