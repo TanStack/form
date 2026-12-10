@@ -31,6 +31,7 @@ export type FieldGroupFieldComponent<
       TFieldData,
       TFieldName,
       DeepValue<TFieldData, TFieldName>,
+      unknown,
       any
     >,
     ValidationIssue,
@@ -49,6 +50,7 @@ export type FieldGroupFieldComponent<
       TFieldData,
       TFieldName,
       DeepValue<TFieldData, TFieldName>,
+      unknown,
       any
     >,
     ValidationIssue,
@@ -67,6 +69,7 @@ export type FieldGroupFieldComponent<
             TFieldData,
             TFieldName,
             DeepValue<TFieldData, TFieldName>,
+            unknown,
             any
           >,
           ValidationIssue
@@ -94,6 +97,7 @@ export type FieldGroupArrayFieldComponent<
       TFieldData,
       TFieldName,
       DeepValue<TFieldData, TFieldName>,
+      unknown,
       any
     >,
     ValidationIssue,
@@ -112,6 +116,7 @@ export type FieldGroupArrayFieldComponent<
       TFieldData,
       TFieldName,
       DeepValue<TFieldData, TFieldName>,
+      unknown,
       any
     >,
     ValidationIssue,
@@ -130,6 +135,7 @@ export type FieldGroupArrayFieldComponent<
             TFieldData,
             TFieldName,
             DeepValue<TFieldData, TFieldName>,
+            unknown,
             any
           >,
           ValidationIssue

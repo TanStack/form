@@ -105,6 +105,7 @@ export interface SolidFormFieldProps<
     TFieldData,
     TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   TInheritedFieldError,
@@ -143,6 +144,7 @@ export interface SolidFormArrayFieldProps<
     TFormData,
     TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   TFormError extends ScopedErrorTypes,
@@ -171,6 +173,7 @@ export interface SolidFormFieldComponent<
       TFormData,
       TFieldName,
       DeepValue<TFormData, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -200,6 +203,7 @@ export interface SolidFormArrayFieldComponent<
       TFormData,
       TFieldName,
       DeepValue<TFormData, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -247,6 +251,7 @@ export interface SolidFormGroupFieldComponent<
       TGroupValue,
       TFieldName,
       DeepValue<TGroupValue, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -278,6 +283,7 @@ export interface SolidFormGroupArrayFieldComponent<
       TGroupValue,
       TFieldName,
       DeepValue<TGroupValue, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(

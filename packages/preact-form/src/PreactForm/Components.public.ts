@@ -125,6 +125,7 @@ export interface PreactFormFieldProps<
     TFieldData,
     TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   in out TInheritedFieldError,
@@ -167,6 +168,7 @@ export type PreactFormFieldComponent<
       TFormData,
       TFieldName,
       DeepValue<TFormData, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -196,6 +198,7 @@ export type PreactFormArrayFieldComponent<
       TFormData,
       TFieldName,
       DeepValue<TFormData, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -240,6 +243,7 @@ export interface PreactFormGroupFieldComponent<
       TGroupValue,
       TFieldName,
       DeepValue<TGroupValue, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -271,6 +275,7 @@ export type PreactFormGroupArrayFieldComponent<
       TGroupValue,
       TFieldName,
       DeepValue<TGroupValue, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(

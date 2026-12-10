@@ -50,7 +50,12 @@ function defineFormValidators<
 }
 
 function defineFieldValidators<
-  const TValidators extends FieldValidators<TestFormData, 'name', string>,
+  const TValidators extends FieldValidators<
+    TestFormData,
+    'name',
+    string,
+    TestFormData
+  >,
 >(validators: TValidators): TValidators {
   return validators
 }
@@ -70,7 +75,7 @@ type TestFormErrors<
 > = Array<GetFormErrorTypes<TFormValidators, TSubmitReturn>['selfError']>
 
 type TestFieldErrors<
-  TFieldValidators extends FieldValidators<any, any, any>,
+  TFieldValidators extends FieldValidators<any, any, any, any>,
   TGroupValidators extends FormGroupValidators<any>,
   TFormValidators extends ReadonlyArray<unknown>,
   TSubmitReturn,
@@ -1618,7 +1623,7 @@ describe('validator type transforms', () => {
     expectTypeOf<ToFieldError<any, never>>().toEqualTypeOf<ValidationIssue>()
     expectTypeOf<ToFieldError<never, never>>().toEqualTypeOf<ValidationIssue>()
     expectTypeOf<
-      ToFieldError<FieldValidators<any, any, any, any>, never>
+      ToFieldError<FieldValidators<any, any, any, any, any>, never>
     >().toEqualTypeOf<ValidationIssue>()
   })
 

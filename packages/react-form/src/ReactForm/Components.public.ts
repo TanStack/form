@@ -123,6 +123,7 @@ export interface ReactFormFieldProps<
     TFieldData,
     TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   in out TInheritedFieldError,
@@ -161,6 +162,7 @@ export interface ReactFormArrayFieldProps<
     TFieldData,
     TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   in out TInheritedFieldError,
@@ -203,6 +205,7 @@ export type ReactFormFieldComponent<
       TFormData,
       TFieldName,
       DeepValue<TFormData, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -232,6 +235,7 @@ export type ReactFormArrayFieldComponent<
       TFormData,
       TFieldName,
       DeepValue<TFormData, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -276,6 +280,7 @@ export interface ReactFormGroupFieldComponent<
       TGroupValue,
       TFieldName,
       DeepValue<TGroupValue, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -307,6 +312,7 @@ export type ReactFormGroupArrayFieldComponent<
       TGroupValue,
       TFieldName,
       DeepValue<TGroupValue, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(

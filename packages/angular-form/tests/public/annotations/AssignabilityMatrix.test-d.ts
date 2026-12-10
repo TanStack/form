@@ -313,7 +313,8 @@ export class AssignabilityMatrix {
   ] satisfies FieldValidators<
     typeof sectionValues,
     keyof typeof sectionValues,
-    boolean
+    boolean,
+    typeof sectionValues
   >
 }
 

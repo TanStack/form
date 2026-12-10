@@ -113,6 +113,7 @@ export interface SvelteFormFieldProps<
     TFieldData,
     TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   TInheritedFieldError,
@@ -156,6 +157,7 @@ export type SvelteFormFieldComponent<
     TFormData,
     TFieldName,
     DeepValue<TFormData, TFieldName>,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
 >(
@@ -187,6 +189,7 @@ export type SvelteFormArrayFieldComponent<
     TFormData,
     TFieldName,
     DeepValue<TFormData, TFieldName>,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
 >(
@@ -231,6 +234,7 @@ export type SvelteFormGroupFieldComponent<
     TGroupValue,
     TFieldName,
     DeepValue<TGroupValue, TFieldName>,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
 >(
@@ -264,6 +268,7 @@ export type SvelteFormGroupArrayFieldComponent<
     TGroupValue,
     TFieldName,
     DeepValue<TGroupValue, TFieldName>,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
 >(

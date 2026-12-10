@@ -60,6 +60,7 @@
       TFieldData,
       TFieldName,
       TFieldValue,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
     TInheritedFieldError,

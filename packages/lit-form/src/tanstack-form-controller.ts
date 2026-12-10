@@ -52,6 +52,7 @@ type LitFieldOptions<
     TFieldData,
     TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   TInheritedFieldError,
@@ -77,6 +78,7 @@ type LitFieldRenderApi<
     TFieldData,
     TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   TInheritedFieldError,
@@ -102,6 +104,7 @@ export interface LitFieldMethods<
       TFieldData,
       TFieldName,
       DeepValue<TFieldData, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -135,6 +138,7 @@ export interface LitFieldMethods<
       TFieldData,
       TFieldName,
       DeepValue<TFieldData, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -310,6 +314,7 @@ export class TanStackFormController<
       TFormData,
       TFieldName,
       DeepValue<TFormData, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(
@@ -350,6 +355,7 @@ export class TanStackFormController<
       TFormData,
       TFieldName,
       DeepValue<TFormData, TFieldName>,
+      TFormData,
       NoInfer<TSubmitMeta>
     >,
   >(

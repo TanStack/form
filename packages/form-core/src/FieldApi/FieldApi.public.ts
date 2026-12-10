@@ -217,6 +217,7 @@ export interface FieldApiOptions<
     TFieldData,
     TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   in out TInheritedFieldError,

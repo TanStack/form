@@ -300,7 +300,7 @@ describe('validator output types', () => {
       triggers: []
     }
     expectTypeOf<[OutputValidator]>().not.toExtend<
-      FieldValidators<Data, 'name', string>
+      FieldValidators<Data, 'name', string, Data>
     >()
   })
 })

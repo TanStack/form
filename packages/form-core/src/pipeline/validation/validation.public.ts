@@ -803,14 +803,15 @@ export type FieldValidatorFn<
 /**
  * Configures validation of a field's value, optionally reacting to related fields.
  *
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldData - Library-managed. Do not specify explicitly.
  * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  */
 export interface FieldValidator<
-  in out TFormData,
+  in out TFieldData,
   in out TFieldName,
   in out TFieldValue,
+  in out TFormData,
   TSubmitMeta = undefined,
 > extends Validator<
   TFormData,
@@ -827,23 +828,24 @@ export interface FieldValidator<
    * Events must still match an enabled entry in `triggers`. The validator
    * receives its own field's value, even when a watched field caused the event.
    */
-  watchFields?: Array<DeepKeys<TFormData>>
+  watchFields?: Array<DeepKeys<TFieldData>>
 }
 
 /**
  * Field validators in configuration order.
  *
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldData - Library-managed. Do not specify explicitly.
  * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  */
 export type FieldValidators<
-  TFormData,
+  TFieldData,
   TFieldName,
   TFieldValue,
+  TFormData,
   TSubmitMeta = undefined,
 > = ReadonlyArray<
-  FieldValidator<TFormData, TFieldName, TFieldValue, TSubmitMeta>
+  FieldValidator<TFieldData, TFieldName, TFieldValue, TFormData, TSubmitMeta>
 >
 
 // Scalars and branded returns share the runtime success classification. Error

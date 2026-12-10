@@ -108,6 +108,7 @@ export interface VueFormFieldProps<
     TFieldData,
     TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   in out TInheritedFieldError,
@@ -139,6 +140,7 @@ export type VueFormFieldComponent<
     TFormData,
     TFieldName,
     DeepValue<TFormData, TFieldName>,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
 >(
@@ -195,6 +197,7 @@ export type VueFormArrayFieldComponent<
     TFormData,
     TFieldName,
     DeepValue<TFormData, TFieldName>,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
 >(
@@ -270,6 +273,7 @@ export type VueFormGroupFieldComponent<
     TGroupValue,
     TFieldName,
     DeepValue<TGroupValue, TFieldName>,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
 >(
@@ -325,6 +329,7 @@ export type VueFormGroupArrayFieldComponent<
     TGroupValue,
     TFieldName,
     DeepValue<TGroupValue, TFieldName>,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
 >(

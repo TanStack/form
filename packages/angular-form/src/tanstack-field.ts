@@ -26,7 +26,10 @@ import type {
   AnyInternalFormApi,
   InternalBaseFieldMeta,
 } from '@tanstack/form-core/internals'
-import type { AngularSourceSubmitMeta } from './sourceTypes.lib'
+import type {
+  AngularParentFormData,
+  AngularSourceSubmitMeta,
+} from './sourceTypes.lib'
 
 export type AngularFieldSource =
   | FormApi<any, any, any>
@@ -43,21 +46,6 @@ export type AngularFieldData<TSource extends AngularFieldSource> =
     any
   >
     ? TGroupValue
-    : TSource extends FormApi<infer TFormData, any, any>
-      ? TFormData
-      : never
-
-type AngularParentFormData<TSource extends AngularFieldSource> =
-  TSource extends InternalFormGroupApi<
-    infer TFormData,
-    any,
-    any,
-    any,
-    any,
-    any,
-    any
-  >
-    ? TFormData
     : TSource extends FormApi<infer TFormData, any, any>
       ? TFormData
       : never
@@ -102,6 +90,7 @@ type AngularSourceFieldApi<
     AngularFieldData<TSource>,
     TFieldName,
     TFieldValue,
+    AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > = FieldApi<
@@ -122,6 +111,7 @@ export type TanStackFieldApi<
     TFormData,
     TFieldName,
     TFieldValue,
+    TFormData,
     NoInfer<TSubmitMeta>
   >,
   TFormError extends ScopedErrorTypes,
@@ -141,6 +131,7 @@ abstract class TanStackFieldBase<
     AngularFieldData<TSource>,
     TFieldName,
     TFieldValue,
+    AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > {
@@ -277,6 +268,7 @@ export class TanStackField<
     AngularFieldData<TSource>,
     TFieldName,
     TFieldValue,
+    AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > extends TanStackFieldBase<
@@ -305,6 +297,7 @@ export class TanStackArrayField<
     AngularFieldData<TSource>,
     TFieldName,
     TFieldValue,
+    AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>
   >,
 > extends TanStackFieldBase<
