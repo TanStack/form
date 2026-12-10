@@ -65,18 +65,11 @@ type FieldComponentsMatchingType<
     : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
 export type TanStackFieldApi<
-  _TFieldName,
   TFieldValue,
   TFieldError,
-  TFormData,
-  TFormError extends ScopedErrorTypes,
+  TForm,
   TFieldComponents extends Record<string, Component>,
-  TSubmitMeta = undefined,
-> = FieldApi<
-  TFieldValue,
-  TFieldError,
-  FormApi<TFormData, TFormError, TSubmitMeta>
-> &
+> = FieldApi<TFieldValue, TFieldError, TForm> &
   FieldComponentsMatchingType<TFieldComponents, TFieldValue>
 
 interface VueSubscribeProps<in out TSourceData, in out TSelected> {
@@ -106,7 +99,6 @@ export interface VueFormFieldProps<
   in out TFieldValue,
   in out TFieldValidators extends FieldValidators<
     TFieldData,
-    TFieldName,
     TFieldValue,
     TFormData,
     NoInfer<TSubmitMeta>
@@ -138,7 +130,6 @@ export type VueFormFieldComponent<
   TFieldName extends DeepKeys<TFormData>,
   const TFieldValidators extends FieldValidators<
     TFormData,
-    TFieldName,
     DeepValue<TFormData, TFieldName>,
     TFormData,
     NoInfer<TSubmitMeta>
@@ -171,16 +162,13 @@ export type VueFormFieldComponent<
   {
     default: {
       field: TanStackFieldApi<
-        TFieldName,
         DeepValue<TFormData, TFieldName>,
         ToFieldError<
           NoInfer<TFieldValidators>,
           ExtractSubfieldError<TFormError>
         >,
-        TFormData,
-        TFormError,
-        TFieldComponents,
-        TSubmitMeta
+        FormApi<TFormData, TFormError, TSubmitMeta>,
+        TFieldComponents
       >
     }
   }
@@ -195,7 +183,6 @@ export type VueFormArrayFieldComponent<
   TFieldName extends DeepKeysWhereValueIncludes<TFormData, Array<any>>,
   const TFieldValidators extends FieldValidators<
     TFormData,
-    TFieldName,
     DeepValue<TFormData, TFieldName>,
     TFormData,
     NoInfer<TSubmitMeta>
@@ -228,16 +215,13 @@ export type VueFormArrayFieldComponent<
   {
     default: {
       field: TanStackFieldApi<
-        TFieldName,
         DeepValue<TFormData, TFieldName>,
         ToFieldError<
           NoInfer<TFieldValidators>,
           ExtractSubfieldError<TFormError>
         >,
-        TFormData,
-        TFormError,
-        TFieldComponents,
-        TSubmitMeta
+        FormApi<TFormData, TFormError, TSubmitMeta>,
+        TFieldComponents
       >
     }
   }
@@ -271,7 +255,6 @@ export type VueFormGroupFieldComponent<
   TFieldName extends DeepKeys<TGroupValue>,
   const TFieldValidators extends FieldValidators<
     TGroupValue,
-    TFieldName,
     DeepValue<TGroupValue, TFieldName>,
     TFormData,
     NoInfer<TSubmitMeta>
@@ -304,13 +287,10 @@ export type VueFormGroupFieldComponent<
   {
     default: {
       field: TanStackFieldApi<
-        TFieldName,
         DeepValue<TGroupValue, TFieldName>,
         ToFieldError<NoInfer<TFieldValidators>, TInheritedFieldError>,
-        TFormData,
-        TFormError,
-        TFieldComponents,
-        TSubmitMeta
+        FormApi<TFormData, TFormError, TSubmitMeta>,
+        TFieldComponents
       >
     }
   }
@@ -327,7 +307,6 @@ export type VueFormGroupArrayFieldComponent<
   TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
   const TFieldValidators extends FieldValidators<
     TGroupValue,
-    TFieldName,
     DeepValue<TGroupValue, TFieldName>,
     TFormData,
     NoInfer<TSubmitMeta>
@@ -360,13 +339,10 @@ export type VueFormGroupArrayFieldComponent<
   {
     default: {
       field: TanStackFieldApi<
-        TFieldName,
         DeepValue<TGroupValue, TFieldName>,
         ToFieldError<NoInfer<TFieldValidators>, TInheritedFieldError>,
-        TFormData,
-        TFormError,
-        TFieldComponents,
-        TSubmitMeta
+        FormApi<TFormData, TFormError, TSubmitMeta>,
+        TFieldComponents
       >
     }
   }
@@ -374,7 +350,6 @@ export type VueFormGroupArrayFieldComponent<
 
 export interface VueFormGroupApi<
   in out TFormData,
-  in out _TGroupName,
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
@@ -471,7 +446,6 @@ export type VueFormGroupComponent<
     default: {
       group: VueFormGroupApi<
         TFormData,
-        TGroupName,
         TGroupValue,
         ToFormGroupErrorTypes<
           NoInfer<TGroupValidators>,

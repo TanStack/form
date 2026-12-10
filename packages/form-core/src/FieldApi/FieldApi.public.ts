@@ -215,7 +215,6 @@ export interface FieldApiOptions<
   in out TFieldValue,
   in out TFieldValidators extends FieldValidators<
     TFieldData,
-    TFieldName,
     TFieldValue,
     TFormData,
     NoInfer<TSubmitMeta>
@@ -235,7 +234,6 @@ export interface FieldApiOptions<
   listeners?:
     | FieldListeners<
         TFieldData,
-        TFieldName,
         TFieldValue,
         NoInfer<ToFieldError<TFieldValidators, TInheritedFieldError>>,
         TFormData,

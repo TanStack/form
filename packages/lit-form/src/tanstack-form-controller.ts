@@ -50,7 +50,6 @@ type LitFieldOptions<
   TFieldValue,
   TFieldValidators extends FieldValidators<
     TFieldData,
-    TFieldName,
     TFieldValue,
     TFormData,
     NoInfer<TSubmitMeta>
@@ -72,11 +71,9 @@ type LitFieldOptions<
 
 type LitFieldRenderApi<
   TFieldData,
-  TFieldName,
   TFieldValue,
   TFieldValidators extends FieldValidators<
     TFieldData,
-    TFieldName,
     TFieldValue,
     TFormData,
     NoInfer<TSubmitMeta>
@@ -102,7 +99,6 @@ export interface LitFieldMethods<
     const TFieldName extends DeepKeys<TFieldData>,
     const TFieldValidators extends FieldValidators<
       TFieldData,
-      TFieldName,
       DeepValue<TFieldData, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -121,7 +117,6 @@ export interface LitFieldMethods<
     render: RenderCallback<
       LitFieldRenderApi<
         TFieldData,
-        TFieldName,
         DeepValue<TFieldData, TFieldName>,
         TFieldValidators,
         TInheritedFieldError,
@@ -136,7 +131,6 @@ export interface LitFieldMethods<
     const TFieldName extends DeepKeysWhereValueIncludes<TFieldData, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TFieldData,
-      TFieldName,
       DeepValue<TFieldData, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -155,7 +149,6 @@ export interface LitFieldMethods<
     render: RenderCallback<
       LitFieldRenderApi<
         TFieldData,
-        TFieldName,
         DeepValue<TFieldData, TFieldName>,
         TFieldValidators,
         TInheritedFieldError,
@@ -177,7 +170,6 @@ export interface LitSubscribeMethod<TState> {
 
 export type LitFormGroupApi<
   TFormData,
-  _TGroupName,
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
@@ -312,7 +304,6 @@ export class TanStackFormController<
     const TFieldName extends DeepKeys<TFormData>,
     const TFieldValidators extends FieldValidators<
       TFormData,
-      TFieldName,
       DeepValue<TFormData, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -331,7 +322,6 @@ export class TanStackFormController<
     render: RenderCallback<
       LitFieldRenderApi<
         TFormData,
-        TFieldName,
         DeepValue<TFormData, TFieldName>,
         TFieldValidators,
         ExtractSubfieldError<TFormError>,
@@ -353,7 +343,6 @@ export class TanStackFormController<
     const TFieldName extends DeepKeysWhereValueIncludes<TFormData, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TFormData,
-      TFieldName,
       DeepValue<TFormData, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -372,7 +361,6 @@ export class TanStackFormController<
     render: RenderCallback<
       LitFieldRenderApi<
         TFormData,
-        TFieldName,
         DeepValue<TFormData, TFieldName>,
         TFieldValidators,
         ExtractSubfieldError<TFormError>,
@@ -422,7 +410,6 @@ export class TanStackFormController<
     render: RenderCallback<
       LitFormGroupApi<
         TFormData,
-        TGroupName,
         TGroupValue,
         ToFormGroupErrorTypes<TGroupValidators, NoInfer<TGroupSubmitReturn>>,
         TFormError,

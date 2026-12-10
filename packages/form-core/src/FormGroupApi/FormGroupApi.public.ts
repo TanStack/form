@@ -27,7 +27,6 @@ import type { FormattedValidationError } from '../validation/results/results.pub
  * - Field paths in error maps and Standard Schema issues are relative to the group.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TGroupName - Library-managed. Do not specify explicitly.
  * @typeParam TGroupValue - Library-managed. Do not specify explicitly.
  * @typeParam TOutputs - Library-managed. Do not specify explicitly.
  * @typeParam TGroupError - Library-managed. Do not specify explicitly.
@@ -35,7 +34,6 @@ import type { FormattedValidationError } from '../validation/results/results.pub
  */
 export interface FormGroupSubmitContext<
   in out TFormData,
-  in out _TGroupName,
   in out TGroupValue,
   out TOutputs,
   in out TGroupError extends ScopedErrorTypes,
@@ -117,7 +115,6 @@ export interface FormGroupSubmitContext<
  */
 export interface FormGroupSubmitInvalidContext<
   in out TFormData,
-  in out _TGroupName,
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
@@ -137,7 +134,6 @@ export interface FormGroupSubmitInvalidContext<
 
 export type FormGroupSubmitFn<
   in out TFormData,
-  in out TGroupName,
   in out TGroupValue,
   in out TGroupValidators extends FormGroupValidators<
     TGroupValue,
@@ -149,7 +145,6 @@ export type FormGroupSubmitFn<
 > = (
   context: FormGroupSubmitContext<
     TFormData,
-    TGroupName,
     TGroupValue,
     ToFormGroupOutputs<NoInfer<TGroupValidators>>,
     ToFormGroupErrorTypes<NoInfer<TGroupValidators>, never>,
@@ -172,7 +167,6 @@ export type FormGroupSubmitFn<
  * `handleSubmit()`. Exceptions caused in this callback are not caught.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TGroupName - Library-managed. Do not specify explicitly.
  * @typeParam TGroupValue - Library-managed. Do not specify explicitly.
  * @typeParam TGroupError - Library-managed. Do not specify explicitly.
  * @typeParam TFormError - Library-managed. Do not specify explicitly.
@@ -191,7 +185,6 @@ export type FormGroupSubmitFn<
  */
 export type FormGroupOnSubmitInvalidFn<
   TFormData,
-  TGroupName,
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
@@ -199,7 +192,6 @@ export type FormGroupOnSubmitInvalidFn<
 > = (
   context: FormGroupSubmitInvalidContext<
     TFormData,
-    TGroupName,
     TGroupValue,
     TGroupError,
     TFormError,
@@ -254,7 +246,6 @@ export interface FormGroupOptions<
    */
   onSubmit?: FormGroupSubmitFn<
     TFormData,
-    TGroupName,
     TGroupValue,
     TGroupValidators,
     TFormError,
@@ -280,7 +271,6 @@ export interface FormGroupOptions<
   onSubmitInvalid?:
     | FormGroupOnSubmitInvalidFn<
         TFormData,
-        TGroupName,
         TGroupValue,
         NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>,
         TFormError,

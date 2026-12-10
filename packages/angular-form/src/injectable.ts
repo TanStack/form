@@ -1,22 +1,13 @@
 import { Injectable, inject, signal } from '@angular/core'
-import type { FieldApi, FormApi, ScopedErrorTypes } from '@tanstack/form-core'
+import type { FieldApi, FormApi } from '@tanstack/form-core'
 
 @Injectable({ providedIn: null })
 export class TanStackFieldInjectable<
   TFieldValue,
-  _TFieldName = any,
   TFieldError = any,
-  TFormData = any,
-  TFormErrorTypes extends ScopedErrorTypes = any,
-  TSubmitMeta = any,
+  TForm = FormApi<any, any, any>,
 > {
-  _api = signal<
-    FieldApi<
-      TFieldValue,
-      TFieldError,
-      FormApi<TFormData, TFormErrorTypes, TSubmitMeta>
-    >
-  >(null as never)
+  _api = signal<FieldApi<TFieldValue, TFieldError, TForm>>(null as never)
 
   get api() {
     return this._api()

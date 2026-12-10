@@ -708,7 +708,6 @@ export type FormGroupValidators<
 > = ReadonlyArray<FormGroupValidator<TGroupValue, TSubmitMeta>>
 
 interface BaseFieldValidatorContext<
-  in out _TFieldName,
   in out TFieldValue,
   in out TFormData,
   TSubmitMeta,
@@ -724,56 +723,44 @@ interface BaseFieldValidatorContext<
 }
 
 interface FieldValidatorSubmitContext<
-  in out TFieldName,
   in out TFieldValue,
   in out TFormData,
   TSubmitMeta,
 >
   extends
-    BaseFieldValidatorContext<TFieldName, TFieldValue, TFormData, TSubmitMeta>,
+    BaseFieldValidatorContext<TFieldValue, TFormData, TSubmitMeta>,
     SubmitEventContext<TSubmitMeta> {}
 
 interface FieldValidatorNonSubmitContext<
-  in out TFieldName,
   in out TFieldValue,
   in out TFormData,
   TSubmitMeta,
   TEvent extends ClientValidationTrigger | 'mount',
 >
   extends
-    BaseFieldValidatorContext<TFieldName, TFieldValue, TFormData, TSubmitMeta>,
+    BaseFieldValidatorContext<TFieldValue, TFormData, TSubmitMeta>,
     NonSubmitEventContext<TEvent> {}
 
 type FieldValidatorEventContext<
-  TFieldName,
   TFieldValue,
   TFormData,
   TSubmitMeta,
   TEvent extends ClientValidationTrigger | 'mount',
 > = TEvent extends 'submit'
-  ? FieldValidatorSubmitContext<TFieldName, TFieldValue, TFormData, TSubmitMeta>
-  : FieldValidatorNonSubmitContext<
-      TFieldName,
-      TFieldValue,
-      TFormData,
-      TSubmitMeta,
-      TEvent
-    >
+  ? FieldValidatorSubmitContext<TFieldValue, TFormData, TSubmitMeta>
+  : FieldValidatorNonSubmitContext<TFieldValue, TFormData, TSubmitMeta, TEvent>
 
 /**
  * Values and helpers passed to a field validation function.
  *
- * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
 export type FieldValidatorContext<
-  TFieldName,
   TFieldValue,
   TFormData,
   TSubmitMeta = undefined,
 > = FieldValidatorEventContext<
-  TFieldName,
   TFieldValue,
   TFormData,
   TSubmitMeta,
@@ -787,16 +774,14 @@ export type FieldValidatorContext<
  * arrays. Issue paths do not route errors to other fields.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  */
 export type FieldValidatorFn<
   TFormData,
-  TFieldName,
   TFieldValue,
   TSubmitMeta = undefined,
 > = ValidatorFn<
-  FieldValidatorContext<TFieldName, TFieldValue, TFormData, TSubmitMeta>,
+  FieldValidatorContext<TFieldValue, TFormData, TSubmitMeta>,
   FieldValidateResult
 >
 
@@ -804,18 +789,16 @@ export type FieldValidatorFn<
  * Configures validation of a field's value, optionally reacting to related fields.
  *
  * @typeParam TFieldData - Library-managed. Do not specify explicitly.
- * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  */
 export interface FieldValidator<
   in out TFieldData,
-  in out TFieldName,
   in out TFieldValue,
   in out TFormData,
   TSubmitMeta = undefined,
 > extends Validator<
   TFormData,
-  | FieldValidatorFn<TFormData, TFieldName, TFieldValue, TSubmitMeta>
+  | FieldValidatorFn<TFormData, TFieldValue, TSubmitMeta>
   | StandardSchemaV1<TFieldValue, any>,
   TFieldValue,
   ConfigurableValidationTrigger,
@@ -835,17 +818,15 @@ export interface FieldValidator<
  * Field validators in configuration order.
  *
  * @typeParam TFieldData - Library-managed. Do not specify explicitly.
- * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  */
 export type FieldValidators<
   TFieldData,
-  TFieldName,
   TFieldValue,
   TFormData,
   TSubmitMeta = undefined,
 > = ReadonlyArray<
-  FieldValidator<TFieldData, TFieldName, TFieldValue, TFormData, TSubmitMeta>
+  FieldValidator<TFieldData, TFieldValue, TFormData, TSubmitMeta>
 >
 
 // Scalars and branded returns share the runtime success classification. Error

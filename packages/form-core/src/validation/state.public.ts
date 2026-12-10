@@ -276,12 +276,12 @@ export type FallbackToValidationIssue<TError> = [TError] extends [never]
  * @typeParam TInheritedFieldError - Library-managed. Do not specify explicitly.
  */
 export type ToFieldError<
-  TFieldValidators extends FieldValidators<any, any, any, any, any>,
+  TFieldValidators extends FieldValidators<any, any, any, any>,
   TInheritedFieldError,
 > = FallbackToValidationIssue<
   | ExtractValidatorSelfError<
       TFieldValidators,
-      FieldValidators<any, any, any, any, any>
+      FieldValidators<any, any, any, any>
     >
   | TInheritedFieldError
 >

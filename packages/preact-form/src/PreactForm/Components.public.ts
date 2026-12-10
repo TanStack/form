@@ -78,18 +78,11 @@ type FieldComponentsMatchingType<
     : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
 export type TanStackFieldApi<
-  _TFieldName,
   TFieldValue,
   TFieldError,
-  TFormData,
-  TFormError extends ScopedErrorTypes,
+  TForm,
   TFieldComponents extends Record<string, FunctionComponent<any>>,
-  TSubmitMeta = undefined,
-> = FieldApi<
-  TFieldValue,
-  TFieldError,
-  FormApi<TFormData, TFormError, TSubmitMeta>
-> &
+> = FieldApi<TFieldValue, TFieldError, TForm> &
   FieldComponentsMatchingType<TFieldComponents, TFieldValue>
 
 /**
@@ -123,7 +116,6 @@ export interface PreactFormFieldProps<
   in out TFieldValue,
   in out TFieldValidators extends FieldValidators<
     TFieldData,
-    TFieldName,
     TFieldValue,
     TFormData,
     NoInfer<TSubmitMeta>
@@ -145,13 +137,10 @@ export interface PreactFormFieldProps<
 > {
   children: (
     fieldApi: TanStackFieldApi<
-      TFieldName,
       TFieldValue,
       ToFieldError<NoInfer<TFieldValidators>, TInheritedFieldError>,
-      TFormData,
-      TFormError,
-      TFieldComponents,
-      TSubmitMeta
+      FormApi<TFormData, TFormError, TSubmitMeta>,
+      TFieldComponents
     >,
   ) => CrossVersionPreactNode
 }
@@ -166,7 +155,6 @@ export type PreactFormFieldComponent<
     TFieldName extends DeepKeys<TFormData>,
     const TFieldValidators extends FieldValidators<
       TFormData,
-      TFieldName,
       DeepValue<TFormData, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -196,7 +184,6 @@ export type PreactFormArrayFieldComponent<
     TFieldName extends DeepKeysWhereValueIncludes<TFormData, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TFormData,
-      TFieldName,
       DeepValue<TFormData, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -241,7 +228,6 @@ export interface PreactFormGroupFieldComponent<
     TFieldName extends DeepKeys<TGroupValue>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
-      TFieldName,
       DeepValue<TGroupValue, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -273,7 +259,6 @@ export type PreactFormGroupArrayFieldComponent<
     TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
-      TFieldName,
       DeepValue<TGroupValue, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -295,7 +280,6 @@ export type PreactFormGroupArrayFieldComponent<
 
 export interface PreactFormGroupApi<
   in out TFormData,
-  in out _TGroupName,
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
@@ -352,7 +336,6 @@ export interface PreactFormGroupProps<
   children: (
     groupApi: PreactFormGroupApi<
       TFormData,
-      TGroupName,
       TGroupValue,
       ToFormGroupErrorTypes<NoInfer<TGroupValidators>, NoInfer<TSubmitReturn>>,
       TFormError,

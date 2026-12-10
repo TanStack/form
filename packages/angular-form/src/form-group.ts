@@ -42,7 +42,6 @@ export class TanStackFormGroup<
     input<
       FormGroupSubmitFn<
         TFormData,
-        TGroupName,
         TGroupValue,
         TGroupValidators,
         TFormError,
@@ -54,7 +53,6 @@ export class TanStackFormGroup<
     input<
       FormGroupOnSubmitInvalidFn<
         TFormData,
-        TGroupName,
         TGroupValue,
         NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>,
         TFormError,

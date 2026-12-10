@@ -62,20 +62,11 @@ type FieldComponentsMatchingType<
     : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
 export type TanStackFieldApi<
-  _TFieldName,
   TFieldValue,
   TFieldError,
-  TFormData,
-  TFormError extends ScopedErrorTypes,
+  TForm,
   TFieldComponents extends Record<string, Component<any>>,
-  TSubmitMeta = undefined,
-> = Accessor<
-  FieldApi<
-    TFieldValue,
-    TFieldError,
-    FormApi<TFormData, TFormError, TSubmitMeta>
-  >
-> &
+> = Accessor<FieldApi<TFieldValue, TFieldError, TForm>> &
   FieldComponentsMatchingType<TFieldComponents, TFieldValue>
 
 interface SolidSubscribeProps<TSourceData, TSelected> {
@@ -103,7 +94,6 @@ export interface SolidFormFieldProps<
   TFieldValue,
   TFieldValidators extends FieldValidators<
     TFieldData,
-    TFieldName,
     TFieldValue,
     TFormData,
     NoInfer<TSubmitMeta>
@@ -125,13 +115,10 @@ export interface SolidFormFieldProps<
 > {
   children: (
     fieldApi: TanStackFieldApi<
-      TFieldName,
       TFieldValue,
       ToFieldError<NoInfer<TFieldValidators>, TInheritedFieldError>,
-      TFormData,
-      TFormError,
-      TFieldComponents,
-      TSubmitMeta
+      FormApi<TFormData, TFormError, TSubmitMeta>,
+      TFieldComponents
     >,
   ) => JSX.Element
 }
@@ -142,7 +129,6 @@ export interface SolidFormArrayFieldProps<
   TFieldValue,
   TFieldValidators extends FieldValidators<
     TFormData,
-    TFieldName,
     TFieldValue,
     TFormData,
     NoInfer<TSubmitMeta>
@@ -171,7 +157,6 @@ export interface SolidFormFieldComponent<
     TFieldName extends DeepKeys<TFormData>,
     const TFieldValidators extends FieldValidators<
       TFormData,
-      TFieldName,
       DeepValue<TFormData, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -201,7 +186,6 @@ export interface SolidFormArrayFieldComponent<
     TFieldName extends DeepKeysWhereValueIncludes<TFormData, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TFormData,
-      TFieldName,
       DeepValue<TFormData, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -249,7 +233,6 @@ export interface SolidFormGroupFieldComponent<
     TFieldName extends DeepKeys<TGroupValue>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
-      TFieldName,
       DeepValue<TGroupValue, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -281,7 +264,6 @@ export interface SolidFormGroupArrayFieldComponent<
     TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
-      TFieldName,
       DeepValue<TGroupValue, TFieldName>,
       TFormData,
       NoInfer<TSubmitMeta>
@@ -303,7 +285,6 @@ export interface SolidFormGroupArrayFieldComponent<
 
 export interface SolidFormGroupApi<
   TFormData,
-  _TGroupName,
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
@@ -335,7 +316,6 @@ export interface SolidFormGroupApi<
 
 export type SolidFormGroupAccessor<
   TFormData,
-  TGroupName,
   TGroupValue,
   TGroupErrorTypes extends ScopedErrorTypes,
   TFormErrorTypes extends ScopedErrorTypes,
@@ -344,7 +324,6 @@ export type SolidFormGroupAccessor<
 > = Accessor<
   SolidFormGroupApi<
     TFormData,
-    TGroupName,
     TGroupValue,
     TGroupErrorTypes,
     TFormErrorTypes,
@@ -355,7 +334,6 @@ export type SolidFormGroupAccessor<
   Pick<
     SolidFormGroupApi<
       TFormData,
-      TGroupName,
       TGroupValue,
       TGroupErrorTypes,
       TFormErrorTypes,
@@ -392,7 +370,6 @@ export interface SolidFormGroupProps<
   children: (
     groupApi: SolidFormGroupAccessor<
       TFormData,
-      TGroupName,
       TGroupValue,
       ToFormGroupErrorTypes<NoInfer<TGroupValidators>, NoInfer<TSubmitReturn>>,
       TFormError,

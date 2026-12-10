@@ -293,14 +293,14 @@ describe('validator output types', () => {
 
   it('does not expose or accept branded outputs in field validators', () => {
     expectTypeOf<'createOutput'>().not.toExtend<
-      keyof FieldValidatorContext<'name', string, Data>
+      keyof FieldValidatorContext<string, Data>
     >()
     type OutputValidator = {
       run: () => ValidationOutput<string>
       triggers: []
     }
     expectTypeOf<[OutputValidator]>().not.toExtend<
-      FieldValidators<Data, 'name', string, Data>
+      FieldValidators<Data, string, Data>
     >()
   })
 })

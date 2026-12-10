@@ -72,7 +72,6 @@ export interface FieldGroupFieldComponent<
       DeepValue<TFieldData, TFieldName>,
       FieldValidators<
         TFieldData,
-        TFieldName,
         DeepValue<TFieldData, TFieldName>,
         unknown,
         any
@@ -137,7 +136,6 @@ export interface FieldGroupArrayFieldComponent<
       DeepValue<TFieldData, TFieldName>,
       FieldValidators<
         TFieldData,
-        TFieldName,
         DeepValue<TFieldData, TFieldName>,
         unknown,
         any

@@ -58,7 +58,6 @@
     TFieldValue,
     const TFieldValidators extends FieldValidators<
       TFieldData,
-      TFieldName,
       TFieldValue,
       TFormData,
       NoInfer<TSubmitMeta>

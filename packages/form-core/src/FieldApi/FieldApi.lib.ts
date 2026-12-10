@@ -88,7 +88,7 @@ export type AnyFieldApiOptions = Omit<
     any,
     any,
     any,
-    FieldValidators<any, any, any, any, any>,
+    FieldValidators<any, any, any, any>,
     any,
     any,
     any,
@@ -98,9 +98,9 @@ export type AnyFieldApiOptions = Omit<
 > & {
   // error types would become something like `ValidationIssue[]` for adapter compat.
   // breaks our intended internal usage, though.
-  listeners?: FieldListeners<any, any, any, any, any, any, any>
+  listeners?: FieldListeners<any, any, any, any, any, any>
 }
-export type AnyFieldValidator = FieldValidator<any, any, any, any, any>
+export type AnyFieldValidator = FieldValidator<any, any, any, any>
 
 export interface DefaultValueCacheEntry {
   name: string
@@ -143,7 +143,7 @@ export interface InternalFieldApiParams extends Omit<
   segment: NameSegment
   parent: AnyInternalFieldApi | InternalRootFieldApi
   form: AnyInternalFormApi
-  validators?: FieldValidators<any, any, any, any, any>
+  validators?: FieldValidators<any, any, any, any>
 }
 
 export type FieldOptionsScope = 'internal' | 'field'

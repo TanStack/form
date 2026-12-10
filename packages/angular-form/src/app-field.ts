@@ -19,7 +19,6 @@ export class TanStackAppField<
   TFieldValue extends DeepValue<AngularFieldData<TSource>, TFieldName>,
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
-    TFieldName,
     TFieldValue,
     AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>
@@ -46,7 +45,6 @@ export class TanStackAppArrayField<
   TFieldValue extends DeepValue<AngularFieldData<TSource>, TFieldName>,
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,
-    TFieldName,
     TFieldValue,
     AngularParentFormData<TSource>,
     NoInfer<AngularSourceSubmitMeta<TSource>>

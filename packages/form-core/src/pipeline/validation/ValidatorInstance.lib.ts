@@ -115,7 +115,7 @@ export class ValidatorExecutor<
 type GetDefinition<TScope extends ValidatorScope> = {
   form: FormValidator<any, any, any>
   group: FormGroupValidator<any, any>
-  field: FieldValidator<any, any, any, any, any>
+  field: FieldValidator<any, any, any, any>
 }[TScope]
 
 export type AnyValidatorInstance = ValidatorInstance<any>

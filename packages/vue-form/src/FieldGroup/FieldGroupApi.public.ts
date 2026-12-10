@@ -3,6 +3,7 @@ import type {
   DeepKeysWhereValueIncludes,
   DeepValue,
   FieldValidators,
+  FormApi,
   FormApiArrayMethods,
   FormApiFieldMethods,
   FormState,
@@ -29,7 +30,6 @@ export type FieldGroupFieldComponent<
     DeepValue<TFieldData, TFieldName>,
     FieldValidators<
       TFieldData,
-      TFieldName,
       DeepValue<TFieldData, TFieldName>,
       unknown,
       any
@@ -48,7 +48,6 @@ export type FieldGroupFieldComponent<
     DeepValue<TFieldData, TFieldName>,
     FieldValidators<
       TFieldData,
-      TFieldName,
       DeepValue<TFieldData, TFieldName>,
       unknown,
       any
@@ -62,22 +61,18 @@ export type FieldGroupFieldComponent<
   {
     default: {
       field: TanStackFieldApi<
-        TFieldName,
         DeepValue<TFieldData, TFieldName>,
         ToFieldError<
           FieldValidators<
             TFieldData,
-            TFieldName,
             DeepValue<TFieldData, TFieldName>,
             unknown,
             any
           >,
           ValidationIssue
         >,
-        unknown,
-        ScopedErrorTypes,
-        TFieldComponents,
-        unknown
+        FormApi<unknown, ScopedErrorTypes, unknown>,
+        TFieldComponents
       >
     }
   }
@@ -95,7 +90,6 @@ export type FieldGroupArrayFieldComponent<
     DeepValue<TFieldData, TFieldName>,
     FieldValidators<
       TFieldData,
-      TFieldName,
       DeepValue<TFieldData, TFieldName>,
       unknown,
       any
@@ -114,7 +108,6 @@ export type FieldGroupArrayFieldComponent<
     DeepValue<TFieldData, TFieldName>,
     FieldValidators<
       TFieldData,
-      TFieldName,
       DeepValue<TFieldData, TFieldName>,
       unknown,
       any
@@ -128,22 +121,18 @@ export type FieldGroupArrayFieldComponent<
   {
     default: {
       field: TanStackFieldApi<
-        TFieldName,
         DeepValue<TFieldData, TFieldName>,
         ToFieldError<
           FieldValidators<
             TFieldData,
-            TFieldName,
             DeepValue<TFieldData, TFieldName>,
             unknown,
             any
           >,
           ValidationIssue
         >,
-        unknown,
-        ScopedErrorTypes,
-        TFieldComponents,
-        unknown
+        FormApi<unknown, ScopedErrorTypes, unknown>,
+        TFieldComponents
       >
     }
   }
