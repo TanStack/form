@@ -559,9 +559,31 @@ function DefineFieldGroupTypes() {
       {/* @ts-expect-error Field only accepts keys from the defined fields */}
       <definedFields.Field name="unknown">{() => null}</definedFields.Field>
 
-      <appDefinedFields.Field name="name">
+      <appDefinedFields.Field
+        name="name"
+        validators={[
+          {
+            run: ({ value }) => {
+              expectTypeOf(value).toEqualTypeOf<string>()
+              return undefined
+            },
+          },
+        ]}
+        listeners={[
+          {
+            triggers: ['change'],
+            run: ({ value, fieldApi }) => {
+              expectTypeOf(value).toEqualTypeOf<string>()
+              expectTypeOf(fieldApi.value).toEqualTypeOf<string>()
+            },
+          },
+        ]}
+      >
         {(field) => {
           expectTypeOf(field.value).toEqualTypeOf<string>()
+          field.handleChange('Name')
+          // @ts-expect-error Reusable fields retain their declared value type.
+          field.handleChange(1)
           return <field.TextField />
         }}
       </appDefinedFields.Field>

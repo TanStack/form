@@ -30,7 +30,14 @@ export function ArrayFieldSubscriptions() {
           expectTypeOf(field.errors).toEqualTypeOf<
             Array<{ message: string; fromArray: true }>
           >()
-          return null
+          return (
+            <form.Field name={`${field.name}[0]`}>
+              {(item) => {
+                expectTypeOf(item.value).toEqualTypeOf<string>()
+                return null
+              }}
+            </form.Field>
+          )
         }}
       </form.ArrayField>
       <form.ArrayField name="items" subscribeToMeta={false}>
