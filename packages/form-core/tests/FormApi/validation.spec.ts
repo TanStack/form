@@ -86,11 +86,11 @@ describe('form - validation', () => {
         defaultValues: { user: { name: '' } },
         validators: [
           {
-            run: ({ value, parseIssues }) => {
-              const result = schema.safeParse(value)
+            run: ({ parseWithSchema }) => {
+              const result = parseWithSchema(schema)
 
               if (!result.success) {
-                return parseIssues(result.error.issues)
+                return result.errors
               }
 
               return null

@@ -25,6 +25,77 @@ describe.each([
   { owner: 'form', Component: FormSchemaSubmission },
   { owner: 'group', Component: GroupSchemaSubmission },
 ])('$owner schema submission', ({ Component }) => {
+  it('groups repeated field issues and keeps empty or unusable paths on the owner', async () => {
+    const onParsed = vi.fn()
+    const nameIssue = { message: 'Name is required', path: ['name'] }
+    const otherNameIssue = {
+      message: 'Name is too short',
+      path: [{ key: 'name' }],
+    }
+    const formIssues = [
+      { message: 'Check the form' },
+      { message: 'Empty path', path: [] },
+      { message: 'Only empty segments', path: ['', { key: '' }] },
+      { message: 'Unsupported key', path: [{ key: Symbol('key') }] },
+    ]
+    const screen = await render(
+      <Component
+        onParsed={onParsed}
+        schema={schemaReturning(() => ({
+          issues: [
+            nameIssue,
+            formIssues[0],
+            otherNameIssue,
+            ...formIssues.slice(1),
+          ],
+        }))}
+      />,
+    )
+    await screen.getByRole('button', { name: 'Submit' }).click()
+    await expect
+      .poll(() => onParsed.mock.calls)
+      .toMatchObject([
+        [
+          {
+            success: false,
+            errors: {
+              form: formIssues,
+              fields: { name: [nameIssue, otherNameIssue] },
+            },
+          },
+        ],
+      ])
+    await expect
+      .element(screen.getByRole('status', { name: 'Owner errors' }))
+      .toHaveTextContent(JSON.stringify(formIssues))
+    await expect
+      .element(screen.getByRole('status', { name: 'Name errors' }))
+      .toHaveTextContent(JSON.stringify([nameIssue, otherNameIssue]))
+  })
+
+  it('treats an empty schema issue map as no reported validation errors', async () => {
+    const onParsed = vi.fn()
+    const screen = await render(
+      <Component
+        onParsed={onParsed}
+        schema={schemaReturning(() => ({ issues: [] }))}
+      />,
+    )
+    await screen.getByRole('button', { name: 'Submit' }).click()
+    await expect
+      .poll(() => onParsed.mock.calls)
+      .toMatchObject([[{ success: false, errors: { form: [], fields: {} } }]])
+    await expect
+      .element(screen.getByRole('status', { name: 'Successful' }))
+      .toHaveTextContent('true')
+    await expect
+      .element(screen.getByRole('status', { name: 'Owner errors' }))
+      .toHaveTextContent('[]')
+    await expect
+      .element(screen.getByRole('status', { name: 'Name errors' }))
+      .toHaveTextContent('[]')
+  })
+
   it.each([false, true])(
     'returns editable errors with the submission marker (async: %s)',
     async (async) => {

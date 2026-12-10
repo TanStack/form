@@ -45,12 +45,7 @@ export function FormErrorRouting({
         run:
           source === 'schema'
             ? schema
-            : ({
-                parseIssues,
-                createErrorMap,
-                parseWithSchema,
-                parseWithSchemaAsync,
-              }) => {
+            : ({ createErrorMap, parseWithSchema, parseWithSchemaAsync }) => {
                 if (source === 'parseWithSchemaAsync') {
                   return parseWithSchemaAsync(schema).then(
                     (parsed) => parsed.errors,
@@ -73,7 +68,9 @@ export function FormErrorRouting({
                 }
                 if (source === 'ordinary') return issues
                 if (source === 'parsed' || source === 'edited') {
-                  const errors = parseIssues(issues)
+                  const parsed = parseWithSchema(schema)
+                  if (!parsed.errors) return undefined
+                  const errors = parsed.errors
                   setInspection(JSON.stringify(errors))
                   if (source === 'edited') {
                     errors.form.push({ message: 'Added form error' })

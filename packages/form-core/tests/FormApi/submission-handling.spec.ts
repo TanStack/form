@@ -193,11 +193,11 @@ describe('form - submission handling', () => {
       })
       const form = new InternalFormApi({
         defaultValues: { name: '' },
-        onSubmit: ({ value, parseIssues }) => {
-          const result = schema.safeParse(value)
+        onSubmit: ({ parseWithSchema }) => {
+          const result = parseWithSchema(schema)
 
           if (!result.success) {
-            return parseIssues(result.error.issues)
+            return result.errors
           }
 
           return null

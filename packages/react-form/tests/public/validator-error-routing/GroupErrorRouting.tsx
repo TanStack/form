@@ -56,7 +56,6 @@ export function GroupErrorRouting({
               source === 'schema'
                 ? schema
                 : async ({
-                    parseIssues,
                     createErrorMap,
                     parseWithSchema,
                     parseWithSchemaAsync,
@@ -81,7 +80,9 @@ export function GroupErrorRouting({
                     }
                     if (source === 'ordinary') return issues
                     if (source === 'parsed' || source === 'edited') {
-                      const errors = parseIssues(issues)
+                      const parsed = parseWithSchema(syncSchema)
+                      if (!parsed.errors) return undefined
+                      const errors = parsed.errors
                       setInspection(JSON.stringify(errors))
                       if (source === 'edited') {
                         errors.form.push({ message: 'Added form error' })

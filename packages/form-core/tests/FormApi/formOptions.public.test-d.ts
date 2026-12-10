@@ -9,15 +9,16 @@ import type {
   AnyFormOptions,
   FieldApi,
   FormApi,
+  ParseWithSchema,
   UnknownFieldApi,
+  ValidationErrorMapHelper,
+  ValidationFailureItem,
 } from '../../src'
 import type { OnSubmitError } from '../../src/FormApi/formSubmit.public'
 import type { ServerFormState } from '../../src/FormApi/formServerState.public'
 import type { StandardSchemaV1Issue } from '../../src/validation/results/standardSchema.public'
 import type {
   CreateErrorMapFn,
-  ParseIssuesFn,
-  ParsedStandardSchemaIssues,
   ValidationIssue,
 } from '../../src/validation/results/results.public'
 
@@ -275,15 +276,18 @@ describe('formOptions.strictSchema', () => {
             expectTypeOf(formApi.state.values).toEqualTypeOf<SchemaInput>()
             return value.status === 'draft' ? 0 : 200
           },
-          run: ({ value, formApi, event, createErrorMap, parseIssues }) => {
+          run: ({ value, formApi, event, createErrorMap, parseWithSchema }) => {
             expectTypeOf(value).toEqualTypeOf<SchemaInput>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<SchemaInput>()
             expectTypeOf(event).toEqualTypeOf<'change' | 'submit'>()
             expectTypeOf(createErrorMap).toEqualTypeOf<
               CreateErrorMapFn<SchemaInput>
             >()
-            expectTypeOf(parseIssues).toEqualTypeOf<
-              ParseIssuesFn<SchemaInput>
+            expectTypeOf(parseWithSchema).toEqualTypeOf<
+              ParseWithSchema<
+                SchemaInput,
+                ValidationErrorMapHelper<SchemaInput>
+              >
             >()
           },
         },
@@ -651,14 +655,16 @@ describe('formOptions.looseSchema', () => {
             expectTypeOf(formApi.state.values).toEqualTypeOf<Value>()
             return value.name === undefined ? 0 : 200
           },
-          run: ({ value, formApi, event, createErrorMap, parseIssues }) => {
+          run: ({ value, formApi, event, createErrorMap, parseWithSchema }) => {
             expectTypeOf(value).toEqualTypeOf<Value>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<Value>()
             expectTypeOf(event).toEqualTypeOf<'blur' | 'submit'>()
             expectTypeOf(createErrorMap).toEqualTypeOf<
               CreateErrorMapFn<Value>
             >()
-            expectTypeOf(parseIssues).toEqualTypeOf<ParseIssuesFn<Value>>()
+            expectTypeOf(parseWithSchema).toEqualTypeOf<
+              ParseWithSchema<Value, ValidationErrorMapHelper<Value>>
+            >()
             return createErrorMap({
               fields: { name: 'Required', 'address.postcode': 'Required' },
             })
@@ -1125,10 +1131,12 @@ describe('formOptions validator inference', () => {
       validators: [
         {
           triggers: ['change', 'blur', 'mount', 'server'],
-          run: ({ createErrorMap, parseIssues }) => {
+          run: ({ createErrorMap, parseWithSchema }) => {
             type Data = { users: Array<{ name: string }> }
             expectTypeOf(createErrorMap).toEqualTypeOf<CreateErrorMapFn<Data>>()
-            expectTypeOf(parseIssues).toEqualTypeOf<ParseIssuesFn<Data>>()
+            expectTypeOf(parseWithSchema).toEqualTypeOf<
+              ParseWithSchema<Data, ValidationErrorMapHelper<Data>>
+            >()
 
             const errors = createErrorMap({ form: ['Please check the form'] })
             errors.addFieldError('users[0].name', 'Required')
@@ -1136,11 +1144,11 @@ describe('formOptions validator inference', () => {
             // @ts-expect-error Error map fields must belong to the form values.
             errors.addFieldError('missing', 'Invalid')
 
-            const issues: ReadonlyArray<StandardSchemaV1Issue> = [
-              { message: 'Required', path: ['users', 0, 'name'] },
-            ]
-
-            return parseIssues(issues)
+            return parseWithSchema(
+              z.object({
+                users: z.array(z.object({ name: z.string().min(1) })),
+              }),
+            ).errors
           },
         },
       ],
@@ -1650,7 +1658,7 @@ describe('formOptions onSubmit inference', () => {
   it('exposes separate submission helpers and accepts returned schema issues', () => {
     formOptions({
       defaultValues: { name: '' },
-      onSubmit: ({ createErrorMap, parseIssues }) => {
+      onSubmit: ({ createErrorMap, parseWithSchema }) => {
         const errors = createErrorMap({ fields: { name: 'Required' } })
         errors.form.push('Please check the form')
         // @ts-expect-error Submission errors retain the form's field paths.
@@ -1659,17 +1667,19 @@ describe('formOptions onSubmit inference', () => {
         const issues: ReadonlyArray<StandardSchemaV1Issue> = [
           { message: 'Required', path: ['name'] },
         ]
-        const parsed = parseIssues(issues)
-        expectTypeOf(parsed.form).toEqualTypeOf<Array<StandardSchemaV1Issue>>()
+        const result = parseWithSchema(z.object({ name: z.string().min(1) }))
+        if (!result.errors) return
+        const parsed = result.errors
+        expectTypeOf(parsed.form).toEqualTypeOf<Array<ValidationFailureItem>>()
         expectTypeOf(parsed).toExtend<
-          OnSubmitError<ParsedStandardSchemaIssues<{ name: string }>>
+          OnSubmitError<ValidationErrorMapHelper<{ name: string }>>
         >()
         // @ts-expect-error Parsed submission errors retain the form's field paths.
         parsed.fields.missing = { message: 'Invalid' }
-        // @ts-expect-error Standard Schema issues belong to parseIssues.
+        // @ts-expect-error Initial errors must be supplied as an error map.
         createErrorMap(issues)
         // @ts-expect-error Partial error maps belong to createErrorMap.
-        parseIssues({ form: 'Invalid' })
+        parseWithSchema({ form: 'Invalid' })
 
         return parsed
       },
@@ -1730,7 +1740,7 @@ describe('formOptions onSubmit inference', () => {
     })
   })
 
-  it('infers the same transformed submission output from schema callbacks and schemas', () => {
+  it('infers transformed submission outputs from schema callbacks and schemas', () => {
     const schema = z
       .object({ name: z.string() })
       .transform(({ name }) => name.length)
@@ -1740,18 +1750,20 @@ describe('formOptions onSubmit inference', () => {
       validators: [
         {
           triggers: ['change'],
-          run: ({ createOutput, parseIssues, value }) => {
-            const result = schema.safeParse(value)
+          run: ({ createOutput, parseWithSchema }) => {
+            const result = parseWithSchema(schema)
             if (!result.success) {
-              return parseIssues(result.error.issues)
+              return result.errors
             }
-            return createOutput(result.data)
+            return createOutput(result.value)
           },
         },
         { triggers: ['change'], run: schema },
       ],
       onSubmit: ({ validatorOutputs }) => {
-        expectTypeOf(validatorOutputs).toEqualTypeOf<[number, number]>()
+        expectTypeOf(validatorOutputs).toEqualTypeOf<
+          [number | undefined, number]
+        >()
       },
     })
   })

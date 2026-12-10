@@ -25,16 +25,17 @@ const formOpts = formOptions({
     },
     {
       run: (ctx) => {
-        const result = z
-          .object({
-            name: z.string(),
-          })
-          .transform((obj) => obj.name.length)
-          .safeParse(ctx.value)
+        const result = ctx.parseWithSchema(
+          z
+            .object({
+              name: z.string(),
+            })
+            .transform((obj) => obj.name.length),
+        )
 
-        if (!result.success) return ctx.parseIssues(result.error.issues)
+        if (!result.success) return result.errors
 
-        return ctx.createOutput(result.data)
+        return ctx.createOutput(result.value)
       },
     },
   ],
@@ -52,7 +53,7 @@ function Component() {
     onSubmit: (ctx) => {
       expectTypeOf(ctx.value).toEqualTypeOf<{ name: string }>()
       expectTypeOf(ctx.validatorOutputs).toEqualTypeOf<
-        [{ foo: string }, { bar: string }, number]
+        [{ foo: string }, { bar: string }, number | undefined]
       >()
 
       return ctx.createValidationError({ message: '' })

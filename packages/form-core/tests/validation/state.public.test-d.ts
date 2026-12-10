@@ -64,7 +64,7 @@ describe('CreateErrorMapFn', () => {
   it('rejects schema issue arrays as initial maps', () => {
     const issues: ReadonlyArray<StandardSchemaV1Issue> = []
 
-    // @ts-expect-error Schema issue arrays must be converted with parseIssues.
+    // @ts-expect-error Initial errors must be supplied as an error map.
     createErrorMap(issues)
     // @ts-expect-error Empty arrays are not partial error maps either.
     createErrorMap([])

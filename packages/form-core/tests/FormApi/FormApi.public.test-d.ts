@@ -1,10 +1,11 @@
 import { describe, expectTypeOf, it } from 'vitest'
+import { z } from 'zod'
 import { formOptions } from '../../src'
 import type {
   CreateSubmitErrorMapFn,
+  CreatedSubmitErrorMap,
   GetFormErrorTypes,
-  ParseSubmitIssuesFn,
-  StandardSchemaV1Issue,
+  ParseWithSchema,
   ValidationFailureItem,
   ValidationIssue,
 } from '../../src'
@@ -15,11 +16,13 @@ describe('FormSubmitContext', () => {
   it('infers mutable submission error maps and restricts their field paths', () => {
     const options = formOptions({
       defaultValues: { name: '', user: { age: 0 } },
-      onSubmit: ({ createErrorMap, parseIssues }) => {
+      onSubmit: ({ createErrorMap, parseWithSchema }) => {
         expectTypeOf(createErrorMap).toEqualTypeOf<
           CreateSubmitErrorMapFn<FormData>
         >()
-        expectTypeOf(parseIssues).toEqualTypeOf<ParseSubmitIssuesFn<FormData>>()
+        expectTypeOf(parseWithSchema).toEqualTypeOf<
+          ParseWithSchema<FormData, CreatedSubmitErrorMap<FormData>>
+        >()
 
         const errors = createErrorMap({ form: 'Submission failed' })
 
@@ -37,7 +40,7 @@ describe('FormSubmitContext', () => {
         errors.fields.missing = ['Missing']
         // @ts-expect-error Initial error maps require valid form field paths.
         createErrorMap({ fields: { missing: 'Missing' } })
-        // @ts-expect-error Standard Schema issues are handled by parseIssues.
+        // @ts-expect-error Initial errors must be supplied as an error map.
         createErrorMap([{ message: 'Name is required', path: ['name'] }])
 
         return errors
@@ -53,19 +56,24 @@ describe('FormSubmitContext', () => {
     >().toEqualTypeOf<ValidationIssue>()
   })
 
-  it('keeps parsed Standard Schema submission errors separately typed', () => {
+  it('infers mutable schema submission errors', () => {
     const options = formOptions({
       defaultValues: { name: '', user: { age: 0 } },
-      onSubmit: ({ parseIssues }) =>
-        parseIssues([{ message: 'Name is required', path: ['name'] }]),
+      onSubmit: ({ parseWithSchema }) =>
+        parseWithSchema(
+          z.object({
+            name: z.string().min(1),
+            user: z.object({ age: z.number() }),
+          }),
+        ).errors,
     })
 
     type SubmitReturn = ReturnType<NonNullable<typeof options.onSubmit>>
     expectTypeOf<
       GetFormErrorTypes<[], SubmitReturn>['selfError']
-    >().toEqualTypeOf<StandardSchemaV1Issue>()
+    >().toEqualTypeOf<ValidationIssue>()
     expectTypeOf<
       GetFormErrorTypes<[], SubmitReturn>['subfieldError']
-    >().toEqualTypeOf<StandardSchemaV1Issue>()
+    >().toEqualTypeOf<ValidationIssue>()
   })
 })

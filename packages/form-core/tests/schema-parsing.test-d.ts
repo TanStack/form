@@ -2,8 +2,12 @@ import { expectTypeOf } from 'vitest'
 import { z } from 'zod'
 import { formOptions } from '../src'
 import type {
+  BaseSubmitContext,
   CreatedSubmitErrorMap,
+  FieldValidatorContext,
+  FormGroupValidatorContext,
   FormValidatorContext,
+  FormValidatorPreprocessContext,
   FormValidatorServerContext,
   GetFormErrorTypes,
   ParseResult,
@@ -16,6 +20,18 @@ import type {
 
 type Values = { age: number | null }
 const schema = z.object({ age: z.number() }).transform(({ age }) => String(age))
+
+expectTypeOf<
+  Extract<
+    'parseIssues',
+    | keyof FormValidatorContext<Values>
+    | keyof FormValidatorPreprocessContext<Values, 'mount'>
+    | keyof FormValidatorServerContext<Values, 'server'>
+    | keyof FormGroupValidatorContext<Values>
+    | keyof FieldValidatorContext<number | null, Values>
+    | keyof BaseSubmitContext<Values>
+  >
+>().toEqualTypeOf<never>()
 
 function formParsingTypes() {
   const options = formOptions({

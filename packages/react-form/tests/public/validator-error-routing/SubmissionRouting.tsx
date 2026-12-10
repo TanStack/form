@@ -1,10 +1,24 @@
 import React, { useState } from 'react'
 import { z } from 'zod'
 import { useForm } from '../../../src'
+import type { StandardSchemaV1 } from '../../../src'
 
 const schema = z
   .object({ name: z.string() })
   .transform(({ name }) => name.trim())
+
+const submissionSchema: StandardSchemaV1<{ name: string }> = {
+  '~standard': {
+    version: 1,
+    vendor: 'routing-test',
+    validate: () => ({
+      issues: [
+        { message: 'Submission error' },
+        { message: 'Name required', path: ['name'] },
+      ],
+    }),
+  },
+}
 
 export function FormSubmissionRouting({ parsed }: { parsed: boolean }) {
   const [outputs, setOutputs] = useState('')
@@ -22,13 +36,14 @@ export function FormSubmissionRouting({ parsed }: { parsed: boolean }) {
       },
       { fieldErrorTarget: 'self', run: schema },
     ],
-    onSubmit: ({ validatorOutputs, parseIssues, createValidationError }) => {
+    onSubmit: ({
+      validatorOutputs,
+      parseWithSchema,
+      createValidationError,
+    }) => {
       setOutputs(JSON.stringify(validatorOutputs))
       if (parsed) {
-        return parseIssues([
-          { message: 'Submission error' },
-          { message: 'Name required', path: ['name'] },
-        ])
+        return parseWithSchema(submissionSchema).errors
       }
       return createValidationError({
         form: 'Submission error',
@@ -81,13 +96,14 @@ export function GroupSubmissionRouting({ parsed }: { parsed: boolean }) {
         },
         { fieldErrorTarget: 'self', run: schema },
       ]}
-      onSubmit={({ validatorOutputs, parseIssues, createValidationError }) => {
+      onSubmit={({
+        validatorOutputs,
+        parseWithSchema,
+        createValidationError,
+      }) => {
         setOutputs(JSON.stringify(validatorOutputs))
         if (parsed) {
-          return parseIssues([
-            { message: 'Submission error' },
-            { message: 'Name required', path: ['name'] },
-          ])
+          return parseWithSchema(submissionSchema).errors
         }
         return createValidationError({
           form: 'Submission error',

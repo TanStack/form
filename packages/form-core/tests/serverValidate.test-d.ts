@@ -6,8 +6,8 @@ import type {
   FieldValidators,
   FormApi,
   FormGroupValidators,
+  FormattedValidationErrorMap,
   FormattedValidationResult,
-  ParsedStandardSchemaIssues,
   ServerFormState,
 } from '../src'
 
@@ -33,7 +33,7 @@ describe('server validation types', () => {
     expectTypeOf(result.validatorOutputs).toEqualTypeOf<
       [{ nameLength: number }]
     >()
-    expectTypeOf<null | ParsedStandardSchemaIssues<Values>>().toExtend<
+    expectTypeOf<null | FormattedValidationErrorMap<Values>>().toExtend<
       ServerFormState<Values>['validationResults'][number]['result']
     >()
   })
