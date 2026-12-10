@@ -109,7 +109,6 @@ export function FieldAndGroupOwners() {
           expectTypeOf(group.state.errors).toEqualTypeOf<Array<GroupError>>()
           expectTypeOf(group.form).toEqualTypeOf<Owner>()
           const groupWithUnknownOwner: FormGroupApi<
-            any,
             Values['details'],
             ScopedErrorTypes<GroupError, GroupFieldError>,
             unknown
@@ -117,9 +116,6 @@ export function FieldAndGroupOwners() {
           groupWithUnknownOwner.handleSubmit({ intent: 'publish' })
           expectTypeOf(group.handleSubmit).toEqualTypeOf<
             HandleSubmitFn<Values['details'], Meta>
-          >()
-          expectTypeOf(group.form.getFieldValue(group.name)).toEqualTypeOf<
-            Values['details']
           >()
 
           return (

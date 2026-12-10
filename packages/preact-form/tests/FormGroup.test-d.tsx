@@ -14,7 +14,7 @@ type FieldErrorOf<TField> =
   TField extends FieldApi<any, infer TFieldError, any> ? TFieldError : never
 
 type FormGroupErrorTypesOf<TGroup> =
-  TGroup extends FormGroupApi<any, any, infer TGroupErrorTypes, any>
+  TGroup extends FormGroupApi<any, infer TGroupErrorTypes, any>
     ? TGroupErrorTypes
     : never
 

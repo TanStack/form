@@ -285,14 +285,13 @@ export type SvelteFormGroupArrayFieldComponent<
 
 export interface SvelteFormGroupApi<
   TFormData,
-  TGroupName,
+  _TGroupName,
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
   TFieldComponents extends Record<string, Component<any>>,
   TSubmitMeta = undefined,
 > extends FormGroupApi<
-  TGroupName,
   TGroupValue,
   TGroupError,
   FormApi<TFormData, TFormError, TSubmitMeta>

@@ -34,7 +34,6 @@
       TSubmitMeta
     >,
   ): FormGroupApi<
-    TGroupName,
     TGroupValue,
     ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>,
     FormApi<TFormData, TFormError, TSubmitMeta>

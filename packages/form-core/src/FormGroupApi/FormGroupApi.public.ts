@@ -35,7 +35,7 @@ import type { FormattedValidationError } from '../validation/results/results.pub
  */
 export interface FormGroupSubmitContext<
   in out TFormData,
-  in out TGroupName,
+  in out _TGroupName,
   in out TGroupValue,
   out TOutputs,
   in out TGroupError extends ScopedErrorTypes,
@@ -66,7 +66,6 @@ export interface FormGroupSubmitContext<
    * be equal.
    */
   groupApi: FormGroupApi<
-    TGroupName,
     TGroupValue,
     TGroupError,
     FormApi<TFormData, TFormError, TSubmitMeta>
@@ -118,7 +117,7 @@ export interface FormGroupSubmitContext<
  */
 export interface FormGroupSubmitInvalidContext<
   in out TFormData,
-  in out TGroupName,
+  in out _TGroupName,
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
@@ -130,7 +129,6 @@ export interface FormGroupSubmitInvalidContext<
   formApi: FormApi<TFormData, TFormError, TSubmitMeta>
   /** The group API handling the failed submission. */
   groupApi: FormGroupApi<
-    TGroupName,
     TGroupValue,
     TGroupError,
     FormApi<TFormData, TFormError, TSubmitMeta>
@@ -312,13 +310,12 @@ export interface FormGroupState<
 }
 
 export interface FormGroupApi<
-  in out TGroupName,
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TForm,
 > {
   readonly form: TForm
-  readonly name: TGroupName
+  readonly name: string
 
   atom: ReadonlyAtom<FormGroupState<TGroupValue, TGroupError>>
   readonly state: FormGroupState<TGroupValue, TGroupError>

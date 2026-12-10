@@ -362,14 +362,13 @@ export type VueFormGroupArrayFieldComponent<
 
 export interface VueFormGroupApi<
   in out TFormData,
-  in out TGroupName,
+  in out _TGroupName,
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TFormError extends ScopedErrorTypes,
   in out TFieldComponents extends Record<string, Component>,
   TSubmitMeta = undefined,
 > extends FormGroupApi<
-  TGroupName,
   TGroupValue,
   TGroupError,
   FormApi<TFormData, TFormError, TSubmitMeta>

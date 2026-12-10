@@ -77,7 +77,6 @@ export class InternalFormGroupApi<
   TSubmitReturn,
   TSubmitMeta = undefined,
 > implements FormGroupApi<
-  TGroupName,
   TGroupValue,
   ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>,
   FormApi<TFormData, TFormError, TSubmitMeta>

@@ -172,13 +172,12 @@ export interface LitSubscribeMethod<TState> {
 
 export type LitFormGroupApi<
   TFormData,
-  TGroupName,
+  _TGroupName,
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
 > = FormGroupApi<
-  TGroupName,
   TGroupValue,
   TGroupError,
   FormApi<TFormData, TFormError, TSubmitMeta>
