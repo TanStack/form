@@ -475,13 +475,13 @@ formOptions.looseSchema = (_schema, opts) => opts as never
 /**
  * Form options whose data, validator, and submission return types are erased.
  *
- * Use this alias only when reusable code does not need type-safe access to
+ * Use this type only when reusable code does not need type-safe access to
  * values, validators, or submission results.
  */
-export type AnyFormOptions = Omit<
+export interface AnyFormOptions extends Omit<
   FormOptions<any, any, any, any, any, any>,
   'onSubmit' | 'onSubmitInvalid'
-> & {
+> {
   onSubmit?: FormOptionsOnSubmitFn<any, any, any, any>
   onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<any, any, any> | undefined
 }
