@@ -1,5 +1,5 @@
 import { Component } from '@angular/core'
-import { expectTypeOf } from 'vitest'
+import { expectTypeOf, test } from 'vitest'
 import { formOptions, injectForm } from '../../../src'
 import type {
   AngularForm,
@@ -61,26 +61,28 @@ export class SubmitMetadata {
   }
 }
 
-type Group = TanStackFormGroup<
-  { details: { name: string } },
-  'details',
-  { name: string },
-  [],
-  ScopedErrorTypes<never, never>,
-  void,
-  Meta
->
-expectTypeOf<Group['api']['form']['handleSubmit']>()
-  .parameter(0)
-  .toEqualTypeOf<Meta | undefined>()
-expectTypeOf<Group['api']['handleSubmit']>()
-  .parameter(0)
-  .toEqualTypeOf<Meta | undefined>()
-type Field = TanStackField<SubmitMetadata['form'], 'details.name', string, []>
-expectTypeOf<Field['api']['form']['handleSubmit']>()
-  .parameter(0)
-  .toEqualTypeOf<Meta | undefined>()
-type GroupField = TanStackField<Group['api'], 'name', string, []>
-expectTypeOf<GroupField['api']['form']['handleSubmit']>()
-  .parameter(0)
-  .toEqualTypeOf<Meta | undefined>()
+test('preserves submission metadata through group and field APIs', () => {
+  type Group = TanStackFormGroup<
+    { details: { name: string } },
+    'details',
+    { name: string },
+    [],
+    ScopedErrorTypes<never, never>,
+    void,
+    Meta
+  >
+  expectTypeOf<Group['api']['form']['handleSubmit']>()
+    .parameter(0)
+    .toEqualTypeOf<Meta | undefined>()
+  expectTypeOf<Group['api']['handleSubmit']>()
+    .parameter(0)
+    .toEqualTypeOf<Meta | undefined>()
+  type Field = TanStackField<SubmitMetadata['form'], 'details.name', string, []>
+  expectTypeOf<Field['api']['form']['handleSubmit']>()
+    .parameter(0)
+    .toEqualTypeOf<Meta | undefined>()
+  type GroupField = TanStackField<Group['api'], 'name', string, []>
+  expectTypeOf<GroupField['api']['form']['handleSubmit']>()
+    .parameter(0)
+    .toEqualTypeOf<Meta | undefined>()
+})
