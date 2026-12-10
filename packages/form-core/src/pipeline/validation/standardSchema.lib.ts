@@ -7,7 +7,6 @@ import type {
 } from '../../validation/results/standardSchema.public'
 import type { ValidatorScope } from './validation.public'
 import type {
-  FieldErrorTarget,
   ParsedStandardSchemaIssues,
   ValidationOutput,
 } from '../../validation/results/results.public'
@@ -26,10 +25,7 @@ export function isStandardSchema(
 export function parseStandardSchema<TOutput>(
   schema: StandardSchemaV1<any, TOutput>,
   value: unknown,
-  {
-    scope,
-    fieldErrorTarget = 'field',
-  }: { scope: ValidatorScope; fieldErrorTarget?: FieldErrorTarget },
+  { scope }: { scope: ValidatorScope },
 ): Awaitable<
   | ValidationOutput<TOutput>
   | ParsedStandardSchemaIssues<any>
@@ -46,6 +42,6 @@ export function parseStandardSchema<TOutput>(
 
     // This could sit outside mapResult, but it's a cheap function. Outside it'd
     // create the closure on every result, even if successful.
-    return parseIssuesFactory(value, fieldErrorTarget)(result.issues)
+    return parseIssuesFactory(value)(result.issues)
   })
 }

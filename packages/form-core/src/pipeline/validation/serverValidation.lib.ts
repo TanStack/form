@@ -53,8 +53,7 @@ export function runServerValidators({
   return runPipeline({
     entries,
     input: {
-      createContext: (definition) =>
-        createFormServerValidatorContext(definition, { value }),
+      createContext: () => createFormServerValidatorContext({ value }),
     },
     isInvalid: ({ result }) => isErrorResult(result),
     onDeferredResults,

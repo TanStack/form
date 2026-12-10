@@ -349,9 +349,7 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
         validatorOutputs: validation.validatorOutputs,
         createValidationError,
         createErrorMap: withSubmitError(createErrorMap),
-        parseIssues: withSubmitError(
-          parseIssuesFactory(submission.value, 'field'),
-        ),
+        parseIssues: withSubmitError(parseIssuesFactory(submission.value)),
       })
 
       submitError = isSubmitError<TValue>(maybeError)

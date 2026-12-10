@@ -9,6 +9,7 @@ import type { FormGroupApi } from '../../FormGroupApi/FormGroupApi.public'
 import type {
   CreateErrorMapFn,
   CreateOutputFn,
+  FieldErrorTarget,
   FieldValidateResult,
   FormGroupValidateResult,
   ParseIssuesFn,
@@ -122,6 +123,8 @@ export type ValidatorOptions<
   >,
   'run' | 'triggers'
 > & {
+  /** Fields can't target subfields */
+  fieldErrorTarget?: TScope extends 'field' ? never : FieldErrorTarget
   triggers?: Array<
     FormValidationTriggerOption<TFormData, TContextValue, TScope, TSubmitMeta>
   >
@@ -695,7 +698,22 @@ export interface FormGroupValidator<
   ConfigurableValidationTrigger,
   'group',
   TSubmitMeta
-> {}
+> {
+  /**
+   * Selects where returned field errors are reported, including Standard
+   * Schema issues and entries in group-relative error maps.
+   *
+   * - `'field'`: Report field errors on their fields.
+   * - `'field-and-self'`: Report field errors on their fields and the group.
+   * - `'self'`: Report field errors only on the group.
+   *
+   * Group errors remain on the group. When field errors are included on the
+   * group, they follow its existing errors in field-entry order.
+   *
+   * @default 'field'
+   */
+  fieldErrorTarget?: FieldErrorTarget
+}
 
 /**
  * Group validators in configuration order, which also determines their `validatorOutputs` indexes.

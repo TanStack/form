@@ -1,6 +1,7 @@
 import type {
   CreateErrorMapFn,
   CreateOutputFn,
+  FieldErrorTarget,
   FormValidationResult,
   ParseIssuesFn,
 } from '../../validation/results/results.public'
@@ -73,9 +74,9 @@ interface BaseFormValidatorContext<TFormData> {
    * Converts Standard Schema issues into a mutable error map to return from
    * this validator.
    *
-   * By default, issues with field paths are grouped in `fields`, and issues
-   * without a field path go in `form`. The validator's `fieldErrorTarget`
-   * option can report field issues in both places or only in `form`.
+   * Issues with field paths are grouped in `fields`, and issues without a
+   * field path go in `form`. The validator's `fieldErrorTarget` option applies
+   * when the map is returned, including edits made after parsing.
    *
    * @example
    * ```ts
@@ -329,21 +330,19 @@ interface FormValidatorRunner<
     | FormValidatorFn<TFormData, TFormEvents, TSubmitMeta>
 
   /**
-   * Selects where issues with field paths from a Standard Schema or
-   * `parseIssues` are reported.
+   * Selects where returned field errors are reported, including Standard
+   * Schema issues and entries in error maps.
    *
    * - `'field'`: Report issues on their corresponding fields.
    * - `'field-and-self'`: Report issues on their fields and the form.
    * - `'self'`: Report issues only on the form.
    *
-   * Issues without a path, including paths that normalize to empty, always
-   * go to the form. This option affects runtime routing only; inferred self
-   * and subfield error types stay unchanged.
+   * Form errors remain on the form. When field errors are included on the
+   * form, they follow its existing errors in field-entry order.
    *
    * @default 'field'
    */
-  // TODO: This should probably apply to all validation errors, not only schema issues.
-  fieldErrorTarget?: 'field' | 'field-and-self' | 'self'
+  fieldErrorTarget?: FieldErrorTarget
   /**
    * If `true`, skips this validator and all later validators when earlier
    * validation in the current run has failed.
@@ -598,7 +597,7 @@ type FormOptionsValidatorRunner<
 > = TValidator extends {
   run: infer TRun extends StandardSchemaV1<TFormData, any>
 }
-  ? { run: TRun }
+  ? { run: TRun; fieldErrorTarget?: FieldErrorTarget }
   : FormValidatorRunner<TFormData, TEvents, TSubmitMeta>
 
 type GetValidatorRunner<

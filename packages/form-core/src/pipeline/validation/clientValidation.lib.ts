@@ -5,10 +5,7 @@ import { runPipeline } from '../runPipeline.lib'
 import { isErrorResult } from '../../validation/results/errors.lib'
 import { ValidationResultCollector } from './resultCollection.lib'
 import { selectValidator } from './selection.lib'
-import type {
-  AnyValidatorInstance,
-  ValidatorDefinition,
-} from './ValidatorInstance.lib'
+import type { AnyValidatorInstance } from './ValidatorInstance.lib'
 import type {
   PipelineEntry,
   PipelineInput,
@@ -39,10 +36,7 @@ export interface ClientValidationOptions<
   upstreamInvalid?: Awaitable<boolean>
   submission?: SubmissionAttempt
   createPredicateContext: () => any
-  createContext: (
-    definition: ValidatorDefinition,
-    signal: AbortSignal,
-  ) => { value: any }
+  createContext: (signal: AbortSignal) => { value: any }
   onSelected?: (selected: ReadonlySet<TInstance>) => void
   onSkip?: (instance: TInstance) => void
   applyResult?: (result: PipelineResult<TInstance>) => void

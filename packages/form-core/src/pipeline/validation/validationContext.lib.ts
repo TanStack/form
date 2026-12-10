@@ -2,16 +2,10 @@ import { createErrorMap } from '../../validation/results/createErrorMap.lib'
 import { parseIssuesFactory } from '../../validation/results/parseIssues.lib'
 import { createOutput } from '../../validation/results/validationOutput.lib'
 import type { ClientSideEvents } from '../events.public'
-import type { FieldErrorTarget } from '../../validation/results/results.public'
 import type {
   FormValidatorPreprocessContext,
   FormValidatorServerContext,
 } from './formValidators.public'
-
-interface ValidatorContextDefinition {
-  run: unknown
-  fieldErrorTarget?: FieldErrorTarget
-}
 
 interface FormClientInput {
   submitMeta?: unknown
@@ -41,16 +35,10 @@ interface GroupContextInput {
   triggerFieldApi?: any
 }
 
-function createResultHelpers(
-  definition: ValidatorContextDefinition,
-  value: any,
-) {
+function createResultHelpers(value: any) {
   return {
     createErrorMap,
-    parseIssues: parseIssuesFactory(
-      value,
-      definition.fieldErrorTarget ?? 'field',
-    ),
+    parseIssues: parseIssuesFactory(value),
     createOutput,
   }
 }
@@ -60,10 +48,7 @@ function createResultHelpers(
  *
  * This is NOT usable for `onSubmit` context.
  */
-export function createFormClientValidatorContext(
-  definition: ValidatorContextDefinition,
-  input: FormClientInput,
-) {
+export function createFormClientValidatorContext(input: FormClientInput) {
   const { value } = input
   return {
     event: input.event,
@@ -72,47 +57,42 @@ export function createFormClientValidatorContext(
     signal: input.signal,
     formApi: input.formApi,
     triggerFieldApi: input.triggerFieldApi,
-    ...createResultHelpers(definition, value),
+    ...createResultHelpers(value),
   }
 }
 
 /**
  * This context is used for mount, since formApi is not constructed yet.
  */
-export function createFormMountValidatorContext(
-  definition: ValidatorContextDefinition,
-  input: { value: any },
-): FormValidatorPreprocessContext<any, 'mount'> {
+export function createFormMountValidatorContext(input: {
+  value: any
+}): FormValidatorPreprocessContext<any, 'mount'> {
   const { value } = input
   return {
     event: 'mount',
     value,
-    ...createResultHelpers(definition, value),
+    ...createResultHelpers(value),
   }
 }
 
 /**
  * This context is used on the server, since formApi does not exist there.
  */
-export function createFormServerValidatorContext(
-  definition: ValidatorContextDefinition,
-  input: { value: any },
-): FormValidatorServerContext<any, 'server'> {
+export function createFormServerValidatorContext(input: {
+  value: any
+}): FormValidatorServerContext<any, 'server'> {
   const { value } = input
   return {
     event: 'server',
     value,
-    ...createResultHelpers(definition, value),
+    ...createResultHelpers(value),
   }
 }
 
 /**
  * This context is used on the field. Always client-side.
  */
-export function createFieldValidatorContext(
-  _definition: ValidatorContextDefinition,
-  input: FieldContextInput,
-) {
+export function createFieldValidatorContext(input: FieldContextInput) {
   return {
     event: input.event,
     meta: input.submitMeta,
@@ -126,10 +106,7 @@ export function createFieldValidatorContext(
 /**
  * This context is used on the form group. Always client-side.
  */
-export function createGroupValidatorContext(
-  definition: ValidatorContextDefinition,
-  input: GroupContextInput,
-) {
+export function createGroupValidatorContext(input: GroupContextInput) {
   const { value } = input
   return {
     event: input.event,
@@ -139,6 +116,6 @@ export function createGroupValidatorContext(
     formApi: input.formApi,
     groupApi: input.groupApi,
     triggerFieldApi: input.triggerFieldApi,
-    ...createResultHelpers(definition, value),
+    ...createResultHelpers(value),
   }
 }

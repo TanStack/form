@@ -1,4 +1,5 @@
 import type {
+  FieldErrorTarget,
   SuccessfulValidationResult,
   ValidationErrorMap,
   ValidationIssue,
@@ -79,13 +80,52 @@ type GetRunnerError<TRun, TTarget extends ErrorTarget> = unknown extends TRun
       ? GetResultError<Awaited<TResult>, TTarget>
       : never
 
+type ResolveFieldErrorTarget<TTarget> =
+  | Extract<TTarget, FieldErrorTarget>
+  // If optional or omitted, 'field' is still a valid candidate
+  | (undefined extends TTarget ? 'field' : never)
+
+type GetFieldErrorTarget<TValidator> =
+  'fieldErrorTarget' extends keyof TValidator
+    ? ResolveFieldErrorTarget<TValidator['fieldErrorTarget']>
+    : 'field'
+
+type GetSelfErrorTarget<TValidator> = Extract<
+  GetFieldErrorTarget<TValidator>,
+  'self' | 'field-and-self'
+>
+
+type RouteValidatorSelfError<TValidator, TSelfError, TSubfieldError> =
+  GetSelfErrorTarget<TValidator> extends never
+    ? TSelfError
+    : TSelfError | TSubfieldError
+
+type RouteValidatorError<
+  TValidator,
+  TTarget extends ErrorTarget,
+  TSelfError,
+  TSubfieldError,
+> = TTarget extends 'self'
+  ? RouteValidatorSelfError<TValidator, TSelfError, TSubfieldError>
+  : Extract<
+        GetFieldErrorTarget<TValidator>,
+        'field' | 'field-and-self'
+      > extends never
+    ? never
+    : TSubfieldError
+
 type GetValidatorError<
   TValidator,
   TTarget extends ErrorTarget,
 > = unknown extends TValidator
   ? ValidationIssue
   : TValidator extends { run: infer TRun }
-    ? GetRunnerError<TRun, TTarget>
+    ? RouteValidatorError<
+        TValidator,
+        TTarget,
+        GetRunnerError<TRun, 'self'>,
+        GetRunnerError<TRun, 'subfield'>
+      >
     : never
 
 type GetValidatorsError<TValidators, TTarget extends ErrorTarget> =
@@ -190,21 +230,24 @@ export type FieldErrors<TFieldError> = Array<
   unknown extends TFieldError ? ValidationIssue : TFieldError
 >
 
-type TryGetSelfError<TValidator> = TValidator extends {
-  readonly run: StandardSchemaV1<any, any>
-}
-  ? StandardSchemaV1Issue
-  : TValidator extends { readonly run: (...args: any) => infer TReturn }
-    ? ExtractErrorMap<Awaited<TReturn>, 'self'>
-    : never
+type TryGetRunnerError<TRun, TTarget extends ErrorTarget> =
+  TRun extends StandardSchemaV1<any, any>
+    ? StandardSchemaV1Issue
+    : TRun extends (...args: any) => infer TReturn
+      ? ExtractErrorMap<Awaited<TReturn>, TTarget>
+      : never
 
-type TryGetSubfieldError<TValidator> = TValidator extends {
-  readonly run: StandardSchemaV1<any, any>
-}
-  ? StandardSchemaV1Issue
-  : TValidator extends { readonly run: (...args: any) => infer TReturn }
-    ? ExtractErrorMap<Awaited<TReturn>, 'subfield'>
-    : never
+type TryGetValidatorError<
+  TValidator,
+  TTarget extends ErrorTarget,
+> = TValidator extends { readonly run: infer TRun }
+  ? RouteValidatorError<
+      TValidator,
+      TTarget,
+      TryGetRunnerError<TRun, 'self'>,
+      TryGetRunnerError<TRun, 'subfield'>
+    >
+  : never
 
 type ExtractValidatorSelfError<
   TValidators extends ReadonlyArray<unknown>,
@@ -213,7 +256,7 @@ type ExtractValidatorSelfError<
   ? never
   : TBroadValidators extends TValidators
     ? never
-    : TryGetSelfError<TValidators[number]>
+    : TryGetValidatorError<TValidators[number], 'self'>
 
 type ExtractValidatorSubfieldError<
   TValidators extends ReadonlyArray<unknown>,
@@ -222,7 +265,7 @@ type ExtractValidatorSubfieldError<
   ? never
   : TBroadValidators extends TValidators
     ? never
-    : TryGetSubfieldError<TValidators[number]>
+    : TryGetValidatorError<TValidators[number], 'subfield'>
 
 type GetValidatorSelfErrors<
   TValidators extends ReadonlyArray<unknown>,

@@ -110,8 +110,8 @@ export function startFieldValidation(
       formApi: field.form,
       value: snapshot ? snapshot.value : field.value,
     }),
-    createContext: (definition, signal) =>
-      createFieldValidatorContext(definition, {
+    createContext: (signal) =>
+      createFieldValidatorContext({
         event,
         submitMeta,
         signal,
@@ -157,8 +157,7 @@ export function startFormMountValidation<TFormData>(
       validators: options.validators,
       event: 'mount',
       createPredicateContext: () => ({ value }),
-      createContext: (definition) =>
-        createFormMountValidatorContext(definition, { value }),
+      createContext: () => createFormMountValidatorContext({ value }),
       applyResult: (result) => {
         // Initial results are merged before any field targets exist.
         form?._applyValidationResult({
@@ -242,8 +241,8 @@ export function startFormValidation(
         ? options.submission.value
         : form._atoms.values.get(),
     }),
-    createContext: (definition, signal) =>
-      createFormClientValidatorContext(definition, {
+    createContext: (signal) =>
+      createFormClientValidatorContext({
         event,
         submitMeta,
         value: options.submission
@@ -320,8 +319,8 @@ export function startGroupValidation(
       groupApi: group,
       value: options.submission ? options.submission.value : group.value,
     }),
-    createContext: (definition, signal) =>
-      createGroupValidatorContext(definition, {
+    createContext: (signal) =>
+      createGroupValidatorContext({
         event,
         submitMeta,
         formApi: group.form,
