@@ -1530,15 +1530,15 @@
       ]
     },
     "source:docs/config.json": {
-      "fingerprint": "79ba06abb68522145e6a0273f96a36b90758e1cc989124dfe674bf16914283c5",
+      "fingerprint": "6d4b1f5304163bf5670f21a441848c5fdb9e472c9429615f112b1100ce837310",
       "snapshot": {
-        "docs/config.json": "4c5e87d3faeac14e449618e5882b97d5bc88c450e5a38bd29f9bb0c8241e8c57"
+        "docs/config.json": "b7141e0a4f5464eb483160bc9b4d398e6d48a9da8ef02d56d09bee25abc61ade"
       },
-      "head": "aced73b9c2d16d0436ca0ecafef4d1bd649eee83",
+      "head": "e2071ef0a3d609a867a3067e214200178be38a40",
       "outcome": "no-change",
-      "reason": "Reviewed docs/config.json replacing obsolete recommended-type links with AdapterForm and AdapterFormField for all seven adapters and removing old core links. Existing splitting-forms, app-forms, and form-context guidance already uses ReactForm and ReactFormField. The form-options, validation, listeners, and form-groups skills already cover onSubmitMeta defaults, per-attempt overrides, event narrowing, and group-to-parent forwarding; the three planning records match this coverage and package ownership. Navigation changes add no task or source evidence requiring guidance or planning edits. Checks passed: pnpm test:docs (181 navigation entries, no broken links), core and React test:types, and 30 public metadata browser checks across normal and Strict Mode. Other adapter runtime and server integration suites were not rerun.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Changed: docs/config.json at aced73b9c2d16d0436ca0ecafef4d1bd649eee83"
+        "Changed: docs/config.json at e2071ef0a3d609a867a3067e214200178be38a40"
       ]
     },
     "source:docs/framework/angular/guides/async-initial-values.md": {
