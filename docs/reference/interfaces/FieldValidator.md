@@ -3,7 +3,7 @@ id: FieldValidator
 title: FieldValidator
 ---
 
-Defined in: [pipeline/validation/validation.public.ts:794](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L794)
+Defined in: [pipeline/validation/validation.public.ts:821](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L821)
 
 Configures validation of a field's value, optionally reacting to related fields.
 
@@ -43,7 +43,7 @@ Library-managed. Do not specify explicitly.
 optional bailIfInvalid?: boolean;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:39](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L39)
+Defined in: [pipeline/validation/validation.public.ts:44](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L44)
 
 If `true`, skips this and subsequent validators when earlier validation has failed.
 
@@ -69,7 +69,7 @@ run:
 | StandardSchemaV1<TFieldValue, any>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:31](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L31)
+Defined in: [pipeline/validation/validation.public.ts:36](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L36)
 
 The function or Standard Schema that validates the value in this validator's scope.
 
@@ -87,7 +87,7 @@ optional skipOnSubmit?:
 | ValidationPredicateFn<TFormData, TFieldValue, "field", TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:67](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L67)
+Defined in: [pipeline/validation/validation.public.ts:72](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L72)
 
 Whether this validator runs during a submission attempt, independently of `triggers`.
 
@@ -114,7 +114,7 @@ optional triggerDebounceMs?:
 | ValidationDebounceFn<TFormData, TFieldValue, "field", TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:79](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L79)
+Defined in: [pipeline/validation/validation.public.ts:84](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L84)
 
 The delay in milliseconds before validation runs for change or blur events.
 
@@ -146,7 +146,7 @@ optional triggers?: (
   | ValidationTriggerConfig<TFormData, TFieldValue, "mount", "field", TSubmitMeta>)[];
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:89](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L89)
+Defined in: [pipeline/validation/validation.public.ts:94](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L94)
 
 Mount, change, and blur events that can run this validator, optionally with conditions.
 
@@ -171,7 +171,7 @@ validation. Configure submission separately with `skipOnSubmit`.
 optional watchFields?: DeepKeys<TFieldData>[];
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:814](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L814)
+Defined in: [pipeline/validation/validation.public.ts:841](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L841)
 
 Other field paths whose change or blur events can run this validator.
 

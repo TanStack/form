@@ -7,7 +7,7 @@ title: FieldValidatorContext
 type FieldValidatorContext<TFieldValue, TFormData, TSubmitMeta> = FieldValidatorEventContext<TFieldValue, TFormData, TSubmitMeta, ClientValidationTrigger | "mount">;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:759](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L759)
+Defined in: [pipeline/validation/validation.public.ts:786](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L786)
 
 Values and helpers passed to a field validation function.
 

@@ -9,7 +9,7 @@ type FormValidationTriggerOption<TFormData, TValue, TScope, TSubmitMeta> =
   | ServerValidationTrigger;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:528](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L528)
+Defined in: [pipeline/validation/validation.public.ts:535](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L535)
 
 A client event with an optional condition, or the `'server'` event for a form validator.
 

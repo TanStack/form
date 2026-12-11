@@ -80,7 +80,7 @@ Put behavior that needs specific value types in the local form-group options.
 ### forms?
 
 ```ts
-optional forms?: ComposeOptions<Pick<FormOptions<unknown, [], unknown, void, unknown, unknown>, "listeners" | "onSubmitInvalid" | "errorVisibility">, "listeners" | "onSubmitInvalid">;
+optional forms?: ComposeOptions<Pick<FormOptions<unknown, [], unknown, void, unknown, unknown>, "listeners" | "errorVisibility" | "onSubmitInvalid">, "listeners" | "onSubmitInvalid">;
 ```
 
 Defined in: [defaultOptions.public.ts:188](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L188)

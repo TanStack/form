@@ -3,7 +3,7 @@ id: FormattedValidationErrorMap
 title: FormattedValidationErrorMap
 ---
 
-Defined in: [validation/results/results.public.ts:90](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L90)
+Defined in: [validation/results/results.public.ts:88](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L88)
 
 Form and field errors after strings have been converted to issue objects.
 Contains error data without the methods supplied by error-map helpers.
@@ -24,7 +24,7 @@ Library-managed. Do not specify explicitly.
 fields: ValidationFieldMap<TFormData, ValidationIssue[]>;
 ```
 
-Defined in: [validation/results/results.public.ts:92](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L92)
+Defined in: [validation/results/results.public.ts:90](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L90)
 
 ***
 
@@ -34,4 +34,4 @@ Defined in: [validation/results/results.public.ts:92](https://github.com/TanStac
 form: ValidationIssue[];
 ```
 
-Defined in: [validation/results/results.public.ts:91](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L91)
+Defined in: [validation/results/results.public.ts:89](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L89)

@@ -9,7 +9,7 @@ type ValidationTriggerOption<TFormData, TValue, TTrigger, TScope, TSubmitMeta> =
   | ValidationTriggerConfig<TFormData, TValue, TTrigger, TScope, TSubmitMeta> : never;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:487](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L487)
+Defined in: [pipeline/validation/validation.public.ts:494](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L494)
 
 A validation event, either unconditional or configured with a `when` condition.
 

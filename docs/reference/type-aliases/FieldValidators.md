@@ -7,7 +7,7 @@ title: FieldValidators
 type FieldValidators<TFieldData, TFieldValue, TFormData, TSubmitMeta> = ReadonlyArray<FieldValidator<TFieldData, TFieldValue, TFormData, TSubmitMeta>>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:823](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L823)
+Defined in: [pipeline/validation/validation.public.ts:850](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L850)
 
 Field validators in configuration order.
 

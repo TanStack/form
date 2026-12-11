@@ -3,7 +3,7 @@ id: ValidationErrorMap
 title: ValidationErrorMap
 ---
 
-Defined in: [validation/results/results.public.ts:57](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L57)
+Defined in: [validation/results/results.public.ts:55](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L55)
 
 ## Type Parameters
 
@@ -27,7 +27,7 @@ Defined in: [validation/results/results.public.ts:57](https://github.com/TanStac
 fields: ValidationFieldMap<TFormData, TFieldError>;
 ```
 
-Defined in: [validation/results/results.public.ts:63](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L63)
+Defined in: [validation/results/results.public.ts:61](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L61)
 
 ***
 
@@ -37,4 +37,4 @@ Defined in: [validation/results/results.public.ts:63](https://github.com/TanStac
 optional form?: TFormError;
 ```
 
-Defined in: [validation/results/results.public.ts:62](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L62)
+Defined in: [validation/results/results.public.ts:60](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L60)

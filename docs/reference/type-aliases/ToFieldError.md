@@ -9,7 +9,7 @@ type ToFieldError<TFieldValidators, TInheritedFieldError> = FallbackToValidation
 | TInheritedFieldError>;
 ```
 
-Defined in: [validation/state.public.ts:278](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L278)
+Defined in: [validation/state.public.ts:321](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L321)
 
 Combines a field's own issue types with errors routed from its group and form.
 

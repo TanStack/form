@@ -7,7 +7,7 @@ title: ValidationPredicateContext
 type ValidationPredicateContext<TFormData, TValue, TScope, TSubmitMeta> = TScope extends "form" ? FormValidationPredicateContext<TFormData, TSubmitMeta> : TScope extends "group" ? FormGroupValidationPredicateContext<TValue, TSubmitMeta> : TScope extends "field" ? FieldValidationPredicateContext<TFormData, TValue, TSubmitMeta> : never;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:401](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L401)
+Defined in: [pipeline/validation/validation.public.ts:408](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L408)
 
 Context for validator conditions and delay callbacks, narrowed by `scope`.
 

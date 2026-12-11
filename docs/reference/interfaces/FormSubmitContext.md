@@ -3,7 +3,7 @@ id: FormSubmitContext
 title: FormSubmitContext
 ---
 
-Defined in: [FormApi/formSubmit.public.ts:212](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L212)
+Defined in: [FormApi/formSubmit.public.ts:175](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L175)
 
 Gives the form's `onSubmit` callback its submitted values, validator outputs,
 form API, and error helpers after submission validation succeeds.
@@ -38,14 +38,16 @@ Library-managed. Do not specify explicitly.
 createErrorMap: CreateSubmitErrorMapFn<TFormData>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:174](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L174)
+Defined in: [FormApi/formSubmit.public.ts:165](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L165)
 
 Builds a mutable map of submission errors from optional initial errors.
 
 - If you already have errors ready to return, use
   [createValidationError](BaseSubmitContext.md#createvalidationerror).
-- If you want to return Standard Schema errors, use
-  [parseIssues](BaseSubmitContext.md#parseissues).
+- To parse a Standard Schema, use
+  [parseWithSchema](SchemaParsingContext.md#parsewithschema) or
+  [parseWithSchemaAsync](SchemaParsingContext.md#parsewithschemaasync)
+  and return the result's `errors` on failure.
 - Add errors with `addFormError` and `addFieldError`.
 - Return the map from `onSubmit` to report its errors.
 - The `form` entry targets the submitting form or group.
@@ -79,7 +81,7 @@ formOptions({
 createValidationError: CreateValidationErrorFn<TFormData>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:146](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L146)
+Defined in: [FormApi/formSubmit.public.ts:135](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L135)
 
 Wraps existing errors so `onSubmit` can return them as validation errors.
 Calling this helper alone does not update validation state.
@@ -89,8 +91,10 @@ For a group, field paths in an error map are relative to the group.
 
 - If you want to build or edit errors by field, use
   [createErrorMap](BaseSubmitContext.md#createerrormap).
-- If you want to return Standard Schema errors, use
-  [parseIssues](BaseSubmitContext.md#parseissues).
+- To parse a Standard Schema, use
+  [parseWithSchema](SchemaParsingContext.md#parsewithschema) or
+  [parseWithSchemaAsync](SchemaParsingContext.md#parsewithschemaasync)
+  and return the result's `errors` on failure.
 
 #### Example
 
@@ -118,7 +122,7 @@ formOptions({
 formApi: FormApi<TFormData, ScopedErrorTypes<never, never>, TSubmitMeta>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:232](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L232)
+Defined in: [FormApi/formSubmit.public.ts:195](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L195)
 
 The form handling this submission.
 
@@ -135,7 +139,7 @@ be equal.
 meta: TSubmitMeta;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:105](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L105)
+Defined in: [FormApi/formSubmit.public.ts:92](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L92)
 
 Metadata selected when this submission attempt started.
 
@@ -145,44 +149,38 @@ Metadata selected when this submission attempt started.
 
 ***
 
-### parseIssues
+### parseWithSchema
 
 ```ts
-parseIssues: ParseSubmitIssuesFn<TFormData>;
+parseWithSchema: ParseWithSchema<TFormData, CreatedSubmitErrorMap<TFormData>>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:202](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L202)
+Defined in: [validation/results/standardSchema.public.ts:138](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/standardSchema.public.ts#L138)
 
-Converts Standard Schema issues into a mutable error map to return from
-`onSubmit`.
-
-- If you want to return your own error messages or an existing error map, use
-  [createValidationError](BaseSubmitContext.md#createvalidationerror).
-- If you want to build or edit errors by field, use
-  [createErrorMap](BaseSubmitContext.md#createerrormap).
-- Uses the captured submission values to resolve field paths.
-- Issues without a field path become form or group errors.
-- For a group, issue paths are relative to the group.
-- Return the map to report its errors. An empty map indicates success.
-
-#### Example
-
-```ts
-formOptions({
-  defaultValues: { name: '' },
-  onSubmit: async ({ value, parseIssues }) => {
-    const result = parseSchema(mySchema, value)
-    if (!result.success) {
-      return parseIssues(result.issues)
-    }
-    await saveProfile(result.data)
-  },
-})
-```
+Parses the context value or a supplied replacement without changing form
+values. Return the failure's `errors` to report them. Successful output
+stays local unless a validator returns it with `createOutput`.
+Throws for promise-like schema results; use `parseWithSchemaAsync` instead.
 
 #### Inherited from
 
-[`BaseSubmitContext`](BaseSubmitContext.md).[`parseIssues`](BaseSubmitContext.md#parseissues)
+[`BaseSubmitContext`](BaseSubmitContext.md).[`parseWithSchema`](BaseSubmitContext.md#parsewithschema)
+
+***
+
+### parseWithSchemaAsync
+
+```ts
+parseWithSchemaAsync: ParseWithSchemaAsync<TFormData, CreatedSubmitErrorMap<TFormData>>;
+```
+
+Defined in: [validation/results/standardSchema.public.ts:140](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/standardSchema.public.ts#L140)
+
+Parses with synchronous or asynchronous schemas and always returns a promise.
+
+#### Inherited from
+
+[`BaseSubmitContext`](BaseSubmitContext.md).[`parseWithSchemaAsync`](BaseSubmitContext.md#parsewithschemaasync)
 
 ***
 
@@ -192,7 +190,7 @@ formOptions({
 signal: AbortSignal;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:120](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L120)
+Defined in: [FormApi/formSubmit.public.ts:107](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L107)
 
 Signals when this submission attempt is invalidated.
 
@@ -220,7 +218,7 @@ that supports cancellation.
 validatorOutputs: TValidatorOutputs;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:260](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L260)
+Defined in: [FormApi/formSubmit.public.ts:223](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L223)
 
 Outputs from this submission's form validators, in validators array order.
 
@@ -257,7 +255,7 @@ formOptions({
 value: TFormData;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:224](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L224)
+Defined in: [FormApi/formSubmit.public.ts:187](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L187)
 
 The form values captured when this submission started, without schema
 transformations applied.

@@ -7,7 +7,7 @@ title: FormOptionsOnSubmitInvalidFn
 type FormOptionsOnSubmitInvalidFn<TFormData, TFormError, TSubmitMeta> = (context) => Awaitable<void>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:411](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L411)
+Defined in: [FormApi/formSubmit.public.ts:374](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L374)
 
 Handles validation failures and exceptions during a form submission.
 

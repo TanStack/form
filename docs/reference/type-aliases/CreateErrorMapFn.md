@@ -7,7 +7,7 @@ title: CreateErrorMapFn
 type CreateErrorMapFn<TFormData> = (initial?) => ValidationErrorMapHelper<TFormData>;
 ```
 
-Defined in: [validation/results/results.public.ts:139](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L139)
+Defined in: [validation/results/results.public.ts:127](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L127)
 
 ## Type Parameters
 

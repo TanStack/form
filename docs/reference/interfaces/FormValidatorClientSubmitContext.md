@@ -3,7 +3,7 @@ id: FormValidatorClientSubmitContext
 title: FormValidatorClientSubmitContext
 ---
 
-Defined in: [pipeline/validation/formValidators.public.ts:183](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L183)
+Defined in: [pipeline/validation/formValidators.public.ts:171](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L171)
 
 ## Extends
 
@@ -27,7 +27,7 @@ Defined in: [pipeline/validation/formValidators.public.ts:183](https://github.co
 createErrorMap: CreateErrorMapFn<TFormData>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:71](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L71)
+Defined in: [pipeline/validation/formValidators.public.ts:78](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L78)
 
 Builds a mutable error map for the form and its field paths from optional
 initial errors. Return the created map to report its errors.
@@ -83,7 +83,7 @@ BaseFormValidatorClientContext.createErrorMap
 createOutput: CreateOutputFn;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:118](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L118)
+Defined in: [pipeline/validation/formValidators.public.ts:106](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L106)
 
 Use this to return custom data when validation succeeds. The data is
 available in `validatorOutputs` during submission or server validation.
@@ -126,7 +126,7 @@ BaseFormValidatorClientContext.createOutput
 event: "submit";
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:187](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L187)
+Defined in: [pipeline/validation/formValidators.public.ts:175](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L175)
 
 ***
 
@@ -136,7 +136,7 @@ Defined in: [pipeline/validation/formValidators.public.ts:187](https://github.co
 formApi: FormApi<TFormData, any, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:170](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L170)
+Defined in: [pipeline/validation/formValidators.public.ts:158](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L158)
 
 The form instance that owns this validator.
 
@@ -154,40 +154,45 @@ BaseFormValidatorClientContext.formApi
 meta: TSubmitMeta;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:188](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L188)
+Defined in: [pipeline/validation/formValidators.public.ts:176](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L176)
 
 ***
 
-### parseIssues
+### parseWithSchema
 
 ```ts
-parseIssues: ParseIssuesFn<TFormData>;
+parseWithSchema: ParseWithSchema<TFormData, ValidationErrorMapHelper<TFormData>>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:90](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L90)
+Defined in: [validation/results/standardSchema.public.ts:138](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/standardSchema.public.ts#L138)
 
-Converts Standard Schema issues into a mutable error map to return from
-this validator.
-
-By default, issues with field paths are grouped in `fields`, and issues
-without a field path go in `form`. The validator's `fieldErrorTarget`
-option can report field issues in both places or only in `form`.
-
-#### Example
-
-```ts
-run: ({ value, parseIssues }) => {
-  const result = schema.safeParse(value)
-  if (!result.success) {
-    return parseIssues(result.error.issues)
-  }
-}
-```
+Parses the context value or a supplied replacement without changing form
+values. Return the failure's `errors` to report them. Successful output
+stays local unless a validator returns it with `createOutput`.
+Throws for promise-like schema results; use `parseWithSchemaAsync` instead.
 
 #### Inherited from
 
 ```ts
-BaseFormValidatorClientContext.parseIssues
+BaseFormValidatorClientContext.parseWithSchema
+```
+
+***
+
+### parseWithSchemaAsync
+
+```ts
+parseWithSchemaAsync: ParseWithSchemaAsync<TFormData, ValidationErrorMapHelper<TFormData>>;
+```
+
+Defined in: [validation/results/standardSchema.public.ts:140](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/standardSchema.public.ts#L140)
+
+Parses with synchronous or asynchronous schemas and always returns a promise.
+
+#### Inherited from
+
+```ts
+BaseFormValidatorClientContext.parseWithSchemaAsync
 ```
 
 ***
@@ -198,7 +203,7 @@ BaseFormValidatorClientContext.parseIssues
 signal: AbortSignal;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:175](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L175)
+Defined in: [pipeline/validation/formValidators.public.ts:163](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L163)
 
 Aborted when this validation run is cancelled. Pass it to asynchronous work
 such as `fetch` to cancel that work too.
@@ -217,7 +222,7 @@ BaseFormValidatorClientContext.signal
 optional triggerFieldApi?: UnknownFieldApi<TFormData, any, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:180](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L180)
+Defined in: [pipeline/validation/formValidators.public.ts:168](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L168)
 
 The field whose change or blur triggered validation. `undefined` when no
 field triggered the run.
@@ -236,7 +241,7 @@ BaseFormValidatorClientContext.triggerFieldApi
 value: TFormData;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:168](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L168)
+Defined in: [pipeline/validation/formValidators.public.ts:156](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L156)
 
 The complete form values being validated in this run.
 

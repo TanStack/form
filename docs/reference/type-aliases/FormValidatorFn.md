@@ -7,7 +7,7 @@ title: FormValidatorFn
 type FormValidatorFn<TFormData, TEvents, TSubmitMeta> = (context) => Awaitable<FormValidationResult<TFormData>>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:238](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L238)
+Defined in: [pipeline/validation/formValidators.public.ts:226](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L226)
 
 Validates the complete form values with a context selected from its configured events.
 

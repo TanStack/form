@@ -7,7 +7,7 @@ title: ToFormGroupOutputs
 type ToFormGroupOutputs<TGroupValidators> = ToOutputs<TGroupValidators, FormGroupValidators<any, any>>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:919](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L919)
+Defined in: [pipeline/validation/validation.public.ts:946](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L946)
 
 Infers submission output slots from group validators in configuration order.
 

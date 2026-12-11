@@ -3,7 +3,7 @@ id: ValidationTriggerConfig
 title: ValidationTriggerConfig
 ---
 
-Defined in: [pipeline/validation/validation.public.ts:455](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L455)
+Defined in: [pipeline/validation/validation.public.ts:462](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L462)
 
 A change or blur event with an optional condition for running validation.
 
@@ -45,7 +45,7 @@ Library-managed. Do not specify explicitly.
 trigger: TTrigger;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:463](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L463)
+Defined in: [pipeline/validation/validation.public.ts:470](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L470)
 
 The event to match before evaluating `when`.
 
@@ -59,7 +59,7 @@ optional when?:
 | TTrigger extends "mount" ? never : ValidationPredicateFn<TFormData, TValue, TScope, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:472](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L472)
+Defined in: [pipeline/validation/validation.public.ts:479](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L479)
 
 Whether this trigger enables validation when its event occurs.
 

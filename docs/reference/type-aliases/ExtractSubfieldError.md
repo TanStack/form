@@ -7,7 +7,7 @@ title: ExtractSubfieldError
 type ExtractSubfieldError<TError> = unknown extends TError["subfieldError"] ? never : TError["subfieldError"];
 ```
 
-Defined in: [validation/state.public.ts:181](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L181)
+Defined in: [validation/state.public.ts:221](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L221)
 
 ## Type Parameters
 

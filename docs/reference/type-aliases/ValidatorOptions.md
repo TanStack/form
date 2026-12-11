@@ -9,11 +9,19 @@ type ValidatorOptions<TFormData, TContextValue, TTrigger, TScope, TSubmitMeta> =
   | ValidatorFn<any, any>, TContextValue, TTrigger, TScope, TSubmitMeta>, "run" | "triggers"> & object;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:108](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L108)
+Defined in: [pipeline/validation/validation.public.ts:113](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L113)
 
 Reusable scheduling and failure-handling options for `createValidator` or `createValidators`.
 
 ## Type Declaration
+
+### fieldErrorTarget?
+
+```ts
+optional fieldErrorTarget?: TScope extends "field" ? never : FieldErrorTarget;
+```
+
+Fields can't target subfields
 
 ### triggers?
 

@@ -7,7 +7,7 @@ title: CreateSubmitErrorMapFn
 type CreateSubmitErrorMapFn<TFormData> = (initial?) => CreatedSubmitErrorMap<TFormData>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:81](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L81)
+Defined in: [FormApi/formSubmit.public.ts:75](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L75)
 
 Builds a mutable error map to return from `onSubmit` and report validation errors.
 

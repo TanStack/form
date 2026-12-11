@@ -7,7 +7,7 @@ title: ValidationPredicateFn
 type ValidationPredicateFn<TFormData, TValue, TScope, TSubmitMeta> = (context) => boolean;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:421](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L421)
+Defined in: [pipeline/validation/validation.public.ts:428](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L428)
 
 Returns `true` to enable validation for the current event or submission attempt.
 

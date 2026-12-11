@@ -3,7 +3,7 @@ id: FormGroupValidator
 title: FormGroupValidator
 ---
 
-Defined in: [pipeline/validation/validation.public.ts:687](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L687)
+Defined in: [pipeline/validation/validation.public.ts:699](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L699)
 
 Configures validation of a form group's value.
 
@@ -33,7 +33,7 @@ Library-managed. Do not specify explicitly.
 optional bailIfInvalid?: boolean;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:39](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L39)
+Defined in: [pipeline/validation/validation.public.ts:44](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L44)
 
 If `true`, skips this and subsequent validators when earlier validation has failed.
 
@@ -51,6 +51,32 @@ false
 
 ***
 
+### fieldErrorTarget?
+
+```ts
+optional fieldErrorTarget?: FieldErrorTarget;
+```
+
+Defined in: [pipeline/validation/validation.public.ts:724](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L724)
+
+Selects where returned field errors are reported, including Standard
+Schema issues and entries in group-relative error maps.
+
+- `'field'`: Report field errors on their fields.
+- `'field-and-self'`: Report field errors on their fields and the group.
+- `'self'`: Report field errors only on the group.
+
+Group errors remain on the group. When field errors are included on the
+group, they follow its existing errors in field-entry order.
+
+#### Default
+
+```ts
+'field'
+```
+
+***
+
 ### run
 
 ```ts
@@ -59,7 +85,7 @@ run:
 | StandardSchemaV1<TGroupValue, any>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:31](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L31)
+Defined in: [pipeline/validation/validation.public.ts:36](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L36)
 
 The function or Standard Schema that validates the value in this validator's scope.
 
@@ -77,7 +103,7 @@ optional skipOnSubmit?:
 | ValidationPredicateFn<TGroupValue, TGroupValue, "group", TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:67](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L67)
+Defined in: [pipeline/validation/validation.public.ts:72](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L72)
 
 Whether this validator runs during a submission attempt, independently of `triggers`.
 
@@ -104,7 +130,7 @@ optional triggerDebounceMs?:
 | ValidationDebounceFn<TGroupValue, TGroupValue, "group", TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:79](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L79)
+Defined in: [pipeline/validation/validation.public.ts:84](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L84)
 
 The delay in milliseconds before validation runs for change or blur events.
 
@@ -136,7 +162,7 @@ optional triggers?: (
   | ValidationTriggerConfig<TGroupValue, TGroupValue, "mount", "group", TSubmitMeta>)[];
 ```
 
-Defined in: [pipeline/validation/validation.public.ts:89](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L89)
+Defined in: [pipeline/validation/validation.public.ts:94](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts#L94)
 
 Mount, change, and blur events that can run this validator, optionally with conditions.
 

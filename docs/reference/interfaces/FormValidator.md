@@ -3,7 +3,7 @@ id: FormValidator
 title: FormValidator
 ---
 
-Defined in: [pipeline/validation/formValidators.public.ts:566](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L566)
+Defined in: [pipeline/validation/formValidators.public.ts:552](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L552)
 
 Validates the complete form values with a function or Standard Schema.
 
@@ -67,7 +67,7 @@ Library-managed. Do not specify explicitly.
 optional bailIfInvalid?: boolean;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:357](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L357)
+Defined in: [pipeline/validation/formValidators.public.ts:343](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L343)
 
 If `true`, skips this validator and all later validators when earlier
 validation in the current run has failed.
@@ -93,21 +93,20 @@ FormValidatorRunner.bailIfInvalid
 ### fieldErrorTarget?
 
 ```ts
-optional fieldErrorTarget?: "field" | "field-and-self" | "self";
+optional fieldErrorTarget?: FieldErrorTarget;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:346](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L346)
+Defined in: [pipeline/validation/formValidators.public.ts:332](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L332)
 
-Selects where issues with field paths from a Standard Schema or
-`parseIssues` are reported.
+Selects where returned field errors are reported, including Standard
+Schema issues and entries in error maps.
 
 - `'field'`: Report issues on their corresponding fields.
 - `'field-and-self'`: Report issues on their fields and the form.
 - `'self'`: Report issues only on the form.
 
-Issues without a path, including paths that normalize to empty, always
-go to the form. This option affects runtime routing only; inferred self
-and subfield error types stay unchanged.
+Form errors remain on the form. When field errors are included on the
+form, they follow its existing errors in field-entry order.
 
 #### Default
 
@@ -131,7 +130,7 @@ run:
 | FormValidatorFn<TFormData, NoInfer<GetValidatorEvents<TValidatorConfig>>, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:327](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L327)
+Defined in: [pipeline/validation/formValidators.public.ts:315](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L315)
 
 Validates the complete form values with a function or Standard Schema.
 
@@ -153,7 +152,7 @@ FormValidatorRunner.run
 optional skipOnSubmit?: SkipOnSubmitConfig<TFormData, TValidatorConfig, TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:528](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L528)
+Defined in: [pipeline/validation/formValidators.public.ts:514](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L514)
 
 Whether to skip this validator during a client submission attempt,
 independently of its configured triggers.
@@ -200,7 +199,7 @@ optional triggerDebounceMs?:
 | ValidationDebounceFn<TFormData, TFormData, "form", TSubmitMeta>;
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:470](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L470)
+Defined in: [pipeline/validation/formValidators.public.ts:456](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L456)
 
 How long change and blur validation waits after the latest matching event
 before it runs.
@@ -235,7 +234,7 @@ FormValidatorConfig.triggerDebounceMs
 optional triggers?: TriggerConfig<TFormData, TValidatorConfig, TSubmitMeta>[];
 ```
 
-Defined in: [pipeline/validation/formValidators.public.ts:450](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L450)
+Defined in: [pipeline/validation/formValidators.public.ts:436](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts#L436)
 
 Events that run this validator in addition to submission, optionally with
 a `when` condition.

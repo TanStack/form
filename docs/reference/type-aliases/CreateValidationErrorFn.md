@@ -7,7 +7,7 @@ title: CreateValidationErrorFn
 type CreateValidationErrorFn<TFormData> = <TError>(error) => OnSubmitError<TError>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:64](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L64)
+Defined in: [FormApi/formSubmit.public.ts:60](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L60)
 
 ## Type Parameters
 

@@ -7,12 +7,12 @@ title: FormOptionsOnSubmitFn
 type FormOptionsOnSubmitFn<TFormData, TValidatorOutputs, TSubmitReturn, TSubmitMeta> = (context) => TSubmitReturn;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:274](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L274)
+Defined in: [FormApi/formSubmit.public.ts:237](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L237)
 
 Handles a form submission after submission validation succeeds.
 
-Return a result from `createValidationError`, `createErrorMap`, or `parseIssues`
-to report validation errors from the submission handler.
+Return a result from `createValidationError` or `createErrorMap`, or a schema
+parsing result's `errors`, to report validation errors from the submission handler.
 
 A returned promise is awaited before submission finishes.
 
