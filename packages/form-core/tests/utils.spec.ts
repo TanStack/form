@@ -187,10 +187,19 @@ describe('deleteBy', () => {
   })
 
   it('should delete non-existent paths like a noop', () => {
-    expect(deleteBy(structure, 'nonexistent')).toEqual(structure)
-    expect(deleteBy(structure, 'nonexistent.nonexistent')).toEqual(structure)
-    expect(deleteBy(structure, 'kids[3].name')).toEqual(structure)
-    expect(deleteBy(structure, 'nonexistent[3].nonexistent')).toEqual(structure)
+    expect(deleteBy(structure, 'nonexistent')).toBe(structure)
+    expect(deleteBy(structure, 'nonexistent.nonexistent')).toBe(structure)
+    expect(deleteBy(structure, 'kids[3].name')).toBe(structure)
+    expect(deleteBy(structure, 'nonexistent[3].nonexistent')).toBe(structure)
+    expect(deleteBy(structure, 'mother.address.city')).toBe(structure)
+  })
+
+  it('should not corrupt primitive values when deleting through them', () => {
+    const withPrimitives = { name: 'Marc', count: 5, nested: null }
+    expect(deleteBy(withPrimitives, 'name.first')).toBe(withPrimitives)
+    expect(deleteBy(withPrimitives, 'count.value')).toBe(withPrimitives)
+    expect(deleteBy(withPrimitives, 'count.value.deep')).toBe(withPrimitives)
+    expect(deleteBy(withPrimitives, 'nested.value')).toBe(withPrimitives)
   })
 
   it('should now throw an error when deleting a path with numeric keys', () => {

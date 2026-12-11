@@ -97,49 +97,58 @@ export function setBy(obj: any, _path: any, updater: Updater<any>) {
 export function deleteBy(obj: any, _path: any) {
   const path = makePathArray(_path)
 
-  function doDelete(parent: any): any {
-    if (!parent) return
-    if (path.length === 1) {
-      const finalPath = path[0]!
-      if (Array.isArray(parent) && typeof finalPath === 'number') {
-        return parent.filter((_, i) => i !== finalPath)
+  function doDelete(parent: any, remainingPath: Array<string | number>): any {
+    // Deleting a path that does not exist, or that passes through a
+    // primitive value, is a noop. Returning the parent unchanged keeps
+    // the original reference and avoids adding `undefined` keys or
+    // spreading a primitive into an object.
+    if (parent === null || typeof parent !== 'object') {
+      return parent
+    }
+
+    const key = remainingPath[0]!
+
+    if (remainingPath.length === 1) {
+      if (Array.isArray(parent) && typeof key === 'number') {
+        return key < parent.length
+          ? parent.filter((_, i) => i !== key)
+          : parent
       }
-      const { [finalPath]: remove, ...rest } = parent
+      if (!Object.prototype.hasOwnProperty.call(parent, key)) {
+        return parent
+      }
+      if (Array.isArray(parent)) {
+        const copy = [...parent]
+        delete (copy as any)[key]
+        return copy
+      }
+      const { [key]: remove, ...rest } = parent
       return rest
     }
 
-    const key = path.shift()
-
-    if (
-      typeof key === 'string' ||
-      (typeof key === 'number' && !Array.isArray(parent))
-    ) {
-      if (typeof parent === 'object') {
-        return {
-          ...parent,
-          [key]: doDelete(parent[key]),
-        }
-      }
+    const child = parent[key]
+    if (child === null || typeof child !== 'object') {
+      return parent
     }
 
-    if (typeof key === 'number') {
-      if (Array.isArray(parent)) {
-        if (key >= parent.length) {
-          return parent
-        }
-        const prefix = parent.slice(0, key)
-        return [
-          ...(prefix.length ? prefix : new Array(key)),
-          doDelete(parent[key]),
-          ...parent.slice(key + 1),
-        ]
-      }
+    const newChild = doDelete(child, remainingPath.slice(1))
+    if (newChild === child) {
+      return parent
     }
 
-    throw new Error('It seems we have created an infinite loop in deleteBy. ')
+    if (Array.isArray(parent)) {
+      const copy = [...parent]
+      ;(copy as any)[key] = newChild
+      return copy
+    }
+
+    return {
+      ...parent,
+      [key]: newChild,
+    }
   }
 
-  return doDelete(obj)
+  return doDelete(obj, path)
 }
 
 // Char codes used by the parser below.
