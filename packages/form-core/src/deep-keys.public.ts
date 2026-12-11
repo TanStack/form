@@ -60,10 +60,12 @@ type DeepKeyAndValueArray<
   TParent extends AnyDeepKeyAndValue,
   T extends ReadonlyArray<any>,
   TAcc,
+  TParents extends AnyDeepKeyAndValue,
 > = DeepKeysAndValuesImpl<
   NonNullable<T[number]>,
   ArrayDeepKeyAndValue<TParent, T>,
-  TAcc | ArrayDeepKeyAndValue<TParent, T>
+  TAcc | ArrayDeepKeyAndValue<TParent, T>,
+  TParents
 >
 
 type TupleAccessor<
@@ -86,12 +88,14 @@ type DeepKeyAndValueTuple<
   TParent extends AnyDeepKeyAndValue,
   T extends ReadonlyArray<any>,
   TAcc,
+  TParents extends AnyDeepKeyAndValue,
   TAllKeys extends AllTupleKeys<T> = AllTupleKeys<T>,
 > = TAllKeys extends any
   ? DeepKeysAndValuesImpl<
       NonNullable<T[TAllKeys]>,
       TupleDeepKeyAndValue<TParent, T, TAllKeys>,
-      TAcc | TupleDeepKeyAndValue<TParent, T, TAllKeys>
+      TAcc | TupleDeepKeyAndValue<TParent, T, TAllKeys>,
+      TParents
     >
   : never
 
@@ -121,6 +125,7 @@ type DeepKeyAndValueObject<
   TParent extends AnyDeepKeyAndValue,
   T,
   TAcc,
+  TParents extends AnyDeepKeyAndValue,
   TAllKeys extends AllObjectKeys<ObjectPart<T>> = AllObjectKeys<ObjectPart<T>>,
 > = [TAllKeys] extends [never]
   ? TAcc | UnknownDeepKeyAndValue<TParent>
@@ -128,7 +133,8 @@ type DeepKeyAndValueObject<
     ? DeepKeysAndValuesImpl<
         NonNullable<ValueForKey<T, TAllKeys>>,
         ObjectDeepKeyAndValue<TParent, T, TAllKeys>,
-        TAcc | ObjectDeepKeyAndValue<TParent, T, TAllKeys>
+        TAcc | ObjectDeepKeyAndValue<TParent, T, TAllKeys>,
+        TParents
       >
     : never
 
@@ -142,6 +148,61 @@ interface UnknownDeepKeyAndValue<
   value: unknown
 }
 
+type IsSameType<T, U> =
+  (<V>() => V extends T ? 1 : 2) extends <V>() => V extends U ? 1 : 2
+    ? true
+    : false
+
+// Compare whole ancestor types; finite fields can be assignable to part of one.
+type IsRepeatedType<T, TParents extends AnyDeepKeyAndValue> = true extends (
+  TParents extends TParents
+    ? IsSameType<Extract<T, TParents['value']>, TParents['value']>
+    : never
+)
+  ? true
+  : false
+
+type ReachableObjectValueMap<
+  T extends object,
+  TParents extends AnyDeepKeyAndValue,
+> = {
+  [K in AllObjectKeys<T>]:
+    T[K] | ReachableValues<T[K], TParents | AnyDeepKeyAndValue<string, T>>
+}
+
+type ReachableObjectValues<
+  T extends object,
+  TParents extends AnyDeepKeyAndValue,
+> = [AllObjectKeys<T>] extends [never]
+  ? unknown
+  : ReachableObjectValueMap<T, TParents>[AllObjectKeys<T>]
+
+type ReachableValues<
+  T,
+  TParents extends AnyDeepKeyAndValue = never,
+> = unknown extends T
+  ? unknown
+  : T extends BuiltInType
+    ? never
+    : IsRepeatedType<T, TParents> extends true
+      ? never
+      : T extends ReadonlyArray<infer TItem>
+        ? | TItem
+          | ReachableValues<TItem, TParents | AnyDeepKeyAndValue<string, T>>
+        : T extends object
+          ? ReachableObjectValues<T, TParents>
+          : never
+
+interface RecursiveDeepKeyAndValue<
+  in out TParent extends AnyDeepKeyAndValue,
+  in out T,
+> extends AnyDeepKeyAndValue {
+  key: [ArrayPart<T>] extends [never]
+    ? UnknownAccessor<TParent>
+    : `${ArrayAccessor<TParent>}${string}`
+  value: ReachableValues<T> | undefined
+}
+
 type DeepKeysAndValues<T> =
   DeepKeysAndValuesImpl<T> extends AnyDeepKeyAndValue
     ? DeepKeysAndValuesImpl<T>
@@ -151,6 +212,7 @@ type DeepKeysAndValuesImpl<
   T,
   TParent extends AnyDeepKeyAndValue = never,
   TAcc = never,
+  TParents extends AnyDeepKeyAndValue = never,
 > = [T] extends [never]
   ? TAcc
   : unknown extends T
@@ -161,13 +223,30 @@ type DeepKeysAndValuesImpl<
       ? T
       : [T] extends [BuiltInType]
         ? TAcc
-        : [ArrayPart<T>] extends [never]
-          ? [ObjectPart<T>] extends [never]
-            ? TAcc
-            : DeepKeyAndValueObject<TParent, T, TAcc>
-          : number extends ArrayPart<T>['length']
-            ? DeepKeyAndValueArray<TParent, ArrayPart<T>, TAcc>
-            : DeepKeyAndValueTuple<TParent, ArrayPart<T>, TAcc>
+        : IsRepeatedType<T, TParents> extends true
+          ? TAcc | RecursiveDeepKeyAndValue<TParent, T>
+          : [ArrayPart<T>] extends [never]
+            ? [ObjectPart<T>] extends [never]
+              ? TAcc
+              : DeepKeyAndValueObject<
+                  TParent,
+                  T,
+                  TAcc,
+                  TParents | AnyDeepKeyAndValue<TParent['key'], T>
+                >
+            : number extends ArrayPart<T>['length']
+              ? DeepKeyAndValueArray<
+                  TParent,
+                  ArrayPart<T>,
+                  TAcc,
+                  TParents | AnyDeepKeyAndValue<TParent['key'], T>
+                >
+              : DeepKeyAndValueTuple<
+                  TParent,
+                  ArrayPart<T>,
+                  TAcc,
+                  TParents | AnyDeepKeyAndValue<TParent['key'], T>
+                >
 
 type ValueMatchingAccessor<
   TValue extends AnyDeepKeyAndValue,
