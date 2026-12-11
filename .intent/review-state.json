@@ -3,7 +3,7 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "4250905a01976c74877e62e8e67ff142aa758da534cf594233299dd9451474b6",
+      "fingerprint": "a5e988fb27ad2e9eb844498a36eb888ffbb6dc7911bf7e665add91cbce11884e",
       "snapshot": {
         "examples/react/basic-splitting-form/src/sharedForm.ts": "38b1c538d02c1f2238e3c85f82d56b6528d2034ccbf07cc8df596cacb17a71c9",
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
@@ -12,12 +12,12 @@
         "packages/form-core/skills/form-options/SKILL.md": "33ff3e544e5be350303db4927a6ebdcf465a4cc35d77fb3211c7b525a71b1560",
         "packages/form-core/src/FormApi/FormApi.public.ts": "8d629a60443cbfb29d88dfb293153f077b07fc2002b011d9cc6ed5f5f21c34c4",
         "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
-        "packages/form-core/src/FormApi/formSubmit.public.ts": "07b1298248b25a2d19ae18d45d63c9d359d80c412926228a58fcc3b994d4d814",
+        "packages/form-core/src/FormApi/formSubmit.public.ts": "98e222aac816281988bbddd72bdc503b662fcd887b59485708f40bddbb96d656",
         "packages/form-core/src/submissionAttempt.lib.ts": "e7011760dc71946af069b6eeed773cca85f2ff42d640b4d759e756086713dc4e",
-        "packages/form-core/src/submissionHandler.lib.ts": "81c1e09f977fff19df93a0f158818768fd38ef3402cda1dd1a608891df95db62",
-        "packages/form-core/src/validation/state.public.ts": "5120b05b9a277a580f47ca7d27190f79b237857c4fc763bf3db40733f05ea5d0",
-        "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "d0522002db2bbbd38f59b5764e8d2056db2b1d2ee1ffcf1d66558879e1e0c941",
-        "packages/form-core/tests/validation.test-d.ts": "0cdd898d78b1fb488e50febed4379e59f20681679cc2c349f70c4fc1c54e3040",
+        "packages/form-core/src/submissionHandler.lib.ts": "b12fdb3228c4a3731f7f6cc6b531de5b772d39330f22777823c6607fd99316c1",
+        "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
+        "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "8da58b8cd442d01de045a8f4e4112e03ec6a0a4a9615a099a92d925cd1a8c21b",
+        "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
         "packages/lit-form/src/tanstack-form-controller.ts": "b5f497d0fc8cfcc709039b8352f41493fced5177f8f70ed35d86c5ec01d1b9a7",
         "packages/lit-form/src/types.public.ts": "0bc5244de0f35feee3edcf940177258c2bfb5b7b2d8b59fb26c9e5b4f7150752",
         "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "f9459970f7d55d4d38f6a0839923ecbf18fa5804d189d2a36e261eb4d1a06350",
@@ -40,60 +40,68 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "no-change",
-      "reason": "AnyFormOptions is now an interface over the same option shape, and adapter creation/annotation types carry an owning FormApi instead of duplicated generics. The skill uses inferred options, typed defaults, and onSubmitMeta rather than positional library type arguments, so its examples and metadata default/override rules remain accurate.",
+      "reason": "Options helpers still infer editable values and metadata, return options unchanged, and require separate runtime validators. Its output examples use direct schema runners, whose parsed output remains positional. Removed parsing helpers and routed errors belong to the updated schema-validation and validation guidance; the form-options text makes no obsolete helper or routing claim.",
       "evidence": [
-        "Inspected FormApi/formOptions.public.ts, adapter creation and annotation diffs, core formOptions type cases, and React SubmitMetadata.test-d.tsx.",
-        "pnpm --dir packages/form-core build and pnpm --dir packages/react-form build passed, including publint.",
-        "pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false passed.",
-        "pnpm exec intent validate packages passed for all 12 published skills and supported code examples; aggregate validation warned about the private root package lacking the tanstack-intent keyword.",
-        "Focused React public group-field-validator-owners, array-field-subscriptions, group-submission, and submit-metadata browser suites passed 80 tests across normal and Strict Mode with coverage disabled and no-passWithNoTests.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes."
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
+        "Compared formSubmit.public.ts, submissionHandler.lib.ts, validation/state.public.ts, and the changed options/output type cases with the complete form-options skill."
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
-      "fingerprint": "f5d0cf0bd6d9dfac8258b619177b4dad68df9f0b820c1748dda7bf70a22f950b",
+      "fingerprint": "28b9ce4a22827de57cf5e648a1dd953f1c383c6944fd49ef2d984f0f55af079b",
       "snapshot": {
-        "docs/framework/react/guides/handling-submissions.md": "578aa031a2157b363cbfdbd8d4d85fc24f64c91a214c668fba877fe0249fafeb",
-        "docs/framework/react/guides/validation-outputs.md": "b677d74c41a6ca524d6888325585a5fa56f59e46fde35910d4bc09d1da3424d9",
+        "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
+        "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
         "examples/react/next-server-actions-zod/src/app/shared-code.ts": "5ab18c120bd3ac6190d8613b1ac53010225fd877438dcca00b2b859ad1e17fb8",
         "examples/react/standard-schema/package.json": "dcf4c41100c1f67e4abe7829daf02e1863caeb24225e7b71008ac7fb6d738843",
         "examples/react/standard-schema/src/index.tsx": "9ab503f0dc2a91b786e7076341c09413c9bd30ace457e9be2aeab0905b0aa669",
-        "packages/form-core/skills/schema-validation/SKILL.md": "789531b938463c9a044d64d0c644c12e915edef2dc489faca19f735125c8b807",
+        "packages/form-core/skills/schema-validation/SKILL.md": "0994f2febc4e558bc405e77636a84d8fbead360cab6970254fcea10a30724783",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
-        "packages/form-core/src/FormApi/formSubmit.public.ts": "07b1298248b25a2d19ae18d45d63c9d359d80c412926228a58fcc3b994d4d814",
-        "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "84cc59475d6e401c8c83ea593a2323e1aedc9f7bec7a134993472dae6873fc5f",
-        "packages/form-core/src/pipeline/validation/validation.public.ts": "c1bf0c026b15bf4ada0b0159e307cbb1305b9cd391579d32bd6c368977e3cf19",
-        "packages/form-core/src/validation/results/parseIssues.lib.ts": "44d8e52e10f3d4effac7067957635effee59ce6ee185957ac7c79f3b8c5a4600",
+        "packages/form-core/src/FormApi/formSubmit.public.ts": "98e222aac816281988bbddd72bdc503b662fcd887b59485708f40bddbb96d656",
+        "packages/form-core/src/pipeline/validation/clientValidation.lib.ts": "9a8bb1176d377f6fd1c3654fa39d5d2f04e90317e3d070af2c64bdde0a6a0e50",
+        "packages/form-core/src/pipeline/validation/formValidators.public.ts": "d50bc03098adbd03e46a96e2630804e8f9b50d5258306b48946e62ae6db18ed2",
+        "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "b2c944dd087c2c66b3f2740bb914adddb98e6d6735cc5db687bd9f23b51f2d19",
+        "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "fc1521a3b6020520ffbda853dd555bbdad9e807e2ddacbd9adbba18e2c3018db",
+        "packages/form-core/src/pipeline/validation/validation.public.ts": "c9e055306dfdde70c4c2492d899d73484a903ed9bb0062ba52d187dbbd4bb2ac",
+        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
+        "packages/form-core/src/validation/results/parseIssues.lib.ts": "0bc0b59b7e6e1c578efd16479b6a82e8249a7868bbe360f8f4a0e29f512d2dbf",
+        "packages/form-core/src/validation/results/standardSchema.lib.ts": "25ca9e47cc46000d013e52e84b4a5fb4b5ddbef7e660852b1fb38885e5f10bfb",
+        "packages/form-core/src/validation/results/standardSchema.public.ts": "e809cd525d005ba3c4d92bc3edb5c752ce29f63235c44513390b51f6e3ca9117",
+        "packages/form-core/tests/schema-parsing.test-d.ts": "138c26f0481b8fb266fc45f765eabbbc2d3caece56521db8581f1949c14a9a80",
         "packages/form-core/tests/validation-output.test-d.ts": "55677ed1c93f05cc0a72f8a6d025ca1ad350e12045a7824069bbf2d3397782e1",
         "packages/form-core/tests/validation-output.test.ts": "2bb2d9a177a4fac12d57133d73cc122c3a57d480ccd827ad4ff54607c6e8f809",
-        "packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx": "2e7a6a627a989e2b6f6c5b8b577e7e7a1d73affe50497fa6cafaa79c12c198a7",
+        "packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx": "80a9eb914f43cb80583adfe40bc19d2fffa512247bfea569bec60b24fd72991b",
+        "packages/react-form/tests/public/schema-parsing/FieldSchemaParsing.tsx": "e697821452d99377958a7a458cadbcc79a0117a18baff26b1fc058ca646f0a9b",
+        "packages/react-form/tests/public/schema-parsing/ParsedOutputs.tsx": "efcd2c6b11e1208e987c714209203461efd203fcf5d1d5894b9edbbbe04f9047",
+        "packages/react-form/tests/public/schema-parsing/ParsingInput.tsx": "49ba1d9212d971c457ccf9437b70e0753d94a61e613921dfe6f7cb35f5ae9e97",
+        "packages/react-form/tests/public/schema-parsing/SchemaParsing.test-d.tsx": "d97b616dafcf80fbc0fc46fc58940fd4670d1884172a096af5126d03181c550f",
+        "packages/react-form/tests/public/schema-parsing/SchemaSubmission.tsx": "31eed012c4e15098628e41245c3870b93cc24c413d874e06204a7979075e75de",
+        "packages/react-form/tests/public/schema-parsing/schema-parsing.spec.tsx": "6c8882d0dd627d1a2a30c5f1a8c798f739fbcf1b0cbfee1c5df1a72412e9d2ae",
         "packages/react-form/tests/public/submission-handling/SubmissionWizard.tsx": "357224681ab34ce593320a50b2bb06e6df0918709e7f3b8aa26c2ddb7a55c46a",
         "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d",
         "packages/react-form/tests/public/submission-handling/submission-handling.spec.tsx": "0690dd7e20e367f86081aa1b769026e4c044e9a33dfc09bf8882810254ddb8dd"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "updated",
-      "reason": "Added mappings for public validator types and validation-output type cases so field-output restrictions remain part of this review. The renamed positional generics still exclude createOutput from field validators; existing schema integration, captured input, and form validatorOutputs guidance remains accurate.",
+      "reason": "Completed the branch migration from parseIssues to parseWithSchema/parseWithSchemaAsync. Guidance now distinguishes synchronous and asynchronous results, typed success values, mutable form/group maps versus field issue arrays, returned errors and submission markers, captured/replacement input, optional callback output entries, general mutable-map error types, and configurable validator routing. Added helper, context, public-type, and public-test source mappings.",
       "evidence": [
-        "packages/form-core/src/pipeline/validation/validation.public.ts",
-        "packages/form-core/tests/validation-output.test-d.ts",
-        "Reviewed the schema provider reference and mapped Standard Schema runner.",
-        "pnpm --dir packages/form-core build and pnpm --dir packages/react-form build passed, including publint.",
-        "pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false passed.",
-        "pnpm exec intent validate packages passed for all 12 published skills and supported code examples; aggregate validation warned about the private root package lacking the tanstack-intent keyword.",
-        "Focused React public group-field-validator-owners, array-field-subscriptions, group-submission, and submit-metadata browser suites passed 80 tests across normal and Strict Mode with coverage disabled and no-passWithNoTests."
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
+        "Installed Intent validation passed all four core and eight React skills. Maintainer sync updated only the skill tree; formatting restored the repository YAML style. Initial status reported no authoring or source-evidence problems.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "d2008173cd3dbc451c4c6cc8ea5d738c3012cfab5664baacb79eb3c4633f3f34",
+      "fingerprint": "fddbddb9aebedeeaaa0f265487a944ad15cc8f9855416b634c242f5915fa6fb4",
       "snapshot": {
-        "docs/framework/react/guides/handling-submissions.md": "578aa031a2157b363cbfdbd8d4d85fc24f64c91a214c668fba877fe0249fafeb",
+        "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/showing-errors.md": "e29ef3af10de27b726486cddab6c71a50772ea1ca4860cdf551af8775d426e3f",
         "docs/overview.md": "d0da1b9af7e03229c48c326c074911aed518726270203ec9d120a8a70cc1eb30",
         "examples/react/basic/src/index.tsx": "d465e5e0adfa91c78e309a28d6f838d0c09d491ae2ceb66619365ff675ffdae8",
-        "packages/form-core/skills/validation/SKILL.md": "9dd3fef3c2b00723bf34db6b00c308c45e53b29c63eb7c3d5d52eb22fc66d7af",
+        "packages/form-core/skills/validation/SKILL.md": "5f3b081dcb628788a117475505e292705fab6045bf804c84dc1b0db0987fad08",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "9c4cb36d9bcfd5898d0926dd0f63974e1f0e3e79e494198b0416a6e89af95c66",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "009a155d136f7b88e7832c827e90ce0503a0398fad7bbeaac7de6fa2ba237b01",
         "packages/form-core/src/FormApi/errorVisibility.public.ts": "249f22d944b5e4611417a15e1b28d71436b0b225e7f071af844b9e875e840694",
@@ -102,13 +110,18 @@
         "packages/form-core/src/pipeline/listeners/listenerContext.lib.ts": "150087511ada5b06e1109c68299eca7d3ecdeb3da6361b9e7bafccd29c8500d6",
         "packages/form-core/src/pipeline/listeners/listeners.lib.ts": "bebe5efd0f89c02346d77604ea34bdf616906aa69b20a760c6b66be3819d6fa4",
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
-        "packages/form-core/src/pipeline/validation/formValidators.public.ts": "55c43788ab7d2c3ee26ecc1a1ab082c3880f7b259458831f37bf56e04990b51d",
-        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "eea43a132c25aae9eaba2ff0320a8dfb55d163d77b8dd502e6ba145ef6bc9520",
-        "packages/form-core/src/pipeline/validation/validation.public.ts": "c1bf0c026b15bf4ada0b0159e307cbb1305b9cd391579d32bd6c368977e3cf19",
-        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "e3ffd686c489f424f90e62098c1403984f4e83ffffa222aa21348642a325fdb1",
-        "packages/form-core/src/submissionHandler.lib.ts": "81c1e09f977fff19df93a0f158818768fd38ef3402cda1dd1a608891df95db62",
-        "packages/form-core/tests/validation.test-d.ts": "0cdd898d78b1fb488e50febed4379e59f20681679cc2c349f70c4fc1c54e3040",
+        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "a69316cc47dd02c77f75cc1640a338bed697b3e957ed43e56b72335f133f6ce2",
+        "packages/form-core/src/pipeline/validation/formValidators.public.ts": "d50bc03098adbd03e46a96e2630804e8f9b50d5258306b48946e62ae6db18ed2",
+        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "71b1f27997b0accacdac25c3d79f1edc473caa6e68424190c1affa34d7eb0768",
+        "packages/form-core/src/pipeline/validation/validation.public.ts": "c9e055306dfdde70c4c2492d899d73484a903ed9bb0062ba52d187dbbd4bb2ac",
+        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
+        "packages/form-core/src/submissionHandler.lib.ts": "b12fdb3228c4a3731f7f6cc6b531de5b772d39330f22777823c6607fd99316c1",
+        "packages/form-core/src/validation/results/errors.lib.ts": "dc6496f154785981e290a65745aecc9ecc8273ada152de5db87172cd722fe465",
+        "packages/form-core/src/validation/results/results.public.ts": "df19d826721bab296203becca7ad4ec0b9b79389ded483a58ce9be9fadce0541",
+        "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
+        "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
         "packages/form-core/tests/validation/submitMetadata.test-d.ts": "693966f28e9c74657814785e7bcc3243707c549e56b17367bdc24ff841c11698",
+        "packages/form-core/tests/validator-error-routing.test-d.ts": "dd4b0c77b74c07ba0f7970da5b6f90eeee9a0e03e4557d34222eaf03e8311782",
         "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
         "packages/react-form/tests/public/error-visibility/SubmissionVisibility.tsx": "cf3663bcce0fa4edd188edc1be5644e661cc5f71bc09e56e904168f0d07fca4e",
         "packages/react-form/tests/public/error-visibility/error-visibility.spec.tsx": "580d723ada4dde3eb3ba1f1b42c498cc3a65cdde8a3e24ad086a1def02ccd22a",
@@ -129,40 +142,42 @@
         "packages/react-form/tests/public/validation-execution/mount-validation.spec.tsx": "43545bff795f49478eac44c88522cf38effcbef21b39a206035349bbd5e08e05",
         "packages/react-form/tests/public/validation-execution/standalone-validation.spec.tsx": "2c14086bf926991806d74a867b01ce79240573a4786aee276cf3b0ff287053fa",
         "packages/react-form/tests/public/validation-execution/submit-only-validation.spec.tsx": "748ff2eea362005f301722e5374bff8a03dea1f33e42edb2a37d5385d5963289",
-        "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f"
+        "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f",
+        "packages/react-form/tests/public/validator-error-routing/ErrorRouting.test-d.tsx": "d04a55b5f231e242ee8b4df0c299c5fdc0d836bf1795791153c76ce93b4ecbf2",
+        "packages/react-form/tests/public/validator-error-routing/FormErrorRouting.tsx": "be7bb88224948ab50b1ba22c53a0c5e31809bc8255f937c14258533ed5633678",
+        "packages/react-form/tests/public/validator-error-routing/GroupErrorRouting.tsx": "9e6c0e27f9b32bca2d94a71a2e84273c7613b6b8813375de0cede5e4f596066d",
+        "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
+        "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "updated",
-      "reason": "Added the React component type contract as source evidence for field value, root owner, and group-relative watch inference. Existing scheduling, cross-field reads through formApi, error visibility, and event-narrowed metadata guidance stays accurate; the detailed group path distinction is documented in form-groups.",
+      "reason": "Added all three fieldErrorTarget destinations for direct schemas and returned callback maps, routing after map edits, owner-error ordering, group-relative paths, and destination-aware inference. Clarified that ordinary issue paths do not route errors and that field validators, successful output data, and onSubmit results retain their separate contracts. Added routing implementation and public-test mappings.",
       "evidence": [
-        "packages/react-form/src/ReactForm/Components.public.ts",
-        "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.test-d.tsx",
-        "packages/react-form/tests/public/validation-execution/group-field-validator-owners.spec.tsx",
-        "pnpm --dir packages/form-core build and pnpm --dir packages/react-form build passed, including publint.",
-        "pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false passed.",
-        "pnpm exec intent validate packages passed for all 12 published skills and supported code examples; aggregate validation warned about the private root package lacking the tanstack-intent keyword.",
-        "Focused React public group-field-validator-owners, array-field-subscriptions, group-submission, and submit-metadata browser suites passed 80 tests across normal and Strict Mode with coverage disabled and no-passWithNoTests.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes."
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
+        "Installed Intent validation passed all four core and eight React skills. Maintainer sync updated only the skill tree; formatting restored the repository YAML style. Initial status reported no authoring or source-evidence problems.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "1467163b0d04b7717603b7e8bd6e54b318b40d4282ae4485e4ad4016287126f4",
+      "fingerprint": "659933f4e8f5d5fa1c72f08e20327b98d281835a3622c90d34caa9784f56779e",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "7e56ff815fd6e153c7cb72894982972df0343bfc8794ee07ed57e9b276ab6243",
-        "_artifacts/skill_spec.md": "8b8d45c2a99f6ba0df79eb5ee6d98dac99f95cb5d4cf3e4ec58b14c9df95f2d6",
-        "_artifacts/skill_tree.yaml": "0abf79ed863de8579ad22d0486ba1b72323483ba74500cf33d7f16bfc0545162",
+        "_artifacts/domain_map.yaml": "9aef5567efca29659a5a9b6def076319356b8c8fedebbdf004e8d069b0c25aba",
+        "_artifacts/skill_spec.md": "770dd671436fd3316866b216e1615701b5129bb83961592ece58663ece821970",
+        "_artifacts/skill_tree.yaml": "e6ee5d912256ea00faf0e6c0913a019babf876665d7467991931609aa7595846",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
         "docs/framework/react/guides/default-options.md": "6975b9241f3018669ef1d0eebff73c4d6324ab48fc0f521883febda83ab03da9",
         "docs/framework/react/guides/field-groups.md": "0e664dc02c343b134c11436eb77e5c2e21b9b329f7242ad382a080aa2d7541d0",
         "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
-        "docs/framework/react/guides/handling-submissions.md": "578aa031a2157b363cbfdbd8d4d85fc24f64c91a214c668fba877fe0249fafeb",
+        "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/initial-values-and-resetting.md": "1623e778f61725d660a273b76d067820fe5f56f2a62cd59b3c5c6d6aff07ca9d",
         "docs/framework/react/guides/showing-errors.md": "e29ef3af10de27b726486cddab6c71a50772ea1ca4860cdf551af8775d426e3f",
         "docs/framework/react/guides/splitting-forms.md": "aa9dd754733c21d4e2265defb67798ab6f1b12549faceda1bc3dd03aa15356c2",
-        "docs/framework/react/guides/validation-outputs.md": "b677d74c41a6ca524d6888325585a5fa56f59e46fde35910d4bc09d1da3424d9",
-        "docs/migrate-from-v1.md": "63744b54ddb807b8ba2acd3a571912863be4afd97f7677bb7927e112abcd1f5e",
+        "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
+        "docs/migrate-from-v1.md": "14a9a1b6b0828f860bd756218306f393bdf617d4c05288def20e376d8ab16b01",
         "docs/overview.md": "d0da1b9af7e03229c48c326c074911aed518726270203ec9d120a8a70cc1eb30",
         "examples/react/basic-splitting-form/src/FieldError.tsx": "d90699b9d146ca83a6b9002c1deccb75e26c6e50864608ae0eebdbdaae063232",
         "examples/react/basic-splitting-form/src/FormSection.tsx": "bb40b202f7a4e985e8982e3f27a31d7db4a2ac991da0c9340831814028cc6a20",
@@ -190,9 +205,9 @@
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
         "packages/form-core/skills/form-options/SKILL.md": "33ff3e544e5be350303db4927a6ebdcf465a4cc35d77fb3211c7b525a71b1560",
         "packages/form-core/skills/listeners/SKILL.md": "53c73f72b4fd58df1c6840fb8ff0ece16f163eaf260cec725d02ebff15c6cd95",
-        "packages/form-core/skills/schema-validation/SKILL.md": "789531b938463c9a044d64d0c644c12e915edef2dc489faca19f735125c8b807",
+        "packages/form-core/skills/schema-validation/SKILL.md": "0994f2febc4e558bc405e77636a84d8fbead360cab6970254fcea10a30724783",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
-        "packages/form-core/skills/validation/SKILL.md": "9dd3fef3c2b00723bf34db6b00c308c45e53b29c63eb7c3d5d52eb22fc66d7af",
+        "packages/form-core/skills/validation/SKILL.md": "5f3b081dcb628788a117475505e292705fab6045bf804c84dc1b0db0987fad08",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "d425f084be7343188b0838b23ba694b559e592ad385dadb9717bdb449f5ef545",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "9c4cb36d9bcfd5898d0926dd0f63974e1f0e3e79e494198b0416a6e89af95c66",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "009a155d136f7b88e7832c827e90ce0503a0398fad7bbeaac7de6fa2ba237b01",
@@ -204,7 +219,7 @@
         "packages/form-core/src/FormApi/errorVisibility.public.ts": "249f22d944b5e4611417a15e1b28d71436b0b225e7f071af844b9e875e840694",
         "packages/form-core/src/FormApi/formOptions.lib.ts": "291fb1e96752cb9ec53715753c3f934cd48b499390fef48070ef7eccbc7c7ee0",
         "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
-        "packages/form-core/src/FormApi/formSubmit.public.ts": "07b1298248b25a2d19ae18d45d63c9d359d80c412926228a58fcc3b994d4d814",
+        "packages/form-core/src/FormApi/formSubmit.public.ts": "98e222aac816281988bbddd72bdc503b662fcd887b59485708f40bddbb96d656",
         "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "9492550d40da7700374c8209e9ad1c94769972944865daeeb6fb3f3225315009",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "3e74fcdc1351fa1d7c28a9db46a5bf6ceeff882b1ec088488ae57b65c712071d",
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
@@ -218,22 +233,31 @@
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
         "packages/form-core/src/pipeline/runPipeline.lib.ts": "5082be1aeb251514bb957b80a08f78f5c21576bc9877a7cac8d0a9465fde227b",
         "packages/form-core/src/pipeline/selection.lib.ts": "051775d42f4a5e924bde742dcb2e89fb31cde91d545e1ecb79be9137dd99b4e9",
-        "packages/form-core/src/pipeline/validation/formValidators.public.ts": "55c43788ab7d2c3ee26ecc1a1ab082c3880f7b259458831f37bf56e04990b51d",
-        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "eea43a132c25aae9eaba2ff0320a8dfb55d163d77b8dd502e6ba145ef6bc9520",
-        "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "84cc59475d6e401c8c83ea593a2323e1aedc9f7bec7a134993472dae6873fc5f",
-        "packages/form-core/src/pipeline/validation/validation.public.ts": "c1bf0c026b15bf4ada0b0159e307cbb1305b9cd391579d32bd6c368977e3cf19",
-        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "e3ffd686c489f424f90e62098c1403984f4e83ffffa222aa21348642a325fdb1",
+        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "a69316cc47dd02c77f75cc1640a338bed697b3e957ed43e56b72335f133f6ce2",
+        "packages/form-core/src/pipeline/validation/clientValidation.lib.ts": "9a8bb1176d377f6fd1c3654fa39d5d2f04e90317e3d070af2c64bdde0a6a0e50",
+        "packages/form-core/src/pipeline/validation/formValidators.public.ts": "d50bc03098adbd03e46a96e2630804e8f9b50d5258306b48946e62ae6db18ed2",
+        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "71b1f27997b0accacdac25c3d79f1edc473caa6e68424190c1affa34d7eb0768",
+        "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "b2c944dd087c2c66b3f2740bb914adddb98e6d6735cc5db687bd9f23b51f2d19",
+        "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "fc1521a3b6020520ffbda853dd555bbdad9e807e2ddacbd9adbba18e2c3018db",
+        "packages/form-core/src/pipeline/validation/validation.public.ts": "c9e055306dfdde70c4c2492d899d73484a903ed9bb0062ba52d187dbbd4bb2ac",
+        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
         "packages/form-core/src/submissionAttempt.lib.ts": "e7011760dc71946af069b6eeed773cca85f2ff42d640b4d759e756086713dc4e",
-        "packages/form-core/src/submissionHandler.lib.ts": "81c1e09f977fff19df93a0f158818768fd38ef3402cda1dd1a608891df95db62",
+        "packages/form-core/src/submissionHandler.lib.ts": "b12fdb3228c4a3731f7f6cc6b531de5b772d39330f22777823c6607fd99316c1",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
-        "packages/form-core/src/validation/results/parseIssues.lib.ts": "44d8e52e10f3d4effac7067957635effee59ce6ee185957ac7c79f3b8c5a4600",
-        "packages/form-core/src/validation/state.public.ts": "5120b05b9a277a580f47ca7d27190f79b237857c4fc763bf3db40733f05ea5d0",
+        "packages/form-core/src/validation/results/errors.lib.ts": "dc6496f154785981e290a65745aecc9ecc8273ada152de5db87172cd722fe465",
+        "packages/form-core/src/validation/results/parseIssues.lib.ts": "0bc0b59b7e6e1c578efd16479b6a82e8249a7868bbe360f8f4a0e29f512d2dbf",
+        "packages/form-core/src/validation/results/results.public.ts": "df19d826721bab296203becca7ad4ec0b9b79389ded483a58ce9be9fadce0541",
+        "packages/form-core/src/validation/results/standardSchema.lib.ts": "25ca9e47cc46000d013e52e84b4a5fb4b5ddbef7e660852b1fb38885e5f10bfb",
+        "packages/form-core/src/validation/results/standardSchema.public.ts": "e809cd525d005ba3c4d92bc3edb5c752ce29f63235c44513390b51f6e3ca9117",
+        "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/form-core/tests/FormApi/array-methods.lib.spec.ts": "0fd303e069876e7477f8f57a76b93f7aeb3d87c320ce1143dba88dee159bc2a5",
-        "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "d0522002db2bbbd38f59b5764e8d2056db2b1d2ee1ffcf1d66558879e1e0c941",
+        "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "8da58b8cd442d01de045a8f4e4112e03ec6a0a4a9615a099a92d925cd1a8c21b",
+        "packages/form-core/tests/schema-parsing.test-d.ts": "138c26f0481b8fb266fc45f765eabbbc2d3caece56521db8581f1949c14a9a80",
         "packages/form-core/tests/validation-output.test-d.ts": "55677ed1c93f05cc0a72f8a6d025ca1ad350e12045a7824069bbf2d3397782e1",
         "packages/form-core/tests/validation-output.test.ts": "2bb2d9a177a4fac12d57133d73cc122c3a57d480ccd827ad4ff54607c6e8f809",
-        "packages/form-core/tests/validation.test-d.ts": "0cdd898d78b1fb488e50febed4379e59f20681679cc2c349f70c4fc1c54e3040",
+        "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
         "packages/form-core/tests/validation/submitMetadata.test-d.ts": "693966f28e9c74657814785e7bcc3243707c549e56b17367bdc24ff841c11698",
+        "packages/form-core/tests/validator-error-routing.test-d.ts": "dd4b0c77b74c07ba0f7970da5b6f90eeee9a0e03e4557d34222eaf03e8311782",
         "packages/lit-form/src/tanstack-form-controller.ts": "b5f497d0fc8cfcc709039b8352f41493fced5177f8f70ed35d86c5ec01d1b9a7",
         "packages/lit-form/src/types.public.ts": "0bc5244de0f35feee3edcf940177258c2bfb5b7b2d8b59fb26c9e5b4f7150752",
         "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "f9459970f7d55d4d38f6a0839923ecbf18fa5804d189d2a36e261eb4d1a06350",
@@ -245,7 +269,7 @@
         "packages/react-form/skills/async-initial-values/SKILL.md": "0952910f75f0f6527b9f75eb9b9f54ebd10f6802e0710ca2e5a4666e8cfefcd4",
         "packages/react-form/skills/field-groups/SKILL.md": "31b0ddb0d9cb70a278e52886567ed15b7d775e1e2c881a23cb2a19457be956c5",
         "packages/react-form/skills/form-context/SKILL.md": "c8514695c958d8e9bd22b834f81610445704c11bcf3db5a6f8c112f27ffee105",
-        "packages/react-form/skills/form-groups/SKILL.md": "df828c949369ca2e94786ff75f95b9d750e23490ac35f7ed4a86fd0c079505e2",
+        "packages/react-form/skills/form-groups/SKILL.md": "5a63f47685db2a6d070237d8624d69541848312f4760ffecbc03a33a5cfb7ab2",
         "packages/react-form/skills/splitting-forms/SKILL.md": "5b8a03dfda2aeb01c76598a279d8dadef5d004651ebeea3a0207e356db6555fd",
         "packages/react-form/skills/subscriptions/SKILL.md": "7e5a885b8b4c64fa42960e44e2920ce60012f347cfc8811101a5233dd148ac0f",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "6655c212ca4ee56634fc666d71f23757c5e2f6cbd36c2527fc03886872a6bd5c",
@@ -310,7 +334,7 @@
         "packages/react-form/tests/public/form-options/ListenerDefaults.tsx": "ad0937690cccb0f718e6bada595a0d58cd534ee49b8e148e972e8f344226424a",
         "packages/react-form/tests/public/form-options/SharedSubmitErrors.test-d.tsx": "f08326d6298de37725d4a1b501d88abbf310afb4ed7fe193afbcb85d735ebae2",
         "packages/react-form/tests/public/form-options/UndefinedDefaults.test-d.tsx": "98ec12ceda9ab5619c159625c78c2913778f1d27077a5b7f32360b413c7c90ee",
-        "packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx": "2e7a6a627a989e2b6f6c5b8b577e7e7a1d73affe50497fa6cafaa79c12c198a7",
+        "packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx": "80a9eb914f43cb80583adfe40bc19d2fffa512247bfea569bec60b24fd72991b",
         "packages/react-form/tests/public/form-options/default-composition.spec.tsx": "ac6886c8d9ca5c5024364073a68624ef097ddcdf7f35578b38eea108fb46ab0f",
         "packages/react-form/tests/public/form-options/default-options.spec.tsx": "a50f33f49b9da89a87d2a7132bd42bc430a2fb1f21e1b3f3f1e28a1c38bcce82",
         "packages/react-form/tests/public/group-events/CrossGroupWatches.tsx": "8f3313385bffc4ed1966942ea64eacb49514dd0fd2c59b6aa2ff8b5d87b870ce",
@@ -318,6 +342,12 @@
         "packages/react-form/tests/public/group-events/GroupArrayEvents.tsx": "28b027621b4b49bc3d7dc81ca1cdc3cd3f2a60c0869948621d8e7167172e174c",
         "packages/react-form/tests/public/group-events/GroupEventBoundary.tsx": "5ad6d1d8531f12d1f954834e23976ce5ed6d3f8a1339698cf2a5eee3669dd21a",
         "packages/react-form/tests/public/group-events/group-events.spec.tsx": "27db08f34516b0dcb23ce3a9e1cbfce0e2624b8e2cbf75640a47b2c623dd6ace",
+        "packages/react-form/tests/public/schema-parsing/FieldSchemaParsing.tsx": "e697821452d99377958a7a458cadbcc79a0117a18baff26b1fc058ca646f0a9b",
+        "packages/react-form/tests/public/schema-parsing/ParsedOutputs.tsx": "efcd2c6b11e1208e987c714209203461efd203fcf5d1d5894b9edbbbe04f9047",
+        "packages/react-form/tests/public/schema-parsing/ParsingInput.tsx": "49ba1d9212d971c457ccf9437b70e0753d94a61e613921dfe6f7cb35f5ae9e97",
+        "packages/react-form/tests/public/schema-parsing/SchemaParsing.test-d.tsx": "d97b616dafcf80fbc0fc46fc58940fd4670d1884172a096af5126d03181c550f",
+        "packages/react-form/tests/public/schema-parsing/SchemaSubmission.tsx": "31eed012c4e15098628e41245c3870b93cc24c413d874e06204a7979075e75de",
+        "packages/react-form/tests/public/schema-parsing/schema-parsing.spec.tsx": "6c8882d0dd627d1a2a30c5f1a8c798f739fbcf1b0cbfee1c5df1a72412e9d2ae",
         "packages/react-form/tests/public/shared-form/WithValidators.test-d.tsx": "2011b4a17107a4fdfbca6bf67318de783a0bbd98ab692e84ec50c2e8e4e8c44d",
         "packages/react-form/tests/public/submission-handling/SubmissionWizard.tsx": "357224681ab34ce593320a50b2bb06e6df0918709e7f3b8aa26c2ddb7a55c46a",
         "packages/react-form/tests/public/submission-handling/SubmitListenerChanges.tsx": "2c0d4d73a851f6db8992616c4d900b7f3f227204e92c69402b79ec557843ca0f",
@@ -348,6 +378,11 @@
         "packages/react-form/tests/public/validation-execution/standalone-validation.spec.tsx": "2c14086bf926991806d74a867b01ce79240573a4786aee276cf3b0ff287053fa",
         "packages/react-form/tests/public/validation-execution/submit-only-validation.spec.tsx": "748ff2eea362005f301722e5374bff8a03dea1f33e42edb2a37d5385d5963289",
         "packages/react-form/tests/public/validation-execution/validator-initialization.spec.tsx": "d48472c98fe04c41b6ab32c205cbb3e8bcae2e497c4bb737110ab4d0aded0c8f",
+        "packages/react-form/tests/public/validator-error-routing/ErrorRouting.test-d.tsx": "d04a55b5f231e242ee8b4df0c299c5fdc0d836bf1795791153c76ce93b4ecbf2",
+        "packages/react-form/tests/public/validator-error-routing/FormErrorRouting.tsx": "be7bb88224948ab50b1ba22c53a0c5e31809bc8255f937c14258533ed5633678",
+        "packages/react-form/tests/public/validator-error-routing/GroupErrorRouting.tsx": "9e6c0e27f9b32bca2d94a71a2e84273c7613b6b8813375de0cede5e4f596066d",
+        "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
+        "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1",
         "packages/solid-form/src/createForm.public.ts": "18fd710affd27264ed56ba82b261a6569b44c506b732e7ec2fbcb40aa09cbe50",
         "packages/solid-form/src/types.public.ts": "a6b05e2fcd8b0850c16bf16146bab75afcd9a6d6a94bf53ad1bfd689d125abfa",
@@ -359,23 +394,21 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "updated",
-      "reason": "Reconciled domain_map.yaml, skill_spec.md, and skill_tree.yaml with string field/group names, checked creation paths, root owner types, and group-relative validator watches. Added missing evidence mappings and recorded this review and its limits. Existing task ownership, prerequisites, package distribution, and unassessed non-React/server workflows remain accurate.",
+      "reason": "Reconciled all three planning records: replaced obsolete parseIssues coverage, added parsing and error-routing tasks and failure modes, updated the current spec decisions and representative checks, and synchronized new evidence mappings into the skill tree. These changes fit the existing core schema/validation and React group tasks; package ownership, prerequisites, exclusions, prior history, and remaining adapter gaps are preserved.",
       "evidence": [
-        "Read all three planning records together, including existing coverage gaps and review history.",
-        "Ran pnpm exec intent maintainer sync --artifacts _artifacts and formatted skill_tree.yaml; inspected the resulting source-only additions.",
-        "Fresh status reports no authoring problems, stale files, or item evidence problems.",
-        "pnpm --dir packages/form-core build and pnpm --dir packages/react-form build passed, including publint.",
-        "pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false passed.",
-        "pnpm exec intent validate packages passed for all 12 published skills and supported code examples; aggregate validation warned about the private root package lacking the tanstack-intent keyword.",
-        "Focused React public group-field-validator-owners, array-field-subscriptions, group-submission, and submit-metadata browser suites passed 80 tests across normal and Strict Mode with coverage disabled and no-passWithNoTests.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Other adapters were inspected, but their type and runtime suites were not run. Server runtime, complete cancellation/default-option suites, and fresh consumer discovery were not run. Supported-example validation does not prove runtime behavior or full strict compilation of partial snippets."
+        "Local branch configuration points to origin/types-refactor-perf, and the creation reflog records the fork at 358641bcdafc8556a372cdb52adb6029d4ad19e1. Selected the available local types-refactor-perf base 671975b602e6bf703a37ff99f2669e94c35e595b; its only post-fork commit adds a changeset. alpha and stored origin/alpha contain the earlier stack or its squash and were considered separately. No refs were fetched.",
+        "Reviewed the fork-to-HEAD diff, the initially clean index and working tree, all pending skills, relevant source/tests, and the domain map, spec, and tree together. Searched all published skills for removed helpers and changed routing/output claims.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
+        "Installed Intent validation passed all four core and eight React skills. Maintainer sync updated only the skill tree; formatting restored the repository YAML style. Initial status reported no authoring or source-evidence problems.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "0e4a56750aa9131c3c91e3f43e7123922c304f2a2c5111c5fcdf29b2c467b86a",
+      "fingerprint": "dc111473b920f86e18b5c7e9c2f787aa1ee7217be867f6e7fb6ea3f279bd5b85",
       "snapshot": {
         "docs/framework/react/guides/default-options.md": "6975b9241f3018669ef1d0eebff73c4d6324ab48fc0f521883febda83ab03da9",
         "examples/react/large-form/src/hooks/form.tsx": "21dd65b4578aaa11e1125e1b6d4c377b70de2ad2552862b8ff4843c277968195",
@@ -391,7 +424,7 @@
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
         "packages/form-core/src/defaultOptions.public.ts": "ad7a82e0411d736655ed94375063ab0327c066be6e74b66fac91987ff3d48eec",
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
-        "packages/form-core/src/validation/state.public.ts": "5120b05b9a277a580f47ca7d27190f79b237857c4fc763bf3db40733f05ea5d0",
+        "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/react-form/skills/app-forms/SKILL.md": "c07cd5cfee8608c6e842b3ad04badca37699270bb98626b2ddaa29a36e42db6a",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "6655c212ca4ee56634fc666d71f23757c5e2f6cbd36c2527fc03886872a6bd5c",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "7ab3630eecfd21b37dc62f30216850732480c66eae43b1df0dab6ceb5a3d3e23",
@@ -431,16 +464,13 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "no-change",
-      "reason": "Registered form and field components now carry an owning FormApi through fewer generics. Value matching, injected props, supported defaultOptions scopes, inherited routed errors, and fallback ValidationIssue contracts remain as described. The skill infers the hook APIs and uses ReactForm and ReactFormField utilities whose public signatures are preserved.",
+      "reason": "Destination-aware error inference still derives errors from validators and the submission return type. The documented ValidationIssue fallback, preservation of custom error properties, unknown submission returns, registered components, and scoped defaults remain accurate. This skill delegates validation policies to the updated core validation skill.",
       "evidence": [
-        "Inspected createFormHook.public.ts, formComponent.public.ts, Components.public.ts, defaultOptions.public.ts, validation/state.public.ts, public form component props, and group owner/error type cases.",
-        "pnpm --dir packages/form-core build and pnpm --dir packages/react-form build passed, including publint.",
-        "pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false passed.",
-        "pnpm exec intent validate packages passed for all 12 published skills and supported code examples; aggregate validation warned about the private root package lacking the tanstack-intent keyword.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Full default composition browser suites were not rerun."
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "Compared validation/state.public.ts and public routing/error type cases with the complete app-forms skill. The branch does not alter component registration or default-option resolution.",
+        "Application-default runtime suites were not rerun."
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
@@ -528,10 +558,10 @@
       ]
     },
     "skill:packages/react-form/skills/form-context/SKILL.md": {
-      "fingerprint": "e45acd0b066af282ba33a8721d5493417fd53bbe8e73187d8762e49d321f3d3f",
+      "fingerprint": "9b68d4015a9495dcae3d6bfd49ed5a3ed544e80288c0fb90cc5f3a0c54b69f90",
       "snapshot": {
         "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
-        "packages/form-core/src/validation/state.public.ts": "5120b05b9a277a580f47ca7d27190f79b237857c4fc763bf3db40733f05ea5d0",
+        "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/react-form/skills/form-context/SKILL.md": "c8514695c958d8e9bd22b834f81610445704c11bcf3db5a6f8c112f27ffee105",
         "packages/react-form/src/AppForm/contexts.lib.ts": "aa8d88d55a65dfe09ce3a9dc1ecbe031c6ac6258a1e544746a3ea32fd8854822",
         "packages/react-form/src/AppForm/helpers/formContext.public.ts": "f0ab10aa017ef72c164c03707719a5c24de7c5aa7d78d6eeeab1aa963b257db8",
@@ -542,23 +572,20 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "38810b1c2f345ab0ab09c3436d214e917426e6d1d28f841dafe23a79fa0953e2",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "no-change",
-      "reason": "ReactForm still derives paths, values, shared errors, registered components, and submission metadata from options after the owning-form generic refactor. Provider and runtime context implementations are unchanged, so the typed-provider compatibility warning and explicit subscription guidance remain accurate.",
+      "reason": "Routing-aware error types do not change context ownership, provider compatibility, subscriptions, metadata, or the warning that a handler supplied later can add basic ValidationIssue errors. The existing handoff to the shared-options contract remains accurate.",
       "evidence": [
-        "Inspected types.public.ts, useForm.public.ts, formContext.public.ts, shared options inference, and the context skill.",
-        "pnpm --dir packages/form-core build and pnpm --dir packages/react-form build passed, including publint.",
-        "pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false passed.",
-        "pnpm exec intent validate packages passed for all 12 published skills and supported code examples; aggregate validation warned about the private root package lacking the tanstack-intent keyword.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Context-specific runtime suites were not rerun."
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "Compared the validation/state.public.ts diff and the complete form-context and splitting-forms skills. Context runtime code is unchanged.",
+        "Context runtime suites were not rerun."
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "2de20d115ade596f969c0a3261653c125a48ce0ab940f1eacb26ba51c57e6c70",
+      "fingerprint": "51f10ae860ecf822c2d85c438bf08d3469b25d9d5a9afc7d96d1f3f05ec0697b",
       "snapshot": {
         "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
-        "docs/migrate-from-v1.md": "63744b54ddb807b8ba2acd3a571912863be4afd97f7677bb7927e112abcd1f5e",
+        "docs/migrate-from-v1.md": "14a9a1b6b0828f860bd756218306f393bdf617d4c05288def20e376d8ab16b01",
         "packages/react-form/skills/subscriptions/SKILL.md": "7e5a885b8b4c64fa42960e44e2920ce60012f347cfc8811101a5233dd148ac0f",
         "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "e4daaaf6cb3af4b9c9dfa5ceac0ddc5b8f83b6a4025f663065380c0c271f4e24",
         "packages/react-form/src/ReactForm/Components.lib.tsx": "c39983d3435e0873c3f8a74102ab9bba6551817cb39a6d1225e654d2bd9c2271",
@@ -571,20 +598,17 @@
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "no-change",
-      "reason": "The component refactor extracts Subscribe state types from the owning FormApi without changing form, group, field, or virtual-field atom shapes. The skill already selects indexed array values explicitly and explains optional meta subscriptions; the array browser and type cases continue to support those claims.",
+      "reason": "The mapped migration-guide changes concern schema parsing and returned submit errors. Subscribe, useSelector, atom shapes, array subscriptions, and snapshot-read guidance are unchanged and remain accurate.",
       "evidence": [
-        "Inspected React Components.public.ts, FieldGroupApi.public.ts, types.public.ts, and the subscriptions skill.",
-        "pnpm --dir packages/form-core build and pnpm --dir packages/react-form build passed, including publint.",
-        "pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false passed.",
-        "pnpm exec intent validate packages passed for all 12 published skills and supported code examples; aggregate validation warned about the private root package lacking the tanstack-intent keyword.",
-        "Focused React public group-field-validator-owners, array-field-subscriptions, group-submission, and submit-metadata browser suites passed 80 tests across normal and Strict Mode with coverage disabled and no-passWithNoTests.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes."
+        "Reviewed the migration-guide branch diff and the complete subscriptions skill; no subscription API or runtime code is changed.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "Subscription-specific runtime suites were not rerun."
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
-      "fingerprint": "fd96540eb894b3bc0346a6223390dce3f13a57f1aca17934664a9238b96890cf",
+      "fingerprint": "010ca5d98350bd2743e0a02c127202c368f9e4bb2e23d290458e5190698001af",
       "snapshot": {
         "examples/react/multi-step-wizard/src/features/wizard/page.tsx": "ffa1a5c4bbb2ce41cd9d9f24e11924b9bb5c7239c657bf708796493045f24773",
         "examples/react/multi-step-wizard/src/features/wizard/shared-form.tsx": "91b099f15e32fb817bdc9d987f1195c03c970c9584d88c96fa178f09691f7b4d",
@@ -592,10 +616,11 @@
         "examples/react/multi-step-wizard/src/features/wizard/step2-subform.tsx": "9db4ffa4b5d7cc3408399759ce506827d866777825bdda734f7d7c44a537d3ab",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "3e74fcdc1351fa1d7c28a9db46a5bf6ceeff882b1ec088488ae57b65c712071d",
-        "packages/form-core/src/submissionHandler.lib.ts": "81c1e09f977fff19df93a0f158818768fd38ef3402cda1dd1a608891df95db62",
+        "packages/form-core/src/pipeline/validation/validation.public.ts": "c9e055306dfdde70c4c2492d899d73484a903ed9bb0062ba52d187dbbd4bb2ac",
+        "packages/form-core/src/submissionHandler.lib.ts": "b12fdb3228c4a3731f7f6cc6b531de5b772d39330f22777823c6607fd99316c1",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
-        "packages/form-core/src/validation/state.public.ts": "5120b05b9a277a580f47ca7d27190f79b237857c4fc763bf3db40733f05ea5d0",
-        "packages/react-form/skills/form-groups/SKILL.md": "df828c949369ca2e94786ff75f95b9d750e23490ac35f7ed4a86fd0c079505e2",
+        "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
+        "packages/react-form/skills/form-groups/SKILL.md": "5a63f47685db2a6d070237d8624d69541848312f4760ffecbc03a33a5cfb7ab2",
         "packages/react-form/src/ReactForm/Components.lib.tsx": "c39983d3435e0873c3f8a74102ab9bba6551817cb39a6d1225e654d2bd9c2271",
         "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
         "packages/react-form/tests/FormGroup.test-d.tsx": "9a5e8ad83b42b70634232075cc24ab14706e2e8d25a2072bbc33472de2cb8c8c",
@@ -611,22 +636,21 @@
         "packages/react-form/tests/public/validation-errors/GroupErrors.test-d.tsx": "fd099c430724f209c06411b4c158fb443e1990581586067a2296e57732a8a52b",
         "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.test-d.tsx": "ae3f7ded605e0eb25d26fd401e6d35822466db65bc557a3bee9e5600e4c98dbd",
         "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.tsx": "1f8d273903f0c4b56c22b11b75298779e4c9dc4269288b1cbfe59759610f47d0",
-        "packages/react-form/tests/public/validation-execution/group-field-validator-owners.spec.tsx": "0e5ed58d912d57741096825bc1decafb599b52966d76ba9a6f673bbea3422295"
+        "packages/react-form/tests/public/validation-execution/group-field-validator-owners.spec.tsx": "0e5ed58d912d57741096825bc1decafb599b52966d76ba9a6f673bbea3422295",
+        "packages/react-form/tests/public/validator-error-routing/ErrorRouting.test-d.tsx": "d04a55b5f231e242ee8b4df0c299c5fdc0d836bf1795791153c76ce93b4ecbf2",
+        "packages/react-form/tests/public/validator-error-routing/FormErrorRouting.tsx": "be7bb88224948ab50b1ba22c53a0c5e31809bc8255f937c14258533ed5633678",
+        "packages/react-form/tests/public/validator-error-routing/GroupErrorRouting.tsx": "9e6c0e27f9b32bca2d94a71a2e84273c7613b6b8813375de0cede5e4f596066d",
+        "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
+        "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "updated",
-      "reason": "Clarified that group.Field and group.ArrayField use relative validator watches while formApi and fieldApi.form retain root values and metadata; form.Field watches use full paths. Added owner, inherited error, metadata extraction, and path-conversion source evidence. Scoped submission, retained values, fallback group errors, and explicit final metadata forwarding remain accurate.",
+      "reason": "Retained the branch migration to returned schema parsing errors in group onSubmit. Clarified returned submission errors, added group validator fieldErrorTarget destinations and the independent onSubmit contract, and linked the core parsing/routing guidance. Mapped the shared group validator types and public routing cases. Wizard lifecycle, parent final validation, relative paths, and the ValidationIssue fallback remain accurate.",
       "evidence": [
-        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts",
-        "packages/form-core/src/types.lib.ts",
-        "packages/form-core/src/FieldApi/fieldOptions.lib.ts",
-        "packages/react-form/src/ReactForm/Components.lib.tsx",
-        "Public FieldOwners, GroupErrors, GroupFieldValidatorOwners, and SubmitMetadata type cases were reviewed.",
-        "pnpm --dir packages/form-core build and pnpm --dir packages/react-form build passed, including publint.",
-        "pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false passed.",
-        "pnpm exec intent validate packages passed for all 12 published skills and supported code examples; aggregate validation warned about the private root package lacking the tanstack-intent keyword.",
-        "Focused React public group-field-validator-owners, array-field-subscriptions, group-submission, and submit-metadata browser suites passed 80 tests across normal and Strict Mode with coverage disabled and no-passWithNoTests.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes."
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "Installed Intent validation passed all four core and eight React skills. Maintainer sync updated only the skill tree; formatting restored the repository YAML style. Initial status reported no authoring or source-evidence problems.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
       ]
     },
     "source:packages/react-form/skills/choosing-form-options-modes/SKILL.md": {
@@ -981,45 +1005,48 @@
       ]
     },
     "source:packages/form-core/tests/FormApi/FormApi.lib.spec.ts": {
-      "fingerprint": "958592aec1734fab8cb0e202604cbb9063e7c97b6403fbf807bdfdc3fba9fd29",
+      "fingerprint": "8e455c9771eed06c71f9ef77806eab3f8718b1c393c2faea71bcb580fd078f94",
       "snapshot": {
-        "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "832706326b2d543eb20fcaf00e9fb53da2f90fb5d7e3e74026cee6451822c7f9"
+        "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "a47dcc8e07a9188dc518d0b17fe08e061a605bd8a40ca3b2e6a985cdcb152002"
       },
-      "head": "83321559b8d5f34cd9a0a15a370cfe9ec0aae9e1",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "no-change",
-      "reason": "Form update tests switch to forms.listeners with defaultFirst; the revised app-forms composition guidance already covers the resolved listener order. No additional published skill or planning edit is needed for this internal test file.",
+      "reason": "The existing core test migrates removed parsing helpers or their result-type expectations to the current parsing/error-map API. The updated schema-validation guidance covers general mutable-map error types and returned errors, while the mapped public parsing/routing cases provide behavioral evidence. This test edit adds no separate task, source dependency, or skill ownership requirement.",
       "evidence": [
-        "Inspected the complete test-file diff against defaultOptions.public.ts/defaultOptions.lib.ts and the updated app-forms skill. Kept behavioral evidence at the public React boundary rather than deriving new guarantees from internal state manipulation.",
-        "Passed all 10 disposable public React browser checks across normal and Strict Mode: three listener/callback composition modes, sequential invalid-submit callbacks stopping on rejection, bare defaults with explicit undefined, and field/array-field defaults for group subfields through both the form and group APIs. Sources archived in /tmp/tanstack-intent-default-options-review/; repository fixtures were removed.",
-        "Passed pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false. The React check also compiled the published app-forms example through its public source entry point and disposable assertions for unknown shared values, inferred local values, and rejection of shared validators/error boundaries.",
-        "These internal runtime suites were not run directly; the corresponding claims were checked through the public controls and existing public option cases."
+        "Inspected the branch diff for packages/form-core/tests/FormApi/FormApi.lib.spec.ts; no production change is hidden in the test migration.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "Core internal runtime suites were not rerun; runtime conclusions use the public React cases."
       ]
     },
     "source:packages/form-core/tests/FormApi/validation.spec.ts": {
-      "fingerprint": "6f68f1d13f5e10e454c74fabf87661b4df014bed4c02c5a1386cf47722f88962",
+      "fingerprint": "4418d624a058cb31f510313f1d07fb87de6fb76d90647fe018ff187bc5d2eb5e",
       "snapshot": {
-        "packages/form-core/tests/FormApi/validation.spec.ts": "79aeef6db8dcf9ef7fa702306b0fbd6a1754a735340f54e88f6012e5460c1ab4"
+        "packages/form-core/tests/FormApi/validation.spec.ts": "76569dafbc1e38775f405f1637ae1803daf8fa0db66ce8cd7d9c933d3bc2ab57"
       },
-      "head": "da61b04f34cebba9eb4687f47a53fef67818e1c6",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "no-change",
-      "reason": "The suite consolidates duplicate error assertions and replaces internal field identity checks and an invalid path cast with observable error storage/clearing for the valid name path. Existing validation guidance already covers message objects, field error maps, canSubmit, and error visibility. Validator execution behavior is unchanged.",
+      "reason": "The existing core test migrates removed parsing helpers or their result-type expectations to the current parsing/error-map API. The updated schema-validation guidance covers general mutable-map error types and returned errors, while the mapped public parsing/routing cases provide behavioral evidence. This test edit adds no separate task, source dependency, or skill ownership requirement.",
       "evidence": [
-        "Read all changed cases, including the unrendered field error case and the retained mounted-field edit check; compared them with packages/form-core/skills/validation/SKILL.md.",
-        "Passed 124 public React browser checks across normal and Strict Mode for form options, shared forms, validation errors, submission handling, error visibility, and array subscriptions; passed 317 checks in the nine affected core runtime suites with coverage disabled.",
-        "Passed pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false, including the new public CustomFormErrors.test-d.tsx cases and submit-return assertions."
+        "Inspected the branch diff for packages/form-core/tests/FormApi/validation.spec.ts; no production change is hidden in the test migration.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "Core internal runtime suites were not rerun; runtime conclusions use the public React cases."
       ]
     },
     "source:packages/form-core/tests/FormGroupApi/FormGroupApi.spec.ts": {
-      "fingerprint": "a4674614c33892099b49446f5d69ea00c4ac67f97397cf9e88aa4dfe6f1cc5ab",
+      "fingerprint": "81e9e3c11cfd48b1b514c387a9786f8c6584fc17692619924d89a98480b6bdca",
       "snapshot": {
-        "packages/form-core/tests/FormGroupApi/FormGroupApi.spec.ts": "7f2802599eeb4b353ae930a050337ae4e077dc6faa7feef9baf019512d03c049"
+        "packages/form-core/tests/FormGroupApi/FormGroupApi.spec.ts": "f020727c983a97dfd1224b71a48c0ff6b882ccb30f39e55b750c70a48458d223"
       },
-      "head": "bb2fd557d39fd184c0d89edaf46e5481349dd8a5",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "no-change",
-      "reason": "The changed internal group case now restores the default callback by omitting the local option. This agrees with the app-forms omission rule and supplies no new developer task requiring guidance or a mapping to an internal-only test.",
+      "reason": "The existing core test migrates removed parsing helpers or their result-type expectations to the current parsing/error-map API. The updated schema-validation guidance covers general mutable-map error types and returned errors, while the mapped public parsing/routing cases provide behavioral evidence. This test edit adds no separate task, source dependency, or skill ownership requirement.",
       "evidence": [
-        "Inspected the branch diff for this test and the shared resolver; verified the same behavior through the public React InvalidSubmitDefaults fixture, including defined-to-undefined-to-omitted callback updates.",
-        "pnpm --dir packages/react-form test:lib tests/public/form-options/default-options.spec.tsx tests/public/form-options/default-composition.spec.tsx --coverage.enabled=false --no-passWithNoTests passed all 64 checks across normal and Strict Mode. These exercise omission, explicit undefined, replacement/composition order, invalid-submit callback updates, visibility inheritance, local error boundaries, and group subfields rendered through either API."
+        "Inspected the branch diff for packages/form-core/tests/FormGroupApi/FormGroupApi.spec.ts; no production change is hidden in the test migration.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "Core internal runtime suites were not rerun; runtime conclusions use the public React cases."
       ]
     },
     "source:packages/form-core/tests/ListenerInstance.spec.ts": {
@@ -1115,9 +1142,9 @@
       ]
     },
     "skill:packages/react-form/skills/splitting-forms/SKILL.md": {
-      "fingerprint": "4d6749a631fddb029764e0a80bedeaea787700a503018dc87b71703d3e8d2d93",
+      "fingerprint": "8911a4f43d71557b8aeb84fda14ac73bb343f7096e02d8efa0e10469f20f47d1",
       "snapshot": {
-        "docs/framework/react/guides/handling-submissions.md": "578aa031a2157b363cbfdbd8d4d85fc24f64c91a214c668fba877fe0249fafeb",
+        "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/splitting-forms.md": "aa9dd754733c21d4e2265defb67798ab6f1b12549faceda1bc3dd03aa15356c2",
         "docs/overview.md": "d0da1b9af7e03229c48c326c074911aed518726270203ec9d120a8a70cc1eb30",
         "examples/react/basic-splitting-form/src/FieldError.tsx": "d90699b9d146ca83a6b9002c1deccb75e26c6e50864608ae0eebdbdaae063232",
@@ -1130,7 +1157,7 @@
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "9c4cb36d9bcfd5898d0926dd0f63974e1f0e3e79e494198b0416a6e89af95c66",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "3e74fcdc1351fa1d7c28a9db46a5bf6ceeff882b1ec088488ae57b65c712071d",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
-        "packages/form-core/src/validation/state.public.ts": "5120b05b9a277a580f47ca7d27190f79b237857c4fc763bf3db40733f05ea5d0",
+        "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/react-form/skills/splitting-forms/SKILL.md": "5b8a03dfda2aeb01c76598a279d8dadef5d004651ebeea3a0207e356db6555fd",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "7ab3630eecfd21b37dc62f30216850732480c66eae43b1df0dab6ceb5a3d3e23",
         "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
@@ -1144,18 +1171,13 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "38810b1c2f345ab0ab09c3436d214e917426e6d1d28f841dafe23a79fa0953e2",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
-      "outcome": "updated",
-      "reason": "Clarified that all field and form-group names are strings, while creation still checks paths and infers values. Kept ReactFormField value preservation separate from erased errors and owner types. Added the public field/group contracts, owner extraction, React components, and FieldOwners source mappings; typed props and shared options guidance remains accurate.",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "no-change",
+      "reason": "The shared-options contract still requires shared values, validators, and submission metadata, and allows later onSubmit handlers to introduce basic errors. Updated routing types preserve custom errors at their configured destinations without changing ReactForm/ReactFormField ownership or value contracts. The handling-submissions edit only removes an obsolete parsing-helper demonstration.",
       "evidence": [
-        "packages/form-core/src/FieldApi/FieldApi.public.ts",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts",
-        "packages/form-core/src/types.lib.ts",
-        "packages/react-form/src/ReactForm/Components.public.ts",
-        "packages/react-form/tests/public/field-state/FieldOwners.test-d.tsx",
-        "pnpm --dir packages/form-core build and pnpm --dir packages/react-form build passed, including publint.",
-        "pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false passed.",
-        "pnpm exec intent validate packages passed for all 12 published skills and supported code examples; aggregate validation warned about the private root package lacking the tanstack-intent keyword."
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "Reviewed the complete splitting-forms skill, the handling-submissions diff, and the error-inference diff. No form annotation or component boundary API changes are introduced by this branch.",
+        "Split-form runtime suites were not rerun."
       ]
     },
     "source:packages/preact-form/src/AppForm/createFormHookTypes.public.ts": {
@@ -1559,16 +1581,19 @@
       ]
     },
     "source:docs/framework/angular/guides/validation.md": {
-      "fingerprint": "04e75b5e316194565bb56da5cf81061aa3b35c1182c170f94cd24d9da68c6ea5",
+      "fingerprint": "156015394cbbc2672d84833720870c1502ed03d763e2b5fa36d763c1464c8ce4",
       "snapshot": {
-        "docs/framework/angular/guides/validation.md": "7731c54ab201d1d0992d29e3bf0befac952dd282b9443a87d47d7eed0b4f6f70"
+        "docs/framework/angular/guides/validation.md": "2951fc156d7bc763dc5e6f28387dfb134f28f4e8f87fbf08666b23e0e41c13a9"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
-      "outcome": "no-change",
-      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "updated",
+      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
       "evidence": [
-        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/angular/guides/validation.md; its only additions are the three-line warning block.",
-        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+        "Inspected the docs/framework/angular/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
       ]
     },
     "source:docs/framework/angular/quick-start.md": {
@@ -1624,16 +1649,19 @@
       ]
     },
     "source:docs/framework/lit/guides/validation.md": {
-      "fingerprint": "6a3764ee794102cbcf27d0bb93794bf17ed3ef6e9a00b8946a2738d0f1751680",
+      "fingerprint": "c928a8952785e10087a12cbd387e75c6306daf2f143b1bea10285d6964e280b6",
       "snapshot": {
-        "docs/framework/lit/guides/validation.md": "ba90153dadc6900eaf2535031cf1185110ca4870cec6476116ebd15f3dd8f1b8"
+        "docs/framework/lit/guides/validation.md": "a34edcad2b0bb38710db433e0c26f30fd40fdfdb79546a411ccb5ab6ecca27c3"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
-      "outcome": "no-change",
-      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "updated",
+      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
       "evidence": [
-        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/lit/guides/validation.md; its only additions are the three-line warning block.",
-        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+        "Inspected the docs/framework/lit/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
       ]
     },
     "source:docs/framework/lit/quick-start.md": {
@@ -1689,16 +1717,19 @@
       ]
     },
     "source:docs/framework/preact/guides/validation.md": {
-      "fingerprint": "06a31e967dad8487f0af3d8060107f7b8ca26983f8f253d60522ec0ee423b573",
+      "fingerprint": "08877f1093388ad9e874d5676dce06a0d680b73d961f5576652fa87d479db030",
       "snapshot": {
-        "docs/framework/preact/guides/validation.md": "2b2a001aa30c5cc4b1a2af02554ddae43c2f284eb8aa01ea60e07bb43547c467"
+        "docs/framework/preact/guides/validation.md": "d9184b7f7184583f208fd7ca295dd707577273574421c49076125c3e7ea1bf2e"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
-      "outcome": "no-change",
-      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "updated",
+      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
       "evidence": [
-        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/preact/guides/validation.md; its only additions are the three-line warning block.",
-        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+        "Inspected the docs/framework/preact/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
       ]
     },
     "source:docs/framework/preact/quick-start.md": {
@@ -1768,16 +1799,19 @@
       ]
     },
     "source:docs/framework/react/guides/validation.md": {
-      "fingerprint": "88027b9e48a177c164f2adc12983eea8baaa6ed0e6edcd3021675880d5d721b9",
+      "fingerprint": "224a52e367f1cc9c4aee6a2b60005949dfba3feb6b5912ad5f9db1fd6855d290",
       "snapshot": {
-        "docs/framework/react/guides/validation.md": "5eea043109176e31892bacd8ee1412deee5e4f9bef575e7927f50e03ca380d4f"
+        "docs/framework/react/guides/validation.md": "41bf3fffc554cbcadda9e8ca4aef1c7e57b15c0a72c7aa1aafe22ddcc02d62f3"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
-      "outcome": "no-change",
-      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "updated",
+      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
       "evidence": [
-        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/react/guides/validation.md; its only additions are the three-line warning block.",
-        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+        "Inspected the docs/framework/react/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
       ]
     },
     "source:docs/framework/react/quick-start.md": {
@@ -1833,16 +1867,19 @@
       ]
     },
     "source:docs/framework/solid/guides/validation.md": {
-      "fingerprint": "cc1beadeaf5a81ab0e0a66a0014dfd551f079ec332e687a41e9c4384554c62d7",
+      "fingerprint": "db3160171af309272d693d7e100d6ab64ec0eb59e1832c76206735c2cd7c3e66",
       "snapshot": {
-        "docs/framework/solid/guides/validation.md": "a3893a95bad15719a6d694ea22ded5421f93cfedf549957254f11415c0220769"
+        "docs/framework/solid/guides/validation.md": "7692e65325e71c94883d8c3283bf5720c6c5baa8e64df45442df558fd4d62a9f"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
-      "outcome": "no-change",
-      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "updated",
+      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
       "evidence": [
-        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/solid/guides/validation.md; its only additions are the three-line warning block.",
-        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+        "Inspected the docs/framework/solid/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
       ]
     },
     "source:docs/framework/solid/quick-start.md": {
@@ -1898,16 +1935,19 @@
       ]
     },
     "source:docs/framework/svelte/guides/validation.md": {
-      "fingerprint": "63ff9649394cbe13a38c944902f83f1a5ad7bfa0d42319d951f9a397689f00b7",
+      "fingerprint": "fb901396099873698eb778c5c07a9e4acd56379eaec8d4a0e0c103121795c9d7",
       "snapshot": {
-        "docs/framework/svelte/guides/validation.md": "b19e65127986ff98503e7ff2c4a292d2811d30be3edb79d728c87d52755d62f5"
+        "docs/framework/svelte/guides/validation.md": "077af30ff258580ab65d67f3f434e0805378b9bf6f143796d1b36bd4eebf5e78"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
-      "outcome": "no-change",
-      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "updated",
+      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
       "evidence": [
-        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/svelte/guides/validation.md; its only additions are the three-line warning block.",
-        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+        "Inspected the docs/framework/svelte/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
       ]
     },
     "source:docs/framework/svelte/quick-start.md": {
@@ -1963,16 +2003,19 @@
       ]
     },
     "source:docs/framework/vue/guides/validation.md": {
-      "fingerprint": "6e8f1347cb1c573af4d9bcc03fa6b3102f05749d4ac64750e52e09f9bb116149",
+      "fingerprint": "4a246f48f46f6d1c37d03b0d35b7954bbae22bddb00ccbcbf3c69a8706441db1",
       "snapshot": {
-        "docs/framework/vue/guides/validation.md": "942d23b3c06321937259d1e7eba6f5d9390022c45e71edecfcebdc75d35a7b23"
+        "docs/framework/vue/guides/validation.md": "f1cac2bc4279c4751c276021456e024ad5c667a8d329025d499d818e3dab3860"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
-      "outcome": "no-change",
-      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "updated",
+      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
       "evidence": [
-        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/vue/guides/validation.md; its only additions are the three-line warning block.",
-        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+        "Inspected the docs/framework/vue/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
       ]
     },
     "source:docs/framework/vue/quick-start.md": {
@@ -5344,7 +5387,7 @@
       ]
     },
     "skill:packages/form-core/skills/listeners/SKILL.md": {
-      "fingerprint": "298231709a6f992e8e4f261365743b501d93de6005887e6a048f001e7f337fdc",
+      "fingerprint": "75e1eccad8dbadef267e7192d2a8e382611180407610f9216c4b7a30f2a011e2",
       "snapshot": {
         "packages/form-core/skills/listeners/SKILL.md": "53c73f72b4fd58df1c6840fb8ff0ece16f163eaf260cec725d02ebff15c6cd95",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "d425f084be7343188b0838b23ba694b559e592ad385dadb9717bdb449f5ef545",
@@ -5362,7 +5405,7 @@
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
         "packages/form-core/src/pipeline/runPipeline.lib.ts": "5082be1aeb251514bb957b80a08f78f5c21576bc9877a7cac8d0a9465fde227b",
         "packages/form-core/src/pipeline/selection.lib.ts": "051775d42f4a5e924bde742dcb2e89fb31cde91d545e1ecb79be9137dd99b4e9",
-        "packages/form-core/src/submissionHandler.lib.ts": "81c1e09f977fff19df93a0f158818768fd38ef3402cda1dd1a608891df95db62",
+        "packages/form-core/src/submissionHandler.lib.ts": "b12fdb3228c4a3731f7f6cc6b531de5b772d39330f22777823c6607fd99316c1",
         "packages/react-form/tests/public/field-changes/UnrenderedFieldChange.tsx": "7cc244b03f4b04a5130539116700c56acdb423e28ebac8988277808923902729",
         "packages/react-form/tests/public/field-changes/field-changes.spec.tsx": "397e3296bc92d354608c79af90584fb684fc6530ccb57960b2a3e2694a1b17dc",
         "packages/react-form/tests/public/group-events/CrossGroupWatches.tsx": "8f3313385bffc4ed1966942ea64eacb49514dd0fd2c59b6aa2ff8b5d87b870ce",
@@ -5375,16 +5418,13 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "691b48f61b6fa4ba0f959ae3b00dfc6273bbe71aaf60d379b4f4783d223ebde6",
         "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx": "b3eba324c0782aa9743f0e9982bfa013f9bbe25ee2bb10250a53d224b38f2470"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "no-change",
-      "reason": "Removing field-name generics and carrying FormApi in FieldApi does not change listener ownership, event selection, metadata narrowing, watch behavior, or cancellation. The skill compares runtime field names as strings and infers callback contexts; it contains no obsolete explicit FieldListener generic arguments.",
+      "reason": "The submission-handler change replaces parsing helpers supplied to onSubmit after validation. It leaves listener contexts, event scope, metadata capture, non-awaited listener promises, watches, and cancellation unchanged, so the listener guidance remains accurate.",
       "evidence": [
-        "Inspected FieldApi.public.ts, FieldApi.lib.ts, listeners.public.ts, the listening-field context implementation, and the complete listener skill.",
-        "pnpm --dir packages/form-core build and pnpm --dir packages/react-form build passed, including publint.",
-        "pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false passed.",
-        "pnpm exec intent validate packages passed for all 12 published skills and supported code examples; aggregate validation warned about the private root package lacking the tanstack-intent keyword.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Submission metadata and group submission participate in the 80 passing focused browser checks; the full listener/cancellation suite was not rerun."
+        "Inspected the submissionHandler.lib.ts branch diff and the complete listeners skill; listener execution and metadata setup are unchanged by these commits.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "Listener-specific runtime suites were not rerun; the no-change decision for listener behavior is based on source inspection."
       ]
     },
     "source:packages/angular-form/tests/tanstack-field.spec.ts": {
@@ -5403,17 +5443,76 @@
       ]
     },
     "source:packages/form-core/tests/serverValidate.test-d.ts": {
-      "fingerprint": "f02d14c9904c1079ceacadc62802644435bbf3326867fb2b06cbb6522e89656e",
+      "fingerprint": "e349d6a96e1bf4036aac869e9fd4f4af95e992f4afe0c4d70b92f670f17968d6",
       "snapshot": {
-        "packages/form-core/tests/serverValidate.test-d.ts": "725cafbc160fcba1b452563c41a15d0d7b7393f8f272b96a0b2eda79b6d3c649"
+        "packages/form-core/tests/serverValidate.test-d.ts": "981936c6c699966a9c0dad9b31d782ddb456aa24b8df552e466435d27bf2c676"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
       "outcome": "no-change",
-      "reason": "This type test changes FieldValidators positional arguments while preserving rejection of server triggers for field and group validators. Existing validation guidance does not enable those triggers; server integration workflows remain a documented planning gap. No new developer task or guidance change follows from the test-only generic update.",
+      "reason": "The test replaces the removed branded parsed-issues result with the existing formatted validation error-map type. Shared schema and output guidance covers the form-core contract; server integration workflows remain an explicitly unassessed planning gap. No new workflow coverage is established by this type-only change.",
       "evidence": [
-        "packages/form-core/tests/serverValidate.test-d.ts: inspected the full branch diff.",
-        "pnpm --dir packages/form-core test:types --pretty false passed, including this case.",
-        "_artifacts/skill_spec.md: server integrations remain unassessed; no server runtime check was run."
+        "Inspected the complete branch diff for serverValidate.test-d.ts and the server context/helper wiring.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+      ]
+    },
+    "source:packages/form-core/tests/FormApi/FormApi.public.test-d.ts": {
+      "fingerprint": "a8b266c8a95749c9b7926ac50cae302ade896a212a8958b576990673961cd6ff",
+      "snapshot": {
+        "packages/form-core/tests/FormApi/FormApi.public.test-d.ts": "5c4e780757c0539d091ff0cb4561a602637bbdcc0ecf8bd43003ca6b7181eafe"
+      },
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "no-change",
+      "reason": "The existing core test migrates removed parsing helpers or their result-type expectations to the current parsing/error-map API. The updated schema-validation guidance covers general mutable-map error types and returned errors, while the mapped public parsing/routing cases provide behavioral evidence. This test edit adds no separate task, source dependency, or skill ownership requirement.",
+      "evidence": [
+        "Inspected the branch diff for packages/form-core/tests/FormApi/FormApi.public.test-d.ts; no production change is hidden in the test migration.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "Core internal runtime suites were not rerun; runtime conclusions use the public React cases."
+      ]
+    },
+    "source:packages/form-core/tests/FormApi/submission-handling.spec.ts": {
+      "fingerprint": "6ece11bc802e8468e3ec0c6ffabbef263db29ce93709697e257423f85a31de26",
+      "snapshot": {
+        "packages/form-core/tests/FormApi/submission-handling.spec.ts": "f47e0264058fb3d7879dcd5745a6aeeb3f7c0f630e8eec58d583fb6e344fbaac"
+      },
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "no-change",
+      "reason": "The existing core test migrates removed parsing helpers or their result-type expectations to the current parsing/error-map API. The updated schema-validation guidance covers general mutable-map error types and returned errors, while the mapped public parsing/routing cases provide behavioral evidence. This test edit adds no separate task, source dependency, or skill ownership requirement.",
+      "evidence": [
+        "Inspected the branch diff for packages/form-core/tests/FormApi/submission-handling.spec.ts; no production change is hidden in the test migration.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "Core internal runtime suites were not rerun; runtime conclusions use the public React cases."
+      ]
+    },
+    "source:packages/form-core/tests/validation/parseIssues.lib.spec.ts": {
+      "fingerprint": "ef587cf63b60a54a7b985dfe15ebd10cef6f936102a2bf91330e81d1911cd714",
+      "snapshot": {
+        "packages/form-core/tests/validation/parseIssues.lib.spec.ts": null
+      },
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "no-change",
+      "reason": "The removed file tests the deleted internal parseIssuesFactory. Its path grouping, owner errors, and routing cases are now represented by public React parsing and routing cases mapped to the existing core skills. The deletion creates no additional developer task or planning gap.",
+      "evidence": [
+        "Compared the deleted tests with the public schema-parsing and validator-error-routing suites and the updated source mappings.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases."
+      ]
+    },
+    "source:packages/form-core/tests/validation/state.public.test-d.ts": {
+      "fingerprint": "68119067a43b3be18c0533b53342c77c40b2cd2facef37e59d99489cec4a16b6",
+      "snapshot": {
+        "packages/form-core/tests/validation/state.public.test-d.ts": "6a2d245211b6ca58a1e76e1bdd85ad89392d9a44b23d2c51af70cef987c80beb"
+      },
+      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "outcome": "no-change",
+      "reason": "The existing core test migrates removed parsing helpers or their result-type expectations to the current parsing/error-map API. The updated schema-validation guidance covers general mutable-map error types and returned errors, while the mapped public parsing/routing cases provide behavioral evidence. This test edit adds no separate task, source dependency, or skill ownership requirement.",
+      "evidence": [
+        "Inspected the branch diff for packages/form-core/tests/validation/state.public.test-d.ts; no production change is hidden in the test migration.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
+        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
+        "Core internal runtime suites were not rerun; runtime conclusions use the public React cases."
       ]
     }
   }

@@ -16,7 +16,15 @@ sources:
   - TanStack/form:examples/react/next-server-actions-zod/src/app/shared-code.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/standardSchema.lib.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/validation.public.ts
+  - TanStack/form:packages/form-core/src/pipeline/validation/formValidators.public.ts
+  - TanStack/form:packages/form-core/src/pipeline/validation/validationContext.lib.ts
+  - TanStack/form:packages/form-core/src/pipeline/validation/clientValidation.lib.ts
+  - TanStack/form:packages/form-core/src/pipeline/validation/serverValidation.lib.ts
   - TanStack/form:packages/form-core/src/validation/results/parseIssues.lib.ts
+  - TanStack/form:packages/form-core/src/validation/results/standardSchema.lib.ts
+  - TanStack/form:packages/form-core/src/validation/results/standardSchema.public.ts
+  - TanStack/form:packages/form-core/tests/schema-parsing.test-d.ts
+  - TanStack/form:packages/react-form/tests/public/schema-parsing/*
   - TanStack/form:packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx
   - TanStack/form:packages/form-core/tests/validation-output.test.ts
   - TanStack/form:packages/form-core/tests/validation-output.test-d.ts
@@ -57,7 +65,7 @@ When using Valibot, ArkType, or Effect, read [schema providers](references/schem
 
 Use an object schema at form level for rules covering multiple fields. Use a value schema in a field's validator for a rule concerning that field. A field validator receives that field's value.
 
-Form-level schema issues with paths are routed to their fields. Issues without a path remain form errors. Render field errors through `field.errors.map((error) => error.message)`. Configure `errorVisibility` separately when errors should remain hidden until interaction.
+By default, form-level schema issues with paths are routed to their fields. Issues without a usable field path remain form errors. A group schema uses group-relative paths. Form and group validators can change these destinations with `fieldErrorTarget`; read [validation](../validation/SKILL.md#choose-field-or-form-errors). Render field errors through `field.errors.map((error) => error.message)`. Configure `errorVisibility` separately when errors should remain hidden until interaction.
 
 Keep a complete schema at form level when submission must validate values belonging to unmounted wizard steps. Do not rely solely on validators attached to currently rendered fields or groups.
 
@@ -110,7 +118,13 @@ export const customOptions = formOptions({
 })
 ```
 
-`parseWithSchema` and `parseWithSchemaAsync` return typed parsed values or mutable error maps. Return the result's `errors` on failure to preserve schema field paths. `createOutput` marks parsed data as successful output. Returning parsed data directly can be interpreted as a validation error. Prefer direct `run: schema` when no custom work is needed.
+Validator contexts and form or group `onSubmit` contexts expose `parseWithSchema` and `parseWithSchemaAsync`. Use these helpers in place of the removed `parseIssues`. `parseWithSchema` requires a synchronous schema result and throws if it receives a promise or thenable. `parseWithSchemaAsync` accepts either synchronous or asynchronous results and always returns a promise.
+
+Check `result.success`: success provides typed `result.value`; failure provides `result.errors`. Form and group errors are mutable maps with `form`, `fields`, `addFormError`, and `addFieldError`. Field errors are issue arrays, and all issues stay on that field even when they carry paths. Inspecting or editing errors does not report them; return `result.errors` to do so. In `onSubmit`, those errors already carry the submission marker. Validator `fieldErrorTarget` options do not reroute errors returned by `onSubmit`.
+
+The helpers parse their context's value by default. In `onSubmit`, this is the captured submission value, including when parsing starts after an asynchronous wait. An optional second argument supplies a replacement input of the same context value type, such as `parseWithSchema(schema, { name: 'Alice' })`. The schema's input type must be compatible with that context type. Replacement input also determines how issue paths distinguish array indexes from object keys; it does not update editable values.
+
+Successful parsing stays local until a form or group validator returns `createOutput(result.value)`. Returning parsed data directly can be interpreted as a validation error. A callback validator's inferred output entry can include `undefined`, so narrow it before use. Parsing errors use the mutable map's general `ValidationIssue` error type at form and group scope. Prefer direct `run: schema` when no custom work is needed; it preserves schema issue and output inference.
 
 ## Check the result
 

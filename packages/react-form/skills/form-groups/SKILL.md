@@ -17,6 +17,8 @@ sources:
   - TanStack/form:packages/form-core/src/types.lib.ts
   - TanStack/form:packages/form-core/src/submissionHandler.lib.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
+  - TanStack/form:packages/form-core/src/pipeline/validation/validation.public.ts
+  - TanStack/form:packages/react-form/tests/public/validator-error-routing/*
   - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
   - TanStack/form:packages/react-form/src/ReactForm/Components.lib.tsx
   - TanStack/form:packages/react-form/tests/FormGroup.test-d.tsx
@@ -180,7 +182,9 @@ The example reports a failed final submission and provides Back navigation. For 
 
 Render step status with `group.Subscribe` or `useSelector(group.atom, selector)`. Its state has group-relative `values`, `errors`, `submissionAttempts`, and submission flags. `form.Subscribe` reports parent state. Imperative reads of `group.state` do not subscribe React. Read [subscriptions](../subscriptions/SKILL.md) when choosing a reactive read.
 
-For callback validators or server failures, return the result of `createErrorMap` or `createValidationError`, or a schema parsing result's `errors`, from the group's `onSubmit`. Merely calling a helper does not report its errors. Render group-level messages through `group.Subscribe` selecting `state.errors`, and field messages through `field.errors`.
+In the group's `onSubmit`, report server validation failures by returning the result of `createErrorMap` or `createValidationError`, or a schema parsing result's `errors`. Merely calling a helper does not report its errors. Render group-level messages through `group.Subscribe` selecting `state.errors`, and field messages through `field.errors`.
+
+Group validators support `fieldErrorTarget` for schema issues and returned error maps. Its default is `'field'`; `'field-and-self'` also reports field errors on the group, and `'self'` reports them only on the group. This option does not reroute errors returned by the group's `onSubmit`. Load `@tanstack/form-core#validation` for routing and inferred error types, or `@tanstack/form-core#schema-validation` for parsing helpers.
 
 When no group-level error type is inferred, `group.state.errors` and subscribed errors fall back to `ValidationIssue[]`. This includes groups without validators and groups whose validators report only subfield errors. Specific inferred group-level error types retain their custom properties.
 
