@@ -22,28 +22,17 @@ type UndefinedIfNullish<T> = [NullishPart<T>] extends [never]
   ? never
   : undefined
 
-type NonNullish<T> = Exclude<T, null | undefined>
-
-type ValueForKey<T, TKey extends string | number> =
-  NonNullish<T> extends infer TNonNullish
-    ? TNonNullish extends any
-      ? TKey extends keyof TNonNullish
-        ? TNonNullish[TKey]
-        : never
-      : never
+type ValueForKey<T, TKey extends string | number> = T extends any
+  ? TKey extends keyof T
+    ? T[TKey]
     : never
+  : never
 
-type UndefinedForMissingKey<T, TKey extends string | number> =
-  NonNullish<T> extends infer TNonNullish
-    ? TNonNullish extends any
-      ? TKey extends keyof TNonNullish
-        ? never
-        : undefined
-      : never
-    : never
-
-type ValueForKeyOrUndefined<T, TKey extends string | number> =
-  ValueForKey<T, TKey> | UndefinedForMissingKey<T, TKey> | UndefinedIfNullish<T>
+type ValueForKeyOrUndefined<T, TKey extends string | number> = T extends any
+  ? TKey extends keyof T
+    ? T[TKey]
+    : undefined
+  : never
 
 type ArrayAccessor<TParent extends AnyDeepKeyAndValue> =
   `${TParent['key'] extends never ? '' : TParent['key']}[${number}]`
@@ -277,9 +266,19 @@ type MostSpecificKeyImpl<
     : TValue['value']
   : never
 
-type DeepValueImpl<TValue, TAccessor extends string> = MostSpecificKey<
+type DeepValueFromEntries<TValue, TAccessor extends string> = MostSpecificKey<
   ValueMatchingAccessor<DeepKeysAndValues<TValue>, TAccessor>
 >
+
+// Direct field names can use property lookup without scanning all field paths.
+type DeepValueImpl<
+  TValue,
+  TAccessor extends string,
+> = TAccessor extends keyof TValue
+  ? TAccessor extends `${string}.${string}` | `${string}[${string}`
+    ? DeepValueFromEntries<TValue, TAccessor>
+    : TValue[TAccessor]
+  : DeepValueFromEntries<TValue, TAccessor>
 
 /**
  * Constructs a union of field paths, including parent fields and subfields.
