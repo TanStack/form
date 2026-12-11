@@ -30,9 +30,9 @@ composition when migrating React apps from TanStack Form v1 to v2.
   rendering text.
 - In form- and group-level validators, build routed errors with
   `createErrorMap(...)` and return the map directly.
-- Return errors from `onSubmit` with `createErrorMap(...)`,
-  `createValidationError(...)`, or `parseIssues(...)` when a submit handler
-  needs to report server validation errors.
+- Return errors from `onSubmit` with `createErrorMap(...)` or
+  `createValidationError(...)`, or return a schema parsing result's `errors`,
+  when a submit handler needs to report server validation errors.
 - Replace the deprecated `useStore` hook with `useSelector`.
 - Subscribe to `form.atom` and `field.atom` instead of `form.store` and
   `field.store`.
@@ -399,11 +399,11 @@ To infer form types from a schema, pass the schema first and the options second.
 them with the schema shape. These option helpers only affect types; the
 validators still perform the runtime parsing.
 
-When calling a schema manually in a field validator, return its issue array
-directly, such as `result.error.issues` from a failed `schema.safeParse(...)`.
-These issues belong to the field being validated. In a form or group validator,
-return `parseIssues(...)` to route issues to the form and fields by their paths.
-In `onSubmit`, `parseIssues(...)` produces a branded submit validation result.
+Inside a validator or `onSubmit`, use `parseWithSchema(schema)` or
+`await parseWithSchemaAsync(schema)` to inspect parsed results. Return
+`result.errors` on failure and read `result.value` on success. Field validators
+report all issues on that field; form and group validators route issues by their
+paths. In `onSubmit`, the returned errors already carry the submission marker.
 
 ## Errors and submit results
 
@@ -483,7 +483,8 @@ const form = useForm({
 ```
 
 Use `createValidationError(...)` to wrap existing error messages, issue objects,
-error arrays, or error maps. Use `parseIssues(...)` for Standard Schema issues.
+error arrays, or error maps. For Standard Schemas, call `parseWithSchema` or
+`parseWithSchemaAsync` and return the result's `errors` on failure.
 Return the helper's result from `onSubmit` to report validation errors.
 
 `form.handleSubmit()` resolves to an array of validation issues and error maps
@@ -1115,7 +1116,7 @@ On the client, read values from `field.value` and errors from `field.errors`:
 6. Replace `mode="array"` fields with `form.ArrayField`.
 7. Return `createErrorMap(...)` directly from form, group, and server validators,
    and report endpoint validation errors from `onSubmit` with `createErrorMap`,
-   `createValidationError`, or `parseIssues`.
+   `createValidationError`, or a schema parsing result's `errors`.
 8. Replace `withForm` with components that accept a form prop typed as
    `ReactForm<typeof formOpts>`, `useFormGroup` with `form.FormGroup`, and
    `withFieldGroup` with `defineFieldGroup(...).bindComponent(...)`.

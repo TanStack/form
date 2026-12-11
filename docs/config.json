@@ -639,7 +639,7 @@
         },
         {
           "label": "FormListenerContext",
-          "to": "reference/interfaces/FormListenerContext"
+          "to": "reference/type-aliases/FormListenerContext"
         }
       ]
     },
@@ -662,7 +662,7 @@
         },
         {
           "label": "FieldListenerContext",
-          "to": "reference/interfaces/FieldListenerContext"
+          "to": "reference/type-aliases/FieldListenerContext"
         }
       ]
     },

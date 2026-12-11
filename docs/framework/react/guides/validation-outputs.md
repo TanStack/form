@@ -216,13 +216,13 @@ function ProfileForm() {
     defaultValues: { description: '' },
     validators: [
       {
-        run: ({ value, parseIssues, createOutput }) => {
-          const result = schema.safeParse(value)
+        run: ({ parseWithSchema, createOutput }) => {
+          const result = parseWithSchema(schema)
 
-          if (!result.success) return parseIssues(result.error.issues)
+          if (!result.success) return result.errors
 
-          // validate with result.data
-          return createOutput(result.data)
+          // validate with result.value
+          return createOutput(result.value)
         },
       },
     ],
@@ -253,13 +253,13 @@ function ProfileForm() {
     defaultValues: { description: '' },
     validators: [
       {
-        run: ({ value, parseIssues, createOutput }) => {
-          const result = v.safeParse(schema, value)
+        run: ({ parseWithSchema, createOutput }) => {
+          const result = parseWithSchema(schema)
 
-          if (!result.success) return parseIssues(result.issues)
+          if (!result.success) return result.errors
 
-          // validate with result.output
-          return createOutput(result.output)
+          // validate with result.value
+          return createOutput(result.value)
         },
       },
     ],
@@ -287,13 +287,13 @@ function ProfileForm() {
     defaultValues: { description: '' },
     validators: [
       {
-        run: ({ value, parseIssues, createOutput }) => {
-          const result = schema(value)
+        run: ({ parseWithSchema, createOutput }) => {
+          const result = parseWithSchema(schema)
 
-          if (result instanceof type.errors) return parseIssues(result)
+          if (!result.success) return result.errors
 
-          // validate with result
-          return createOutput(result)
+          // validate with result.value
+          return createOutput(result.value)
         },
       },
     ],
@@ -308,7 +308,7 @@ function ProfileForm() {
 
 ```ts title="Effect" fixture=reactWithHelpers
 import { useForm } from '@tanstack/react-form'
-import { Either, ParseResult, Schema } from 'effect'
+import { Schema } from 'effect'
 
 const optionalText = Schema.transform(
   Schema.String,
@@ -320,26 +320,22 @@ const optionalText = Schema.transform(
   },
 )
 
-const schema = Schema.Struct({
-  description: optionalText,
-})
+const schema = Schema.standardSchemaV1(
+  Schema.Struct({ description: optionalText }),
+)
 
 function ProfileForm() {
   const form = useForm({
     defaultValues: { description: '' },
     validators: [
       {
-        run: ({ value, parseIssues, createOutput }) => {
-          const result = Schema.decodeUnknownEither(schema)(value)
+        run: ({ parseWithSchema, createOutput }) => {
+          const result = parseWithSchema(schema)
 
-          if (Either.isLeft(result)) {
-            return parseIssues(
-              ParseResult.ArrayFormatter.formatErrorSync(result.left),
-            )
-          }
+          if (!result.success) return result.errors
 
-          // validate with result.right
-          return createOutput(result.right)
+          // validate with result.value
+          return createOutput(result.value)
         },
       },
     ],
@@ -369,10 +365,10 @@ function ProfileForm() {
 >     { run: schema },
 >     {
 >       // The same behavior using a function:
->       run: async ({ value, parseIssues, createOutput }) => {
->         const result = await schema['~standard'].validate(value)
+>       run: async ({ parseWithSchemaAsync, createOutput }) => {
+>         const result = await parseWithSchemaAsync(schema)
 >
->         if (result.issues) return parseIssues(result.issues)
+>         if (!result.success) return result.errors
 >
 >         return createOutput(result.value)
 >       },

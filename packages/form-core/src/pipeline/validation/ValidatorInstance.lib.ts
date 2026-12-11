@@ -4,6 +4,7 @@ import {
   isValidationOutput,
 } from '../../validation/results/validationOutput.lib'
 import { PipelineInstance } from '../pipelineInstance.lib'
+import { routeValidatorErrors } from '../../validation/results/errors.lib'
 import {
   removeSourceErrors,
   validationSourceScopes,
@@ -48,17 +49,22 @@ function executeDefinition(
   if (isStandardSchema(definition.run)) {
     result = parseStandardSchema(definition.run, context.value, {
       scope,
-      fieldErrorTarget: definition.fieldErrorTarget,
     })
   } else {
     result = definition.run(context)
   }
 
-  return mapResult(result, normalizeValidatorResult)
+  return mapResult(result, (value) =>
+    normalizeValidatorResult(
+      value,
+      scope === 'field' ? 'field' : definition.fieldErrorTarget,
+    ),
+  )
 }
 
 function normalizeValidatorResult(
   result: FormValidationResult<any>,
+  fieldErrorTarget: FieldErrorTarget | undefined,
 ): ValidatorExecutionResult {
   if (isValidationOutput(result)) {
     return {
@@ -68,14 +74,15 @@ function normalizeValidatorResult(
     }
   }
 
-  return { result, output: null, hasOutput: false }
+  return {
+    result: routeValidatorErrors(result, fieldErrorTarget),
+    output: null,
+    hasOutput: false,
+  }
 }
 
 interface ValidatorRunInput {
-  createContext: (
-    definition: ValidatorDefinition,
-    signal: AbortSignal,
-  ) => { value: any }
+  createContext: (signal: AbortSignal) => { value: any }
 }
 
 export class ValidatorExecutor<
@@ -105,7 +112,7 @@ export class ValidatorExecutor<
     signal: AbortSignal,
   ): Awaitable<ValidatorExecutionResult> {
     const definition = this.definition
-    const context = input.createContext(definition, signal)
+    const context = input.createContext(signal)
     return executeDefinition(definition, context, {
       scope: this.validatorScope,
     })

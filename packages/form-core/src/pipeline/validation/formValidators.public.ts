@@ -1,8 +1,9 @@
 import type {
   CreateErrorMapFn,
   CreateOutputFn,
+  FieldErrorTarget,
   FormValidationResult,
-  ParseIssuesFn,
+  ValidationErrorMapHelper,
 } from '../../validation/results/results.public'
 import type {
   ClientSideEvents,
@@ -16,7 +17,10 @@ import type {
 import type { FormApi } from '../../FormApi/FormApi.public'
 import type { UnknownFieldApi } from '../../FieldApi/FieldApi.public'
 import type { Awaitable } from '../../types.public'
-import type { StandardSchemaV1 } from '../../validation/results/standardSchema.public'
+import type {
+  SchemaParsingContext,
+  StandardSchemaV1,
+} from '../../validation/results/standardSchema.public'
 import type { ValidationDebounceFn } from './validation.public'
 
 // ===================================
@@ -27,7 +31,10 @@ import type { ValidationDebounceFn } from './validation.public'
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
-interface BaseFormValidatorContext<TFormData> {
+interface BaseFormValidatorContext<TFormData> extends SchemaParsingContext<
+  TFormData,
+  ValidationErrorMapHelper<TFormData>
+> {
   /**
    * Builds a mutable error map for the form and its field paths from optional
    * initial errors. Return the created map to report its errors.
@@ -69,25 +76,6 @@ interface BaseFormValidatorContext<TFormData> {
    * ```
    */
   createErrorMap: CreateErrorMapFn<TFormData>
-  /**
-   * Converts Standard Schema issues into a mutable error map to return from
-   * this validator.
-   *
-   * By default, issues with field paths are grouped in `fields`, and issues
-   * without a field path go in `form`. The validator's `fieldErrorTarget`
-   * option can report field issues in both places or only in `form`.
-   *
-   * @example
-   * ```ts
-   * run: ({ value, parseIssues }) => {
-   *   const result = schema.safeParse(value)
-   *   if (!result.success) {
-   *     return parseIssues(result.error.issues)
-   *   }
-   * }
-   * ```
-   */
-  parseIssues: ParseIssuesFn<TFormData>
   /**
    * Use this to return custom data when validation succeeds. The data is
    * available in `validatorOutputs` during submission or server validation.
@@ -329,21 +317,19 @@ interface FormValidatorRunner<
     | FormValidatorFn<TFormData, TFormEvents, TSubmitMeta>
 
   /**
-   * Selects where issues with field paths from a Standard Schema or
-   * `parseIssues` are reported.
+   * Selects where returned field errors are reported, including Standard
+   * Schema issues and entries in error maps.
    *
    * - `'field'`: Report issues on their corresponding fields.
    * - `'field-and-self'`: Report issues on their fields and the form.
    * - `'self'`: Report issues only on the form.
    *
-   * Issues without a path, including paths that normalize to empty, always
-   * go to the form. This option affects runtime routing only; inferred self
-   * and subfield error types stay unchanged.
+   * Form errors remain on the form. When field errors are included on the
+   * form, they follow its existing errors in field-entry order.
    *
    * @default 'field'
    */
-  // TODO: This should probably apply to all validation errors, not only schema issues.
-  fieldErrorTarget?: 'field' | 'field-and-self' | 'self'
+  fieldErrorTarget?: FieldErrorTarget
   /**
    * If `true`, skips this validator and all later validators when earlier
    * validation in the current run has failed.
@@ -598,7 +584,7 @@ type FormOptionsValidatorRunner<
 > = TValidator extends {
   run: infer TRun extends StandardSchemaV1<TFormData, any>
 }
-  ? { run: TRun }
+  ? { run: TRun; fieldErrorTarget?: FieldErrorTarget }
   : FormValidatorRunner<TFormData, TEvents, TSubmitMeta>
 
 type GetValidatorRunner<

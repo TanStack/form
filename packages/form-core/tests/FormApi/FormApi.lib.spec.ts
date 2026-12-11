@@ -113,10 +113,10 @@ describe('InternalFormApi - fieldErrorTarget', () => {
       defaultValues: { name: '' },
       validators: [
         {
-          run: ({ value, parseIssues }) => {
-            const result = schema.safeParse(value)
+          run: ({ parseWithSchema }) => {
+            const result = parseWithSchema(schema)
             if (result.success) return
-            return parseIssues(result.error.issues)
+            return result.errors
           },
           triggers: ['mount'],
           fieldErrorTarget: 'self',

@@ -2,18 +2,23 @@ import type {
   NonSubmitEventContext,
   SubmitEventContext,
 } from '../eventContext.lib'
-import type { StandardSchemaV1 } from '../../validation/results/standardSchema.public'
+import type {
+  SchemaParsingContext,
+  StandardSchemaV1,
+  StandardSchemaV1Issue,
+} from '../../validation/results/standardSchema.public'
 import type { FormApi } from '../../FormApi/FormApi.public'
 import type { FieldApi, UnknownFieldApi } from '../../FieldApi/FieldApi.public'
 import type { FormGroupApi } from '../../FormGroupApi/FormGroupApi.public'
 import type {
   CreateErrorMapFn,
   CreateOutputFn,
+  FieldErrorTarget,
   FieldValidateResult,
   FormGroupValidateResult,
-  ParseIssuesFn,
   SuccessfulValidationResult,
   ValidationErrorMap,
+  ValidationErrorMapHelper,
   ValidationIssue,
   ValidationOutput,
 } from '../../validation/results/results.public'
@@ -122,6 +127,8 @@ export type ValidatorOptions<
   >,
   'run' | 'triggers'
 > & {
+  /** Fields can't target subfields */
+  fieldErrorTarget?: TScope extends 'field' ? never : FieldErrorTarget
   triggers?: Array<
     FormValidationTriggerOption<TFormData, TContextValue, TScope, TSubmitMeta>
   >
@@ -534,7 +541,10 @@ export type FormValidationTriggerOption<
   | ClientValidationTriggerOption<TFormData, TValue, TScope, TSubmitMeta>
   | ServerValidationTrigger
 
-interface BaseFormValidationContext<in out TFormData, TSubmitMeta> {
+interface BaseFormValidationContext<
+  in out TFormData,
+  TSubmitMeta,
+> extends SchemaParsingContext<TFormData, ValidationErrorMapHelper<TFormData>> {
   /** Aborted when this run is cancelled. Pass it to asynchronous work such as `fetch`. */
   signal: AbortSignal
   /** The owning form on the client. `undefined` during server validation. */
@@ -545,8 +555,6 @@ interface BaseFormValidationContext<in out TFormData, TSubmitMeta> {
   value: TFormData
   /** Builds a mutable error map from optional form and field errors. */
   createErrorMap: CreateErrorMapFn<TFormData>
-  /** Converts Standard Schema issues into a mutable error map using the form values. */
-  parseIssues: ParseIssuesFn<TFormData>
   /** Creates a successful result to return data in this validator's `validatorOutputs` entry. */
   createOutput: CreateOutputFn
 }
@@ -611,7 +619,13 @@ export type ValidatorFn<in TParameter, out TReturn> = (
   ...args: Array<TParameter>
 ) => TReturn | Promise<TReturn>
 
-interface BaseFormGroupValidatorContext<in out TGroupValue, TSubmitMeta> {
+interface BaseFormGroupValidatorContext<
+  in out TGroupValue,
+  TSubmitMeta,
+> extends SchemaParsingContext<
+  TGroupValue,
+  ValidationErrorMapHelper<TGroupValue>
+> {
   /** Aborted when this run is cancelled. Pass it to asynchronous work such as `fetch`. */
   signal: AbortSignal
   /** The owning form, including values outside this group. */
@@ -624,8 +638,6 @@ interface BaseFormGroupValidatorContext<in out TGroupValue, TSubmitMeta> {
   value: TGroupValue
   /** Builds a mutable error map from optional group errors and errors at group-relative field paths. */
   createErrorMap: CreateErrorMapFn<TGroupValue>
-  /** Converts Standard Schema issues into a mutable error map using the group's values and field paths. */
-  parseIssues: ParseIssuesFn<TGroupValue>
   /** Creates a successful result to return data in this validator's `validatorOutputs` entry. */
   createOutput: CreateOutputFn
 }
@@ -695,7 +707,22 @@ export interface FormGroupValidator<
   ConfigurableValidationTrigger,
   'group',
   TSubmitMeta
-> {}
+> {
+  /**
+   * Selects where returned field errors are reported, including Standard
+   * Schema issues and entries in group-relative error maps.
+   *
+   * - `'field'`: Report field errors on their fields.
+   * - `'field-and-self'`: Report field errors on their fields and the group.
+   * - `'self'`: Report field errors only on the group.
+   *
+   * Group errors remain on the group. When field errors are included on the
+   * group, they follow its existing errors in field-entry order.
+   *
+   * @default 'field'
+   */
+  fieldErrorTarget?: FieldErrorTarget
+}
 
 /**
  * Group validators in configuration order, which also determines their `validatorOutputs` indexes.
@@ -711,7 +738,7 @@ interface BaseFieldValidatorContext<
   in out TFieldValue,
   in out TFormData,
   TSubmitMeta,
-> {
+> extends SchemaParsingContext<TFieldValue, Array<StandardSchemaV1Issue>> {
   /** Aborted when this run is cancelled. Pass it to asynchronous work such as `fetch`. */
   signal: AbortSignal
   /** The owning form. Read other field values here for cross-field validation. */

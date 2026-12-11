@@ -1,8 +1,6 @@
 import type { VALIDATION_OUTPUT } from './validationOutput.lib'
 import type { OneOrMany, ReadonlyOneOrMany } from '../../types.public'
 import type { DeepKeys } from '../../deep-keys.public'
-import type { StandardSchemaV1Issue } from './standardSchema.public'
-import type { PARSED_ISSUES } from './parseIssues.lib'
 
 export interface ValidationIssue {
   message: string
@@ -112,16 +110,6 @@ export type FormattedValidationResult<TFormData> =
   | FormattedValidationErrorMap<TFormData>
   | ValidationSuccess
 
-export interface ParsedStandardSchemaIssues<TFormData> extends Required<
-  ValidationErrorMap<
-    TFormData,
-    Array<StandardSchemaV1Issue>,
-    Array<StandardSchemaV1Issue>
-  >
-> {
-  readonly [PARSED_ISSUES]: true
-}
-
 type ErrorMapItem<TError> = unknown extends TError
   ? ValidationFailureItem
   : TError extends ReadonlyArray<infer TItem>
@@ -141,10 +129,6 @@ export type CreateErrorMapFn<TFormData> = (
     ValidationErrorMap<TFormData, ValidationFailure, ValidationFailure>
   >,
 ) => ValidationErrorMapHelper<TFormData>
-
-export type ParseIssuesFn<TFormData> = (
-  issues: ReadonlyArray<StandardSchemaV1Issue>,
-) => ParsedStandardSchemaIssues<TFormData>
 
 export type CreateOutputFn = <TOutput>(
   value: TOutput,

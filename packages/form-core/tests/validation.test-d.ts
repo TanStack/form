@@ -8,6 +8,7 @@ import {
   formOptions,
 } from '../src'
 import type {
+  CreatedSubmitErrorMap,
   ErrorVisibilityFieldState,
   ExtractSubfieldError,
   FieldApi,
@@ -22,7 +23,6 @@ import type {
   GetFormErrorTypes,
   GetValidatorOutputs,
   OnSubmitError,
-  ParseSubmitIssuesFn,
   ReusableErrorVisibilityState,
   ScopedErrorTypes,
   StandardSchemaV1Issue,
@@ -904,13 +904,14 @@ describe('FormErrors', () => {
   it('should infer form errors from parsed Standard Schema issues', () => {
     const validators = defineFormValidators([
       {
-        run: ({ parseIssues }) => parseIssues([{ message: '' }]),
+        run: ({ parseWithSchema }) =>
+          parseWithSchema(z.object({ name: z.string() })).errors,
         triggers: [],
       },
     ])
 
     expectTypeOf<TestFormErrors<typeof validators, never>>().toEqualTypeOf<
-      Array<StandardSchemaV1Issue>
+      Array<ValidationIssue>
     >()
   })
 
@@ -1024,16 +1025,16 @@ describe('FormErrors', () => {
   })
 
   it('should infer submit errors from parsed Standard Schema issues', () => {
-    type SubmitReturn = ReturnType<ParseSubmitIssuesFn<TestFormData>>
+    type SubmitReturn = CreatedSubmitErrorMap<TestFormData> | undefined
 
     expectTypeOf<TestFormErrors<[], SubmitReturn>>().toEqualTypeOf<
-      Array<StandardSchemaV1Issue>
+      Array<ValidationIssue>
     >()
 
     new InternalFormApi({
       defaultValues: { name: '' },
-      onSubmit: ({ parseIssues }) => {
-        return parseIssues([{ message: '' }])
+      onSubmit: ({ parseWithSchema }) => {
+        return parseWithSchema(z.object({ name: z.string() })).errors
       },
     })
   })
@@ -1239,15 +1240,15 @@ describe('FieldErrors', () => {
 
     const formValidators = defineFormValidators([
       {
-        run: ({ parseIssues }) =>
-          parseIssues([{ message: '', path: ['name'] }]),
+        run: ({ parseWithSchema }) =>
+          parseWithSchema(z.object({ name: z.string() })).errors,
         triggers: [],
       },
     ])
 
     expectTypeOf<
       TestFieldErrors<typeof fieldValidators, [], typeof formValidators, never>
-    >().toEqualTypeOf<Array<StandardSchemaV1Issue>>()
+    >().toEqualTypeOf<Array<StandardSchemaV1Issue | ValidationIssue>>()
   })
 
   it('should infer field errors from group standard schemas', () => {
@@ -1269,8 +1270,8 @@ describe('FieldErrors', () => {
   it('should infer field errors from group parsed Standard Schema issues', () => {
     const groupValidators = defineGroupValidators([
       {
-        run: ({ parseIssues }) =>
-          parseIssues([{ message: '', path: ['name'] }]),
+        run: ({ parseWithSchema }) =>
+          parseWithSchema(z.object({ name: z.string() })).errors,
         triggers: [],
       },
     ])
@@ -1282,7 +1283,7 @@ describe('FieldErrors', () => {
         typeof emptyFormValidators,
         never
       >
-    >().toEqualTypeOf<Array<StandardSchemaV1Issue>>()
+    >().toEqualTypeOf<Array<ValidationIssue>>()
   })
 
   it('should combine errors from multiple field validators', () => {

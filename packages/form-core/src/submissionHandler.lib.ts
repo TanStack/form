@@ -2,7 +2,10 @@ import { batch, createAtom } from '@tanstack/store'
 import { SubmissionAttempt } from './submissionAttempt.lib'
 import { getBy } from './utils.lib'
 import { createErrorMap } from './validation/results/createErrorMap.lib'
-import { parseIssuesFactory } from './validation/results/parseIssues.lib'
+import {
+  createSchemaErrorMap,
+  createSchemaParsingHelpers,
+} from './validation/results/standardSchema.lib'
 import {
   getValidationErrors,
   isErrorResult,
@@ -23,6 +26,7 @@ import type {
   InternalFormValidatorInstance,
 } from './FormApi/FormApi.lib'
 import type {
+  CreatedSubmitErrorMap,
   FormSubmitContext,
   SubmitInvalidContext,
 } from './FormApi/formSubmit.public'
@@ -349,8 +353,9 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
         validatorOutputs: validation.validatorOutputs,
         createValidationError,
         createErrorMap: withSubmitError(createErrorMap),
-        parseIssues: withSubmitError(
-          parseIssuesFactory(submission.value, 'field'),
+        ...createSchemaParsingHelpers<TValue, CreatedSubmitErrorMap<TValue>>(
+          submission.value,
+          withSubmitError(createSchemaErrorMap),
         ),
       })
 

@@ -1,6 +1,7 @@
 import { normalizeToArray } from '../../utils.lib'
 import { isSuccessfulValidationResult } from './validationOutput.lib'
 import type {
+  FieldErrorTarget,
   FieldValidateResult,
   FormGroupValidateResult,
   FormValidationResult,
@@ -84,6 +85,28 @@ export function formatValidationResult<TFormData>(
   }
 
   return normalizeValidationError(value)
+}
+
+/** Applies a validator's routing AFTER its error map has been inspected and edited. */
+export function routeValidatorErrors<TFormData>(
+  value: FormValidationResult<TFormData>,
+  fieldErrorTarget: FieldErrorTarget = 'field',
+): FormValidationResult<TFormData> {
+  if (fieldErrorTarget === 'field' || !isValidationErrorMap(value)) {
+    return value
+  }
+
+  const form = normalizeValidationError(value.form)
+  for (const fieldError of Object.values<ValidationFailure | undefined>(
+    value.fields,
+  )) {
+    form.push(...normalizeValidationError(fieldError))
+  }
+
+  return {
+    form,
+    fields: fieldErrorTarget === 'self' ? {} : value.fields,
+  }
 }
 
 export function getValidationErrors<TFormData>(

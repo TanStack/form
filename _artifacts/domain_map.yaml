@@ -79,11 +79,13 @@ skills:
       - schema providers
       - issue paths
       - validatorOutputs
-      - parseIssues
+      - parseWithSchema and parseWithSchemaAsync
+      - custom parsing input and mutable returned errors
       - createOutput
     tasks:
       - Validate form and field values with Standard Schema and submit parsed output without changing the editable input.
       - Keep complete form validation when wizard fields unmount.
+      - Inspect typed schema results in validators or submission callbacks, then return errors or explicit validator output.
     reference_candidates:
       - topic: Schema provider integration
         reason: Effect requires a wrapper, while the other demonstrated providers accept direct schema runners.
@@ -98,6 +100,18 @@ skills:
         mechanism: Ordinary returned objects can be interpreted as errors and lose output semantics.
         correct_pattern: Use run with the schema directly or return createOutput from custom parsing.
         source: packages/form-core/src/pipeline/validation/standardSchema.lib.ts
+        priority: HIGH
+        status: active
+      - mistake: Inspect schema errors without returning them or assume parsing updates form values
+        mechanism: Parsing helpers return local results; only returned errors affect validity, and transformed values do not replace editable input.
+        correct_pattern: Return result.errors on failure and use result.value locally or return createOutput from a form or group validator. Narrow callback output entries that include undefined.
+        source: packages/react-form/tests/public/schema-parsing/schema-parsing.spec.tsx
+        priority: HIGH
+        status: active
+      - mistake: Use the synchronous parsing helper with an asynchronous schema
+        mechanism: parseWithSchema throws for promise-like results, while parseWithSchemaAsync always returns a promise.
+        correct_pattern: Await parseWithSchemaAsync when a schema may return asynchronous results.
+        source: packages/form-core/src/validation/results/standardSchema.lib.ts
         priority: HIGH
         status: active
   - name: validation
@@ -116,12 +130,14 @@ skills:
       - bailIfInvalid
       - watchFields
       - createErrorMap
+      - fieldErrorTarget and inferred error destinations
       - errorVisibility
       - event narrowing and submission metadata
     tasks:
       - Configure interaction and submission validation without changing validator array lengths or confusing error visibility with validity.
       - Reuse scheduling policies and place expensive async checks after inexpensive validation.
       - Target field errors from form validators and watch dependencies for field rules.
+      - Route returned field errors to fields, the validating form or group, or both after editing an error map.
       - Use captured submission metadata in validators and distinguish submit events from interaction events.
     failure_modes:
       - mistake: Reuse v1 event-keyed validator configuration
@@ -141,6 +157,12 @@ skills:
         mechanism: Error visibility controls exposed errors without changing validity.
         correct_pattern: Configure errorVisibility separately and check invalid submission.
         source: packages/react-form/tests/public/error-visibility/SubmissionVisibility.tsx
+        priority: HIGH
+        status: active
+      - mistake: Assume fieldErrorTarget applies only to schemas or changes errors inside the callback
+        mechanism: Form and group validators route schema issues and error-map field entries after the runner returns; ordinary issue paths remain metadata and onSubmit routing is separate.
+        correct_pattern: Inspect or edit a map before returning it, select field, self, or field-and-self on the validator, and let error inference follow those destinations.
+        source: packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx
         priority: HIGH
         status: active
       - mistake: Read submission metadata as if every event carried an attempt
