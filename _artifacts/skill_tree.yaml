@@ -21,20 +21,24 @@ skills:
       path: skills/form-options/SKILL.md,
       description:
         'Use when choosing or sharing typed TanStack Form options, defining
-        initial values or submission metadata, or deciding between
-        formOptions, strictSchema, and looseSchema in any framework adapter.',
+        initial values or submission metadata, understanding recursive field
+        value inference, or deciding between formOptions, strictSchema, and
+        looseSchema in any framework adapter.',
       sources:
         [
           TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts,
           TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts,
           TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts,
+          TanStack/form:packages/form-core/src/deep-keys.public.ts,
           TanStack/form:packages/form-core/src/submissionAttempt.lib.ts,
           TanStack/form:packages/form-core/src/submissionHandler.lib.ts,
           TanStack/form:packages/form-core/src/validation/state.public.ts,
           TanStack/form:packages/form-core/tests/FormApi/formOptions.public.test-d.ts,
+          TanStack/form:packages/form-core/tests/deep-keys.test-d.ts,
           TanStack/form:packages/form-core/tests/validation.test-d.ts,
           TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts,
           TanStack/form:packages/react-form/src/types.public.ts,
+          TanStack/form:packages/react-form/tests/public/field-state/FieldValues.test-d.tsx,
           TanStack/form:packages/angular-form/src/inject-form.ts,
           TanStack/form:packages/angular-form/src/types.public.ts,
           TanStack/form:packages/lit-form/src/tanstack-form-controller.ts,

@@ -38,10 +38,12 @@ skills:
       - defaultValues
       - option reuse
       - onSubmitMeta defaults and per-attempt overrides
+      - recursive field paths and reachable value unions
     tasks:
       - Choose an options helper and preserve inferred values and callbacks when reusing options across forms.
       - Type complete or incomplete defaults from a schema's input type.
       - Type submission actions and select metadata for each attempt without changing editable values or later defaults.
+      - Type recursive defaults and handle broader field paths and values below a repeated type.
     failure_modes:
       - mistake: Supply explicit library-managed generic arguments
         mechanism: Form creation and options helpers infer connected value, validator, and callback types through multiple generic parameters.
@@ -65,6 +67,12 @@ skills:
         mechanism: The onSubmitMeta option determines the metadata type; omitting it infers undefined, and a literal default can remain narrow.
         correct_pattern: Declare the intended metadata type on the default and pass a compatible override to handleSubmit for each action.
         source: packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
+        priority: HIGH
+        status: active
+      - mistake: Expect exact field paths and values throughout recursive data
+        mechanism: Once a type repeats along a path, deeper paths accept arbitrary suffixes and infer reachable values plus undefined.
+        correct_pattern: Narrow recursive field values before using a specific control, or choose a finite editable shape when every path must be checked precisely.
+        source: packages/form-core/tests/deep-keys.test-d.ts
         priority: HIGH
         status: active
   - name: schema-validation

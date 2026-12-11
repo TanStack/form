@@ -3,20 +3,22 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "a5e988fb27ad2e9eb844498a36eb888ffbb6dc7911bf7e665add91cbce11884e",
+      "fingerprint": "31f9fd17afd443d8f75d2245fa90a583902d347393323381a278be08c2c3f67c",
       "snapshot": {
         "examples/react/basic-splitting-form/src/sharedForm.ts": "38b1c538d02c1f2238e3c85f82d56b6528d2034ccbf07cc8df596cacb17a71c9",
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
-        "packages/form-core/skills/form-options/SKILL.md": "33ff3e544e5be350303db4927a6ebdcf465a4cc35d77fb3211c7b525a71b1560",
+        "packages/form-core/skills/form-options/SKILL.md": "d4a4f59577ef29026b6708a09e1c2a75bda3b6f1d93d50ab6868dc8198956491",
         "packages/form-core/src/FormApi/FormApi.public.ts": "8d629a60443cbfb29d88dfb293153f077b07fc2002b011d9cc6ed5f5f21c34c4",
         "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
         "packages/form-core/src/FormApi/formSubmit.public.ts": "98e222aac816281988bbddd72bdc503b662fcd887b59485708f40bddbb96d656",
+        "packages/form-core/src/deep-keys.public.ts": "aed1b91080dc48ba0b4969b33341dc39c0874ad1a63fcacdf492bfc45cccea4b",
         "packages/form-core/src/submissionAttempt.lib.ts": "e7011760dc71946af069b6eeed773cca85f2ff42d640b4d759e756086713dc4e",
         "packages/form-core/src/submissionHandler.lib.ts": "b12fdb3228c4a3731f7f6cc6b531de5b772d39330f22777823c6607fd99316c1",
         "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "8da58b8cd442d01de045a8f4e4112e03ec6a0a4a9615a099a92d925cd1a8c21b",
+        "packages/form-core/tests/deep-keys.test-d.ts": "4d9a0763881f5678c6e83229d479c2b42dcf6858f7b5f45b56313e86f0585f45",
         "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
         "packages/lit-form/src/tanstack-form-controller.ts": "b5f497d0fc8cfcc709039b8352f41493fced5177f8f70ed35d86c5ec01d1b9a7",
         "packages/lit-form/src/types.public.ts": "0bc5244de0f35feee3edcf940177258c2bfb5b7b2d8b59fb26c9e5b4f7150752",
@@ -26,6 +28,7 @@
         "packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "31da5801a2f93d565855bc152bc107364a78476ed1fb1772e2a60e2702d39e69",
         "packages/react-form/src/ReactForm/useForm.public.ts": "5d847bd5b1cb9471e1eec2747db9cfad7cda9759a49b4cea38a87cd8ca39a530",
         "packages/react-form/src/types.public.ts": "8ccdda08269ac64a3f9856ab6a0ca969a1bdc1822d3d1028bf8a96cf572cf938",
+        "packages/react-form/tests/public/field-state/FieldValues.test-d.tsx": "cc70d3edcbd59168518c7d2c29d3a5ec1c513a3168537dff5fc5019f938041d5",
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "38810b1c2f345ab0ab09c3436d214e917426e6d1d28f841dafe23a79fa0953e2",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataForm.tsx": "e3db5c84d97aaa18b39d1903f0dd5c6c2c596569f5226237f91ba87045571f17",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataOrder.test-d.tsx": "527c1c31b6846cb136dd0c9bcf8f68695a2ac1e206eabbc3ffb70831a14e2749",
@@ -40,13 +43,15 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
-      "outcome": "no-change",
-      "reason": "Options helpers still infer editable values and metadata, return options unchanged, and require separate runtime validators. Its output examples use direct schema runners, whose parsed output remains positional. Removed parsing helpers and routed errors belong to the updated schema-validation and validation guidance; the form-options text makes no obsolete helper or routing claim.",
+      "head": "43b37f7601f0d6f4a0c369df04994483ca091b81",
+      "outcome": "updated",
+      "reason": "Updated form-options to explain recursive defaults: field paths and values remain precise before and at a repeated type, while deeper object and array paths accept arbitrary suffixes and infer values reachable within the recursive type plus undefined. Added the TreeNode value example, narrowing and finite-shape guidance, an activation description, and mappings for the changed deep-key source and both type-test files. The direct property lookup optimization preserves the existing finite field, optional, union, array, record, and form-group guidance.",
       "evidence": [
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Compared formSubmit.public.ts, submissionHandler.lib.ts, validation/state.public.ts, and the changed options/output type cases with the complete form-options skill."
+        "Reviewed git diff 0f968bba7cda63d21687ca0f5ad7ae5953044148 HEAD, the complete deep-keys.public.ts implementation, its recursive and finite type tests, the public field-method and React component types, and the new public/field-state/FieldValues.test-d.tsx. Searched all published skills for recursive, field-path, and value-inference claims.",
+        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types passed, including the branch's recursive utility tests and public read/write, field, and form-group inference checks.",
+        "pnpm exec tsc -p /tmp/tanstack-intent-recursive-review/tsconfig.json passed after fixing the disposable fixture's React type import. Public formOptions callback APIs and React useForm/Field verify the exact TreeNode explanation, accepted misspelled recursive suffixes, checked root paths, recursive arrays and unions, and exclusion of unrelated boolean fields.",
+        "pnpm --dir packages/form-core build passed with publint. TypeScript transpilation of the changed source with comments removed emitted identical JavaScript to the base. No runtime/browser suites, other adapter suites, performance benchmarks, or fresh consumer discovery were run.",
+        "pnpm exec intent validate packages/form-core/skills passed all four core skills. Prettier and git diff --check passed for the changed guidance and planning files."
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
@@ -161,11 +166,11 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "659933f4e8f5d5fa1c72f08e20327b98d281835a3622c90d34caa9784f56779e",
+      "fingerprint": "a487939ad2647bb4d5977e2cda7fa631a955fba25ee5d378c72cb1a1fa090105",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "9aef5567efca29659a5a9b6def076319356b8c8fedebbdf004e8d069b0c25aba",
-        "_artifacts/skill_spec.md": "770dd671436fd3316866b216e1615701b5129bb83961592ece58663ece821970",
-        "_artifacts/skill_tree.yaml": "e6ee5d912256ea00faf0e6c0913a019babf876665d7467991931609aa7595846",
+        "_artifacts/domain_map.yaml": "af588680ff3d950876c31bdee6598bb2e1d6fcae5a585482bd55b57e8a6313a6",
+        "_artifacts/skill_spec.md": "bf6b9b0a662214cb07efae3e2e6cfae5e5a3ca4570988d2d12b8013f3da877d1",
+        "_artifacts/skill_tree.yaml": "cca6a60fed6dbb39ac3dfa9372ba7eb0c4cb6c1edc4988bf399ccfef5c06c010",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
@@ -203,7 +208,7 @@
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
-        "packages/form-core/skills/form-options/SKILL.md": "33ff3e544e5be350303db4927a6ebdcf465a4cc35d77fb3211c7b525a71b1560",
+        "packages/form-core/skills/form-options/SKILL.md": "d4a4f59577ef29026b6708a09e1c2a75bda3b6f1d93d50ab6868dc8198956491",
         "packages/form-core/skills/listeners/SKILL.md": "53c73f72b4fd58df1c6840fb8ff0ece16f163eaf260cec725d02ebff15c6cd95",
         "packages/form-core/skills/schema-validation/SKILL.md": "0994f2febc4e558bc405e77636a84d8fbead360cab6970254fcea10a30724783",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
@@ -222,6 +227,7 @@
         "packages/form-core/src/FormApi/formSubmit.public.ts": "98e222aac816281988bbddd72bdc503b662fcd887b59485708f40bddbb96d656",
         "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "9492550d40da7700374c8209e9ad1c94769972944865daeeb6fb3f3225315009",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "3e74fcdc1351fa1d7c28a9db46a5bf6ceeff882b1ec088488ae57b65c712071d",
+        "packages/form-core/src/deep-keys.public.ts": "aed1b91080dc48ba0b4969b33341dc39c0874ad1a63fcacdf492bfc45cccea4b",
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
         "packages/form-core/src/defaultOptions.public.ts": "ad7a82e0411d736655ed94375063ab0327c066be6e74b66fac91987ff3d48eec",
         "packages/form-core/src/pipeline/eventContext.lib.ts": "c9f3f88d5af94dd43059661aa3cb6af2f9fa9e78bb852fb804d91969787c53dd",
@@ -252,6 +258,7 @@
         "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/form-core/tests/FormApi/array-methods.lib.spec.ts": "0fd303e069876e7477f8f57a76b93f7aeb3d87c320ce1143dba88dee159bc2a5",
         "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "8da58b8cd442d01de045a8f4e4112e03ec6a0a4a9615a099a92d925cd1a8c21b",
+        "packages/form-core/tests/deep-keys.test-d.ts": "4d9a0763881f5678c6e83229d479c2b42dcf6858f7b5f45b56313e86f0585f45",
         "packages/form-core/tests/schema-parsing.test-d.ts": "138c26f0481b8fb266fc45f765eabbbc2d3caece56521db8581f1949c14a9a80",
         "packages/form-core/tests/validation-output.test-d.ts": "55677ed1c93f05cc0a72f8a6d025ca1ad350e12045a7824069bbf2d3397782e1",
         "packages/form-core/tests/validation-output.test.ts": "2bb2d9a177a4fac12d57133d73cc122c3a57d480ccd827ad4ff54607c6e8f809",
@@ -314,6 +321,7 @@
         "packages/react-form/tests/public/field-groups/MemoizedFieldGroup.tsx": "c92a51ac28a42f337a0dce51867eb3d07773cca0ff79a39994278c087fa848dc",
         "packages/react-form/tests/public/field-groups/field-groups.spec.tsx": "332aa8911d3e912bc5f888d1c53ac7251f2b4f9ee367eb44465de36a865bd413",
         "packages/react-form/tests/public/field-state/FieldOwners.test-d.tsx": "b2161cd12789ed66afc4f2b66dd7d9848b68a73ec8c484610e97651c2f61e08b",
+        "packages/react-form/tests/public/field-state/FieldValues.test-d.tsx": "cc70d3edcbd59168518c7d2c29d3a5ec1c513a3168537dff5fc5019f938041d5",
         "packages/react-form/tests/public/form-components/DiscriminatedFormProps.test-d.tsx": "b3f90eba3e1f4a293d753bd8bac2e131ef901732862ee58a0267652ce45a4a22",
         "packages/react-form/tests/public/form-components/FormComponentProps.test-d.tsx": "a3fcac5df5a8a9fa5bd48e7438784676c1d29ca400f0f2709f00a0842b2ecb6a",
         "packages/react-form/tests/public/form-components/FormComponentStatus.tsx": "f7b426c503847000c9a1e7a7386f4a34c72d311ae53b55f041589548b21108fd",
@@ -394,17 +402,14 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "head": "43b37f7601f0d6f4a0c369df04994483ca091b81",
       "outcome": "updated",
-      "reason": "Reconciled all three planning records: replaced obsolete parseIssues coverage, added parsing and error-routing tasks and failure modes, updated the current spec decisions and representative checks, and synchronized new evidence mappings into the skill tree. These changes fit the existing core schema/validation and React group tasks; package ownership, prerequisites, exclusions, prior history, and remaining adapter gaps are preserved.",
+      "reason": "Reconciled recursive field typing coverage in the existing form-options task: domain_map.yaml now records its task and failure mode, skill_spec.md records the coverage, decision, and relevant checks, and maintainer sync aligned skill_tree.yaml with the revised activation text and source mappings. This remains shared core inference guidance; package ownership, skill inventory, prerequisites, and unrelated planning decisions remain accurate.",
       "evidence": [
-        "Local branch configuration points to origin/types-refactor-perf, and the creation reflog records the fork at 358641bcdafc8556a372cdb52adb6029d4ad19e1. Selected the available local types-refactor-perf base 671975b602e6bf703a37ff99f2669e94c35e595b; its only post-fork commit adds a changeset. alpha and stored origin/alpha contain the earlier stack or its squash and were considered separately. No refs were fetched.",
-        "Reviewed the fork-to-HEAD diff, the initially clean index and working tree, all pending skills, relevant source/tests, and the domain map, spec, and tree together. Searched all published skills for removed helpers and changed routing/output claims.",
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Installed Intent validation passed all four core and eight React skills. Maintainer sync updated only the skill tree; formatting restored the repository YAML style. Initial status reported no authoring or source-evidence problems.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "Reviewed _artifacts/domain_map.yaml, _artifacts/skill_spec.md, and _artifacts/skill_tree.yaml together against the two-commit branch diff and the existing form-options, React composition, and array guidance.",
+        "The three initially unmapped files are now mapped to form-options: packages/form-core/src/deep-keys.public.ts, packages/form-core/tests/deep-keys.test-d.ts, and packages/react-form/tests/public/field-state/FieldValues.test-d.tsx. The fresh report contains only the updated skill and planning items, with no problems.",
+        "pnpm exec intent maintainer sync --artifacts _artifacts synchronized skill_tree.yaml; the subsequent status reported no stale files or authoring problems. Inspected the sync diff and retained existing exclusions and package metadata.",
+        "Core and React package type checks, the public API recursive-value fixture, the core build with publint, validation of all four core skills, Prettier, and git diff --check passed. Runtime/browser tests, other adapters, performance measurements, and fresh consumer evaluation remain unrun."
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {

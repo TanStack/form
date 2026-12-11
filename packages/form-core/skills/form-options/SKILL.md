@@ -1,8 +1,9 @@
 ---
 name: form-options
 description: Use when choosing or sharing typed TanStack Form options, defining
-  initial values or submission metadata, or deciding between formOptions,
-  strictSchema, and looseSchema in any framework adapter.
+  initial values or submission metadata, understanding recursive field value
+  inference, or deciding between formOptions, strictSchema, and looseSchema in
+  any framework adapter.
 metadata:
   purpose: Choose reusable form options that preserve value and callback inference across framework adapters.
   type: core
@@ -12,13 +13,16 @@ sources:
   - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
   - TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
+  - TanStack/form:packages/form-core/src/deep-keys.public.ts
   - TanStack/form:packages/form-core/src/submissionAttempt.lib.ts
   - TanStack/form:packages/form-core/src/submissionHandler.lib.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/form-core/tests/FormApi/formOptions.public.test-d.ts
+  - TanStack/form:packages/form-core/tests/deep-keys.test-d.ts
   - TanStack/form:packages/form-core/tests/validation.test-d.ts
   - TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts
   - TanStack/form:packages/react-form/src/types.public.ts
+  - TanStack/form:packages/react-form/tests/public/field-state/FieldValues.test-d.tsx
   - TanStack/form:packages/angular-form/src/inject-form.ts
   - TanStack/form:packages/angular-form/src/types.public.ts
   - TanStack/form:packages/lit-form/src/tanstack-form-controller.ts
@@ -178,8 +182,16 @@ export const profileOptions = formOptions({
 
 Application data types and supported utility types can still take explicit type arguments. For example, an adapter utility such as `ReactForm<typeof options>` describes an inferred form. It does not replace inference at the form creation call.
 
+## Type recursive values
+
+Recursive application types can be used in typed defaults. Field paths and values stay precise until a type repeats along a path. Below that point, recursive object paths accept arbitrary dot suffixes; recursive array paths accept an array index followed by an arbitrary suffix. A misspelled deeper field can therefore pass type checking.
+
+For a value typed as `type TreeNode = { value: string; children: TreeNode[] }`, a root `value` field is `string`, and `children[0]` is `TreeNode`. A deeper path such as `children[0].value` has type `TreeNode | TreeNode[] | string | undefined`. These deeper paths use the union of reachable values within the recursive type, including `undefined`; unrelated form fields do not widen that union.
+
+Narrow the returned value before reading properties or passing it to a control that expects a specific type. Use a finite editable shape when controls require precise field paths and value types at every level. Keep the form and field APIs inferred from typed defaults; casting their values or supplying library-managed generics does not restore path checking below a repeated type.
+
 ## Check the result
 
-Check types where the options are consumed by the adapter. A union field must accept every intended member. Empty arrays must accept the intended items. Loose defaults must retain their empty states in callbacks. Confirm that schema validation is registered separately when required.
+Check types where the options are consumed by the adapter. A union field must accept every intended member. Empty arrays must accept the intended items. Loose defaults must retain their empty states in callbacks. For recursive values, check precise fields before the repeated type and narrow the broader values below it. Confirm that schema validation is registered separately when required.
 
 The helper behavior and these boundaries are established in the [public options source](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts) and [options type cases](https://github.com/TanStack/form/blob/main/packages/form-core/tests/FormApi/formOptions.public.test-d.ts). These instructions target v2.0.0-alpha.3; use the installed version's API when working with another release.
