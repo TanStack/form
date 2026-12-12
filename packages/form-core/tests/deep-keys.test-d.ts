@@ -1,5 +1,6 @@
 import { describe, expectTypeOf, it } from 'vitest'
 import type {
+  ArrayFieldName,
   DeepKeys,
   DeepKeysWhereValueIncludes,
   DeepValue,
@@ -10,6 +11,31 @@ interface User {
   name: string
   id: string
   age: number
+}
+
+type RecursiveObject = {
+  a: {
+    c: { a: string } | RecursiveObject
+    d: 'hello'
+  }
+  b: number
+}
+
+type RecursiveNode = {
+  value: string
+  children: Array<RecursiveNode>
+}
+
+type RecursiveArray = Array<number | RecursiveArray>
+
+type RecursiveUnion =
+  | string
+  | { kind: 'leaf'; value: string }
+  | { kind: 'branch'; child: RecursiveUnion }
+
+type RecursiveUnionNode = {
+  value: string
+  next: RecursiveUnionNode | Array<RecursiveUnionNode>
 }
 
 // TODO we should give people a way to narrow things for themselves.
@@ -24,6 +50,76 @@ interface User {
  * Properly recognizes that `0` is not an object and should not have subkeys
  */
 describe('DeepKeys', () => {
+  it('should allow arbitrary extensions after a recursive object', () => {
+    type ExpectedKeys = 'a' | 'b' | 'a.c' | 'a.d' | `a.c.${string}`
+
+    expectTypeOf<DeepKeys<RecursiveObject>>().toEqualTypeOf<ExpectedKeys>()
+  })
+
+  it('should keep recursive extensions within their field', () => {
+    type TestShape = {
+      data: RecursiveObject
+      unrelated: boolean
+    }
+    type ExpectedKeys =
+      | 'data'
+      | 'data.a'
+      | 'data.b'
+      | 'data.a.c'
+      | 'data.a.d'
+      | `data.a.c.${string}`
+      | 'unrelated'
+
+    expectTypeOf<DeepKeys<TestShape>>().toEqualTypeOf<ExpectedKeys>()
+  })
+
+  it('should allow recursive object extensions through array elements', () => {
+    type ExpectedKeys =
+      | 'value'
+      | 'children'
+      | `children[${number}]`
+      | `children[${number}].${string}`
+
+    expectTypeOf<DeepKeys<RecursiveNode>>().toEqualTypeOf<ExpectedKeys>()
+  })
+
+  it('should allow bracket extensions after a recursive array', () => {
+    type ExpectedKeys = `[${number}]` | `[${number}][${number}]${string}`
+
+    expectTypeOf<DeepKeys<RecursiveArray>>().toEqualTypeOf<ExpectedKeys>()
+  })
+
+  it('should preserve finite objects assignable to their parents', () => {
+    type TestShape = {
+      value: string
+      child?: { value: string }
+    }
+    type ExpectedKeys = 'value' | 'child' | 'child.value'
+
+    expectTypeOf<DeepKeys<TestShape>>().toEqualTypeOf<ExpectedKeys>()
+  })
+
+  it('should preserve finite unions containing a field value type', () => {
+    type Leaf = { value: string }
+    type TestShape = Leaf | { child: Leaf }
+    type ExpectedKeys = 'value' | 'child' | 'child.value'
+
+    expectTypeOf<DeepKeys<TestShape>>().toEqualTypeOf<ExpectedKeys>()
+  })
+
+  it('should allow arbitrary extensions after a recursive union', () => {
+    type ExpectedKeys = 'kind' | 'value' | 'child' | `child.${string}`
+
+    expectTypeOf<DeepKeys<RecursiveUnion>>().toEqualTypeOf<ExpectedKeys>()
+  })
+
+  it('should allow object and array extensions after a recursive union', () => {
+    type ExpectedKeys =
+      'value' | 'next' | `next.${string}` | `next[${number}]${string}`
+
+    expectTypeOf<DeepKeys<RecursiveUnionNode>>().toEqualTypeOf<ExpectedKeys>()
+  })
+
   it('Should support tuples with various internal types', () => {
     type TestShape = { topUsers: [User, 0, User] }
     // It should not use template `number` since it's a tuple
@@ -446,6 +542,147 @@ describe('DeepKeys', () => {
 })
 
 describe('DeepValue', () => {
+  it('should preserve precise values before and at a recursive object', () => {
+    type Expect<TKey extends string> = DeepValue<RecursiveObject, TKey>
+
+    expectTypeOf<Expect<'a'>>().toEqualTypeOf<RecursiveObject['a']>()
+    expectTypeOf<Expect<'b'>>().toEqualTypeOf<number>()
+    expectTypeOf<Expect<'a.c'>>().toEqualTypeOf<
+      { a: string } | RecursiveObject
+    >()
+    expectTypeOf<Expect<'a.d'>>().toEqualTypeOf<'hello'>()
+    expectTypeOf<Expect<'a.missing'>>().toEqualTypeOf<never>()
+  })
+
+  it('should use all reachable values for recursive object extensions', () => {
+    type ExpectedValue =
+      | RecursiveObject
+      | RecursiveObject['a']
+      | { a: string }
+      | string
+      | number
+      | undefined
+    type Expect<TKey extends string> = DeepValue<RecursiveObject, TKey>
+
+    expectTypeOf<Expect<`a.c.${string}`>>().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<Expect<'a.c.a'>>().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<Expect<'a.c.b'>>().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<Expect<'a.c.a.c.a'>>().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<Expect<'a.c.missing'>>().toEqualTypeOf<ExpectedValue>()
+  })
+
+  it('should exclude unrelated form fields from recursive values', () => {
+    type TestShape = {
+      data: RecursiveObject
+      unrelated: boolean
+    }
+    type ExpectedValue =
+      | RecursiveObject
+      | RecursiveObject['a']
+      | { a: string }
+      | string
+      | number
+      | undefined
+    type Expect<TKey extends string> = DeepValue<TestShape, TKey>
+
+    expectTypeOf<Expect<'data'>>().toEqualTypeOf<RecursiveObject>()
+    expectTypeOf<Expect<'data.a.c'>>().toEqualTypeOf<
+      { a: string } | RecursiveObject
+    >()
+    expectTypeOf<Expect<'data.a.c.anything'>>().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<Expect<'unrelated'>>().toEqualTypeOf<boolean>()
+  })
+
+  it('should include arrays among reachable recursive object values', () => {
+    type ExpectedValue =
+      RecursiveNode | Array<RecursiveNode> | string | undefined
+    type Expect<TKey extends string> = DeepValue<RecursiveNode, TKey>
+
+    expectTypeOf<Expect<'children'>>().toEqualTypeOf<Array<RecursiveNode>>()
+    expectTypeOf<Expect<`children[${number}]`>>().toEqualTypeOf<RecursiveNode>()
+    expectTypeOf<
+      Expect<`children[${number}].${string}`>
+    >().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<Expect<'children[0].value'>>().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<
+      Expect<'children[0].children[1].value'>
+    >().toEqualTypeOf<ExpectedValue>()
+  })
+
+  it('should use reachable values for recursive array extensions', () => {
+    type ExpectedValue = RecursiveArray | number | undefined
+    type Expect<TKey extends string> = DeepValue<RecursiveArray, TKey>
+
+    expectTypeOf<Expect<`[${number}]`>>().toEqualTypeOf<
+      RecursiveArray | number
+    >()
+    expectTypeOf<
+      Expect<`[${number}][${number}]`>
+    >().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<
+      Expect<`[${number}][${number}]${string}`>
+    >().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<Expect<'[0][1]'>>().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<Expect<'[0][1][2][3]'>>().toEqualTypeOf<ExpectedValue>()
+  })
+
+  it('should reject missing keys in finite objects assignable to their parents', () => {
+    type TestShape = {
+      value: string
+      child?: { value: string }
+    }
+    type Expect<TKey extends string> = DeepValue<TestShape, TKey>
+
+    expectTypeOf<Expect<'child.value'>>().toEqualTypeOf<string | undefined>()
+    expectTypeOf<Expect<'child.missing'>>().toEqualTypeOf<never>()
+  })
+
+  it('should collect recursive values from distinct assignable objects', () => {
+    type TestShape = {
+      data: {
+        value: number
+        next?: { value: number; extra: boolean }
+      }
+      self?: TestShape
+    }
+    type ExpectedValue =
+      | TestShape
+      | TestShape['data']
+      | TestShape['data']['next']
+      | number
+      | boolean
+      | undefined
+
+    expectTypeOf<
+      DeepValue<TestShape, `self.${string}`>
+    >().toEqualTypeOf<ExpectedValue>()
+  })
+
+  it('should preserve precise values before and at a recursive union', () => {
+    type Expect<TKey extends string> = DeepValue<RecursiveUnion, TKey>
+
+    expectTypeOf<Expect<'kind'>>().toEqualTypeOf<
+      'leaf' | 'branch' | undefined
+    >()
+    expectTypeOf<Expect<'value'>>().toEqualTypeOf<string | undefined>()
+    expectTypeOf<Expect<'child'>>().toEqualTypeOf<RecursiveUnion | undefined>()
+    expectTypeOf<Expect<`child.${string}`>>().toEqualTypeOf<
+      RecursiveUnion | string | undefined
+    >()
+  })
+
+  it('should use reachable values for object and array extensions after a recursive union', () => {
+    type ExpectedValue =
+      RecursiveUnionNode | Array<RecursiveUnionNode> | string | undefined
+    type Expect<TKey extends string> = DeepValue<RecursiveUnionNode, TKey>
+
+    expectTypeOf<Expect<'next'>>().toEqualTypeOf<
+      RecursiveUnionNode | Array<RecursiveUnionNode>
+    >()
+    expectTypeOf<Expect<'next.value'>>().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<Expect<'next[0].value'>>().toEqualTypeOf<ExpectedValue>()
+  })
+
   it('Should support tuples with various internal types', () => {
     type TestShape = { topUsers: [User, 0, User] }
 
@@ -1090,6 +1327,52 @@ describe('DeepValue', () => {
 })
 
 describe('DeepKeysWhereValueIncludes', () => {
+  it('should allow unknown fields as possible array locations', () => {
+    type TestShape = {
+      data: unknown
+      label: string
+    }
+
+    expectTypeOf<ArrayFieldName<TestShape>>().toEqualTypeOf<
+      'data' | `data.${string}`
+    >()
+    expectTypeOf<ArrayFieldName<unknown>>().toEqualTypeOf<string>()
+  })
+
+  it('should allow any fields as possible array locations', () => {
+    type TestShape = {
+      data: any
+      label: string
+    }
+
+    expectTypeOf<ArrayFieldName<TestShape>>().toEqualTypeOf<
+      'data' | `data.${string}`
+    >()
+    expectTypeOf<ArrayFieldName<any>>().toEqualTypeOf<string>()
+  })
+
+  it('should keep recursive array paths when reachable values include unknown', () => {
+    type TestShape = {
+      value: unknown
+      children: Array<TestShape>
+    }
+
+    expectTypeOf<
+      DeepValue<TestShape, 'children[0].children'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<'children[0].children'>().toExtend<ArrayFieldName<TestShape>>()
+  })
+
+  it('should keep recursive array paths when reachable values include any', () => {
+    type TestShape = {
+      value: any
+      children: Array<TestShape>
+    }
+
+    expectTypeOf<DeepValue<TestShape, 'children[0].children'>>().toBeAny()
+    expectTypeOf<'children[0].children'>().toExtend<ArrayFieldName<TestShape>>()
+  })
+
   it('should allow unions to pass', () => {
     type Example = {
       foo: Array<{ bar: string }> | null | undefined
@@ -1131,6 +1414,14 @@ describe('DeepKeysWhereValueIncludes', () => {
 })
 
 describe('TryGetArrayElementType', () => {
+  it('should use unknown elements for an unknown array value', () => {
+    expectTypeOf<TryGetArrayElementType<unknown>>().toEqualTypeOf<unknown>()
+  })
+
+  it('should use unknown elements for any array value', () => {
+    expectTypeOf<TryGetArrayElementType<any>>().toEqualTypeOf<unknown>()
+  })
+
   it('should infer elements from mutable and readonly arrays', () => {
     expectTypeOf<
       TryGetArrayElementType<Array<string>>

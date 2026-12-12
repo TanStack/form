@@ -22,28 +22,17 @@ type UndefinedIfNullish<T> = [NullishPart<T>] extends [never]
   ? never
   : undefined
 
-type NonNullish<T> = Exclude<T, null | undefined>
-
-type ValueForKey<T, TKey extends string | number> =
-  NonNullish<T> extends infer TNonNullish
-    ? TNonNullish extends any
-      ? TKey extends keyof TNonNullish
-        ? TNonNullish[TKey]
-        : never
-      : never
+type ValueForKey<T, TKey extends string | number> = T extends any
+  ? TKey extends keyof T
+    ? T[TKey]
     : never
+  : never
 
-type UndefinedForMissingKey<T, TKey extends string | number> =
-  NonNullish<T> extends infer TNonNullish
-    ? TNonNullish extends any
-      ? TKey extends keyof TNonNullish
-        ? never
-        : undefined
-      : never
-    : never
-
-type ValueForKeyOrUndefined<T, TKey extends string | number> =
-  ValueForKey<T, TKey> | UndefinedForMissingKey<T, TKey> | UndefinedIfNullish<T>
+type ValueForKeyOrUndefined<T, TKey extends string | number> = T extends any
+  ? TKey extends keyof T
+    ? T[TKey]
+    : undefined
+  : never
 
 type ArrayAccessor<TParent extends AnyDeepKeyAndValue> =
   `${TParent['key'] extends never ? '' : TParent['key']}[${number}]`
@@ -60,10 +49,12 @@ type DeepKeyAndValueArray<
   TParent extends AnyDeepKeyAndValue,
   T extends ReadonlyArray<any>,
   TAcc,
+  TParents extends AnyDeepKeyAndValue,
 > = DeepKeysAndValuesImpl<
   NonNullable<T[number]>,
   ArrayDeepKeyAndValue<TParent, T>,
-  TAcc | ArrayDeepKeyAndValue<TParent, T>
+  TAcc | ArrayDeepKeyAndValue<TParent, T>,
+  TParents
 >
 
 type TupleAccessor<
@@ -86,12 +77,14 @@ type DeepKeyAndValueTuple<
   TParent extends AnyDeepKeyAndValue,
   T extends ReadonlyArray<any>,
   TAcc,
+  TParents extends AnyDeepKeyAndValue,
   TAllKeys extends AllTupleKeys<T> = AllTupleKeys<T>,
 > = TAllKeys extends any
   ? DeepKeysAndValuesImpl<
       NonNullable<T[TAllKeys]>,
       TupleDeepKeyAndValue<TParent, T, TAllKeys>,
-      TAcc | TupleDeepKeyAndValue<TParent, T, TAllKeys>
+      TAcc | TupleDeepKeyAndValue<TParent, T, TAllKeys>,
+      TParents
     >
   : never
 
@@ -121,6 +114,7 @@ type DeepKeyAndValueObject<
   TParent extends AnyDeepKeyAndValue,
   T,
   TAcc,
+  TParents extends AnyDeepKeyAndValue,
   TAllKeys extends AllObjectKeys<ObjectPart<T>> = AllObjectKeys<ObjectPart<T>>,
 > = [TAllKeys] extends [never]
   ? TAcc | UnknownDeepKeyAndValue<TParent>
@@ -128,7 +122,8 @@ type DeepKeyAndValueObject<
     ? DeepKeysAndValuesImpl<
         NonNullable<ValueForKey<T, TAllKeys>>,
         ObjectDeepKeyAndValue<TParent, T, TAllKeys>,
-        TAcc | ObjectDeepKeyAndValue<TParent, T, TAllKeys>
+        TAcc | ObjectDeepKeyAndValue<TParent, T, TAllKeys>,
+        TParents
       >
     : never
 
@@ -142,6 +137,73 @@ interface UnknownDeepKeyAndValue<
   value: unknown
 }
 
+type IsSameType<T, U> =
+  (<V>() => V extends T ? 1 : 2) extends <V>() => V extends U ? 1 : 2
+    ? true
+    : false
+
+// Compare whole ancestor types; finite fields can be assignable to part of one.
+type IsRepeatedType<T, TParents extends AnyDeepKeyAndValue> = true extends (
+  TParents extends TParents
+    ? IsSameType<Extract<T, TParents['value']>, TParents['value']>
+    : never
+)
+  ? true
+  : false
+
+type ReachableObjectValueMap<
+  T extends object,
+  TParents extends AnyDeepKeyAndValue,
+> = {
+  [K in AllObjectKeys<T>]:
+    T[K] | ReachableValues<T[K], TParents | AnyDeepKeyAndValue<string, T>>
+}
+
+type ReachableObjectValues<
+  T extends object,
+  TParents extends AnyDeepKeyAndValue,
+> = [AllObjectKeys<T>] extends [never]
+  ? unknown
+  : ReachableObjectValueMap<T, TParents>[AllObjectKeys<T>]
+
+type ReachableValues<
+  T,
+  TParents extends AnyDeepKeyAndValue = never,
+> = unknown extends T
+  ? unknown
+  : T extends BuiltInType
+    ? never
+    : IsRepeatedType<T, TParents> extends true
+      ? never
+      : T extends ReadonlyArray<infer TItem>
+        ? | TItem
+          | ReachableValues<TItem, TParents | AnyDeepKeyAndValue<string, T>>
+        : T extends object
+          ? ReachableObjectValues<T, TParents>
+          : never
+
+type RecursiveObjectAccessor<TParent extends AnyDeepKeyAndValue, T> = [
+  ObjectPart<T>,
+] extends [never]
+  ? never
+  : UnknownAccessor<TParent>
+type RecursiveArrayAccessor<TParent extends AnyDeepKeyAndValue, T> = [
+  ArrayPart<T>,
+] extends [never]
+  ? never
+  : `${ArrayAccessor<TParent>}${string}`
+
+type RecursiveAccessor<TParent extends AnyDeepKeyAndValue, T> =
+  RecursiveObjectAccessor<TParent, T> | RecursiveArrayAccessor<TParent, T>
+
+interface RecursiveDeepKeyAndValue<
+  in out TParent extends AnyDeepKeyAndValue,
+  in out T,
+> extends AnyDeepKeyAndValue {
+  key: RecursiveAccessor<TParent, T>
+  value: ReachableValues<T> | undefined
+}
+
 type DeepKeysAndValues<T> =
   DeepKeysAndValuesImpl<T> extends AnyDeepKeyAndValue
     ? DeepKeysAndValuesImpl<T>
@@ -151,6 +213,7 @@ type DeepKeysAndValuesImpl<
   T,
   TParent extends AnyDeepKeyAndValue = never,
   TAcc = never,
+  TParents extends AnyDeepKeyAndValue = never,
 > = [T] extends [never]
   ? TAcc
   : unknown extends T
@@ -161,13 +224,30 @@ type DeepKeysAndValuesImpl<
       ? T
       : [T] extends [BuiltInType]
         ? TAcc
-        : [ArrayPart<T>] extends [never]
-          ? [ObjectPart<T>] extends [never]
-            ? TAcc
-            : DeepKeyAndValueObject<TParent, T, TAcc>
-          : number extends ArrayPart<T>['length']
-            ? DeepKeyAndValueArray<TParent, ArrayPart<T>, TAcc>
-            : DeepKeyAndValueTuple<TParent, ArrayPart<T>, TAcc>
+        : IsRepeatedType<T, TParents> extends true
+          ? TAcc | RecursiveDeepKeyAndValue<TParent, T>
+          : [ArrayPart<T>] extends [never]
+            ? [ObjectPart<T>] extends [never]
+              ? TAcc
+              : DeepKeyAndValueObject<
+                  TParent,
+                  T,
+                  TAcc,
+                  TParents | AnyDeepKeyAndValue<TParent['key'], T>
+                >
+            : number extends ArrayPart<T>['length']
+              ? DeepKeyAndValueArray<
+                  TParent,
+                  ArrayPart<T>,
+                  TAcc,
+                  TParents | AnyDeepKeyAndValue<TParent['key'], T>
+                >
+              : DeepKeyAndValueTuple<
+                  TParent,
+                  ArrayPart<T>,
+                  TAcc,
+                  TParents | AnyDeepKeyAndValue<TParent['key'], T>
+                >
 
 type ValueMatchingAccessor<
   TValue extends AnyDeepKeyAndValue,
@@ -198,9 +278,19 @@ type MostSpecificKeyImpl<
     : TValue['value']
   : never
 
-type DeepValueImpl<TValue, TAccessor extends string> = MostSpecificKey<
+type DeepValueFromEntries<TValue, TAccessor extends string> = MostSpecificKey<
   ValueMatchingAccessor<DeepKeysAndValues<TValue>, TAccessor>
 >
+
+// Direct field names can use property lookup without scanning all field paths.
+type DeepValueImpl<
+  TValue,
+  TAccessor extends string,
+> = TAccessor extends keyof TValue
+  ? TAccessor extends `${string}.${string}` | `${string}[${string}`
+    ? DeepValueFromEntries<TValue, TAccessor>
+    : TValue[TAccessor]
+  : DeepValueFromEntries<TValue, TAccessor>
 
 /**
  * Constructs a union of field paths, including parent fields and subfields.
@@ -249,7 +339,7 @@ export type DeepValue<TValue, TAccessor extends string> = unknown extends TValue
  *
  * The type removes `null` and `undefined` from each field's value type.
  * A path matches if at least one remaining union member is assignable to
- * `TValue`.
+ * `TValue`. Fields typed as `any` or `unknown` also match.
  *
  * @remarks
  * **Important:** The library exports this type to support its type declarations.
@@ -261,9 +351,11 @@ export type DeepValue<TValue, TAccessor extends string> = unknown extends TValue
 export type DeepKeysWhereValueIncludes<TData, TValue> =
   DeepKeysAndValues<TData> extends infer TDeepKeyAndValue
     ? TDeepKeyAndValue extends AnyDeepKeyAndValue
-      ? Extract<NonNullable<TDeepKeyAndValue['value']>, TValue> extends never
-        ? never
-        : TDeepKeyAndValue['key']
+      ? unknown extends TDeepKeyAndValue['value']
+        ? TDeepKeyAndValue['key']
+        : Extract<NonNullable<TDeepKeyAndValue['value']>, TValue> extends never
+          ? never
+          : TDeepKeyAndValue['key']
       : never
     : never
 
@@ -271,7 +363,7 @@ export type DeepKeysWhereValueIncludes<TData, TValue> =
  * Extracts the element types from mutable or readonly arrays and tuples.
  *
  * Non-array union members are ignored. If no union member is an array, the
- * result is `never`.
+ * result is `never`. For `any` or `unknown`, the result is `unknown`.
  *
  * @remarks
  * **Important:** The library exports this type to support its type declarations.
@@ -279,5 +371,8 @@ export type DeepKeysWhereValueIncludes<TData, TValue> =
  *
  * @typeParam TValue - Library-managed. Do not specify explicitly.
  */
-export type TryGetArrayElementType<TValue> =
-  TValue extends ReadonlyArray<infer TElement> ? TElement : never
+export type TryGetArrayElementType<TValue> = unknown extends TValue
+  ? unknown
+  : TValue extends ReadonlyArray<infer TElement>
+    ? TElement
+    : never

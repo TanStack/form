@@ -9,7 +9,8 @@ import type { FieldUpdateOptions } from '../types.public'
  * Field paths whose value type includes a mutable or readonly array.
  *
  * A path is included when at least one member of a union is an array, including
- * when the value can also be `null` or `undefined`.
+ * when the value can also be `null` or `undefined`. Fields typed as `any` or
+ * `unknown` are also included.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */

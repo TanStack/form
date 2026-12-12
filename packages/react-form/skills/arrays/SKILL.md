@@ -16,7 +16,10 @@ sources:
   - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
   - TanStack/form:packages/react-form/tests/public/array-field-subscriptions/*
   - TanStack/form:packages/form-core/src/FormApi/array-methods.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts
+  - TanStack/form:packages/form-core/src/deep-keys.public.ts
   - TanStack/form:packages/form-core/tests/FormApi/array-methods.lib.spec.ts
+  - TanStack/form:packages/form-core/tests/deep-keys.test-d.ts
 ---
 
 Choose whether one control edits the complete array or each item has its own fields. This workflow is self-contained; no other skill is required. Use the application's existing form hook, including `useAppForm` when registered controls are available.
@@ -124,6 +127,8 @@ Use a persistent item identifier as the React key. Field names still use the cur
 These methods also move or remove the registered item field state. Replacing an array through `handleChange` alone does not express those row operations. A successful structural mutation marks the array touched and dirty and causes validation by default.
 
 Initialize array types explicitly when an empty array would infer too narrowly. Type the application defaults, as above; let the form hook infer its generic arguments.
+
+Fields typed as `unknown` or `any` are accepted as possible array locations, including deeper recursive paths whose reachable values include those types. Array mutation methods treat their elements as `unknown`; narrow values in filter callbacks before reading item properties. Type the defaults as an array of the intended items to retain precise element types.
 
 ## Common mistakes
 
