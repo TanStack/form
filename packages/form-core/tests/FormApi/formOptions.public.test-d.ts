@@ -944,6 +944,25 @@ describe('formOptions.looseSchema', () => {
       },
     })
   })
+
+  it('accepts optional schema properties in validators[].run when omitted from defaultValues', () => {
+    const schema = z.object({
+      myProp: z.string().optional(),
+    })
+
+    const options = formOptions.looseSchema(schema, {
+      defaultValues: {},
+      validators: [
+        {
+          triggers: ['change'],
+          run: schema,
+        },
+      ],
+    })
+    expectTypeOf(options.defaultValues).toEqualTypeOf<{
+      myProp?: string | undefined
+    }>()
+  })
 })
 
 describe('formOptions server state', () => {
