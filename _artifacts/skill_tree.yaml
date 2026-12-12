@@ -279,7 +279,10 @@ skills:
           TanStack/form:packages/react-form/src/ReactForm/Components.public.ts,
           TanStack/form:packages/react-form/tests/public/array-field-subscriptions/*,
           TanStack/form:packages/form-core/src/FormApi/array-methods.lib.ts,
+          TanStack/form:packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts,
+          TanStack/form:packages/form-core/src/deep-keys.public.ts,
           TanStack/form:packages/form-core/tests/FormApi/array-methods.lib.spec.ts,
+          TanStack/form:packages/form-core/tests/deep-keys.test-d.ts,
         ],
       requires: [],
       purpose:

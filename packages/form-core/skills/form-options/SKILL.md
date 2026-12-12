@@ -184,9 +184,9 @@ Application data types and supported utility types can still take explicit type 
 
 ## Type recursive values
 
-Recursive application types can be used in typed defaults. Field paths and values stay precise until a type repeats along a path. Below that point, recursive object paths accept arbitrary dot suffixes; recursive array paths accept an array index followed by an arbitrary suffix. A misspelled deeper field can therefore pass type checking.
+Recursive application types can be used in typed defaults. Field paths and values stay precise until a type repeats along a path. Below that point, recursive object paths accept arbitrary dot suffixes; recursive array paths accept an array index followed by an arbitrary suffix. A recursive union containing both objects and arrays accepts both forms. A misspelled deeper field can therefore pass type checking.
 
-For a value typed as `type TreeNode = { value: string; children: TreeNode[] }`, a root `value` field is `string`, and `children[0]` is `TreeNode`. A deeper path such as `children[0].value` has type `TreeNode | TreeNode[] | string | undefined`. These deeper paths use the union of reachable values within the recursive type, including `undefined`; unrelated form fields do not widen that union.
+For a value typed as `type TreeNode = { value: string; children: TreeNode[] }`, a root `value` field is `string`, and `children[0]` is `TreeNode`. A deeper path such as `children[0].value` has type `TreeNode | TreeNode[] | string | undefined`. These deeper paths use the union of reachable values within the recursive type, including `undefined`; unrelated form fields do not widen that union. Reachable `unknown` or `any` values can erase that union's precision.
 
 Narrow the returned value before reading properties or passing it to a control that expects a specific type. Use a finite editable shape when controls require precise field paths and value types at every level. Keep the form and field APIs inferred from typed defaults; casting their values or supplying library-managed generics does not restore path checking below a repeated type.
 

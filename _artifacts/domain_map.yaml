@@ -303,6 +303,7 @@ skills:
       - subscribeToMeta
       - stable React keys
       - array mutation methods
+      - array path and element inference for unknown or any values
     type: framework
     failure_modes:
       - mistake: Replace array values to move rows
@@ -316,6 +317,12 @@ skills:
         correct_pattern: Enable subscribeToMeta when the callback displays errors or meta flags.
         source: packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx
         priority: HIGH
+        status: active
+      - mistake: Assume an accepted array path proves the item shape
+        mechanism: Fields typed as unknown or any are possible array locations, and their mutation methods infer unknown elements, including below recursive types.
+        correct_pattern: Type defaults with the intended array items and narrow unknown filter callback values before reading their properties.
+        source: packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts
+        priority: MEDIUM
         status: active
   - name: field-groups
     slug: field-groups
