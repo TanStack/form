@@ -1,5 +1,6 @@
 import { describe, expectTypeOf, it } from 'vitest'
 import type {
+  ArrayFieldName,
   DeepKeys,
   DeepKeysWhereValueIncludes,
   DeepValue,
@@ -1326,6 +1327,52 @@ describe('DeepValue', () => {
 })
 
 describe('DeepKeysWhereValueIncludes', () => {
+  it('should allow unknown fields as possible array locations', () => {
+    type TestShape = {
+      data: unknown
+      label: string
+    }
+
+    expectTypeOf<ArrayFieldName<TestShape>>().toEqualTypeOf<
+      'data' | `data.${string}`
+    >()
+    expectTypeOf<ArrayFieldName<unknown>>().toEqualTypeOf<string>()
+  })
+
+  it('should allow any fields as possible array locations', () => {
+    type TestShape = {
+      data: any
+      label: string
+    }
+
+    expectTypeOf<ArrayFieldName<TestShape>>().toEqualTypeOf<
+      'data' | `data.${string}`
+    >()
+    expectTypeOf<ArrayFieldName<any>>().toEqualTypeOf<string>()
+  })
+
+  it('should keep recursive array paths when reachable values include unknown', () => {
+    type TestShape = {
+      value: unknown
+      children: Array<TestShape>
+    }
+
+    expectTypeOf<
+      DeepValue<TestShape, 'children[0].children'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<'children[0].children'>().toExtend<ArrayFieldName<TestShape>>()
+  })
+
+  it('should keep recursive array paths when reachable values include any', () => {
+    type TestShape = {
+      value: any
+      children: Array<TestShape>
+    }
+
+    expectTypeOf<DeepValue<TestShape, 'children[0].children'>>().toBeAny()
+    expectTypeOf<'children[0].children'>().toExtend<ArrayFieldName<TestShape>>()
+  })
+
   it('should allow unions to pass', () => {
     type Example = {
       foo: Array<{ bar: string }> | null | undefined
@@ -1367,6 +1414,14 @@ describe('DeepKeysWhereValueIncludes', () => {
 })
 
 describe('TryGetArrayElementType', () => {
+  it('should use unknown elements for an unknown array value', () => {
+    expectTypeOf<TryGetArrayElementType<unknown>>().toEqualTypeOf<unknown>()
+  })
+
+  it('should use unknown elements for any array value', () => {
+    expectTypeOf<TryGetArrayElementType<any>>().toEqualTypeOf<unknown>()
+  })
+
   it('should infer elements from mutable and readonly arrays', () => {
     expectTypeOf<
       TryGetArrayElementType<Array<string>>

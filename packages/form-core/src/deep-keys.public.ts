@@ -339,7 +339,7 @@ export type DeepValue<TValue, TAccessor extends string> = unknown extends TValue
  *
  * The type removes `null` and `undefined` from each field's value type.
  * A path matches if at least one remaining union member is assignable to
- * `TValue`.
+ * `TValue`. Fields typed as `any` or `unknown` also match.
  *
  * @remarks
  * **Important:** The library exports this type to support its type declarations.
@@ -351,9 +351,11 @@ export type DeepValue<TValue, TAccessor extends string> = unknown extends TValue
 export type DeepKeysWhereValueIncludes<TData, TValue> =
   DeepKeysAndValues<TData> extends infer TDeepKeyAndValue
     ? TDeepKeyAndValue extends AnyDeepKeyAndValue
-      ? Extract<NonNullable<TDeepKeyAndValue['value']>, TValue> extends never
-        ? never
-        : TDeepKeyAndValue['key']
+      ? unknown extends TDeepKeyAndValue['value']
+        ? TDeepKeyAndValue['key']
+        : Extract<NonNullable<TDeepKeyAndValue['value']>, TValue> extends never
+          ? never
+          : TDeepKeyAndValue['key']
       : never
     : never
 
@@ -361,7 +363,7 @@ export type DeepKeysWhereValueIncludes<TData, TValue> =
  * Extracts the element types from mutable or readonly arrays and tuples.
  *
  * Non-array union members are ignored. If no union member is an array, the
- * result is `never`.
+ * result is `never`. For `any` or `unknown`, the result is `unknown`.
  *
  * @remarks
  * **Important:** The library exports this type to support its type declarations.
@@ -369,5 +371,8 @@ export type DeepKeysWhereValueIncludes<TData, TValue> =
  *
  * @typeParam TValue - Library-managed. Do not specify explicitly.
  */
-export type TryGetArrayElementType<TValue> =
-  TValue extends ReadonlyArray<infer TElement> ? TElement : never
+export type TryGetArrayElementType<TValue> = unknown extends TValue
+  ? unknown
+  : TValue extends ReadonlyArray<infer TElement>
+    ? TElement
+    : never
