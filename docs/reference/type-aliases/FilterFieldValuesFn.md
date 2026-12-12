@@ -7,7 +7,7 @@ title: FilterFieldValuesFn
 type FilterFieldValuesFn<TFormData> = <TFieldName>(arrayFieldName, predicate, options?) => void;
 ```
 
-Defined in: [FormApi/FormApiArrayMethods.types.public.ts:309](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L309)
+Defined in: [FormApi/FormApiArrayMethods.types.public.ts:310](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L310)
 
 Keeps the elements that satisfy a predicate.
 

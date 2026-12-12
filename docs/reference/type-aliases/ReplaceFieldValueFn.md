@@ -7,7 +7,7 @@ title: ReplaceFieldValueFn
 type ReplaceFieldValueFn<TFormData> = <TFieldName>(arrayFieldName, index, value, options?) => void;
 ```
 
-Defined in: [FormApi/FormApiArrayMethods.types.public.ts:278](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L278)
+Defined in: [FormApi/FormApiArrayMethods.types.public.ts:279](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L279)
 
 Replaces the element at an index in an array field.
 

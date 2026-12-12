@@ -29,7 +29,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:378](https:/
 
 ### TGroupValue
 
-`TGroupValue` *extends* `unknown`
+`TGroupValue`
 
 ### TGroupValidators
 

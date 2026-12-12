@@ -7,7 +7,7 @@ title: DeepValue
 type DeepValue<TValue, TAccessor> = unknown extends TValue ? TValue : TAccessor extends DeepKeys<TValue> ? DeepValueImpl<TValue, TAccessor> : never;
 ```
 
-Defined in: [deep-keys.public.ts:239](https://github.com/TanStack/form/blob/main/packages/form-core/src/deep-keys.public.ts#L239)
+Defined in: [deep-keys.public.ts:329](https://github.com/TanStack/form/blob/main/packages/form-core/src/deep-keys.public.ts#L329)
 
 Resolves the value type at a field path in `TValue`.
 

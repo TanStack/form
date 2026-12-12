@@ -29,7 +29,7 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:342](https
 
 ### TGroupValue
 
-`TGroupValue` *extends* `unknown`
+`TGroupValue`
 
 ### TGroupValidators
 

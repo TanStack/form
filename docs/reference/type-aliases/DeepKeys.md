@@ -7,7 +7,7 @@ title: DeepKeys
 type DeepKeys<T> = unknown extends T ? string : DeepKeysAndValues<T>["key"];
 ```
 
-Defined in: [deep-keys.public.ts:219](https://github.com/TanStack/form/blob/main/packages/form-core/src/deep-keys.public.ts#L219)
+Defined in: [deep-keys.public.ts:309](https://github.com/TanStack/form/blob/main/packages/form-core/src/deep-keys.public.ts#L309)
 
 Constructs a union of field paths, including parent fields and subfields.
 

@@ -51,7 +51,7 @@ use `state`.
 clearFieldValues: ClearFieldValuesFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiArrayMethods.types.public.ts:410](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L410)
+Defined in: [FormApi/FormApiArrayMethods.types.public.ts:411](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L411)
 
 Removes every element from an array field.
 
@@ -91,7 +91,7 @@ The current baseline values used by `reset()` and `isDefaultValue`.
 filterFieldValues: FilterFieldValuesFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiArrayMethods.types.public.ts:465](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L465)
+Defined in: [FormApi/FormApiArrayMethods.types.public.ts:466](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L466)
 
 Keeps the elements that satisfy a predicate.
 
@@ -202,7 +202,7 @@ if no errors are produced.
 insertFieldValue: InsertFieldValueFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiArrayMethods.types.public.ts:394](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L394)
+Defined in: [FormApi/FormApiArrayMethods.types.public.ts:395](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L395)
 
 Inserts an element at an index in an array field.
 
@@ -233,7 +233,7 @@ formApi.insertFieldValue('items', 1, 'new item')
 moveFieldValue: MoveFieldValueFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiArrayMethods.types.public.ts:359](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L359)
+Defined in: [FormApi/FormApiArrayMethods.types.public.ts:360](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L360)
 
 Moves an element to another index in an array field.
 
@@ -264,7 +264,7 @@ formApi.moveFieldValue('items', 0, 2)
 pushFieldValue: PushFieldValueFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiArrayMethods.types.public.ts:375](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L375)
+Defined in: [FormApi/FormApiArrayMethods.types.public.ts:376](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L376)
 
 Appends an element to an array field.
 
@@ -292,7 +292,7 @@ formApi.pushFieldValue('items', 'new item')
 removeFieldValue: RemoveFieldValueFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiArrayMethods.types.public.ts:429](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L429)
+Defined in: [FormApi/FormApiArrayMethods.types.public.ts:430](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L430)
 
 Removes an element from an array field.
 
@@ -323,7 +323,7 @@ formApi.removeFieldValue('items', 1)
 replaceFieldValue: ReplaceFieldValueFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiArrayMethods.types.public.ts:448](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L448)
+Defined in: [FormApi/FormApiArrayMethods.types.public.ts:449](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L449)
 
 Replaces the element at an index in an array field.
 
@@ -445,7 +445,7 @@ Current values, validation status, and submission metadata.
 swapFieldValues: SwapFieldValuesFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiArrayMethods.types.public.ts:340](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L340)
+Defined in: [FormApi/FormApiArrayMethods.types.public.ts:341](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L341)
 
 Swaps two elements in an array field.
 

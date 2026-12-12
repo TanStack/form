@@ -4,16 +4,16 @@ title: DeepKeysWhereValueIncludes
 ---
 
 ```ts
-type DeepKeysWhereValueIncludes<TData, TValue> = DeepKeysAndValues<TData> extends infer TDeepKeyAndValue ? TDeepKeyAndValue extends AnyDeepKeyAndValue ? Extract<NonNullable<TDeepKeyAndValue["value"]>, TValue> extends never ? never : TDeepKeyAndValue["key"] : never : never;
+type DeepKeysWhereValueIncludes<TData, TValue> = DeepKeysAndValues<TData> extends infer TDeepKeyAndValue ? TDeepKeyAndValue extends AnyDeepKeyAndValue ? unknown extends TDeepKeyAndValue["value"] ? TDeepKeyAndValue["key"] : Extract<NonNullable<TDeepKeyAndValue["value"]>, TValue> extends never ? never : TDeepKeyAndValue["key"] : never : never;
 ```
 
-Defined in: [deep-keys.public.ts:261](https://github.com/TanStack/form/blob/main/packages/form-core/src/deep-keys.public.ts#L261)
+Defined in: [deep-keys.public.ts:351](https://github.com/TanStack/form/blob/main/packages/form-core/src/deep-keys.public.ts#L351)
 
 Selects field paths by matching their value types against `TValue`.
 
 The type removes `null` and `undefined` from each field's value type.
 A path matches if at least one remaining union member is assignable to
-`TValue`.
+`TValue`. Fields typed as `any` or `unknown` also match.
 
 ## Type Parameters
 

@@ -29,7 +29,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:360](https://github.co
 
 ### TGroupValue
 
-`TGroupValue` *extends* `unknown`
+`TGroupValue`
 
 ### TGroupValidators
 

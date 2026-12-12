@@ -7,7 +7,7 @@ title: MoveFieldValueFn
 type MoveFieldValueFn<TFormData> = <TFieldName>(arrayFieldName, fromIndex, toIndex, options?) => void;
 ```
 
-Defined in: [FormApi/FormApiArrayMethods.types.public.ts:129](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L129)
+Defined in: [FormApi/FormApiArrayMethods.types.public.ts:130](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts#L130)
 
 Moves an element to another index in an array field.
 
