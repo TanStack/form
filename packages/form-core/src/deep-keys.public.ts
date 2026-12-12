@@ -182,13 +182,25 @@ type ReachableValues<
           ? ReachableObjectValues<T, TParents>
           : never
 
+type RecursiveObjectAccessor<TParent extends AnyDeepKeyAndValue, T> = [
+  ObjectPart<T>,
+] extends [never]
+  ? never
+  : UnknownAccessor<TParent>
+type RecursiveArrayAccessor<TParent extends AnyDeepKeyAndValue, T> = [
+  ArrayPart<T>,
+] extends [never]
+  ? never
+  : `${ArrayAccessor<TParent>}${string}`
+
+type RecursiveAccessor<TParent extends AnyDeepKeyAndValue, T> =
+  RecursiveObjectAccessor<TParent, T> | RecursiveArrayAccessor<TParent, T>
+
 interface RecursiveDeepKeyAndValue<
   in out TParent extends AnyDeepKeyAndValue,
   in out T,
 > extends AnyDeepKeyAndValue {
-  key: [ArrayPart<T>] extends [never]
-    ? UnknownAccessor<TParent>
-    : `${ArrayAccessor<TParent>}${string}`
+  key: RecursiveAccessor<TParent, T>
   value: ReachableValues<T> | undefined
 }
 

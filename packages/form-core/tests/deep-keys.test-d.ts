@@ -32,6 +32,11 @@ type RecursiveUnion =
   | { kind: 'leaf'; value: string }
   | { kind: 'branch'; child: RecursiveUnion }
 
+type RecursiveUnionNode = {
+  value: string
+  next: RecursiveUnionNode | Array<RecursiveUnionNode>
+}
+
 // TODO we should give people a way to narrow things for themselves.
 // For example, if they have a field of Foo | Bar and they do a runtime check of Foo,
 // it would be nice if Field or Form can be cast in a way where they pick up on it.
@@ -105,6 +110,13 @@ describe('DeepKeys', () => {
     type ExpectedKeys = 'kind' | 'value' | 'child' | `child.${string}`
 
     expectTypeOf<DeepKeys<RecursiveUnion>>().toEqualTypeOf<ExpectedKeys>()
+  })
+
+  it('should allow object and array extensions after a recursive union', () => {
+    type ExpectedKeys =
+      'value' | 'next' | `next.${string}` | `next[${number}]${string}`
+
+    expectTypeOf<DeepKeys<RecursiveUnionNode>>().toEqualTypeOf<ExpectedKeys>()
   })
 
   it('Should support tuples with various internal types', () => {
@@ -656,6 +668,18 @@ describe('DeepValue', () => {
     expectTypeOf<Expect<`child.${string}`>>().toEqualTypeOf<
       RecursiveUnion | string | undefined
     >()
+  })
+
+  it('should use reachable values for object and array extensions after a recursive union', () => {
+    type ExpectedValue =
+      RecursiveUnionNode | Array<RecursiveUnionNode> | string | undefined
+    type Expect<TKey extends string> = DeepValue<RecursiveUnionNode, TKey>
+
+    expectTypeOf<Expect<'next'>>().toEqualTypeOf<
+      RecursiveUnionNode | Array<RecursiveUnionNode>
+    >()
+    expectTypeOf<Expect<'next.value'>>().toEqualTypeOf<ExpectedValue>()
+    expectTypeOf<Expect<'next[0].value'>>().toEqualTypeOf<ExpectedValue>()
   })
 
   it('Should support tuples with various internal types', () => {
