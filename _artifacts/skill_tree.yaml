@@ -6,11 +6,25 @@ generated_from:
   skill_spec: _artifacts/skill_spec.md
 review:
   ignore:
-    - .changeset/**
     - docs/reference/**
     - docs/framework/*/reference/**
+    - docs/config.json
+    - '**/tsconfig.docs.json'
+    - .changeset/**
     - .github/**
+    - media/**
+    - typedoc.json
+    - .coderabbit.yaml
     - knip.json
+    - .editorconfig
+    - .prettierignore
+    - prettier.config.js
+    - '**/eslint.config.js'
+    - codecov.yml
+    - nx.json
+    - .nx/workflows/**
+    - .gitattributes
+    - .gitignore
 skills:
   [
     {

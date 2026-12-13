@@ -11,6 +11,8 @@ reviews:
   path_filters:
     - '!docs/reference/**'
     - '!docs/framework/*/reference/**'
+    - '!.intent/review-state.json'
+    - '!_artifacts/skill_tree.yaml'
 
 knowledge_base:
   code_guidelines:
