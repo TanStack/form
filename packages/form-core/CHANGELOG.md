@@ -1,5 +1,84 @@
 # @tanstack/form-core
 
+## 2.0.0-alpha.4
+
+### Minor Changes
+
+- [#2448](https://github.com/TanStack/form/pull/2448) [`8e09db8`](https://github.com/TanStack/form/commit/8e09db8da47f8cac860c4b74e64947c0cda5f41f) - BREAKING: Schemas no longer automatically send copies of field errors to the form. Use `fieldErrorTarget: 'field-and-self'` on form or group validators.
+
+  `fieldErrorTarget` can now control where schemas process errors. It has three modes:
+
+  - `'field'` (default) - Field errors are only sent to the field it targets.
+  - `'field-and-self'` - Field errors are sent to the field it targets, and a copy is sent to the form array.
+  - `'self'` - Fields do not receive errors, only the form.
+
+- [#2529](https://github.com/TanStack/form/pull/2529) [`f564944`](https://github.com/TanStack/form/commit/f564944005d0e14a8b9f96a0ab5f1288a08511c9) - Feat: Allow recursive types for form values
+
+- [#2509](https://github.com/TanStack/form/pull/2509) [`f8fa54b`](https://github.com/TanStack/form/commit/f8fa54bff8ecfafedb3fabb1e39280164de0ca99) - BREAKING: default options defined in `createFormHook` changed shape
+
+  Each default option can now be configured to allow replacement or merging of local defaults.
+  Example:
+
+  ```ts
+  // defaultFormOptions, defaultFormGroupOptions, defaultFieldOptions are now within `defaultOptions`:
+  defaultOptions: {
+    forms: {
+      // Direct assignment still works as usual
+      errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
+    },
+    fields: {
+      // Determine what the merge behaviour should be
+      // replaceDefault - Local option completely replaces default
+      // defaultFirst - for functions, default option is called first. For arrays, default items come first.
+      // localFirst - the inverse of defaultFirst.
+      listeners: {
+        value: [auditListener],
+        behaviour: 'defaultFirst',
+      },
+    },
+  },
+  ```
+
+- [#2525](https://github.com/TanStack/form/pull/2525) [`af56495`](https://github.com/TanStack/form/commit/af564954317f44ec35a94159107ce89f4ef82383) - Feat: Port `onSubmitMeta` from v1
+
+- [#2528](https://github.com/TanStack/form/pull/2528) [`a81e555`](https://github.com/TanStack/form/commit/a81e5553dba94b5e4d19c724924ba64208c3c1ef) - BREAKING: parseIssues has been removed due to schema library compatability issues. It has been replaced with
+  `parseWithSchema` and `parseWithSchemaAsync` respectively.
+
+- [#2450](https://github.com/TanStack/form/pull/2450) [`c29caaf`](https://github.com/TanStack/form/commit/c29caaf922175fd2a5997636ab1c7ec2dccd1514) - Field groups can now be nested
+
+### Patch Changes
+
+- [#2466](https://github.com/TanStack/form/pull/2466) [`27ddd4a`](https://github.com/TanStack/form/commit/27ddd4ae5bf21fb2f9f204d6475d3a665f223e19) - Fix FieldWithValue name type to preserve string typing
+
+- [#2482](https://github.com/TanStack/form/pull/2482) [`4e5901f`](https://github.com/TanStack/form/commit/4e5901f65e9d746a3ab9dd18d9815a053ec78d77) - Removed duplicated logic for validators and listeners
+
+- [#2442](https://github.com/TanStack/form/pull/2442) [`7c7d786`](https://github.com/TanStack/form/commit/7c7d78678cdd7061b614b88dd2d5af245799a7cd) - BREAKING: `runOnSubmit` has been renamed in favor of `skipOnSubmit`. That way, it's easier to explain what happens when you omit the property.
+
+  Migration:
+
+  - rename `runOnSubmit` to `skipOnSubmit`
+  - invert the condition you returned.
+
+- [#2522](https://github.com/TanStack/form/pull/2522) [`c45a321`](https://github.com/TanStack/form/commit/c45a321955e1191d11bd90213b3862cd2d555adf) - BREAKING: Helper types have been renamed to be more consistent
+
+  Each adapter now uses the naming of `AdapterForm` and `AdapterFormField`. For React, that would be `ReactForm` and `ReactFormField`
+
+  Examples for React:
+
+  | Type before         | After               |
+  | ------------------- | ------------------- |
+  | `AnyFormApi`        | `ReactForm`         |
+  | `ReactFormType<T>`  | `ReactForm<T>`      |
+  | `AnyFieldApi`       | `ReactFormField`    |
+  | `FieldWithValue<T>` | `ReactFormField<T>` |
+
+- [#2477](https://github.com/TanStack/form/pull/2477) [`f64526a`](https://github.com/TanStack/form/commit/f64526ad7be23d91a03f7ea6408364c21e5d8535) - Fix: `formOptions.looseSchema` no longer turns optional schema properties into required ones, so the same schema can be passed to `validators[].run`.
+
+- [#2505](https://github.com/TanStack/form/pull/2505) [`fef67fd`](https://github.com/TanStack/form/commit/fef67fde6e4242283507a12e6e47768655cc1d8a) - Fix: Submit errors should now properly infer for components
+  Fix: `formOptions` should now autocomplete properly for VSCode
+
+- [#2527](https://github.com/TanStack/form/pull/2527) [`e7a9de9`](https://github.com/TanStack/form/commit/e7a9de9542844000de73e1b18de5c0acfed639a0) - Perf: Change generics and boost type performance
+
 ## 2.0.0-alpha.3
 
 ### Major Changes
