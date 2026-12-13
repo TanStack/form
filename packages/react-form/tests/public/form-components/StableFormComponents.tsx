@@ -34,7 +34,6 @@ function FormActions({ form }: { form: ReactForm }) {
 
 const { formComponent } = getFormHookHelpers()
 const { useAppForm } = createFormHook({
-  fieldComponents: {},
   formComponents: {
     FormActions: formComponent.create({
       component: FormActions,

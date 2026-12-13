@@ -10,8 +10,8 @@ import type {
 } from '@tanstack/form-core'
 
 interface AnyCreateFormHookOptions {
-  formComponents: ReactFormComponents
-  fieldComponents: ReactComponentTree
+  formComponents?: ReactFormComponents
+  fieldComponents?: ReactComponentTree
   defaultOptions?: TanStackFormDefaultOptions
 }
 
@@ -19,8 +19,8 @@ export function createAppFormInitializer(
   createOptions: AnyCreateFormHookOptions,
 ): (options: AnyFormOptions) => InternalReactFormApi {
   const InternalReactAppFormApi = createInternalReactAppFormApiClass(
-    createOptions.formComponents,
-    createOptions.fieldComponents,
+    createOptions.formComponents ?? {},
+    createOptions.fieldComponents ?? {},
   )
 
   const defaultOptions = createOptions.defaultOptions

@@ -64,16 +64,16 @@ import type {
  * @typeParam TFieldComponents - Library-managed. Do not specify explicitly.
  */
 export interface CreateFormHookOptions<
-  in out TFormComponents extends ReactFormComponents,
-  in out TFieldComponents extends ReactComponentTree,
+  in out TFormComponents extends ReactFormComponents = Record<never, never>,
+  in out TFieldComponents extends ReactComponentTree = Record<never, never>,
 > {
-  formComponents: TFormComponents &
+  formComponents?: TFormComponents &
     CompatibleFormComponents<
       NoInfer<TFormComponents>,
       TFormComponents,
       TFieldComponents
     >
-  fieldComponents: TFieldComponents
+  fieldComponents?: TFieldComponents
   /**
    * Setup-time defaults for forms, rendered fields and array fields, and form
    * groups. Field defaults also apply to group subfields rendered through
@@ -214,8 +214,8 @@ export interface AppFormHookResult<
 }
 
 export function createFormHook<
-  const TFormComponents extends ReactFormComponents,
-  const TFieldComponents extends ReactComponentTree,
+  const TFormComponents extends ReactFormComponents = Record<never, never>,
+  const TFieldComponents extends ReactComponentTree = Record<never, never>,
 >(
   createOptions: CreateFormHookOptions<TFormComponents, TFieldComponents>,
 ): AppFormHookResult<{

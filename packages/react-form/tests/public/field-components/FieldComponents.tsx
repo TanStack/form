@@ -69,7 +69,6 @@ const { useAppForm } = createFormHook({
     Description: fieldComponent.strict<string>()({ component: Description }),
     Choices: fieldComponent.loose<string>()({ component: Choices }),
   },
-  formComponents: {},
 })
 
 export function FieldComponents() {

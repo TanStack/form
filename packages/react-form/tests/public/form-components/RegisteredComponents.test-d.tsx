@@ -107,7 +107,6 @@ createFormHook({
 })
 
 createFormHook({
-  fieldComponents: {},
   formComponents: {
     Save: SaveRegistration,
     Notice,
