@@ -9,6 +9,7 @@
   "baseBranch": "alpha",
   "privatePackages": { "version": false, "tag": false },
   "updateInternalDependencies": "patch",
+  "format": false,
   "fixed": [
     [
       "@tanstack/form-core",
