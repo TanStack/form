@@ -55,12 +55,12 @@
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
-      "fingerprint": "28b9ce4a22827de57cf5e648a1dd953f1c383c6944fd49ef2d984f0f55af079b",
+      "fingerprint": "9a9d755d9f8eba5805d4ad0f3afb1e5f19173eeec15d64821c90c5d969710934",
       "snapshot": {
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
         "examples/react/next-server-actions-zod/src/app/shared-code.ts": "5ab18c120bd3ac6190d8613b1ac53010225fd877438dcca00b2b859ad1e17fb8",
-        "examples/react/standard-schema/package.json": "dcf4c41100c1f67e4abe7829daf02e1863caeb24225e7b71008ac7fb6d738843",
+        "examples/react/standard-schema/package.json": "64b7b277ecd46ee5b6b3551467ba408c10f6ac6de8a6a618d99ff55dfa30a7ff",
         "examples/react/standard-schema/src/index.tsx": "9ab503f0dc2a91b786e7076341c09413c9bd30ace457e9be2aeab0905b0aa669",
         "packages/form-core/skills/schema-validation/SKILL.md": "0994f2febc4e558bc405e77636a84d8fbead360cab6970254fcea10a30724783",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
@@ -88,15 +88,11 @@
         "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d",
         "packages/react-form/tests/public/submission-handling/submission-handling.spec.tsx": "0690dd7e20e367f86081aa1b769026e4c044e9a33dfc09bf8882810254ddb8dd"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
-      "outcome": "updated",
-      "reason": "Completed the branch migration from parseIssues to parseWithSchema/parseWithSchemaAsync. Guidance now distinguishes synchronous and asynchronous results, typed success values, mutable form/group maps versus field issue arrays, returned errors and submission markers, captured/replacement input, optional callback output entries, general mutable-map error types, and configurable validator routing. Added helper, context, public-type, and public-test source mappings.",
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Installed Intent validation passed all four core and eight React skills. Maintainer sync updated only the skill tree; formatting restored the repository YAML style. Initial status reported no authoring or source-evidence problems.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "Changed: examples/react/standard-schema/package.json at 9ad1cba002a28765ff13368861f17d620d15ad9d"
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
@@ -166,7 +162,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "a26215f7cda9e98bdeba83b9dcb5d75657c79dd274991a9f395c2ee4c420ffac",
+      "fingerprint": "25ba8e01a0cceb9f005c9bdf22e988f1e6680ecf1167c80f4bfc97b79379e504",
       "snapshot": {
         "_artifacts/domain_map.yaml": "92865ef500dca3a1bf3611b585427bb0d6ba12b8bea817621105bdef83d51bf1",
         "_artifacts/skill_spec.md": "d57eebe001e3c371e1cc777cf3284261ce4c0c422f590633ce8b3764d23ace30",
@@ -205,7 +201,7 @@
         "examples/react/multi-step-wizard/src/features/wizard/step2-subform.tsx": "9db4ffa4b5d7cc3408399759ce506827d866777825bdda734f7d7c44a537d3ab",
         "examples/react/next-server-actions-zod/src/app/shared-code.ts": "5ab18c120bd3ac6190d8613b1ac53010225fd877438dcca00b2b859ad1e17fb8",
         "examples/react/query-integration/src/app.tsx": "d4542d327a6ad5d6dac95923c7d3742332541f01c1aff0e3db49054d70e1f462",
-        "examples/react/standard-schema/package.json": "dcf4c41100c1f67e4abe7829daf02e1863caeb24225e7b71008ac7fb6d738843",
+        "examples/react/standard-schema/package.json": "64b7b277ecd46ee5b6b3551467ba408c10f6ac6de8a6a618d99ff55dfa30a7ff",
         "examples/react/standard-schema/src/index.tsx": "9ab503f0dc2a91b786e7076341c09413c9bd30ace457e9be2aeab0905b0aa669",
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
@@ -410,15 +406,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "c8cc7992640d07e75e098d52cd4e0c014351b049",
-      "outcome": "updated",
-      "reason": "Added nested preset/context and memo/lazy coverage to app-forms planning and synchronized its source mappings. Existing task boundaries, package ownership, and prerequisites remain accurate.",
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md",
-        "_artifacts/skill_tree.yaml",
-        "pnpm exec intent maintainer sync --artifacts _artifacts updated only skill_tree.yaml; its formatted diff adds the intended five sources.",
-        "Intent status reports no authoring problems or stale files."
+        "Changed: examples/react/standard-schema/package.json at 9ad1cba002a28765ff13368861f17d620d15ad9d"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -5551,6 +5543,162 @@
       "reason": "This pre-existing untracked Form Components outline is a separate local documentation draft about form wrappers, registered components, and submission UI. It is outside the recursive field and array typing review and was preserved without claiming its guidance is complete or validated.",
       "evidence": [
         "Initial git status identified the untracked draft. Read it to establish scope; its commented snippet placeholders and form-component workflow are unrelated to this branch's type changes. The file was not edited."
+      ]
+    },
+    "source:packages/angular-form/CHANGELOG.md": {
+      "fingerprint": "5541b3e33ac199cc5e451373473e79332b22a2a3bc5c445659bec8122dbd1a07",
+      "snapshot": {
+        "packages/angular-form/CHANGELOG.md": "188874889ba1afa801e04a75111d5fb521964ec492d1522e375fbe34b3e29f3c"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/angular-form/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/form-core/CHANGELOG.md": {
+      "fingerprint": "aee9e7ae7a4c5de1beb741bfaac50833242416cb6a272b882a02fb71095ce018",
+      "snapshot": {
+        "packages/form-core/CHANGELOG.md": "4c68e145862cfcaa88bb778ffee303b7972ec0bc289889775888fc12782a425c"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-core/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/form-devtools/CHANGELOG.md": {
+      "fingerprint": "872988e292a99023499991aef0f0f58804ff4cc83ba6552b22b24cd5ac9e3cb0",
+      "snapshot": {
+        "packages/form-devtools/CHANGELOG.md": "3480249312fbeebb1e840eb55da4f832474ef32fee1dcda607a10d217ebc430c"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-devtools/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/lit-form/CHANGELOG.md": {
+      "fingerprint": "4cc39d0905108736ab1ab4b94bcdb3397b0ab9754e16009c5810025c3ec03d1a",
+      "snapshot": {
+        "packages/lit-form/CHANGELOG.md": "992b96a2c850e501b9c27124f8ab77528a672cdc048f7511533c08d5a7d0e04b"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/lit-form/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/preact-form/CHANGELOG.md": {
+      "fingerprint": "a9cd323e559b58506d15dcffd300167a92471b43607ecbbd995495278260711d",
+      "snapshot": {
+        "packages/preact-form/CHANGELOG.md": "122d890cda98f329a577a7d584973ef3fa9f1a5c48cbecb6de83a524c0b0c34a"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/preact-form/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/react-form-devtools/CHANGELOG.md": {
+      "fingerprint": "10fd68a639f8f9f1e5be71961361fadee372215f352f870f0b2372b6771dc215",
+      "snapshot": {
+        "packages/react-form-devtools/CHANGELOG.md": "b65446e09627acfd793451d24c2267dab3ca6b1d21c282e40cdc8a5971e3ba33"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form-devtools/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/react-form-nextjs/CHANGELOG.md": {
+      "fingerprint": "872c4eee2186fa9263e754392c77255682804f3d3d91c2a690d04358a0da912a",
+      "snapshot": {
+        "packages/react-form-nextjs/CHANGELOG.md": "6c783068e634cc8e2a4fddf9dd1ae72364ddba468677b21a74cf222ccfc47a80"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form-nextjs/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/react-form-start/CHANGELOG.md": {
+      "fingerprint": "ad55d138de13bb93ecc1f391fcc5fc1e779650b9c59956ff429a0dd30d401514",
+      "snapshot": {
+        "packages/react-form-start/CHANGELOG.md": "436835443f7b2bc766c50d9ebff6c585bff8a183aec35c9779578fe8997606ff"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form-start/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/react-form/CHANGELOG.md": {
+      "fingerprint": "de67f661b236accb4a4077e704db6073afd4121dcc4ae72cb263fddcc505b6a2",
+      "snapshot": {
+        "packages/react-form/CHANGELOG.md": "69bdf0a46160bc9ad19c38895bf0acf432496f46153b734a2e14a5538f53f045"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/solid-form-devtools/CHANGELOG.md": {
+      "fingerprint": "7f905a37680d20ea9e3aba68da31cfe2bb4c4bb685d8221f17758bdc1d8a8658",
+      "snapshot": {
+        "packages/solid-form-devtools/CHANGELOG.md": "a0ddc22329265092d7a8dec51531cb7fe27d7032223b198005b4d9de61935988"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/solid-form-devtools/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/solid-form/CHANGELOG.md": {
+      "fingerprint": "d6f269e3c8862c6e866f344456b104bd85c4478deb1b9f1cb78cbfd2a546bece",
+      "snapshot": {
+        "packages/solid-form/CHANGELOG.md": "b0c41ad95b96fa6b66c4bc296441661e9072b80469c0091ccc66edd0a2644cef"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/solid-form/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/svelte-form/CHANGELOG.md": {
+      "fingerprint": "eaa53d4ddba6ed247b5bf606a70ef7e0d65ecfa4f63006a65b2fe1af2c1fb6a2",
+      "snapshot": {
+        "packages/svelte-form/CHANGELOG.md": "083a6e05930b84e0ea439b5f9f67693b7e2c9a8642faf91a2662b651ca451769"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/svelte-form/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:packages/vue-form/CHANGELOG.md": {
+      "fingerprint": "68e8e0a7334d0f0e1de6f2b1a7fdd3a01307b92b1d5cebfc546255218110bb81",
+      "snapshot": {
+        "packages/vue-form/CHANGELOG.md": "0a2661eeac6b740bc0f183cd711a4312f4db4766107fa187ff1c78eaf2b008fb"
+      },
+      "head": "9ad1cba002a28765ff13368861f17d620d15ad9d",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/vue-form/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
       ]
     }
   }
