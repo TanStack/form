@@ -166,16 +166,18 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "540c87303500850283df2c138d52af164a830f0017932531a25ea181638d38d7",
+      "fingerprint": "a26215f7cda9e98bdeba83b9dcb5d75657c79dd274991a9f395c2ee4c420ffac",
       "snapshot": {
-        "_artifacts/domain_map.yaml": "0a385170a8ab0a1a76377a1ca16d4f9444d61417905f4c17b92e602721178f24",
-        "_artifacts/skill_spec.md": "71330bef700d7087bde4e0959eb29a9f85cabb58da3c80e7a4616d5366f908d6",
-        "_artifacts/skill_tree.yaml": "a59e3bb91004f9920124a17d2ea974f5f0402960b378bcca68b10eaea95dd3dc",
+        "_artifacts/domain_map.yaml": "92865ef500dca3a1bf3611b585427bb0d6ba12b8bea817621105bdef83d51bf1",
+        "_artifacts/skill_spec.md": "d57eebe001e3c371e1cc777cf3284261ce4c0c422f590633ce8b3764d23ace30",
+        "_artifacts/skill_tree.yaml": "b71697b22f0147ad838c2ef22f56ed546978a5999e98b1b122a7ed426253c789",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
+        "docs/framework/react/guides/field-components.md": "40f3985123f2375734dfbe8f166fb80e04e7955b9cbf0b754ed7113021aea861",
         "docs/framework/react/guides/field-groups.md": "0e664dc02c343b134c11436eb77e5c2e21b9b329f7242ad382a080aa2d7541d0",
+        "docs/framework/react/guides/form-components.md": "d35d4bf9839baf6fa25af199666452dd9a34ce58a0eed9a9d93d55aa96259781",
         "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/initial-values-and-resetting.md": "1623e778f61725d660a273b76d067820fe5f56f2a62cd59b3c5c6d6aff07ca9d",
@@ -272,7 +274,7 @@
         "packages/preact-form/src/PreactForm/useForm.public.ts": "e951a546f7382eb4bea39540ea02db3a22dbf142beb31da9dcea6b4a43638b1e",
         "packages/preact-form/src/types.public.ts": "55b981cd2fcd025fc67f16fe4236ce664dba1625b46c5346ddf638befacbaef7",
         "packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "31da5801a2f93d565855bc152bc107364a78476ed1fb1772e2a60e2702d39e69",
-        "packages/react-form/skills/app-forms/SKILL.md": "cb75ab4a52aea9c0765a6d2f0993e12e2726cdf278a2867e4215b12af20b4a55",
+        "packages/react-form/skills/app-forms/SKILL.md": "7f61e7045d5ee57ee82eaaa71660a66780ce51f1fb3bc30513c846126eb66b99",
         "packages/react-form/skills/arrays/SKILL.md": "e98bf1afee0a183b5e432cffed3c9675b129b98e0bff4ab2ca06b922f59c95a7",
         "packages/react-form/skills/async-initial-values/SKILL.md": "0952910f75f0f6527b9f75eb9b9f54ebd10f6802e0710ca2e5a4666e8cfefcd4",
         "packages/react-form/skills/field-groups/SKILL.md": "31b0ddb0d9cb70a278e52886567ed15b7d775e1e2c881a23cb2a19457be956c5",
@@ -280,6 +282,7 @@
         "packages/react-form/skills/form-groups/SKILL.md": "5a63f47685db2a6d070237d8624d69541848312f4760ffecbc03a33a5cfb7ab2",
         "packages/react-form/skills/splitting-forms/SKILL.md": "5b8a03dfda2aeb01c76598a279d8dadef5d004651ebeea3a0207e356db6555fd",
         "packages/react-form/skills/subscriptions/SKILL.md": "7e5a885b8b4c64fa42960e44e2920ce60012f347cfc8811101a5233dd148ac0f",
+        "packages/react-form/src/AppForm/Components.lib.tsx": "a05a69f26f60e5d3c6380dcc941504bde81e27ab02d5a5e65631b73257e4983c",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "6655c212ca4ee56634fc666d71f23757c5e2f6cbd36c2527fc03886872a6bd5c",
         "packages/react-form/src/AppForm/contexts.lib.ts": "aa8d88d55a65dfe09ce3a9dc1ecbe031c6ac6258a1e544746a3ea32fd8854822",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "2e88ac5bd06171eb0274724a14832c4624442430e32ffdac31e592e2e36387ca",
@@ -302,6 +305,7 @@
         "packages/react-form/tests/FieldGroupApi.test-d.tsx": "5634e78c656959e45e36374c384eea362d72676ae21cb0cb93956b08ebc2064f",
         "packages/react-form/tests/FormGroup.test-d.tsx": "9a5e8ad83b42b70634232075cc24ab14706e2e8d25a2072bbc33472de2cb8c8c",
         "packages/react-form/tests/any-api-assignability.test-d.tsx": "c4767222768373731a371aa6a44e2dfefecad843132b001462b690874fef2a95",
+        "packages/react-form/tests/createFormHook.test-d.tsx": "454c620865c2fd3a9c57252711bfd140fe115598cd902c80d7a8fd6d35657aaa",
         "packages/react-form/tests/public/array-field-subscriptions/AppArrayMetaSubscriptions.tsx": "da3ba4a6a7b65c364eba06c7ce03c0e51d2e20181365ece9b07732d5ceacf7c5",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "9674452d276fb34ac3191780628ec1f13efa52692794e8698af9364fef8d10c3",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayMetaSubscription.tsx": "9a88b9d63ef90fa9da640ef7bf3242735e9e19ca31c40a21b6a8f47f5166d330",
@@ -406,17 +410,23 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "14a1b7a63f0f8298e66e017576001746b67e596a",
-      "outcome": "no-change",
-      "reason": "Trivial changes",
+      "head": "c8cc7992640d07e75e098d52cd4e0c014351b049",
+      "outcome": "updated",
+      "reason": "Added nested preset/context and memo/lazy coverage to app-forms planning and synchronized its source mappings. Existing task boundaries, package ownership, and prerequisites remain accurate.",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml at 14a1b7a63f0f8298e66e017576001746b67e596a"
+        "_artifacts/domain_map.yaml",
+        "_artifacts/skill_spec.md",
+        "_artifacts/skill_tree.yaml",
+        "pnpm exec intent maintainer sync --artifacts _artifacts updated only skill_tree.yaml; its formatted diff adds the intended five sources.",
+        "Intent status reports no authoring problems or stale files."
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "61759d38bc7706510d59b344876369a42b1040575393357bdee5c77e967ed904",
+      "fingerprint": "32b7712cadb9ab45636dd0b19647b4105e68b2e21f60e95290a4b5cf24111d8f",
       "snapshot": {
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
+        "docs/framework/react/guides/field-components.md": "40f3985123f2375734dfbe8f166fb80e04e7955b9cbf0b754ed7113021aea861",
+        "docs/framework/react/guides/form-components.md": "d35d4bf9839baf6fa25af199666452dd9a34ce58a0eed9a9d93d55aa96259781",
         "examples/react/large-form/src/hooks/form.tsx": "21dd65b4578aaa11e1125e1b6d4c377b70de2ad2552862b8ff4843c277968195",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "d425f084be7343188b0838b23ba694b559e592ad385dadb9717bdb449f5ef545",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "9c4cb36d9bcfd5898d0926dd0f63974e1f0e3e79e494198b0416a6e89af95c66",
@@ -431,13 +441,16 @@
         "packages/form-core/src/defaultOptions.public.ts": "ad7a82e0411d736655ed94375063ab0327c066be6e74b66fac91987ff3d48eec",
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
         "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
-        "packages/react-form/skills/app-forms/SKILL.md": "cb75ab4a52aea9c0765a6d2f0993e12e2726cdf278a2867e4215b12af20b4a55",
+        "packages/react-form/skills/app-forms/SKILL.md": "7f61e7045d5ee57ee82eaaa71660a66780ce51f1fb3bc30513c846126eb66b99",
+        "packages/react-form/src/AppForm/Components.lib.tsx": "a05a69f26f60e5d3c6380dcc941504bde81e27ab02d5a5e65631b73257e4983c",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "6655c212ca4ee56634fc666d71f23757c5e2f6cbd36c2527fc03886872a6bd5c",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "2e88ac5bd06171eb0274724a14832c4624442430e32ffdac31e592e2e36387ca",
         "packages/react-form/src/AppForm/helpers/fieldComponent.public.ts": "5136dfc04448f083317539fd136a76da43139d81a49a8dccb7de9d2298dc9153",
         "packages/react-form/src/AppForm/helpers/formComponent.public.ts": "7bc26b8c59cc042a8a678ca5eb55ee94cdd5909b62dfc45b36a24578bf2c39dc",
+        "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "d35540b4e8a46076aeb576fbe83c32b977473da080a3f8bf07d9dc26ee196edf",
         "packages/react-form/src/AppForm/initializeAppForm.lib.ts": "73ccb4612a7d3b6fc0d3f6a5221e9ab00d62e03a8f3fafa444d68a788f30fe78",
         "packages/react-form/src/types.public.ts": "8ccdda08269ac64a3f9856ab6a0ca969a1bdc1822d3d1028bf8a96cf572cf938",
+        "packages/react-form/tests/createFormHook.test-d.tsx": "454c620865c2fd3a9c57252711bfd140fe115598cd902c80d7a8fd6d35657aaa",
         "packages/react-form/tests/public/field-components/DiscriminatedFieldProps.test-d.tsx": "ddf0aaed783b428c5c5b9e08c24a0e92287182209b5adfd055cd0ba1d1b4a4b9",
         "packages/react-form/tests/public/field-components/FieldComponentInference.test-d.tsx": "db89384e04a8f7bf62f332e74c5dd876c6064546335e71f64ee19e05ffc56043",
         "packages/react-form/tests/public/field-components/FieldComponentInjection.test-d.tsx": "d4adc968a22eec12bbf50b845a67c4b1662e59545bcd9b64eb8bdc0d0089525b",
@@ -473,14 +486,19 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1"
       },
-      "head": "1b78849601d94ac2e16a0f1d329f512c45b73ff4",
+      "head": "c8cc7992640d07e75e098d52cd4e0c014351b049",
       "outcome": "updated",
-      "reason": "Documented independently optional component maps, defaults-only and empty hook options, and the required options object; mapped the public form-hook-options tests.",
+      "reason": "Mapped the new component guides and documented nested presets, inherited context, and memo/lazy wrappers. Existing value matching and generic-prop guidance remains accurate.",
       "evidence": [
-        "packages/react-form/skills/app-forms/SKILL.md: added optional-registration guidance and the packages/react-form/tests/public/form-hook-options/* source mapping.",
-        "Reviewed createFormHook.public.ts, initializeAppForm.lib.ts, the branch documentation changes, and OptionalComponents.test-d.tsx against the new guidance.",
-        "pnpm --dir packages/react-form test:types --pretty false passed, including omitted-map inference and the required options object.",
-        "Focused public React form-hook-options, field-components, form-components, and default-options browser suites passed all 26 tests across normal and Strict Mode projects."
+        "packages/react-form/skills/app-forms/SKILL.md",
+        "docs/framework/react/guides/field-components.md",
+        "docs/framework/react/guides/form-components.md",
+        "packages/react-form/src/AppForm/Components.lib.tsx",
+        "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx",
+        "packages/react-form/tests/createFormHook.test-d.tsx",
+        "pnpm --dir packages/react-form test:types --pretty false passed.",
+        "Focused public field-components and form-components browser suites passed all 18 tests across normal and Strict Mode.",
+        "Kiira checked both new guides: all 38 snippets passed."
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
@@ -2066,17 +2084,17 @@
       ]
     },
     "source:kiira.config.ts": {
-      "fingerprint": "1f4e41807810b31a3cac6edfafecb3bb6032866016e192768581e85bedfae4b4",
+      "fingerprint": "2c16290e9dcdbc6b7e12abca87aec824d419ce3fa54d424430d727d814cae783",
       "snapshot": {
-        "kiira.config.ts": "1bb778d1cf6b57a852613e9b30c1d21027384b811cd046e6e5f4c814b05858e6"
+        "kiira.config.ts": "9df6ddc02b77b2c917cfddfbdeb505b08f5e4169f33d83744298d6b0563e309c"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "c8cc7992640d07e75e098d52cd4e0c014351b049",
       "outcome": "no-change",
-      "reason": "Kiira helper fixtures only replace FieldWithValue with ReactFormField while preserving their string and string-array contracts. These are guide-checking fixtures, not new developer workflows or skill evidence; current published examples already use the same canonical annotations.",
+      "reason": "The fixture only supplies public helper imports for documentation checks; it adds no consumer API guidance or skill task, so no source mapping is needed.",
       "evidence": [
-        "Inspected the branch diff for kiira.config.ts against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Read changed Kiira fixture definitions. The skill examples were compiled separately; no full Kiira guide-check result is claimed.",
-        "All 26 exact TypeScript/TSX examples from the 11 published skills and schema-provider reference compile with pnpm exec tsc --project /tmp/form-intent-type-examples/tsconfig.json against public source entry points and installed schema providers. The disposable application config inherits repository defaults, disables declaration emission, and does not enable exactOptionalPropertyTypes."
+        "kiira.config.ts: reactFormHookHelpers wraps the existing React fixture and imports getFormHookHelpers.",
+        "Compared the branch diff against 928ec149ef0f718b41acad63edea3d786e8d1a42.",
+        "pnpm kiira check --entry docs/framework/react/guides/field-components.md --entry docs/framework/react/guides/form-components.md passed all 38 snippets."
       ]
     },
     "source:tsconfig.docs.json": {

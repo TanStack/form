@@ -210,6 +210,8 @@ skills:
       sources:
         [
           TanStack/form:docs/framework/react/guides/default-options.md,
+          TanStack/form:docs/framework/react/guides/field-components.md,
+          TanStack/form:docs/framework/react/guides/form-components.md,
           TanStack/form:packages/form-core/src/defaultOptions.public.ts,
           TanStack/form:packages/form-core/src/defaultOptions.lib.ts,
           TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts,
@@ -226,10 +228,13 @@ skills:
           TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts,
           TanStack/form:packages/react-form/src/AppForm/initializeAppForm.lib.ts,
           TanStack/form:packages/react-form/src/AppForm/ReactAppFormApi.lib.ts,
+          TanStack/form:packages/react-form/src/AppForm/Components.lib.tsx,
           TanStack/form:packages/react-form/src/AppForm/helpers/fieldComponent.public.ts,
           TanStack/form:packages/react-form/src/AppForm/helpers/formComponent.public.ts,
+          TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx,
           TanStack/form:packages/react-form/src/types.public.ts,
           TanStack/form:examples/react/large-form/src/hooks/form.tsx,
+          TanStack/form:packages/react-form/tests/createFormHook.test-d.tsx,
           TanStack/form:packages/react-form/tests/public/field-components/*,
           TanStack/form:packages/react-form/tests/public/form-components/*,
           TanStack/form:packages/react-form/tests/public/form-hook-options/*,
