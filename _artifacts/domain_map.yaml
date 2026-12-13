@@ -222,6 +222,8 @@ skills:
       - getFormHookHelpers
       - fieldComponent
       - formComponent
+      - nested component presets and inherited field or form context
+      - React.memo and React.lazy wrappers
       - appFormOptions
       - shared defaults
       - defaultOptions.forms, defaultOptions.fields, and defaultOptions.formGroups
@@ -240,6 +242,12 @@ skills:
         mechanism: Unrestricted annotations or unsafe matching expose controls that cannot safely edit a field.
         correct_pattern: Match the control value contract with strict or loose helpers and preserve inference.
         source: packages/react-form/tests/public/field-components/FieldComponents.test-d.tsx
+        priority: HIGH
+        status: active
+      - mistake: Render injected controls without an owning field or form context
+        mechanism: Prepared controls read their API from context, including when rendered inside a preset.
+        correct_pattern: Render field controls inside an application field callback and form controls through a registered form component or below an owning form provider.
+        source: docs/framework/react/guides/form-components.md
         priority: HIGH
         status: active
       - mistake: Treat explicit undefined like an omitted listener or invalid-submit callback

@@ -24,6 +24,15 @@ const react = createFixture({
   before: 'import * as React from "react"',
 })
 
+const reactFormHookHelpers = createFixture({
+  base: react,
+  before: `
+    import { getFormHookHelpers } from '@tanstack/react-form'
+
+    const { fieldComponent, formComponent, formContext } = getFormHookHelpers()
+  `,
+})
+
 const reactWithHelpers = createFixture({
   base: react,
   before: `
@@ -181,6 +190,7 @@ export default defineConfig({
   ],
   fixtures: {
     react,
+    reactFormHookHelpers,
     reactWithHelpers,
     reactHook,
     reactAppFormHook,

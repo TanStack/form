@@ -12,6 +12,8 @@ metadata:
 requires: []
 sources:
   - TanStack/form:docs/framework/react/guides/default-options.md
+  - TanStack/form:docs/framework/react/guides/field-components.md
+  - TanStack/form:docs/framework/react/guides/form-components.md
   - TanStack/form:packages/form-core/src/defaultOptions.public.ts
   - TanStack/form:packages/form-core/src/defaultOptions.lib.ts
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts
@@ -28,10 +30,13 @@ sources:
   - TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts
   - TanStack/form:packages/react-form/src/AppForm/initializeAppForm.lib.ts
   - TanStack/form:packages/react-form/src/AppForm/ReactAppFormApi.lib.ts
+  - TanStack/form:packages/react-form/src/AppForm/Components.lib.tsx
   - TanStack/form:packages/react-form/src/AppForm/helpers/fieldComponent.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/formComponent.public.ts
+  - TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx
   - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:examples/react/large-form/src/hooks/form.tsx
+  - TanStack/form:packages/react-form/tests/createFormHook.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/field-components/*
   - TanStack/form:packages/react-form/tests/public/form-components/*
   - TanStack/form:packages/react-form/tests/public/form-hook-options/*
@@ -149,7 +154,11 @@ export function ProfileEditor() {
 
 `replaceProperty` supplies the current API and removes that prop from the prepared component's call site. The original `TextInput` still accepts an explicit field when used directly.
 
-Field components render through `field.Component` inside a field render callback. Form components render through `form.Component`, which provides the owning form to prepared components below it. A prepared form component rendered directly needs an owning form provider; using the registered `form.Component` is the usual path.
+Field components render through `field.Component` inside a field render callback, which provides context for injected field props. Rendering an injected field component without that context throws. Form components render through `form.Component`, which provides the owning form to prepared components below it. A prepared form component rendered directly needs an owning form provider; using the registered `form.Component` is the usual path.
+
+Compose presets from prepared controls without passing the injected API props to each child. Nested field controls read the current field context; nested form controls read the nearest owning form. The prepared descendants do not need separate registration when the preset imports and renders them directly.
+
+Both field and form components support `React.memo` and `React.lazy`. Apply these wrappers before or after preparing the component with `fieldComponent` or `formComponent.create`. Use a `React.Suspense` boundary when rendering lazy controls.
 
 This is the v2.0.0-alpha.3 API. Do not introduce v1's `createFormHookContexts`, `form.AppField`, or `form.AppForm` patterns.
 
