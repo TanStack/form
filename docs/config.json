@@ -94,6 +94,10 @@
           "label": "react",
           "children": [
             {
+              "label": "Form Components",
+              "to": "framework/react/guides/form-components"
+            },
+            {
               "label": "Default Options",
               "to": "framework/react/guides/default-options"
             }
