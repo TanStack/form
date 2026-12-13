@@ -166,11 +166,11 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7b800fb955b3a257993b26b4e9d2a3ab9e4e367a2f103f5c5ec74d3b3fb6f887",
+      "fingerprint": "738c4f5d4f82204446aec179f7391dfdcf4f96660acb8e30a1777d64a0e2784e",
       "snapshot": {
         "_artifacts/domain_map.yaml": "855f0caadc90ce00178164e124bd4892783b5b397e086eed7d34a6e5b2999f7e",
         "_artifacts/skill_spec.md": "9d72f5b78166519ce9195af98ed18016e31c9f3519053d051c07339aef4f480a",
-        "_artifacts/skill_tree.yaml": "40aac1778ebdb5584bb0652ea61e61ee809ce5f2ff77695242611c5db1ddf188",
+        "_artifacts/skill_tree.yaml": "08a40a3328b5b99de47b64ef9644114de13aedf2766a2134ec3d0347e175a48c",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
@@ -403,17 +403,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "d27b794153e75f9b4c07bdb058b74cc08560ea92",
-      "outcome": "updated",
-      "reason": "Reconciled all three planning records with the refined recursive guidance and array type coverage. Added unknown/any array-path and element inference coverage and its item-shape failure mode to domain_map.yaml; revised skill_spec.md decisions and representative checks; synchronized skill_tree.yaml with the additional arrays source mappings. These tasks fit the existing shared core form-options and React arrays skills, without changes to package ownership, prerequisites, skill inventory, exclusions, or unrelated planning decisions.",
+      "head": "484de9de2b509c5eefa0d928d5d755caf53f208c",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "The branch creation reflog records creation from 0f968bba7cda63d21687ca0f5ad7ae5953044148, branch.recursive-deep-keys.vscode-merge-base identifies origin/alpha, and local alpha and stored origin/alpha both resolve to that commit. It is also the merge base with HEAD. No refs were fetched and no remote APIs were used.",
-        "Reviewed _artifacts/domain_map.yaml, _artifacts/skill_spec.md, and _artifacts/skill_tree.yaml together with the branch diff, existing form-options/arrays guidance, and relevant public type contracts and checks. The pre-existing docs/config.json and untracked form-components guide belong to a separate local documentation draft and are recorded individually as out-of-scope.",
-        "pnpm exec intent maintainer sync --artifacts _artifacts synchronized the skill tree; inspected the diff and restored its existing YAML formatting. Fresh status reports no stale files, authoring problems, or source-evidence problems. The initially unmapped public array-method type file is now included in arrays guidance and planning snapshots.",
-        "pnpm --dir packages/form-core build passed with publint, followed by passing pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types checks against the rebuilt core package.",
-        "pnpm exec tsc -p /tmp/tanstack-intent-array-review/tsconfig.json passed. The disposable fixture imports only the public React API and checks exact and broader recursive values, object and array paths in a recursive union, unknown/any recursive values, accepted array paths, unknown mutation and filter elements, group.ArrayField, typed-array elements, and rejection of known non-array paths and incorrect typed items.",
-        "pnpm exec intent validate packages/form-core/skills and pnpm exec intent validate packages/react-form/skills passed all 12 skills. Prettier checks for the five edited guidance/planning files and git diff --check passed.",
-        "This review changes guidance, planning, and review records only. Runtime/browser suites, other adapter suites, performance benchmarks, and consumer discovery were not run; no new runtime behavior is claimed."
+        "Changed: _artifacts/skill_tree.yaml at 484de9de2b509c5eefa0d928d5d755caf53f208c"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
