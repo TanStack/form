@@ -2,6 +2,7 @@ import { describe, expectTypeOf, it } from 'vitest'
 import type {
   DeepKeys,
   DeepKeysOfType,
+  DeepRecord,
   DeepValue,
   FieldsMap,
 } from '../src/index'
@@ -518,5 +519,306 @@ describe('FieldsMap', () => {
 
     expectTypeOf<TopLevelArray>().toBeNever()
     expectTypeOf<TopLevelObject>().toBeNever()
+  })
+})
+
+describe('recursive types', () => {
+  it('should handle recursive discriminated unions without TS2589', () => {
+    type Expression =
+      | { value: string }
+      | { and: Expression[] }
+      | { not: Expression }
+
+    type FormValues = {
+      title: string
+      expression: Expression
+    }
+
+    expectTypeOf<DeepKeys<FormValues>>().toEqualTypeOf<
+      | 'title'
+      | 'expression'
+      | 'expression.value'
+      | 'expression.and'
+      | `expression.and[${number}]`
+      | `expression.and[${number}].${string}`
+      | 'expression.not'
+      | `expression.not.${string}`
+    >()
+
+    expectTypeOf<DeepValue<FormValues, 'title'>>().toEqualTypeOf<string>()
+    expectTypeOf<
+      DeepValue<FormValues, 'expression'>
+    >().toEqualTypeOf<Expression>()
+    expectTypeOf<
+      DeepValue<FormValues, 'expression.value'>
+    >().toEqualTypeOf<string>()
+    expectTypeOf<DeepValue<FormValues, 'expression.and'>>().toEqualTypeOf<
+      Expression[]
+    >()
+    expectTypeOf<
+      DeepValue<FormValues, 'expression.and[0]'>
+    >().toEqualTypeOf<Expression>()
+    expectTypeOf<
+      DeepValue<FormValues, 'expression.and[0].value'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<
+      DeepValue<FormValues, 'expression.and[0].and[1].value'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<
+      DeepValue<FormValues, 'expression.not'>
+    >().toEqualTypeOf<Expression>()
+    expectTypeOf<
+      DeepValue<FormValues, 'expression.not.value'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<
+      DeepValue<FormValues, 'expression.not.not.value'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<
+      DeepValue<FormValues, 'expression.invalid'>
+    >().toEqualTypeOf<never>()
+    expectTypeOf<DeepValue<FormValues, 'nonexistent'>>().toEqualTypeOf<never>()
+
+    // DeepRecord must preserve exact types without widening to unknown
+    expectTypeOf<DeepRecord<FormValues>['title']>().toEqualTypeOf<string>()
+    expectTypeOf<
+      DeepRecord<FormValues>['expression.value']
+    >().toEqualTypeOf<string>()
+    expectTypeOf<
+      DeepRecord<FormValues>['expression.not']
+    >().toEqualTypeOf<Expression>()
+    expectTypeOf<
+      DeepRecord<FormValues>['expression.not.value']
+    >().toEqualTypeOf<unknown>()
+
+    expectTypeOf<DeepKeysOfType<FormValues, string>>().toEqualTypeOf<
+      'title' | 'expression.value'
+    >()
+    expectTypeOf<
+      DeepKeysOfType<FormValues, any[]>
+    >().toEqualTypeOf<'expression.and'>()
+  })
+
+  it('should handle directly self-recursive tree types', () => {
+    interface TreeNode {
+      id: string
+      label: string
+      children: TreeNode[]
+    }
+
+    type TreeForm = {
+      name: string
+      root: TreeNode
+    }
+
+    expectTypeOf<DeepKeys<TreeForm>>().toEqualTypeOf<
+      | 'name'
+      | 'root'
+      | 'root.id'
+      | 'root.label'
+      | 'root.children'
+      | `root.children[${number}]`
+      | `root.children[${number}].${string}`
+    >()
+
+    expectTypeOf<DeepValue<TreeForm, 'name'>>().toEqualTypeOf<string>()
+    expectTypeOf<DeepValue<TreeForm, 'root'>>().toEqualTypeOf<TreeNode>()
+    expectTypeOf<DeepValue<TreeForm, 'root.id'>>().toEqualTypeOf<string>()
+    expectTypeOf<DeepValue<TreeForm, 'root.children'>>().toEqualTypeOf<
+      TreeNode[]
+    >()
+    expectTypeOf<
+      DeepValue<TreeForm, 'root.children[0]'>
+    >().toEqualTypeOf<TreeNode>()
+    expectTypeOf<
+      DeepValue<TreeForm, 'root.children[0].id'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<
+      DeepValue<TreeForm, 'root.children[0].children[1].label'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<DeepValue<TreeForm, 'root.invalid'>>().toEqualTypeOf<never>()
+    expectTypeOf<DeepKeysOfType<TreeForm, string>>().toEqualTypeOf<
+      'name' | 'root.id' | 'root.label'
+    >()
+    expectTypeOf<
+      DeepKeysOfType<TreeForm, any[]>
+    >().toEqualTypeOf<'root.children'>()
+  })
+
+  it('should handle recursive JSON types with both arrays and records', () => {
+    type Json =
+      | string
+      | number
+      | boolean
+      | null
+      | Json[]
+      | { [key: string]: Json }
+
+    type JsonForm = {
+      title: string
+      payload: Json
+    }
+
+    expectTypeOf<DeepValue<JsonForm, 'title'>>().toEqualTypeOf<string>()
+    expectTypeOf<DeepValue<JsonForm, 'payload'>>().toEqualTypeOf<Json>()
+    expectTypeOf<DeepValue<JsonForm, 'payload.foo'>>().toEqualTypeOf<Json>()
+    expectTypeOf<DeepValue<JsonForm, 'payload.foo.bar'>>().toEqualTypeOf<Json>()
+    expectTypeOf<DeepValue<JsonForm, 'payload[0]'>>().toEqualTypeOf<Json>()
+    expectTypeOf<
+      DeepValue<JsonForm, 'payload[0].foo'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<
+      DeepValue<JsonForm, 'payload[0][1]'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<
+      DeepValue<JsonForm, 'payload[0][1].bar'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<DeepValue<JsonForm, 'other'>>().toEqualTypeOf<never>()
+  })
+
+  it('should handle mutually recursive types', () => {
+    type NodeA = {
+      a: string
+      b?: NodeB
+    }
+    type NodeB = {
+      b: number
+      a?: NodeA
+    }
+    type MutualForm = {
+      title: string
+      root: NodeA
+    }
+
+    expectTypeOf<DeepKeys<MutualForm>>().toEqualTypeOf<
+      | 'title'
+      | 'root'
+      | 'root.a'
+      | 'root.b'
+      | 'root.b.b'
+      | 'root.b.a'
+      | `root.b.a.${string}`
+    >()
+
+    expectTypeOf<DeepValue<MutualForm, 'title'>>().toEqualTypeOf<string>()
+    expectTypeOf<DeepValue<MutualForm, 'root.a'>>().toEqualTypeOf<string>()
+    expectTypeOf<DeepValue<MutualForm, 'root.b'>>().toEqualTypeOf<
+      NodeB | undefined
+    >()
+    expectTypeOf<DeepValue<MutualForm, 'root.b.b'>>().toEqualTypeOf<
+      number | undefined
+    >()
+    expectTypeOf<DeepValue<MutualForm, 'root.b.a'>>().toEqualTypeOf<
+      NodeA | undefined
+    >()
+    expectTypeOf<DeepValue<MutualForm, 'root.b.a.a'>>().toEqualTypeOf<unknown>()
+  })
+
+  it('should handle recursive arrays and tuples', () => {
+    type NestedArray = (string | NestedArray)[]
+    type RecTuple = [string, RecTuple?]
+
+    expectTypeOf<
+      DeepValue<{ arr: NestedArray }, 'arr'>
+    >().toEqualTypeOf<NestedArray>()
+    expectTypeOf<DeepValue<{ arr: NestedArray }, 'arr[0]'>>().toEqualTypeOf<
+      string | NestedArray
+    >()
+    expectTypeOf<DeepValue<{ arr: NestedArray }, 'arr[0][1]'>>().toEqualTypeOf<
+      string | NestedArray
+    >()
+    expectTypeOf<
+      DeepValue<{ arr: NestedArray }, 'arr[0][1][2]'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<
+      DeepValue<{ arr: NestedArray }, 'arr[0].invalid'>
+    >().toEqualTypeOf<never>()
+
+    expectTypeOf<DeepValue<{ t: RecTuple }, 't[0]'>>().toEqualTypeOf<string>()
+    expectTypeOf<DeepValue<{ t: RecTuple }, 't[1]'>>().toEqualTypeOf<
+      RecTuple | undefined
+    >()
+    expectTypeOf<
+      DeepValue<{ t: RecTuple }, 't[1][0]'>
+    >().toEqualTypeOf<unknown>()
+    expectTypeOf<
+      DeepValue<{ t: RecTuple }, 't[1].invalid'>
+    >().toEqualTypeOf<never>()
+  })
+
+  it('should handle polymorphic generic recursion via depth limit', () => {
+    type Box<T> = {
+      value: T
+      next?: Box<T[]>
+    }
+    type BoxForm = {
+      title: string
+      box: Box<string>
+    }
+
+    expectTypeOf<DeepValue<BoxForm, 'title'>>().toEqualTypeOf<string>()
+    expectTypeOf<DeepValue<BoxForm, 'box.value'>>().toEqualTypeOf<string>()
+    expectTypeOf<DeepValue<BoxForm, 'box.next.value'>>().toEqualTypeOf<
+      string[] | undefined
+    >()
+    expectTypeOf<
+      DeepValue<
+        BoxForm,
+        'box.next.next.next.next.next.next.next.next.next.next.next.next.value'
+      >
+    >().toEqualTypeOf<unknown>()
+  })
+
+  it('should not falsely trigger cycle detection on non-recursive types', () => {
+    type OptionalSimilar = {
+      a?: string
+      b?: { a: string; c: number }
+    }
+    expectTypeOf<DeepKeys<OptionalSimilar>>().toEqualTypeOf<
+      'a' | 'b' | 'b.a' | 'b.c'
+    >()
+
+    type AnySimilar = {
+      x: any
+      y?: { x: string; z: number }
+    }
+    expectTypeOf<DeepKeys<AnySimilar>>().toEqualTypeOf<
+      'x' | `x.${string}` | 'y' | 'y.x' | 'y.z'
+    >()
+
+    type Address = { street: string; city: string }
+    type SiblingReuse = { billing: Address; shipping: Address }
+    expectTypeOf<DeepKeys<SiblingReuse>>().toEqualTypeOf<
+      | 'billing'
+      | 'billing.street'
+      | 'billing.city'
+      | 'shipping'
+      | 'shipping.street'
+      | 'shipping.city'
+    >()
+
+    type DeepNonRecursive = {
+      l1: {
+        l2: {
+          l3: {
+            l4: {
+              l5: {
+                l6: {
+                  l7: {
+                    l8: {
+                      l9: {
+                        l10: string
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    expectTypeOf<
+      DeepValue<DeepNonRecursive, 'l1.l2.l3.l4.l5.l6.l7.l8.l9.l10'>
+    >().toEqualTypeOf<string>()
   })
 })

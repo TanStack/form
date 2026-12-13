@@ -59,10 +59,14 @@ export type DeepKeyAndValueArray<
   TParent extends AnyDeepKeyAndValue,
   T extends ReadonlyArray<any>,
   TAcc,
+  TVisited = never,
+  TDepth extends ReadonlyArray<unknown> = [],
 > = DeepKeysAndValuesImpl<
   NonNullable<T[number]>,
   ArrayDeepKeyAndValue<TParent, T>,
-  TAcc | ArrayDeepKeyAndValue<TParent, T>
+  TAcc | ArrayDeepKeyAndValue<TParent, T>,
+  TVisited,
+  TDepth
 >
 
 export type TupleAccessor<
@@ -86,11 +90,15 @@ export type DeepKeyAndValueTuple<
   T extends ReadonlyArray<any>,
   TAcc,
   TAllKeys extends AllTupleKeys<T> = AllTupleKeys<T>,
+  TVisited = never,
+  TDepth extends ReadonlyArray<unknown> = [],
 > = TAllKeys extends any
   ? DeepKeysAndValuesImpl<
       NonNullable<T[TAllKeys]>,
       TupleDeepKeyAndValue<TParent, T, TAllKeys>,
-      TAcc | TupleDeepKeyAndValue<TParent, T, TAllKeys>
+      TAcc | TupleDeepKeyAndValue<TParent, T, TAllKeys>,
+      TVisited,
+      TDepth
     >
   : never
 
@@ -125,11 +133,15 @@ export type DeepKeyAndValueObject<
   T,
   TAcc,
   TAllKeys extends AllObjectKeys<T> = AllObjectKeys<T>,
+  TVisited = never,
+  TDepth extends ReadonlyArray<unknown> = [],
 > = TAllKeys extends any
   ? DeepKeysAndValuesImpl<
       NonNullable<T[TAllKeys]>,
       ObjectDeepKeyAndValue<TParent, T, TAllKeys>,
-      TAcc | ObjectDeepKeyAndValue<TParent, T, TAllKeys>
+      TAcc | ObjectDeepKeyAndValue<TParent, T, TAllKeys>,
+      TVisited,
+      TDepth
     >
   : never
 
@@ -143,30 +155,94 @@ export interface UnknownDeepKeyAndValue<
   value: unknown
 }
 
+type UnknownArrayAccessor<TParent extends AnyDeepKeyAndValue> =
+  `${TParent['key'] extends never ? '' : TParent['key']}[${number}]${string}`
+
+interface UnknownArrayDeepKeyAndValue<
+  TParent extends AnyDeepKeyAndValue,
+> extends AnyDeepKeyAndValue {
+  key: UnknownArrayAccessor<TParent>
+  value: unknown
+}
+
+type RecursiveDeepKeyAndValue<T, TParent extends AnyDeepKeyAndValue> =
+  | (Extract<T, ReadonlyArray<any>> extends never
+      ? never
+      : UnknownArrayDeepKeyAndValue<TParent>)
+  | (Extract<Exclude<T, ReadonlyArray<any> | Date>, object> extends never
+      ? never
+      : UnknownDeepKeyAndValue<TParent>)
+
+type VisitedTypeTag<T> = <G>() => G extends T ? 1 : 2
+
+type MaxRecursionDepth = 12
+
 export type DeepKeysAndValues<T> =
-  DeepKeysAndValuesImpl<T> extends AnyDeepKeyAndValue
-    ? DeepKeysAndValuesImpl<T>
+  DeepKeysAndValuesImpl<T> extends infer R extends AnyDeepKeyAndValue
+    ? R
     : never
 
 export type DeepKeysAndValuesImpl<
   T,
   TParent extends AnyDeepKeyAndValue = never,
   TAcc = never,
+  TVisited = never,
+  TDepth extends ReadonlyArray<unknown> = [],
 > = unknown extends T
   ? TAcc | UnknownDeepKeyAndValue<TParent>
-  : unknown extends T // this stops runaway recursion when T is any
-    ? T
-    : T extends string | number | boolean | bigint | Date
+  : [T] extends [never]
+    ? never
+    : [T] extends [string | number | boolean | bigint | symbol | Date]
       ? TAcc
-      : T extends ReadonlyArray<any>
-        ? number extends T['length']
-          ? DeepKeyAndValueArray<TParent, T, TAcc>
-          : DeepKeyAndValueTuple<TParent, T, TAcc>
-        : keyof T extends never
-          ? TAcc | UnknownDeepKeyAndValue<TParent>
-          : T extends object
-            ? DeepKeyAndValueObject<TParent, T, TAcc>
-            : TAcc
+      : TDepth['length'] extends MaxRecursionDepth
+        ? TAcc | RecursiveDeepKeyAndValue<T, TParent>
+        : VisitedTypeTag<T> extends TVisited
+          ? TAcc | RecursiveDeepKeyAndValue<T, TParent>
+          : DeepKeysAndValuesDistribute<
+              T,
+              TParent,
+              TAcc,
+              TVisited | VisitedTypeTag<T>,
+              [...TDepth, unknown]
+            >
+
+type DeepKeysAndValuesDistribute<
+  T,
+  TParent extends AnyDeepKeyAndValue,
+  TAcc,
+  TVisited,
+  TDepth extends ReadonlyArray<unknown>,
+> = T extends string | number | boolean | bigint | Date
+  ? TAcc
+  : T extends ReadonlyArray<any>
+    ? number extends T['length']
+      ? DeepKeyAndValueArray<
+          TParent,
+          T,
+          TAcc,
+          TVisited | VisitedTypeTag<T>,
+          TDepth
+        >
+      : DeepKeyAndValueTuple<
+          TParent,
+          T,
+          TAcc,
+          AllTupleKeys<T>,
+          TVisited | VisitedTypeTag<T>,
+          TDepth
+        >
+    : keyof T extends never
+      ? TAcc | UnknownDeepKeyAndValue<TParent>
+      : T extends object
+        ? DeepKeyAndValueObject<
+            TParent,
+            T,
+            TAcc,
+            AllObjectKeys<T>,
+            TVisited | VisitedTypeTag<T>,
+            TDepth
+          >
+        : TAcc
 
 export type DeepRecord<T> = {
   [TRecord in DeepKeysAndValues<T> as TRecord['key']]: TRecord['value']
