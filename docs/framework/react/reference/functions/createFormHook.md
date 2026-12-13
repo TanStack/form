@@ -16,11 +16,11 @@ Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:216](https
 
 ### TFormComponents
 
-`TFormComponents` *extends* [`ReactFormComponents`](../type-aliases/ReactFormComponents.md)
+`TFormComponents` *extends* [`ReactFormComponents`](../type-aliases/ReactFormComponents.md) = `Record`\<`never`, `never`\>
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
+`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md) = `Record`\<`never`, `never`\>
 
 ## Parameters
 
