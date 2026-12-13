@@ -48,13 +48,13 @@ const { useAppForm } = createFormHook({
 
 ### TFormComponents
 
-`TFormComponents` *extends* [`ReactFormComponents`](../type-aliases/ReactFormComponents.md)
+`TFormComponents` *extends* [`ReactFormComponents`](../type-aliases/ReactFormComponents.md) = `Record`\<`never`, `never`\>
 
 Library-managed. Do not specify explicitly.
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
+`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md) = `Record`\<`never`, `never`\>
 
 Library-managed. Do not specify explicitly.
 
@@ -80,20 +80,20 @@ or `localFirst`. Bare defaults use `replaceDefault`.
 
 ***
 
-### fieldComponents
+### fieldComponents?
 
 ```ts
-fieldComponents: TFieldComponents;
+optional fieldComponents?: TFieldComponents;
 ```
 
 Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:76](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L76)
 
 ***
 
-### formComponents
+### formComponents?
 
 ```ts
-formComponents: TFormComponents & CompatibleFormComponents<NoInfer<TFormComponents>, TFormComponents, TFieldComponents>;
+optional formComponents?: TFormComponents & CompatibleFormComponents<NoInfer<TFormComponents>, TFormComponents, TFieldComponents>;
 ```
 
 Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:70](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L70)

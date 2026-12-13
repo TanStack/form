@@ -218,6 +218,7 @@ skills:
       - Share visibility, listeners, and invalid-submit behavior while preserving local overrides and value inference.
     covers:
       - createFormHook
+      - optional field and form component registration
       - getFormHookHelpers
       - fieldComponent
       - formComponent

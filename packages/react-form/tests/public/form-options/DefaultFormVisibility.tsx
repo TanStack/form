@@ -2,8 +2,6 @@ import React from 'react'
 import { createFormHook } from '../../../src'
 
 const { useAppForm } = createFormHook({
-  fieldComponents: {},
-  formComponents: {},
   defaultOptions: {
     forms: {
       errorVisibility: ({ fieldState }) => fieldState.meta.isTouched,

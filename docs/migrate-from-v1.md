@@ -987,7 +987,6 @@ const { appFormOptions, useAppForm, defineAppFieldGroup } = createFormHook({
   fieldComponents: {
     TextField: AppTextField,
   },
-  formComponents: {},
 })
 
 const contactFieldGroup = defineAppFieldGroup(({ strict }) => ({

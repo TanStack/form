@@ -34,6 +34,7 @@ sources:
   - TanStack/form:examples/react/large-form/src/hooks/form.tsx
   - TanStack/form:packages/react-form/tests/public/field-components/*
   - TanStack/form:packages/react-form/tests/public/form-components/*
+  - TanStack/form:packages/react-form/tests/public/form-hook-options/*
   - TanStack/form:packages/react-form/tests/public/form-options/DefaultFieldBoundaries.tsx
   - TanStack/form:packages/react-form/tests/public/form-options/DefaultFormVisibility.tsx
   - TanStack/form:packages/react-form/tests/public/form-options/FieldVisibilityDefaults.tsx
@@ -49,6 +50,8 @@ sources:
 ---
 
 Define reusable controls, prepare the props that should receive a field or form, and register them once at module scope. This workflow is self-contained; no other skill is required. Preserve an existing application form hook when one already exists.
+
+`fieldComponents` and `formComponents` are independently optional. Register only the components you need; use `createFormHook({ defaultOptions })` for shared behavior without components, or `createFormHook({})` for an unconfigured application hook. The options object is still required.
 
 ## Register field and form components
 

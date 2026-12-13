@@ -232,6 +232,7 @@ skills:
           TanStack/form:examples/react/large-form/src/hooks/form.tsx,
           TanStack/form:packages/react-form/tests/public/field-components/*,
           TanStack/form:packages/react-form/tests/public/form-components/*,
+          TanStack/form:packages/react-form/tests/public/form-hook-options/*,
           TanStack/form:packages/react-form/tests/public/form-options/DefaultFieldBoundaries.tsx,
           TanStack/form:packages/react-form/tests/public/form-options/DefaultFormVisibility.tsx,
           TanStack/form:packages/react-form/tests/public/form-options/FieldVisibilityDefaults.tsx,
