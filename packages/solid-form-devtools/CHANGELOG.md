@@ -1,5 +1,11 @@
 # @tanstack/solid-form-devtools
 
+## 1.0.0-alpha.4
+
+### Minor Changes
+
+- [#2529](https://github.com/TanStack/form/pull/2529) [`f564944`](https://github.com/TanStack/form/commit/f564944005d0e14a8b9f96a0ab5f1288a08511c9) - Feat: Allow recursive types for form values
+
 ## 1.0.0-alpha.3
 
 ### Major Changes

@@ -1,5 +1,12 @@
 # @tanstack/react-form-devtools
 
+## 1.0.0-alpha.4
+
+### Patch Changes
+
+- Updated dependencies [[`8e09db8`](https://github.com/TanStack/form/commit/8e09db8da47f8cac860c4b74e64947c0cda5f41f), [`f564944`](https://github.com/TanStack/form/commit/f564944005d0e14a8b9f96a0ab5f1288a08511c9), [`4e5901f`](https://github.com/TanStack/form/commit/4e5901f65e9d746a3ab9dd18d9815a053ec78d77), [`7c7d786`](https://github.com/TanStack/form/commit/7c7d78678cdd7061b614b88dd2d5af245799a7cd), [`c29caaf`](https://github.com/TanStack/form/commit/c29caaf922175fd2a5997636ab1c7ec2dccd1514)]:
+  - @tanstack/form-devtools@1.0.0-alpha.4
+
 ## 1.0.0-alpha.3
 
 ### Major Changes
