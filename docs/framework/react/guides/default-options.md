@@ -32,8 +32,6 @@ import { createFormHook } from '@tanstack/react-form'
 
 export const { useAppForm, appFormOptions, defineAppFieldGroup } =
   createFormHook({
-    fieldComponents: {/* See guide for Field components */},
-    formComponents: {/* See guide for Form components */},
     defaultOptions: {
       // Default options for useForm
       forms: {
@@ -61,7 +59,7 @@ export const { useAppForm, appFormOptions, defineAppFieldGroup } =
   })
 ```
 
-The form hook supports UI components, but for now, we'll focus on the three functions it returns. These replace the following:
+The three functions returned by `createFormHook` replace the following:
 
 | Normal             | Form hook variant     |
 | ------------------ | --------------------- |
@@ -114,8 +112,6 @@ Sometimes, you may want to keep the default option when adding a local option. F
 import { createFormHook } from '@tanstack/react-form'
 
 const { useAppForm } = createFormHook({
-  fieldComponents: {},
-  formComponents: {},
   defaultOptions: {
     forms: {
       listeners: [
@@ -160,8 +156,6 @@ Let's configure the default logging listener to come before local listeners:
 import { createFormHook } from '@tanstack/react-form'
 
 const { useAppForm } = createFormHook({
-  fieldComponents: {},
-  formComponents: {},
   defaultOptions: {
     forms: {
       // Use an object with `value` and `behaviour` instead of passing the array directly
