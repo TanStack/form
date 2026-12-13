@@ -107,7 +107,7 @@ The three functions returned by `createFormHook` replace the following:
 | `formOptions`      | `appFormOptions`      |
 | `defineFieldGroup` | `defineAppFieldGroup` |
 
-Form hooks can also help with field components <!--TODO link to future guide--> and [default options](./default-options), but this guide focuses on form components.
+Form hooks can also help with [field components](./field-components) and [default options](./default-options), but this guide focuses on form components.
 
 In our example, we want `FormElement` to be available wherever we use a form. To pass that form to `FormElement` automatically, we'll use the `formComponent` helper:
 
@@ -221,9 +221,8 @@ export const { useAppForm } = createFormHook({
 })
 ```
 
-```tsx file="SubmitButton.tsx" fixture=react
+```tsx file="SubmitButton.tsx" fixture=reactFormHookHelpers
 import type { ReactForm } from '@tanstack/react-form'
-import { formComponent } from './Helpers'
 
 interface SubmitButtonComponentProps {
   form: ReactForm
@@ -243,9 +242,8 @@ export const SubmitButton = formComponent.create({
 })
 ```
 
-```tsx file="ResetButton.tsx" fixture=react
+```tsx file="ResetButton.tsx" fixture=reactFormHookHelpers
 import type { ReactForm } from '@tanstack/react-form'
-import { formComponent } from './Helpers'
 
 interface ResetButtonComponentProps {
   form: ReactForm
@@ -263,12 +261,6 @@ export const ResetButton = formComponent.create({
   component: ResetButtonComponent,
   replaceProperty: 'form',
 })
-```
-
-```ts file="Helpers.ts"
-import { getFormHookHelpers } from '@tanstack/react-form'
-
-export const { formComponent } = getFormHookHelpers()
 ```
 
 <!-- ::end:tabs -->
@@ -294,9 +286,8 @@ export const { useAppForm } = createFormHook({
 })
 ```
 
-```tsx file="SubmitButton.tsx" fixture=react
+```tsx file="SubmitButton.tsx" fixture=reactFormHookHelpers
 import type { ReactForm } from '@tanstack/react-form'
-import { formComponent } from './Helpers'
 
 interface SubmitButtonComponentProps {
   form: ReactForm
@@ -322,12 +313,6 @@ const SubmitButton = formComponent.create({
 })
 
 export default SubmitButton
-```
-
-```ts file="Helpers.ts"
-import { getFormHookHelpers } from '@tanstack/react-form'
-
-export const { formComponent } = getFormHookHelpers()
 ```
 
 ```tsx file="FormElement.tsx" fixture=react
@@ -403,9 +388,8 @@ function Example() {
 }
 ```
 
-```tsx file="Buttons.tsx" fixture=react
+```tsx file="Buttons.tsx" fixture=reactFormHookHelpers
 import type { ReactForm } from '@tanstack/react-form'
-import { formComponent } from './Helpers'
 
 export function FormActions() {
   return (
@@ -451,10 +435,9 @@ export const ResetButton = formComponent.create({
 })
 ```
 
-```tsx file="FormElement.tsx" fixture=react
+```tsx file="FormElement.tsx" fixture=reactFormHookHelpers
 import type { ReactForm } from '@tanstack/react-form'
 import type { ReactNode } from 'react'
-import { formComponent } from './Helpers'
 
 interface FormElementProps {
   form: ReactForm
@@ -485,12 +468,6 @@ export const FormElementComponent = formComponent.create({
   component: FormElement,
   replaceProperty: 'form',
 })
-```
-
-```ts file="Helpers.ts"
-import { getFormHookHelpers } from '@tanstack/react-form'
-
-export const { formComponent } = getFormHookHelpers()
 ```
 
 <!-- ::end:tabs -->
