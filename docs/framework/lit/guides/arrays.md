@@ -47,12 +47,17 @@ export class TestForm extends LitElement {
 
 This will generate the mapped HTML every time you run pushValue on the field:
 
-```html
-<div class="container">
-  <button type="button" @click="${()" ="">
-    { peopleField.pushValue({name: "",age: ""}) }}> Add Person
-  </button>
-</div>
+```ts
+return html`
+  <div class="container">
+    <button
+      type="button"
+      @click=${() => peopleField.pushValue({ name: '', age: '' })}
+    >
+      Add Person
+    </button>
+  </div>
+`
 ```
 
 Finally, you can use a subfield like so:
@@ -83,6 +88,13 @@ return html`
 ## Full Example
 
 ```typescript
+import { LitElement, html } from 'lit'
+import { customElement } from 'lit/decorators.js'
+
+import { TanStackFormController } from '@tanstack/lit-form'
+import { repeat } from 'lit/directives/repeat.js'
+
+@customElement('test-form')
 export class TestForm extends LitElement {
   #form = new TanStackFormController(this, {
     defaultValues: {
@@ -165,6 +177,7 @@ export class TestForm extends LitElement {
       </form>
     `;
   }
+}
 
 declare global {
   interface HTMLElementTagNameMap {
