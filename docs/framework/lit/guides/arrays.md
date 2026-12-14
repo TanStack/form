@@ -30,13 +30,21 @@ export class TestForm extends LitElement {
             name: `people`,
           },
           (peopleField) => {
-            return html`${repeat(
-              peopleField.state.value,
-              (_, index) => index,
-              (_, index) => {
-                return html` // ... `
-              },
-            )} `
+            return html`
+              ${repeat(
+                peopleField.state.value,
+                (_, index) => index,
+                (_, index) => {
+                  return html`<!-- Render the person fields here -->`
+                },
+              )}
+              <button
+                type="button"
+                @click=${() => peopleField.pushValue({ name: '', age: '' })}
+              >
+                Add Person
+              </button>
+            `
           },
         )}
       </form>
@@ -45,20 +53,7 @@ export class TestForm extends LitElement {
 }
 ```
 
-This will generate the mapped HTML every time you run pushValue on the field:
-
-```ts
-return html`
-  <div class="container">
-    <button
-      type="button"
-      @click=${() => peopleField.pushValue({ name: '', age: '' })}
-    >
-      Add Person
-    </button>
-  </div>
-`
-```
+Clicking **Add Person** calls `pushValue` on the array field. The button stays below the rows rendered by `repeat`.
 
 Finally, you can use a subfield like so:
 
