@@ -64,7 +64,7 @@ it('reruns mount validators after restoration and keeps errors from server-only 
 
 it('restores success without values and treats ordinary success flags as application data', async () => {
   const saveWithoutSnapshot = createServerSubmit(options, {
-    restoreValues: () => undefined,
+    getValuesToRestore: () => undefined,
     onSubmit: () => undefined,
   })
   const screen = await render(

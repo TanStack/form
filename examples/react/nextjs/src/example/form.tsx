@@ -3,22 +3,16 @@
 import { useActionState } from 'react'
 import { useForm } from '@tanstack/react-form'
 import { TextField } from '../components/TextField'
-import { submitProfile, submitProfileAction } from './actions'
-import { profileOptions } from './form-options'
-import type { ProfileValues } from './form-options'
+import { submitSignup, submitSignupAction } from './actions'
+import { signupOptions } from './form-options'
 
-export function ProfileForm({
-  defaultValues,
-}: {
-  defaultValues: ProfileValues
-}) {
-  const [serverState, action] = useActionState(submitProfileAction, undefined)
+export function SignupForm() {
+  const [serverState, action] = useActionState(submitSignupAction, undefined)
 
   const form = useForm({
-    ...profileOptions,
-    defaultValues,
+    ...signupOptions,
     serverState,
-    onSubmit: ({ value }) => submitProfile(value),
+    onSubmit: ({ value }) => submitSignup(value),
   })
 
   return (
@@ -34,15 +28,25 @@ export function ProfileForm({
           <TextField field={field} label="Username" autoComplete="username" />
         )}
       </form.Field>
+      <form.Field name="password">
+        {(field) => (
+          <TextField
+            field={field}
+            label="Password"
+            type="password"
+            autoComplete="new-password"
+          />
+        )}
+      </form.Field>
       <form.Subscribe selector={(state) => state.isSubmitting}>
         {(isSubmitting) => (
           <button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Saving…' : 'Save'}
+            {isSubmitting ? 'Submitting…' : 'Sign up'}
           </button>
         )}
       </form.Subscribe>
       <form.Subscribe selector={(state) => state.isSubmitSuccessful}>
-        {(success) => success && <p>Profile saved.</p>}
+        {(success) => success && <p>Sign-up form accepted.</p>}
       </form.Subscribe>
     </form>
   )

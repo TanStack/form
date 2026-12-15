@@ -57,12 +57,12 @@ describe('server validation types', () => {
     const options = { defaultValues: { name: '', password: '' } }
     createServerSubmit(options, {
       // @ts-expect-error A restored snapshot must include the password field.
-      restoreValues: (value) => ({ name: value.name }),
+      getValuesToRestore: (value) => ({ name: value.name }),
       onSubmit: () => undefined,
     })
     createServerSubmit(options, {
       // @ts-expect-error Restoration is synchronous.
-      restoreValues: async (value) => value,
+      getValuesToRestore: async (value) => value,
       onSubmit: () => undefined,
     })
   })
@@ -105,7 +105,7 @@ describe('server validation types', () => {
     })
 
     const submit = createServerSubmit(options, {
-      restoreValues: (value) => {
+      getValuesToRestore: (value) => {
         expectTypeOf(value).toEqualTypeOf<Values>()
         return value
       },

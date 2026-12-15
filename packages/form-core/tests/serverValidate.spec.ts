@@ -20,18 +20,18 @@ function expectSubmissionFailure(
 
 describe('server validation', () => {
   it('skips the native snapshot when the callback resets the form', async () => {
-    const restoreValues = vi.fn((value: { name: string }) => value)
+    const getValuesToRestore = vi.fn((value: { name: string }) => value)
     const submit = createServerSubmit(
       { defaultValues: { name: '' } },
       {
         onSubmit: ({ reset }) => reset({ name: 'Tony Smith' }),
-        restoreValues,
+        getValuesToRestore,
       },
     )
     const saved = await submit({ value: { name: 'private' }, restore: true })
     expect(saved).not.toHaveProperty('values')
     expect(JSON.stringify(saved)).not.toContain('private')
-    expect(restoreValues).not.toHaveBeenCalled()
+    expect(getValuesToRestore).not.toHaveBeenCalled()
   })
 
   it('filters invalid values before restoration and can omit the snapshot on success', async () => {
@@ -48,7 +48,7 @@ describe('server validation', () => {
     const onSubmit = vi.fn(() => undefined)
     const filtered = vi.fn()
     const submit = createServerSubmit(options, {
-      restoreValues: (value) => {
+      getValuesToRestore: (value) => {
         filtered()
         return value.username === 'admin'
           ? { username: value.username, password: '' }

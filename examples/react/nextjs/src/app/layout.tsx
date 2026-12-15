@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Edit profile',
-  description: 'Update your username with TanStack Form',
+  title: 'Sign up',
+  description: 'Restore a username after server validation with TanStack Form',
 }
 
 export default function RootLayout({

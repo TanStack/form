@@ -1,13 +1,10 @@
-import { getProfile } from '../example/db'
-import { ProfileForm } from '../example/form'
+import { SignupForm } from '../example/form'
 import { Devtools } from './devtools'
 
-export default async function Home() {
-  const { username } = await getProfile()
-
+export default function Home() {
   return (
     <>
-      <ProfileForm defaultValues={{ username }} />
+      <SignupForm />
       <Devtools />
     </>
   )

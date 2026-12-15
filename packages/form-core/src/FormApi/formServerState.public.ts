@@ -140,7 +140,7 @@ export interface ServerSubmitConfig<
    * values. Return undefined to use the application defaults. A requested
    * reset skips this callback and supplies its own values.
    */
-  restoreValues?: (value: TValues) => TValues | undefined
+  getValuesToRestore?: (value: TValues) => TValues | undefined
 }
 
 type CreateServerSubmit = <

@@ -2,51 +2,28 @@
 
 import { createServerSubmit } from '@tanstack/react-form'
 import { decode } from 'decode-formdata'
-import { getProfile, updateProfile } from './db'
-import { profileOptions } from './form-options'
-import type { ProfileValues } from './form-options'
+import { signupOptions } from './form-options'
+import type { SignupValues } from './form-options'
 
-const saveProfile = createServerSubmit(profileOptions, {
-  onSubmit: async (
-    { value, reset, createValidationError, createOutput },
-    userId: string,
-  ) => {
-    const profile = await updateProfile(userId, value.username.trim())
-    if (!profile) {
+const signup = createServerSubmit(signupOptions, {
+  // After a failed native submission, only send the username back for hydration.
+  getValuesToRestore: ({ username }) => ({ username, password: '' }),
+  onSubmit: ({ value, reset, createValidationError }) => {
+    if (value.username.trim().toLowerCase() === 'admin') {
       return createValidationError({
-        fields: { username: 'Server: This username is taken' },
+        fields: { username: 'This username is reserved.' },
       })
     }
 
-    reset(
-      { username: profile.username },
-      {
-        // We're using isSubmitSuccessful, so don't lose it
-        keepSubmitStatus: true,
-      },
-    )
-    return createOutput(profile)
+    // Reset the form, but keep the success message
+    reset(undefined, { keepSubmitStatus: true })
   },
 })
 
-export async function submitProfile(input: ProfileValues | FormData) {
-  const { id: userId } = await getProfile()
-
-  let result
-  if (input instanceof FormData) {
-    // No-JS submission, decode and let it restore values on load
-    result = await saveProfile({ value: decode(input), restore: true }, userId)
-  } else {
-    result = await saveProfile({ value: input }, userId)
-  }
-
-  if (result.success) {
-    console.info('Updated profile', result.data.id)
-  }
-
-  return result
+export async function submitSignup(value: SignupValues) {
+  return signup({ value })
 }
 
-export async function submitProfileAction(_previous: unknown, data: FormData) {
-  return submitProfile(data)
+export async function submitSignupAction(_previous: unknown, data: FormData) {
+  return signup({ value: decode(data), restore: true })
 }

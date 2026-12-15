@@ -1,26 +1,26 @@
+import type { ComponentProps } from 'react'
 import { FieldErrors } from './FieldErrors'
 import type { ReactFormField } from '@tanstack/react-form'
 
-export function TextField({
-  field,
-  label,
-  autoComplete,
-}: {
+interface TextFieldProps extends ComponentProps<'input'> {
   field: ReactFormField<string>
   label: string
-  autoComplete?: string
-}) {
+}
+
+export function TextField(props: TextFieldProps) {
+  const { label, field, ...inputProps } = props
+
   return (
     <div>
       <label>
         {label}
         <input
           name={field.name}
-          autoComplete={autoComplete}
           required
           value={field.value}
           onChange={(event) => field.handleChange(event.target.value)}
           onBlur={field.handleBlur}
+          {...inputProps}
         />
       </label>
       <FieldErrors field={field} />

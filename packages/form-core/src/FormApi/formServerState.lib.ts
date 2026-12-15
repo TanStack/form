@@ -96,7 +96,7 @@ export function createServerSubmitImpl(
   options: AnyFormOptions,
   {
     onSubmit,
-    restoreValues = (value) => value,
+    getValuesToRestore = (value) => value,
   }: ServerSubmitConfig<unknown, unknown[], unknown[], any>,
 ) {
   return async (
@@ -166,7 +166,7 @@ export function createServerSubmitImpl(
     }
 
     if (restore && !base['~tanstackForm'].reset) {
-      base.values = restoreValues(value)
+      base.values = getValuesToRestore(value)
     }
 
     return base as Result
