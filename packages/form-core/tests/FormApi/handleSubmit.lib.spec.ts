@@ -74,3 +74,61 @@ describe('form submission errors', () => {
     expect(onSubmitInvalid).not.toHaveBeenCalled()
   })
 })
+
+describe('resetting around a submission', () => {
+  it('keeps the success of a submission whose onSubmit resets the form', async () => {
+    const form = new InternalFormApi({
+      defaultValues: { title: '' },
+      onSubmit: async ({ value, formApi }) => {
+        await Promise.resolve()
+        formApi.reset(value)
+      },
+    })
+    form.setFieldValue('title', 'Saved')
+
+    await form.handleSubmit()
+
+    expect(form.defaultValues).toEqual({ title: 'Saved' })
+    expect(form.state.isDirty).toBe(false)
+    expect(form.state.isSubmitting).toBe(false)
+    expect(form.state.isSubmitSuccessful).toBe(true)
+  })
+
+  it('restores a value after a failed submission and keeps its error', async () => {
+    const form = new InternalFormApi({
+      defaultValues: { email: '', password: '' },
+      onSubmit: ({ createErrorMap }) =>
+        createErrorMap({ fields: { password: 'Wrong password' } }),
+      onSubmitInvalid: ({ formApi }) => {
+        formApi.resetField('password', { keepErrors: true })
+      },
+    })
+    const password = form._getOrCreateFieldApi({ name: 'password' })
+    password._register()
+    form.setFieldValue('email', 'tony@stark.dev')
+    form.setFieldValue('password', 'hunter2')
+
+    await form.handleSubmit()
+
+    expect(form.state.values).toEqual({ email: 'tony@stark.dev', password: '' })
+    expect(password.errors).toEqual([{ message: 'Wrong password' }])
+  })
+
+  it('restores every value after a failed submission and keeps the errors', async () => {
+    const form = new InternalFormApi({
+      defaultValues: { code: '' },
+      onSubmit: ({ createValidationError }) =>
+        createValidationError('Invalid code'),
+      onSubmitInvalid: ({ formApi }) => {
+        formApi.reset(undefined, { keepErrors: true })
+      },
+    })
+    form.setFieldValue('code', '123456')
+
+    await form.handleSubmit()
+
+    expect(form.state.values).toEqual({ code: '' })
+    expect(form.state.errors).toEqual([{ message: 'Invalid code' }])
+    expect(form.state.submissionAttempts).toBe(1)
+  })
+})

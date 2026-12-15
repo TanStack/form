@@ -361,7 +361,7 @@ it('returns a detached group callback result without changing reset state', asyn
   expect(onInvalid).toHaveBeenCalledWith({ name: 'submitted' })
 })
 
-it('keeps group submission state reset after a pending callback completes following form reset', async () => {
+it('keeps a group submission pending after a form reset until its callback completes, without its errors', async () => {
   const pending = promiseWithResolvers<string | null>()
   const screen = await render(
     <GroupSubmissionCallbacks
@@ -379,10 +379,11 @@ it('keeps group submission state reset after a pending callback completes follow
     )
 
   await screen.getByRole('button', { name: 'Reset form' }).click()
+  // The callback is on its way, so the group waits for its outcome.
   await expect
     .element(screen.getByRole('status', { name: 'Group submission state' }))
     .toHaveTextContent(
-      '{"isSubmitting":false,"isSubmitSuccessful":false,"submissionAttempts":0}',
+      '{"isSubmitting":true,"isSubmitSuccessful":false,"submissionAttempts":0}',
     )
 
   pending.resolve('Late error')

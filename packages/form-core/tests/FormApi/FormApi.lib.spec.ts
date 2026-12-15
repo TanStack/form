@@ -1157,7 +1157,7 @@ describe('InternalFormApi - reset', () => {
     expect(form.state.errors).toEqual([{ message: 'Current error' }])
   })
 
-  it('returns the result of a detached submission without changing reset state', async ({
+  it('reports the outcome of a submission reset during onSubmit, without its errors', async ({
     onTestFinished,
   }) => {
     const { promise: request, resolve: finishRequest } = promiseWithResolvers()
@@ -1179,7 +1179,8 @@ describe('InternalFormApi - reset', () => {
     expect(form.state.isSubmitting).toBe(true)
 
     form.reset({ name: 'reset value' }, { updateDefaultValues: false })
-    expect(form.state.isSubmitting).toBe(false)
+    // The request is on its way, so the form still waits for its outcome.
+    expect(form.state.isSubmitting).toBe(true)
 
     finishRequest()
 

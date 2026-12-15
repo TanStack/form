@@ -389,14 +389,20 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     return { errors: validation.errors, successful: true }
   }
 
-  /** Detaches the current attempt and clears flags, preserving the attempt count. */
+  /**
+   * Detaches the current attempt and clears flags, preserving the attempt count.
+   * An attempt whose callbacks already run stays current: its errors no longer
+   * apply, but `isSubmitting` and `isSubmitSuccessful` follow its outcome, so a
+   * reset inside `onSubmit` keeps the success.
+   */
   invalidate(): void {
     batch(() => {
       const submission = this.currentSubmission
-      this.currentSubmission = null
       submission?.invalidate()
-      this.isSubmitting.set(false)
       this.isSubmitSuccessful.set(false)
+      if (submission?.isRunningCallbacks()) return
+      this.currentSubmission = null
+      this.isSubmitting.set(false)
     })
   }
 

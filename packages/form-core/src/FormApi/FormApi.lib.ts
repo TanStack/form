@@ -78,6 +78,7 @@ import type {
 } from '../validation/errorStorage.lib'
 import type { FormSubmissionHandler } from '../submissionHandler.lib'
 import type { SubmissionAttempt } from '../submissionAttempt.lib'
+import type { ResetFieldOptions } from './FormApiFieldMethods.types.public'
 
 export interface FormMetaAtoms {
   isDirty: Atom<boolean>
@@ -280,6 +281,20 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
       this._options = { ...this._options, defaultValues: values }
     }
 
+    if (opts?.keepErrors) {
+      const previous = this._atoms.values.get()
+      batch(() => {
+        this._defaultValueCache = null
+        if (shouldUpdateDefaultValues) {
+          this._atoms.defaultValuesVersion.set((version) => version + 1)
+        }
+        this._atoms.values.set(values ?? this._options.defaultValues)
+        this._cancelChangedValidation(previous)
+      })
+      this._notifyFormListener('reset', null)
+      return
+    }
+
     batch(() => {
       this._resetSubmissions()
       this._submissionHandler.setSubmissionAttempts(0)
@@ -410,7 +425,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
 
   resetField = <TFieldName extends DeepKeys<TFormData>>(
     fieldName: TFieldName,
-    opts?: FieldApiOverrideOptions,
+    opts?: FieldApiOverrideOptions & ResetFieldOptions,
   ) => {
     const field = opts?.fieldApiOverride ?? this._tryGetFieldApi(fieldName)
     const fields = field ? collectFieldSubtree(field) : []
@@ -420,6 +435,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
         setBy(prev, fieldName, getBy(this.defaultValues, fieldName)),
       )
       this._cancelFieldValidation(fieldName)
+      if (opts?.keepErrors) return
 
       for (let index = fields.length - 1; index >= 0; index--) {
         const current = fields[index]!

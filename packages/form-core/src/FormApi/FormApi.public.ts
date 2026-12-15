@@ -151,6 +151,14 @@ export interface FormResetOptions {
    * @default true
    */
   updateDefaultValues?: boolean
+  /**
+   * Whether to restore the values only, and keep the errors with the state
+   * that shows them: touched, blurred and dirty fields, and submission attempts.
+   * Use it after a failed submission, so the user still sees why it failed.
+   *
+   * @default false
+   */
+  keepErrors?: boolean
 }
 
 /**
@@ -168,8 +176,9 @@ export interface FormResetOptions {
  * **Important:** An empty error array does not guarantee a successful submission.
  * Supersession, reset, unmount, or server-state replacement aborts the attempt's
  * signal and pending validation. Cancellation before callbacks start resolves
- * with `[]`. Callbacks that already started are still awaited, but their results
- * cannot update form state after cancellation.
+ * with `[]`. Callbacks that already started are still awaited, but their errors
+ * cannot update form state after cancellation. After a reset, their outcome
+ * still sets `isSubmitting` and `isSubmitSuccessful`.
  *
  * @param meta - Metadata for this attempt. Omission or `undefined` uses
  * the current form option's default.
@@ -188,12 +197,15 @@ export type HandleSubmitFn<in out TFormData, TSubmitMeta = undefined> = (
  * - Omitting `values` restores the current `defaultValues`.
  * - Supplying `values` also replaces `defaultValues` unless
  *   `opts.updateDefaultValues` is `false`.
+ * - `opts.keepErrors` restores the values only, and keeps errors.
  * - Results from pending validation and submission cannot update the reset state.
  *
  * @remarks
  * **Important:** Reset aborts submission signals but does not wait for callbacks
- * that already started. Their submission promises still settle with the
- * callbacks' results or exceptions.
+ * that already started. Their errors no longer apply, but `isSubmitting` and
+ * `isSubmitSuccessful` still follow their outcome, so a reset inside `onSubmit`
+ * keeps the success. Their submission promises still settle with the callbacks'
+ * results or exceptions.
  *
  * @param values - Replacement values for the entire form.
  * @typeParam TFormData - Library-managed. Do not specify explicitly.

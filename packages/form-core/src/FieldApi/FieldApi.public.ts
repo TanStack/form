@@ -10,6 +10,7 @@ import type { ReadonlyAtom } from '@tanstack/store'
 import type { FieldValidators } from '../pipeline/validation/validation.public'
 import type { ErrorVisibilityFn } from '../FormApi/errorVisibility.public'
 import type { FieldListeners } from '../pipeline/listeners/listeners.public'
+import type { ResetFieldOptions } from '../FormApi/FormApiFieldMethods.types.public'
 
 export interface BaseFieldMeta {
   isTouched: boolean
@@ -206,7 +207,7 @@ export interface FieldApi<
 
   handleBlur: FieldVoidFn
 
-  reset: FieldVoidFn
+  reset: (opts?: ResetFieldOptions) => void
 }
 
 export interface FieldApiOptions<

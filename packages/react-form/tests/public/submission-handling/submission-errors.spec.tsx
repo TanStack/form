@@ -219,7 +219,7 @@ describe.each([
       .toHaveTextContent('Rejected: undefined')
   })
 
-  it('preserves reset state when an invalid callback later allows the exception to propagate', async () => {
+  it('keeps submitting after a reset until an invalid callback lets the exception propagate', async () => {
     const invalid = promiseWithResolvers<void>()
     const onInvalid = vi.fn(() => invalid.promise)
     const screen = await render(
@@ -232,13 +232,17 @@ describe.each([
     await screen.getByRole('button', { name: 'Submit', exact: true }).click()
     await vi.waitFor(() => expect(onInvalid).toHaveBeenCalledOnce())
     await screen.getByRole('button', { name: 'Reset' }).click()
+    // The invalid callback still runs, so the form waits for its outcome.
     await expect
       .element(screen.getByRole('status', { name: 'Submitting', exact: true }))
-      .toHaveTextContent('false')
+      .toHaveTextContent('true')
     invalid.resolve()
     await expect
       .element(screen.getByRole('status', { name: 'Submission result' }))
       .toHaveTextContent('Rejected: Save failed')
+    await expect
+      .element(screen.getByRole('status', { name: 'Submitting', exact: true }))
+      .toHaveTextContent('false')
     await expect
       .element(screen.getByRole('status', { name: 'Submit successful' }))
       .toHaveTextContent('false')

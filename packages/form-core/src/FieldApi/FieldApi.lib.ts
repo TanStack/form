@@ -82,6 +82,7 @@ import type { FieldValidationOptions } from '../pipeline/validation/ownerValidat
 import type { PipelineResult } from '../pipeline/state.lib'
 import type { FieldEventOptions } from '../types.lib'
 import type { FieldErrors } from '../validation/state.public'
+import type { ResetFieldOptions } from '../FormApi/FormApiFieldMethods.types.public'
 
 export type AnyFieldApiOptions = Omit<
   FieldApiOptions<
@@ -612,8 +613,8 @@ export class InternalFieldApi<
     }
   }
 
-  reset = () => {
-    this.form.resetField(this.name, { fieldApiOverride: this })
+  reset = (opts?: ResetFieldOptions) => {
+    this.form.resetField(this.name, { ...opts, fieldApiOverride: this })
   }
 
   /**
