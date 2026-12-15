@@ -8,6 +8,7 @@ import IdentityFieldGroup from './adapter/IdentityFieldGroup.svelte'
 import ParityForm from './adapter/ParityForm.svelte'
 import Composition from './adapter/Composition.svelte'
 import FormFieldComponents from './adapter/FormFieldComponents.svelte'
+import ReactiveState from './adapter/ReactiveState.svelte'
 
 describe('Svelte Form v2 adapter', () => {
   it('renders reactive fields, arrays, subscriptions, groups, and resets', async () => {
@@ -42,6 +43,24 @@ describe('Svelte Form v2 adapter', () => {
     expect(getByTestId('items')).toHaveTextContent('reset')
     expect(getByTestId('group-value')).toHaveTextContent('Reset Guest')
     await expect.element(selectedGuest).toHaveTextContent('Reset Guest')
+  })
+
+  it('reads the form state reactively, one key at a time', async () => {
+    let successReads = 0
+    const { getByLabelText, getByRole, getByTestId } = await render(
+      ReactiveState,
+      { onSuccessRead: () => successReads++ },
+    )
+    expect(getByTestId('submitted')).toHaveTextContent('false')
+
+    await userEvent.type(getByLabelText('Name'), 'Tony')
+    expect(getByTestId('length')).toHaveTextContent('4')
+    // Typing changed the values, not isSubmitSuccessful.
+    expect(successReads).toBe(1)
+
+    await getByRole('button', { name: 'Submit' }).click()
+    await expect.element(getByTestId('submitted')).toHaveTextContent('true')
+    expect(successReads).toBe(2)
   })
 
   it('provides typed app field and form contexts through form groups', async () => {

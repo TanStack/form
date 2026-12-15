@@ -117,8 +117,8 @@ with `createErrorMap`:
 </script>
 ```
 
-Use `form.Subscribe` to reactively select form-level issues from
-`form.state.errors`. Lower-level integrations can subscribe to `form.atom`.
+Read form-level issues from `form.state.errors`, which is reactive. Lower-level
+integrations can subscribe to `form.atom`.
 Field-routed issues appear in the corresponding `field.errors`.
 
 ## Asynchronous validation and debouncing
@@ -256,19 +256,16 @@ Endpoint validation belongs in `onSubmit`. Return
 
 `form.handleSubmit()` skips `onSubmit` when validation fails and resolves with
 the validation errors. `onSubmitInvalid` is currently available on form groups;
-root-form support is planned but not yet implemented. Subscribe to `canSubmit`
+root-form support is planned but not yet implemented. Read `canSubmit`
 and `isSubmitting` to reflect that state in the submit UI:
 
 ```svelte
-<form.Subscribe
-  selector={(state) => [state.canSubmit, state.isSubmitting]}
+<button
+  type="submit"
+  disabled={!form.state.canSubmit || form.state.isSubmitting}
 >
-  {#snippet children([canSubmit, isSubmitting])}
-    <button type="submit" disabled={!canSubmit || isSubmitting}>
-      {isSubmitting ? 'Submitting…' : 'Submit'}
-    </button>
-  {/snippet}
-</form.Subscribe>
+  {form.state.isSubmitting ? 'Submitting…' : 'Submit'}
+</button>
 ```
 
 If a disabled submit button would hide useful validation feedback, keep it

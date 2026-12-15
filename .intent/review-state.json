@@ -3,7 +3,7 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "fd5e1e8d161c80bc0da004c764dd5f12b720b5f0929c22eef29deeef5142eff9",
+      "fingerprint": "b6def2ede733f67d249dd804d25c25f2d59a3b390cb098e0e32c8635b6e471c0",
       "snapshot": {
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
         "examples/lit/query-integration/src/index.ts": "a4542f6acaf0697658181caf49ab0f9e746d9a947eeb1940247bc5058a46c970",
@@ -11,7 +11,7 @@
         "examples/react/basic-splitting-form/src/sharedForm.ts": "38b1c538d02c1f2238e3c85f82d56b6528d2034ccbf07cc8df596cacb17a71c9",
         "examples/react/query-integration/src/app.tsx": "941fe25bd41a8acab93dedbba8ca501943db5f29c0ed112ca2e28a7b07b5751f",
         "examples/solid/query-integration/src/App.tsx": "5d609f2135f4bd07a9399026e7a4075b4f9c9089501ff471f2c10a097d4bda43",
-        "examples/svelte/query-integration/src/QueryForm.svelte": "ef5b3ec7d42f9a254ebfcab77846529eddf139ccd239a98c55c93269356a6646",
+        "examples/svelte/query-integration/src/QueryForm.svelte": "f081be81f9c76505bd442a6310711a6127ec183a26400675c51eeb4fe22b000b",
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
@@ -73,12 +73,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
-      "outcome": "updated",
-      "reason": "Mapped the moved Svelte form factory, application options and inference test. Shared guidance already preserves typed adapter helpers.",
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "outcome": "no-change",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "packages/form-core/skills/form-options/SKILL.md",
-        "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte"
+        "Changed: examples/svelte/query-integration/src/QueryForm.svelte at 200228540c7b7bd8751eea360d81583c11807774"
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
@@ -192,7 +191,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "db8b990ed3688098a9dd097720345132c33bf7c68804c03517d91fc16fc9fc09",
+      "fingerprint": "9748ba6a40cc63ed1a365a460a0aa4dab5eeff754f579e8c594cd7751cb284dd",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "_artifacts/domain_map.yaml": "960fc15c0d36ce6e7a07f26aff98506cee6efabb9d38e0439a2e6c47f354f82f",
@@ -256,7 +255,7 @@
         "examples/react/tanstack-start/src/form.ts": "2dc1b57a3c53f89922e97a5882c6e81e9130d029b4f65dca9f23c563549e57f5",
         "examples/react/tanstack-start/src/routes/index.tsx": "97dab4dddc0b93a8dae4d5da6fd5af039985770642fb14f08185553f78845d0c",
         "examples/solid/query-integration/src/App.tsx": "5d609f2135f4bd07a9399026e7a4075b4f9c9089501ff471f2c10a097d4bda43",
-        "examples/svelte/query-integration/src/QueryForm.svelte": "ef5b3ec7d42f9a254ebfcab77846529eddf139ccd239a98c55c93269356a6646",
+        "examples/svelte/query-integration/src/QueryForm.svelte": "f081be81f9c76505bd442a6310711a6127ec183a26400675c51eeb4fe22b000b",
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
@@ -368,11 +367,9 @@
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
-        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
-        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/skills/app-forms/SKILL.md": "a9cc7b03788d0d5a881ffb758ac7f9b9604f545a6c0e0116e5123953bee6d587",
@@ -535,11 +532,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "98ef4d64f77c0cef493df87fa5924a4e13dbb9c7",
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
       "outcome": "no-change",
-      "reason": "The workspace ignore rule preserves the Svelte option inference and prop-name mappings. No further guidance changes are needed.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml at 98ef4d64f77c0cef493df87fa5924a4e13dbb9c7"
+        "Changed: examples/svelte/query-integration/src/QueryForm.svelte at 200228540c7b7bd8751eea360d81583c11807774"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -2090,32 +2087,27 @@
       ]
     },
     "source:docs/framework/svelte/guides/validation.md": {
-      "fingerprint": "fb901396099873698eb778c5c07a9e4acd56379eaec8d4a0e0c103121795c9d7",
+      "fingerprint": "9e1d7bf4ff18e508c51ff638b541a2f3316f54884588bdf3c3dc9fc95d215bd6",
       "snapshot": {
-        "docs/framework/svelte/guides/validation.md": "077af30ff258580ab65d67f3f434e0805378b9bf6f143796d1b36bd4eebf5e78"
+        "docs/framework/svelte/guides/validation.md": "72ec7ff90e5a94a92a07a99bb3bd3e3c7a87f819359724ff68b1376022fc044b"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
-      "outcome": "updated",
-      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "outcome": "no-change",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Inspected the docs/framework/svelte/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "Changed: docs/framework/svelte/guides/validation.md at 200228540c7b7bd8751eea360d81583c11807774"
       ]
     },
     "source:docs/framework/svelte/quick-start.md": {
-      "fingerprint": "a6ac29bfeef6ede41919b11073939fbffa9d3ef4001a0c2be436fe5579c2fc48",
+      "fingerprint": "aa70ef4b3b0b5e06842b707bf83e31873ab685dea20fade3ee6206967ffb255c",
       "snapshot": {
-        "docs/framework/svelte/quick-start.md": "a098d9c338b688c8bad26c80c1b63a730ec4658c748f5247dc269fa561f5dda0"
+        "docs/framework/svelte/quick-start.md": "77cb37dd9ccc4f7b02c35466e95c8faf33ce164155f80fb7d8e295bcb25202e5"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
       "outcome": "no-change",
-      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/svelte/quick-start.md; its only additions are the three-line warning block.",
-        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+        "Changed: docs/framework/svelte/quick-start.md at 200228540c7b7bd8751eea360d81583c11807774"
       ]
     },
     "source:docs/framework/vue/guides/async-initial-values.md": {
@@ -3539,16 +3531,15 @@
       ]
     },
     "source:examples/svelte/basic-splitting-form/src/FormSubmitButton.svelte": {
-      "fingerprint": "b09e9467f9ab94559a0ebeb71dde47806a5a261fc68b0b342a0450221e4702fb",
+      "fingerprint": "e9c077fc64ef60a182c5c5b9f2411797a2ba23708c224da0fb4bf53919b7732f",
       "snapshot": {
-        "examples/svelte/basic-splitting-form/src/FormSubmitButton.svelte": "47012c75a0f4bf6cea9620562648861b6fdfeab0d857c557f5aa43ae0e0394de"
+        "examples/svelte/basic-splitting-form/src/FormSubmitButton.svelte": "f40c13d2b6638b629c85d246cf00eda621fbb8a6d110e6465d591db5f5ba3117"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
       "outcome": "no-change",
-      "reason": "This svelte example migrates its annotation helpers/shared aliases; the Lit query example additionally types controller updates through shared options. It does not change the shared options or validation task covered by the core skills. Adapter rendering workflows remain an explicit planning gap, so no new skill or redundant source mapping is justified.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Inspected the branch diff for examples/svelte/basic-splitting-form/src/FormSubmitButton.svelte against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Compared the example/doc diff with its adapter-owned annotation definitions; reviewed Solid accessor and Lit controller/update semantics where applicable. No runtime check of this adapter example was run."
+        "Changed: examples/svelte/basic-splitting-form/src/FormSubmitButton.svelte at 200228540c7b7bd8751eea360d81583c11807774"
       ]
     },
     "source:examples/svelte/basic-splitting-form/src/StringField.svelte": {
@@ -7779,15 +7770,15 @@
       ]
     },
     "source:examples/svelte/large-form/src/components/SubscribeButton.svelte": {
-      "fingerprint": "b9c87d6597435d6d86e8fbf84ee78b9976b4beb67290f27e93968265cc0e19b7",
+      "fingerprint": "a0a003dd128abeffbe2dd0cce50997d6b8f43250a2b9a7d6fdb26b29acc85f71",
       "snapshot": {
-        "examples/svelte/large-form/src/components/SubscribeButton.svelte": "e8789226412f1b89ca78c8a581b626115627f0e73bd0d641b2f57652ee9cc0d9"
+        "examples/svelte/large-form/src/components/SubscribeButton.svelte": "b57f60d8d191694c325af1c68e23c718f074d787e1818a78878f897020e68366"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Changed: examples/svelte/large-form/src/components/SubscribeButton.svelte in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: examples/svelte/large-form/src/components/SubscribeButton.svelte at 200228540c7b7bd8751eea360d81583c11807774"
       ]
     },
     "source:examples/svelte/large-form/src/features/people/Page.svelte": {
@@ -7815,15 +7806,15 @@
       ]
     },
     "source:examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte": {
-      "fingerprint": "542e007793a8b36de060395c1b3fb20234aff21a25195c36a680cc5e9d0c85ba",
+      "fingerprint": "d0e2bcde330c56a0a83ba63268ae6ebb6d616adc06c217c18d2dc0724409b839",
       "snapshot": {
-        "examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte": "e8789226412f1b89ca78c8a581b626115627f0e73bd0d641b2f57652ee9cc0d9"
+        "examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte": "b57f60d8d191694c325af1c68e23c718f074d787e1818a78878f897020e68366"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Changed: examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte at 200228540c7b7bd8751eea360d81583c11807774"
       ]
     },
     "source:examples/svelte/multi-step-wizard/src/features/wizard/Page.svelte": {
@@ -7992,16 +7983,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter.test.ts": {
-      "fingerprint": "16dff9f65164198680195d9b0f3c3dbfd799c725530f627f8989e12f4817019d",
+      "fingerprint": "6419dcdff3674f3624dea1d339715acc097ce08093d8b708f57f9a38b7a7ff02",
       "snapshot": {
-        "packages/svelte-form/tests/adapter.test.ts": "6b776222a458dcd508a39c81b1a14ab8e3b94954d8a0c92007ab6b85c4de1977"
+        "packages/svelte-form/tests/adapter.test.ts": "960b86febad408ae5c4e4e1603e253131704c01e2588dc2415b436d48aab395c"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
       "outcome": "no-change",
-      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "packages/svelte-form/tests/adapter.test.ts",
-        "_artifacts/skill_spec.md"
+        "Changed: packages/svelte-form/tests/adapter.test.ts at 200228540c7b7bd8751eea360d81583c11807774"
       ]
     },
     "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
@@ -8246,16 +8236,15 @@
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": {
-      "fingerprint": "61d5476ad736fcd361e582a6db084e6f18675874f1ab8c4d9afb4a9f3bf871dd",
+      "fingerprint": "52e8d34b50058b37474fdbf654af1ff4a36f39333f81f0854e8057f906caf873",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": "f7e5fefc710ba9d4407c9aa05b4f6d5b04e1f89dba1ce6cf9d87c9cbdb0b828d"
+        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": "501029f4002c51659955d286301b822ee925bc0f66fdb041b8feb0af015571d9"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
       "outcome": "no-change",
-      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts",
-        "_artifacts/skill_spec.md"
+        "Changed: packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts at 200228540c7b7bd8751eea360d81583c11807774"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": {
@@ -8490,6 +8479,78 @@
       "evidence": [
         "packages/svelte-form/tests/public/field-components/field-components.spec.ts",
         "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:examples/svelte/array/src/ArrayForm.svelte": {
+      "fingerprint": "c1789378d78d35c6e2a931ec7c7fb1ae08fa1b7b3d6001a58b520fdfef16855a",
+      "snapshot": {
+        "examples/svelte/array/src/ArrayForm.svelte": "9d76d66470193712f37f587f4250e009840451d9f1878a7927d27bbd5e7e618c"
+      },
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "outcome": "no-change",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "evidence": [
+        "Changed: examples/svelte/array/src/ArrayForm.svelte at 200228540c7b7bd8751eea360d81583c11807774"
+      ]
+    },
+    "source:examples/svelte/basic/src/App.svelte": {
+      "fingerprint": "a58a67f91349797ee1d4e491597de9c5e00fdca21121cc8898db301821b342fa",
+      "snapshot": {
+        "examples/svelte/basic/src/App.svelte": "5e34da29b6f840e405461b58d1cfd6065749f7eb7cb2838c8001e4a1fcf93fde"
+      },
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "outcome": "no-change",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "evidence": [
+        "Changed: examples/svelte/basic/src/App.svelte at 200228540c7b7bd8751eea360d81583c11807774"
+      ]
+    },
+    "source:examples/svelte/field-groups/src/App.svelte": {
+      "fingerprint": "52313584a0bb0ab69df3daf0b453b9c04a18d7fe99b9dd608fc1f0c7dbde0d8a",
+      "snapshot": {
+        "examples/svelte/field-groups/src/App.svelte": "cb5d4305cc942e2fe0caa1ed247c0031b0a7022d6518f11f77aed15d2a1b0d72"
+      },
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "outcome": "no-change",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "evidence": [
+        "Changed: examples/svelte/field-groups/src/App.svelte at 200228540c7b7bd8751eea360d81583c11807774"
+      ]
+    },
+    "source:examples/svelte/simple/src/App.svelte": {
+      "fingerprint": "775c1f2e466ada0f88ef4457993bd352d1b3e420312c457e3a30de6fe338b5f8",
+      "snapshot": {
+        "examples/svelte/simple/src/App.svelte": "25f6d3ceddcfa6d1ebb64cb4c3efa3a479080241aa65a71a921f9459a8a3d309"
+      },
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "outcome": "no-change",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "evidence": [
+        "Changed: examples/svelte/simple/src/App.svelte at 200228540c7b7bd8751eea360d81583c11807774"
+      ]
+    },
+    "source:examples/svelte/standard-schema/src/App.svelte": {
+      "fingerprint": "a21df23d45b00182f1a0275bfeed26c6ef233cda5aee1e6a3625ff2ee36ad989",
+      "snapshot": {
+        "examples/svelte/standard-schema/src/App.svelte": "55b480d605e816e9479c9d76a8d6f458d0507e2602ba4d789531ec68f034a2ee"
+      },
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "outcome": "no-change",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "evidence": [
+        "Changed: examples/svelte/standard-schema/src/App.svelte at 200228540c7b7bd8751eea360d81583c11807774"
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/ReactiveState.svelte": {
+      "fingerprint": "9e0461ef91fcd7e8b54de5c1c5ec4b887735b718bacecf513f72b170be28a98e",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/ReactiveState.svelte": "aa9015d7265c7b9c85b71b40e95caff10069da14736d5c12f90c766672578478"
+      },
+      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "outcome": "no-change",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/ReactiveState.svelte at 200228540c7b7bd8751eea360d81583c11807774"
       ]
     }
   }

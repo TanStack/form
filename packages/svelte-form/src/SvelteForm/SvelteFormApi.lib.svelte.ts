@@ -1,6 +1,7 @@
 import { InternalFormApi } from '@tanstack/form-core/internals'
 import { useSelector } from '@tanstack/svelte-store'
 import { onMount } from 'svelte'
+import { createSubscriber } from 'svelte/reactivity'
 import Subscribe from '../Subscribe.svelte'
 import { withComponentProps } from '../utils.lib.js'
 import Field from './Field.svelte'
@@ -29,6 +30,11 @@ export class InternalSvelteFormApi
   ) {
     super(options, defaultOptions)
 
+    Object.defineProperty(this, 'state', {
+      configurable: true,
+      get: createReactiveState(this.atom),
+    })
+
     this.Field = ((internals, props) =>
       Field(
         internals,
@@ -50,6 +56,42 @@ export class InternalSvelteFormApi
         withComponentProps(props, { form: this }),
       )) as InternalSvelteFormApi['FormGroup']
   }
+}
+
+/**
+ * Reads the state of a form reactively, one key at a time: markup that reads
+ * `form.state.isSubmitting` updates only when `isSubmitting` changes. Each read
+ * returns the current state, so the form itself never reads a stale one.
+ */
+function createReactiveState<TState extends object>(atom: {
+  get: () => TState
+  subscribe: (listener: (state: TState) => void) => { unsubscribe: () => void }
+}): () => TState {
+  const subscribers = new Map<PropertyKey, () => void>()
+  const track = (key: PropertyKey) => {
+    let subscribe = subscribers.get(key)
+    if (!subscribe) {
+      subscribe = createSubscriber((update) => {
+        let current = Reflect.get(atom.get(), key)
+        return atom.subscribe((state) => {
+          const next = Reflect.get(state, key)
+          if (Object.is(next, current)) return
+          current = next
+          update()
+        }).unsubscribe
+      })
+      subscribers.set(key, subscribe)
+    }
+    subscribe()
+  }
+
+  return () =>
+    new Proxy(atom.get(), {
+      get(target, key, receiver) {
+        track(key)
+        return Reflect.get(target, key, receiver)
+      },
+    })
 }
 
 export function initializeForm(options: AnyFormOptions): InternalSvelteFormApi {

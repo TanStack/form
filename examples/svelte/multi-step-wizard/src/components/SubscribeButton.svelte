@@ -4,8 +4,4 @@
   const { form, label }: { form: SvelteForm; label: string } = $props()
 </script>
 
-<form.Subscribe selector={(state) => state.isSubmitting}>
-  {#snippet children(isSubmitting)}
-    <button type="submit" disabled={isSubmitting}>{label}</button>
-  {/snippet}
-</form.Subscribe>
+<button type="submit" disabled={form.state.isSubmitting}>{label}</button>

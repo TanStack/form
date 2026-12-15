@@ -62,11 +62,7 @@
       form={budgetForm}
       fields={{ minimum: 'filters.minBudget', maximum: 'filters.maxBudget' }}
     />
-    <budgetForm.Subscribe selector={(state) => state.values.filters}>
-      {#snippet children(filters)}
-        <pre>{JSON.stringify(filters, null, 2)}</pre>
-      {/snippet}
-    </budgetForm.Subscribe>
+    <pre>{JSON.stringify(budgetForm.state.values.filters, null, 2)}</pre>
   </section>
   <section>
     <h2>Swappable Date Ranges Form</h2>
