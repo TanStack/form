@@ -7,7 +7,7 @@ export interface InitialFormMeta {
   fieldValidationCount: number
   validationCount: number
   isSubmitting: boolean
-  isSubmitSuccessful: boolean
+  isSubmitSuccessful: boolean | undefined
   submissionAttempts: number
 }
 
@@ -46,7 +46,7 @@ export function createInitialFormState<TFormData>({
     fieldValidationCount: 0,
     validationCount: hasPendingMount ? 1 : 0,
     isSubmitting: false,
-    isSubmitSuccessful: serverState?.success ?? false,
+    isSubmitSuccessful: serverState?.success,
     submissionAttempts: serverState ? 1 : 0,
   }
 

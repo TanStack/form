@@ -158,7 +158,8 @@ export interface BaseSubmitContext<
    * Signals when this submission attempt is invalidated.
    *
    * - A newer submission of the same form or group aborts the signal.
-   * - A reset or unmount also aborts it.
+   * - Unmount aborts it. Reset also aborts it unless you pass
+   *   `keepSubmitStatus: true` to the submitting form or group.
    * - Field edits during a submission do not abort the signal.
    * - The same signal is passed to this attempt's `onSubmitInvalid`, if it runs.
    *
@@ -271,9 +272,10 @@ export interface SubmitInvalidContext<TSubmitMeta = undefined> {
   /**
    * The same signal passed to this attempt's `onSubmit`, if it ran.
    *
-   * Supersession, reset, or unmount aborts the signal. A running callback is
-   * still awaited. Aborting the signal leaves `reason` unchanged and does
-   * not automatically suppress exceptions.
+   * A newer submission or unmount aborts the signal. Reset also aborts it
+   * unless you pass `keepSubmitStatus: true` to the submitting form or group.
+   * A running callback is still awaited. Aborting the signal leaves `reason`
+   * unchanged and does not automatically suppress exceptions.
    */
   signal: AbortSignal
   /**

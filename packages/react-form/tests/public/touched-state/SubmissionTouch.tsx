@@ -61,6 +61,23 @@ export function SubmissionTouch({
                 <button onClick={() => group.handleSubmit()}>
                   Submit group
                 </button>
+                <group.Subscribe selector={(state) => state.isSubmitted}>
+                  {(submitted) => (
+                    <output aria-label="Group submitted">
+                      {String(submitted)}
+                    </output>
+                  )}
+                </group.Subscribe>
+                <button
+                  onClick={() =>
+                    group.reset({
+                      keepSubmissionAttempts: true,
+                      keepSubmitStatus: true,
+                    })
+                  }
+                >
+                  Keep group submission
+                </button>
                 <button onClick={() => group.reset()}>Reset group</button>
               </>
             )}
@@ -149,6 +166,16 @@ export function SubmissionTouch({
         )}
       </form.Subscribe>
       <button onClick={() => form.handleSubmit()}>Submit form</button>
+      <button
+        onClick={() =>
+          form.reset(undefined, {
+            keepSubmissionAttempts: true,
+            keepSubmitStatus: true,
+          })
+        }
+      >
+        Keep form submission
+      </button>
       <button onClick={() => form.reset()}>Reset form</button>
       <button onClick={() => setReceived(true)}>Apply server state</button>
       <button onClick={() => setShowGroup((previous) => !previous)}>

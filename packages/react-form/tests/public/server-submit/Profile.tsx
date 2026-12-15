@@ -88,7 +88,15 @@ export function Profile({
       >
         {(state) => <output aria-label="Form">{state}</output>}
       </form.Subscribe>
+      <form.Subscribe selector={(s) => s.isSubmitted}>
+        {(submitted) => (
+          <output aria-label="Submitted">{String(submitted)}</output>
+        )}
+      </form.Subscribe>
       <button onClick={() => setRefresh(true)}>Refresh</button>
+      <button onClick={() => form.reset(undefined, { keepSubmitStatus: true })}>
+        Keep status
+      </button>
       <button onClick={() => form.reset()}>Reset</button>
       <button onClick={() => form.handleSubmit().then(completed)}>Save</button>
     </>

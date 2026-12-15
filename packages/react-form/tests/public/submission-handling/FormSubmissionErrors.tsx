@@ -57,11 +57,15 @@ export function FormSubmissionErrors({
       <form.Subscribe
         selector={(state) => ({
           isSubmitting: state.isSubmitting,
+          isSubmitted: state.isSubmitted,
+          isValid: state.isValid,
           isSubmitSuccessful: state.isSubmitSuccessful,
         })}
       >
         {(state) => (
           <>
+            <output aria-label="Valid">{String(state.isValid)}</output>
+            <output aria-label="Submitted">{String(state.isSubmitted)}</output>
             <output aria-label="Submitting">
               {String(state.isSubmitting)}
             </output>
@@ -71,6 +75,12 @@ export function FormSubmissionErrors({
           </>
         )}
       </form.Subscribe>
+      <button
+        type="button"
+        onClick={() => form.reset(undefined, { keepSubmitStatus: true })}
+      >
+        Keep status
+      </button>
       <button type="submit">Submit</button>
       <button type="button" onClick={() => form.reset()}>
         Reset

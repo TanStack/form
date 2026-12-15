@@ -15,6 +15,7 @@ import {
   isSubmitError,
   submitErrorSymbol,
 } from './submissionError.lib'
+import type { FormGroupResetOptions } from './FormGroupApi/FormGroupApi.public'
 import type { ServerSubmitResult } from './FormApi/formServerState.public'
 import type { SubmissionInput } from './submissionAttempt.lib'
 import type {
@@ -59,6 +60,7 @@ type FieldRuns = Array<
 
 export interface SubmissionStateAtoms {
   isSubmitting: ReadonlyAtom<boolean>
+  isSubmitted: ReadonlyAtom<boolean>
   isSubmitSuccessful: ReadonlyAtom<boolean>
   submissionAttempts: ReadonlyAtom<number>
 }
@@ -148,27 +150,30 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
   > | null = null
   private readonly adapter: SubmissionHandlerAdapter<TValue, TInstance>
   private readonly isSubmitting: Atom<boolean>
+  private readonly isSubmitted: Atom<boolean>
   private readonly isSubmitSuccessful: Atom<boolean>
   private readonly submissionAttempts: Atom<number>
   readonly atoms: SubmissionStateAtoms
 
   private readonly finishSubmission: (
     submission: SubmissionAttempt<FormattedValidationError<TValue>>,
-    successful: boolean,
+    successful: boolean | undefined,
   ) => void
 
   constructor(
     adapter: SubmissionHandlerAdapter<TValue, TInstance>,
     initialSubmissionAttempts = 0,
-    initialSubmitSuccessful = false,
+    initialSubmitSuccessful?: boolean,
   ) {
     this.adapter = adapter
     this.submissionAttempts = createAtom(initialSubmissionAttempts)
-    this.isSubmitSuccessful = createAtom(initialSubmitSuccessful)
+    this.isSubmitted = createAtom(initialSubmitSuccessful !== undefined)
+    this.isSubmitSuccessful = createAtom(initialSubmitSuccessful ?? false)
     this.isSubmitting = createAtom(false)
 
     this.atoms = {
       isSubmitting: this.isSubmitting,
+      isSubmitted: this.isSubmitted,
       isSubmitSuccessful: this.isSubmitSuccessful,
       submissionAttempts: this.submissionAttempts,
     }
@@ -178,7 +183,10 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
       this.currentSubmission = null
       batch(() => {
         this.isSubmitting.set(false)
-        this.isSubmitSuccessful.set(successful)
+        if (successful !== undefined) {
+          this.isSubmitted.set(true)
+          this.isSubmitSuccessful.set(successful)
+        }
       })
     }
   }
@@ -410,26 +418,40 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     if (shouldThrow) throw failure.error
   }
 
-  /** Detaches the current attempt and restores the supplied success flag without changing the attempt count. */
-  invalidate(isSubmitSuccessful = false): void {
+  reset(opts: FormGroupResetOptions = {}): void {
+    batch(() => {
+      const { keepSubmissionAttempts = false, keepSubmitStatus = false } = opts
+
+      if (!keepSubmissionAttempts) {
+        this.submissionAttempts.set(0)
+      }
+
+      if (!keepSubmitStatus) {
+        this.invalidate()
+      } else {
+        // cancel() only discards attempts that are still validating.
+        this.currentSubmission?.cancel()
+      }
+    })
+  }
+
+  /** Detach the attempt and restore the initial outcome, if any, on cleanup. */
+  invalidate(isSubmitSuccessful?: boolean): void {
     batch(() => {
       const submission = this.currentSubmission
       this.currentSubmission = null
       submission?.invalidate()
       this.isSubmitting.set(false)
-      this.isSubmitSuccessful.set(isSubmitSuccessful)
+      this.isSubmitted.set(isSubmitSuccessful !== undefined)
+      this.isSubmitSuccessful.set(isSubmitSuccessful ?? false)
     })
-  }
-
-  setSubmissionAttempts(attempts: number): void {
-    this.submissionAttempts.set(attempts)
   }
 }
 
 export function createFormSubmissionHandler<TFormData>(
   form: InternalFormApi<TFormData>,
   initialSubmissionAttempts: number,
-  initialSubmitSuccessful: boolean,
+  initialSubmitSuccessful: boolean | undefined,
 ): FormSubmissionHandler<TFormData> {
   return new SubmissionHandler<TFormData, InternalFormValidatorInstance>(
     {

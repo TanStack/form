@@ -68,6 +68,10 @@ function FormGroupTypes() {
       ]}
     >
       {(group) => {
+        expectTypeOf(form.state.isSubmitted).toEqualTypeOf<boolean>()
+        group.reset({ keepSubmitStatus: true, keepSubmissionAttempts: true })
+        // @ts-expect-error Only form resets accept replacement defaults
+        group.reset({ updateDefaultValues: false })
         expectTypeOf(group.atom.get().values.name).toEqualTypeOf<string>()
         group.state.values.name
         expectTypeOf(group.state.isTouched).toEqualTypeOf<boolean>()
@@ -278,6 +282,7 @@ function FormGroupSubscribeTypes() {
               expectTypeOf(state.isInvalid).toEqualTypeOf<boolean>()
               expectTypeOf(state.canSubmit).toEqualTypeOf<boolean>()
               expectTypeOf(state.isSubmitting).toEqualTypeOf<boolean>()
+              expectTypeOf(state.isSubmitted).toEqualTypeOf<boolean>()
               expectTypeOf(state.isSubmitSuccessful).toEqualTypeOf<boolean>()
               expectTypeOf(state.isValidating).toEqualTypeOf<boolean>()
               expectTypeOf(state.submissionAttempts).toEqualTypeOf<number>()

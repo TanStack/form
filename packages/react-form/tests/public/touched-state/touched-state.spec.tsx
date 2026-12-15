@@ -283,3 +283,30 @@ it('protects unmounted values from refreshed defaults after a form submission', 
     .element(screen.getByRole('status', { name: 'Name touched' }))
     .toHaveTextContent('true')
 })
+
+it('keeps group attempts and parent touch only until the containing form resets', async () => {
+  const screen = await render(<SubmissionTouch onEmailSubmit={() => null} />)
+  await screen.getByLabelText('Name', { exact: true }).fill('Edited')
+  await screen.getByText('Submit group').click()
+  const submitted = screen.getByLabelText('Group submitted')
+  const attempts = screen.getByLabelText('Group attempts')
+  await expect.element(submitted).toHaveTextContent('true')
+  await screen.getByText('Keep group submission').click()
+  await expect.element(attempts).toHaveTextContent('1')
+  await expect.element(submitted).toHaveTextContent('true')
+  await expect
+    .element(screen.getByLabelText('Name touch'))
+    .toHaveTextContent('{"touched":true,"self":false}')
+  await expect
+    .element(screen.getByLabelText('Name errors'))
+    .toHaveTextContent('None')
+  await expect
+    .element(screen.getByLabelText('Form touched'))
+    .toHaveTextContent('true')
+  await screen.getByText('Keep form submission').click()
+  await expect.element(attempts).toHaveTextContent('0')
+  await expect.element(submitted).toHaveTextContent('false')
+  await expect
+    .element(screen.getByLabelText('Form touched'))
+    .toHaveTextContent('false')
+})

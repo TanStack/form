@@ -29,6 +29,9 @@ it('restores the snapshot once and resets to updated defaults', async () => {
   const field = screen.getByLabelText('Field')
   const form = screen.getByLabelText('Form')
   await expect.element(form).toHaveTextContent('1 false false false Mounted')
+  await expect
+    .element(screen.getByLabelText('Submitted'))
+    .toHaveTextContent('true')
   await expect.element(field).toHaveTextContent('true false false Taken')
   await screen.getByText('Refresh').click()
   await expect.element(name).toHaveValue('Posted')
@@ -36,6 +39,9 @@ it('restores the snapshot once and resets to updated defaults', async () => {
   await screen.getByText('Reset').click()
   await expect.element(name).toHaveValue('New')
   await expect.element(form).toHaveTextContent('0 false false true')
+  await expect
+    .element(screen.getByLabelText('Submitted'))
+    .toHaveTextContent('false')
   expect(submit).not.toHaveBeenCalled()
   expect(invalid).not.toHaveBeenCalled()
 })
@@ -94,9 +100,21 @@ it('clears a restored success on reset even while the result remains supplied', 
   const name = screen.getByLabelText('Name', { exact: true })
   await expect.element(name).toHaveValue('Saved')
   await expect.element(form).toHaveTextContent('1 true false false')
+  await expect
+    .element(screen.getByLabelText('Submitted'))
+    .toHaveTextContent('true')
+  await screen.getByText('Keep status').click()
+  await expect.element(name).toHaveValue('Default')
+  await expect.element(form).toHaveTextContent('0 true false true')
+  await expect
+    .element(screen.getByLabelText('Submitted'))
+    .toHaveTextContent('true')
   await screen.getByText('Reset').click()
   await expect.element(name).toHaveValue('Default')
   await expect.element(form).toHaveTextContent('0 false false true')
+  await expect
+    .element(screen.getByLabelText('Submitted'))
+    .toHaveTextContent('false')
 })
 
 it('preserves skipped callback errors and clears both sources on retry without edits', async () => {

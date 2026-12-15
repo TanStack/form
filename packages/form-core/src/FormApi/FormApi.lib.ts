@@ -79,10 +79,13 @@ import type {
   OnSubmitErrorSource,
   ValidationErrorSource,
 } from '../validation/errorStorage.lib'
-import type { FormSubmissionHandler } from '../submissionHandler.lib'
+import type {
+  FormSubmissionHandler,
+  SubmissionStateAtoms,
+} from '../submissionHandler.lib'
 import type { SubmissionAttempt } from '../submissionAttempt.lib'
 
-export interface FormMetaAtoms {
+export interface FormMetaAtoms extends SubmissionStateAtoms {
   isDirty: Atom<boolean>
   /**
    * @private
@@ -100,9 +103,6 @@ export interface FormMetaAtoms {
    */
   fieldValidationCount: Atom<number>
   validationCount: Atom<number>
-  isSubmitting: ReadonlyAtom<boolean>
-  isSubmitSuccessful: ReadonlyAtom<boolean>
-  submissionAttempts: ReadonlyAtom<number>
 }
 
 export interface FormAtoms<in out TFormData> {
@@ -156,17 +156,6 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   _listenerInstances: ListenerInstances<'form'> = null
   _validationRuns = new ValidationRunTracker()
   _submissionHandler: FormSubmissionHandler<TFormData>
-
-  _resetSubmissions(): void {
-    this._submissionHandler.invalidate(this._serverState?.success)
-    visitAllFormFields(this._fieldRootNode, (field) =>
-      field._formGroup?._resetSubmissions(),
-    )
-  }
-
-  _setSubmissionAttempts(attempts: number): void {
-    this._submissionHandler.setSubmissionAttempts(attempts)
-  }
 
   get state(): FormState<TFormData, any> {
     return this.atom.get()
@@ -269,7 +258,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
     return () => {
       if (didCleanup) return
       didCleanup = true
-      batch(() => this._resetSubmissions())
+      this._submissionHandler.invalidate(this._serverState?.success)
       devtools().unmountForm?.(this)
     }
   }
@@ -284,10 +273,9 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
 
     batch(() => {
       this._serverState = undefined
-      this._resetSubmissions()
-      this._submissionHandler.setSubmissionAttempts(0)
+      this._submissionHandler.reset(opts)
       visitAllFormFields(this._fieldRootNode, (field) =>
-        field._formGroup?._setSubmissionAttempts(0),
+        field._formGroup?._resetSubmissions(),
       )
       this._cancelValidation()
       this._listenerInstances?.forEach((instance) => instance.resetRuntime())

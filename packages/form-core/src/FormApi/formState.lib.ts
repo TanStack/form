@@ -22,6 +22,7 @@ const formStateKeys = [
   'isInvalid',
   'canSubmit',
   'isSubmitting',
+  'isSubmitted',
   'isSubmitSuccessful',
   'isValidating',
   'submissionAttempts',
@@ -37,6 +38,7 @@ const eagerFormStateKeys = [
   'isInvalid',
   'canSubmit',
   'isSubmitting',
+  'isSubmitted',
   'isSubmitSuccessful',
   'isValidating',
   'submissionAttempts',
@@ -83,6 +85,9 @@ function getFormStateValue<
     case 'isSubmitting':
       return (overrides.isSubmitting?.() ??
         form._atoms.meta.isSubmitting.get()) as never
+    case 'isSubmitted':
+      return (overrides.isSubmitted?.() ??
+        form._atoms.meta.isSubmitted.get()) as never
     case 'isSubmitSuccessful':
       return (overrides.isSubmitSuccessful?.() ??
         form._atoms.meta.isSubmitSuccessful.get()) as never
