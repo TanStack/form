@@ -65,15 +65,15 @@ export function createServerSubmitImpl(
   {
     onSubmit,
     restoreValues = 'always',
-  }: ServerSubmitConfig<unknown, unknown[], unknown[], unknown>,
+  }: ServerSubmitConfig<unknown, unknown[], unknown[], any>,
 ) {
-  function getValue(inputValues: unknown, success: boolean) {
+  function getValue(value: unknown, success: boolean, data: unknown) {
     if (typeof restoreValues === 'function') {
-      return restoreValues({ value: inputValues, success })
+      return success
+        ? restoreValues({ value, success, data })
+        : restoreValues({ value, success })
     }
-    if (restoreValues === 'always') return inputValues
-    // 'onError'
-    if (!success) return inputValues
+    if (restoreValues === 'always' || !success) return value
     return undefined
   }
 
@@ -136,7 +136,7 @@ export function createServerSubmitImpl(
     }
 
     if (restore) {
-      base.values = getValue(value, base.success)
+      base.values = getValue(value, base.success, base.data)
     }
 
     return base as Result

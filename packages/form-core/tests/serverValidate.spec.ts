@@ -15,6 +15,25 @@ function expectSubmissionFailure(result: ServerSubmitResult<unknown, unknown>) {
 }
 
 describe('server validation', () => {
+  it('restores the saved name on success and the submitted name on failure', async () => {
+    const submit = createServerSubmit(
+      { defaultValues: { name: '' } },
+      {
+        onSubmit: async ({ value, createOutput, createValidationError }) => {
+          if (value.name === 'admin') return createValidationError('Reserved')
+          return createOutput({ id: 1, displayName: 'Tony Smith' })
+        },
+        restoreValues: (ctx) =>
+          ctx.success ? { name: ctx.data.displayName } : ctx.value,
+      },
+    )
+
+    const saved = await submit({ value: { name: 'tony' }, restore: true })
+    expect(saved.values).toEqual({ name: 'Tony Smith' })
+    const rejected = await submit({ value: { name: 'admin' }, restore: true })
+    expect(rejected.values).toEqual({ name: 'admin' })
+  })
+
   it('restores submitted values only on failure with onError', async () => {
     const submit = createServerSubmit(
       { defaultValues: { name: '' } },

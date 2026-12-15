@@ -56,6 +56,19 @@ describe('server validation types', () => {
           id: number,
           draft?: boolean,
         ) => createOutput({ id, name: value.name, draft }),
+        restoreValues: (ctx) => {
+          if (ctx.success) {
+            expectTypeOf(ctx.data).toEqualTypeOf<{
+              id: number
+              name: string
+              draft: boolean | undefined
+            }>()
+            return { name: ctx.data.name }
+          }
+          // @ts-expect-error Failed submissions have no output.
+          ctx.data
+          return ctx.value
+        },
       },
     )
     expectTypeOf(save).parameters.toEqualTypeOf<
@@ -92,6 +105,11 @@ describe('server validation types', () => {
         expectTypeOf(ctx.value).toEqualTypeOf<Values>()
         if (!ctx.value.name) return ctx.createErrorMap()
         return ctx.createOutput(ctx.validatorOutputs[0].nameLength)
+      },
+      restoreValues: (ctx) => {
+        if (ctx.success)
+          expectTypeOf(ctx.data).toEqualTypeOf<number | undefined>()
+        return ctx.value
       },
     })
     expectTypeOf(submit).parameters.toEqualTypeOf<

@@ -1337,9 +1337,9 @@ importers:
       '@tanstack/react-form':
         specifier: ^2.0.0-alpha.4
         version: link:../../../packages/react-form
-      '@tanstack/react-form-nextjs':
-        specifier: ^2.0.0-alpha.4
-        version: link:../../../packages/react-form-nextjs
+      decode-formdata:
+        specifier: ^0.9.0
+        version: 0.9.0
       next:
         specifier: 16.3.0
         version: 16.3.0(@babel/core@8.0.1)(@types/node@25.9.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0)

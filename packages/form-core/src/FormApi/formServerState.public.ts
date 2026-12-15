@@ -112,13 +112,14 @@ export interface ServerSubmitOptions<TValues> {
   restore?: boolean
 }
 
-type RestoreValuesFn<TValues> = (context: {
-  value: TValues
-  success: boolean
-}) => TValues | undefined
+type RestoreValuesContext<TValues, TOutput> =
+  | { value: TValues; success: true; data: TOutput }
+  | { value: TValues; success: false }
 
-type RestoreValuesConfig<TValues> =
-  'always' | 'onError' | RestoreValuesFn<TValues>
+type RestoreValuesConfig<TValues, TOutput> =
+  | 'always'
+  | 'onError'
+  | ((context: RestoreValuesContext<TValues, TOutput>) => TValues | undefined)
 
 export interface ServerSubmitConfig<
   TValues,
@@ -126,17 +127,19 @@ export interface ServerSubmitConfig<
   TArgs extends unknown[],
   TResult,
 > {
-  /**
-   * When restoration is requested, return submitted values by default.
-   * Use 'onError' to omit them on success, or return a complete safe snapshot
-   * from the callback. Returning undefined keeps the form defaults.
-   * The callback also runs for invalid submissions.
-   */
-  restoreValues?: RestoreValuesConfig<TValues>
   onSubmit: (
     context: ServerSubmitContext<TValues, TValidators>,
     ...args: TArgs
   ) => TResult | Promise<TResult>
+  /**
+   * When restoration is requested, return submitted values by default.
+   * Use 'onError' to omit them on success, or return a complete safe snapshot
+   * from the callback. Returning undefined keeps the form defaults.
+   * On success, `data` contains the output of `onSubmit`, or undefined
+   * if no output was returned. Write `onSubmit` before `restoreValues` so
+   * TypeScript can infer `data`. On failure, only `value` and `success` are available.
+   */
+  restoreValues?: RestoreValuesConfig<TValues, SubmitOutput<TValues, TResult>>
 }
 
 type CreateServerSubmit = <

@@ -6,10 +6,8 @@ import { formDevtoolsPlugin } from '@tanstack/react-form-devtools'
 export function Devtools() {
   return (
     <TanStackDevtools
+      config={{ hideUntilHover: true }}
       plugins={[formDevtoolsPlugin()]}
-      config={{
-        hideUntilHover: false,
-      }}
     />
   )
 }
