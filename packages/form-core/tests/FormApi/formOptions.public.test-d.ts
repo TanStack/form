@@ -1,6 +1,6 @@
 import { describe, expectTypeOf, it } from 'vitest'
 import { z } from 'zod'
-import { formOptions } from '../../src/FormApi/formOptions.public'
+import { createServerSubmit, formOptions } from '../../src'
 import {
   createValidator,
   createValidators,
@@ -15,7 +15,6 @@ import type {
   ValidationFailureItem,
 } from '../../src'
 import type { OnSubmitError } from '../../src/FormApi/formSubmit.public'
-import type { ServerFormState } from '../../src/FormApi/formServerState.public'
 import type { StandardSchemaV1Issue } from '../../src/validation/results/standardSchema.public'
 import type {
   CreateErrorMapFn,
@@ -452,47 +451,36 @@ describe('formOptions.strictSchema', () => {
     })
   })
 
-  it('types server state from schema input rather than defaults or parsed output', () => {
+  it('requires a complete schema input when restoring values', async () => {
     const schema = z.object({
       status: z.enum(['draft', 'published']),
       age: z.coerce.number<string>(),
       note: z.string().optional(),
     })
-    type SchemaInput = z.input<typeof schema>
-
     const options = formOptions.strictSchema(schema, {
       defaultValues: { status: 'draft', age: '' },
-      serverState: {
-        values: { status: 'published', age: '42', note: 'Submitted' },
-        validationResults: [],
-        submissionAttempts: 1,
-      },
     })
-
-    expectTypeOf(options.serverState).toEqualTypeOf<
-      ServerFormState<SchemaInput> | null | undefined
-    >()
+    const submit = createServerSubmit(options, () => undefined)
+    const values = {
+      status: 'published',
+      age: '42',
+      note: 'Submitted',
+    } as const
+    const result = await submit(values)
 
     formOptions.strictSchema(schema, {
       ...options,
-      serverState: {
-        values: {
-          status: 'published',
-          // @ts-expect-error Server values must retain the untransformed input type.
-          age: 42,
-        },
-        validationResults: [],
-        submissionAttempts: 1,
-      },
+      serverState: { ...result, values },
     })
     formOptions.strictSchema(schema, {
       ...options,
-      serverState: {
-        // @ts-expect-error Required schema inputs must also be present in server values.
-        values: { status: 'published' },
-        validationResults: [],
-        submissionAttempts: 1,
-      },
+      // @ts-expect-error Restored values must use the unparsed age.
+      serverState: { ...result, values: { ...values, age: 42 } },
+    })
+    formOptions.strictSchema(schema, {
+      ...options,
+      // @ts-expect-error The snapshot must include age.
+      serverState: { ...result, values: { status: 'published' } },
     })
   })
 
@@ -753,65 +741,44 @@ describe('formOptions.looseSchema', () => {
     })
   })
 
-  it('types server state from merged values without widening the form type', () => {
-    type UnionValue = {
-      status: 'draft' | 'published'
-      age: string | null
-      name: string | undefined
-    }
+  it('accepts editable server values without widening the inferred form type', async () => {
     const schema = z.object({
       status: z.enum(['draft', 'published']),
       age: z.coerce.number<string>(),
       name: z.string(),
     })
+    const defaults = formOptions.looseSchema(schema, {
+      defaultValues: { status: 'draft', age: null },
+    })
+    const submit = createServerSubmit(defaults, () => undefined)
+    const values = {
+      status: 'published',
+      age: '42',
+      name: 'Submitted',
+    } as const
+    const result = await submit(values)
 
     const options = formOptions.looseSchema(schema, {
       defaultValues: { status: 'draft', age: null },
-      serverState: {
-        values: { status: 'published', age: '42', name: 'Submitted' },
-        validationResults: [],
-        submissionAttempts: 1,
-      },
+      serverState: { ...result, values },
     })
-
-    expectTypeOf(options.defaultValues).toEqualTypeOf<UnionValue>()
-    expectTypeOf(options.serverState).toEqualTypeOf<
-      ServerFormState<UnionValue> | null | undefined
-    >()
+    expectTypeOf(options.defaultValues).toEqualTypeOf<{
+      status: 'draft' | 'published'
+      age: string | null
+      name: string | undefined
+    }>()
 
     formOptions.looseSchema(schema, {
       defaultValues: { status: 'draft', age: null },
       serverState: {
-        values: { status: 'draft', age: null, name: undefined },
-        validationResults: [],
-        submissionAttempts: 1,
+        ...result,
+        values: { ...values, age: null, name: undefined },
       },
     })
     formOptions.looseSchema(schema, {
       defaultValues: { status: 'draft', age: null },
-      serverState: {
-        values: {
-          status: 'published',
-          // @ts-expect-error Server values use editable input, not parsed output.
-          age: 42,
-          name: 'Submitted',
-        },
-        validationResults: [],
-        submissionAttempts: 1,
-      },
-    })
-    formOptions.looseSchema(schema, {
-      defaultValues: { status: 'draft', age: null },
-      serverState: {
-        values: {
-          status: 'published',
-          age: '42',
-          // @ts-expect-error Server values cannot introduce a new null state.
-          name: null,
-        },
-        validationResults: [],
-        submissionAttempts: 1,
-      },
+      // @ts-expect-error The snapshot cannot introduce a new null state.
+      serverState: { ...result, values: { ...values, name: null } },
     })
   })
 
@@ -947,84 +914,17 @@ describe('formOptions.looseSchema', () => {
 })
 
 describe('formOptions server state', () => {
-  it('accepts omitted, null, and initial server state without validators', () => {
-    const options = formOptions({ defaultValues: { name: '' } })
-    expectTypeOf(options.serverState).toEqualTypeOf<
-      ServerFormState<{ name: string }> | null | undefined
-    >()
+  it('checks restored values against defaultValues', async () => {
+    const defaultValues = { name: '' }
+    const submit = createServerSubmit({ defaultValues }, () => undefined)
+    const result = await submit({ name: 'Submitted' })
 
-    formOptions({ defaultValues: { name: '' }, serverState: null })
+    formOptions({ defaultValues, serverState: result })
+    formOptions({ defaultValues, serverState: null })
     formOptions({
-      defaultValues: { name: '' },
-      serverState: {
-        values: undefined,
-        validationResults: [],
-        submissionAttempts: 0,
-      },
-    })
-  })
-
-  it('preserves server error types and validator output inference', () => {
-    const serverState = {
-      values: { name: 'Submitted' },
-      validationResults: [
-        {
-          validatorIndex: 0,
-          result: [{ message: 'Invalid', code: 'server' as const }],
-          output: null,
-        },
-      ],
-      submissionAttempts: 1,
-    }
-
-    const options = formOptions({
-      defaultValues: { name: '' },
-      validators: [
-        {
-          triggers: ['server'],
-          run: () => ({ message: 'Invalid', code: 'server' as const }),
-        },
-        {
-          triggers: [{ trigger: 'server', when: true }],
-          run: ({ createOutput, value }) => createOutput(value.name.length),
-        },
-        {
-          triggers: ['change'],
-          run: () => ({ message: 'Invalid', code: 'client' as const }),
-        },
-      ],
-      serverState,
-      onSubmit: ({ validatorOutputs }) => {
-        expectTypeOf(validatorOutputs).toEqualTypeOf<
-          [undefined, number, undefined]
-        >()
-      },
-    })
-
-    formOptions({
-      ...options,
-      serverState: {
-        values: { name: '' },
-        validationResults: [
-          {
-            validatorIndex: 2,
-            // @ts-expect-error Server errors must be formatted as issue arrays or error maps.
-            result: { message: 'Invalid', code: 'client' },
-            output: null,
-          },
-        ],
-        submissionAttempts: 1,
-      },
-    })
-
-    formOptions({
-      ...options,
-      serverState: {
-        // @ts-expect-error Server state must match the defaultValues shape.
-        values: { name: 123 },
-        validationResults: [],
-        submissionAttempts: 1,
-      },
+      defaultValues,
+      // @ts-expect-error The snapshot must match the defaultValues shape.
+      serverState: { ...result, values: { name: 123 } },
     })
   })
 })

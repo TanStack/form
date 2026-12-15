@@ -7,7 +7,7 @@ import type { ErrorVisibilityFn } from './errorVisibility.public'
 import type { FormOptionsValidators } from '../pipeline/validation/formValidators.public'
 import type { FormListeners } from '../pipeline/listeners/formListeners.public'
 import type { GetFormErrorTypes } from '../validation/state.public'
-import type { ServerFormState } from './formServerState.public'
+import type { ServerState } from './formServerState.public'
 import type {
   StandardSchemaInput,
   StandardSchemaV1,
@@ -213,10 +213,10 @@ export interface FormOptions<
     // explicit undefined is tsconfig-dependent, so leave this
     | undefined
   /**
-   * Used by server-side rendering (SSR) integrations to restore form state
-   * from the server on the client.
+   * Restores a native submission once at construction. Optional values replace
+   * the entire initial snapshot. Reset still uses defaultValues.
    */
-  serverState?: NoInfer<ServerFormState<TFormData>> | null
+  serverState?: ServerState<NoInfer<TFormData>, unknown, unknown> | null
   /**
    * Handles submission after field and form submission validation succeeds.
    * A returned promise is awaited before submission finishes.

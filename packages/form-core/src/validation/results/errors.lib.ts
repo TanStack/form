@@ -7,7 +7,6 @@ import type {
   FormValidationResult,
   FormattedValidationError,
   FormattedValidationResult,
-  SuccessfulValidationResult,
   ValidationErrorInput,
   ValidationErrorMap,
   ValidationFailure,
@@ -112,17 +111,15 @@ export function routeValidatorErrors<TFormData>(
 export function getValidationErrors<TFormData>(
   value: FormValidationResult<TFormData>,
 ): Array<FormattedValidationError<TFormData>> {
-  const formatted = formatValidationResult(value)
-  if (isSuccessfulValidationResult(formatted)) return []
-  if (Array.isArray(formatted)) return formatted
+  return getParsedValidationErrors<TFormData>(parseValidationResult(value))
+}
 
-  if (
-    formatted.form.length === 0 &&
-    Object.keys(formatted.fields).length === 0
-  ) {
-    return []
-  }
-  return [formatted]
+export function getParsedValidationErrors<TFormData>({
+  self,
+  subfields,
+}: ParsedValidationResult): Array<FormattedValidationError<TFormData>> {
+  if (subfields === null) return self ?? []
+  return [{ form: self ?? [], fields: subfields }]
 }
 
 /** Splits formatted errors into errors for the owner and its subfields. */
@@ -135,12 +132,13 @@ export function parseValidationResult(
   }
 
   const self = Array.isArray(formatted) ? formatted : formatted.form
+  const isNonEmptyErrorMap =
+    !Array.isArray(formatted) &&
+    (self.length > 0 || Object.keys(formatted.fields).length > 0)
 
   return {
     self: self.length > 0 ? self : null,
-    subfields: Array.isArray(formatted)
-      ? null
-      : (formatted.fields as Record<string, Array<ValidationIssue>>),
+    subfields: isNonEmptyErrorMap ? (formatted.fields as never) : null,
   }
 }
 
@@ -149,7 +147,7 @@ export function parseValidationResult(
  */
 export function isErrorResult<T extends ValidateResult>(
   value: T,
-  // TODO merge these two after migration
-): value is Exclude<T, SuccessfulValidationResult | ValidationSuccess> {
-  return getValidationErrors(value).length > 0
+): value is Exclude<T, ValidationSuccess> {
+  const { self, subfields } = parseValidationResult(value)
+  return self !== null || subfields !== null
 }

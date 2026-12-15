@@ -1,12 +1,5 @@
-import type { ServerFormState } from './formServerState.public'
+import type { InternalServerState } from './formOptions.lib'
 import type { FormValidationResult } from '../validation/results/results.public'
-
-// Constructor seeds combine formatted server results with raw mount results.
-export interface InitialFormValidationResult<TFormData> {
-  validatorIndex: number
-  result: FormValidationResult<TFormData>
-  sourceEvent: 'server' | 'mount'
-}
 
 export interface InitialFormMeta {
   isDirty: boolean
@@ -22,7 +15,7 @@ export interface InitialFormStateOptions<TFormData> {
   /** The initial value snapshot already supplied to mount validation. */
   values: TFormData
   defaultValues: NoInfer<TFormData>
-  serverState?: ServerFormState<NoInfer<TFormData>> | null
+  serverState?: InternalServerState<TFormData>
   /** Only the mount run's initial syncResults batch belongs here. */
   mountResults?: ReadonlyArray<{
     instance: { index: number }
@@ -34,9 +27,9 @@ export interface InitialFormStateOptions<TFormData> {
 /** Selects the value snapshot before mount validation starts. */
 export function getInitialFormValues<TFormData>(
   defaultValues: TFormData,
-  serverState?: ServerFormState<NoInfer<TFormData>> | null,
+  serverState?: InternalServerState<TFormData>,
 ): TFormData {
-  return serverState?.values ?? defaultValues
+  return serverState?.values === undefined ? defaultValues : serverState.values
 }
 
 /** Builds scalar atom seeds and unprocessed results for later runtime binding. */
@@ -47,32 +40,14 @@ export function createInitialFormState<TFormData>({
   mountResults = [],
   hasPendingMount = false,
 }: InitialFormStateOptions<TFormData>) {
-  const results = new Map<number, InitialFormValidationResult<TFormData>>()
-
-  for (const result of serverState?.validationResults ?? []) {
-    results.set(result.validatorIndex, {
-      validatorIndex: result.validatorIndex,
-      result: result.result,
-      sourceEvent: 'server',
-    })
-  }
-
-  for (const { instance, value } of mountResults) {
-    results.set(instance.index, {
-      validatorIndex: instance.index,
-      result: value.result,
-      sourceEvent: 'mount',
-    })
-  }
-
   const meta: InitialFormMeta = {
     isDirty: false,
     touchedFieldCount: 0,
     fieldValidationCount: 0,
     validationCount: hasPendingMount ? 1 : 0,
     isSubmitting: false,
-    isSubmitSuccessful: false,
-    submissionAttempts: serverState?.submissionAttempts ?? 0,
+    isSubmitSuccessful: serverState?.success ?? false,
+    submissionAttempts: serverState ? 1 : 0,
   }
 
   return {
@@ -81,8 +56,6 @@ export function createInitialFormState<TFormData>({
     meta,
     resetVersion: 0,
     defaultValuesVersion: 0,
-    validationResults: Array.from(results.values()).sort(
-      (left, right) => left.validatorIndex - right.validatorIndex,
-    ),
+    mountResults,
   }
 }

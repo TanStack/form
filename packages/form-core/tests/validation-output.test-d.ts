@@ -1,7 +1,6 @@
 import { describe, expectTypeOf, it } from 'vitest'
 import { z } from 'zod'
-import { formOptions } from '../src'
-import { validateServerValues } from '../src/internals'
+import { createServerSubmit, formOptions } from '../src'
 import { parseStandardSchema } from '../src/pipeline/validation/standardSchema.lib'
 import type {
   FieldValidatorContext,
@@ -285,10 +284,13 @@ describe('validator output types', () => {
         },
       ],
     })
-    const result = await validateServerValues(options, { name: 'Tony' })
+    const result = await createServerSubmit(
+      options,
+      ({ createOutput, validatorOutputs }) => createOutput(validatorOutputs),
+    )({ name: 'Tony' })
     if (!result.success) throw new Error('Expected success')
 
-    expectTypeOf(result.validatorOutputs).toEqualTypeOf<[undefined, number]>()
+    expectTypeOf(result.data).toEqualTypeOf<[undefined, number]>()
   })
 
   it('does not expose or accept branded outputs in field validators', () => {

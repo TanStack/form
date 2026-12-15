@@ -168,7 +168,7 @@ it('preserves a submitted group contribution when resetting a parent field', asy
     .toHaveTextContent('true')
 })
 
-it('preserves group submission touch while server state clears self touch', async () => {
+it('ignores late server state after group submission and edits', async () => {
   const screen = await render(<SubmissionTouch onEmailSubmit={() => null} />)
 
   await screen.getByRole('button', { name: 'Submit group' }).click()
@@ -176,7 +176,7 @@ it('preserves group submission touch while server state clears self touch', asyn
   await screen.getByRole('button', { name: 'Apply server state' }).click()
   await expect
     .element(screen.getByRole('status', { name: 'Name touch' }))
-    .toHaveTextContent('{"touched":true,"self":false}')
+    .toHaveTextContent('{"touched":true,"self":true}')
   await expect
     .element(screen.getByRole('status', { name: 'Profile touch' }))
     .toHaveTextContent('{"touched":true,"self":false,"subfields":true}')

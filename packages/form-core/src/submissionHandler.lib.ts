@@ -1,21 +1,21 @@
 import { batch, createAtom } from '@tanstack/store'
+import {
+  applyServerResults,
+  isServerSubmitResult,
+} from './FormApi/formServerState.lib'
 import { SubmissionAttempt } from './submissionAttempt.lib'
 import { getBy } from './utils.lib'
-import { createErrorMap } from './validation/results/createErrorMap.lib'
 import {
-  createSchemaErrorMap,
-  createSchemaParsingHelpers,
-} from './validation/results/standardSchema.lib'
-import {
+  getParsedValidationErrors,
   getValidationErrors,
   isErrorResult,
 } from './validation/results/errors.lib'
 import {
-  createValidationError,
+  createSubmitHelpers,
   isSubmitError,
   submitErrorSymbol,
-  withSubmitError,
 } from './submissionError.lib'
+import type { ServerSubmitResult } from './FormApi/formServerState.public'
 import type { SubmissionInput } from './submissionAttempt.lib'
 import type {
   AnyInternalFieldApi,
@@ -26,7 +26,6 @@ import type {
   InternalFormValidatorInstance,
 } from './FormApi/FormApi.lib'
 import type {
-  CreatedSubmitErrorMap,
   FormSubmitContext,
   SubmitInvalidContext,
 } from './FormApi/formSubmit.public'
@@ -109,6 +108,10 @@ interface SubmissionHandlerAdapter<
   onSubmitInvalid: (
     context: SubmitInvalidContext<unknown> & { value: TValue },
   ) => Awaitable<void>
+  applyServerResults?: (
+    response: ServerSubmitResult<unknown, unknown>,
+    submission: SubmissionAttempt,
+  ) => void
   /**
    * Applies the submit error to form or group state, or clears prior submit
    * errors for `null`.
@@ -126,6 +129,11 @@ interface SubmissionValidation<TValue> {
   validatorOutputs: Array<unknown>
   exception?: { error: unknown }
 }
+
+type SubmissionFailure = Pick<
+  SubmitInvalidContext<unknown>,
+  'reason' | 'source' | 'error'
+>
 
 interface SubmissionOutcome<TError> {
   /** Errors returned to the caller when the attempt completes. */
@@ -152,10 +160,11 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
   constructor(
     adapter: SubmissionHandlerAdapter<TValue, TInstance>,
     initialSubmissionAttempts = 0,
+    initialSubmitSuccessful = false,
   ) {
     this.adapter = adapter
     this.submissionAttempts = createAtom(initialSubmissionAttempts)
-    this.isSubmitSuccessful = createAtom(false)
+    this.isSubmitSuccessful = createAtom(initialSubmitSuccessful)
     this.isSubmitting = createAtom(false)
 
     this.atoms = {
@@ -306,97 +315,109 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     submission: SubmissionAttempt<FormattedValidationError<TValue>>,
     validation: SubmissionValidation<TValue>,
   ): Promise<SubmissionOutcome<FormattedValidationError<TValue>>> {
-    const finishInvalidSubmission = async (
-      failure: Omit<
-        SubmitInvalidContext<unknown>,
-        'preventThrow' | 'signal' | 'meta'
-      >,
-    ) => {
-      const state = { shouldThrow: failure.reason === 'exception' }
-
-      await this.adapter.onSubmitInvalid({
-        ...failure,
-        value: submission.value,
-        meta: submission.submitMeta,
-        signal: submission.signal,
-        preventThrow: () => {
-          state.shouldThrow = false
-        },
-      })
-
-      if (state.shouldThrow) throw failure.error
-
-      return { errors: validation.errors, successful: false }
-    }
-
+    let failure: SubmissionFailure | undefined
     if (validation.exception) {
-      return await finishInvalidSubmission({
+      failure = {
         reason: 'exception',
         source: 'validators',
         error: validation.exception.error,
-      })
-    }
-    if (validation.hasFailed) {
-      return await finishInvalidSubmission({
-        reason: 'validation',
-        source: 'validators',
-        error: undefined,
-      })
+      }
+    } else if (validation.hasFailed) {
+      failure = { reason: 'validation', source: 'validators', error: undefined }
+    } else {
+      failure = await this.runOnSubmit(submission, validation)
     }
 
-    let submitError: FormValidationResult<TValue> = null
+    if (failure) {
+      await this.runOnSubmitInvalid(submission, failure)
+    }
+
+    return { errors: validation.errors, successful: !failure }
+  }
+
+  private async runOnSubmit(
+    submission: SubmissionAttempt<FormattedValidationError<TValue>>,
+    validation: SubmissionValidation<TValue>,
+  ): Promise<SubmissionFailure | undefined> {
+    let submitError: FormValidationResult<TValue>
     try {
-      const maybeError = await this.adapter.onSubmit({
+      const result = await this.adapter.onSubmit({
         value: submission.value,
         meta: submission.submitMeta,
         signal: submission.signal,
         validatorOutputs: validation.validatorOutputs,
-        createValidationError,
-        createErrorMap: withSubmitError(createErrorMap),
-        ...createSchemaParsingHelpers<TValue, CreatedSubmitErrorMap<TValue>>(
-          submission.value,
-          withSubmitError(createSchemaErrorMap),
-        ),
+        ...createSubmitHelpers(submission.value),
       })
 
-      submitError = isSubmitError<TValue>(maybeError)
-        ? maybeError[submitErrorSymbol]
+      if (this.adapter.applyServerResults && isServerSubmitResult(result)) {
+        if (submission.canApplyValidationResults()) {
+          this.adapter.applyServerResults(result, submission)
+        }
+        return this.collectServerFailure(result, validation.errors)
+      }
+
+      submitError = isSubmitError<TValue>(result)
+        ? result[submitErrorSymbol]
         : null
       if (submission.canApplyValidationResults()) {
         this.adapter.applySubmitError(submitError, submission)
       }
     } catch (error) {
-      return await finishInvalidSubmission({
-        reason: 'exception',
-        source: 'onSubmit',
-        error,
-      })
+      return { reason: 'exception', source: 'onSubmit', error }
     }
 
-    if (isErrorResult(submitError)) {
-      validation.hasFailed = true
-      validation.errors.push(...getValidationErrors(submitError))
-    }
+    const errors = getValidationErrors(submitError)
+    if (errors.length === 0) return undefined
 
-    if (validation.hasFailed) {
-      return await finishInvalidSubmission({
-        reason: 'validation',
-        source: 'onSubmit',
-        error: undefined,
-      })
-    }
-
-    return { errors: validation.errors, successful: true }
+    validation.errors.push(...errors)
+    return { reason: 'validation', source: 'onSubmit', error: undefined }
   }
 
-  /** Detaches the current attempt and clears flags, preserving the attempt count. */
-  invalidate(): void {
+  private collectServerFailure(
+    response: ServerSubmitResult<unknown, unknown>,
+    errors: Array<FormattedValidationError<TValue>>,
+  ): SubmissionFailure | undefined {
+    if (response.success) return undefined
+
+    const { validationResults } = response['~tanstackForm']
+    for (const { result } of validationResults) {
+      errors.push(...getParsedValidationErrors<TValue>(result))
+    }
+
+    const last = validationResults[validationResults.length - 1]
+    return {
+      reason: 'validation',
+      source: last?.source === 'onSubmit' ? 'onSubmit' : 'validators',
+      error: undefined,
+    }
+  }
+
+  private async runOnSubmitInvalid(
+    submission: SubmissionAttempt<FormattedValidationError<TValue>>,
+    failure: SubmissionFailure,
+  ): Promise<void> {
+    let shouldThrow = failure.reason === 'exception'
+    await this.adapter.onSubmitInvalid({
+      ...failure,
+      value: submission.value,
+      meta: submission.submitMeta,
+      signal: submission.signal,
+      preventThrow: () => {
+        shouldThrow = false
+      },
+    })
+
+    if (shouldThrow) throw failure.error
+  }
+
+  /** Detaches the current attempt and restores the supplied success flag without changing the attempt count. */
+  invalidate(isSubmitSuccessful = false): void {
     batch(() => {
       const submission = this.currentSubmission
       this.currentSubmission = null
       submission?.invalidate()
       this.isSubmitting.set(false)
-      this.isSubmitSuccessful.set(false)
+      this.isSubmitSuccessful.set(isSubmitSuccessful)
     })
   }
 
@@ -408,6 +429,7 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
 export function createFormSubmissionHandler<TFormData>(
   form: InternalFormApi<TFormData>,
   initialSubmissionAttempts: number,
+  initialSubmitSuccessful: boolean,
 ): FormSubmissionHandler<TFormData> {
   return new SubmissionHandler<TFormData, InternalFormValidatorInstance>(
     {
@@ -434,6 +456,8 @@ export function createFormSubmissionHandler<TFormData>(
         form._options.onSubmit?.({ ...context, formApi: form as never }),
       onSubmitInvalid: (context) =>
         form._options.onSubmitInvalid?.({ ...context, formApi: form }),
+      applyServerResults: (response, submission) =>
+        applyServerResults(form, response, submission),
       applySubmitError: (error, submission) =>
         form._applyValidationResult({
           sourceOrIndex: form._onSubmitSource,
@@ -443,6 +467,7 @@ export function createFormSubmissionHandler<TFormData>(
         }),
     },
     initialSubmissionAttempts,
+    initialSubmitSuccessful,
   )
 }
 

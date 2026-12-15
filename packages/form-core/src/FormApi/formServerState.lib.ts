@@ -1,90 +1,114 @@
 import { batch } from '@tanstack/store'
-import { visitAllFormFields } from '../FieldApi/fieldTraversal.lib'
+import { applyParsedValidationResult } from '../validation/routedErrors.lib'
+import { runServerValidators } from '../pipeline/validation/serverValidation.lib'
+import { ValidationResultCollector } from '../pipeline/validation/resultCollection.lib'
 import {
-  defaultInternalBaseFieldMeta,
-  resetFieldMeta,
-} from '../FieldApi/fieldState.lib'
-import type { AnyInternalFormApi, InternalFormApi } from './FormApi.lib'
-import type { ServerFormState } from './formServerState.public'
-import type { AnyInternalFieldApi } from '../FieldApi/FieldApi.lib'
+  createSubmitHelpers,
+  isSubmitError,
+  submitErrorSymbol,
+} from '../submissionError.lib'
+import {
+  VALIDATION_OUTPUT,
+  createOutput,
+  isValidationOutput,
+} from '../validation/results/validationOutput.lib'
+import { parseValidationResult } from '../validation/results/errors.lib'
+import type { AnyFormOptions } from './formOptions.public'
+import type {
+  ServerSubmitFailure,
+  ServerSubmitResult,
+} from './formServerState.public'
 
-// TODO not pretty, but we're reworking how SSR hydration works anyways.
-function resetFieldMetaForServerState(form: AnyInternalFormApi) {
-  const fields: Array<AnyInternalFieldApi> = []
-  visitAllFormFields(form._fieldRootNode, (field) => {
-    fields.push(field)
-  })
+import type { AnyInternalFormApi } from './FormApi.lib'
+import type { SubmissionAttempt } from '../submissionAttempt.lib'
 
-  for (let index = fields.length - 1; index >= 0; index--) {
-    const field = fields[index]!
-    field._resetValidation()
-    field._defaultValueCache = null
+type Result = ServerSubmitResult<unknown, unknown>
 
-    field._listenerInstances?.forEach((instance) => instance.resetRuntime())
-    field._validatorInstances?.forEach((instance) => instance.resetRuntime())
-
-    const metaAtom = field._atoms.meta
-    if (metaAtom && metaAtom.get() !== defaultInternalBaseFieldMeta) {
-      const groupSubmitAttempts =
-        field._formGroup?._submissionAttempts.get() ?? 0
-
-      field._setMeta((meta) => resetFieldMeta(meta, groupSubmitAttempts > 0))
-    }
-  }
+export function isServerSubmitResult(value: unknown): value is Result {
+  return typeof value === 'object' && value !== null && '~tanstackForm' in value
 }
 
-// TODO We should lock down how server state can affect the form and when. Server state could be both
-// present on construction as well as updates. However, if the component didn't unmount, then we still
-// have perfectly reasonable state available to us, no? But validator results would still be newer on the server?
-function resetToServerState<TFormData>(
-  form: InternalFormApi<TFormData>,
-  serverState: ServerFormState<TFormData>,
-  defaultValues: TFormData,
-): void {
-  const values = serverState.values ?? defaultValues
-
-  form._defaultValueCache = null
-
+export function applyServerResults(
+  form: AnyInternalFormApi,
+  response: Result,
+  submission?: SubmissionAttempt,
+) {
   batch(() => {
-    form._resetSubmissions()
-    form._cancelValidation()
-    form._listenerInstances?.forEach((instance) => instance.resetRuntime())
-    form._validatorInstances?.forEach((instance) => instance.resetRuntime())
-    form._onSubmitSource.resetRuntime()
-    resetFieldMetaForServerState(form)
-    form._atoms.values.set(values)
-    form._atoms.meta.isDirty.set(false)
-    form._fieldRootNode._clearErrors()
-    form._atoms.meta.errorFields.set(new Set<AnyInternalFieldApi>())
-    form._atoms.meta.fieldValidationCount.set(0)
-    form._atoms.meta.validationCount.set(0)
-    form._submissionHandler.setSubmissionAttempts(
-      serverState.submissionAttempts,
-    )
-
-    for (const result of serverState.validationResults) {
-      form._applyValidationResult({
-        sourceOrIndex: result.validatorIndex,
-        result: result.result,
-        sourceEvent: 'server',
+    for (const { source, result } of response['~tanstackForm']
+      .validationResults) {
+      const target =
+        source === 'onSubmit'
+          ? form._onSubmitSource
+          : form._validatorInstances?.[source]
+      if (!target) continue
+      applyParsedValidationResult({
+        routingRoot: form._fieldRootNode,
+        value: form._atoms.values.get(),
+        source: target,
+        result,
+        sourceEvent: submission ? 'submit' : 'server',
+        submission,
       })
     }
   })
 }
 
-export function applyServerState<TFormData>(
-  form: InternalFormApi<TFormData>,
-  serverState: ServerFormState<TFormData> | null,
-  defaultValues: TFormData,
-): void {
-  if (serverState === form._lastServerState) return
+export function createServerSubmitImpl(
+  options: AnyFormOptions,
+  callback: (context: any, ...args: unknown[]) => unknown,
+) {
+  return async (value: unknown, ...args: unknown[]): Promise<Result> => {
+    const collector = new ValidationResultCollector()
+    const validators = options.validators
+    const run = runServerValidators({
+      validators,
+      value,
+      onDeferredResults: collector.collect,
+    })
+    collector.collect(run.syncResults)
+    await run.pending
+    const validationResults: Result['~tanstackForm']['validationResults'] =
+      collector.getResults().map(({ instance, value: execution }) => ({
+        source: instance.index,
+        result: parseValidationResult(execution.result),
+      }))
+    const base = { '~tanstackForm': { validationResults } }
+    const failure = (): any => ({ ...base, success: false })
 
-  form._lastServerState = serverState
+    if (
+      validationResults.some(({ result }) => result.self || result.subfields)
+    ) {
+      return failure()
+    }
 
-  if (!serverState) {
-    form._clearFormValidationSource('server')
-    return
+    const returned = await callback(
+      {
+        value,
+        validatorOutputs: collector.getOutputs(validators?.length ?? 0),
+        ...createSubmitHelpers(value),
+        createOutput,
+      },
+      ...args,
+    )
+
+    const result = parseValidationResult(
+      isSubmitError(returned) ? returned[submitErrorSymbol] : null,
+    )
+
+    validationResults.push({ source: 'onSubmit', result })
+
+    if (result.self || result.subfields) {
+      return failure()
+    }
+
+    const data = isValidationOutput(returned)
+      ? returned[VALIDATION_OUTPUT]
+      : undefined
+
+    return {
+      ...base,
+      success: true,
+      data,
+    }
   }
-
-  resetToServerState(form, serverState, defaultValues)
 }

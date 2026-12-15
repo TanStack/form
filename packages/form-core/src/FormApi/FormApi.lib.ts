@@ -54,13 +54,16 @@ import type {
   ValidatorEvents,
 } from '../pipeline/events.public'
 import type { FormListenerTriggers } from '../pipeline/listeners/formListeners.public'
-import type { FormOptionsOfType, InternalFormOptions } from './formOptions.lib'
+import type {
+  FormOptionsOfType,
+  InternalFormOptions,
+  InternalServerState,
+} from './formOptions.lib'
 import type { FormApi, FormResetOptions, FormState } from './FormApi.public'
 import type { ScopedErrorTypes } from '../validation/state.public'
 import type { TanStackFormDefaultOptions } from '../defaultOptions.public'
 import type { ValidatorInstances } from '../pipeline/validation/ValidatorInstance.lib'
 import type { ListenerInstances } from '../pipeline/listeners/ListenerInstance.lib'
-import type { ServerFormState } from './formServerState.public'
 import type { FormValidationResult } from '../validation/results/results.public'
 import type { ClientValidationRun } from '../pipeline/validation/clientValidation.lib'
 import type { FormValidationOptions } from '../pipeline/validation/ownerValidation.lib'
@@ -143,6 +146,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   _defaultValueCache: DefaultValueCacheEntry | null = null
   readonly _defaultOptions: TanStackFormDefaultOptions | undefined
   _options: InternalFormOptions<TFormData>
+  _serverState: InternalServerState<TFormData>
   /** Stable runtime instances correlated with `_options.validators` by slot. */
   _validatorInstances: ValidatorInstances<'form'> = null
   /** Stable source for errors returned directly by the form's `onSubmit`. */
@@ -150,12 +154,11 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   _lastUpdateDefaultValues: TFormData
   /** Stable runtime instances correlated with `_options.listeners` by slot. */
   _listenerInstances: ListenerInstances<'form'> = null
-  _lastServerState: ServerFormState<TFormData> | null = null
   _validationRuns = new ValidationRunTracker()
   _submissionHandler: FormSubmissionHandler<TFormData>
 
   _resetSubmissions(): void {
-    this._submissionHandler.invalidate()
+    this._submissionHandler.invalidate(this._serverState?.success)
     visitAllFormFields(this._fieldRootNode, (field) =>
       field._formGroup?._resetSubmissions(),
     )
@@ -231,15 +234,23 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
       defaultOptions?.forms,
     )
 
+    this._serverState = resolvedOptions.serverState
     this._options = {
       ...resolvedOptions,
+      // serverState is not kept in options since we have to handle hydration
+      // outside of component lifecycles. React StrictMode etc. would otherwise
+      // mess with it
+      serverState: undefined,
       formId: resolvedOptions.formId ?? uuid(),
     }
     this._lastUpdateDefaultValues = resolvedOptions.defaultValues
-    this._lastServerState = this._options.serverState ?? null
     this._updateInstances()
 
-    const initial = initializeForm(this, this._validationRuns)
+    const initial = initializeForm(
+      this,
+      this._validationRuns,
+      this._serverState,
+    )
 
     this._atoms = initial.atoms
     this._submissionHandler = initial.submissionHandler
@@ -263,15 +274,6 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
     }
   }
 
-  _clearFormValidationSource(sourceEvent: ValidatorEvents): void {
-    batch(() => {
-      for (const source of this._validatorInstances ?? []) {
-        if (source.lastAppliedEvent === sourceEvent)
-          pruneErrorTargets(removeSourceErrors(source))
-      }
-    })
-  }
-
   reset = (values?: TFormData, opts?: FormResetOptions) => {
     const shouldUpdateDefaultValues =
       values !== undefined && opts?.updateDefaultValues !== false
@@ -281,6 +283,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
     }
 
     batch(() => {
+      this._serverState = undefined
       this._resetSubmissions()
       this._submissionHandler.setSubmissionAttempts(0)
       visitAllFormFields(this._fieldRootNode, (field) =>
@@ -741,6 +744,8 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
     return run?.collector.getErrors<TFormData>() ?? []
   }
 
-  handleSubmit = (submitMeta?: TSubmitMeta) =>
-    this._submissionHandler.handleSubmit(submitMeta)
+  handleSubmit = (submitMeta?: TSubmitMeta) => {
+    this._serverState = undefined
+    return this._submissionHandler.handleSubmit(submitMeta)
+  }
 }

@@ -114,7 +114,7 @@ export interface FormState<
    *
    * - The previous result remains while a new attempt runs.
    * - Superseded or canceled attempts cannot update this flag.
-   * - The flag starts as `false`. Resetting or unmounting the form clears it.
+   * - A restored server submission sets the initial flag. Reset clears it.
    */
   isSubmitSuccessful: boolean
   /**
@@ -166,7 +166,7 @@ export interface FormResetOptions {
  *
  * @remarks
  * **Important:** An empty error array does not guarantee a successful submission.
- * Supersession, reset, unmount, or server-state replacement aborts the attempt's
+ * Supersession, reset, or unmount aborts the attempt's
  * signal and pending validation. Cancellation before callbacks start resolves
  * with `[]`. Callbacks that already started are still awaited, but their results
  * cannot update form state after cancellation.
@@ -267,7 +267,7 @@ export interface FormApi<
    * superseding the form's pending attempt. Later edits do not cancel it or
    * replace its captured values. Group submissions remain independent.
    *
-   * Supersession, reset, unmount, or server-state replacement aborts the attempt's
+   * Supersession, reset, or unmount aborts the attempt's
    * callback signal and pending validation. Cancellation before callbacks start
    * resolves with `[]`. Callbacks already started are still awaited with normal
    * error handling, while their results cannot update form state. Submission

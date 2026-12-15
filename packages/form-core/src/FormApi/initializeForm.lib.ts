@@ -9,6 +9,7 @@ import {
 } from './formState.lib'
 import type { AnyInternalFieldApi } from '../FieldApi/FieldApi.lib'
 import type { FormAtoms, FormMetaAtoms, InternalFormApi } from './FormApi.lib'
+import type { InternalServerState } from './formOptions.lib'
 import type { InitialFormMeta } from './initialFormState.lib'
 import type { ValidationRunTracker } from '../pipeline/runTracker.lib'
 import type { SubmissionStateAtoms } from '../submissionHandler.lib'
@@ -30,10 +31,11 @@ function createInitialFormMetaAtoms(
 export function initializeForm<TFormData>(
   form: InternalFormApi<TFormData>,
   tracker: ValidationRunTracker,
+  serverState: InternalServerState<TFormData>,
 ) {
   const mountValidation = startFormMountValidation({
     defaultValues: form.defaultValues,
-    serverState: form._lastServerState,
+    serverState,
     validators: form._validatorInstances,
     tracker,
   })
@@ -43,6 +45,7 @@ export function initializeForm<TFormData>(
     const submissionHandler = createFormSubmissionHandler(
       form,
       initialState.meta.submissionAttempts,
+      initialState.meta.isSubmitSuccessful,
     )
     const atoms: FormAtoms<TFormData> = {
       values: createAtom(initialState.values),

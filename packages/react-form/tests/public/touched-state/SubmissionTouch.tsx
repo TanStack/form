@@ -8,17 +8,19 @@ export function SubmissionTouch({
 }) {
   const [showGroup, setShowGroup] = useState(true)
   const [showEmail, setShowEmail] = useState(false)
-  const [serverState, setServerState] = useState({
-    values: undefined,
-    validationResults: [],
-    submissionAttempts: 0,
-  })
+  const [received, setReceived] = useState(false)
   const form = useForm({
     defaultValues: {
       profile: { contact: { name: '', email: '' }, other: '' },
       outside: '',
     },
-    serverState,
+    serverState: received
+      ? {
+          success: true,
+          data: undefined,
+          '~tanstackForm': { validationResults: [] },
+        }
+      : undefined,
     errorVisibility: ({ state, fieldState }) =>
       state.isTouched && fieldState.meta.isTouched,
   })
@@ -148,17 +150,7 @@ export function SubmissionTouch({
       </form.Subscribe>
       <button onClick={() => form.handleSubmit()}>Submit form</button>
       <button onClick={() => form.reset()}>Reset form</button>
-      <button
-        onClick={() =>
-          setServerState({
-            values: undefined,
-            validationResults: [],
-            submissionAttempts: 0,
-          })
-        }
-      >
-        Apply server state
-      </button>
+      <button onClick={() => setReceived(true)}>Apply server state</button>
       <button onClick={() => setShowGroup((previous) => !previous)}>
         {showGroup ? 'Hide group' : 'Show group'}
       </button>

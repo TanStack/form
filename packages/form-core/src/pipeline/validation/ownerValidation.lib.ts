@@ -1,4 +1,5 @@
 import { batch } from '@tanstack/store'
+import { applyServerResults } from '../../FormApi/formServerState.lib'
 import {
   createInitialFormState,
   getInitialFormValues,
@@ -25,7 +26,7 @@ import type {
   InternalFormApi,
   InternalFormValidatorInstance,
 } from '../../FormApi/FormApi.lib'
-import type { ServerFormState } from '../../FormApi/formServerState.public'
+import type { InternalServerState } from '../../FormApi/formOptions.lib'
 import type {
   AnyInternalFormGroupApi,
   InternalGroupValidatorInstance,
@@ -56,7 +57,7 @@ export interface FormValidationOptions extends FieldApiOverrideOptions {
 
 interface FormMountValidationOptions<TFormData> {
   defaultValues: TFormData
-  serverState?: ServerFormState<NoInfer<TFormData>> | null
+  serverState?: InternalServerState<TFormData>
   validators: ReadonlyArray<InternalFormValidatorInstance> | null
   tracker: ValidationRunTracker
 }
@@ -191,11 +192,16 @@ export function startFormMountValidation<TFormData>(
         form = initializedForm
         try {
           batch(() => {
-            for (const result of initialState.validationResults) {
+            if (options.serverState) {
+              applyServerResults(initializedForm, options.serverState)
+            }
+            for (const mountState of initialState.mountResults) {
+              const { instance, value: execution } = mountState
+
               initializedForm._applyValidationResult({
-                sourceOrIndex: result.validatorIndex,
-                result: result.result,
-                sourceEvent: result.sourceEvent,
+                sourceOrIndex: instance.index,
+                result: execution.result,
+                sourceEvent: 'mount',
               })
             }
           })

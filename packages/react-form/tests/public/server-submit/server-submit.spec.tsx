@@ -1,0 +1,165 @@
+import { promiseWithResolvers } from '../../test-utils'
+import React from 'react'
+import { expect, it, vi } from 'vitest'
+import { render } from 'vitest-browser-react'
+import { createServerSubmit } from '../../../src'
+import { Profile, options } from './Profile'
+
+const save = createServerSubmit(options, ({ value, createErrorMap }) => {
+  const errors = createErrorMap()
+  if (value.name === 'Posted') errors.addFieldError('name', 'Taken')
+  return errors
+})
+it('restores the snapshot once and resets to updated defaults', async () => {
+  const submit = vi.fn(save)
+  const invalid = vi.fn()
+  const values = { name: 'Posted' }
+  const initial = { ...(await save(values)), values }
+  const screen = await render(
+    <Profile
+      initial={initial}
+      submit={submit}
+      invalid={invalid}
+      completed={vi.fn()}
+    />,
+  )
+  const name = screen.getByLabelText('Name', { exact: true })
+  const field = screen.getByLabelText('Field')
+  const form = screen.getByLabelText('Form')
+  await expect.element(form).toHaveTextContent('1 false false false Mounted')
+  await expect.element(field).toHaveTextContent('true false false Taken')
+  await screen.getByText('Refresh').click()
+  await expect.element(name).toHaveValue('Posted')
+  await expect.element(field).toHaveTextContent('true false false Taken')
+  await screen.getByText('Reset').click()
+  await expect.element(name).toHaveValue('New')
+  await expect.element(form).toHaveTextContent('0 false false true')
+  expect(submit).not.toHaveBeenCalled()
+  expect(invalid).not.toHaveBeenCalled()
+})
+
+it('reruns mount validators after restoration and keeps errors from server-only validators', async () => {
+  const values = { name: 'Invalid' }
+  const initial = { ...(await save(values)), values }
+  const screen = await render(
+    <Profile
+      initial={initial}
+      submit={save}
+      invalid={vi.fn()}
+      completed={vi.fn()}
+    />,
+  )
+  await expect
+    .element(screen.getByLabelText('Form'))
+    .toHaveTextContent('1 false false false Check spelling Reserved')
+})
+
+it('restores success without values and treats ordinary success flags as application data', async () => {
+  const screen = await render(
+    <Profile
+      initial={await save({ name: 'Saved' })}
+      submit={async () => ({ success: false })}
+      invalid={vi.fn()}
+      completed={vi.fn()}
+    />,
+  )
+  const form = screen.getByLabelText('Form')
+  await expect.element(form).toHaveTextContent('1 true false true')
+  await expect
+    .element(screen.getByLabelText('Field'))
+    .toHaveTextContent('true false true')
+  await screen.getByText('Save').click()
+  await expect.element(form).toHaveTextContent('2 true false true')
+})
+
+it('clears a restored success on reset even while the result remains supplied', async () => {
+  const screen = await render(
+    <Profile
+      initial={await save({ name: 'Saved' })}
+      submit={save}
+      invalid={vi.fn()}
+      completed={vi.fn()}
+    />,
+  )
+  const form = screen.getByLabelText('Form')
+  await expect.element(form).toHaveTextContent('1 true false true')
+  await screen.getByText('Reset').click()
+  await expect.element(form).toHaveTextContent('0 false false true')
+})
+
+it('preserves skipped callback errors and clears both sources on retry without edits', async () => {
+  const invalid = vi.fn(),
+    completed = vi.fn()
+  const submit = vi
+    .fn(save)
+    .mockResolvedValueOnce(await save({ name: 'Posted' }))
+    .mockResolvedValueOnce(await save({ name: 'Invalid' }))
+  const screen = await render(
+    <Profile submit={submit} invalid={invalid} completed={completed} />,
+  )
+  const button = screen.getByText('Save')
+  await button.click()
+  await expect
+    .element(screen.getByLabelText('Field'))
+    .toHaveTextContent('true false true Taken')
+  await button.click()
+  await expect
+    .element(screen.getByLabelText('Form'))
+    .toHaveTextContent('2 false false true Invalid Reserved')
+  await expect
+    .element(screen.getByLabelText('Field'))
+    .toHaveTextContent('true false true Taken')
+  await button.click()
+  await expect
+    .element(screen.getByLabelText('Form'))
+    .toHaveTextContent('3 true false true')
+  await expect
+    .element(screen.getByLabelText('Field'))
+    .toHaveTextContent('true false true')
+  expect(invalid.mock.calls).toEqual([
+    ['validation onSubmit'],
+    ['validation validators'],
+  ])
+  expect(completed.mock.calls).toMatchObject([
+    [[{ fields: { name: [{ message: 'Taken' }] } }]],
+    [[{ message: 'Invalid' }, { message: 'Reserved' }]],
+    [[]],
+  ])
+})
+it.each(['Edit', 'Reset'])(
+  'keeps late errors off the field after %s',
+  async (action) => {
+    const invalid = vi.fn(),
+      completed = vi.fn()
+    const pending = promiseWithResolvers<void>()
+    const submit = vi.fn(async () => {
+      await pending.promise
+      return {
+        ...(await save({ name: 'Posted' })),
+        values: { name: 'Overwrite' },
+      }
+    })
+    const screen = await render(
+      <Profile submit={submit} invalid={invalid} completed={completed} />,
+    )
+    await screen.getByText('Save').click()
+    await expect.poll(() => submit.mock.calls.length).toBe(1)
+    const name = screen.getByLabelText('Name', { exact: true })
+    if (action === 'Edit') await name.fill('Edited')
+    else await screen.getByText('Reset').click()
+    pending.resolve()
+    await expect.poll(() => completed.mock.calls.length).toBe(1)
+    expect(completed).toHaveBeenCalledWith([
+      expect.objectContaining({ fields: { name: [{ message: 'Taken' }] } }),
+    ])
+    expect(invalid).toHaveBeenCalledWith('validation onSubmit')
+    await expect
+      .element(name)
+      .toHaveValue(action === 'Edit' ? 'Edited' : 'Default')
+    await expect
+      .element(screen.getByLabelText('Field'))
+      .toHaveTextContent(
+        action === 'Edit' ? 'true true false' : 'false false true',
+      )
+  },
+)
