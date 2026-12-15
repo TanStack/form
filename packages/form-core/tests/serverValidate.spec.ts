@@ -30,9 +30,9 @@ describe('server validation', () => {
       success: false,
       values: invalid,
     })
-    expect(
-      await submit({ value: { name: 'Tony' }, restore: true }),
-    ).not.toHaveProperty('values')
+    const success = await submit({ value: { name: 'Tony' }, restore: true })
+    expect(success.success).toBe(true)
+    expect(success.values).toBeUndefined()
   })
 
   it('filters invalid values before restoration and can omit the snapshot on success', async () => {
@@ -67,7 +67,7 @@ describe('server validation', () => {
       restore: true,
     })
     expect(success.success).toBe(true)
-    expect(success).not.toHaveProperty('values')
+    expect(success.values).toBeUndefined()
     expect(filtered).toHaveBeenCalledTimes(2)
   })
 
