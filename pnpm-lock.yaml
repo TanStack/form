@@ -1297,9 +1297,9 @@ importers:
       '@tanstack/react-form':
         specifier: ^2.0.0-alpha.4
         version: link:../../../packages/react-form
-      '@tanstack/react-form-nextjs':
-        specifier: ^2.0.0-alpha.4
-        version: link:../../../packages/react-form-nextjs
+      decode-formdata:
+        specifier: ^0.9.0
+        version: 0.9.0
       next:
         specifier: 16.3.0
         version: 16.3.0(@babel/core@8.0.1)(@types/node@25.9.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(sass@1.102.0)
@@ -1313,6 +1313,12 @@ importers:
         specifier: ^4.4.3
         version: 4.4.3
     devDependencies:
+      '@tanstack/react-devtools':
+        specifier: ^0.10.5
+        version: 0.10.9(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(csstype@3.2.3)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(solid-js@1.9.14)
+      '@tanstack/react-form-devtools':
+        specifier: ^1.0.0-alpha.4
+        version: link:../../../packages/react-form-devtools
       '@types/node':
         specifier: ^25.0.7
         version: 25.9.5

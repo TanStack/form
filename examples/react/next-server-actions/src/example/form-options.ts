@@ -19,10 +19,10 @@ export const formOpts = formOptions({
         const errors = createErrorMap()
         const prefix = event === 'server' ? 'Server: ' : ''
 
-        if (!/^[a-z0-9_]{3,20}$/.test(value.username)) {
+        if (value.username.length < 3) {
           errors.addFieldError(
             'username',
-            prefix + 'Use 3 to 20 lowercase letters, numbers, or underscores.',
+            prefix + 'Use at least 3 characters.',
           )
         }
 
