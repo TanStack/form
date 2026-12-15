@@ -1,4 +1,6 @@
 import { createAtom } from '@tanstack/store'
+import { resolveDefaultOptions } from '../defaultOptions.lib'
+import { uuid } from '../utils.lib'
 import { InternalRootFieldApi } from '../FieldApi/RootFieldApi.lib'
 import { startFormMountValidation } from '../pipeline/validation/ownerValidation.lib'
 import { createFormSubmissionHandler } from '../submissionHandler.lib'
@@ -9,9 +11,8 @@ import {
 } from './formState.lib'
 import type { AnyInternalFieldApi } from '../FieldApi/FieldApi.lib'
 import type { FormAtoms, FormMetaAtoms, InternalFormApi } from './FormApi.lib'
-import type { InternalServerState } from './formOptions.lib'
+import type { FormOptionsOfType, InternalFormOptions } from './formOptions.lib'
 import type { InitialFormMeta } from './initialFormState.lib'
-import type { ValidationRunTracker } from '../pipeline/runTracker.lib'
 import type { SubmissionStateAtoms } from '../submissionHandler.lib'
 
 function createInitialFormMetaAtoms(
@@ -30,14 +31,25 @@ function createInitialFormMetaAtoms(
 
 export function initializeForm<TFormData>(
   form: InternalFormApi<TFormData>,
-  tracker: ValidationRunTracker,
-  serverState: InternalServerState<TFormData>,
+  options: FormOptionsOfType<TFormData>,
 ) {
+  const resolved = resolveDefaultOptions(options, form._defaultOptions?.forms)
+  const { serverState } = resolved
+  const initialOptions: InternalFormOptions<TFormData> = {
+    ...resolved,
+    // Restore a native submission once, even if the adapter remounts the form.
+    serverState: undefined,
+    defaultValues:
+      serverState?.['~tanstackForm'].reset?.defaultValues ??
+      resolved.defaultValues,
+    formId: resolved.formId ?? uuid(),
+  }
+  form._updateInstances(initialOptions)
   const mountValidation = startFormMountValidation({
-    defaultValues: form.defaultValues,
+    defaultValues: initialOptions.defaultValues,
     serverState,
     validators: form._validatorInstances,
-    tracker,
+    tracker: form._validationRuns,
   })
 
   try {
@@ -64,11 +76,15 @@ export function initializeForm<TFormData>(
     })
 
     return {
+      options: initialOptions,
+      // Compare later option updates against the defaults supplied by the app.
+      lastUpdateDefaultValues: resolved.defaultValues,
       atoms,
       atom,
       fieldRootNode,
       onSubmitSource,
       submissionHandler,
+      initialSubmitSuccessful: initialState.meta.isSubmitSuccessful,
       complete: () => mountValidation.complete(form),
     }
   } catch (error) {

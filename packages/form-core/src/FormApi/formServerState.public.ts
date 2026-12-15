@@ -1,4 +1,5 @@
 import { createServerSubmitImpl } from './formServerState.lib'
+import type { ResetFn } from './FormApi.public'
 import type { ParsedValidationResult } from '../validation/results/errors.lib'
 import type {
   CreateOutputFn,
@@ -45,6 +46,8 @@ export interface ServerSubmitContext<
   TValues,
   TValidators,
 > extends BaseFormSubmitContext<TValues, ServerValidatorOutputs<TValidators>> {
+  /** Request a reset on the client. Only pass values safe to send to the browser. */
+  reset: ResetFn<TValues>
   createOutput: CreateOutputFn
 }
 
@@ -55,9 +58,15 @@ type ServerSubmitReturn<TValues, TOutput> =
   | OnSubmitError<FormValidationFailure<TValues>>
   | CreatedSubmitErrorMap<TValues>
 
-interface ServerSubmitResultBase {
+interface ServerSubmitResultBase<TValues> {
   /** @internal */
   readonly '~tanstackForm': {
+    reset?: {
+      defaultValues?: TValues
+      values?: TValues
+      keepSubmitStatus: boolean
+      keepSubmissionAttempts: boolean
+    }
     validationResults: Array<{
       source: number | 'onSubmit'
       result: ParsedValidationResult
@@ -65,20 +74,23 @@ interface ServerSubmitResultBase {
   }
 }
 
-export interface ServerSubmitSuccess<TOutput> extends ServerSubmitResultBase {
+export interface ServerSubmitSuccess<
+  TOutput,
+  TValues,
+> extends ServerSubmitResultBase<TValues> {
   success: true
   data: TOutput
 }
 
 // submitErrorSymbol is not serializable, so it's only present
 // for type inference
-export interface ServerSubmitFailure<TError>
-  extends ServerSubmitResultBase, OnSubmitError<TError> {
+export interface ServerSubmitFailure<TError, TValues>
+  extends ServerSubmitResultBase<TValues>, OnSubmitError<TError> {
   success: false
 }
 
-export type ServerSubmitResult<TOutput, TError> =
-  ServerSubmitSuccess<TOutput> | ServerSubmitFailure<TError>
+export type ServerSubmitResult<TOutput, TError, TValues> =
+  ServerSubmitSuccess<TOutput, TValues> | ServerSubmitFailure<TError, TValues>
 
 interface ServerStateValues<TValues> {
   values?: TValues
@@ -87,7 +99,8 @@ interface ServerStateValues<TValues> {
 /** A native submission result with an optional complete snapshot of editable values. */
 export type ServerState<TValues, TOutput, TError> = ServerSubmitResult<
   TOutput,
-  TError
+  TError,
+  TValues
 > &
   ServerStateValues<TValues>
 
@@ -112,15 +125,6 @@ export interface ServerSubmitOptions<TValues> {
   restore?: boolean
 }
 
-type RestoreValuesContext<TValues, TOutput> =
-  | { value: TValues; success: true; data: TOutput }
-  | { value: TValues; success: false }
-
-type RestoreValuesConfig<TValues, TOutput> =
-  | 'always'
-  | 'onError'
-  | ((context: RestoreValuesContext<TValues, TOutput>) => TValues | undefined)
-
 export interface ServerSubmitConfig<
   TValues,
   TValidators,
@@ -132,14 +136,11 @@ export interface ServerSubmitConfig<
     ...args: TArgs
   ) => TResult | Promise<TResult>
   /**
-   * When restoration is requested, return submitted values by default.
-   * Use 'onError' to omit them on success, or return a complete safe snapshot
-   * from the callback. Returning undefined keeps the form defaults.
-   * On success, `data` contains the output of `onSubmit`, or undefined
-   * if no output was returned. Write `onSubmit` before `restoreValues` so
-   * TypeScript can infer `data`. On failure, only `value` and `success` are available.
+   * Select a safe snapshot for native restoration. Defaults to the submitted
+   * values. Return undefined to use the application defaults. A requested
+   * reset skips this callback and supplies its own values.
    */
-  restoreValues?: RestoreValuesConfig<TValues, SubmitOutput<TValues, TResult>>
+  restoreValues?: (value: TValues) => TValues | undefined
 }
 
 type CreateServerSubmit = <

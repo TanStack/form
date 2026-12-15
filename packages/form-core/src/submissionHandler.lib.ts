@@ -111,7 +111,7 @@ interface SubmissionHandlerAdapter<
     context: SubmitInvalidContext<unknown> & { value: TValue },
   ) => Awaitable<void>
   applyServerResults?: (
-    response: ServerSubmitResult<unknown, unknown>,
+    response: ServerSubmitResult<unknown, unknown, unknown>,
     submission: SubmissionAttempt,
   ) => void
   /**
@@ -382,7 +382,7 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
   }
 
   private collectServerFailure(
-    response: ServerSubmitResult<unknown, unknown>,
+    response: ServerSubmitResult<unknown, unknown, unknown>,
     errors: Array<FormattedValidationError<TValue>>,
   ): SubmissionFailure | undefined {
     if (response.success) return undefined
@@ -418,10 +418,11 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     if (shouldThrow) throw failure.error
   }
 
-  reset(opts: FormGroupResetOptions = {}): void {
+  reset({
+    keepSubmissionAttempts,
+    keepSubmitStatus,
+  }: Required<FormGroupResetOptions>): void {
     batch(() => {
-      const { keepSubmissionAttempts = false, keepSubmitStatus = false } = opts
-
       if (!keepSubmissionAttempts) {
         this.submissionAttempts.set(0)
       }

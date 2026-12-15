@@ -8,7 +8,7 @@ import type { ProfileValues } from './form-options'
 
 const saveProfile = createServerSubmit(profileOptions, {
   onSubmit: async (
-    { value, createValidationError, createOutput },
+    { value, reset, createValidationError, createOutput },
     userId: string,
   ) => {
     const profile = await updateProfile(userId, value.username.trim())
@@ -18,12 +18,14 @@ const saveProfile = createServerSubmit(profileOptions, {
       })
     }
 
+    reset(
+      { username: profile.username },
+      {
+        // We're using isSubmitSuccessful, so don't lose it
+        keepSubmitStatus: true,
+      },
+    )
     return createOutput(profile)
-  },
-  restoreValues: (ctx) => {
-    // Restore with the saved data instead of the submitted value
-    if (ctx.success) return ctx.data
-    return ctx.value
   },
 })
 

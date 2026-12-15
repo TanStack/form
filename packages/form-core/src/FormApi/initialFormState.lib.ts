@@ -29,6 +29,8 @@ export function getInitialFormValues<TFormData>(
   defaultValues: TFormData,
   serverState?: InternalServerState<TFormData>,
 ): TFormData {
+  const reset = serverState?.['~tanstackForm'].reset
+  if (reset) return reset.values ?? defaultValues
   return serverState?.values === undefined ? defaultValues : serverState.values
 }
 
@@ -40,14 +42,16 @@ export function createInitialFormState<TFormData>({
   mountResults = [],
   hasPendingMount = false,
 }: InitialFormStateOptions<TFormData>) {
+  const { keepSubmitStatus = true, keepSubmissionAttempts = true } =
+    serverState?.['~tanstackForm'].reset ?? {}
   const meta: InitialFormMeta = {
     isDirty: false,
     touchedFieldCount: 0,
     fieldValidationCount: 0,
     validationCount: hasPendingMount ? 1 : 0,
     isSubmitting: false,
-    isSubmitSuccessful: serverState?.success,
-    submissionAttempts: serverState ? 1 : 0,
+    isSubmitSuccessful: keepSubmitStatus ? serverState?.success : undefined,
+    submissionAttempts: serverState && keepSubmissionAttempts ? 1 : 0,
   }
 
   return {

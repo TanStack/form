@@ -63,13 +63,13 @@ it('reruns mount validators after restoration and keeps errors from server-only 
 })
 
 it('restores success without values and treats ordinary success flags as application data', async () => {
-  const saveOnError = createServerSubmit(options, {
-    restoreValues: 'onError',
+  const saveWithoutSnapshot = createServerSubmit(options, {
+    restoreValues: () => undefined,
     onSubmit: () => undefined,
   })
   const screen = await render(
     <Profile
-      initial={await saveOnError({
+      initial={await saveWithoutSnapshot({
         value: { name: 'Saved' },
         restore: true,
       })}
@@ -191,5 +191,150 @@ it.each(['Edit', 'Reset'])(
       .toHaveTextContent(
         action === 'Edit' ? 'true true false' : 'false false true',
       )
+  },
+)
+
+it.each(['native', 'hydrated'])(
+  'uses the saved name as the new default after a %s submission',
+  async (path) => {
+    const submit = createServerSubmit(options, {
+      onSubmit: ({ value, reset }) =>
+        reset({ name: value.name.trim() }, { keepSubmitStatus: true }),
+    })
+    const value = { name: ' Tony ' }
+    const initial =
+      path === 'native' ? await submit({ value, restore: true }) : undefined
+    const screen = await render(
+      <Profile
+        initial={initial}
+        submit={submit}
+        invalid={vi.fn()}
+        completed={vi.fn()}
+      />,
+    )
+    const name = screen.getByLabelText('Name', { exact: true })
+    if (!initial) {
+      await name.fill(value.name)
+      await screen.getByText('Save').click()
+    }
+    await expect.element(name).toHaveValue('Tony')
+    await expect
+      .element(screen.getByLabelText('Form'))
+      .toHaveTextContent('0 true false true')
+    await expect
+      .element(screen.getByLabelText('Submitted'))
+      .toHaveTextContent('true')
+    await expect
+      .element(screen.getByLabelText('Field'))
+      .toHaveTextContent('false false true')
+    await name.fill('Edited')
+    await screen.getByText('Reset').click()
+    await expect.element(name).toHaveValue('Tony')
+  },
+)
+
+it.each(['native', 'hydrated'])(
+  'combines resets without reattaching a detached %s submission',
+  async (path) => {
+    const submit = createServerSubmit(options, {
+      onSubmit: ({ reset, createValidationError }) => {
+        reset({ name: 'Tony' }, { keepSubmissionAttempts: true })
+        reset(
+          { name: 'Anthony' },
+          {
+            updateDefaultValues: false,
+            keepSubmitStatus: true,
+            keepSubmissionAttempts: true,
+          },
+        )
+        return createValidationError('Rejected')
+      },
+    })
+    const initial =
+      path === 'native'
+        ? await submit({ value: options.defaultValues, restore: true })
+        : undefined
+    const completed = vi.fn()
+    const screen = await render(
+      <Profile
+        initial={initial}
+        submit={submit}
+        invalid={vi.fn()}
+        completed={completed}
+      />,
+    )
+    if (!initial) {
+      await screen.getByText('Save').click()
+      await expect
+        .poll(() => completed.mock.calls)
+        .toMatchObject([[[{ message: 'Rejected' }]]])
+    }
+    const name = screen.getByLabelText('Name', { exact: true })
+    await expect.element(name).toHaveValue('Anthony')
+    await expect
+      .element(screen.getByLabelText('Form'))
+      .toHaveTextContent('1 false false false')
+    await expect
+      .element(screen.getByLabelText('Submitted'))
+      .toHaveTextContent('false')
+    await expect
+      .element(screen.getByLabelText('Field'))
+      .toHaveTextContent('true false false')
+    await screen.getByText('Reset').click()
+    await expect.element(name).toHaveValue('Tony')
+  },
+)
+
+it('ignores stale field errors after a hydrated server reset', async () => {
+  const submit = createServerSubmit(options, {
+    onSubmit: ({ reset, createValidationError }) => {
+      reset(
+        { name: 'Changed' },
+        { keepSubmitStatus: true, updateDefaultValues: false },
+      )
+      return createValidationError({
+        form: 'Rejected',
+        fields: { name: 'Taken' },
+      })
+    },
+  })
+  const screen = await render(
+    <Profile submit={submit} invalid={vi.fn()} completed={vi.fn()} />,
+  )
+  await screen.getByText('Save').click()
+  await expect
+    .element(screen.getByLabelText('Form'))
+    .toHaveTextContent('0 false false false Rejected')
+  await expect
+    .element(screen.getByLabelText('Submitted'))
+    .toHaveTextContent('true')
+  await expect
+    .element(screen.getByLabelText('Field'))
+    .toHaveTextContent('false false false')
+})
+
+it.each(['Edit', 'Reset'])(
+  'applies a late server reset only while attached after %s',
+  async (action) => {
+    const pending = promiseWithResolvers<void>()
+    const completed = vi.fn()
+    const submit = createServerSubmit(options, {
+      onSubmit: async ({ reset }) => {
+        await pending.promise
+        reset({ name: 'Saved' })
+      },
+    })
+    const screen = await render(
+      <Profile submit={submit} invalid={vi.fn()} completed={completed} />,
+    )
+    const name = screen.getByLabelText('Name', { exact: true })
+    await screen.getByText('Save').click()
+    if (action === 'Edit') await name.fill('Edited')
+    else await screen.getByText('Reset').click()
+    pending.resolve()
+    await expect.poll(() => completed.mock.calls.length).toBe(1)
+    await expect
+      .element(name)
+      .toHaveValue(action === 'Edit' ? 'Saved' : 'Default')
   },
 )

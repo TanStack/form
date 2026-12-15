@@ -104,7 +104,7 @@ export function updateFormOptions<TFormData>(
       formId: resolvedOptions.formId ?? oldOptions.formId,
     }
 
-    form._updateInstances(oldOptions)
+    form._updateInstances(form._options, oldOptions)
 
     if (didDefaultValuesChange) {
       batch(() => {

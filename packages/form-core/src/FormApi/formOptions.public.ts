@@ -216,7 +216,7 @@ export interface FormOptions<
     | undefined
   /**
    * Restores a native submission once at construction. Optional values replace
-   * the entire initial snapshot. Reset still uses defaultValues.
+   * the initial snapshot. A server-requested reset can also replace defaultValues.
    */
   serverState?: ServerState<NoInfer<TFormData>, unknown, unknown> | null
   /**

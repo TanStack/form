@@ -1,4 +1,5 @@
 import { batch } from '@tanstack/store'
+import { resolveFormResetOptions } from '../utils.lib'
 import { applyParsedValidationResult } from '../validation/routedErrors.lib'
 import { runServerValidators } from '../pipeline/validation/serverValidation.lib'
 import { ValidationResultCollector } from '../pipeline/validation/resultCollection.lib'
@@ -16,6 +17,7 @@ import {
   isParsedErrorResult,
   parseValidationResult,
 } from '../validation/results/errors.lib'
+import type { FormResetOptions } from './FormApi.public'
 import type { AnyFormOptions } from './formOptions.public'
 import type {
   ServerSubmitConfig,
@@ -26,7 +28,7 @@ import type {
 import type { AnyInternalFormApi } from './FormApi.lib'
 import type { SubmissionAttempt } from '../submissionAttempt.lib'
 
-type Result = ServerSubmitResult<unknown, unknown>
+type Result = ServerSubmitResult<unknown, unknown, unknown>
 
 export function isServerSubmitResult(value: unknown): value is Result {
   return typeof value === 'object' && value !== null && '~tanstackForm' in value
@@ -38,8 +40,16 @@ export function applyServerResults(
   submission?: SubmissionAttempt,
 ) {
   batch(() => {
-    for (const { source, result } of response['~tanstackForm']
-      .validationResults) {
+    const { reset, validationResults } = response['~tanstackForm']
+    // Native restoration already applied the reset during form creation.
+    if (!submission && reset && !reset.keepSubmitStatus) return
+
+    if (submission && reset) {
+      form._reset(reset.values, reset.defaultValues, reset)
+      if (!submission.canApplyValidationResults()) return
+    }
+
+    for (const { source, result } of validationResults) {
       const target =
         source === 'onSubmit'
           ? form._onSubmitSource
@@ -60,23 +70,35 @@ export function applyServerResults(
 type Payload = Result['~tanstackForm']
 type PayloadValidationResults = Payload['validationResults']
 
+function combineResets(
+  previous: Payload['reset'],
+  values: unknown,
+  opts: Required<FormResetOptions>,
+) {
+  const replaceDefaults = values !== undefined && opts.updateDefaultValues
+  let { keepSubmitStatus, keepSubmissionAttempts } = opts
+
+  if (previous) {
+    // A later reset cannot restore a cleared attempt count or reattach a submission.
+    keepSubmitStatus &&= previous.keepSubmitStatus
+    keepSubmissionAttempts &&= previous.keepSubmissionAttempts
+  }
+
+  return {
+    defaultValues: replaceDefaults ? values : previous?.defaultValues,
+    values: replaceDefaults ? undefined : values,
+    keepSubmitStatus,
+    keepSubmissionAttempts,
+  }
+}
+
 export function createServerSubmitImpl(
   options: AnyFormOptions,
   {
     onSubmit,
-    restoreValues = 'always',
+    restoreValues = (value) => value,
   }: ServerSubmitConfig<unknown, unknown[], unknown[], any>,
 ) {
-  function getValue(value: unknown, success: boolean, data: unknown) {
-    if (typeof restoreValues === 'function') {
-      return success
-        ? restoreValues({ value, success, data })
-        : restoreValues({ value, success })
-    }
-    if (restoreValues === 'always' || !success) return value
-    return undefined
-  }
-
   return async (
     { value, restore }: ServerSubmitOptions<unknown>,
     ...args: unknown[]
@@ -117,6 +139,14 @@ export function createServerSubmitImpl(
           validatorOutputs: collector.getOutputs(validators?.length ?? 0),
           ...createSubmitHelpers(value),
           createOutput,
+          reset(values, opts) {
+            const payload = base['~tanstackForm']
+            payload.reset = combineResets(
+              payload.reset,
+              values,
+              resolveFormResetOptions(opts),
+            )
+          },
         },
         ...args,
       )
@@ -135,8 +165,8 @@ export function createServerSubmitImpl(
       }
     }
 
-    if (restore) {
-      base.values = getValue(value, base.success, base.data)
+    if (restore && !base['~tanstackForm'].reset) {
+      base.values = restoreValues(value)
     }
 
     return base as Result

@@ -1,7 +1,12 @@
 import { batch, createAtom } from '@tanstack/store'
 import { ValidatorInstance } from '../pipeline/validation/ValidatorInstance.lib'
 import { ValidationRunTracker } from '../pipeline/runTracker.lib'
-import { concatenateFieldNames, getBy, setBy } from '../utils.lib'
+import {
+  concatenateFieldNames,
+  getBy,
+  resolveFormResetOptions,
+  setBy,
+} from '../utils.lib'
 import { resolveDefaultOptions } from '../defaultOptions.lib'
 import { startGroupValidation } from '../pipeline/validation/ownerValidation.lib'
 import { transformFieldOptionsFieldNames } from '../FieldApi/fieldOptions.lib'
@@ -121,7 +126,7 @@ export class InternalFormGroupApi<
   private readonly _submissionHandler: FormGroupSubmissionHandler<TGroupValue>
 
   _resetSubmissions(opts?: FormGroupResetOptions): void {
-    this._submissionHandler.reset(opts)
+    this._submissionHandler.reset(resolveFormResetOptions(opts))
     pruneErrorTargets(removeSourceErrors(this._onSubmitSource))
   }
   /** Invalidates group state when reset or remount replaces its trie node. */

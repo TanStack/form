@@ -5,53 +5,33 @@ import { createServerSubmit, formOptions } from '../src'
 import { promiseWithResolvers } from './test-utils'
 import type { ServerSubmitResult } from '../src'
 
-function expectSubmissionData<T>(result: ServerSubmitResult<T, unknown>) {
+function expectSubmissionData<T>(
+  result: ServerSubmitResult<T, unknown, unknown>,
+) {
   if (!result.success) throw new Error('Expected success')
   return result.data
 }
-function expectSubmissionFailure(result: ServerSubmitResult<unknown, unknown>) {
+function expectSubmissionFailure(
+  result: ServerSubmitResult<unknown, unknown, unknown>,
+) {
   expect(result.success).toBe(false)
   return result
 }
 
 describe('server validation', () => {
-  it('restores the saved name on success and the submitted name on failure', async () => {
+  it('skips the native snapshot when the callback resets the form', async () => {
+    const restoreValues = vi.fn((value: { name: string }) => value)
     const submit = createServerSubmit(
       { defaultValues: { name: '' } },
       {
-        onSubmit: async ({ value, createOutput, createValidationError }) => {
-          if (value.name === 'admin') return createValidationError('Reserved')
-          return createOutput({ id: 1, displayName: 'Tony Smith' })
-        },
-        restoreValues: (ctx) =>
-          ctx.success ? { name: ctx.data.displayName } : ctx.value,
+        onSubmit: ({ reset }) => reset({ name: 'Tony Smith' }),
+        restoreValues,
       },
     )
-
-    const saved = await submit({ value: { name: 'tony' }, restore: true })
-    expect(saved.values).toEqual({ name: 'Tony Smith' })
-    const rejected = await submit({ value: { name: 'admin' }, restore: true })
-    expect(rejected.values).toEqual({ name: 'admin' })
-  })
-
-  it('restores submitted values only on failure with onError', async () => {
-    const submit = createServerSubmit(
-      { defaultValues: { name: '' } },
-      {
-        restoreValues: 'onError',
-        onSubmit: ({ value, createValidationError }) =>
-          value.name ? undefined : createValidationError('Required'),
-      },
-    )
-    const invalid = { name: '' }
-    expect(await submit({ value: invalid })).not.toHaveProperty('values')
-    expect(await submit({ value: invalid, restore: true })).toMatchObject({
-      success: false,
-      values: invalid,
-    })
-    const success = await submit({ value: { name: 'Tony' }, restore: true })
-    expect(success.success).toBe(true)
-    expect(success.values).toBeUndefined()
+    const saved = await submit({ value: { name: 'private' }, restore: true })
+    expect(saved).not.toHaveProperty('values')
+    expect(JSON.stringify(saved)).not.toContain('private')
+    expect(restoreValues).not.toHaveBeenCalled()
   })
 
   it('filters invalid values before restoration and can omit the snapshot on success', async () => {
@@ -68,9 +48,11 @@ describe('server validation', () => {
     const onSubmit = vi.fn(() => undefined)
     const filtered = vi.fn()
     const submit = createServerSubmit(options, {
-      restoreValues: ({ value, success }) => {
+      restoreValues: (value) => {
         filtered()
-        return success ? undefined : { username: value.username, password: '' }
+        return value.username === 'admin'
+          ? { username: value.username, password: '' }
+          : undefined
       },
       onSubmit,
     })

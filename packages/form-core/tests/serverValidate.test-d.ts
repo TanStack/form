@@ -33,16 +33,36 @@ describe('server validation types', () => {
     await submit({ value: { name: 1 } })
   })
 
+  it('requires complete reset values and accepts client reset options', () => {
+    createServerSubmit(
+      { defaultValues: { name: '', password: '' } },
+      {
+        onSubmit: ({ reset, value }) => {
+          reset()
+          reset(value, {
+            keepSubmitStatus: true,
+            keepSubmissionAttempts: true,
+            updateDefaultValues: false,
+          })
+          // @ts-expect-error A reset must include the password field.
+          reset({ name: 'Tony' })
+          // @ts-expect-error The server cannot run an updater on client values.
+          reset(() => value)
+        },
+      },
+    )
+  })
+
   it('requires synchronous, complete restoration snapshots', () => {
     const options = { defaultValues: { name: '', password: '' } }
     createServerSubmit(options, {
       // @ts-expect-error A restored snapshot must include the password field.
-      restoreValues: ({ value }) => ({ name: value.name }),
+      restoreValues: (value) => ({ name: value.name }),
       onSubmit: () => undefined,
     })
     createServerSubmit(options, {
       // @ts-expect-error Restoration is synchronous.
-      restoreValues: async ({ value }) => value,
+      restoreValues: async (value) => value,
       onSubmit: () => undefined,
     })
   })
@@ -56,19 +76,6 @@ describe('server validation types', () => {
           id: number,
           draft?: boolean,
         ) => createOutput({ id, name: value.name, draft }),
-        restoreValues: (ctx) => {
-          if (ctx.success) {
-            expectTypeOf(ctx.data).toEqualTypeOf<{
-              id: number
-              name: string
-              draft: boolean | undefined
-            }>()
-            return { name: ctx.data.name }
-          }
-          // @ts-expect-error Failed submissions have no output.
-          ctx.data
-          return ctx.value
-        },
       },
     )
     expectTypeOf(save).parameters.toEqualTypeOf<
@@ -98,6 +105,10 @@ describe('server validation types', () => {
     })
 
     const submit = createServerSubmit(options, {
+      restoreValues: (value) => {
+        expectTypeOf(value).toEqualTypeOf<Values>()
+        return value
+      },
       onSubmit: (ctx) => {
         expectTypeOf(ctx.validatorOutputs).toEqualTypeOf<
           [{ nameLength: number }]
@@ -105,11 +116,6 @@ describe('server validation types', () => {
         expectTypeOf(ctx.value).toEqualTypeOf<Values>()
         if (!ctx.value.name) return ctx.createErrorMap()
         return ctx.createOutput(ctx.validatorOutputs[0].nameLength)
-      },
-      restoreValues: (ctx) => {
-        if (ctx.success)
-          expectTypeOf(ctx.data).toEqualTypeOf<number | undefined>()
-        return ctx.value
       },
     })
     expectTypeOf(submit).parameters.toEqualTypeOf<
