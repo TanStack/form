@@ -151,14 +151,12 @@
     array?: boolean
     subscribeToMeta?: boolean
     children: Snippet<[any]>
-    fieldComponents?: Record<string, any>
   }
 
   let {
     children,
     array = false,
     subscribeToMeta = false,
-    fieldComponents = {},
     ...fieldOptions
   }: Props = $props()
 
@@ -166,10 +164,6 @@
     () => fieldOptions,
     untrack(() => array),
     () => subscribeToMeta,
-  )
-  Object.assign(
-    fieldApi,
-    untrack(() => fieldComponents),
   )
   setContext(fieldContextKey, fieldApi)
 </script>

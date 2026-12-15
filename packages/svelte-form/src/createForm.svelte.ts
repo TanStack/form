@@ -28,22 +28,9 @@ export function attachSvelteFormComponents(
   const result = form as InternalSvelteFormApi
 
   result.Field = ((internals: any, props: any) =>
-    Field(
-      internals,
-      withComponentProps(props, {
-        form,
-        fieldComponents: fieldComponents ?? {},
-      }),
-    )) as never
+    Field(internals, withComponentProps(props, { form }))) as never
   result.ArrayField = ((internals: any, props: any) =>
-    Field(
-      internals,
-      withComponentProps(props, {
-        form,
-        array: true,
-        fieldComponents: fieldComponents ?? {},
-      }),
-    )) as never
+    Field(internals, withComponentProps(props, { form, array: true }))) as never
   result._Subscribe = (internals, props) => Subscribe(internals, props)
   result.Subscribe = ((internals: any, props: any) =>
     Subscribe(

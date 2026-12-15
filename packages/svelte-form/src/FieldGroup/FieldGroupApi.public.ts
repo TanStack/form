@@ -24,10 +24,9 @@ import type { SvelteComponentTree } from '../AppForm/componentMap.public'
 import type { ReadonlyAtom } from '@tanstack/svelte-store'
 import type { SvelteFieldComponentsType } from '../fieldComponentsType.lib'
 
-export type FieldGroupFieldComponent<
-  TFieldData,
-  TFieldComponents extends SvelteComponentTree,
-> = (new <const TFieldName extends DeepKeys<TFieldData>>(
+export type FieldGroupFieldComponent<TFieldData> = (new <
+  const TFieldName extends DeepKeys<TFieldData>,
+>(
   options: ComponentConstructorOptions<
     SvelteFormFieldProps<
       TFieldData,
@@ -42,7 +41,6 @@ export type FieldGroupFieldComponent<
       ValidationIssue,
       unknown,
       ScopedErrorTypes,
-      TFieldComponents,
       any
     >
   >,
@@ -50,10 +48,7 @@ export type FieldGroupFieldComponent<
   Component<any> &
   WithoutFunction<Component>
 
-export type FieldGroupArrayFieldComponent<
-  TFieldData,
-  TFieldComponents extends SvelteComponentTree,
-> = (new <
+export type FieldGroupArrayFieldComponent<TFieldData> = (new <
   const TFieldName extends DeepKeysWhereValueIncludes<TFieldData, Array<any>>,
 >(
   options: ComponentConstructorOptions<
@@ -70,7 +65,6 @@ export type FieldGroupArrayFieldComponent<
       ValidationIssue,
       unknown,
       ScopedErrorTypes,
-      TFieldComponents,
       any
     >
   >,
@@ -95,8 +89,8 @@ export interface FieldGroupApi<
     FormApiArrayMethods<TFieldData>,
     SvelteFieldComponentsType<TFieldComponents> {
   atom: ReadonlyAtom<TFieldData>
-  Field: FieldGroupFieldComponent<TFieldData, TFieldComponents>
-  ArrayField: FieldGroupArrayFieldComponent<TFieldData, TFieldComponents>
+  Field: FieldGroupFieldComponent<TFieldData>
+  ArrayField: FieldGroupArrayFieldComponent<TFieldData>
   Subscribe: FieldGroupSubscribeComponent
 }
 

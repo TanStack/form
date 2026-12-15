@@ -3493,16 +3493,15 @@
       ]
     },
     "source:examples/svelte/large-form/src/features/people/AddressFields.svelte": {
-      "fingerprint": "4ac07e565dd4e9277e2c465dd4758c0a125049b4a8d7fa806dc66126d65772b3",
+      "fingerprint": "6413783b1f48538b49f3f80cd0e98a9f4e94751e6f6b0e3775ebbaefba5f6cc5",
       "snapshot": {
-        "examples/svelte/large-form/src/features/people/AddressFields.svelte": "e900e67b7696ffc3421ef8f5eb6a9df45d2e058c0214b64d188ff6e2f60af296"
+        "examples/svelte/large-form/src/features/people/AddressFields.svelte": "01cba48b17fe483ca46dccd7f188c8bb59841f541b9766aef1a47509534c3ac0"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "This svelte example migrates its annotation helpers/shared aliases; the Lit query example additionally types controller updates through shared options. It does not change the shared options or validation task covered by the core skills. Adapter rendering workflows remain an explicit planning gap, so no new skill or redundant source mapping is justified.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected the branch diff for examples/svelte/large-form/src/features/people/AddressFields.svelte against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Compared the example/doc diff with its adapter-owned annotation definitions; reviewed Solid accessor and Lit controller/update semantics where applicable. No runtime check of this adapter example was run."
+        "Changed: examples/svelte/large-form/src/features/people/AddressFields.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:examples/svelte/large-form/src/features/people/shared-form.ts": {
@@ -3532,29 +3531,27 @@
       ]
     },
     "source:examples/svelte/multi-step-wizard/src/features/wizard/Step1Form.svelte": {
-      "fingerprint": "ec8d8586389de6cd8fee0a4381f3bf19d41b90d8a419b3d716bd9165033ec00f",
+      "fingerprint": "590d7c84dd2ee5e160c879a50ccc6f0f658ee937c8f30ac4a24f94e6090afcd4",
       "snapshot": {
-        "examples/svelte/multi-step-wizard/src/features/wizard/Step1Form.svelte": "e8b301d7453f7674ffd055b9126c16807befd385ca5d0bc1246204e6a6afab1c"
+        "examples/svelte/multi-step-wizard/src/features/wizard/Step1Form.svelte": "1879e06a102941bbb824e2b7e077b583ca4c2c11e83f13b46806614a761ea6fe"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "This svelte example migrates its annotation helpers/shared aliases; the Lit query example additionally types controller updates through shared options. It does not change the shared options or validation task covered by the core skills. Adapter rendering workflows remain an explicit planning gap, so no new skill or redundant source mapping is justified.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected the branch diff for examples/svelte/multi-step-wizard/src/features/wizard/Step1Form.svelte against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Compared the example/doc diff with its adapter-owned annotation definitions; reviewed Solid accessor and Lit controller/update semantics where applicable. No runtime check of this adapter example was run."
+        "Changed: examples/svelte/multi-step-wizard/src/features/wizard/Step1Form.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:examples/svelte/multi-step-wizard/src/features/wizard/Step2Form.svelte": {
-      "fingerprint": "8ddfabc95898ab0a2f5c2a1b1e9a78abfcf68a84b7eb743d644e7d3d7fc3508c",
+      "fingerprint": "fe46ecf42367cfad7d41b39494dc253a01002340c5ec5286afdc6e8a47fa5e69",
       "snapshot": {
-        "examples/svelte/multi-step-wizard/src/features/wizard/Step2Form.svelte": "3b97aa374e5957c44cc5d8e08cfc48518601aa093e847359aecab462c96391f2"
+        "examples/svelte/multi-step-wizard/src/features/wizard/Step2Form.svelte": "b2eca2a250b36149d873180169451df830645bc25f0b34a17fca565ab61ea772"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "This svelte example migrates its annotation helpers/shared aliases; the Lit query example additionally types controller updates through shared options. It does not change the shared options or validation task covered by the core skills. Adapter rendering workflows remain an explicit planning gap, so no new skill or redundant source mapping is justified.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected the branch diff for examples/svelte/multi-step-wizard/src/features/wizard/Step2Form.svelte against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Compared the example/doc diff with its adapter-owned annotation definitions; reviewed Solid accessor and Lit controller/update semantics where applicable. No runtime check of this adapter example was run."
+        "Changed: examples/svelte/multi-step-wizard/src/features/wizard/Step2Form.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:examples/svelte/multi-step-wizard/src/features/wizard/shared-form.ts": {
@@ -4544,15 +4541,15 @@
       ]
     },
     "source:packages/svelte-form/src/Components.public.ts": {
-      "fingerprint": "f0475434cdd78e19e9cca0f3f93a52ac8e9a0466213d08b54477c3b2d1ef3116",
+      "fingerprint": "8a1e491734d7569790d29db196d2d977e189663abd4adfa5e9e8f413a62d3f8b",
       "snapshot": {
-        "packages/svelte-form/src/Components.public.ts": "2b5369f51a576e91b105a309b9d1b32c9000dd201a73de32da9aa3634f6a0561"
+        "packages/svelte-form/src/Components.public.ts": "5ba1b01f004eae7498265213faa9da63b90f2dcc4028348b8864fe6b5aaa3ac4"
       },
-      "head": "ef13a5b807d8adb7a94945d4e581b417279b3482",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Adds field components on the Svelte form and its groups, by the name of their field and with their namespaces, which no skill covers. The React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/Components.public.ts in \"feat(svelte-form): render field components on the form by the name of their field\""
+        "Changed: packages/svelte-form/src/Components.public.ts in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/svelte-form/src/createForm.public.ts": {
@@ -5246,39 +5243,39 @@
       ]
     },
     "source:packages/svelte-form/src/Field.svelte": {
-      "fingerprint": "9e85602947280863e15434c6dc52554509a97cc9ac33d41bc2c6337a69b73c03",
+      "fingerprint": "bf20e47837e79cf8400a623db9df8aa79f2cf190fa452d9798a2493c5a0c4ba4",
       "snapshot": {
-        "packages/svelte-form/src/Field.svelte": "3025ebc58d2235509e514aedab22eb178d57d60f10633e66bd48a19ff9833e31"
+        "packages/svelte-form/src/Field.svelte": "5b28aeeab9d8cbffa748a1c12151c0b3b7615fa6d9e4274274dc3cccfb47de1e"
       },
-      "head": "08814cd3191d3eb198610b388e9e5f95e5124a83",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/Field.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/src/Field.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "5d6d767486fc435a4a43f5aa8f76b8f09b1bf2c4917e220e20d50a7d89222d1e",
+      "fingerprint": "1459302c62122b6dce5d9e90d5661a9c7f2937a40e22efc15ddcb40ba1f2cf9c",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "aa4e3eb662620ab0dc32ae94ce762c93b6a123d3f19d101615c60cdd363517ac"
+        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "6e3e05247d5b23651158cd5b280e28b57cecd5d192c9d9099b19712ce536cbbc"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.public.ts": {
-      "fingerprint": "80282ae7b397cab9b2dd6ed837cdb869cc1d2226ac3a94ec4cb099fee392c9ce",
+      "fingerprint": "3811973ba096bac786f623be04e6faba70ff007ad17e6437ae0f7bfc937f5403",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/withFields.public.ts": "c38bc352c73273b81ed3cf97129591a6a32d7d6538bdddc6f27f50bbdefe23bf"
+        "packages/svelte-form/src/FieldGroup/withFields.public.ts": "0ce6961b4d6f68b0399b29e886ac0697ebfb1eb32167effb5e262bec1dd81727"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/withFields.public.ts in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: packages/svelte-form/src/FieldGroup/withFields.public.ts in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/svelte-form/src/FormGroup.svelte": {
@@ -5294,15 +5291,15 @@
       ]
     },
     "source:packages/svelte-form/src/createForm.svelte.ts": {
-      "fingerprint": "79b53c9a0666f80d4482b22d351e261ebb74ff303472b08cadcf3f5f36524ed3",
+      "fingerprint": "cd7a6d634f15b15f6a29d2cef371260034f28019af5ced22bbc1b1e8de610218",
       "snapshot": {
-        "packages/svelte-form/src/createForm.svelte.ts": "94e67c305e6468679441eb17a03615f33ade4e6ac3ef19c0214c2567a2dfe36e"
+        "packages/svelte-form/src/createForm.svelte.ts": "69ea4f9d977dbb341316e7a3b526c92b0f29f95a3b1da0d237a2b6cfde5508f8"
       },
-      "head": "ef13a5b807d8adb7a94945d4e581b417279b3482",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Adds field components on the Svelte form and its groups, by the name of their field and with their namespaces, which no skill covers. The React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/createForm.svelte.ts in \"feat(svelte-form): render field components on the form by the name of their field\""
+        "Changed: packages/svelte-form/src/createForm.svelte.ts in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/vue-form/src/AppForm/Components.lib.ts": {
@@ -5658,15 +5655,15 @@
       ]
     },
     "source:examples/svelte/large-form/src/features/people/Page.svelte": {
-      "fingerprint": "e70a743cff0d6690926b1368edbbbf2a75953cede3f13ecb9e4603f78aecbe95",
+      "fingerprint": "7d9f36e43f8f05ad9fc6e2f8f643fa9f91246a56abd6dc07b36021192fb35e54",
       "snapshot": {
-        "examples/svelte/large-form/src/features/people/Page.svelte": "a6b60db0f06dd088cf4809e0e9a35459bcf10f4f543edf54b565fb24c4fb93ba"
+        "examples/svelte/large-form/src/features/people/Page.svelte": "21eaea62d554422a39041b5f723483d3341fbd6983a33f5734918976ed2f0c70"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: examples/svelte/large-form/src/features/people/Page.svelte in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: examples/svelte/large-form/src/features/people/Page.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:examples/svelte/large-form/src/hooks/form.ts": {
@@ -5874,27 +5871,27 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter.test.ts": {
-      "fingerprint": "67b0fb96f4506701882a670327b0c9deacb817b4481bf06012891bf3df1083de",
+      "fingerprint": "935aedf3b817f8dbe0ae0036ae5b294c9fc0d96e4ff6fa622a4631ee462d9f9b",
       "snapshot": {
-        "packages/svelte-form/tests/adapter.test.ts": "c87ec92793cf239c9765016e02d006531050f9c48cb3ec9a881161d473ecad51"
+        "packages/svelte-form/tests/adapter.test.ts": "f3eeea0f22c70d80eb34ce9d5523c36f0ab8811de08a985875b061ae71a83d22"
       },
-      "head": "ef13a5b807d8adb7a94945d4e581b417279b3482",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Adds field components on the Svelte form and its groups, by the name of their field and with their namespaces, which no skill covers. The React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter.test.ts in \"feat(svelte-form): render field components on the form by the name of their field\""
+        "Changed: packages/svelte-form/tests/adapter.test.ts in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
-      "fingerprint": "5638017056b90a75c6b02ae49c136bb191fd974b98a43e60733b3c0ec53157c1",
+      "fingerprint": "70d19f42787200ba1b779f9523d6625b7d7309d46c399e3cdbd3db6595c4d30c",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/AppForm.svelte": "21b3f18ccd3a10484e1b849c5f38de1481ef1bb3b6334f511ba712adb464a5e7"
+        "packages/svelte-form/tests/adapter/AppForm.svelte": "820f406015e7907ff0196d41e63baf283215c12a5158bc341e977e25b943681b"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter/AppForm.svelte in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: packages/svelte-form/tests/adapter/AppForm.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/GuestName.svelte": {
@@ -5946,15 +5943,15 @@
       ]
     },
     "source:packages/svelte-form/tests/public/form-composition/FormComposition.test-d.svelte": {
-      "fingerprint": "9ff43c96ac7e466f9a08f09fb2f5a1b47a2ea2b623f1420b957753799acea382",
+      "fingerprint": "812af72f5ecae2c248a36bb8c58dffaf9526c99c5d88849b893007f984ac5b81",
       "snapshot": {
-        "packages/svelte-form/tests/public/form-composition/FormComposition.test-d.svelte": "d2330211d48e4346e6ab7e38448b8a366193a439188a0b6a637833681a5d0f3a"
+        "packages/svelte-form/tests/public/form-composition/FormComposition.test-d.svelte": "090cf88797c8677e721dd9770683f447a5f6526801d08a8fe378bf25d20227ab"
       },
-      "head": "a935015e985c99249bf0bac6282e5cb3b8c28296",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/public/form-composition/FormComposition.test-d.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/tests/public/form-composition/FormComposition.test-d.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/svelte-form/src/context-keys.ts": {
@@ -5994,15 +5991,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter/FormFieldComponents.svelte": {
-      "fingerprint": "c8c9a23a2807775cad1fc8ed7b82043bb4306bf7da08c399fd4627f87a57417e",
+      "fingerprint": "b38414dc03429d9965926d4b7fb1523b54c0a207327ce5d2001b5c546ca68d38",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/FormFieldComponents.svelte": "1b1e40d63540f68487d5188c16a060fdd452f215f009959e1ff797d9213f6f46"
+        "packages/svelte-form/tests/adapter/FormFieldComponents.svelte": "65e4f84bacdedd21d13955739e8af79a0fd756de32a701817268ab5fe2454c78"
       },
-      "head": "89d9d6585e5b9657336be993761749d4706ecd86",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "useAppForm and appFormOptions of the Svelte adapter take fieldComponents of one form, merged into the component tree of createFormHook. form-core exports two types for adapters to type their own options helper; the omitted-onSubmit marker becomes an exported interface so inferred options can name it. No skill describes either, and no skill covers the Svelte adapter's form composition; all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter/FormFieldComponents.svelte in \"feat(svelte-form): take field components of one form in useAppForm and appFormOptions\""
+        "Changed: packages/svelte-form/tests/adapter/FormFieldComponents.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/NumberField.svelte": {
@@ -6030,15 +6027,15 @@
       ]
     },
     "source:packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": {
-      "fingerprint": "70cbb21d5e8d812049dc090a7b422e1729d378157b50a499bbab892e0fb129cc",
+      "fingerprint": "6bffa4ff205f279ef068ec8ac0b771a50b3753f4c493c184d51b1fd286bbf675",
       "snapshot": {
-        "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": "a5943212adf4b3965f2a41c5c6ff9f13a8b0a2805b6a2c30a03405473469a210"
+        "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": "84d579982e9bcb3a9c1e9dadc90877cc4cd8ae1a8d4ed7ec2ee1b1b9c3f5f7d4"
       },
-      "head": "41abc09d9a5735acb4cb3509187238f2f22c6c0c",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "The Svelte adapter's createFormHook, useAppForm and appFormOptions check registered components in types: a form's own field components must fit the hook's entries of the same name, and no component may take a name the form already uses. No skill covers the Svelte adapter's composition; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte in \"feat(svelte-form): check per-form field components and component names\""
+        "Changed: packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/svelte-form/src/AppForm/componentNames.lib.ts": {
@@ -6102,39 +6099,75 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter/FormBoundFields.svelte": {
-      "fingerprint": "d90b59dcb83fa0de75688f8a4095e0400dae2938b4e8e39f276d41e4fbd79d7d",
+      "fingerprint": "d83c38d50831c3a910fc9d36946f92687baf2de8f6bbf41d1770ac3eba6634d6",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/FormBoundFields.svelte": "156539ca122bb3b581125686b34ce611dbb7f70ebcc36aaae77b9b9cb5e3709a"
+        "packages/svelte-form/tests/adapter/FormBoundFields.svelte": "2591538cd1892c59f21a3c15cd759a23a1e937c18c14e231f70c2a6f051ed9a0"
       },
-      "head": "ef13a5b807d8adb7a94945d4e581b417279b3482",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Adds field components on the Svelte form and its groups, by the name of their field and with their namespaces, which no skill covers. The React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter/FormBoundFields.svelte in \"feat(svelte-form): render field components on the form by the name of their field\""
+        "Changed: packages/svelte-form/tests/adapter/FormBoundFields.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/form-bound-fields.ts": {
-      "fingerprint": "567395d5db01ad9d3e298e6eedf67b12e74daecec336ea93fc130e15a69695d5",
+      "fingerprint": "9659a3238f370cf80e96a6e3cf06588c561acbe36fbea6a441d0d765416ab2b7",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/form-bound-fields.ts": "3f1cc4a1d98acf15846e715a22ac683419d4fe996cbe1e00ce7d9616683a1c44"
+        "packages/svelte-form/tests/adapter/form-bound-fields.ts": "fea4558865420f78a37c4c7163b7d0730b30da8c07bacdb406de05316c795d06"
       },
-      "head": "ef13a5b807d8adb7a94945d4e581b417279b3482",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Adds field components on the Svelte form and its groups, by the name of their field and with their namespaces, which no skill covers. The React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter/form-bound-fields.ts in \"feat(svelte-form): render field components on the form by the name of their field\""
+        "Changed: packages/svelte-form/tests/adapter/form-bound-fields.ts in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     },
     "source:packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": {
-      "fingerprint": "61f48ce5f8891fffd518023ff14bfc211515776c552ee5eccea58883d5a37c1e",
+      "fingerprint": "a91694ef493dbe6cf95ced7c50fa1630ce9ffe3c55fe8b286a1db88ef74d5a26",
       "snapshot": {
-        "packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": "9edc9275c24df7cf65b5246b85f71edbd3bb58d448e9e0c3c7bd5eb3c93fec8b"
+        "packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": "72185b0a7652e368991c4db7fbe39e358ef11d361437095c0c094635dd4dec67"
       },
-      "head": "ef13a5b807d8adb7a94945d4e581b417279b3482",
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
       "outcome": "no-change",
-      "reason": "Adds field components on the Svelte form and its groups, by the name of their field and with their namespaces, which no skill covers. The React skills and all three planning documents are unaffected.",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte in \"feat(svelte-form): render field components on the form by the name of their field\""
+        "Changed: packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
+      ]
+    },
+    "source:examples/svelte/large-form/src/features/people/EmergencyContactFields.svelte": {
+      "fingerprint": "87b6e2b1fba3e732082621a84fbf0240ed7f21b57d81c0ab0e08a9a4c1da7c8e",
+      "snapshot": {
+        "examples/svelte/large-form/src/features/people/EmergencyContactFields.svelte": "c6e944aace2aca4670b06af41900c5b93b02792e98537df816ed6e98e19a3a3c"
+      },
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
+      "outcome": "no-change",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/large-form/src/features/people/EmergencyContactFields.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
+      ]
+    },
+    "source:packages/svelte-form/src/FieldGroup/withFields.lib.ts": {
+      "fingerprint": "b6db92dff6e95f20b1c0867175e5dbd8e28c6f9a4de0e3f93740f5a8bd3ff447",
+      "snapshot": {
+        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "8d4d2255b04ca9d1f25b94cce098cbc6f214f1e2e6c48263ee6c309e9938a2b3"
+      },
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
+      "outcome": "no-change",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/FieldGroup/withFields.lib.ts in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/GuestFieldsImpl.svelte": {
+      "fingerprint": "19460af45802e22047487071b39109090eba5290e8b88f3115b90b19aff4b3d5",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/GuestFieldsImpl.svelte": "bedd242d1ea83a69ccac27e973e7b072b1567d35a077ab48218460a74276abba"
+      },
+      "head": "f0027c5b36d71f385ca2b555ab94b1035e118286",
+      "outcome": "no-change",
+      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/GuestFieldsImpl.svelte in \"feat(svelte-form)!: render field components only on the form, by the name of their field\""
       ]
     }
   }

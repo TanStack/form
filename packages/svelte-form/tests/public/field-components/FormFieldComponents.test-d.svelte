@@ -42,31 +42,10 @@
       fieldComponents: { NumberField },
     }),
   )
-</script>
 
-<withNumber.Field name="age">
-  {#snippet children(field)}
-    {expectTypeOf(field).toHaveProperty('NumberField')}
-  {/snippet}
-</withNumber.Field>
-<withNumber.Field name="name">
-  {#snippet children(field)}
-    {expectTypeOf(field.inputs).toHaveProperty('TextField')}
-    {expectTypeOf(field).not.toHaveProperty('NumberField')}
-  {/snippet}
-</withNumber.Field>
-<withoutNumber.Field name="age">
-  {#snippet children(field)}
-    {expectTypeOf(field).not.toHaveProperty('NumberField')}
-  {/snippet}
-</withoutNumber.Field>
-<shared.Field name="age">
-  {#snippet children(field)}
-    {expectTypeOf(field).toHaveProperty('NumberField')}
-  {/snippet}
-</shared.Field>
-<strict.Field name="age">
-  {#snippet children(field)}
-    {expectTypeOf(field).toHaveProperty('NumberField')}
-  {/snippet}
-</strict.Field>
+  expectTypeOf(withNumber.inputs).toHaveProperty('TextField')
+  expectTypeOf(withNumber).toHaveProperty('NumberField')
+  expectTypeOf(withoutNumber).not.toHaveProperty('NumberField')
+  expectTypeOf(shared).toHaveProperty('NumberField')
+  expectTypeOf(strict).toHaveProperty('NumberField')
+</script>

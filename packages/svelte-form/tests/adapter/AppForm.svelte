@@ -11,11 +11,7 @@
 
 <form.FormGroup name="guest">
   {#snippet children(group)}
-    <group.Field name="name">
-      {#snippet children(field)}
-        <field.inputs.TextField {label} />
-      {/snippet}
-    </group.Field>
+    <group.inputs.TextField name="name" {label} />
   {/snippet}
 </form.FormGroup>
 <form.Summary />

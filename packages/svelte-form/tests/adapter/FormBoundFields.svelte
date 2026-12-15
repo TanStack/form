@@ -2,7 +2,7 @@
 
 <script lang="ts">
   import { appForm } from './app-form.svelte.js'
-  import { ErrorsField } from './form-bound-fields.js'
+  import { ErrorsField, GuestFields } from './form-bound-fields.js'
   import { NumberField } from './form-field-components.js'
 
   const form = appForm.useAppForm(() => ({
@@ -10,6 +10,7 @@
       name: 'Tony',
       age: 30,
       guest: { name: 'Pepper' },
+      guests: [{ name: 'Happy' }],
     },
     fieldComponents: { NumberField, ErrorsField },
   }))
@@ -28,3 +29,11 @@
     <group.inputs.TextField name="name" label="Guest" />
   {/snippet}
 </form.FormGroup>
+<form.ArrayField name="guests">
+  {#snippet children(guests)}
+    {#each guests.value as _, index (index)}
+      <form.inputs.TextField name={`guests[${index}].name`} label="Listed" />
+    {/each}
+  {/snippet}
+</form.ArrayField>
+<GuestFields {form} fields={{ name: 'guest.name' }} />

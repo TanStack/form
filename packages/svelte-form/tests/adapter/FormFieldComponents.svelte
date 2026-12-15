@@ -12,18 +12,6 @@
   const shared = appForm.useAppForm(() => sharedOptions)
 </script>
 
-<form.Field name="name">
-  {#snippet children(field)}
-    <field.inputs.TextField label="Name" />
-  {/snippet}
-</form.Field>
-<form.Field name="age">
-  {#snippet children(field)}
-    <field.inputs.NumberField label="Age" />
-  {/snippet}
-</form.Field>
-<shared.Field name="age">
-  {#snippet children(field)}
-    <field.NumberField label="Shared age" />
-  {/snippet}
-</shared.Field>
+<form.inputs.TextField name="name" label="Name" />
+<form.inputs.NumberField name="age" label="Age" />
+<shared.NumberField name="age" label="Shared age" />

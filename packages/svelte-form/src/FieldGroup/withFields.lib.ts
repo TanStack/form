@@ -4,6 +4,7 @@ import {
   fieldGroupHelperRuntime,
 } from '@tanstack/form-core/internals'
 import { withComponentProps } from '../utils.lib.js'
+import { attachFormFieldComponents } from '../formFieldComponents.lib'
 import type { Component } from 'svelte'
 import type { AnyFieldGroupApi } from './FieldGroupApi.public'
 import type { InternalSvelteFormApi } from '../createForm.svelte.js'
@@ -29,13 +30,16 @@ function attachSvelteFieldGroupComponents(
       },
     })
 
-  return Object.assign(group, {
+  const api = Object.assign(group, {
     Field: (internals: any, props: any) =>
       form.Field(internals, resolveProps(props)),
     ArrayField: (internals: any, props: any) =>
       form.ArrayField(internals, resolveProps(props)),
     Subscribe: (internals: any, props: any) => form.Subscribe(internals, props),
-  }) as never
+  })
+  if (form._fieldComponents)
+    attachFormFieldComponents(api, form._fieldComponents)
+  return api as never
 }
 
 export function defineFieldGroupRuntime<

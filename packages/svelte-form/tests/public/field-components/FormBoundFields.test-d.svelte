@@ -3,12 +3,14 @@
   import { appForm } from '../../adapter/app-form.svelte.js'
   import { NumberField } from '../../adapter/form-field-components.js'
   import type { SvelteForm } from '../../../src/index.js'
+  import type { guestFieldGroup } from '../../adapter/form-bound-fields.js'
 
   const form = appForm.useAppForm(() => ({
     defaultValues: {
       name: '',
       age: 0,
       guest: { name: '' },
+      guests: [{ name: '' }],
     },
     fieldComponents: { NumberField },
   }))
@@ -27,6 +29,14 @@
   // A form of any values still renders its components, by any name.
   type AnyAppForm = SvelteForm<typeof appForm.appFormOptions>
   expectTypeOf<AnyAppForm['inputs']>().toHaveProperty('TextField')
+  const index = 0 as number
+  const listed = `guests[${index}].name` as const
+  new form.inputs.TextField({ target, props: { name: listed, label: 'Listed' } })
+  // @ts-expect-error The name of an item picks its value too.
+  new form.NumberField({ target, props: { name: listed, label: 'Listed' } })
+  expectTypeOf<
+    (typeof guestFieldGroup)['fields']['inputs']
+  >().toHaveProperty('TextField')
   // The form API keeps its own members.
   expectTypeOf(form.Field).not.toEqualTypeOf<typeof form.inputs.TextField>()
 </script>
@@ -37,3 +47,8 @@
     <group.inputs.TextField name="name" label="Guest" />
   {/snippet}
 </form.FormGroup>
+<form.Field name="name">
+  {#snippet children(field)}
+    {expectTypeOf(field).not.toHaveProperty('inputs')}
+  {/snippet}
+</form.Field>

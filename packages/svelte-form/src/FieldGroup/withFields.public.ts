@@ -19,6 +19,7 @@ import type {
 } from '../Components.public'
 import type { FieldGroupApi } from './FieldGroupApi.public'
 import type { SvelteComponentTree } from '../AppForm/componentMap.public'
+import type { FormFieldComponents } from '../FormFieldComponents.public'
 
 declare const fieldGroupFieldsSymbol: unique symbol
 declare const fieldGroupFieldComponentsSymbol: unique symbol
@@ -30,10 +31,16 @@ export type FieldGroupFieldsOf<TGroup> = TGroup extends {
 export type SvelteFieldGroup<
   TFields extends FieldGroupFields,
   TFieldComponents extends SvelteComponentTree = Record<never, never>,
-> = FieldGroupApi<FieldGroupFieldData<TFields>, TFieldComponents> & {
-  readonly [fieldGroupFieldsSymbol]: TFields
-  readonly [fieldGroupFieldComponentsSymbol]: TFieldComponents
-}
+> = FieldGroupApi<FieldGroupFieldData<TFields>, TFieldComponents> &
+  FormFieldComponents<
+    FieldGroupFieldData<TFields>,
+    unknown,
+    TFieldComponents,
+    FieldGroupApi<FieldGroupFieldData<TFields>, TFieldComponents>
+  > & {
+    readonly [fieldGroupFieldsSymbol]: TFields
+    readonly [fieldGroupFieldComponentsSymbol]: TFieldComponents
+  }
 export type FieldGroupFieldComponentsOf<TGroup> = TGroup extends {
   readonly [fieldGroupFieldComponentsSymbol]: infer TComponents extends
     SvelteComponentTree

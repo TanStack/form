@@ -36,20 +36,11 @@
 
   // @ts-expect-error `AppForm` is gone: registered form components provide the form.
   form.AppForm
+  // @ts-expect-error A text field does not fit a number.
+  new form.inputs.TextField({ target: document.body, props: { name: 'age', label: 'Age' } })
 </script>
 
 <form.Summary />
 
-<form.Field name="name">
-  {#snippet children(field)}
-    <field.inputs.TextField label="Name" />
-    <field.Hint text="Shown on every field" />
-  {/snippet}
-</form.Field>
-
-<form.Field name="age">
-  {#snippet children(field)}
-    {expectTypeOf(field.inputs).toEqualTypeOf<{}>()}
-    <field.Hint text="Shown on every field" />
-  {/snippet}
-</form.Field>
+<form.inputs.TextField name="name" label="Name" />
+<form.Hint name="age" text="Shown on every field" />

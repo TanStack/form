@@ -73,6 +73,8 @@ describe('Svelte Form v2 adapter', () => {
     const texts = getByTestId('app-field').elements()
     expect(texts[0]).toHaveTextContent('Name:name:Tony')
     expect(texts[1]).toHaveTextContent('Guest:guest.name:Pepper')
+    expect(texts[2]).toHaveTextContent('Listed:guests[0].name:Happy')
+    expect(texts[3]).toHaveTextContent('Logical:guest.name:Pepper')
     expect(getByTestId('number-field')).toHaveTextContent('Age:age:30')
     expect(getByTestId('errors-field')).toHaveTextContent('age:Too young')
   })

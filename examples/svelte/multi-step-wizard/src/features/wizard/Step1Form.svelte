@@ -27,11 +27,7 @@
         formGroup.handleSubmit().catch(console.error)
       }}
     >
-      <formGroup.Field name="name">
-        {#snippet children(field)}
-          <field.TextField label="Step 1 Name" />
-        {/snippet}
-      </formGroup.Field>
+      <formGroup.TextField name="name" label="Step 1 Name" />
       <form.SubscribeButton label="Next" />
     </form>
   {/snippet}

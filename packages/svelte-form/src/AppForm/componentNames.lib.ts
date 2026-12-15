@@ -9,12 +9,7 @@ import type { TanStackFormApi } from '../formApiTypes.public'
  */
 export type ReservedComponentName =
   | keyof TanStackFormApi<FormApi<any, any, any>>
-  | keyof SvelteFormGroupApi<
-      any,
-      any,
-      FormApi<any, any, any>,
-      Record<never, never>
-    >
+  | keyof SvelteFormGroupApi<any, any, FormApi<any, any, any>>
   | keyof FieldGroupApi<any>
 
 /** Form components, each replaced by an error message where its name is taken. */
