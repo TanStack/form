@@ -78,23 +78,17 @@
         {/snippet}
       </form.Field>
     </div>
-    <form.Subscribe
-      selector={(state) => [state.canSubmit, state.isSubmitting] as const}
+    <button type="submit" disabled={!form.state.canSubmit}>
+      {form.state.isSubmitting ? '...' : 'Submit'}
+    </button>
+    <button
+      type="reset"
+      onclick={(event) => {
+        event.preventDefault()
+        form.reset()
+      }}
     >
-      {#snippet children([canSubmit, isSubmitting])}
-        <button type="submit" disabled={!canSubmit}>
-          {isSubmitting ? '...' : 'Submit'}
-        </button>
-        <button
-          type="reset"
-          onclick={(event) => {
-            event.preventDefault()
-            form.reset()
-          }}
-        >
-          Reset
-        </button>
-      {/snippet}
-    </form.Subscribe>
+      Reset
+    </button>
   </form>
 </div>

@@ -94,15 +94,12 @@ shape becomes the form's inferred value type.
     {/snippet}
   </form.Field>
 
-  <form.Subscribe
-    selector={(state) => [state.canSubmit, state.isSubmitting] as const}
+  <button
+    type="submit"
+    disabled={!form.state.canSubmit || form.state.isSubmitting}
   >
-    {#snippet children([canSubmit, isSubmitting])}
-      <button type="submit" disabled={!canSubmit || isSubmitting}>
-        {isSubmitting ? 'Saving…' : 'Save'}
-      </button>
-    {/snippet}
-  </form.Subscribe>
+    {form.state.isSubmitting ? 'Saving…' : 'Save'}
+  </button>
 </form>
 ```
 
@@ -112,6 +109,6 @@ The important pieces are:
 - `form.Field` subscribes to one field. Its child snippet exposes `field.value`,
   `field.meta`, and event handlers.
 - Validators are ordered objects with a `run` function and explicit `triggers`.
-- `form.Subscribe` updates only its child snippet when the selected form state
-  changes.
+- `form.state` is reactive, so markup and `$derived` read it directly. Each
+  key updates on its own: the button above doesn't rerender while you type.
 - `form.handleSubmit()` validates the form before calling `onSubmit`.

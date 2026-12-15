@@ -114,14 +114,8 @@
         </div>
       {/snippet}
     </form.Field>
-    <form.Subscribe
-      selector={(state) => [state.canSubmit, state.isSubmitting] as const}
-    >
-      {#snippet children([canSubmit, isSubmitting])}
-        <button type="submit" disabled={!canSubmit}>
-          {isSubmitting ? '...' : 'Submit'}
-        </button>
-      {/snippet}
-    </form.Subscribe>
+    <button type="submit" disabled={!form.state.canSubmit}>
+      {form.state.isSubmitting ? '...' : 'Submit'}
+    </button>
   </form>
 </div>

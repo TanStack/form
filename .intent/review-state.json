@@ -1944,32 +1944,27 @@
       ]
     },
     "source:docs/framework/svelte/guides/validation.md": {
-      "fingerprint": "fb901396099873698eb778c5c07a9e4acd56379eaec8d4a0e0c103121795c9d7",
+      "fingerprint": "9e1d7bf4ff18e508c51ff638b541a2f3316f54884588bdf3c3dc9fc95d215bd6",
       "snapshot": {
-        "docs/framework/svelte/guides/validation.md": "077af30ff258580ab65d67f3f434e0805378b9bf6f143796d1b36bd4eebf5e78"
+        "docs/framework/svelte/guides/validation.md": "72ec7ff90e5a94a92a07a99bb3bd3e3c7a87f819359724ff68b1376022fc044b"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
-      "outcome": "updated",
-      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
+      "outcome": "no-change",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected the docs/framework/svelte/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "Changed: docs/framework/svelte/guides/validation.md in \"feat(svelte-form): read form.state reactively, one key at a time\""
       ]
     },
     "source:docs/framework/svelte/quick-start.md": {
-      "fingerprint": "a6ac29bfeef6ede41919b11073939fbffa9d3ef4001a0c2be436fe5579c2fc48",
+      "fingerprint": "aa70ef4b3b0b5e06842b707bf83e31873ab685dea20fade3ee6206967ffb255c",
       "snapshot": {
-        "docs/framework/svelte/quick-start.md": "a098d9c338b688c8bad26c80c1b63a730ec4658c748f5247dc269fa561f5dda0"
+        "docs/framework/svelte/quick-start.md": "77cb37dd9ccc4f7b02c35466e95c8faf33ce164155f80fb7d8e295bcb25202e5"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
       "outcome": "no-change",
-      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/svelte/quick-start.md; its only additions are the three-line warning block.",
-        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+        "Changed: docs/framework/svelte/quick-start.md in \"feat(svelte-form): read form.state reactively, one key at a time\""
       ]
     },
     "source:docs/framework/vue/guides/async-initial-values.md": {
@@ -3399,16 +3394,15 @@
       ]
     },
     "source:examples/svelte/basic-splitting-form/src/FormSubmitButton.svelte": {
-      "fingerprint": "b09e9467f9ab94559a0ebeb71dde47806a5a261fc68b0b342a0450221e4702fb",
+      "fingerprint": "e9c077fc64ef60a182c5c5b9f2411797a2ba23708c224da0fb4bf53919b7732f",
       "snapshot": {
-        "examples/svelte/basic-splitting-form/src/FormSubmitButton.svelte": "47012c75a0f4bf6cea9620562648861b6fdfeab0d857c557f5aa43ae0e0394de"
+        "examples/svelte/basic-splitting-form/src/FormSubmitButton.svelte": "f40c13d2b6638b629c85d246cf00eda621fbb8a6d110e6465d591db5f5ba3117"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
       "outcome": "no-change",
-      "reason": "This svelte example migrates its annotation helpers/shared aliases; the Lit query example additionally types controller updates through shared options. It does not change the shared options or validation task covered by the core skills. Adapter rendering workflows remain an explicit planning gap, so no new skill or redundant source mapping is justified.",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected the branch diff for examples/svelte/basic-splitting-form/src/FormSubmitButton.svelte against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Compared the example/doc diff with its adapter-owned annotation definitions; reviewed Solid accessor and Lit controller/update semantics where applicable. No runtime check of this adapter example was run."
+        "Changed: examples/svelte/basic-splitting-form/src/FormSubmitButton.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
       ]
     },
     "source:examples/svelte/basic-splitting-form/src/StringField.svelte": {
@@ -5307,15 +5301,15 @@
       ]
     },
     "source:packages/svelte-form/src/createForm.svelte.ts": {
-      "fingerprint": "27dadb69f870d969d19d203abd7796ad9749f0b8d4d34314ac6f67420b30db4c",
+      "fingerprint": "dfcc1123c984ab9781452ebd12a7bd49e6f1daeff1f69c378f4c27563cf09dfc",
       "snapshot": {
-        "packages/svelte-form/src/createForm.svelte.ts": "3134f6d11eeb2ffa1c9b7f6b5c8092f39e140a77bc1319728439e23bd5f6cea3"
+        "packages/svelte-form/src/createForm.svelte.ts": "a89fa091b76c19249d0f64b942c8e36824e2c379877d7ce987afe2093fcc7aa9"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/createForm.svelte.ts in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: packages/svelte-form/src/createForm.svelte.ts in \"feat(svelte-form): read form.state reactively, one key at a time\""
       ]
     },
     "source:packages/vue-form/src/AppForm/Components.lib.ts": {
@@ -5661,15 +5655,15 @@
       ]
     },
     "source:examples/svelte/large-form/src/components/SubscribeButton.svelte": {
-      "fingerprint": "b9c87d6597435d6d86e8fbf84ee78b9976b4beb67290f27e93968265cc0e19b7",
+      "fingerprint": "a0a003dd128abeffbe2dd0cce50997d6b8f43250a2b9a7d6fdb26b29acc85f71",
       "snapshot": {
-        "examples/svelte/large-form/src/components/SubscribeButton.svelte": "e8789226412f1b89ca78c8a581b626115627f0e73bd0d641b2f57652ee9cc0d9"
+        "examples/svelte/large-form/src/components/SubscribeButton.svelte": "b57f60d8d191694c325af1c68e23c718f074d787e1818a78878f897020e68366"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: examples/svelte/large-form/src/components/SubscribeButton.svelte in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: examples/svelte/large-form/src/components/SubscribeButton.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
       ]
     },
     "source:examples/svelte/large-form/src/features/people/Page.svelte": {
@@ -5697,15 +5691,15 @@
       ]
     },
     "source:examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte": {
-      "fingerprint": "542e007793a8b36de060395c1b3fb20234aff21a25195c36a680cc5e9d0c85ba",
+      "fingerprint": "d0e2bcde330c56a0a83ba63268ae6ebb6d616adc06c217c18d2dc0724409b839",
       "snapshot": {
-        "examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte": "e8789226412f1b89ca78c8a581b626115627f0e73bd0d641b2f57652ee9cc0d9"
+        "examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte": "b57f60d8d191694c325af1c68e23c718f074d787e1818a78878f897020e68366"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
       ]
     },
     "source:examples/svelte/multi-step-wizard/src/features/wizard/Page.svelte": {
@@ -5889,15 +5883,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter.test.ts": {
-      "fingerprint": "b3f4a97b90613bda0c8691351af946de115227cadbb829a69b403988f161a5a1",
+      "fingerprint": "d02ac02d4502ad67bf158ef811ec604410db267b9a1c33df5406d0ad1906fbbf",
       "snapshot": {
-        "packages/svelte-form/tests/adapter.test.ts": "48027f9282a48dfea40de09aba4e0db8c43ab4a4a8d53521339c21c174ca587c"
+        "packages/svelte-form/tests/adapter.test.ts": "c2d238d0215c20383dfe884dedd5ef067ba9f0dcb796f78068a4ba5ab2bc3710"
       },
-      "head": "a935015e985c99249bf0bac6282e5cb3b8c28296",
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter.test.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/tests/adapter.test.ts in \"feat(svelte-form): read form.state reactively, one key at a time\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
@@ -6006,6 +6000,90 @@
       "reason": "Follows review of the Svelte adapter's form composition: context pairs, forwarded bindings, exports and meta subscriptions, and stricter prop types for prepared components. No skill covers the Svelte adapter's composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
         "Changed: packages/svelte-form/tests/adapter/Counter.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
+      ]
+    },
+    "source:examples/svelte/array/src/ArrayForm.svelte": {
+      "fingerprint": "c1789378d78d35c6e2a931ec7c7fb1ae08fa1b7b3d6001a58b520fdfef16855a",
+      "snapshot": {
+        "examples/svelte/array/src/ArrayForm.svelte": "9d76d66470193712f37f587f4250e009840451d9f1878a7927d27bbd5e7e618c"
+      },
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
+      "outcome": "no-change",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/array/src/ArrayForm.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
+      ]
+    },
+    "source:examples/svelte/basic/src/App.svelte": {
+      "fingerprint": "a58a67f91349797ee1d4e491597de9c5e00fdca21121cc8898db301821b342fa",
+      "snapshot": {
+        "examples/svelte/basic/src/App.svelte": "5e34da29b6f840e405461b58d1cfd6065749f7eb7cb2838c8001e4a1fcf93fde"
+      },
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
+      "outcome": "no-change",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/basic/src/App.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
+      ]
+    },
+    "source:examples/svelte/field-groups/src/App.svelte": {
+      "fingerprint": "52313584a0bb0ab69df3daf0b453b9c04a18d7fe99b9dd608fc1f0c7dbde0d8a",
+      "snapshot": {
+        "examples/svelte/field-groups/src/App.svelte": "cb5d4305cc942e2fe0caa1ed247c0031b0a7022d6518f11f77aed15d2a1b0d72"
+      },
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
+      "outcome": "no-change",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/field-groups/src/App.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
+      ]
+    },
+    "source:examples/svelte/query-integration/src/QueryForm.svelte": {
+      "fingerprint": "52831f693a11cadd7d762942b857b5ae1fa4fcc4ee962e2873e2cc3dee7c1128",
+      "snapshot": {
+        "examples/svelte/query-integration/src/QueryForm.svelte": "c46bb15a321abb5e2b948fcb62de93ee366bd9e96dbf54e8ec80c760042fd3ad"
+      },
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
+      "outcome": "no-change",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/query-integration/src/QueryForm.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
+      ]
+    },
+    "source:examples/svelte/simple/src/App.svelte": {
+      "fingerprint": "775c1f2e466ada0f88ef4457993bd352d1b3e420312c457e3a30de6fe338b5f8",
+      "snapshot": {
+        "examples/svelte/simple/src/App.svelte": "25f6d3ceddcfa6d1ebb64cb4c3efa3a479080241aa65a71a921f9459a8a3d309"
+      },
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
+      "outcome": "no-change",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/simple/src/App.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
+      ]
+    },
+    "source:examples/svelte/standard-schema/src/App.svelte": {
+      "fingerprint": "a21df23d45b00182f1a0275bfeed26c6ef233cda5aee1e6a3625ff2ee36ad989",
+      "snapshot": {
+        "examples/svelte/standard-schema/src/App.svelte": "55b480d605e816e9479c9d76a8d6f458d0507e2602ba4d789531ec68f034a2ee"
+      },
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
+      "outcome": "no-change",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/standard-schema/src/App.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/ReactiveState.svelte": {
+      "fingerprint": "9e0461ef91fcd7e8b54de5c1c5ec4b887735b718bacecf513f72b170be28a98e",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/ReactiveState.svelte": "aa9015d7265c7b9c85b71b40e95caff10069da14736d5c12f90c766672578478"
+      },
+      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
+      "outcome": "no-change",
+      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/ReactiveState.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
       ]
     }
   }
