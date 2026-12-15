@@ -33,6 +33,7 @@ import type {
   AcceptsFieldBrand,
   ExactFieldBrand,
 } from './AppForm/fieldComponent.lib'
+import type { FormFieldComponents } from './FormFieldComponents.public'
 
 export type WithoutFunction<T> = {
   [K in keyof T as T[K] extends Function ? never : K]: T[K]
@@ -370,7 +371,21 @@ export interface SvelteFormGroupProps<
         >,
         FormApi<TFormData, TFormError, TSubmitMeta>,
         TFieldComponents
-      >,
+      > &
+        FormFieldComponents<
+          TGroupValue,
+          TFormData,
+          TFieldComponents,
+          SvelteFormGroupApi<
+            TGroupValue,
+            ToFormGroupErrorTypes<
+              NoInfer<TGroupValidators>,
+              NoInfer<TSubmitReturn>
+            >,
+            FormApi<TFormData, TFormError, TSubmitMeta>,
+            TFieldComponents
+          >
+        >,
     ]
   >
 }

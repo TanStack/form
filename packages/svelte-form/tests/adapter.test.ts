@@ -8,6 +8,7 @@ import IdentityFieldGroup from './adapter/IdentityFieldGroup.svelte'
 import ParityForm from './adapter/ParityForm.svelte'
 import Composition from './adapter/Composition.svelte'
 import FormFieldComponents from './adapter/FormFieldComponents.svelte'
+import FormBoundFields from './adapter/FormBoundFields.svelte'
 
 describe('Svelte Form v2 adapter', () => {
   it('renders reactive fields, arrays, subscriptions, groups, and resets', async () => {
@@ -65,6 +66,15 @@ describe('Svelte Form v2 adapter', () => {
     const numbers = getByTestId('number-field').elements()
     expect(numbers[0]).toHaveTextContent('Age:age:30')
     expect(numbers[1]).toHaveTextContent('Shared age:age:41')
+  })
+
+  it('renders field components on the form by the name of their field', async () => {
+    const { getByTestId } = await render(FormBoundFields)
+    const texts = getByTestId('app-field').elements()
+    expect(texts[0]).toHaveTextContent('Name:name:Tony')
+    expect(texts[1]).toHaveTextContent('Guest:guest.name:Pepper')
+    expect(getByTestId('number-field')).toHaveTextContent('Age:age:30')
+    expect(getByTestId('errors-field')).toHaveTextContent('age:Too young')
   })
 
   it('maps reusable logical fields and forwards methods and atoms', async () => {

@@ -5,6 +5,7 @@ import Field from './Field.svelte'
 import FormGroup from './FormGroup.svelte'
 import Subscribe from './Subscribe.svelte'
 import { withComponentProps } from './utils.lib.js'
+import { attachFormFieldComponents } from './formFieldComponents.lib'
 import type { AnyFormOptions } from '@tanstack/form-core'
 import type { Component } from 'svelte'
 import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
@@ -14,6 +15,7 @@ import type { SvelteComponentTree } from './AppForm/componentMap.public'
 export interface InternalSvelteFormApi
   extends AnyInternalFormApi, SvelteTanStackFormComponents<any, any> {
   _Subscribe: Component<any>
+  _fieldComponents?: SvelteComponentTree
   useSelector: <TSelected = any>(
     selector?: (state: any) => TSelected,
   ) => { readonly current: TSelected }
@@ -52,6 +54,11 @@ export function attachSvelteFormComponents(
     FormGroup(internals, withComponentProps(props, { form }))) as never
   result.useSelector = ((selector?: (state: any) => any) =>
     useSelector(form.atom, selector)) as never
+
+  if (fieldComponents) {
+    result._fieldComponents = fieldComponents
+    attachFormFieldComponents(result, fieldComponents)
+  }
 
   return result
 }
