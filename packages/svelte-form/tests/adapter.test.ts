@@ -69,13 +69,17 @@ describe('Svelte Form v2 adapter', () => {
   })
 
   it('renders field components on the form by the name of their field', async () => {
-    const { getByLabelText, getByTestId } = await render(FormBoundFields)
+    const { getByLabelText, getByRole, getByTestId } =
+      await render(FormBoundFields)
     const texts = getByTestId('app-field').elements()
     expect(texts[0]).toHaveTextContent('Name:name:Tony')
     expect(texts[1]).toHaveTextContent('Guest:guest.name:Pepper')
     expect(texts[2]).toHaveTextContent('Listed:guests[0].name:Happy')
     expect(texts[3]).toHaveTextContent('Logical:guest.name:Pepper')
     expect(getByTestId('number-field')).toHaveTextContent('Age:age:30')
+    expect(getByTestId('choice-field')).toHaveTextContent('build:railpack')
+    await getByRole('button', { name: 'Dockerfile on any' }).click()
+    expect(getByTestId('choice-field')).toHaveTextContent('build:dockerfile')
     expect(getByTestId('errors-field')).toHaveTextContent('age:Too young')
 
     // A component gets the field options too, and keeps its bindings.

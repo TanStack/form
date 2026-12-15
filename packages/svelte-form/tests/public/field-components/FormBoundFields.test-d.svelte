@@ -1,20 +1,28 @@
 <script lang="ts">
   import { expectTypeOf } from 'vitest'
   import { appForm } from '../../adapter/app-form.svelte.js'
+  import { ChoiceField } from '../../adapter/choice-field.js'
   import { NumberField } from '../../adapter/form-field-components.js'
   import { mount } from 'svelte'
   import type { ComponentProps } from 'svelte'
   import type { SvelteForm } from '../../../src/index.js'
   import type { guestFieldGroup } from '../../adapter/form-bound-fields.js'
 
+  type Build = 'railpack' | 'dockerfile'
+  const builds = [
+    { value: 'railpack', label: 'Railpack', os: 'linux' },
+    { value: 'dockerfile', label: 'Dockerfile', os: 'any' },
+  ] as const
+
   const form = appForm.useAppForm(() => ({
     defaultValues: {
       name: '',
       age: 0,
+      build: 'railpack' as Build,
       guest: { name: '' },
       guests: [{ name: '' }],
     },
-    fieldComponents: { NumberField },
+    fieldComponents: { NumberField, ChoiceField },
   }))
   const target = document.body
 
@@ -37,6 +45,30 @@
   })
   // @ts-expect-error A text field does not fit a number.
   mount(form.inputs.TextField, { target, props: { name: 'age', label: 'Age' } })
+  new form.ChoiceField({ target, props: { name: 'build', options: builds } })
+  // Options may carry more than the component needs.
+  new form.ChoiceField({
+    target,
+    props: { name: 'build', options: [{ value: 'railpack', label: 'R', os: 'x' }] },
+  })
+  const nixpacks = [{ value: 'nixpacks', label: 'Nixpacks' }] as const
+  // @ts-expect-error An option holds a value of the field.
+  new form.ChoiceField({ target, props: { name: 'build', options: nixpacks } })
+  // Sections of options are checked too.
+  new form.ChoiceField({
+    target,
+    props: { name: 'build', groups: [{ heading: 'Docker', options: builds }] },
+  })
+  new form.ChoiceField({
+    target,
+    props: {
+      name: 'build',
+      // @ts-expect-error An option in a section holds a value of the field.
+      groups: [{ heading: 'Other', options: nixpacks }],
+    },
+  })
+  // @ts-expect-error A choice of strings does not fit a number.
+  new form.ChoiceField({ target, props: { name: 'age', options: [] } })
   // A form of any values still renders its components, by any name.
   type AnyAppForm = SvelteForm<typeof appForm.appFormOptions>
   expectTypeOf<AnyAppForm['inputs']>().toHaveProperty('TextField')
@@ -54,6 +86,16 @@
   expectTypeOf(form.Field).not.toEqualTypeOf<typeof form.inputs.TextField>()
 </script>
 
+<form.ChoiceField name="build" options={builds}>
+  {#snippet label(option)}
+    {expectTypeOf(option.os).toEqualTypeOf<'linux' | 'any'>()}
+  {/snippet}
+</form.ChoiceField>
+<form.ChoiceField name="build" groups={[{ heading: 'All', options: builds }]}>
+  {#snippet label(option)}
+    {expectTypeOf(option.os).toEqualTypeOf<'linux' | 'any'>()}
+  {/snippet}
+</form.ChoiceField>
 <form.FormGroup name="guest">
   {#snippet children(group)}
     {expectTypeOf(group.inputs).toHaveProperty('TextField')}

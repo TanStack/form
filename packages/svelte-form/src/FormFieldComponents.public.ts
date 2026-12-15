@@ -8,6 +8,7 @@ import type {
   Component,
   ComponentConstructorOptions,
   ComponentInternals,
+  Snippet,
   SvelteComponent,
 } from 'svelte'
 
@@ -62,20 +63,91 @@ export type FormFieldProps<
   >
 >
 
-// Typed like a generic Svelte component: a class for markup, and a function
-// for `mount` and `ComponentProps`, which use the constraint of `TName`.
-type NamedFieldComponent<TFieldData, TNames, TFormData, TComponent> = {
-  new <TName extends TNames & DeepKeys<TFieldData>>(
-    options: ComponentConstructorOptions<
-      FormFieldProps<TFieldData, TName, TFormData> & PropsOf<TComponent>
-    >,
-  ): SvelteComponent & ComponentExports<TComponent>
-  <TName extends TNames & DeepKeys<TFieldData>>(
-    this: void,
-    internals: ComponentInternals,
-    props: FormFieldProps<TFieldData, TName, TFormData> & PropsOf<TComponent>,
-  ): ComponentExports<TComponent>
+/** The value of one option of a field: an item of an array field. */
+type OptionValue<TValue> =
+  TValue extends ReadonlyArray<infer TItem> ? TItem : TValue
+
+/** The option of a component: an item of its `options` prop. */
+type OptionOf<TProps> = 'options' extends keyof TProps
+  ? NonNullable<TProps['options' & keyof TProps]> extends ReadonlyArray<
+      infer TOption
+    >
+    ? TOption
+    : never
+  : never
+
+/**
+ * A prop that holds the component's own option takes the caller's option
+ * instead: the options, sections of options such as `groups`, and snippets
+ * over an option.
+ */
+type WithFieldOption<TProp, TOption, TFieldOption> = [TProp] extends [TOption]
+  ? [TOption] extends [TProp]
+    ? TFieldOption
+    : TProp
+  : TProp extends Snippet<infer TArgs extends Array<unknown>>
+    ? Snippet<{
+        [I in keyof TArgs]: WithFieldOption<TArgs[I], TOption, TFieldOption>
+      }>
+    : TProp extends ReadonlyArray<infer TItem>
+      ? ReadonlyArray<WithFieldOption<TItem, TOption, TFieldOption>>
+      : TProp extends { readonly options: ReadonlyArray<TOption> }
+        ? {
+            [K in keyof TProp]: WithFieldOption<TProp[K], TOption, TFieldOption>
+          }
+        : TProp
+
+type WithFieldOptions<TProps, TOption, TFieldOption> = {
+  [K in keyof TProps]: WithFieldOption<TProps[K], TOption, TFieldOption>
 }
+
+// Typed like a generic Svelte component: a class for markup, and a function
+// for `mount` and `ComponentProps`, which use the constraints of its generics.
+type NamedFieldComponent<
+  TFieldData,
+  TNames,
+  TFormData,
+  TComponent,
+  TProps = PropsOf<TComponent>,
+> = [OptionOf<TProps>] extends [never]
+  ? {
+      new <TName extends TNames & DeepKeys<TFieldData>>(
+        options: ComponentConstructorOptions<
+          FormFieldProps<TFieldData, TName, TFormData> & TProps
+        >,
+      ): SvelteComponent & ComponentExports<TComponent>
+      <TName extends TNames & DeepKeys<TFieldData>>(
+        this: void,
+        internals: ComponentInternals,
+        props: FormFieldProps<TFieldData, TName, TFormData> & TProps,
+      ): ComponentExports<TComponent>
+    }
+  : // The options of a component hold values of the field it renders. They
+    // stay generic, so its props read the caller's options with all their keys.
+    {
+      new <
+        TName extends TNames & DeepKeys<TFieldData>,
+        TFieldOption extends OptionOf<TProps> & {
+          readonly value: OptionValue<DeepValue<TFieldData, TName>>
+        },
+      >(
+        options: ComponentConstructorOptions<
+          FormFieldProps<TFieldData, TName, TFormData> &
+            WithFieldOptions<TProps, OptionOf<TProps>, TFieldOption>
+        >,
+      ): SvelteComponent & ComponentExports<TComponent>
+      <
+        TName extends TNames & DeepKeys<TFieldData>,
+        TFieldOption extends OptionOf<TProps> & {
+          readonly value: OptionValue<DeepValue<TFieldData, TName>>
+        },
+      >(
+        this: void,
+        internals: ComponentInternals,
+        props: FormFieldProps<TFieldData, TName, TFormData> &
+          WithFieldOptions<TProps, OptionOf<TProps>, TFieldOption>,
+      ): ComponentExports<TComponent>
+    }
 
 type FormFieldComponent<TFieldData, TFormData, TComponent> =
   TComponent extends ExactFieldBrand<infer TExact>
@@ -147,7 +219,8 @@ type AnyFormFieldComponentTree<
 /**
  * The registered field components on a form or a form group, which take the
  * `name` of their field: `<form.TextField name="title" label="Title" />`. A
- * name only fits a component whose value type the field has. Namespaces stay:
+ * name only fits a component whose value type the field has, and a component
+ * with `options` takes options whose `value` the field holds. Namespaces stay:
  * `<form.inputs.TextField name="title" />`. Keys of the form API itself, such
  * as `Field`, are left out.
  */
