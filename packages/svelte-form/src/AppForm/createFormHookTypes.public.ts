@@ -1,6 +1,7 @@
 import type {
   AnySvelteFormComponentMap,
   SvelteComponentTree,
+  SvelteFormComponentMap,
   SvelteFormComponents,
 } from './componentMap.public'
 import type { CompatibleFormComponents } from './formComponent.public'
@@ -11,6 +12,8 @@ import type {
   FormOptions,
   FormOptionsApi,
   GetFormErrorTypes,
+  InferredFormOptions,
+  OmittedSubmitReturn,
   TanStackFormDefaultOptions,
 } from '@tanstack/form-core'
 
@@ -79,6 +82,34 @@ export interface CreateFormHookOptions<
   defaultOptions?: TanStackFormDefaultOptions
 }
 
+/**
+ * Field components of one form, which join the ones of `createFormHook` on its
+ * fields. A form imports the components it renders, so a page loads only the
+ * components of its forms.
+ *
+ * @example
+ * ```ts
+ * const form = useAppForm(() => ({
+ *   defaultValues: { dockerfile: '' },
+ *   fieldComponents: { CodeEditorField },
+ * }))
+ * ```
+ */
+export interface FormFieldComponentsOption<
+  TFieldComponents extends SvelteComponentTree,
+> {
+  fieldComponents?: TFieldComponents
+}
+
+/** The components of a hook with the field components of one form. */
+export type WithFormFieldComponents<
+  TComponents extends AnySvelteFormComponentMap,
+  TFieldComponents extends SvelteComponentTree,
+> = SvelteFormComponentMap<
+  TComponents['formComponents'],
+  TComponents['fieldComponents'] & TFieldComponents
+>
+
 export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
   TFormData,
   const TValidatorConfig extends unknown[],
@@ -86,6 +117,7 @@ export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
   // void lets omitted onSubmit resolve to no error type
   TSubmitReturn = void,
   TSubmitMeta = undefined,
+  const TFieldComponents extends SvelteComponentTree = Record<never, never>,
 >(
   options: () => FormOptions<
     TFormData,
@@ -94,15 +126,48 @@ export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
     TSubmitReturn,
     unknown,
     TSubmitMeta
-  >,
+  > &
+    FormFieldComponentsOption<TFieldComponents>,
 ) => TanStackFormApi<
   FormApi<
     TFormData,
     GetFormErrorTypes<TValidators, TSubmitReturn>,
     TSubmitMeta
   >,
-  TComponents
+  WithFormFieldComponents<TComponents, TFieldComponents>
 >
+
+/**
+ * Reusable options of an app form. Their `fieldComponents` travel with them, so
+ * every form made from them has those components.
+ */
+export type AppFormOptionsApi<TComponents extends AnySvelteFormComponentMap> =
+  Pick<FormOptionsApi<TComponents>, 'strictSchema' | 'looseSchema'> &
+    (<
+      TFormData,
+      const TValidatorConfig extends unknown[],
+      TValidators,
+      TSubmitReturn = OmittedSubmitReturn,
+      TSubmitMeta = undefined,
+      const TFieldComponents extends SvelteComponentTree = Record<never, never>,
+    >(
+      options: FormOptions<
+        TFormData,
+        TValidatorConfig,
+        TValidators,
+        TSubmitReturn,
+        unknown,
+        TSubmitMeta
+      > &
+        FormFieldComponentsOption<TFieldComponents>,
+    ) => InferredFormOptions<
+      TFormData,
+      TValidators,
+      TSubmitReturn,
+      WithFormFieldComponents<TComponents, TFieldComponents>,
+      TSubmitMeta
+    > &
+      FormFieldComponentsOption<TFieldComponents>)
 
 /**
  * App Form hooks and helpers bound to the components registered with
@@ -119,8 +184,9 @@ export interface AppFormHookResult<
    *
    * Use the result with `SvelteForm` when a child component needs the type of
    * one known App Form, including its registered field and form components.
+   * Their `fieldComponents` join the ones of `createFormHook`.
    */
-  appFormOptions: FormOptionsApi<TComponents>
+  appFormOptions: AppFormOptionsApi<TComponents>
   /**
    * Defines a field group whose fields expose the field components registered
    * with `createFormHook`.
