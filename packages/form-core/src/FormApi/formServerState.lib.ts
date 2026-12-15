@@ -8,14 +8,18 @@ import {
   submitErrorSymbol,
 } from '../submissionError.lib'
 import {
-  VALIDATION_OUTPUT,
   createOutput,
   isValidationOutput,
+  validationOutputSymbol,
 } from '../validation/results/validationOutput.lib'
-import { parseValidationResult } from '../validation/results/errors.lib'
+import {
+  isParsedErrorResult,
+  parseValidationResult,
+} from '../validation/results/errors.lib'
 import type { AnyFormOptions } from './formOptions.public'
 import type {
-  ServerSubmitFailure,
+  ServerSubmitConfig,
+  ServerSubmitOptions,
   ServerSubmitResult,
 } from './formServerState.public'
 
@@ -53,11 +57,30 @@ export function applyServerResults(
   })
 }
 
+type Payload = Result['~tanstackForm']
+type PayloadValidationResults = Payload['validationResults']
+
 export function createServerSubmitImpl(
   options: AnyFormOptions,
-  callback: (context: any, ...args: unknown[]) => unknown,
+  {
+    onSubmit,
+    restoreValues = 'always',
+  }: ServerSubmitConfig<unknown, unknown[], unknown[], unknown>,
 ) {
-  return async (value: unknown, ...args: unknown[]): Promise<Result> => {
+  function getValue(inputValues: unknown, success: boolean) {
+    if (typeof restoreValues === 'function') {
+      return restoreValues({ value: inputValues, success })
+    }
+    if (restoreValues === 'always') return inputValues
+    // 'onError'
+    if (!success) return inputValues
+    return undefined
+  }
+
+  return async (
+    { value, restore }: ServerSubmitOptions<unknown>,
+    ...args: unknown[]
+  ): Promise<Result> => {
     const collector = new ValidationResultCollector()
     const validators = options.validators
     const run = runServerValidators({
@@ -67,48 +90,55 @@ export function createServerSubmitImpl(
     })
     collector.collect(run.syncResults)
     await run.pending
-    const validationResults: Result['~tanstackForm']['validationResults'] =
-      collector.getResults().map(({ instance, value: execution }) => ({
+    const validationResults: PayloadValidationResults = collector
+      .getResults()
+      .map(({ instance, value: execution }) => ({
         source: instance.index,
         result: parseValidationResult(execution.result),
       }))
-    const base = { '~tanstackForm': { validationResults } }
-    const failure = (): any => ({ ...base, success: false })
 
-    if (
-      validationResults.some(({ result }) => result.self || result.subfields)
-    ) {
-      return failure()
+    const base: {
+      '~tanstackForm': Payload
+      success: boolean
+      data?: unknown
+      values?: unknown
+    } = {
+      '~tanstackForm': { validationResults },
+      success: false,
     }
 
-    const returned = await callback(
-      {
-        value,
-        validatorOutputs: collector.getOutputs(validators?.length ?? 0),
-        ...createSubmitHelpers(value),
-        createOutput,
-      },
-      ...args,
+    const hasErrors = validationResults.some(({ result }) =>
+      isParsedErrorResult(result),
     )
+    if (!hasErrors) {
+      const returned = await onSubmit(
+        {
+          value,
+          validatorOutputs: collector.getOutputs(validators?.length ?? 0),
+          ...createSubmitHelpers(value),
+          createOutput,
+        },
+        ...args,
+      )
 
-    const result = parseValidationResult(
-      isSubmitError(returned) ? returned[submitErrorSymbol] : null,
-    )
+      const result = parseValidationResult(
+        isSubmitError(returned) ? returned[submitErrorSymbol] : null,
+      )
 
-    validationResults.push({ source: 'onSubmit', result })
+      validationResults.push({ source: 'onSubmit', result })
 
-    if (result.self || result.subfields) {
-      return failure()
+      if (!isParsedErrorResult(result)) {
+        base.success = true
+        base.data = isValidationOutput(returned)
+          ? returned[validationOutputSymbol]
+          : undefined
+      }
     }
 
-    const data = isValidationOutput(returned)
-      ? returned[VALIDATION_OUTPUT]
-      : undefined
-
-    return {
-      ...base,
-      success: true,
-      data,
+    if (restore) {
+      base.values = getValue(value, base.success)
     }
+
+    return base as Result
   }
 }

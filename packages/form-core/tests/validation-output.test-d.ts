@@ -284,10 +284,10 @@ describe('validator output types', () => {
         },
       ],
     })
-    const result = await createServerSubmit(
-      options,
-      ({ createOutput, validatorOutputs }) => createOutput(validatorOutputs),
-    )({ name: 'Tony' })
+    const result = await createServerSubmit(options, {
+      onSubmit: ({ createOutput, validatorOutputs }) =>
+        createOutput(validatorOutputs),
+    })({ value: { name: 'Tony' } })
     if (!result.success) throw new Error('Expected success')
 
     expectTypeOf(result.data).toEqualTypeOf<[undefined, number]>()

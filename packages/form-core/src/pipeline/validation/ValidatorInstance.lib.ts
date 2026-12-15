@@ -1,7 +1,7 @@
 import { mapResult } from '../utils.lib'
 import {
-  VALIDATION_OUTPUT,
   isValidationOutput,
+  validationOutputSymbol,
 } from '../../validation/results/validationOutput.lib'
 import { PipelineInstance } from '../pipelineInstance.lib'
 import { routeValidatorErrors } from '../../validation/results/errors.lib'
@@ -69,7 +69,7 @@ function normalizeValidatorResult(
   if (isValidationOutput(result)) {
     return {
       result: null,
-      output: result[VALIDATION_OUTPUT],
+      output: result[validationOutputSymbol],
       hasOutput: true,
     }
   }

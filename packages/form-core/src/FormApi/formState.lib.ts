@@ -7,7 +7,7 @@ export type FormStateOverrides = {
   [TKey in keyof OverridableFormState]?: () => OverridableFormState[TKey]
 }
 
-const formStateDefaultValuesVersionKey = Symbol(
+const formStateDefaultValuesVersionSymbol = Symbol(
   'tanstack-form-default-values-version',
 )
 
@@ -112,7 +112,7 @@ export function getFormStateSnapshot<TFormData>(
       result[key] = getFormStateValue(form, key, overrides) as never
     }
   }
-  Object.defineProperty(result, formStateDefaultValuesVersionKey, {
+  Object.defineProperty(result, formStateDefaultValuesVersionSymbol, {
     value: form._atoms.defaultValuesVersion.get(),
   })
   return result
@@ -123,8 +123,8 @@ export function compareFormStateSnapshots(
   next: FormState<any, any>,
 ): boolean {
   if (
-    (prev as any)[formStateDefaultValuesVersionKey] !==
-    (next as any)[formStateDefaultValuesVersionKey]
+    (prev as any)[formStateDefaultValuesVersionSymbol] !==
+    (next as any)[formStateDefaultValuesVersionSymbol]
   ) {
     return false
   }

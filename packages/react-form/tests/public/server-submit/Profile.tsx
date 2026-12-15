@@ -40,7 +40,7 @@ export function Profile({
   completed,
 }: {
   initial?: State
-  submit: (value: Values) => Promise<State | { success: false }>
+  submit: (options: { value: Values }) => Promise<State | { success: false }>
   invalid: (source: string) => void
   completed: (errors: unknown) => void
 }) {
@@ -49,7 +49,7 @@ export function Profile({
     ...options,
     defaultValues: refresh ? { name: 'New' } : options.defaultValues,
     serverState: refresh ? undefined : initial,
-    onSubmit: ({ value }) => submit(value),
+    onSubmit: ({ value }) => submit({ value }),
     onSubmitInvalid: ({ reason, source }) => invalid(reason + ' ' + source),
   })
   return (

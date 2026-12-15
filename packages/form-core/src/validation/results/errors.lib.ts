@@ -148,6 +148,12 @@ export function parseValidationResult(
 export function isErrorResult<T extends ValidateResult>(
   value: T,
 ): value is Exclude<T, ValidationSuccess> {
-  const { self, subfields } = parseValidationResult(value)
+  return isParsedErrorResult(parseValidationResult(value))
+}
+
+export function isParsedErrorResult({
+  self,
+  subfields,
+}: ParsedValidationResult): boolean {
   return self !== null || subfields !== null
 }

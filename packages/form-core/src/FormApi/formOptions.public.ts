@@ -20,14 +20,16 @@ declare const formOptionsTypePayloadSymbol: unique symbol
  *
  * **Important**: Internal use only.
  */
-declare const omittedSubmitReturn: unique symbol
+declare const omittedSubmitReturnSymbol: unique symbol
 
 type FormOptionsSubmitReturn<TSubmitReturn> =
-  TSubmitReturn extends typeof omittedSubmitReturn ? unknown : TSubmitReturn
+  TSubmitReturn extends typeof omittedSubmitReturnSymbol
+    ? unknown
+    : TSubmitReturn
 
 type OmittedSubmitKey<TSubmitReturn> = unknown extends TSubmitReturn
   ? never
-  : TSubmitReturn extends typeof omittedSubmitReturn
+  : TSubmitReturn extends typeof omittedSubmitReturnSymbol
     ? 'onSubmit'
     : never
 
@@ -292,7 +294,7 @@ export type FormOptionsStrictSchemaFn<out TPayload> = <
   TSchema extends StandardSchemaV1<any, any>,
   const TValidatorConfig extends unknown[],
   TValidators,
-  TSubmitReturn = typeof omittedSubmitReturn,
+  TSubmitReturn = typeof omittedSubmitReturnSymbol,
   TSubmitMeta = undefined,
 >(
   schema: TSchema,
@@ -350,7 +352,7 @@ export type FormOptionsLooseSchemaFn<out TPayload> = <
   const TFormData extends Editable<StandardSchemaInput<TSchema>>,
   const TValidatorConfig extends unknown[],
   TValidators,
-  TSubmitReturn = typeof omittedSubmitReturn,
+  TSubmitReturn = typeof omittedSubmitReturnSymbol,
   TSubmitMeta = undefined,
 >(
   schema: TSchema,
@@ -389,7 +391,7 @@ export interface FormOptionsApi<out TPayload> {
     TFormData,
     const TValidatorConfig extends unknown[],
     TValidators,
-    TSubmitReturn = typeof omittedSubmitReturn,
+    TSubmitReturn = typeof omittedSubmitReturnSymbol,
     TSubmitMeta = undefined,
   >(
     options: FormOptions<

@@ -293,11 +293,11 @@ describe('validator outputs', () => {
       ],
     })
 
-    const submit = createServerSubmit(
-      options,
-      ({ validatorOutputs, createOutput }) => createOutput(validatorOutputs),
-    )
-    expect(await submit({ name: ' Tony ' })).toMatchObject({
+    const submit = createServerSubmit(options, {
+      onSubmit: ({ validatorOutputs, createOutput }) =>
+        createOutput(validatorOutputs),
+    })
+    expect(await submit({ value: { name: ' Tony ' } })).toMatchObject({
       success: true,
       data: [undefined, { name: 'Tony' }, 6],
     })
@@ -316,7 +316,9 @@ describe('validator outputs', () => {
     })
 
     const callback = vi.fn(() => undefined)
-    const result = await createServerSubmit(options, callback)({ name: 'Tony' })
+    const result = await createServerSubmit(options, { onSubmit: callback })({
+      value: { name: 'Tony' },
+    })
     expect(callback).not.toHaveBeenCalled()
     expect(result).toMatchObject({ success: false })
     expect(result).not.toHaveProperty('validatorOutputs')

@@ -460,17 +460,17 @@ describe('formOptions.strictSchema', () => {
     const options = formOptions.strictSchema(schema, {
       defaultValues: { status: 'draft', age: '' },
     })
-    const submit = createServerSubmit(options, () => undefined)
+    const submit = createServerSubmit(options, { onSubmit: () => undefined })
     const values = {
       status: 'published',
       age: '42',
       note: 'Submitted',
     } as const
-    const result = await submit(values)
+    const result = await submit({ value: values, restore: true })
 
     formOptions.strictSchema(schema, {
       ...options,
-      serverState: { ...result, values },
+      serverState: result,
     })
     formOptions.strictSchema(schema, {
       ...options,
@@ -750,17 +750,17 @@ describe('formOptions.looseSchema', () => {
     const defaults = formOptions.looseSchema(schema, {
       defaultValues: { status: 'draft', age: null },
     })
-    const submit = createServerSubmit(defaults, () => undefined)
+    const submit = createServerSubmit(defaults, { onSubmit: () => undefined })
     const values = {
       status: 'published',
       age: '42',
       name: 'Submitted',
     } as const
-    const result = await submit(values)
+    const result = await submit({ value: values, restore: true })
 
     const options = formOptions.looseSchema(schema, {
       defaultValues: { status: 'draft', age: null },
-      serverState: { ...result, values },
+      serverState: result,
     })
     expectTypeOf(options.defaultValues).toEqualTypeOf<{
       status: 'draft' | 'published'
@@ -916,8 +916,11 @@ describe('formOptions.looseSchema', () => {
 describe('formOptions server state', () => {
   it('checks restored values against defaultValues', async () => {
     const defaultValues = { name: '' }
-    const submit = createServerSubmit({ defaultValues }, () => undefined)
-    const result = await submit({ name: 'Submitted' })
+    const submit = createServerSubmit(
+      { defaultValues },
+      { onSubmit: () => undefined },
+    )
+    const result = await submit({ value: { name: 'Submitted' } })
 
     formOptions({ defaultValues, serverState: result })
     formOptions({ defaultValues, serverState: null })

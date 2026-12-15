@@ -1,20 +1,22 @@
-import { promiseWithResolvers } from '../../test-utils'
 import React from 'react'
 import { expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
+import { promiseWithResolvers } from '../../test-utils'
 import { createServerSubmit } from '../../../src'
 import { Profile, options } from './Profile'
 
-const save = createServerSubmit(options, ({ value, createErrorMap }) => {
-  const errors = createErrorMap()
-  if (value.name === 'Posted') errors.addFieldError('name', 'Taken')
-  return errors
+const save = createServerSubmit(options, {
+  onSubmit: ({ value, createErrorMap }) => {
+    const errors = createErrorMap()
+    if (value.name === 'Posted') errors.addFieldError('name', 'Taken')
+    return errors
+  },
 })
 it('restores the snapshot once and resets to updated defaults', async () => {
   const submit = vi.fn(save)
   const invalid = vi.fn()
   const values = { name: 'Posted' }
-  const initial = { ...(await save(values)), values }
+  const initial = await save({ value: values, restore: true })
   const screen = await render(
     <Profile
       initial={initial}
@@ -40,7 +42,7 @@ it('restores the snapshot once and resets to updated defaults', async () => {
 
 it('reruns mount validators after restoration and keeps errors from server-only validators', async () => {
   const values = { name: 'Invalid' }
-  const initial = { ...(await save(values)), values }
+  const initial = await save({ value: values, restore: true })
   const screen = await render(
     <Profile
       initial={initial}
@@ -55,9 +57,16 @@ it('reruns mount validators after restoration and keeps errors from server-only 
 })
 
 it('restores success without values and treats ordinary success flags as application data', async () => {
+  const saveOnError = createServerSubmit(options, {
+    restoreValues: 'onError',
+    onSubmit: () => undefined,
+  })
   const screen = await render(
     <Profile
-      initial={await save({ name: 'Saved' })}
+      initial={await saveOnError({
+        value: { name: 'Saved' },
+        restore: true,
+      })}
       submit={async () => ({ success: false })}
       invalid={vi.fn()}
       completed={vi.fn()}
@@ -75,15 +84,18 @@ it('restores success without values and treats ordinary success flags as applica
 it('clears a restored success on reset even while the result remains supplied', async () => {
   const screen = await render(
     <Profile
-      initial={await save({ name: 'Saved' })}
+      initial={await save({ value: { name: 'Saved' }, restore: true })}
       submit={save}
       invalid={vi.fn()}
       completed={vi.fn()}
     />,
   )
   const form = screen.getByLabelText('Form')
-  await expect.element(form).toHaveTextContent('1 true false true')
+  const name = screen.getByLabelText('Name', { exact: true })
+  await expect.element(name).toHaveValue('Saved')
+  await expect.element(form).toHaveTextContent('1 true false false')
   await screen.getByText('Reset').click()
+  await expect.element(name).toHaveValue('Default')
   await expect.element(form).toHaveTextContent('0 false false true')
 })
 
@@ -92,8 +104,8 @@ it('preserves skipped callback errors and clears both sources on retry without e
     completed = vi.fn()
   const submit = vi
     .fn(save)
-    .mockResolvedValueOnce(await save({ name: 'Posted' }))
-    .mockResolvedValueOnce(await save({ name: 'Invalid' }))
+    .mockResolvedValueOnce(await save({ value: { name: 'Posted' } }))
+    .mockResolvedValueOnce(await save({ value: { name: 'Invalid' } }))
   const screen = await render(
     <Profile submit={submit} invalid={invalid} completed={completed} />,
   )
@@ -135,7 +147,7 @@ it.each(['Edit', 'Reset'])(
     const submit = vi.fn(async () => {
       await pending.promise
       return {
-        ...(await save({ name: 'Posted' })),
+        ...(await save({ value: { name: 'Posted' } })),
         values: { name: 'Overwrite' },
       }
     })

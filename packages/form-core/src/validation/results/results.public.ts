@@ -1,4 +1,4 @@
-import type { VALIDATION_OUTPUT } from './validationOutput.lib'
+import type { validationOutputSymbol } from './validationOutput.lib'
 import type { OneOrMany, ReadonlyOneOrMany } from '../../types.public'
 import type { DeepKeys } from '../../deep-keys.public'
 
@@ -38,7 +38,7 @@ export type FieldErrorTarget = 'field' | 'field-and-self' | 'self'
  * ```
  */
 export interface ValidationOutput<out TOutput> {
-  readonly [VALIDATION_OUTPUT]: TOutput
+  readonly [validationOutputSymbol]: TOutput
 }
 
 export type ValidationFailureItem = ValidationIssue | string

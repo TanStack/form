@@ -104,6 +104,41 @@ type SubmitOutput<TValues, TResult> =
       ? undefined
       : never
 
+export interface ServerSubmitOptions<TValues> {
+  value: TValues
+  // prevents stuff like `onSubmit: serverFn` assignment
+  formApi?: 'FormApi is not serializable'
+  /** Request values for native form restoration. Defaults to false. */
+  restore?: boolean
+}
+
+type RestoreValuesFn<TValues> = (context: {
+  value: TValues
+  success: boolean
+}) => TValues | undefined
+
+type RestoreValuesConfig<TValues> =
+  'always' | 'onError' | RestoreValuesFn<TValues>
+
+export interface ServerSubmitConfig<
+  TValues,
+  TValidators,
+  TArgs extends unknown[],
+  TResult,
+> {
+  /**
+   * When restoration is requested, return submitted values by default.
+   * Use 'onError' to omit them on success, or return a complete safe snapshot
+   * from the callback. Returning undefined keeps the form defaults.
+   * The callback also runs for invalid submissions.
+   */
+  restoreValues?: RestoreValuesConfig<TValues>
+  onSubmit: (
+    context: ServerSubmitContext<TValues, TValidators>,
+    ...args: TArgs
+  ) => TResult | Promise<TResult>
+}
+
 type CreateServerSubmit = <
   TValues,
   const TConfig extends unknown[],
@@ -121,15 +156,13 @@ type CreateServerSubmit = <
     unknown,
     TMeta
   >,
-  callback: (
-    context: ServerSubmitContext<TValues, TValidators>,
-    ...args: TArgs
-  ) => TResult | Promise<TResult>,
+  config: ServerSubmitConfig<TValues, TValidators, TArgs, TResult>,
 ) => (
-  value: TValues,
+  options: ServerSubmitOptions<TValues>,
   ...args: TArgs
 ) => Promise<
-  ServerSubmitResult<
+  ServerState<
+    TValues,
     SubmitOutput<TValues, TResult>,
     SubmitErrorPayload<TResult>
   >
