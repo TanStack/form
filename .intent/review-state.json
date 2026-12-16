@@ -5871,15 +5871,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter.test.ts": {
-      "fingerprint": "390cf57abd1166e7cac5e5c59e7656e8cd18305fe544555b5d9dfddbd2489d49",
+      "fingerprint": "c8ce0379af1bd483400b9b74366c5260286125de7603e2e00a769a46df3b6b29",
       "snapshot": {
-        "packages/svelte-form/tests/adapter.test.ts": "d74f54b51995c18aba66d16a67ef9f24d9553842ca2e1ac0342c91325b2d3272"
+        "packages/svelte-form/tests/adapter.test.ts": "4793350ce8dfebd2def02c6f54da417a94de4c3b3084297a2af98f7fca5bc971"
       },
-      "head": "7c648417f569076ce6dcea467ed66f83d2f5c998",
+      "head": "0c1fe522dc3ead147958243770c9f53c6f6d8797",
       "outcome": "no-change",
       "reason": "On the Svelte form, a field component with an options prop, required or not, takes options whose value the field holds, and the component's own option in options, groups of options and snippets takes the caller's option. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter.test.ts in \"feat(svelte-form): check the options of a field component against its field\""
+        "Changed: packages/svelte-form/tests/adapter.test.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
@@ -6063,15 +6063,15 @@
       ]
     },
     "source:packages/svelte-form/src/FormFieldComponents.public.ts": {
-      "fingerprint": "55432d717540403e7ba62cf4be4f35aafe3b5a1e17c0f6113ab6e69a13752441",
+      "fingerprint": "2388b0e7a4a6cd86fbe4f2a588c72c3118272c94e03d44a4949c0f406189b1a0",
       "snapshot": {
-        "packages/svelte-form/src/FormFieldComponents.public.ts": "d33a524ba8c4f6b24f4ef07d3fa28d404eda10465ef07ec7139f6d4d7e6ccc11"
+        "packages/svelte-form/src/FormFieldComponents.public.ts": "536fe48ff8b123579bd5f66772cb679c59aac62377ef2cac0e5c2a223f80b1cd"
       },
-      "head": "7c648417f569076ce6dcea467ed66f83d2f5c998",
+      "head": "c9d16f7d61352403fbb44be1cacec3a4c4a092eb",
       "outcome": "no-change",
       "reason": "On the Svelte form, a field component with an options prop, required or not, takes options whose value the field holds, and the component's own option in options, groups of options and snippets takes the caller's option. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FormFieldComponents.public.ts in \"feat(svelte-form): check the options of a field component against its field\""
+        "Changed: packages/svelte-form/src/FormFieldComponents.public.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/svelte-form/src/formFieldComponents.lib.ts": {
@@ -6099,15 +6099,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter/FormBoundFields.svelte": {
-      "fingerprint": "0f5f824fc6b102cb74e6fe9f767b9915393807037dd2146212975c2fac7f6899",
+      "fingerprint": "4a7026e32256f2fa9d438331a8f1545d48b137166e902ddded71e1291ba4c43c",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/FormBoundFields.svelte": "453c4d85cded5389dbec3561092c6a8e276c7a3f4d4367eb12e90280e8aed31d"
+        "packages/svelte-form/tests/adapter/FormBoundFields.svelte": "40fd808ef53b1931b367775d00ab36876b33140c78aeb3f91d3e0406ebc16043"
       },
-      "head": "7c648417f569076ce6dcea467ed66f83d2f5c998",
+      "head": "0c1fe522dc3ead147958243770c9f53c6f6d8797",
       "outcome": "no-change",
       "reason": "On the Svelte form, a field component with an options prop, required or not, takes options whose value the field holds, and the component's own option in options, groups of options and snippets takes the caller's option. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter/FormBoundFields.svelte in \"feat(svelte-form): check the options of a field component against its field\""
+        "Changed: packages/svelte-form/tests/adapter/FormBoundFields.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/form-bound-fields.ts": {
@@ -6123,15 +6123,15 @@
       ]
     },
     "source:packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": {
-      "fingerprint": "faab028995dfcdad9e9e6139381fe4d48c5f7c063864c7eac8d2258fbf61fbb1",
+      "fingerprint": "44681e397b30eae03fcece6557cdaf8854ee669b7e63279e55399cd58d7b3ba0",
       "snapshot": {
-        "packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": "faa0703d11487be7d62a3f56d08b1443e4e697c5b79e9152e9153a20dc3882af"
+        "packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": "25a09bf2140ed12a1a34454ca04a051504a3d584e4c68d3c49d0c501a3c8ad7d"
       },
-      "head": "7c648417f569076ce6dcea467ed66f83d2f5c998",
+      "head": "c9d16f7d61352403fbb44be1cacec3a4c4a092eb",
       "outcome": "no-change",
       "reason": "On the Svelte form, a field component with an options prop, required or not, takes options whose value the field holds, and the component's own option in options, groups of options and snippets takes the caller's option. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte in \"feat(svelte-form): check the options of a field component against its field\""
+        "Changed: packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:examples/svelte/large-form/src/features/people/EmergencyContactFields.svelte": {

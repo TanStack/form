@@ -13,7 +13,7 @@ import type {
 } from 'svelte'
 
 import type { SvelteComponentTree } from './AppForm/componentMap.public'
-import type { ComponentExports } from './utils.lib'
+import type { ComponentExports, NotUnion } from './utils.lib'
 import type {
   AcceptsFieldBrand,
   ExactFieldBrand,
@@ -67,12 +67,17 @@ export type FormFieldProps<
 type OptionValue<TValue> =
   TValue extends ReadonlyArray<infer TItem> ? TItem : TValue
 
-/** The option of a component: an item of its `options` prop. */
+/**
+ * The option of a component: an item of its `options` prop that has a `value`.
+ * Other options, such as plain strings, stay as the component declares them.
+ */
 type OptionOf<TProps> = 'options' extends keyof TProps
   ? NonNullable<TProps['options' & keyof TProps]> extends ReadonlyArray<
       infer TOption
     >
-    ? TOption
+    ? TOption extends { readonly value: unknown }
+      ? TOption
+      : never
     : never
   : never
 
@@ -81,21 +86,34 @@ type OptionOf<TProps> = 'options' extends keyof TProps
  * instead: the options, sections of options such as `groups`, and snippets
  * over an option.
  */
-type WithFieldOption<TProp, TOption, TFieldOption> = [TProp] extends [TOption]
-  ? [TOption] extends [TProp]
-    ? TFieldOption
-    : TProp
-  : TProp extends Snippet<infer TArgs extends Array<unknown>>
-    ? Snippet<{
-        [I in keyof TArgs]: WithFieldOption<TArgs[I], TOption, TFieldOption>
-      }>
-    : TProp extends ReadonlyArray<infer TItem>
-      ? ReadonlyArray<WithFieldOption<TItem, TOption, TFieldOption>>
-      : TProp extends { readonly options: ReadonlyArray<TOption> }
-        ? {
-            [K in keyof TProp]: WithFieldOption<TProp[K], TOption, TFieldOption>
+type WithFieldOption<TProp, TOption, TFieldOption> = 0 extends 1 & TProp
+  ? // A prop of `any` holds anything, not an option.
+    TProp
+  : [TProp] extends [TOption]
+    ? [TOption] extends [TProp]
+      ? TFieldOption
+      : TProp
+    : TProp extends Snippet<infer TArgs extends Array<unknown>>
+      ? Snippet<{
+          [I in keyof TArgs]: WithFieldOption<TArgs[I], TOption, TFieldOption>
+        }>
+      : TProp extends ReadonlyArray<unknown>
+        ? // Maps the items, so a tuple keeps its positions and length.
+          {
+            [I in keyof TProp]: WithFieldOption<TProp[I], TOption, TFieldOption>
           }
-        : TProp
+        : // A section of options, whose `options` may be optional.
+          'options' extends keyof TProp
+          ? NonNullable<TProp['options']> extends ReadonlyArray<TOption>
+            ? {
+                [K in keyof TProp]: WithFieldOption<
+                  TProp[K],
+                  TOption,
+                  TFieldOption
+                >
+              }
+            : TProp
+          : TProp
 
 type WithFieldOptions<TProps, TOption, TFieldOption> = {
   [K in keyof TProps]: WithFieldOption<TProps[K], TOption, TFieldOption>
@@ -124,6 +142,7 @@ type NamedFieldComponent<
     }
   : // The options of a component hold values of the field it renders. They
     // stay generic, so its props read the caller's options with all their keys.
+    // A union of names is rejected, as the options must fit one field.
     {
       new <
         TName extends TNames & DeepKeys<TFieldData>,
@@ -132,8 +151,9 @@ type NamedFieldComponent<
         },
       >(
         options: ComponentConstructorOptions<
-          FormFieldProps<TFieldData, TName, TFormData> &
-            WithFieldOptions<TProps, OptionOf<TProps>, TFieldOption>
+          FormFieldProps<TFieldData, TName, TFormData> & {
+            name: NotUnion<TName>
+          } & WithFieldOptions<TProps, OptionOf<TProps>, TFieldOption>
         >,
       ): SvelteComponent & ComponentExports<TComponent>
       <
@@ -144,8 +164,9 @@ type NamedFieldComponent<
       >(
         this: void,
         internals: ComponentInternals,
-        props: FormFieldProps<TFieldData, TName, TFormData> &
-          WithFieldOptions<TProps, OptionOf<TProps>, TFieldOption>,
+        props: FormFieldProps<TFieldData, TName, TFormData> & {
+          name: NotUnion<TName>
+        } & WithFieldOptions<TProps, OptionOf<TProps>, TFieldOption>,
       ): ComponentExports<TComponent>
     }
 
