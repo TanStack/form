@@ -9,7 +9,7 @@ function isReservedUsername(value: FormValues) {
   return value.username.toLowerCase() === 'admin'
 }
 
-const { submit: signUp, action: signUpAction } = createNextActions(formOpts, {
+const { submit, action } = createNextActions(formOpts, {
   decode: (data) => {
     const { username, age } = decode<FormValues>(data, { numbers: ['age'] })
     return { username, age }
@@ -26,4 +26,4 @@ const { submit: signUp, action: signUpAction } = createNextActions(formOpts, {
   },
 })
 
-export { signUp, signUpAction }
+export { submit, action }

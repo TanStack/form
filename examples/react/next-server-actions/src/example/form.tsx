@@ -1,24 +1,23 @@
 'use client'
 
-import { useActionState } from 'react'
 import { useForm } from '@tanstack/react-form'
+import { useFormSubmit } from '@tanstack/react-form-nextjs'
 import { NumberField } from '../components/NumberField'
 import { TextField } from '../components/TextField'
-import { signUp, signUpAction } from './actions'
+import * as signup from './actions'
 import { formOpts } from './form-options'
 
 export const SignUpForm = () => {
-  const [serverState, action] = useActionState(signUpAction, undefined)
+  const submit = useFormSubmit(signup)
 
   const form = useForm({
     ...formOpts,
-    serverState,
-    onSubmit: ({ value }) => signUp(value),
+    ...submit,
   })
 
   return (
     <form
-      action={action}
+      action={submit.action}
       onSubmit={(event) => {
         event.preventDefault()
         void form.handleSubmit().catch(console.error)

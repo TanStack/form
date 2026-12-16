@@ -45,7 +45,15 @@
     "@tanstack/form-core": "workspace:*"
   },
   "devDependencies": {
+    "@tanstack/react-form": "workspace:*",
+    "@types/react": "^19.2.8",
+    "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.1.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
     "vitest-browser-react": "^2.3.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
   }
 }

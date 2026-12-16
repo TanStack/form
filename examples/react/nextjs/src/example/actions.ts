@@ -9,27 +9,24 @@ function isReservedUsername(value: SignupValues) {
   return value.username.toLowerCase() === 'admin'
 }
 
-const { submit: submitSignup, action: submitSignupAction } = createNextActions(
-  signupOptions,
-  {
-    decode: (data) => {
-      const { username, password } = decode<SignupValues>(data)
-      return { username, password }
-    },
-    // Don't send back the password for native submissions.
-    getValuesToRestore: ({ username }) => ({ username, password: '' }),
-    onSubmit: ({ validatorOutputs, reset, createValidationError }) => {
-      const [value] = validatorOutputs
-      if (isReservedUsername(value)) {
-        return createValidationError({
-          fields: { username: 'This username is reserved.' },
-        })
-      }
-
-      // Reset the form, but keep the success message
-      reset(undefined, { keepSubmitStatus: true })
-    },
+const { submit, action } = createNextActions(signupOptions, {
+  decode: (data) => {
+    const { username, password } = decode<SignupValues>(data)
+    return { username, password }
   },
-)
+  // Don't send back the password for native submissions.
+  getValuesToRestore: ({ username }) => ({ username, password: '' }),
+  onSubmit: ({ validatorOutputs, reset, createValidationError }) => {
+    const [value] = validatorOutputs
+    if (isReservedUsername(value)) {
+      return createValidationError({
+        fields: { username: 'This username is reserved.' },
+      })
+    }
 
-export { submitSignup, submitSignupAction }
+    // Reset the form, but keep the success message
+    reset(undefined, { keepSubmitStatus: true })
+  },
+})
+
+export { submit, action }
