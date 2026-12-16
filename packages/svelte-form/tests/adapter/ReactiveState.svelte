@@ -14,6 +14,8 @@
     onSubmit: () => {},
   }))
   const length = $derived(form.state.values.name.length)
+  // A kept state still reads the current values.
+  const state = $derived(form.state)
   $effect(() => {
     void form.state.isSubmitSuccessful
     onSuccessRead?.()
@@ -33,4 +35,5 @@
 </form.Field>
 <span data-testid="length">{length}</span>
 <span data-testid="submitted">{form.state.isSubmitSuccessful}</span>
+<span data-testid="kept-submitted">{state.isSubmitSuccessful}</span>
 <button type="button" onclick={() => form.handleSubmit()}>Submit</button>

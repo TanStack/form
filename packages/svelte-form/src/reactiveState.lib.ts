@@ -29,9 +29,11 @@ export function createReactiveState<TState extends object>(atom: {
 
   return () =>
     new Proxy(atom.get(), {
-      get(target, key, receiver) {
+      // Reads the current state, so a kept proxy, such as
+      // `$derived(form.state)`, still updates.
+      get(_, key) {
         track(key)
-        return Reflect.get(target, key, receiver)
+        return Reflect.get(atom.get(), key)
       },
     })
 }

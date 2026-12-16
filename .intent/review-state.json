@@ -4547,15 +4547,15 @@
       ]
     },
     "source:packages/svelte-form/src/Components.public.ts": {
-      "fingerprint": "a5f9d6f280014825676e6553174b5e7d0a24f96ec938ccdec0871b971123a63f",
+      "fingerprint": "23a2707227ac83066d3e2ecc76a0941b71c2139651e33a6744b20a672f8132b9",
       "snapshot": {
-        "packages/svelte-form/src/Components.public.ts": "f714f4656fb6dcfa54490fce3baffdebdb74395ba3aa74a2063da3faee1a0a08"
+        "packages/svelte-form/src/Components.public.ts": "8bde37bf5b10612c9cbd1a22f86d15012cbd03d02b9af84166fc74f7ef207d49"
       },
-      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "head": "eb343b824dd0bfa22020c262427d613dd759a1a7",
       "outcome": "no-change",
       "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/Components.public.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+        "Changed: packages/svelte-form/src/Components.public.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/svelte-form/src/createForm.public.ts": {
@@ -4573,15 +4573,15 @@
       ]
     },
     "source:packages/svelte-form/src/formApiTypes.public.ts": {
-      "fingerprint": "5c5f04e47644d614c63ab583a439b9e54437bbdc041c0afdbfad1cf46bf5ee39",
+      "fingerprint": "c47a29fef02c9ff34d0f2486a16871635c3f36554209ca1978ac26c152511e2f",
       "snapshot": {
-        "packages/svelte-form/src/formApiTypes.public.ts": "f78665b10f7a27492c98e9db3dad54ea1b8ca1ddca441240b20be918276448c3"
+        "packages/svelte-form/src/formApiTypes.public.ts": "824fec207b2ba368eadc79d6791a79f39a75a658f339027b9a451a5b2c2b16d2"
       },
-      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "head": "eb343b824dd0bfa22020c262427d613dd759a1a7",
       "outcome": "no-change",
       "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/formApiTypes.public.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+        "Changed: packages/svelte-form/src/formApiTypes.public.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/svelte-form/src/formType.public.ts": {
@@ -5261,15 +5261,15 @@
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "d8ee7d120b9120fa2a23017e27ffd0f6c6102d1c73778af21b12855d39346cf1",
+      "fingerprint": "b80e1c10d09031de533f79176d89af1bf31f6386644525ac14709c25f2273f17",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "55a482cc39abe672c8ab10054e7722ea062426b384c5ac77799f16c4be085455"
+        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "8b4a215e454e0524be949c42425d7c3d19dc815c6d0a219b0d7b4e200dfab9dc"
       },
-      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "head": "eb343b824dd0bfa22020c262427d613dd759a1a7",
       "outcome": "no-change",
       "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.public.ts": {
@@ -5285,27 +5285,27 @@
       ]
     },
     "source:packages/svelte-form/src/FormGroup.svelte": {
-      "fingerprint": "4f6932b505bf7b3583633e70e36fb4a6f428e10b6574020b6536f4b97c0a0494",
+      "fingerprint": "b3f486b4b4ba058d44952b806a1656baf29ba58614b034f172cd674c1e63e722",
       "snapshot": {
-        "packages/svelte-form/src/FormGroup.svelte": "e02b8565861cf5db5a8304aae3784be6b2a59caa3fb9c59f7fe03df1db8a1106"
+        "packages/svelte-form/src/FormGroup.svelte": "7d2530bac32cfdacf50c9713bb198f09118567c6ec006473fa0f99745deaeae1"
       },
-      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "head": "eb343b824dd0bfa22020c262427d613dd759a1a7",
       "outcome": "no-change",
       "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FormGroup.svelte in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+        "Changed: packages/svelte-form/src/FormGroup.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/svelte-form/src/createForm.svelte.ts": {
-      "fingerprint": "d0ccdb5b16f82d3670f5cea8ee57670d0fedf0727f1a9431582de02f338d4879",
+      "fingerprint": "47a5f635e28e407fa22c94c99648e8f3f9b478b5c7abf0760996527f8777b8e9",
       "snapshot": {
-        "packages/svelte-form/src/createForm.svelte.ts": "47b6eb53abecb9b2abb1eff9f7cecf0b5d8dce773176e1535c3fb862792661fd"
+        "packages/svelte-form/src/createForm.svelte.ts": "78b25a86a1523b17d2e529f3b009b4d65a546b4c961117b538e68ca14856716f"
       },
-      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "head": "eb343b824dd0bfa22020c262427d613dd759a1a7",
       "outcome": "no-change",
       "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/createForm.svelte.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+        "Changed: packages/svelte-form/src/createForm.svelte.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/vue-form/src/AppForm/Components.lib.ts": {
@@ -5879,15 +5879,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter.test.ts": {
-      "fingerprint": "71c4762c42d83eff4291e6b6e5ff5773fbe984ca7dd6d33f27e7abaab116a7aa",
+      "fingerprint": "e6cb3930eaf0f82443facb3b1dcfb5011b5c92be31ad68aea63fead2cebbd9f9",
       "snapshot": {
-        "packages/svelte-form/tests/adapter.test.ts": "8d8d86ba460cce52ff70bb5d10651e7fb8d2da0b87def73b9da540b294152997"
+        "packages/svelte-form/tests/adapter.test.ts": "fc58575e0d75a43e52246a8901d312635eb6c4f3af080a8ce8852697829a7bcd"
       },
-      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "head": "79f6e6de192334c1b0aadebd477180b95df6ca3b",
       "outcome": "no-change",
       "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter.test.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+        "Changed: packages/svelte-form/tests/adapter.test.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
@@ -6071,27 +6071,27 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter/ReactiveState.svelte": {
-      "fingerprint": "9e0461ef91fcd7e8b54de5c1c5ec4b887735b718bacecf513f72b170be28a98e",
+      "fingerprint": "54c53aca549388a56a62d0a9eedca09552461821d445fdd0c2f1703cd9f15cf1",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/ReactiveState.svelte": "aa9015d7265c7b9c85b71b40e95caff10069da14736d5c12f90c766672578478"
+        "packages/svelte-form/tests/adapter/ReactiveState.svelte": "65a8e77d1089e4140a0225637ef39aed513546ee0adbfe3389df2afb83506cc1"
       },
-      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
+      "head": "eb343b824dd0bfa22020c262427d613dd759a1a7",
       "outcome": "no-change",
       "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter/ReactiveState.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
+        "Changed: packages/svelte-form/tests/adapter/ReactiveState.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.lib.ts": {
-      "fingerprint": "76bf2689749ff27b18fe7c9762a76ae5cfd189d6aa5448226e0ba7e11a4562c3",
+      "fingerprint": "7713e059ee0563cbd1f6153b6d45d475edac841a4cd42a791b77b0b01c2dba2d",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "9a32bdeedb3462b92b16ace639ed484d2d0eb2df1a2d5ba7327339cee360f761"
+        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "b83a138cd28abef30e63e711e296a43297522ecb974f0a6e611f3a8d07739674"
       },
-      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "head": "eb343b824dd0bfa22020c262427d613dd759a1a7",
       "outcome": "no-change",
       "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/withFields.lib.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+        "Changed: packages/svelte-form/src/FieldGroup/withFields.lib.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/svelte-form/src/Subscribe.svelte": {
@@ -6107,15 +6107,15 @@
       ]
     },
     "source:packages/svelte-form/src/reactiveState.lib.ts": {
-      "fingerprint": "3cc4321cefa41e5a75fbe2941db884794bc2696e5ec4e85b9f251449f47ce4c9",
+      "fingerprint": "ee6b47810ffaef9e49571e8f370f51cf23352d749134d1690dfb9a5318ec3ae1",
       "snapshot": {
-        "packages/svelte-form/src/reactiveState.lib.ts": "dcfd85a8b05c8863c30613890cd0ca8f168a168a79bfb2034b8a34bbba3138f3"
+        "packages/svelte-form/src/reactiveState.lib.ts": "cd90d8b8d7d42686b0e03bc5b4e5747a291102ee8329a534f5b975a4aae35220"
       },
-      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "head": "eb343b824dd0bfa22020c262427d613dd759a1a7",
       "outcome": "no-change",
       "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/reactiveState.lib.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+        "Changed: packages/svelte-form/src/reactiveState.lib.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/BaseForm.svelte": {
