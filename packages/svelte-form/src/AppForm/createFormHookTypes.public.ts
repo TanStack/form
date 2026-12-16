@@ -8,14 +8,20 @@ import type { CompatibleFormComponents } from './formComponent.public'
 import type { TanStackFormApi } from '../formApiTypes.public'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
 import type {
+  Editable,
   FormApi,
   FormOptions,
-  FormOptionsApi,
+  FormOptionsLooseSchemaFn,
+  FormOptionsStrictSchemaFn,
   GetFormErrorTypes,
+  InferUnion,
   InferredFormOptions,
   OmittedSubmitReturn,
+  StandardSchemaInput,
+  StandardSchemaV1,
   TanStackFormDefaultOptions,
 } from '@tanstack/form-core'
+import type { Component } from 'svelte'
 
 /**
  * Configures the components and reusable defaults returned by
@@ -101,14 +107,49 @@ export interface FormFieldComponentsOption<
   fieldComponents?: TFieldComponents
 }
 
+/**
+ * Joins two component trees like the runtime does: a component of `TAdded`
+ * replaces the entry of `TBase` with its name, and shared namespaces merge.
+ */
+type MergeComponentTrees<TBase, TAdded> = [keyof TAdded] extends [never]
+  ? TBase
+  : {
+      [K in keyof TBase | keyof TAdded]: K extends keyof TAdded
+        ? K extends keyof TBase
+          ? TBase[K] extends Component<any>
+            ? TAdded[K]
+            : TAdded[K] extends Component<any>
+              ? TAdded[K]
+              : MergeComponentTrees<TBase[K], TAdded[K]>
+          : TAdded[K]
+        : TBase[K & keyof TBase]
+    }
+
 /** The components of a hook with the field components of one form. */
 export type WithFormFieldComponents<
   TComponents extends AnySvelteFormComponentMap,
   TFieldComponents extends SvelteComponentTree,
 > = SvelteFormComponentMap<
   TComponents['formComponents'],
-  TComponents['fieldComponents'] & TFieldComponents
+  MergeComponentTrees<TComponents['fieldComponents'], TFieldComponents>
 >
+
+/** Inferred options that carry the field components of one form. */
+type AppFormInferredOptions<
+  TComponents extends AnySvelteFormComponentMap,
+  TFormData,
+  TValidators,
+  TSubmitReturn,
+  TSubmitMeta,
+  TFieldComponents extends SvelteComponentTree,
+> = InferredFormOptions<
+  TFormData,
+  TValidators,
+  TSubmitReturn,
+  WithFormFieldComponents<TComponents, TFieldComponents>,
+  TSubmitMeta
+> &
+  FormFieldComponentsOption<TFieldComponents>
 
 export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
   TFormData,
@@ -137,37 +178,105 @@ export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
   WithFormFieldComponents<TComponents, TFieldComponents>
 >
 
+type AppFormStrictSchemaFn<TComponents extends AnySvelteFormComponentMap> = <
+  TSchema extends StandardSchemaV1<any, any>,
+  const TValidatorConfig extends unknown[],
+  TValidators,
+  TSubmitReturn = OmittedSubmitReturn,
+  TSubmitMeta = undefined,
+  const TFieldComponents extends SvelteComponentTree = Record<never, never>,
+>(
+  schema: TSchema,
+  options: FormOptions<
+    NoInfer<StandardSchemaInput<TSchema>>,
+    TValidatorConfig,
+    TValidators,
+    TSubmitReturn,
+    unknown,
+    TSubmitMeta
+  > &
+    FormFieldComponentsOption<TFieldComponents>,
+) => AppFormInferredOptions<
+  TComponents,
+  NoInfer<StandardSchemaInput<TSchema>>,
+  TValidators,
+  TSubmitReturn,
+  TSubmitMeta,
+  TFieldComponents
+>
+
+type AppFormLooseSchemaFn<TComponents extends AnySvelteFormComponentMap> = <
+  TSchema extends StandardSchemaV1<any, any>,
+  const TFormData extends Editable<StandardSchemaInput<TSchema>>,
+  const TValidatorConfig extends unknown[],
+  TValidators,
+  TSubmitReturn = OmittedSubmitReturn,
+  TSubmitMeta = undefined,
+  const TFieldComponents extends SvelteComponentTree = Record<never, never>,
+>(
+  schema: TSchema,
+  options: Omit<
+    FormOptions<
+      InferUnion<TFormData, StandardSchemaInput<TSchema>>,
+      TValidatorConfig,
+      TValidators,
+      TSubmitReturn,
+      unknown,
+      TSubmitMeta
+    >,
+    'defaultValues'
+  > & {
+    defaultValues: TFormData
+  } & FormFieldComponentsOption<TFieldComponents>,
+) => AppFormInferredOptions<
+  TComponents,
+  InferUnion<TFormData, StandardSchemaInput<TSchema>>,
+  TValidators,
+  TSubmitReturn,
+  TSubmitMeta,
+  TFieldComponents
+>
+
 /**
  * Reusable options of an app form. Their `fieldComponents` travel with them, so
  * every form made from them has those components.
  */
-export type AppFormOptionsApi<TComponents extends AnySvelteFormComponentMap> =
-  Pick<FormOptionsApi<TComponents>, 'strictSchema' | 'looseSchema'> &
-    (<
+export interface AppFormOptionsApi<
+  TComponents extends AnySvelteFormComponentMap,
+> {
+  <
+    TFormData,
+    const TValidatorConfig extends unknown[],
+    TValidators,
+    TSubmitReturn = OmittedSubmitReturn,
+    TSubmitMeta = undefined,
+    const TFieldComponents extends SvelteComponentTree = Record<never, never>,
+  >(
+    options: FormOptions<
       TFormData,
-      const TValidatorConfig extends unknown[],
-      TValidators,
-      TSubmitReturn = OmittedSubmitReturn,
-      TSubmitMeta = undefined,
-      const TFieldComponents extends SvelteComponentTree = Record<never, never>,
-    >(
-      options: FormOptions<
-        TFormData,
-        TValidatorConfig,
-        TValidators,
-        TSubmitReturn,
-        unknown,
-        TSubmitMeta
-      > &
-        FormFieldComponentsOption<TFieldComponents>,
-    ) => InferredFormOptions<
-      TFormData,
+      TValidatorConfig,
       TValidators,
       TSubmitReturn,
-      WithFormFieldComponents<TComponents, TFieldComponents>,
+      unknown,
       TSubmitMeta
     > &
-      FormFieldComponentsOption<TFieldComponents>)
+      FormFieldComponentsOption<TFieldComponents>,
+  ): AppFormInferredOptions<
+    TComponents,
+    TFormData,
+    TValidators,
+    TSubmitReturn,
+    TSubmitMeta,
+    TFieldComponents
+  >
+
+  /** Like `formOptions.strictSchema`, with the `fieldComponents` of a form. */
+  strictSchema: AppFormStrictSchemaFn<TComponents> &
+    FormOptionsStrictSchemaFn<TComponents>
+  /** Like `formOptions.looseSchema`, with the `fieldComponents` of a form. */
+  looseSchema: AppFormLooseSchemaFn<TComponents> &
+    FormOptionsLooseSchemaFn<TComponents>
+}
 
 /**
  * App Form hooks and helpers bound to the components registered with
