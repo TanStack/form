@@ -1,6 +1,6 @@
 import { batch, createAtom } from '@tanstack/store'
 import { SubmissionAttempt } from './submissionAttempt.lib'
-import { getBy } from './utils.lib'
+import { getBy, nameToFieldNodeSegments, setBy } from './utils.lib'
 import { createErrorMap } from './validation/results/createErrorMap.lib'
 import {
   createSchemaErrorMap,
@@ -47,6 +47,7 @@ import type {
   FormValidationResult,
   FormattedValidationError,
 } from './validation/results/results.public'
+import type { NameSegment, NameSegments } from './utils.lib'
 import type { Atom, ReadonlyAtom } from '@tanstack/store'
 
 type SubmissionContext<TValue> = Omit<
@@ -132,6 +133,78 @@ interface SubmissionOutcome<TError> {
   errors: Array<TError>
   /** Whether submission succeeded; an empty `errors` array can still mean failure. */
   successful: boolean
+}
+
+const callbackTrackers = new WeakMap<
+  AbortSignal,
+  (sync: (b: unknown) => unknown) => void
+>()
+
+const MUTATORS: ReadonlySet<PropertyKey> = new Set(
+  'setFieldValue,resetField,pushFieldValue,insertFieldValue,replaceFieldValue,removeFieldValue,swapFieldValues,moveFieldValue,clearFieldValues,filterFieldValues'.split(
+    ',',
+  ),
+)
+
+const isObj = (v: unknown): v is Record<NameSegment, unknown> =>
+  v !== null && typeof v === 'object'
+
+function canReuse(base: unknown, actual: unknown, skip: NameSegment): boolean {
+  if (!isObj(base) || !isObj(actual)) return false
+  if (Array.isArray(base) || Array.isArray(actual)) {
+    if (!Array.isArray(base) || !Array.isArray(actual)) return false
+    if (base.length !== actual.length) return false
+  }
+  const skipKey = String(skip)
+  return [...Object.keys(base), ...Object.keys(actual)].every(
+    (k) =>
+      k === skipKey ||
+      (Object.hasOwn(base, k) &&
+        Object.hasOwn(actual, k) &&
+        Object.is(base[k], actual[k])),
+  )
+}
+
+function syncPath(
+  base: unknown,
+  actual: unknown,
+  segs: NameSegments,
+  i = 0,
+): unknown {
+  if (i >= segs.length) return actual
+  const seg = segs[i]!
+  const child = isObj(actual) ? actual[seg] : undefined
+  const next = syncPath(isObj(base) ? base[seg] : undefined, child, segs, i + 1)
+  return Object.is(next, child) && canReuse(base, actual, seg)
+    ? actual
+    : setBy(base, [seg], () => next)
+}
+
+function wrapFormApi<T extends InternalFormApi<any>>(
+  form: T,
+  signal: AbortSignal,
+  groupName?: string,
+): T {
+  return new Proxy(form, {
+    get(target, prop, receiver) {
+      const value: unknown = Reflect.get(target, prop, receiver)
+      if (!MUTATORS.has(prop) || typeof value !== 'function') return value
+      return (...args: Array<unknown>) => {
+        const res: unknown = Reflect.apply(value, target, args)
+        const tracker = callbackTrackers.get(signal)
+        if (typeof args[0] !== 'string' || !tracker) return res
+        const segs = nameToFieldNodeSegments(args[0])
+        const prefix = groupName ? nameToFieldNodeSegments(groupName) : []
+        if (prefix.some((s, i) => i < segs.length && s !== segs[i])) return res
+        tracker((base) => {
+          const vals = form._atoms.values.get()
+          const act = groupName ? getBy(vals, groupName) : vals
+          return syncPath(base, act, segs.slice(prefix.length))
+        })
+        return res
+      }
+    },
+  })
 }
 
 class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
@@ -345,6 +418,11 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     }
 
     let submitError: FormValidationResult<TValue> = null
+    let tracked = submission.value
+    callbackTrackers.set(submission.signal, (sync) => {
+      if (submission.canApplyValidationResults())
+        tracked = sync(tracked) as TValue
+    })
     try {
       const maybeError = await this.adapter.onSubmit({
         value: submission.value,
@@ -358,14 +436,21 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
           withSubmitError(createSchemaErrorMap),
         ),
       })
+      callbackTrackers.delete(submission.signal)
 
       submitError = isSubmitError<TValue>(maybeError)
         ? maybeError[submitErrorSymbol]
         : null
       if (submission.canApplyValidationResults()) {
-        this.adapter.applySubmitError(submitError, submission)
+        const target = Object.is(tracked, submission.value)
+          ? submission
+          : (Object.create(submission, {
+              value: { value: tracked },
+            }) as SubmissionAttempt<FormattedValidationError<TValue>>)
+        this.adapter.applySubmitError(submitError, target)
       }
     } catch (error) {
+      callbackTrackers.delete(submission.signal)
       return await finishInvalidSubmission({
         reason: 'exception',
         source: 'onSubmit',
@@ -431,7 +516,10 @@ export function createFormSubmissionHandler<TFormData>(
           submission,
         }),
       onSubmit: (context) =>
-        form._options.onSubmit?.({ ...context, formApi: form as never }),
+        form._options.onSubmit?.({
+          ...context,
+          formApi: wrapFormApi(form, context.signal) as never,
+        }),
       onSubmitInvalid: (context) =>
         form._options.onSubmitInvalid?.({ ...context, formApi: form }),
       applySubmitError: (error, submission) =>
@@ -493,7 +581,7 @@ export function createGroupSubmissionHandler<
         ...context,
         validatorOutputs:
           context.validatorOutputs as ToFormGroupOutputs<TGroupValidators>,
-        formApi: group.form,
+        formApi: wrapFormApi(group.form, context.signal, group.name),
         groupApi: group as never,
       }),
     onSubmitInvalid: (context) =>

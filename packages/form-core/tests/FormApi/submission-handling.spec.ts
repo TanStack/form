@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { InternalFormApi } from '../../src/FormApi/FormApi.lib'
+import { InternalFormGroupApi } from '../../src/FormGroupApi/FormGroupApi.lib'
 import { promiseWithResolvers } from '../test-utils'
 
 describe('form - submission handling', () => {
@@ -830,6 +831,48 @@ describe('form - submission handling', () => {
       // Second submission - error at fieldB, fieldA error should be cleared
       await form.handleSubmit()
       expect(fieldA.state.meta.errors).toEqual([])
+    })
+
+    it('preserves submit errors for formApi writes and skips external edits', async () => {
+      const form = new InternalFormApi({
+        defaultValues: { a: '0', b: '0', p: '1', r: ['x'], o: { k: '1' } },
+        onSubmit: async ({ formApi, createErrorMap }) => {
+          formApi.setFieldValue('a', '')
+          formApi.setFieldValue('b', '')
+          await Promise.resolve().then(() => Promise.resolve())
+          formApi.resetField('p')
+          formApi.removeFieldValue('r', 0)
+          formApi.setFieldValue('o.k', '9')
+          form.setFieldValue('b', '5')
+          return createErrorMap({
+            fields: { a: 'A', b: 'B', p: 'P', r: 'R', o: 'O' },
+          })
+        },
+      })
+      form.setFieldValue('p', '9')
+      await form.handleSubmit()
+      const got = ['a', 'p', 'r', 'o', 'b'].map(
+        (k) => form.getFieldMeta(k)?.errors[0]?.message,
+      )
+      expect(got).toEqual(['A', 'P', 'R', 'O', undefined])
+    })
+
+    it('preserves group submit errors when onSubmit mutates fields', async () => {
+      const form = new InternalFormApi({
+        defaultValues: { d: { c: '0', e: 'a' } },
+      })
+      const group = new InternalFormGroupApi({
+        form,
+        name: 'd',
+        onSubmit: ({ formApi, createValidationError }) => {
+          formApi.setFieldValue('d.c', '')
+          form.setFieldValue('d.e', 'b')
+          return createValidationError({ fields: { c: 'W', e: 'E' } })
+        },
+      })
+      await group.handleSubmit()
+      expect(form.getFieldMeta('d.c')?.errors).toEqual([{ message: 'W' }])
+      expect(form.getFieldMeta('d.e')?.errors).toEqual([])
     })
   })
 })
