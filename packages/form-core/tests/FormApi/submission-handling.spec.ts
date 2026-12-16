@@ -1055,5 +1055,113 @@ describe('form - submission handling', () => {
         { message: 'Bad name' },
       ])
     })
+
+    it('preserves parent errors for sparse callback-mutated arrays', async () => {
+      const r = new Array<string | undefined>(2)
+      r[1] = 'x'
+      const rExt = new Array<string | undefined>(2)
+      rExt[1] = 'x'
+      const form = new InternalFormApi({
+        defaultValues: { r, rExt },
+        onSubmit: async ({ formApi, createErrorMap }) => {
+          formApi.setFieldValue('r[1]', 'y')
+          await Promise.resolve()
+          formApi.setFieldValue('rExt[1]', 'y')
+          return createErrorMap({
+            fields: { r: 'R', rExt: 'RExt', 'rExt[1]': 'RExt1' },
+          })
+        },
+      })
+      const submitPromise = form.handleSubmit()
+      form.setFieldValue('rExt[0]', 'ext')
+      await submitPromise
+      expect(form.getFieldMeta('r')?.errors).toEqual([{ message: 'R' }])
+      expect(form.getFieldMeta('rExt')?.errors ?? []).toEqual([])
+      expect(form.getFieldMeta('rExt[1]')?.errors).toEqual([
+        { message: 'RExt1' },
+      ])
+    })
+
+    it('ignores external group edits when ancestor array mutator removes only a sibling', async () => {
+      const form = new InternalFormApi({
+        defaultValues: {
+          rows: [
+            { name: 'a', note: '1' },
+            { name: 'b', note: '2' },
+          ],
+        },
+      })
+      const group = new InternalFormGroupApi({
+        form,
+        name: 'rows[0]',
+        onSubmit: async ({ formApi, createValidationError }) => {
+          await Promise.resolve()
+          formApi.removeFieldValue('rows', 1)
+          return createValidationError({
+            fields: {
+              name: 'Bad name',
+              note: 'Bad note',
+            },
+          })
+        },
+      })
+      const submitPromise = group.handleSubmit()
+      form.setFieldValue('rows[0].name', 'ext')
+      await submitPromise
+      expect(form.getFieldMeta('rows[0].name')?.errors ?? []).toEqual([])
+      expect(form.getFieldMeta('rows[0].note')?.errors).toEqual([
+        { message: 'Bad note' },
+      ])
+    })
+
+    it('tracks moving group after ancestor removeFieldValue without adopting external edits', async () => {
+      const form = new InternalFormApi({
+        defaultValues: {
+          rows: [{ name: 'a' }, { name: 'b' }],
+        },
+      })
+      const group = new InternalFormGroupApi({
+        form,
+        name: 'rows[1]',
+        onSubmit: async ({ formApi, createValidationError }) => {
+          await Promise.resolve()
+          formApi.removeFieldValue('rows', 0)
+          return createValidationError({
+            fields: {
+              name: 'Bad name',
+            },
+          })
+        },
+      })
+      const submitPromise = group.handleSubmit()
+      form.setFieldValue('rows[1].name', 'ext')
+      await submitPromise
+      expect(group.name).toBe('rows[0]')
+      expect(form.getFieldMeta('rows[0].name')?.errors ?? []).toEqual([])
+
+      const form2 = new InternalFormApi({
+        defaultValues: {
+          rows: [{ name: 'a' }, { name: 'b' }],
+        },
+      })
+      const group2 = new InternalFormGroupApi({
+        form: form2,
+        name: 'rows[1]',
+        onSubmit: ({ formApi, createValidationError }) => {
+          formApi.removeFieldValue('rows', 0)
+          formApi.setFieldValue('rows[0].name', 'updated')
+          return createValidationError({
+            fields: {
+              name: 'Bad name',
+            },
+          })
+        },
+      })
+      await group2.handleSubmit()
+      expect(group2.name).toBe('rows[0]')
+      expect(form2.getFieldMeta('rows[0].name')?.errors).toEqual([
+        { message: 'Bad name' },
+      ])
+    })
   })
 })

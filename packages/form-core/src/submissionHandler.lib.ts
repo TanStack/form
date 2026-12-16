@@ -173,7 +173,7 @@ function syncPath(
   const candidate =
     typeof seg === 'number' && Array.isArray(base) && base.length > 0
       ? (() => {
-          const arr = base.slice()
+          const arr = [...base]
           arr[seg] = next
           return arr
         })()
@@ -193,6 +193,7 @@ function wrapFormApi<T extends InternalFormApi<any>>(
       const value: unknown = Reflect.get(target, prop, receiver)
       if (!MUTATORS.has(prop) || typeof value !== 'function') return value
       return (...args: Array<unknown>) => {
+        const prevGroupName = getGroupName?.()
         const before = form._atoms.values.get()
         const res: unknown = Reflect.apply(value, target, args)
         const after = form._atoms.values.get()
@@ -212,6 +213,14 @@ function wrapFormApi<T extends InternalFormApi<any>>(
           prop !== 'setFieldValue' &&
           prop !== 'resetField' &&
           Object.is(getBy(before, args[0]), getBy(after, args[0]))
+        ) {
+          return res
+        }
+        if (
+          groupName &&
+          prevGroupName &&
+          segs.length < prefix.length &&
+          Object.is(getBy(before, prevGroupName), getBy(after, groupName))
         ) {
           return res
         }
