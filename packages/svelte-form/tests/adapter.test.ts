@@ -60,6 +60,7 @@ describe('Svelte Form v2 adapter', () => {
 
     await getByRole('button', { name: 'Submit' }).click()
     await expect.element(getByTestId('submitted')).toHaveTextContent('true')
+    expect(getByTestId('kept-submitted')).toHaveTextContent('true')
     expect(successReads).toBe(2)
   })
 

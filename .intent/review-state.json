@@ -7980,15 +7980,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter.test.ts": {
-      "fingerprint": "543d72b8eb1f114dd1e0a7bc3c2f65f218fa59247b0467f1182359e1a1e973a6",
+      "fingerprint": "533c33e90fb282d7d1e3bc3e8f6a3d430084013273de9bf516e422c3d3a98ef4",
       "snapshot": {
-        "packages/svelte-form/tests/adapter.test.ts": "70ea1359f3029117ce9c416a7918720f9d82ffd86f3c6701ab66da1525087b4f"
+        "packages/svelte-form/tests/adapter.test.ts": "f09f5aa520c3ed7c6a401ea3bf2e0d1bc7e88d8ebaad18c3a07f466fd14cf16a"
       },
-      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
+      "head": "435d8d71cbbc666c799cd30308aa3f3df6a902c8",
       "outcome": "no-change",
       "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter.test.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
+        "Changed: packages/svelte-form/tests/adapter.test.ts at 435d8d71cbbc666c799cd30308aa3f3df6a902c8"
       ]
     },
     "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
@@ -8534,15 +8534,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter/ReactiveState.svelte": {
-      "fingerprint": "9e0461ef91fcd7e8b54de5c1c5ec4b887735b718bacecf513f72b170be28a98e",
+      "fingerprint": "54c53aca549388a56a62d0a9eedca09552461821d445fdd0c2f1703cd9f15cf1",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/ReactiveState.svelte": "aa9015d7265c7b9c85b71b40e95caff10069da14736d5c12f90c766672578478"
+        "packages/svelte-form/tests/adapter/ReactiveState.svelte": "65a8e77d1089e4140a0225637ef39aed513546ee0adbfe3389df2afb83506cc1"
       },
-      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "head": "435d8d71cbbc666c799cd30308aa3f3df6a902c8",
       "outcome": "no-change",
       "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter/ReactiveState.svelte at 200228540c7b7bd8751eea360d81583c11807774"
+        "Changed: packages/svelte-form/tests/adapter/ReactiveState.svelte at 435d8d71cbbc666c799cd30308aa3f3df6a902c8"
       ]
     },
     "source:packages/svelte-form/src/Subscribe.svelte": {
@@ -8558,15 +8558,15 @@
       ]
     },
     "source:packages/svelte-form/src/reactiveState.lib.ts": {
-      "fingerprint": "3cc4321cefa41e5a75fbe2941db884794bc2696e5ec4e85b9f251449f47ce4c9",
+      "fingerprint": "ee6b47810ffaef9e49571e8f370f51cf23352d749134d1690dfb9a5318ec3ae1",
       "snapshot": {
-        "packages/svelte-form/src/reactiveState.lib.ts": "dcfd85a8b05c8863c30613890cd0ca8f168a168a79bfb2034b8a34bbba3138f3"
+        "packages/svelte-form/src/reactiveState.lib.ts": "cd90d8b8d7d42686b0e03bc5b4e5747a291102ee8329a534f5b975a4aae35220"
       },
-      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
+      "head": "435d8d71cbbc666c799cd30308aa3f3df6a902c8",
       "outcome": "no-change",
       "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Changed: packages/svelte-form/src/reactiveState.lib.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
+        "Changed: packages/svelte-form/src/reactiveState.lib.ts at 435d8d71cbbc666c799cd30308aa3f3df6a902c8"
       ]
     },
     "source:packages/svelte-form/tests/adapter/NameFieldsImpl.svelte": {
