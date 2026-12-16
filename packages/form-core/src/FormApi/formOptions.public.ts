@@ -7,16 +7,17 @@ import type { ErrorVisibilityFn } from './errorVisibility.public'
 import type { FormOptionsValidators } from '../pipeline/validation/formValidators.public'
 import type { FormListeners } from '../pipeline/listeners/formListeners.public'
 import type { GetFormErrorTypes } from '../validation/state.public'
-import type { ServerState } from './formServerState.public'
+import type { ServerStateInput } from './formServerState.public'
 import type {
   StandardSchemaInput,
   StandardSchemaV1,
 } from '../validation/results/standardSchema.public'
+import type { Awaitable } from '../types.public'
 import type { Editable, InferUnion } from '../utils.public'
 
 declare const formOptionsTypePayloadSymbol: unique symbol
 /**
- * Marks an omitted `onSubmit` so shared options can add a handler later.
+ * Marks omitted submission sources so shared options can add a handler later.
  *
  * **Important**: Internal use only.
  */
@@ -30,7 +31,7 @@ type FormOptionsSubmitReturn<TSubmitReturn> =
 type OmittedSubmitKey<TSubmitReturn> = unknown extends TSubmitReturn
   ? never
   : TSubmitReturn extends typeof omittedSubmitReturnSymbol
-    ? 'onSubmit'
+    ? 'onSubmit' | 'serverState'
     : never
 
 type TryGetValidatorOutputs<TValidators> =
@@ -215,10 +216,10 @@ export interface FormOptions<
     // explicit undefined is tsconfig-dependent, so leave this
     | undefined
   /**
-   * Restores a native submission once at construction. Optional values replace
-   * the initial snapshot. A server-requested reset can also replace defaultValues.
+   * Applies each new server result. Only the initial result restores a value
+   * snapshot. An explicit server reset can replace values and defaults later.
    */
-  serverState?: ServerState<NoInfer<TFormData>, unknown, unknown> | null
+  serverState?: ServerStateInput<NoInfer<TFormData>, TSubmitReturn> | null
   /**
    * Handles submission after field and form submission validation succeeds.
    * A returned promise is awaited before submission finishes.
@@ -246,7 +247,7 @@ export interface FormOptions<
   onSubmit?: FormOptionsOnSubmitFn<
     TFormData,
     TryGetValidatorOutputs<TValidators>,
-    TSubmitReturn,
+    Awaitable<TSubmitReturn>,
     NoInfer<TSubmitMeta>
   >
   /**

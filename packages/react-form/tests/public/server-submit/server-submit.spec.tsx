@@ -117,7 +117,7 @@ it('clears a restored success on reset even while the result remains supplied', 
     .toHaveTextContent('false')
 })
 
-it('preserves skipped callback errors and clears both sources on retry without edits', async () => {
+it('clears previous callback errors when server validation skips the callback', async () => {
   const invalid = vi.fn(),
     completed = vi.fn()
   const submit = vi
@@ -138,7 +138,7 @@ it('preserves skipped callback errors and clears both sources on retry without e
     .toHaveTextContent('2 false false true Invalid Reserved')
   await expect
     .element(screen.getByLabelText('Field'))
-    .toHaveTextContent('true false true Taken')
+    .toHaveTextContent('true false true')
   await button.click()
   await expect
     .element(screen.getByLabelText('Form'))

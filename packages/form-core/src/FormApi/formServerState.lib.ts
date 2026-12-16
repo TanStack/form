@@ -1,6 +1,10 @@
 import { batch } from '@tanstack/store'
-import { resolveFormResetOptions } from '../utils.lib'
-import { applyParsedValidationResult } from '../validation/routedErrors.lib'
+import { resolveFormResetOptions, uuid } from '../utils.lib'
+import { removeSourceErrors } from '../validation/errorStorage.lib'
+import {
+  applyParsedValidationResult,
+  pruneErrorTargets,
+} from '../validation/routedErrors.lib'
 import { runServerValidators } from '../pipeline/validation/serverValidation.lib'
 import { ValidationResultCollector } from '../pipeline/validation/resultCollection.lib'
 import {
@@ -29,46 +33,80 @@ import type { AnyInternalFormApi } from './FormApi.lib'
 import type { SubmissionAttempt } from '../submissionAttempt.lib'
 
 type Result = ServerSubmitResult<unknown, unknown, unknown>
-
-export function isServerSubmitResult(value: unknown): value is Result {
-  return typeof value === 'object' && value !== null && '~tanstackForm' in value
-}
-
-export function applyServerResults(
-  form: AnyInternalFormApi,
-  response: Result,
-  submission?: SubmissionAttempt,
-) {
-  batch(() => {
-    const { reset, validationResults } = response['~tanstackForm']
-    // Native restoration already applied the reset during form creation.
-    if (!submission && reset && !reset.keepSubmitStatus) return
-
-    if (submission && reset) {
-      form._reset(reset.values, reset.defaultValues, reset)
-      if (!submission.canApplyValidationResults()) return
-    }
-
-    for (const { source, result } of validationResults) {
-      const target =
-        source === 'onSubmit'
-          ? form._onSubmitSource
-          : form._validatorInstances?.[source]
-      if (!target) continue
-      applyParsedValidationResult({
-        routingRoot: form._fieldRootNode,
-        value: form._atoms.values.get(),
-        source: target,
-        result,
-        sourceEvent: submission ? 'submit' : 'server',
-        submission,
-      })
-    }
-  })
-}
-
 type Payload = Result['~tanstackForm']
 type PayloadValidationResults = Payload['validationResults']
+type ServerSource = PayloadValidationResults[number]['source']
+
+function applyServerPayload(
+  form: AnyInternalFormApi,
+  { reset, validationResults }: Payload,
+  submission?: SubmissionAttempt,
+) {
+  if (reset) {
+    form._reset(reset.values, reset.defaultValues, reset)
+    if (!reset.keepSubmitStatus) return
+    if (submission && !submission.canApplyValidationResults()) return
+  }
+
+  const returnedSources = cancelPendingValidators(form, validationResults)
+  clearPreviousServerErrors(form, returnedSources)
+  applyServerValidationResults(form, validationResults, submission)
+}
+
+function cancelPendingValidators(
+  form: AnyInternalFormApi,
+  validationResults: PayloadValidationResults,
+) {
+  const returnedSources = new Set<ServerSource>()
+  for (const { source } of validationResults) {
+    returnedSources.add(source)
+    if (source !== 'onSubmit') {
+      form._validatorInstances?.[source]?.cancelCurrentExecution?.()
+    }
+  }
+  return returnedSources
+}
+
+function clearPreviousServerErrors(
+  form: AnyInternalFormApi,
+  returnedSources: ReadonlySet<ServerSource>,
+) {
+  // Validation can skip later validators and prevent onSubmit from running.
+  if (!returnedSources.has('onSubmit')) {
+    pruneErrorTargets(removeSourceErrors(form._onSubmitSource))
+  }
+  for (const validator of form._validatorInstances ?? []) {
+    if (
+      validator.lastAppliedEvent === 'server' &&
+      !returnedSources.has(validator.index)
+    ) {
+      pruneErrorTargets(removeSourceErrors(validator))
+    }
+  }
+}
+
+function applyServerValidationResults(
+  form: AnyInternalFormApi,
+  validationResults: PayloadValidationResults,
+  submission?: SubmissionAttempt,
+) {
+  for (const { source, result } of validationResults) {
+    const target =
+      source === 'onSubmit'
+        ? form._onSubmitSource
+        : form._validatorInstances?.[source]
+    if (!target) continue
+
+    applyParsedValidationResult({
+      routingRoot: form._fieldRootNode,
+      value: form._atoms.values.get(),
+      source: target,
+      result,
+      sourceEvent: 'server',
+      submission,
+    })
+  }
+}
 
 function combineResets(
   previous: Payload['reset'],
@@ -125,7 +163,7 @@ export function createServerSubmitImpl(
       data?: unknown
       values?: unknown
     } = {
-      '~tanstackForm': { validationResults },
+      '~tanstackForm': { id: uuid(), validationResults },
       success: false,
     }
 
@@ -171,4 +209,63 @@ export function createServerSubmitImpl(
 
     return base as Result
   }
+}
+
+function applyNewServerResult({
+  form,
+  response,
+  apply,
+}: {
+  form: AnyInternalFormApi
+  response: Result
+  apply: (payload: Payload) => void
+}) {
+  const payload = response['~tanstackForm']
+  if (form._lastServerResultId === payload.id) return
+  form._lastServerResultId = payload.id
+  batch(() => apply(payload))
+}
+
+export function restoreServerState(form: AnyInternalFormApi, response: Result) {
+  applyNewServerResult({
+    form,
+    response,
+    apply({ reset, validationResults }) {
+      // Construction already applied the reset. Leave mount validation running.
+      if (reset && !reset.keepSubmitStatus) return
+      applyServerValidationResults(form, validationResults)
+    },
+  })
+}
+
+export function applyServerStateUpdate(
+  form: AnyInternalFormApi,
+  response: Result,
+) {
+  applyNewServerResult({
+    form,
+    response,
+    apply(payload) {
+      form._submissionHandler.recordServerSubmission(response.success)
+      applyServerPayload(form, payload)
+    },
+  })
+}
+
+export function applyServerSubmission(
+  form: AnyInternalFormApi,
+  response: Result,
+  submission: SubmissionAttempt,
+) {
+  applyNewServerResult({
+    form,
+    response,
+    apply(payload) {
+      applyServerPayload(form, payload, submission)
+    },
+  })
+}
+
+export function isServerSubmitResult(value: unknown): value is Result {
+  return typeof value === 'object' && value !== null && '~tanstackForm' in value
 }

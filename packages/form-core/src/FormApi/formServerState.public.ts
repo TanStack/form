@@ -61,6 +61,7 @@ type ServerSubmitReturn<TValues, TOutput> =
 interface ServerSubmitResultBase<TValues> {
   /** @internal */
   readonly '~tanstackForm': {
+    id: string
     reset?: {
       defaultValues?: TValues
       values?: TValues
@@ -92,9 +93,22 @@ export interface ServerSubmitFailure<TError, TValues>
 export type ServerSubmitResult<TOutput, TError, TValues> =
   ServerSubmitSuccess<TOutput, TValues> | ServerSubmitFailure<TError, TValues>
 
-interface ServerStateValues<TValues> {
+declare const serverResultSymbol: unique symbol
+
+interface ServerStateValues<TValues, TResult> {
   values?: TValues
+  // onSubmit and serverState might clash, we need a ref.
+  // nothing that serializes, though.
+  readonly [serverResultSymbol]?: TResult
 }
+
+/** @internal */
+export type ServerStateInput<TValues, TSubmitReturn> = ServerSubmitResult<
+  unknown,
+  unknown,
+  TValues
+> &
+  ServerStateValues<TValues, TSubmitReturn>
 
 /** A native submission result with an optional complete snapshot of editable values. */
 export type ServerState<TValues, TOutput, TError> = ServerSubmitResult<
@@ -102,7 +116,7 @@ export type ServerState<TValues, TOutput, TError> = ServerSubmitResult<
   TError,
   TValues
 > &
-  ServerStateValues<TValues>
+  ServerStateValues<TValues, ServerState<TValues, TOutput, TError>>
 
 type SubmitErrorPayload<TResult> =
   TResult extends OnSubmitError<infer TError> ? TError : never

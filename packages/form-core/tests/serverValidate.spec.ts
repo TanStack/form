@@ -521,7 +521,7 @@ describe('server validation', () => {
       }),
     )
 
-    expect(JSON.parse(JSON.stringify({ ...result }))).toEqual({
+    expect(JSON.parse(JSON.stringify({ ...result }))).toMatchObject({
       success: false,
       '~tanstackForm': {
         validationResults: [

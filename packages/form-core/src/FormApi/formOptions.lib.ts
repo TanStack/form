@@ -3,6 +3,7 @@ import { resolveDefaultOptions } from '../defaultOptions.lib'
 import { devtools } from '../devtoolsBridge.lib'
 import { visitAllFormFields } from '../FieldApi/fieldTraversal.lib'
 import { getBy, setBy } from '../utils.lib'
+import { applyServerStateUpdate } from './formServerState.lib'
 import type { AnyInternalFormApi, InternalFormApi } from './FormApi.lib'
 import type { FormValidator } from '../pipeline/validation/formValidators.public'
 import type { ValidatorTriggers } from '../pipeline/events.public'
@@ -24,7 +25,7 @@ type InternalFormValidator<TFormData> = Omit<
 // Funky form options are cool and all, but just using `any` killed our type inference internally.
 // This is hacky, but it should do.
 export type FormOptionsOfType<TFormData> = Omit<
-  FormOptions<TFormData, any, any, any, any, any>,
+  FormOptions<TFormData, any, any, unknown, any, any>,
   'validators' | 'listeners' | 'onSubmit' | 'onSubmitInvalid'
 > & {
   validators?: ReadonlyArray<InternalFormValidator<NoInfer<TFormData>>>
@@ -130,6 +131,9 @@ export function updateFormOptions<TFormData>(
       })
     }
 
+    if (resolvedOptions.serverState) {
+      applyServerStateUpdate(form, resolvedOptions.serverState)
+    }
     if (didDefaultValuesChange) notifyDevtoolsDefaultValuesUpdate(form)
     devtools().updateForm?.(form)
   })

@@ -143,6 +143,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   readonly _defaultOptions: TanStackFormDefaultOptions | undefined
   _options: InternalFormOptions<TFormData>
   _initialSubmitSuccessful: boolean | undefined
+  _lastServerResultId?: string
   /** Stable runtime instances correlated with `_options.validators` by slot. */
   _validatorInstances: ValidatorInstances<'form'> = null
   /** Stable source for errors returned directly by the form's `onSubmit`. */

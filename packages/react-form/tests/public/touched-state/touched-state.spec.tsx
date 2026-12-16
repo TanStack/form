@@ -168,12 +168,15 @@ it('preserves a submitted group contribution when resetting a parent field', asy
     .toHaveTextContent('true')
 })
 
-it('ignores late server state after group submission and edits', async () => {
+it('touches fields outside the group when a server result arrives after group submission and edits', async () => {
   const screen = await render(<SubmissionTouch onEmailSubmit={() => null} />)
 
   await screen.getByRole('button', { name: 'Submit group' }).click()
   await screen.getByLabelText('Name', { exact: true }).fill('Edited')
   await screen.getByRole('button', { name: 'Apply server state' }).click()
+  await expect
+    .element(screen.getByRole('status', { name: 'Outside touched' }))
+    .toHaveTextContent('true')
   await expect
     .element(screen.getByRole('status', { name: 'Name touch' }))
     .toHaveTextContent('{"touched":true,"self":true}')

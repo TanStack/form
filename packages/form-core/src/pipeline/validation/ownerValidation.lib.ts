@@ -1,5 +1,5 @@
 import { batch } from '@tanstack/store'
-import { applyServerResults } from '../../FormApi/formServerState.lib'
+import { restoreServerState } from '../../FormApi/formServerState.lib'
 import {
   createInitialFormState,
   getInitialFormValues,
@@ -193,7 +193,7 @@ export function startFormMountValidation<TFormData>(
         try {
           batch(() => {
             if (options.serverState) {
-              applyServerResults(initializedForm, options.serverState)
+              restoreServerState(initializedForm, options.serverState)
             }
             for (const mountState of initialState.mountResults) {
               const { instance, value: execution } = mountState

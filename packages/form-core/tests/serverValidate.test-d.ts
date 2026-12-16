@@ -188,8 +188,12 @@ describe('server validation types', () => {
       ],
     })
 
-    expectTypeOf(lengthOptions.serverState).toEqualTypeOf<
-      typeof uppercaseOptions.serverState
+    const saveLength = createServerSubmit(lengthOptions, { onSubmit: () => {} })
+    const saveUppercase = createServerSubmit(uppercaseOptions, {
+      onSubmit: () => {},
+    })
+    expectTypeOf(saveLength).returns.toEqualTypeOf<
+      ReturnType<typeof saveUppercase>
     >()
   })
 

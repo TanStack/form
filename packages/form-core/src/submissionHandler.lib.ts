@@ -1,6 +1,6 @@
 import { batch, createAtom } from '@tanstack/store'
 import {
-  applyServerResults,
+  applyServerSubmission,
   isServerSubmitResult,
 } from './FormApi/formServerState.lib'
 import { SubmissionAttempt } from './submissionAttempt.lib'
@@ -110,7 +110,7 @@ interface SubmissionHandlerAdapter<
   onSubmitInvalid: (
     context: SubmitInvalidContext<unknown> & { value: TValue },
   ) => Awaitable<void>
-  applyServerResults?: (
+  applyServerSubmission?: (
     response: ServerSubmitResult<unknown, unknown, unknown>,
     submission: SubmissionAttempt,
   ) => void
@@ -357,9 +357,9 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
         ...createSubmitHelpers(submission.value),
       })
 
-      if (this.adapter.applyServerResults && isServerSubmitResult(result)) {
+      if (this.adapter.applyServerSubmission && isServerSubmitResult(result)) {
         if (submission.canApplyValidationResults()) {
-          this.adapter.applyServerResults(result, submission)
+          this.adapter.applyServerSubmission(result, submission)
         }
         return this.collectServerFailure(result, validation.errors)
       }
@@ -416,6 +416,14 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     })
 
     if (shouldThrow) throw failure.error
+  }
+
+  recordServerSubmission(successful: boolean): void {
+    batch(() => {
+      this.submissionAttempts.set((attempts) => attempts + 1)
+      this.isSubmitted.set(true)
+      this.isSubmitSuccessful.set(successful)
+    })
   }
 
   reset({
@@ -479,8 +487,8 @@ export function createFormSubmissionHandler<TFormData>(
         form._options.onSubmit?.({ ...context, formApi: form as never }),
       onSubmitInvalid: (context) =>
         form._options.onSubmitInvalid?.({ ...context, formApi: form }),
-      applyServerResults: (response, submission) =>
-        applyServerResults(form, response, submission),
+      applyServerSubmission: (response, submission) =>
+        applyServerSubmission(form, response, submission),
       applySubmitError: (error, submission) =>
         form._applyValidationResult({
           sourceOrIndex: form._onSubmitSource,
