@@ -1,5 +1,5 @@
 import { createContext } from 'svelte'
-import { withComponentProps } from '../utils.lib.js'
+import { forwardExports, withComponentProps } from '../utils.lib.js'
 import { useFieldContext, useFormComponentContext } from './contexts.lib'
 import FormComponent from './FormComponent.svelte'
 import type { Component } from 'svelte'
@@ -53,14 +53,7 @@ export function bindFormComponent(
 ): AnyComponent {
   return ((internals: any, props: any) => {
     const wrapper = FormComponent(internals, { form, component, props })
-    // The component renders after this returns, so read its exports lazily.
-    return new Proxy(
-      {},
-      {
-        get: (_, property) => wrapper.getExports()?.[property],
-        has: (_, property) => property in (wrapper.getExports() ?? {}),
-      },
-    )
+    return forwardExports(() => wrapper.getExports())
   }) as AnyComponent
 }
 

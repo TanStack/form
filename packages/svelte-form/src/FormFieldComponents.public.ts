@@ -1,4 +1,9 @@
-import type { DeepKeys, DeepValue, FieldApiOptions } from '@tanstack/form-core'
+import type {
+  DeepKeys,
+  DeepValue,
+  FieldApiOptions,
+  FieldValidators,
+} from '@tanstack/form-core'
 import type {
   Component,
   ComponentConstructorOptions,
@@ -6,6 +11,7 @@ import type {
 } from 'svelte'
 
 import type { SvelteComponentTree } from './AppForm/componentMap.public'
+import type { ComponentExports } from './utils.lib'
 import type {
   AcceptsFieldBrand,
   ExactFieldBrand,
@@ -32,7 +38,8 @@ type AcceptedFieldNames<TData, TValue> = {
 
 /**
  * The props a field component takes where the form renders it: the `name` of
- * its field, and the options of that field.
+ * its field, and the options of that field. The component gets these props
+ * too.
  */
 export type FormFieldProps<
   TFieldData,
@@ -44,7 +51,7 @@ export type FormFieldProps<
       TFieldData,
       TName,
       DeepValue<TFieldData, TName>,
-      any,
+      FieldValidators<TFieldData, DeepValue<TFieldData, TName>, TFormData, any>,
       any,
       TFormData,
       any,
@@ -54,13 +61,15 @@ export type FormFieldProps<
   >
 >
 
-type NamedFieldComponent<TFieldData, TNames, TFormData, TProps> = new <
+// Callable too, so a form fits the `SvelteForm` type of its hook.
+type NamedFieldComponent<TFieldData, TNames, TFormData, TComponent> = (new <
   TName extends TNames & DeepKeys<TFieldData>,
 >(
   options: ComponentConstructorOptions<
-    FormFieldProps<TFieldData, TName, TFormData> & TProps
+    FormFieldProps<TFieldData, TName, TFormData> & PropsOf<TComponent>
   >,
-) => SvelteComponent
+) => SvelteComponent & ComponentExports<TComponent>) &
+  Component<any, any>
 
 type FormFieldComponent<TFieldData, TFormData, TComponent> =
   TComponent extends ExactFieldBrand<infer TExact>
@@ -68,16 +77,22 @@ type FormFieldComponent<TFieldData, TFormData, TComponent> =
         TFieldData,
         ExactFieldNames<TFieldData, TExact>,
         TFormData,
-        PropsOf<TComponent>
+        TComponent
       >
     : TComponent extends AcceptsFieldBrand<infer TLoose>
       ? NamedFieldComponent<
           TFieldData,
           AcceptedFieldNames<TFieldData, TLoose>,
           TFormData,
-          PropsOf<TComponent>
+          TComponent
         >
-      : never
+      : // A component without a brand fits any field.
+        NamedFieldComponent<
+          TFieldData,
+          DeepKeys<TFieldData>,
+          TFormData,
+          TComponent
+        >
 
 type FormFieldComponentEntry<TFieldData, TFormData, TEntry> =
   TEntry extends Component<any>
@@ -105,12 +120,18 @@ type FormFieldComponentTree<
 
 // A form of unknown values, such as `SvelteForm<typeof appFormOptions>`,
 // can't check names, and filtering by them would never end.
-type AnyFormFieldComponentTree<TFieldComponents extends SvelteComponentTree> = {
-  [K in keyof TFieldComponents]: TFieldComponents[K] extends Component<any>
+type AnyFormFieldComponentTree<
+  TFieldComponents extends SvelteComponentTree,
+  TReserved = unknown,
+> = {
+  [
+    K in keyof TFieldComponents as K extends keyof TReserved ? never : K
+  ]: TFieldComponents[K] extends Component<any>
     ? Component<
         FormFieldProps<any, any, any> & { name: string } & PropsOf<
             TFieldComponents[K]
-          >
+          >,
+        ComponentExports<TFieldComponents[K]>
       >
     : TFieldComponents[K] extends SvelteComponentTree
       ? AnyFormFieldComponentTree<TFieldComponents[K]>
@@ -132,5 +153,5 @@ export type FormFieldComponents<
 > = string extends keyof TFieldComponents
   ? unknown
   : unknown extends TFieldData
-    ? AnyFormFieldComponentTree<TFieldComponents>
+    ? AnyFormFieldComponentTree<TFieldComponents, TReserved>
     : FormFieldComponentTree<TFieldData, TFormData, TFieldComponents, TReserved>

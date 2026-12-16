@@ -1,5 +1,5 @@
 import FormFieldComponent from './FormFieldComponent.svelte'
-import { withComponentProps } from './utils.lib.js'
+import { forwardExports } from './utils.lib.js'
 import type { Component } from 'svelte'
 import type { SvelteComponentTree } from './AppForm/componentMap.public'
 
@@ -18,18 +18,19 @@ export function attachFormFieldComponents(
     // A form group is a proxy, which `in` does not see through.
     if (key in target || target[key] !== undefined) continue
     if (typeof entry === 'object') {
-      const namespace: Record<string, any> = {}
+      // Without a prototype, a component can take a name such as `toString`.
+      const namespace: Record<string, any> = Object.create(null)
       attachFormFieldComponents(namespace, entry, form)
       target[key] = namespace
       continue
     }
-    target[key] = ((internals: any, props: any) =>
-      FormFieldComponent(
-        internals,
-        withComponentProps(props, {
-          tanstackForm: form,
-          tanstackFieldComponent: entry,
-        }),
-      )) as Component<any>
+    target[key] = ((internals: any, props: any) => {
+      const wrapper = FormFieldComponent(internals, {
+        form,
+        component: entry,
+        props,
+      })
+      return forwardExports(() => wrapper.getExports())
+    }) as Component<any>
   }
 }

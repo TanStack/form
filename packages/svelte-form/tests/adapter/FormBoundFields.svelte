@@ -4,6 +4,7 @@
   import { appForm } from './app-form.svelte.js'
   import { ErrorsField, GuestFields } from './form-bound-fields.js'
   import { NumberField } from './form-field-components.js'
+  import NamedInput from './NamedInput.svelte'
 
   const form = appForm.useAppForm(() => ({
     defaultValues: {
@@ -12,12 +13,15 @@
       guest: { name: 'Pepper' },
       guests: [{ name: 'Happy' }],
     },
-    fieldComponents: { NumberField, ErrorsField },
+    fieldComponents: { NumberField, ErrorsField, NamedInput },
   }))
+  let typed = $state('')
 </script>
 
 <form.inputs.TextField name="name" label="Name" />
 <form.NumberField name="age" label="Age" />
+<form.NamedInput name="name" bind:value={typed} />
+<span data-testid="typed">{typed}</span>
 <form.ErrorsField
   name="age"
   validators={[

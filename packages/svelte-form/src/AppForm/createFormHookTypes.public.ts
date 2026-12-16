@@ -62,7 +62,7 @@ import type { Component } from 'svelte'
  *
  * // Form components are flat; field components retain their namespaces:
  * // <form.SubmitButton />
- * // <field.inputs.TextField />
+ * // <form.inputs.TextField name="title" />
  * ```
  *
  * @typeParam TFormComponents - Library-managed. Do not specify explicitly.

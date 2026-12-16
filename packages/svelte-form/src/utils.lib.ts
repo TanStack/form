@@ -32,6 +32,22 @@ export function withComponentProps<
 }
 
 /**
+ * The exports of a wrapped component, read lazily: the component renders after
+ * its wrapper returns, and its server build returns nothing.
+ */
+export function forwardExports(
+  getExports: () => Record<PropertyKey, unknown> | undefined,
+): Record<PropertyKey, unknown> {
+  return new Proxy(
+    {},
+    {
+      get: (_, property) => getExports()?.[property],
+      has: (_, property) => property in (getExports() ?? {}),
+    },
+  )
+}
+
+/**
  * Similar to `Omit`, but preserves union props.
  */
 export type OmitProps<TProps, TKey extends PropertyKey> = TProps extends unknown

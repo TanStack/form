@@ -29,6 +29,8 @@
   // A form of any values still renders its components, by any name.
   type AnyAppForm = SvelteForm<typeof appForm.appFormOptions>
   expectTypeOf<AnyAppForm['inputs']>().toHaveProperty('TextField')
+  // A form of the hook fits the type of any form of the hook.
+  expectTypeOf(form).toMatchTypeOf<AnyAppForm>()
   const index = 0 as number
   const listed = `guests[${index}].name` as const
   new form.inputs.TextField({ target, props: { name: listed, label: 'Listed' } })
