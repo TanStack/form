@@ -170,7 +170,14 @@ function syncPath(
   const seg = segs[i]!
   const child = isObj(actual) ? actual[seg] : undefined
   const next = syncPath(isObj(base) ? base[seg] : undefined, child, segs, i + 1)
-  const candidate = setBy(base, [seg], () => next)
+  const candidate =
+    typeof seg === 'number' && Array.isArray(base) && base.length > 0
+      ? (() => {
+          const arr = base.slice()
+          arr[seg] = next
+          return arr
+        })()
+      : setBy(base, [seg], () => next)
   return Object.is(next, child) && sameContainer(actual, candidate)
     ? actual
     : candidate
@@ -179,7 +186,7 @@ function syncPath(
 function wrapFormApi<T extends InternalFormApi<any>>(
   form: T,
   signal: AbortSignal,
-  groupName?: string,
+  getGroupName?: () => string,
 ): T {
   return new Proxy(form, {
     get(target, prop, receiver) {
@@ -198,6 +205,7 @@ function wrapFormApi<T extends InternalFormApi<any>>(
           return res
         }
         const segs = nameToFieldNodeSegments(args[0])
+        const groupName = getGroupName?.()
         const prefix = groupName ? nameToFieldNodeSegments(groupName) : []
         if (prefix.some((s, i) => i < segs.length && s !== segs[i])) return res
         if (
@@ -591,7 +599,7 @@ export function createGroupSubmissionHandler<
         ...context,
         validatorOutputs:
           context.validatorOutputs as ToFormGroupOutputs<TGroupValidators>,
-        formApi: wrapFormApi(group.form, context.signal, group.name),
+        formApi: wrapFormApi(group.form, context.signal, () => group.name),
         groupApi: group as never,
       }),
     onSubmitInvalid: (context) =>

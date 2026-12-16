@@ -991,5 +991,69 @@ describe('form - submission handling', () => {
       expect(form.getFieldMeta('g.b')?.errors).toEqual([])
       expect(form.getFieldMeta('g.c')?.errors).toEqual([{ message: 'C' }])
     })
+
+    it('preserves numeric array index when prefix is non-empty without adopting external siblings', async () => {
+      const form = new InternalFormApi({
+        defaultValues: {
+          r: ['x'] as Array<string>,
+          u: undefined as Array<string> | undefined,
+        },
+        onSubmit: async ({ formApi, createErrorMap }) => {
+          formApi.setFieldValue('r[0]', 'x')
+          formApi.setFieldValue('u[2]', 'z')
+          await Promise.resolve()
+          formApi.setFieldValue('r[3]', 'y')
+          return createErrorMap({
+            fields: {
+              r: 'R',
+              'r[1]': 'R1',
+              'r[3]': 'R3',
+              u: 'U',
+              'u[2]': 'U2',
+            },
+          })
+        },
+      })
+
+      const submitPromise = form.handleSubmit()
+      form.setFieldValue('r', ['x', 'y', 'ext'])
+      await submitPromise
+
+      expect(form.getFieldMeta('r')?.errors ?? []).toEqual([])
+      expect(form.getFieldMeta('r[1]')?.errors ?? []).toEqual([])
+      expect(form.getFieldMeta('r[3]')?.errors).toEqual([{ message: 'R3' }])
+      expect(form.getFieldMeta('u')?.errors).toEqual([{ message: 'U' }])
+      expect(form.getFieldMeta('u[2]')?.errors).toEqual([{ message: 'U2' }])
+    })
+
+    it('tracks dynamic group path after external swapFieldValues during group submit', async () => {
+      const form = new InternalFormApi({
+        defaultValues: {
+          rows: [{ name: 'a' }, { name: 'b' }],
+        },
+      })
+      const group = new InternalFormGroupApi({
+        form,
+        name: 'rows[0]',
+        onSubmit: async ({ formApi, createValidationError }) => {
+          await Promise.resolve()
+          formApi.setFieldValue('rows[1].name', 'updated')
+          return createValidationError({
+            fields: {
+              name: 'Bad name',
+            },
+          })
+        },
+      })
+
+      const submitPromise = group.handleSubmit()
+      form.swapFieldValues('rows', 0, 1)
+      await submitPromise
+
+      expect(form.getFieldMeta('rows[0].name')?.errors ?? []).toEqual([])
+      expect(form.getFieldMeta('rows[1].name')?.errors).toEqual([
+        { message: 'Bad name' },
+      ])
+    })
   })
 })
