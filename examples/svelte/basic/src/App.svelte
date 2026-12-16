@@ -22,13 +22,7 @@
 
 <div>
   <h1>Basic Form Example</h1>
-  <form
-    onsubmit={(event) => {
-      event.preventDefault()
-      event.stopPropagation()
-      form.handleSubmit().catch(console.error)
-    }}
-  >
+  <form {...form.as('form')}>
     <form.Field
       name="firstName"
       validators={[
@@ -91,14 +85,6 @@
         </button>
       {/snippet}
     </form.Subscribe>
-    <button
-      type="reset"
-      onclick={(event) => {
-        event.preventDefault()
-        form.reset()
-      }}
-    >
-      Reset
-    </button>
+    <button type="reset">Reset</button>
   </form>
 </div>

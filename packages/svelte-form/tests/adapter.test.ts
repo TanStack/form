@@ -6,6 +6,7 @@ import AppForm from './adapter/AppForm.svelte'
 import FieldGroup from './adapter/FieldGroup.svelte'
 import IdentityFieldGroup from './adapter/IdentityFieldGroup.svelte'
 import ParityForm from './adapter/ParityForm.svelte'
+import FormAs from './adapter/FormAs.svelte'
 
 describe('Svelte Form v2 adapter', () => {
   it('renders reactive fields, arrays, subscriptions, groups, and resets', async () => {
@@ -108,5 +109,35 @@ describe('Svelte Form v2 adapter', () => {
 
     await unmount()
     expect(mountCalls - unmountCalls).toBe(0)
+  })
+
+  it('submits and resets forms and form groups through form.as', async () => {
+    const submitted: Array<unknown> = []
+    const { getByLabelText, getByRole } = await render(FormAs, {
+      onSubmit: (value) => submitted.push(value),
+    })
+
+    await userEvent.clear(getByLabelText('Name'))
+    await userEvent.type(getByLabelText('Name'), 'Rodney')
+    await getByRole('button', { name: 'Save', exact: true }).click()
+    await expect
+      .poll(() => submitted)
+      .toEqual([{ name: 'Rodney', guest: { name: 'Pepper' } }])
+
+    await getByRole('button', { name: 'Reset' }).click()
+    expect(getByLabelText('Name')).toHaveValue('Tony')
+
+    // The form's validators replace the browser's: `required` doesn't block.
+    await userEvent.clear(getByLabelText('Name'))
+    await getByRole('button', { name: 'Save', exact: true }).click()
+    await expect
+      .poll(() => submitted.at(-1))
+      .toEqual({
+        name: '',
+        guest: { name: 'Pepper' },
+      })
+
+    await getByRole('button', { name: 'Save guest' }).click()
+    await expect.poll(() => submitted.at(-1)).toEqual({ name: 'Pepper' })
   })
 })

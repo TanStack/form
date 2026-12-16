@@ -5,6 +5,7 @@ import type {
 } from '@tanstack/form-core/internals'
 import type { Component } from 'svelte'
 import type { SvelteTanStackFormComponents } from './Components.public'
+import type { SvelteFormElements } from './formAs.public'
 import type {
   AnySvelteFormComponentMap,
   DefaultSvelteFormComponentMap,
@@ -24,7 +25,8 @@ type ExtendedFormApi<
   TFieldComponents extends Record<string, Component<any>>,
 > = TForm &
   SvelteTanStackFormComponents<TForm, TFieldComponents> &
-  SvelteFormSelectors<FormDataOf<TForm>, FormErrorTypesOf<TForm>>
+  SvelteFormSelectors<FormDataOf<TForm>, FormErrorTypesOf<TForm>> &
+  SvelteFormElements
 
 export type TanStackFormApi<
   TForm,

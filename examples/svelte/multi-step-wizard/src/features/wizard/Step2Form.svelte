@@ -19,13 +19,7 @@
   }}
 >
   {#snippet children(formGroup)}
-    <form
-      onsubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        formGroup.handleSubmit().catch(console.error)
-      }}
-    >
+    <form {...formGroup.as('form')}>
       <formGroup.Field name="name">
         {#snippet children(field)}
           <field.TextField label="Step 2 Name" />

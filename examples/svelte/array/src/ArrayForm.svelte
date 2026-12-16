@@ -16,13 +16,7 @@
     <h2>Item amount: {amount.toLocaleString()}</h2>
   {/snippet}
 </form.Subscribe>
-<form
-  onsubmit={(event) => {
-    event.preventDefault()
-    event.stopPropagation()
-    form.handleSubmit().catch(console.error)
-  }}
->
+<form {...form.as('form')}>
   <button type="submit">Submit</button>
   <button
     type="button"

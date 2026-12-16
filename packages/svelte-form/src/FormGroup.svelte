@@ -2,6 +2,7 @@
   import { InternalFormGroupApi } from '@tanstack/form-core/internals'
   import { useSelector } from '@tanstack/svelte-store'
   import { withComponentProps } from './utils.lib.js'
+  import { createFormAs } from './formAs.lib.js'
   import type {
     FormApi,
     FormGroupApi,
@@ -80,6 +81,7 @@
         internals,
         withComponentProps(props, { source: group.atom }),
       )
+    group.as = createFormAs(group)
     return group
   }
 </script>

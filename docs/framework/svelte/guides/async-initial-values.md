@@ -71,12 +71,7 @@ Render a loading or error state first, then mount a component whose
   }))
 </script>
 
-<form
-  onsubmit={(event) => {
-    event.preventDefault()
-    form.handleSubmit()
-  }}
->
+<form {...form.as('form')}>
   <!-- fields -->
 </form>
 ```
@@ -133,12 +128,7 @@ Provide a static, shape-complete fallback so `defaultValues` are never
 {:else if $userQuery.isError}
   <p role="alert">Could not load the user.</p>
 {:else}
-  <form
-    onsubmit={(event) => {
-      event.preventDefault()
-      form.handleSubmit()
-    }}
-  >
+  <form {...form.as('form')}>
     <!-- fields -->
   </form>
 {/if}

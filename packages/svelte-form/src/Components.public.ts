@@ -28,6 +28,7 @@ import type {
   SvelteComponent,
 } from 'svelte'
 import type { SvelteFieldComponentsType } from './fieldComponentsType.lib'
+import type { SvelteFormElements } from './formAs.public'
 
 export type WithoutFunction<T> = {
   [K in keyof T as T[K] extends Function ? never : K]: T[K]
@@ -276,7 +277,8 @@ export interface SvelteFormGroupApi<
   TGroupError extends ScopedErrorTypes,
   TForm,
   TFieldComponents extends Record<string, Component<any>>,
-> extends FormGroupApi<TGroupValue, TGroupError, TForm> {
+>
+  extends FormGroupApi<TGroupValue, TGroupError, TForm>, SvelteFormElements {
   Field: SvelteFormGroupFieldComponent<
     TGroupValue,
     | ExtractSubfieldError<TGroupError>

@@ -1914,16 +1914,15 @@
       ]
     },
     "source:docs/framework/svelte/guides/async-initial-values.md": {
-      "fingerprint": "0f7ef4b848d718995e5523eb01cac0a8a6c6dda2f200f7dbb1d500e00b7f6468",
+      "fingerprint": "6719e619e05c996167fc0584d6fc282e830737d53ec58b50a1ea430ac64fc58b",
       "snapshot": {
-        "docs/framework/svelte/guides/async-initial-values.md": "4336b07d3c17526dd9aeb9001701de2c6a93afae3a816d80306431b502b2458c"
+        "docs/framework/svelte/guides/async-initial-values.md": "270108b928e786fa7ce042048a2d13756a1d2b30f9d9a1694482fb9c2e59c7b3"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "head": "53bebb320ed797fb2735587f56d1c3fd5ebc2364",
       "outcome": "no-change",
-      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/svelte/guides/async-initial-values.md; its only additions are the three-line warning block.",
-        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+        "Changed: docs/framework/svelte/guides/async-initial-values.md in \"feat(svelte-form): wire a form element with form.as('form')\""
       ]
     },
     "source:docs/framework/svelte/guides/debugging.md": {
@@ -1969,16 +1968,15 @@
       ]
     },
     "source:docs/framework/svelte/quick-start.md": {
-      "fingerprint": "a6ac29bfeef6ede41919b11073939fbffa9d3ef4001a0c2be436fe5579c2fc48",
+      "fingerprint": "561815c525617a0dea747946f601cd245f704ccff3e8d2715609060357c34263",
       "snapshot": {
-        "docs/framework/svelte/quick-start.md": "a098d9c338b688c8bad26c80c1b63a730ec4658c748f5247dc269fa561f5dda0"
+        "docs/framework/svelte/quick-start.md": "25be827f94ca200211e544dc4de3b57b6bd4c77e71c2d9ea3848f18bd1815714"
       },
-      "head": "db75f90901bda8580eb090fc33558bc64d3f4545",
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
       "outcome": "no-change",
-      "reason": "The branch adds only the identical outdated-guide warning to this page. It changes no example, public API, runtime behavior, or supported task; the existing core and React skill inventory remains appropriate.",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected git diff c17b556b0efa54169ae010289e7fcef543ae51de HEAD -- docs/framework/svelte/quick-start.md; its only additions are the three-line warning block.",
-        "Reviewed the published skills and all three planning records. Other adapter workflows remain an explicit planning gap; no non-React runtime checks were run."
+        "Changed: docs/framework/svelte/quick-start.md in \"feat(svelte-form): wire form elements with form.as('form')\""
       ]
     },
     "source:docs/framework/vue/guides/async-initial-values.md": {
@@ -3551,29 +3549,27 @@
       ]
     },
     "source:examples/svelte/multi-step-wizard/src/features/wizard/Step1Form.svelte": {
-      "fingerprint": "ec8d8586389de6cd8fee0a4381f3bf19d41b90d8a419b3d716bd9165033ec00f",
+      "fingerprint": "828f6f5e112f19356ef96bf5d4cc364f6f4a4774fc885c13c46d3490d2c2825c",
       "snapshot": {
-        "examples/svelte/multi-step-wizard/src/features/wizard/Step1Form.svelte": "e8b301d7453f7674ffd055b9126c16807befd385ca5d0bc1246204e6a6afab1c"
+        "examples/svelte/multi-step-wizard/src/features/wizard/Step1Form.svelte": "1b71db755bb79105e79124779f8c487184f9dfa85f585fc454f90a8a00acc4b5"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
       "outcome": "no-change",
-      "reason": "This svelte example migrates its annotation helpers/shared aliases; the Lit query example additionally types controller updates through shared options. It does not change the shared options or validation task covered by the core skills. Adapter rendering workflows remain an explicit planning gap, so no new skill or redundant source mapping is justified.",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected the branch diff for examples/svelte/multi-step-wizard/src/features/wizard/Step1Form.svelte against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Compared the example/doc diff with its adapter-owned annotation definitions; reviewed Solid accessor and Lit controller/update semantics where applicable. No runtime check of this adapter example was run."
+        "Changed: examples/svelte/multi-step-wizard/src/features/wizard/Step1Form.svelte in \"feat(svelte-form): wire form elements with form.as('form')\""
       ]
     },
     "source:examples/svelte/multi-step-wizard/src/features/wizard/Step2Form.svelte": {
-      "fingerprint": "8ddfabc95898ab0a2f5c2a1b1e9a78abfcf68a84b7eb743d644e7d3d7fc3508c",
+      "fingerprint": "529b8643cb3d81a22feca6bf5d47a965bc77381a2498290531b818b72de0cc35",
       "snapshot": {
-        "examples/svelte/multi-step-wizard/src/features/wizard/Step2Form.svelte": "3b97aa374e5957c44cc5d8e08cfc48518601aa093e847359aecab462c96391f2"
+        "examples/svelte/multi-step-wizard/src/features/wizard/Step2Form.svelte": "cb018cf08b98598fa4661ab2c945f857ded4ed6d652426025176621aaf134ddd"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
       "outcome": "no-change",
-      "reason": "This svelte example migrates its annotation helpers/shared aliases; the Lit query example additionally types controller updates through shared options. It does not change the shared options or validation task covered by the core skills. Adapter rendering workflows remain an explicit planning gap, so no new skill or redundant source mapping is justified.",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected the branch diff for examples/svelte/multi-step-wizard/src/features/wizard/Step2Form.svelte against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Compared the example/doc diff with its adapter-owned annotation definitions; reviewed Solid accessor and Lit controller/update semantics where applicable. No runtime check of this adapter example was run."
+        "Changed: examples/svelte/multi-step-wizard/src/features/wizard/Step2Form.svelte in \"feat(svelte-form): wire form elements with form.as('form')\""
       ]
     },
     "source:examples/svelte/multi-step-wizard/src/features/wizard/shared-form.ts": {
@@ -4568,18 +4564,15 @@
       ]
     },
     "source:packages/svelte-form/src/Components.public.ts": {
-      "fingerprint": "f3c717ce46850928228b0c940ceb8c5282fe17af6d9eabbc35899fde52c81c4c",
+      "fingerprint": "4eba42233378acd84e81f8bb51b97eaaf10dfc16a58f2e51b225178a4a22dfa4",
       "snapshot": {
-        "packages/svelte-form/src/Components.public.ts": "d0bd1338ebc94f92baaf625de4937f60bb4d24f105c9200608205e1a01bb51e5"
+        "packages/svelte-form/src/Components.public.ts": "4a2627b93cf179cea3abaad1125a6151cde51212613598c8d5656b8258d88b82"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "packages/svelte-form/src/Components.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/Components.public.ts in \"feat(svelte-form): wire form elements with form.as('form')\""
       ]
     },
     "source:packages/svelte-form/src/createForm.public.ts": {
@@ -4597,18 +4590,15 @@
       ]
     },
     "source:packages/svelte-form/src/formApiTypes.public.ts": {
-      "fingerprint": "eb3b7d75f5a3c576a2a4614622a1466b19d4681e6973e9beef22269cffc01b45",
+      "fingerprint": "78c90d3d321e01b51f8bc387aa5bf5d98bbd28deff6d846f111a8934bdbe0d5e",
       "snapshot": {
-        "packages/svelte-form/src/formApiTypes.public.ts": "af5686ba0e90d81890b0f0741d0023b9e23bec0a0ae718e5d3cd66ba29a8ca71"
+        "packages/svelte-form/src/formApiTypes.public.ts": "df6aeebfb9cf5b2d6ca2238b1cb220e830abd5059729d1ba461a854e8b87c6df"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "packages/svelte-form/src/formApiTypes.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/formApiTypes.public.ts in \"feat(svelte-form): wire form elements with form.as('form')\""
       ]
     },
     "source:packages/svelte-form/src/formType.public.ts": {
@@ -4626,17 +4616,15 @@
       ]
     },
     "source:packages/svelte-form/src/index.ts": {
-      "fingerprint": "f3c938227d39901406eed7f5ab314c78cfc2f9c1c3533173d35108df49b73e31",
+      "fingerprint": "5ef103f4fe38a4bd2349afc9679ea9b5c739e706c9f07e699112987e874df825",
       "snapshot": {
-        "packages/svelte-form/src/index.ts": "b66da8b98b4c9fcf5902a70019792c13954914c8b834f2a1cbca3905b9d771a9"
+        "packages/svelte-form/src/index.ts": "f3ab72984eb2c18a4776cd83bd176726ac8775c65e044bf20af583304f07095b"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
       "outcome": "no-change",
-      "reason": "The svelte-form change implements, exports, uses, or tests adapter-owned form/field annotations and renamed inference types. Current published framework workflows are React-owned; shared core configuration/validation guidance uses inferred callbacks and no removed annotation helpers. The existing planning gap for other adapter workflows remains appropriate, so this file requires no additional guidance or source mapping.",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected the branch diff for packages/svelte-form/src/index.ts against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Inspected adapter annotation definitions and integration diffs, including the Solid field accessor and Lit controller/core-API distinction. No adapter-specific runtime or type-check result is claimed.",
-        "_artifacts/domain_map.yaml and _artifacts/skill_spec.md retain the explicit gap for other adapter workflows."
+        "Changed: packages/svelte-form/src/index.ts in \"feat(svelte-form): wire form elements with form.as('form')\""
       ]
     },
     "source:packages/svelte-form/src/types.public.ts": {
@@ -5330,33 +5318,27 @@
       ]
     },
     "source:packages/svelte-form/src/FormGroup.svelte": {
-      "fingerprint": "5240a7b42ad076d2bdb587dab65fd66a5eebd38eecea08ac39722af5ca4ecd66",
+      "fingerprint": "8e509afb098c3d752f4d019d6ee0b8a175c75f19221bdd1f4151ec1dfce1f3ca",
       "snapshot": {
-        "packages/svelte-form/src/FormGroup.svelte": "09419b0f9b51931f8c9d7a381de6863cb36c07f4cb3f5e51b21ca5779b325b0f"
+        "packages/svelte-form/src/FormGroup.svelte": "00add5c82e481ecdc4c0cbc667b1366731e6850e629831e94e1e34f707321d53"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "packages/svelte-form/src/FormGroup.svelte: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/FormGroup.svelte in \"feat(svelte-form): wire form elements with form.as('form')\""
       ]
     },
     "source:packages/svelte-form/src/createForm.svelte.ts": {
-      "fingerprint": "036cb205ca455b259dd2ba3e905b6b7ca863638877b2a3845622d8d455536ac5",
+      "fingerprint": "299bbcb0c6617e8c5a2116cf43ac0b660371ac8d899ffc52fef8df3a915348a3",
       "snapshot": {
-        "packages/svelte-form/src/createForm.svelte.ts": "b1c9aaa035b5acb296b58b87e5a41fcb9055015381e128a53026bd3d4e84ab5a"
+        "packages/svelte-form/src/createForm.svelte.ts": "7736fd6849b8d55718073198c274ead83a2c458b00edb5a0ff228277f9de508a"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "packages/svelte-form/src/createForm.svelte.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/createForm.svelte.ts in \"feat(svelte-form): wire form elements with form.as('form')\""
       ]
     },
     "source:packages/vue-form/src/AppForm/Components.lib.ts": {
@@ -5699,6 +5681,138 @@
       "reason": "Trivial changes",
       "evidence": [
         "Changed: packages/vue-form/CHANGELOG.md at 9ad1cba002a28765ff13368861f17d620d15ad9d"
+      ]
+    },
+    "source:examples/svelte/large-form/src/features/people/Page.svelte": {
+      "fingerprint": "9261e55ae9158629ac52b6368ddc22a8e221cae38298a01d6add850ecef7e65f",
+      "snapshot": {
+        "examples/svelte/large-form/src/features/people/Page.svelte": "f8df4e70443796e72dea77fe45070d76eef2feeee521ae30c4a054a0150f2ffd"
+      },
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
+      "outcome": "no-change",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/large-form/src/features/people/Page.svelte in \"feat(svelte-form): wire form elements with form.as('form')\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter.test.ts": {
+      "fingerprint": "1aa9eacaf5dee1b3c16b2c4e9133e0dd609d16cbdd9644dfbda60e62dcc25754",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter.test.ts": "405ba858eff78ec695d7422ad10bbdc7f88a6a67bd0d68ae955b17df30424a62"
+      },
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
+      "outcome": "no-change",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter.test.ts in \"feat(svelte-form): wire form elements with form.as('form')\""
+      ]
+    },
+    "source:examples/svelte/array/src/ArrayForm.svelte": {
+      "fingerprint": "5948618c560cfd5d5999c1591f67a1bfe8b36bbd2432973fc133aa053e4e5e55",
+      "snapshot": {
+        "examples/svelte/array/src/ArrayForm.svelte": "1427f06278296a45eec1cf9d8792073dc7a2dda768407aa2a1e78cb25aedd390"
+      },
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
+      "outcome": "no-change",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/array/src/ArrayForm.svelte in \"feat(svelte-form): wire form elements with form.as('form')\""
+      ]
+    },
+    "source:examples/svelte/basic/src/App.svelte": {
+      "fingerprint": "6c245edddf568c0f99f1d73e3b53816fb24641658a56bcb7e08becbc29555f9b",
+      "snapshot": {
+        "examples/svelte/basic/src/App.svelte": "b45484bc680e5652297ecd185e4e72ea162369a66617c457d0425ae57ab53d51"
+      },
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
+      "outcome": "no-change",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/basic/src/App.svelte in \"feat(svelte-form): wire form elements with form.as('form')\""
+      ]
+    },
+    "source:examples/svelte/query-integration/src/QueryForm.svelte": {
+      "fingerprint": "466c541997baa5165512bffe15ae6ffdad39e72d2c16bfcf9d0e5b002f8ff047",
+      "snapshot": {
+        "examples/svelte/query-integration/src/QueryForm.svelte": "2611ad85cf91b4261d781e890092acb26e90943080b6df4c016e183d4e5bb74a"
+      },
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
+      "outcome": "no-change",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/query-integration/src/QueryForm.svelte in \"feat(svelte-form): wire form elements with form.as('form')\""
+      ]
+    },
+    "source:examples/svelte/simple/src/App.svelte": {
+      "fingerprint": "5af2c1719ba55d5182e8ffe301128a7d8379c82aa3f10e6997bdcb535389d106",
+      "snapshot": {
+        "examples/svelte/simple/src/App.svelte": "84c5f515938da0f662dba13afb3aafe76fa914347c688ae0786fd66fa9319d58"
+      },
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
+      "outcome": "no-change",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/simple/src/App.svelte in \"feat(svelte-form): wire form elements with form.as('form')\""
+      ]
+    },
+    "source:examples/svelte/standard-schema/src/App.svelte": {
+      "fingerprint": "d48b9d2beb89719561548a5a6b7e64eaf9c3bf6bab8fdcbaf00d070c59c4fed4",
+      "snapshot": {
+        "examples/svelte/standard-schema/src/App.svelte": "2233b1e831219291a24228a9dad78f00a96ad03584ce468a18c9b76396cfccf3"
+      },
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
+      "outcome": "no-change",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/standard-schema/src/App.svelte in \"feat(svelte-form): wire form elements with form.as('form')\""
+      ]
+    },
+    "source:examples/svelte/basic-splitting-form/src/App.svelte": {
+      "fingerprint": "cbe9a35a1ab5bb534e36459d544c23498eb08c5d9b166e5d3672ac392b00debe",
+      "snapshot": {
+        "examples/svelte/basic-splitting-form/src/App.svelte": "476c72ee41a963fd5ac08e28a73d0ef2e61f3edfdd5d4c79eaeea0a841100491"
+      },
+      "head": "53bebb320ed797fb2735587f56d1c3fd5ebc2364",
+      "outcome": "no-change",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/basic-splitting-form/src/App.svelte in \"feat(svelte-form): wire a form element with form.as('form')\""
+      ]
+    },
+    "source:packages/svelte-form/src/formAs.lib.ts": {
+      "fingerprint": "39a4a02112efb9c1e3e92a37a449673bf2e80349b184f5070843bc26f46cc8e2",
+      "snapshot": {
+        "packages/svelte-form/src/formAs.lib.ts": "27e24e59facf616b9690d6bc1d4e3c99f71ce80108c84170f2942686e1a700e8"
+      },
+      "head": "53bebb320ed797fb2735587f56d1c3fd5ebc2364",
+      "outcome": "no-change",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/formAs.lib.ts in \"feat(svelte-form): wire a form element with form.as('form')\""
+      ]
+    },
+    "source:packages/svelte-form/src/formAs.public.ts": {
+      "fingerprint": "ef24a52d23c8b063dec9eefdc7fc3128327a25d7a35c19f3f7cb814da9d9a65c",
+      "snapshot": {
+        "packages/svelte-form/src/formAs.public.ts": "31e4d6174d200076db46885803830f49a23e3fd2607d7dcd6e87716ab79c1ab7"
+      },
+      "head": "53bebb320ed797fb2735587f56d1c3fd5ebc2364",
+      "outcome": "no-change",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/formAs.public.ts in \"feat(svelte-form): wire a form element with form.as('form')\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/FormAs.svelte": {
+      "fingerprint": "063f9dce1796fa88d791ea58728e2905591c042e9fcbafb2b0b07b7b0b0d3c1d",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/FormAs.svelte": "b66e77dbddd47cab3d670198127fba0f914219e3e07e0842ecf67ae37435858a"
+      },
+      "head": "bddd06789f748e3cd0be54e5c8636d699d0c0ddb",
+      "outcome": "no-change",
+      "reason": "Adds form.as('form') and group.as('form') to the Svelte adapter, which wire a form element and leave validation to the form; the Svelte examples and guides use it. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/FormAs.svelte in \"feat(svelte-form): wire form elements with form.as('form')\""
       ]
     }
   }

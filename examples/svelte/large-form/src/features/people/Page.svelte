@@ -12,12 +12,7 @@
   }))
 </script>
 
-<form
-  onsubmit={(event) => {
-    event.preventDefault()
-    form.handleSubmit().catch(console.error)
-  }}
->
+<form {...form.as('form')}>
   <h1>Personal Information</h1>
   <form.Field name="fullName">
     {#snippet children(field)}<field.TextField label="Full Name" />{/snippet}

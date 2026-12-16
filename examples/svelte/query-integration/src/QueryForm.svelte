@@ -38,13 +38,7 @@
 {:else}
   <div>
     <h1>Query Integration Form Example</h1>
-    <form
-      onsubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        form.handleSubmit().catch(console.error)
-      }}
-    >
+    <form {...form.as('form')}>
       <form.Field
         name="firstName"
         validators={[
@@ -108,7 +102,7 @@
           <button type="submit" disabled={!canSubmit}>
             {isSubmitting ? '...' : 'Submit'}
           </button>
-          <button type="reset" onclick={() => form.reset()}>Reset</button>
+          <button type="reset">Reset</button>
         {/snippet}
       </form.Subscribe>
     </form>

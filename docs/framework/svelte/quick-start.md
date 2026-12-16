@@ -35,12 +35,7 @@ shape becomes the form's inferred value type.
   }))
 </script>
 
-<form
-  onsubmit={(event) => {
-    event.preventDefault()
-    form.handleSubmit()
-  }}
->
+<form {...form.as('form')}>
   <form.Field
     name="fullName"
     validators={[
@@ -114,4 +109,4 @@ The important pieces are:
 - Validators are ordered objects with a `run` function and explicit `triggers`.
 - `form.Subscribe` updates only its child snippet when the selected form state
   changes.
-- `form.handleSubmit()` validates the form before calling `onSubmit`.
+- `form.as('form')` submits through `form.handleSubmit()`, which validates the form before calling `onSubmit`.

@@ -16,13 +16,7 @@
 
 <div>
   <h1>Split Form Example</h1>
-  <form
-    onsubmit={(event) => {
-      event.preventDefault()
-      event.stopPropagation()
-      form.handleSubmit().catch(console.error)
-    }}
-  >
+  <form {...form.as('form')}>
     <form.Field name="firstName">
       {#snippet children(field)}
         <StringField {field} label="First Name" />
@@ -35,14 +29,6 @@
     </form.Field>
     <FormSection {form} />
     <FormSubmitButton {form} />
-    <button
-      type="reset"
-      onclick={(event) => {
-        event.preventDefault()
-        form.reset()
-      }}
-    >
-      Reset
-    </button>
+    <button type="reset">Reset</button>
   </form>
 </div>

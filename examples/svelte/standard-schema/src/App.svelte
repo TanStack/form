@@ -75,13 +75,7 @@
 
 <div>
   <h1>Standard Schema Form Example</h1>
-  <form
-    onsubmit={(event) => {
-      event.preventDefault()
-      event.stopPropagation()
-      form.handleSubmit().catch(console.error)
-    }}
-  >
+  <form {...form.as('form')}>
     <form.Field name="firstName">
       {#snippet children(field)}
         <div>

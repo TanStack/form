@@ -15,13 +15,7 @@
 
 <div>
   <h1>Simple Form Example</h1>
-  <form
-    onsubmit={(event) => {
-      event.preventDefault()
-      event.stopPropagation()
-      form.handleSubmit().catch(console.error)
-    }}
-  >
+  <form {...form.as('form')}>
     <div>
       <form.Field
         name="firstName"
@@ -85,15 +79,7 @@
         <button type="submit" disabled={!canSubmit}>
           {isSubmitting ? '...' : 'Submit'}
         </button>
-        <button
-          type="reset"
-          onclick={(event) => {
-            event.preventDefault()
-            form.reset()
-          }}
-        >
-          Reset
-        </button>
+        <button type="reset">Reset</button>
       {/snippet}
     </form.Subscribe>
   </form>
