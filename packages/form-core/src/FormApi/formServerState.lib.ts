@@ -100,7 +100,7 @@ export function createServerSubmitImpl(
   }: ServerSubmitConfig<unknown, unknown[], unknown[], any>,
 ) {
   return async (
-    { value, restore }: ServerSubmitOptions<unknown>,
+    { value, native }: ServerSubmitOptions<unknown>,
     ...args: unknown[]
   ): Promise<Result> => {
     const collector = new ValidationResultCollector()
@@ -165,7 +165,7 @@ export function createServerSubmitImpl(
       }
     }
 
-    if (restore && !base['~tanstackForm'].reset) {
+    if (native && !base['~tanstackForm'].reset) {
       base.values = getValuesToRestore(value)
     }
 

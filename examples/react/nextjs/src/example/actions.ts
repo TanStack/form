@@ -5,11 +5,16 @@ import { decode } from 'decode-formdata'
 import { signupOptions } from './form-options'
 import type { SignupValues } from './form-options'
 
+function isReservedUsername(value: SignupValues) {
+  return value.username.toLowerCase() === 'admin'
+}
+
 const signup = createServerSubmit(signupOptions, {
-  // After a failed native submission, only send the username back for hydration.
+  // Don't send back the password for native submissions.
   getValuesToRestore: ({ username }) => ({ username, password: '' }),
-  onSubmit: ({ value, reset, createValidationError }) => {
-    if (value.username.trim().toLowerCase() === 'admin') {
+  onSubmit: ({ validatorOutputs, reset, createValidationError }) => {
+    const [value] = validatorOutputs
+    if (isReservedUsername(value)) {
       return createValidationError({
         fields: { username: 'This username is reserved.' },
       })
@@ -25,5 +30,6 @@ export async function submitSignup(value: SignupValues) {
 }
 
 export async function submitSignupAction(_previous: unknown, data: FormData) {
-  return signup({ value: decode(data), restore: true })
+  const { username, password } = decode<SignupValues>(data)
+  return signup({ value: { username, password }, native: true })
 }

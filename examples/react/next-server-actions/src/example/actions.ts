@@ -5,9 +5,13 @@ import { decode } from 'decode-formdata'
 import { formOpts } from './form-options'
 import type { FormValues } from './form-options'
 
+function isReservedUsername(value: FormValues) {
+  return value.username.toLowerCase() === 'admin'
+}
+
 export const signUp = createServerSubmit(formOpts, {
   onSubmit: ({ value, createErrorMap }) => {
-    if (value.username === 'admin') {
+    if (isReservedUsername(value)) {
       const errors = createErrorMap()
       errors.addFieldError('username', 'Server: This username is taken')
       return errors
@@ -17,13 +21,9 @@ export const signUp = createServerSubmit(formOpts, {
   },
 })
 
-// For no-JS submissions:
+// For native submissions
 export async function signUpAction(_previous: unknown, data: FormData) {
-  const value = decode<FormValues>(data, {
-    numbers: ['age'],
-  })
+  const { username, age } = decode<FormValues>(data, { numbers: ['age'] })
 
-  if (typeof value.username !== 'string' || !Number.isInteger(value.age)) return
-
-  return signUp({ value, restore: true })
+  return signUp({ value: { username, age }, native: true })
 }

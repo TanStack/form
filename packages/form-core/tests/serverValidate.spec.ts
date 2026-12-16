@@ -28,7 +28,7 @@ describe('server validation', () => {
         getValuesToRestore,
       },
     )
-    const saved = await submit({ value: { name: 'private' }, restore: true })
+    const saved = await submit({ value: { name: 'private' }, native: true })
     expect(saved).not.toHaveProperty('values')
     expect(JSON.stringify(saved)).not.toContain('private')
     expect(getValuesToRestore).not.toHaveBeenCalled()
@@ -57,15 +57,15 @@ describe('server validation', () => {
       onSubmit,
     })
     const value = { username: 'admin', password: 'secret' }
-    expect(await submit({ value, restore: false })).not.toHaveProperty('values')
+    expect(await submit({ value, native: false })).not.toHaveProperty('values')
     expect(filtered).not.toHaveBeenCalled()
-    const failure = await submit({ value, restore: true })
+    const failure = await submit({ value, native: true })
     expect(failure.success).toBe(false)
     expect(failure.values).toEqual({ username: 'admin', password: '' })
     expect(onSubmit).not.toHaveBeenCalled()
     const success = await submit({
       value: { ...value, username: 'tony' },
-      restore: true,
+      native: true,
     })
     expect(success.success).toBe(true)
     expect(success.values).toBeUndefined()
@@ -310,7 +310,7 @@ describe('server validation', () => {
     const result = await submit({ value: values })
     expect(result).toMatchObject({ success: true, data: undefined })
     expect(result).not.toHaveProperty('values')
-    expect((await submit({ value: values, restore: true })).values).toEqual(
+    expect((await submit({ value: values, native: true })).values).toEqual(
       values,
     )
     expect(listener).not.toHaveBeenCalled()

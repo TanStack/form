@@ -1,29 +1,19 @@
 import { formOptions } from '@tanstack/react-form'
+import { z } from 'zod'
 
-export type SignupValues = {
-  username: string
-  password: string
-}
-const defaultValues: SignupValues = { username: '', password: '' }
+const signupSchema = z.object({
+  username: z.string().trim().min(3, 'Use at least 3 characters.'),
+  password: z.string().min(8, 'Use at least 8 characters.'),
+})
 
-export const signupOptions = formOptions({
-  defaultValues,
+export type SignupValues = z.input<typeof signupSchema>
+
+export const signupOptions = formOptions.strictSchema(signupSchema, {
+  defaultValues: { username: '', password: '' },
   validators: [
     {
       triggers: ['change', 'server'],
-      run: ({ value, createErrorMap }) => {
-        const errors = createErrorMap()
-
-        if (value.username.trim().length < 3) {
-          errors.addFieldError('username', 'Use at least 3 characters.')
-        }
-
-        if (value.password.length < 8) {
-          errors.addFieldError('password', 'Use at least 8 characters.')
-        }
-
-        return errors
-      },
+      run: signupSchema,
     },
   ],
 })

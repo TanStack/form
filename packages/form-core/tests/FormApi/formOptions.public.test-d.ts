@@ -466,7 +466,7 @@ describe('formOptions.strictSchema', () => {
       age: '42',
       note: 'Submitted',
     } as const
-    const result = await submit({ value: values, restore: true })
+    const result = await submit({ value: values, native: true })
 
     formOptions.strictSchema(schema, {
       ...options,
@@ -756,7 +756,7 @@ describe('formOptions.looseSchema', () => {
       age: '42',
       name: 'Submitted',
     } as const
-    const result = await submit({ value: values, restore: true })
+    const result = await submit({ value: values, native: true })
 
     const options = formOptions.looseSchema(schema, {
       defaultValues: { status: 'draft', age: null },

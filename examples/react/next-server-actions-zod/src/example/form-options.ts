@@ -6,6 +6,8 @@ const schema = z.object({
   age: z.number().int().min(12, 'You must be at least 12 to sign up.'),
 })
 
+export type FormValues = z.input<typeof schema>
+
 export const formOpts = formOptions.strictSchema(schema, {
   defaultValues: {
     username: '',

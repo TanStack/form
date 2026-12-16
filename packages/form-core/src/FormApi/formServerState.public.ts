@@ -121,8 +121,8 @@ export interface ServerSubmitOptions<TValues> {
   value: TValues
   // prevents stuff like `onSubmit: serverFn` assignment
   formApi?: 'FormApi is not serializable'
-  /** Request values for native form restoration. Defaults to false. */
-  restore?: boolean
+  /** Set to true for native form submissions that reload the page. Defaults to false. */
+  native?: boolean
 }
 
 export interface ServerSubmitConfig<

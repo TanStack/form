@@ -1,11 +1,9 @@
 # TanStack Form + TanStack Start Example
 
-This example shows TanStack React Form running inside TanStack Start with:
-
-- client-side validation before the native form post
-- server-side validation through `createServerFn`
-- invalid server state persisted through `@tanstack/react-form-start`
-- loader hydration of server errors after redirect
+The signup form uses `createServerSubmit` for both native and hydrated submissions.
+Without JavaScript, the route handles the POST and renders the result in the same
+request.
+After hydration, the form validates locally and calls the same server function directly.
 
 ## Getting Started
 

@@ -16,7 +16,7 @@ it('restores the snapshot once and resets to updated defaults', async () => {
   const submit = vi.fn(save)
   const invalid = vi.fn()
   const values = { name: 'Posted' }
-  const initial = await save({ value: values, restore: true })
+  const initial = await save({ value: values, native: true })
   const screen = await render(
     <Profile
       initial={initial}
@@ -48,7 +48,7 @@ it('restores the snapshot once and resets to updated defaults', async () => {
 
 it('reruns mount validators after restoration and keeps errors from server-only validators', async () => {
   const values = { name: 'Invalid' }
-  const initial = await save({ value: values, restore: true })
+  const initial = await save({ value: values, native: true })
   const screen = await render(
     <Profile
       initial={initial}
@@ -71,7 +71,7 @@ it('restores success without values and treats ordinary success flags as applica
     <Profile
       initial={await saveWithoutSnapshot({
         value: { name: 'Saved' },
-        restore: true,
+        native: true,
       })}
       submit={async () => ({ success: false })}
       invalid={vi.fn()}
@@ -90,7 +90,7 @@ it('restores success without values and treats ordinary success flags as applica
 it('clears a restored success on reset even while the result remains supplied', async () => {
   const screen = await render(
     <Profile
-      initial={await save({ value: { name: 'Saved' }, restore: true })}
+      initial={await save({ value: { name: 'Saved' }, native: true })}
       submit={save}
       invalid={vi.fn()}
       completed={vi.fn()}
@@ -203,7 +203,7 @@ it.each(['native', 'hydrated'])(
     })
     const value = { name: ' Tony ' }
     const initial =
-      path === 'native' ? await submit({ value, restore: true }) : undefined
+      path === 'native' ? await submit({ value, native: true }) : undefined
     const screen = await render(
       <Profile
         initial={initial}
@@ -252,7 +252,7 @@ it.each(['native', 'hydrated'])(
     })
     const initial =
       path === 'native'
-        ? await submit({ value: options.defaultValues, restore: true })
+        ? await submit({ value: options.defaultValues, native: true })
         : undefined
     const completed = vi.fn()
     const screen = await render(
