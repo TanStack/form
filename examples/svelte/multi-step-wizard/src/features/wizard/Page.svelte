@@ -16,10 +16,8 @@
   }))
 </script>
 
-<form.AppForm>
-  {#if step === 0}
-    <Step1Form {form} {step} {setStep} />
-  {:else}
-    <Step2Form {form} {step} {setStep} />
-  {/if}
-</form.AppForm>
+{#if step === 0}
+  <Step1Form {form} {step} {setStep} />
+{:else}
+  <Step2Form {form} {step} {setStep} />
+{/if}

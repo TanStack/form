@@ -80,6 +80,7 @@
       form: AnyInternalFormApi & FormApi<TFormData, TFormError, TSubmitMeta>
     },
     array = false,
+    subscribeToMeta = false,
   ): FieldApi<
     TFieldValue,
     ToFieldError<TFieldValidators, TInheritedFieldError>,
@@ -110,7 +111,9 @@
       (array
         ? (field) => ({
             length: field.value.length,
-            version: (field.meta as InternalBaseFieldMeta)._arrayVersion,
+            metaOrArrayVersion: subscribeToMeta
+              ? field.meta
+              : (field.meta as InternalBaseFieldMeta)._arrayVersion,
           })
         : (field) => ({ value: field.value, meta: field.meta })) as (
         field: AnyInternalFieldApi,
@@ -144,6 +147,7 @@
 
   interface Props extends InternalFieldOptions {
     array?: boolean
+    subscribeToMeta?: boolean
     children: Snippet<[any]>
     fieldComponents?: Record<string, any>
   }
@@ -151,6 +155,7 @@
   let {
     children,
     array = false,
+    subscribeToMeta = false,
     fieldComponents = {},
     ...fieldOptions
   }: Props = $props()
@@ -158,6 +163,7 @@
   const fieldApi = createField(
     () => fieldOptions,
     untrack(() => array),
+    untrack(() => subscribeToMeta),
   )
   Object.assign(
     fieldApi,

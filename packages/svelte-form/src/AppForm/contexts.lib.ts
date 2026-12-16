@@ -1,7 +1,9 @@
 import { getContext } from 'svelte'
 import { fieldContextKey, formContextKey } from '../context-keys.js'
-import type { AnyInternalFieldApi } from '@tanstack/form-core/internals'
-import type { InternalSvelteFormApi } from '../createForm.svelte.js'
+import type {
+  AnyInternalFieldApi,
+  AnyInternalFormApi,
+} from '@tanstack/form-core/internals'
 
 export function useFieldContext(): AnyInternalFieldApi {
   const field = getContext<AnyInternalFieldApi | undefined>(fieldContextKey)
@@ -13,11 +15,21 @@ export function useFieldContext(): AnyInternalFieldApi {
   return field
 }
 
-export function useFormContext(): InternalSvelteFormApi {
-  const form = getContext<InternalSvelteFormApi | undefined>(formContextKey)
+export function useFormComponentContext(): AnyInternalFormApi {
+  const form = getContext<AnyInternalFormApi | undefined>(formContextKey)
   if (form === undefined) {
     throw new Error(
-      'TanStack Form: Form components must be used within a `form.AppForm` component.',
+      'TanStack Form: Components prepared with `formComponent.create()` must be rendered within a registered form component.',
+    )
+  }
+  return form
+}
+
+export function useFormContext(): AnyInternalFormApi {
+  const form = getContext<AnyInternalFormApi | undefined>(formContextKey)
+  if (form === undefined) {
+    throw new Error(
+      'TanStack Form: The getter of `formContext.create()` must be used below its setter or within a registered form component.',
     )
   }
   return form

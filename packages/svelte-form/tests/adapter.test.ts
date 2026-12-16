@@ -43,6 +43,7 @@ describe('Svelte Form v2 adapter', () => {
     expect(getByTestId('summary')).toHaveTextContent(
       JSON.stringify({ guest: { name: 'Tony' } }),
     )
+    expect(getByTestId('context-name')).toHaveTextContent('Tony')
     await getByRole('button', { name: 'Update label' }).click()
     expect(getByTestId('app-field')).toHaveTextContent(
       'Guest name:guest.name:Tony',
@@ -105,6 +106,9 @@ describe('Svelte Form v2 adapter', () => {
       initialArrayRuns + 1,
     )
     expect(getByTestId('array-length')).toHaveTextContent('2')
+
+    await getByRole('button', { name: 'Blur array' }).click()
+    expect(getByTestId('array-blurred')).toHaveTextContent('true')
 
     await unmount()
     expect(mountCalls - unmountCalls).toBe(0)
