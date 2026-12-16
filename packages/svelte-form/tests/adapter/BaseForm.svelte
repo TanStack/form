@@ -64,17 +64,9 @@
   Show
 </button>
 
-{#snippet expectTuple(_value: readonly [boolean, number])}{/snippet}
-
-<form.Subscribe
-  selector={(state) => [state.values.visible, state.submissionAttempts]}
-  when={([visible]) => visible}
->
-  {#snippet children(selected)}
-    {@render expectTuple(selected)}
-    <span data-testid="visible">Visible</span>
-  {/snippet}
-</form.Subscribe>
+{#if form.state.values.visible}
+  <span data-testid="visible">Visible</span>
+{/if}
 
 <form.FormGroup name="guest">
   {#snippet children(group)}

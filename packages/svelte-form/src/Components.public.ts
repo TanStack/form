@@ -14,9 +14,7 @@ import type {
   FormApi,
   FormGroupApi,
   FormGroupOptions,
-  FormGroupState,
   FormGroupValidators,
-  FormState,
   ScopedErrorTypes,
   ToFieldError,
   ToFormGroupErrorTypes,
@@ -83,29 +81,6 @@ export type TanStackFieldApi<
   TFieldComponents extends SvelteComponentTree,
 > = FieldApi<TFieldValue, TFieldError, TForm> &
   FieldComponentsMatchingType<TFieldComponents, TFieldValue>
-
-interface SvelteSubscribeProps<TSourceData, TSelected> {
-  selector: (state: TSourceData) => TSelected
-  when?: (selected: NoInfer<TSelected>) => boolean
-  children: Snippet<[NoInfer<TSelected>]>
-}
-
-export type SvelteFormSubscribeProps<
-  TFormData,
-  TFormError extends ScopedErrorTypes,
-  TSelected,
-> = SvelteSubscribeProps<FormState<TFormData, TFormError>, TSelected>
-
-export type SvelteFormSubscribeComponent<
-  TFormData,
-  TFormError extends ScopedErrorTypes,
-> = (new <const TSelected>(
-  options: ComponentConstructorOptions<
-    SvelteFormSubscribeProps<TFormData, TFormError, TSelected>
-  >,
-) => SvelteComponent) &
-  Component<any> &
-  WithoutFunction<Component>
 
 export interface SvelteFormFieldProps<
   TFieldData,
@@ -240,17 +215,6 @@ export type SvelteFormArrayFieldComponent<
   Component<any> &
   WithoutFunction<Component>
 
-export type SvelteFormGroupSubscribeComponent<
-  TGroupValue,
-  TGroupError extends ScopedErrorTypes,
-> = (new <const TSelected>(
-  options: ComponentConstructorOptions<
-    SvelteSubscribeProps<FormGroupState<TGroupValue, TGroupError>, TSelected>
-  >,
-) => SvelteComponent) &
-  Component<any> &
-  WithoutFunction<Component>
-
 export type SvelteFormGroupFieldComponent<
   TGroupValue,
   TInheritedFieldError,
@@ -333,7 +297,6 @@ export interface SvelteFormGroupApi<
     TForm,
     TFieldComponents
   >
-  Subscribe: SvelteFormGroupSubscribeComponent<TGroupValue, TGroupError>
 }
 
 export interface SvelteFormGroupProps<
@@ -409,9 +372,5 @@ export interface SvelteTanStackFormComponents<
 > extends SvelteFieldComponentsType<TFieldComponents> {
   Field: SvelteFormFieldComponent<TForm, TFieldComponents>
   ArrayField: SvelteFormArrayFieldComponent<TForm, TFieldComponents>
-  Subscribe: SvelteFormSubscribeComponent<
-    FormDataOf<TForm>,
-    FormErrorTypesOf<TForm>
-  >
   FormGroup: SvelteFormGroupComponent<TForm, TFieldComponents>
 }

@@ -1,8 +1,4 @@
-import type { FormState, ScopedErrorTypes } from '@tanstack/form-core'
-import type {
-  FormDataOf,
-  FormErrorTypesOf,
-} from '@tanstack/form-core/internals'
+import type { FormDataOf } from '@tanstack/form-core/internals'
 import type { SvelteTanStackFormComponents } from './Components.public'
 import type {
   AnySvelteFormComponentMap,
@@ -10,21 +6,10 @@ import type {
   SvelteComponentTree,
 } from './AppForm/componentMap.public'
 
-export interface SvelteFormSelectors<
-  TFormData,
-  TFormError extends ScopedErrorTypes,
-> {
-  useSelector: <TSelected = FormState<TFormData, TFormError>>(
-    selector?: (state: FormState<TFormData, TFormError>) => TSelected,
-  ) => { readonly current: TSelected }
-}
-
 type ExtendedFormApi<
   TForm,
   TFieldComponents extends SvelteComponentTree,
-> = TForm &
-  SvelteTanStackFormComponents<TForm, TFieldComponents> &
-  SvelteFormSelectors<FormDataOf<TForm>, FormErrorTypesOf<TForm>>
+> = TForm & SvelteTanStackFormComponents<TForm, TFieldComponents>
 
 export type TanStackFormApi<
   TForm,

@@ -3471,16 +3471,15 @@
       ]
     },
     "source:examples/svelte/field-groups/src/fieldGroups/DateRangeFields.svelte": {
-      "fingerprint": "68b795fc78fe74429b7629b3b7241649f0987e957fd96768a7f457b883bd598e",
+      "fingerprint": "ec8c1a41899f3d9fcb158de41851f693cd02f5f9a6686ec5164c6dac04010dac",
       "snapshot": {
-        "examples/svelte/field-groups/src/fieldGroups/DateRangeFields.svelte": "3bee055962d5399c3ea3b3dc4ad16618404dde5b1673cf7ee4d08d4cae7e9490"
+        "examples/svelte/field-groups/src/fieldGroups/DateRangeFields.svelte": "8fba20cfb4b917e334110dd8cbdef3332a004dd505532dcc3471482aba2b56fc"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
       "outcome": "no-change",
-      "reason": "This svelte example migrates its annotation helpers/shared aliases; the Lit query example additionally types controller updates through shared options. It does not change the shared options or validation task covered by the core skills. Adapter rendering workflows remain an explicit planning gap, so no new skill or redundant source mapping is justified.",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected the branch diff for examples/svelte/field-groups/src/fieldGroups/DateRangeFields.svelte against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Compared the example/doc diff with its adapter-owned annotation definitions; reviewed Solid accessor and Lit controller/update semantics where applicable. No runtime check of this adapter example was run."
+        "Changed: examples/svelte/field-groups/src/fieldGroups/DateRangeFields.svelte in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
       ]
     },
     "source:examples/svelte/large-form/src/components/TextField.svelte": {
@@ -4548,15 +4547,15 @@
       ]
     },
     "source:packages/svelte-form/src/Components.public.ts": {
-      "fingerprint": "08523273b38d4e4d175813caf38c7e58fa77105ac02766b23e528a31fee1563e",
+      "fingerprint": "a5f9d6f280014825676e6553174b5e7d0a24f96ec938ccdec0871b971123a63f",
       "snapshot": {
-        "packages/svelte-form/src/Components.public.ts": "5c43dbf385fe12813f99f5804df279cf231c56c30e3d4841e9182ea551a25b02"
+        "packages/svelte-form/src/Components.public.ts": "f714f4656fb6dcfa54490fce3baffdebdb74395ba3aa74a2063da3faee1a0a08"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/Components.public.ts in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: packages/svelte-form/src/Components.public.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
       ]
     },
     "source:packages/svelte-form/src/createForm.public.ts": {
@@ -4574,15 +4573,15 @@
       ]
     },
     "source:packages/svelte-form/src/formApiTypes.public.ts": {
-      "fingerprint": "84c9e083afecf2b64d23c7c8821bdd6072cde6aafee4a8f1ce368e0a4b265b42",
+      "fingerprint": "5c5f04e47644d614c63ab583a439b9e54437bbdc041c0afdbfad1cf46bf5ee39",
       "snapshot": {
-        "packages/svelte-form/src/formApiTypes.public.ts": "3f834b2c544d81da552ae2df994764ac0bb14e05a41d78bc5fbde1c2ba365811"
+        "packages/svelte-form/src/formApiTypes.public.ts": "f78665b10f7a27492c98e9db3dad54ea1b8ca1ddca441240b20be918276448c3"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/formApiTypes.public.ts in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: packages/svelte-form/src/formApiTypes.public.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
       ]
     },
     "source:packages/svelte-form/src/formType.public.ts": {
@@ -5262,15 +5261,15 @@
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "5d6d767486fc435a4a43f5aa8f76b8f09b1bf2c4917e220e20d50a7d89222d1e",
+      "fingerprint": "d8ee7d120b9120fa2a23017e27ffd0f6c6102d1c73778af21b12855d39346cf1",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "aa4e3eb662620ab0dc32ae94ce762c93b6a123d3f19d101615c60cdd363517ac"
+        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "55a482cc39abe672c8ab10054e7722ea062426b384c5ac77799f16c4be085455"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.public.ts": {
@@ -5286,30 +5285,27 @@
       ]
     },
     "source:packages/svelte-form/src/FormGroup.svelte": {
-      "fingerprint": "5240a7b42ad076d2bdb587dab65fd66a5eebd38eecea08ac39722af5ca4ecd66",
+      "fingerprint": "4f6932b505bf7b3583633e70e36fb4a6f428e10b6574020b6536f4b97c0a0494",
       "snapshot": {
-        "packages/svelte-form/src/FormGroup.svelte": "09419b0f9b51931f8c9d7a381de6863cb36c07f4cb3f5e51b21ca5779b325b0f"
+        "packages/svelte-form/src/FormGroup.svelte": "e02b8565861cf5db5a8304aae3784be6b2a59caa3fb9c59f7fe03df1db8a1106"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "packages/svelte-form/src/FormGroup.svelte: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/FormGroup.svelte in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
       ]
     },
     "source:packages/svelte-form/src/createForm.svelte.ts": {
-      "fingerprint": "dfcc1123c984ab9781452ebd12a7bd49e6f1daeff1f69c378f4c27563cf09dfc",
+      "fingerprint": "d0ccdb5b16f82d3670f5cea8ee57670d0fedf0727f1a9431582de02f338d4879",
       "snapshot": {
-        "packages/svelte-form/src/createForm.svelte.ts": "a89fa091b76c19249d0f64b942c8e36824e2c379877d7ce987afe2093fcc7aa9"
+        "packages/svelte-form/src/createForm.svelte.ts": "47b6eb53abecb9b2abb1eff9f7cecf0b5d8dce773176e1535c3fb862792661fd"
       },
-      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
       "outcome": "no-change",
-      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/createForm.svelte.ts in \"feat(svelte-form): read form.state reactively, one key at a time\""
+        "Changed: packages/svelte-form/src/createForm.svelte.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
       ]
     },
     "source:packages/vue-form/src/AppForm/Components.lib.ts": {
@@ -5883,15 +5879,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter.test.ts": {
-      "fingerprint": "d02ac02d4502ad67bf158ef811ec604410db267b9a1c33df5406d0ad1906fbbf",
+      "fingerprint": "71c4762c42d83eff4291e6b6e5ff5773fbe984ca7dd6d33f27e7abaab116a7aa",
       "snapshot": {
-        "packages/svelte-form/tests/adapter.test.ts": "c2d238d0215c20383dfe884dedd5ef067ba9f0dcb796f78068a4ba5ab2bc3710"
+        "packages/svelte-form/tests/adapter.test.ts": "8d8d86ba460cce52ff70bb5d10651e7fb8d2da0b87def73b9da540b294152997"
       },
-      "head": "6232e99170fa762652d04e3f80a12d5cd2abd033",
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
       "outcome": "no-change",
-      "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter.test.ts in \"feat(svelte-form): read form.state reactively, one key at a time\""
+        "Changed: packages/svelte-form/tests/adapter.test.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
@@ -5931,15 +5927,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter/Summary.svelte": {
-      "fingerprint": "f7991442ade7e418e34d1fcf720681886da5b42474c44838a5ab425d7c0b11ca",
+      "fingerprint": "8e36738845714fd6a30523d85595fa645d038b1d358e7913a4a2f71be14142db",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/Summary.svelte": "a4bd26d2503041f3f26212f0d23af4ae4d55f0b1f88a37f61094c5c5b7281a32"
+        "packages/svelte-form/tests/adapter/Summary.svelte": "1116764d53da5ee5d3538afa4a374e431e687d92f6a40d055a039257209207ec"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter/Summary.svelte in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: packages/svelte-form/tests/adapter/Summary.svelte in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/app-form.svelte.ts": {
@@ -6084,6 +6080,66 @@
       "reason": "Makes form.state reactive in the Svelte adapter; the Svelte examples and validation guide read the state directly. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
       "evidence": [
         "Changed: packages/svelte-form/tests/adapter/ReactiveState.svelte in \"feat(svelte-form): read form.state reactively, one key at a time\""
+      ]
+    },
+    "source:packages/svelte-form/src/FieldGroup/withFields.lib.ts": {
+      "fingerprint": "76bf2689749ff27b18fe7c9762a76ae5cfd189d6aa5448226e0ba7e11a4562c3",
+      "snapshot": {
+        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "9a32bdeedb3462b92b16ace639ed484d2d0eb2df1a2d5ba7327339cee360f761"
+      },
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "outcome": "no-change",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/FieldGroup/withFields.lib.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+      ]
+    },
+    "source:packages/svelte-form/src/Subscribe.svelte": {
+      "fingerprint": "d8854279293a6e2bda52083855b59f73a1d672e35c030ba6ae6dd767cae71655",
+      "snapshot": {
+        "packages/svelte-form/src/Subscribe.svelte": null
+      },
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "outcome": "no-change",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/Subscribe.svelte in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+      ]
+    },
+    "source:packages/svelte-form/src/reactiveState.lib.ts": {
+      "fingerprint": "3cc4321cefa41e5a75fbe2941db884794bc2696e5ec4e85b9f251449f47ce4c9",
+      "snapshot": {
+        "packages/svelte-form/src/reactiveState.lib.ts": "dcfd85a8b05c8863c30613890cd0ca8f168a168a79bfb2034b8a34bbba3138f3"
+      },
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "outcome": "no-change",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/reactiveState.lib.ts in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/BaseForm.svelte": {
+      "fingerprint": "32f1bb5d53836d36802f7ca60af9389a31f6228f503fe2c2fadc4122ba4685f3",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/BaseForm.svelte": "0f2d3a86809e194daae59ba4b0e2e5c3585581558a340d640ae9c9e52771c99d"
+      },
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "outcome": "no-change",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/BaseForm.svelte in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/NameFieldsImpl.svelte": {
+      "fingerprint": "3027bb97f5337a30573929c7717d0001e338d4a20d2b0a71a16d60b49a1e1f78",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/NameFieldsImpl.svelte": "e5bfd4dbe698e0bcc7829dbac2ef583a764a3e9218a72e12e68d5a1347c5d023"
+      },
+      "head": "b0833cd03d84501d1c4729ebf844cb15e6fc049f",
+      "outcome": "no-change",
+      "reason": "Removes form.Subscribe, form.useSelector, group.Subscribe and the field group's Subscribe from the Svelte adapter, and adds a reactive state and value to field groups, so every object reads its state reactively. No skill covers the Svelte adapter; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/NameFieldsImpl.svelte in \"feat(svelte-form)!: read every state reactively, without Subscribe or useSelector\""
       ]
     }
   }
