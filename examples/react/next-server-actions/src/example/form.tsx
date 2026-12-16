@@ -13,7 +13,7 @@ export const SignUpForm = () => {
   const form = useForm({
     ...formOpts,
     serverState,
-    onSubmit: ({ value }) => signUp({ value }),
+    onSubmit: ({ value }) => signUp(value),
   })
 
   return (

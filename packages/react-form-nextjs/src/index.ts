@@ -1,49 +1,91 @@
-import { decode } from 'decode-formdata'
-import { validateServerValues } from '@tanstack/form-core/internals'
-import type { FormOptions, ServerValidateResult } from '@tanstack/form-core'
-import type { FormDataInfo } from 'decode-formdata'
+import { createServerSubmit } from '@tanstack/form-core'
+import type {
+  FormOptions,
+  ServerSubmitConfig,
+  ServerSubmitReturn,
+} from '@tanstack/form-core'
 
-export type NextServerValidate<TFormData, TFormValidators> = (
-  formData: FormData,
-) => Promise<ServerValidateResult<TFormData, TFormValidators>>
+type SharedOptions<TValues, TValidators, TMeta> = FormOptions<
+  TValues,
+  unknown[],
+  TValidators,
+  unknown,
+  unknown,
+  TMeta
+>
 
-export interface NextServerValidateOptions {
-  info?: FormDataInfo
+type SubmitResult<
+  TValues,
+  TValidators,
+  TResult extends ServerSubmitReturn<TValues, unknown>,
+> = ReturnType<
+  ReturnType<typeof createServerSubmit<TValues, [], TValidators, TResult>>
+>
+
+type Decode<TValues> = (data: FormData) => TValues | Promise<TValues>
+
+export interface NextActions<
+  TValues,
+  TValidators,
+  TResult extends ServerSubmitReturn<TValues, unknown>,
+> {
+  submit: (value: TValues) => SubmitResult<TValues, TValidators, TResult>
 }
 
-function decodeFormData<TFormData>(
-  formData: FormData,
-  info: FormDataInfo | undefined,
-): TFormData {
-  return (info ? decode(formData, info) : decode(formData)) as TFormData
+export interface NextActionsWithDecode<
+  TValues,
+  TValidators,
+  TResult extends ServerSubmitReturn<TValues, unknown>,
+> extends NextActions<TValues, TValidators, TResult> {
+  action: (
+    previousState: unknown,
+    data: FormData,
+  ) => SubmitResult<TValues, TValidators, TResult>
 }
 
-export function next(options: NextServerValidateOptions = {}) {
-  const createServerValidate = <
-    TFormData,
-    const TValidatorConfig extends unknown[],
-    TValidators,
-    TSubmitReturn,
-    TSubmitMeta = undefined,
-  >(
-    formOptions: FormOptions<
-      TFormData,
-      TValidatorConfig,
-      TValidators,
-      TSubmitReturn,
-      unknown,
-      TSubmitMeta
-    >,
-  ): NextServerValidate<TFormData, TValidators> => {
-    return async (formData: FormData) => {
-      const values = decodeFormData<TFormData>(formData, options.info)
+export function createNextActions<
+  TValues,
+  TValidators,
+  TResult extends ServerSubmitReturn<TValues, unknown>,
+  TMeta = undefined,
+>(
+  options: SharedOptions<TValues, TValidators, TMeta>,
+  config: ServerSubmitConfig<NoInfer<TValues>, TValidators, [], TResult> & {
+    decode: Decode<NoInfer<TValues>>
+  },
+): NextActionsWithDecode<TValues, TValidators, TResult>
 
-      return validateServerValues(formOptions, values)
-    }
-  }
+export function createNextActions<
+  TValues,
+  TValidators,
+  TResult extends ServerSubmitReturn<TValues, unknown>,
+  TMeta = undefined,
+>(
+  options: SharedOptions<TValues, TValidators, TMeta>,
+  config: ServerSubmitConfig<NoInfer<TValues>, TValidators, [], TResult> & {
+    decode?: never
+    getValuesToRestore?: never
+  },
+): NextActions<TValues, TValidators, TResult>
 
-  return {
-    id: 'react-form-nextjs' as const,
-    createServerValidate,
-  }
+export function createNextActions<
+  TValues,
+  TValidators,
+  TResult extends ServerSubmitReturn<TValues, unknown>,
+  TMeta = undefined,
+>(
+  options: SharedOptions<TValues, TValidators, TMeta>,
+  config: ServerSubmitConfig<TValues, TValidators, [], TResult> & {
+    decode?: Decode<TValues>
+  },
+) {
+  const handler = createServerSubmit(options, config)
+  const submit = async (value: TValues) => handler({ value })
+  const { decode } = config
+  if (!decode) return { submit }
+
+  const action = async (_previousState: unknown, data: FormData) =>
+    handler({ value: await decode(data), native: true })
+
+  return { submit, action }
 }

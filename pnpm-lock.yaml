@@ -1362,6 +1362,9 @@ importers:
       '@tanstack/react-form':
         specifier: ^2.0.0-alpha.4
         version: link:../../../packages/react-form
+      '@tanstack/react-form-nextjs':
+        specifier: ^2.0.0-alpha.4
+        version: link:../../../packages/react-form-nextjs
       decode-formdata:
         specifier: ^0.9.0
         version: 0.9.0
@@ -1399,6 +1402,9 @@ importers:
       '@tanstack/react-form':
         specifier: ^2.0.0-alpha.4
         version: link:../../../packages/react-form
+      '@tanstack/react-form-nextjs':
+        specifier: ^2.0.0-alpha.4
+        version: link:../../../packages/react-form-nextjs
       decode-formdata:
         specifier: ^0.9.0
         version: 0.9.0
@@ -1439,6 +1445,9 @@ importers:
       '@tanstack/react-form':
         specifier: ^2.0.0-alpha.4
         version: link:../../../packages/react-form
+      '@tanstack/react-form-nextjs':
+        specifier: ^2.0.0-alpha.4
+        version: link:../../../packages/react-form-nextjs
       decode-formdata:
         specifier: ^0.9.0
         version: 0.9.0
@@ -2671,9 +2680,6 @@ importers:
       '@tanstack/form-core':
         specifier: workspace:*
         version: link:../form-core
-      decode-formdata:
-        specifier: ^0.9.0
-        version: 0.9.0
     devDependencies:
       '@vitejs/plugin-react':
         specifier: ^6.1.1

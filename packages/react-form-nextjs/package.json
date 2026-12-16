@@ -42,8 +42,7 @@
     "dist"
   ],
   "dependencies": {
-    "@tanstack/form-core": "workspace:*",
-    "decode-formdata": "^0.9.0"
+    "@tanstack/form-core": "workspace:*"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.1",

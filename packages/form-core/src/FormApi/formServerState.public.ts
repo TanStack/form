@@ -52,7 +52,7 @@ export interface ServerSubmitContext<
 }
 
 // Allowed callback results after awaiting. Only createOutput supplies data.
-type ServerSubmitReturn<TValues, TOutput> =
+export type ServerSubmitReturn<TValues, TOutput> =
   | void
   | ValidationOutput<TOutput>
   | OnSubmitError<FormValidationFailure<TValues>>

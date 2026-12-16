@@ -1,6 +1,6 @@
 'use server'
 
-import { createServerSubmit } from '@tanstack/react-form'
+import { createNextActions } from '@tanstack/react-form-nextjs'
 import { decode } from 'decode-formdata'
 import { formOpts } from './form-options'
 import type { FormValues } from './form-options'
@@ -9,7 +9,11 @@ function isReservedUsername(value: FormValues) {
   return value.username.toLowerCase() === 'admin'
 }
 
-export const signUp = createServerSubmit(formOpts, {
+const { submit: signUp, action: signUpAction } = createNextActions(formOpts, {
+  decode: (data) => {
+    const { username, age } = decode<FormValues>(data, { numbers: ['age'] })
+    return { username, age }
+  },
   onSubmit: ({ value, createErrorMap }) => {
     if (isReservedUsername(value)) {
       const errors = createErrorMap()
@@ -21,9 +25,4 @@ export const signUp = createServerSubmit(formOpts, {
   },
 })
 
-// For native submissions
-export async function signUpAction(_previous: unknown, data: FormData) {
-  const { username, age } = decode<FormValues>(data, { numbers: ['age'] })
-
-  return signUp({ value: { username, age }, native: true })
-}
+export { signUp, signUpAction }
