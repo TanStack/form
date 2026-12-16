@@ -1,6 +1,7 @@
 import { createFormHook, getFormHookHelpers } from '../../src/index.js'
 import TextFieldComponent from './TextField.svelte'
 import SummaryComponent from './Summary.svelte'
+import Counter from './Counter.svelte'
 
 const { fieldComponent, formComponent, formContext } = getFormHookHelpers()
 
@@ -18,6 +19,7 @@ export const appForm = createFormHook({
       component: SummaryComponent,
       replaceProperty: 'form',
     }),
+    Counter,
   },
 })
 
@@ -26,3 +28,5 @@ export const guestOptions = appForm.appFormOptions({
 })
 
 export const [getGuestForm, setGuestForm] = formContext.create(guestOptions)
+
+export const [, setOtherGuestForm] = formContext.create(guestOptions)

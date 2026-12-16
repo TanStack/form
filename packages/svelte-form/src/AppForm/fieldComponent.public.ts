@@ -1,7 +1,7 @@
 import type { Component, ComponentProps } from 'svelte'
 import type { SvelteFormField } from '../types.public'
 import type { AcceptsFieldBrand, ExactFieldBrand } from './fieldComponent.lib'
-import type { OmitProps } from '../utils.lib'
+import type { ComponentExports, NotUnion } from '../utils.lib'
 
 type FieldComponentMode = 'strict' | 'loose'
 
@@ -16,9 +16,12 @@ type PropsOf<TComponent extends AnyFieldComponent> = ComponentProps<TComponent>
 
 type CheckForField<TValue, K> = unknown extends TValue
   ? never
-  : NonNullable<TValue> extends SvelteFormField<any>
-    ? K
-    : never
+  : // Null-only props, such as `placeholder: null`, are not field props.
+    [NonNullable<TValue>] extends [never]
+    ? never
+    : NonNullable<TValue> extends SvelteFormField<any>
+      ? K
+      : never
 
 type FilteredValueProps<TProps> = {
   [K in keyof TProps]-?: CheckForField<TProps[K], K>
@@ -58,7 +61,8 @@ type InjectableFieldPropKey<
   TValue,
 > = TFieldPropKey &
   CheckForField<TProps[TFieldPropKey], TFieldPropKey> &
-  FieldInjectionConstraint<TExplicit, TValue, TProps[TFieldPropKey]>
+  FieldInjectionConstraint<TExplicit, TValue, TProps[TFieldPropKey]> &
+  NotUnion<TFieldPropKey>
 
 type PreservedFieldComponent<
   TMode extends FieldComponentMode,
@@ -66,12 +70,29 @@ type PreservedFieldComponent<
   TValue,
 > = NoInfer<TComponent> & FieldBrand<TMode, TValue>
 
+// Keeps only the prop variants whose field prop accepts the injected field.
+type PropsWithoutField<
+  TProps,
+  TFieldPropKey extends PropertyKey,
+  TValue,
+> = TProps extends unknown
+  ? [SvelteFormField<TValue>] extends [
+      NonNullable<TProps[TFieldPropKey & keyof TProps]>,
+    ]
+    ? Omit<TProps, TFieldPropKey>
+    : never
+  : never
+
 type InjectedFieldComponent<
   TMode extends FieldComponentMode,
-  TProps,
-  TFieldPropKey extends keyof TProps,
+  TComponent extends AnyFieldComponent,
+  TFieldPropKey extends keyof PropsOf<TComponent>,
   TValue,
-> = Component<OmitProps<TProps, TFieldPropKey>> & FieldBrand<TMode, TValue>
+> = Component<
+  PropsWithoutField<PropsOf<TComponent>, TFieldPropKey, TValue>,
+  ComponentExports<TComponent>
+> &
+  FieldBrand<TMode, TValue>
 
 interface FieldComponentWithoutPropOptions<
   TComponent extends AnyFieldComponent,
@@ -116,7 +137,7 @@ interface FieldComponentPreparer<
     >,
   ): InjectedFieldComponent<
     TMode,
-    PropsOf<TComponent>,
+    TComponent,
     TFieldPropKey,
     FieldComponentPropValue<
       TExplicit,

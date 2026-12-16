@@ -3,17 +3,21 @@
   import { formContextKey } from '../context-keys.js'
 
   interface Props {
-    tanstackForm: unknown
-    tanstackFormComponent: Component<any>
-    [prop: string]: unknown
+    form: unknown
+    component: Component<any>
+    props: Record<string, unknown>
   }
 
-  const {
-    tanstackForm,
-    tanstackFormComponent: FormComponent,
-    ...props
-  }: Props = $props()
-  setContext(formContextKey, untrack(() => tanstackForm))
+  const { form, component: FormComponent, props }: Props = $props()
+  setContext(formContextKey, untrack(() => form))
+
+  let instance: any
+
+  /** Returns the exports of the rendered component. */
+  export function getExports(): Record<PropertyKey, unknown> | undefined {
+    return instance
+  }
 </script>
 
-<FormComponent {...props} />
+<!-- Spreads the caller's props object, not a rest prop, to keep `bind:` setters. -->
+<FormComponent {...props} bind:this={instance} />

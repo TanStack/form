@@ -6,7 +6,7 @@ import type {
   SvelteFormComponents,
 } from './componentMap.public'
 import type { TanStackFormApi } from '../formApiTypes.public'
-import type { OmitProps } from '../utils.lib'
+import type { ComponentExports, NotUnion, OmitProps } from '../utils.lib'
 
 declare const formComponentSymbol: unique symbol
 
@@ -63,13 +63,16 @@ export type CompatibleFormComponents<
 
 type AcceptsAnyForm<T> = unknown extends T
   ? false
-  : [NonNullable<T>] extends [FormApi<infer TFormData, infer TFormError, any>]
-    ? unknown extends TFormData
-      ? ScopedErrorTypes extends TFormError
-        ? true
+  : // Null-only props, such as `form: null`, can't take a form.
+    [NonNullable<T>] extends [never]
+    ? false
+    : [NonNullable<T>] extends [FormApi<infer TFormData, infer TFormError, any>]
+      ? unknown extends TFormData
+        ? ScopedErrorTypes extends TFormError
+          ? true
+          : false
         : false
       : false
-    : false
 
 type FormPropKey<TProp, TKey> =
   AcceptsAnyForm<TProp> extends true ? TKey & string : never
@@ -90,10 +93,22 @@ type FormPropKeyConstraint<
     unknown
   : FormPropKey<TProps[TPropKey], TPropKey>
 
+// Keeps only the prop variants whose form prop accepts the injected form.
+type PropsWithoutForm<
+  TProps,
+  TPropKey extends PropertyKey,
+> = unknown extends TProps
+  ? OmitProps<TProps, TPropKey>
+  : TProps extends unknown
+    ? AcceptsAnyForm<TProps[TPropKey & keyof TProps]> extends true
+      ? Omit<TProps, TPropKey>
+      : never
+    : never
+
 type InjectableFormPropKey<
   TProps,
   TPropKey extends StringKeys<TProps>,
-> = TPropKey & FormPropKeyConstraint<TProps, TPropKey>
+> = TPropKey & FormPropKeyConstraint<TProps, TPropKey> & NotUnion<TPropKey>
 
 /**
  * A component prepared by `formComponent.create()` to receive a form API through a
@@ -113,7 +128,10 @@ type InjectableFormPropKey<
 export type FormComponentRegistration<
   TComponent extends Component<any>,
   TPropKey extends StringProps<TComponent>,
-> = Component<OmitProps<ComponentProps<TComponent>, TPropKey>> &
+> = Component<
+  PropsWithoutForm<ComponentProps<TComponent>, TPropKey>,
+  ComponentExports<TComponent>
+> &
   FormComponentBrand<NonNullable<ComponentProps<TComponent>[TPropKey]>>
 
 export interface CreateFormComponentOptions<

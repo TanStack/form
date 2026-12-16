@@ -5,8 +5,9 @@ import type { SvelteForm } from '../types.public'
  * A typed form context, in the shape of Svelte's own `createContext`: a getter
  * and a setter.
  *
- * - The getter reads the form of the nearest setter or registered form
- *   component, and throws without one.
+ * - The getter reads the form of its own setter. Without one above it, it reads
+ *   the form of the nearest registered form component, and throws without
+ *   either. Other pairs' setters do not affect it.
  * - The setter makes a form available to the children of the component that
  *   calls it.
  *
