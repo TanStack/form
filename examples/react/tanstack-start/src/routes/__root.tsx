@@ -15,17 +15,7 @@ export const Route = createRootRoute({
         title: 'TanStack Form + Start',
       },
     ],
-    links: [
-      {
-        rel: 'icon',
-        type: 'image/svg+xml',
-        href: '/emblem-light.svg',
-      },
-    ],
   }),
-  notFoundComponent: () => {
-    return <div>Not found</div>
-  },
   shellComponent: RootDocument,
 })
 
@@ -38,7 +28,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         {children}
         <Scripts />
-        <Devtools />
+        {import.meta.env.DEV && <Devtools />}
       </body>
     </html>
   )

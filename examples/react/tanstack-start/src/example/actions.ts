@@ -1,18 +1,13 @@
-import { createServerSubmit } from '@tanstack/react-form'
+import { createStartSubmit } from '@tanstack/react-form-start'
+import { redirect } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
+import { decode } from 'decode-formdata'
 import { signupOptions } from './form-options'
-import type { SignupValues } from './form-options'
 
-function isReservedUsername(value: SignupValues) {
-  return value.username.toLowerCase() === 'admin'
-}
-
-const signup = createServerSubmit(signupOptions, {
-  // Don't send back the password for native submissions.
-  getValuesToRestore: ({ username }) => ({ username, password: '' }),
-  onSubmit: ({ validatorOutputs, reset, createValidationError }) => {
+const signup = createStartSubmit(signupOptions)
+  .handler(({ validatorOutputs, reset, createValidationError }) => {
     const [value] = validatorOutputs
-    if (isReservedUsername(value)) {
+    if (value.username.toLowerCase() === 'admin') {
       return createValidationError({
         fields: { username: 'This username is reserved.' },
       })
@@ -20,9 +15,20 @@ const signup = createServerSubmit(signupOptions, {
 
     // Reset the form, but keep the success message
     reset(undefined, { keepSubmitStatus: true })
-  },
-})
+  })
+  .withServerFn({
+    cookieId: 'signup',
+    decode,
+    // Don't store the password in the cookie.
+    getValuesToRestore: ({ username }) => ({ username, password: '' }),
+    onResult: ({ persist }) => {
+      persist()
+      throw redirect({ to: '/', statusCode: 303 })
+    },
+  })
 
 export const submitSignup = createServerFn({ method: 'POST' })
-  .validator((data: { value: SignupValues; native?: boolean }) => data)
-  .handler(({ data }) => signup(data))
+  .validator(signup.validator)
+  .handler(signup)
+
+export const getSignupState = createServerFn().handler(signup.getServerState)

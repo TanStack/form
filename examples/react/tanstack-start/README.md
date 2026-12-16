@@ -1,8 +1,7 @@
 # TanStack Form + TanStack Start Example
 
-The signup form uses `createServerSubmit` for both native and hydrated submissions.
-Without JavaScript, the route handles the POST and renders the result in the same
-request.
+The signup form uses `createStartSubmit` for both native and hydrated submissions.
+Without JavaScript, the browser posts to the server function URL. The server saves the result in a short-lived cookie and redirects back to the form.
 After hydration, the form validates locally and calls the same server function directly.
 
 ## Getting Started

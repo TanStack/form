@@ -6,8 +6,6 @@ const signupSchema = z.object({
   password: z.string().min(8, 'Use at least 8 characters.'),
 })
 
-export type SignupValues = z.input<typeof signupSchema>
-
 export const signupOptions = formOptions.strictSchema(signupSchema, {
   defaultValues: { username: '', password: '' },
   validators: [
