@@ -2,6 +2,7 @@
   import { expectTypeOf } from 'vitest'
   import { appForm } from '../../adapter/app-form.svelte.js'
   import type { SvelteForm } from '../../../src/index.js'
+  import type { StandardSchemaV1 } from '@tanstack/form-core'
   import {
     NumberField,
     sharedOptions,
@@ -22,6 +23,15 @@
     ...sharedOptions,
     onSubmit: () => {},
   }))
+
+  // The schema helpers keep the field components of a form.
+  const schema = {} as StandardSchemaV1<{ age: number }>
+  const strict = appForm.createAppForm(() =>
+    appForm.appFormOptions.strictSchema(schema, {
+      defaultValues: { age: 0 },
+      fieldComponents: { NumberField },
+    }),
+  )
 </script>
 
 <withNumber.Field name="age">
@@ -45,3 +55,8 @@
     {expectTypeOf(field).toHaveProperty('NumberField')}
   {/snippet}
 </shared.Field>
+<strict.Field name="age">
+  {#snippet children(field)}
+    {expectTypeOf(field).toHaveProperty('NumberField')}
+  {/snippet}
+</strict.Field>
