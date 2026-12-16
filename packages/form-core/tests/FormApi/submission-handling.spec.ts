@@ -874,5 +874,122 @@ describe('form - submission handling', () => {
       expect(form.getFieldMeta('d.c')?.errors).toEqual([{ message: 'W' }])
       expect(form.getFieldMeta('d.e')?.errors).toEqual([])
     })
+
+    it('preserves parent errors when callback writes create or grow containers', async () => {
+      const form = new InternalFormApi<{
+        r: Array<string>
+        rExt: Array<string>
+        u?: { k?: string; other?: string }
+        uExt?: { k?: string; other?: string }
+        n: { k?: string } | null
+      }>({
+        defaultValues: {
+          r: ['x'],
+          rExt: ['x'],
+          n: null,
+        },
+        onSubmit: async ({ formApi, createErrorMap }) => {
+          formApi.setFieldValue('r[1]', 'y')
+          formApi.setFieldValue('u.k', '1')
+          formApi.setFieldValue('n.k', '2')
+          await Promise.resolve()
+          form.setFieldValue('rExt[0]', 'ext')
+          formApi.setFieldValue('rExt[1]', 'y')
+          form.setFieldValue('uExt.other', 'ext')
+          formApi.setFieldValue('uExt.k', '1')
+          return createErrorMap({
+            fields: {
+              r: 'R',
+              u: 'U',
+              n: 'N',
+              rExt: 'RExt',
+              'rExt[1]': 'RExt1',
+              uExt: 'UExt',
+              'uExt.k': 'UExtK',
+            },
+          })
+        },
+      })
+
+      await form.handleSubmit()
+
+      expect(form.getFieldMeta('r')?.errors).toEqual([{ message: 'R' }])
+      expect(form.getFieldMeta('u')?.errors).toEqual([{ message: 'U' }])
+      expect(form.getFieldMeta('n')?.errors).toEqual([{ message: 'N' }])
+      expect(form.getFieldMeta('rExt')?.errors).toEqual([])
+      expect(form.getFieldMeta('rExt[1]')?.errors).toEqual([
+        { message: 'RExt1' },
+      ])
+      expect(form.getFieldMeta('uExt')?.errors).toEqual([])
+      expect(form.getFieldMeta('uExt.k')?.errors).toEqual([
+        { message: 'UExtK' },
+      ])
+    })
+
+    it('does not adopt external edits on no-op array mutator calls', async () => {
+      const form = new InternalFormApi({
+        defaultValues: {
+          a: ['x', 'y'],
+          b: ['x', 'y'],
+          c: ['x', 'y'],
+          d: ['x', 'y'],
+        },
+        onSubmit: async ({ formApi, createErrorMap }) => {
+          await Promise.resolve()
+          formApi.swapFieldValues('a', 0, 0)
+          formApi.moveFieldValue('b', 1, 1)
+          formApi.filterFieldValues('c', () => true)
+          formApi.swapFieldValues('d', 0, 1)
+          return createErrorMap({
+            fields: { a: 'A', b: 'B', c: 'C', d: 'D' },
+          })
+        },
+      })
+
+      const submitPromise = form.handleSubmit()
+      form.setFieldValue('a', ['ext'])
+      form.setFieldValue('b', ['ext', 'z'])
+      form.setFieldValue('c', ['ext'])
+      await submitPromise
+
+      expect(form.getFieldMeta('a')?.errors).toEqual([])
+      expect(form.getFieldMeta('b')?.errors).toEqual([])
+      expect(form.getFieldMeta('c')?.errors).toEqual([])
+      expect(form.getFieldMeta('d')?.errors).toEqual([{ message: 'D' }])
+    })
+
+    it('does not adopt external edits on no-op mutators in group submissions', async () => {
+      const form = new InternalFormApi({
+        defaultValues: {
+          g: {
+            a: ['x', 'y'],
+            b: ['x', 'y'],
+            c: ['x', 'y'],
+          },
+        },
+      })
+      const group = new InternalFormGroupApi({
+        form,
+        name: 'g',
+        onSubmit: async ({ formApi, createValidationError }) => {
+          await Promise.resolve()
+          formApi.swapFieldValues('g.a', 0, 0)
+          formApi.moveFieldValue('g.b', 0, 0)
+          formApi.moveFieldValue('g.c', 0, 1)
+          return createValidationError({
+            fields: { a: 'A', b: 'B', c: 'C' },
+          })
+        },
+      })
+
+      const submitPromise = group.handleSubmit()
+      form.setFieldValue('g.a', ['ext'])
+      form.setFieldValue('g.b', ['ext'])
+      await submitPromise
+
+      expect(form.getFieldMeta('g.a')?.errors).toEqual([])
+      expect(form.getFieldMeta('g.b')?.errors).toEqual([])
+      expect(form.getFieldMeta('g.c')?.errors).toEqual([{ message: 'C' }])
+    })
   })
 })

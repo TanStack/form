@@ -149,19 +149,14 @@ const MUTATORS: ReadonlySet<PropertyKey> = new Set(
 const isObj = (v: unknown): v is Record<NameSegment, unknown> =>
   v !== null && typeof v === 'object'
 
-function canReuse(base: unknown, actual: unknown, skip: NameSegment): boolean {
-  if (!isObj(base) || !isObj(actual)) return false
-  if (Array.isArray(base) || Array.isArray(actual)) {
-    if (!Array.isArray(base) || !Array.isArray(actual)) return false
-    if (base.length !== actual.length) return false
+function sameContainer(a: unknown, b: unknown): boolean {
+  if (!isObj(a) || !isObj(b)) return false
+  if (Array.isArray(a) || Array.isArray(b)) {
+    if (!Array.isArray(a) || !Array.isArray(b)) return false
+    if (a.length !== b.length) return false
   }
-  const skipKey = String(skip)
-  return [...Object.keys(base), ...Object.keys(actual)].every(
-    (k) =>
-      k === skipKey ||
-      (Object.hasOwn(base, k) &&
-        Object.hasOwn(actual, k) &&
-        Object.is(base[k], actual[k])),
+  return [...Object.keys(a), ...Object.keys(b)].every(
+    (k) => Object.hasOwn(a, k) && Object.hasOwn(b, k) && Object.is(a[k], b[k]),
   )
 }
 
@@ -175,9 +170,10 @@ function syncPath(
   const seg = segs[i]!
   const child = isObj(actual) ? actual[seg] : undefined
   const next = syncPath(isObj(base) ? base[seg] : undefined, child, segs, i + 1)
-  return Object.is(next, child) && canReuse(base, actual, seg)
+  const candidate = setBy(base, [seg], () => next)
+  return Object.is(next, child) && sameContainer(actual, candidate)
     ? actual
-    : setBy(base, [seg], () => next)
+    : candidate
 }
 
 function wrapFormApi<T extends InternalFormApi<any>>(
@@ -190,15 +186,29 @@ function wrapFormApi<T extends InternalFormApi<any>>(
       const value: unknown = Reflect.get(target, prop, receiver)
       if (!MUTATORS.has(prop) || typeof value !== 'function') return value
       return (...args: Array<unknown>) => {
+        const before = form._atoms.values.get()
         const res: unknown = Reflect.apply(value, target, args)
+        const after = form._atoms.values.get()
         const tracker = callbackTrackers.get(signal)
-        if (typeof args[0] !== 'string' || !tracker) return res
+        if (
+          typeof args[0] !== 'string' ||
+          !tracker ||
+          Object.is(before, after)
+        ) {
+          return res
+        }
         const segs = nameToFieldNodeSegments(args[0])
         const prefix = groupName ? nameToFieldNodeSegments(groupName) : []
         if (prefix.some((s, i) => i < segs.length && s !== segs[i])) return res
+        if (
+          prop !== 'setFieldValue' &&
+          prop !== 'resetField' &&
+          Object.is(getBy(before, args[0]), getBy(after, args[0]))
+        ) {
+          return res
+        }
         tracker((base) => {
-          const vals = form._atoms.values.get()
-          const act = groupName ? getBy(vals, groupName) : vals
+          const act = groupName ? getBy(after, groupName) : after
           return syncPath(base, act, segs.slice(prefix.length))
         })
         return res
