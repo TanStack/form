@@ -1,6 +1,5 @@
 import { InternalFormGroupApi } from '@tanstack/form-core/internals'
 import { useSelector } from '@tanstack/svelte-store'
-import Subscribe from '../Subscribe.svelte'
 import { withComponentProps } from '../utils.lib.js'
 import type {
   FormApi,
@@ -72,7 +71,5 @@ export function attachGroupComponents(
       internals,
       group._getFormFieldOptions(props, withComponentProps),
     )
-  group.Subscribe = (internals: any, props: any) =>
-    Subscribe(internals, withComponentProps(props, { source: group.atom }))
   return group
 }

@@ -101,8 +101,10 @@ describe('Svelte Form v2 adapter', () => {
     expect(getByTestId('logical-field')).toHaveTextContent(
       'profile.name:Initial',
     )
+    expect(getByTestId('logical-dirty')).toHaveTextContent('false')
     await getByRole('button', { name: 'Update logical' }).click()
     expect(getByTestId('logical-value')).toHaveTextContent('Updated')
+    expect(getByTestId('logical-dirty')).toHaveTextContent('true')
     expect(getByTestId('logical-field')).toHaveTextContent(
       'profile.name:Updated',
     )

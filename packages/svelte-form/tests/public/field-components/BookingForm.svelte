@@ -34,8 +34,6 @@
     {/each}
   {/snippet}
 </form.Field>
-<form.Subscribe selector={(state) => state.values.startDate}>
-  {#snippet children(date)}<output>{date}</output>{/snippet}
-</form.Subscribe>
+<output>{form.state.values.startDate}</output>
 <form.Reset bind:this={controls} />
 <button onclick={() => controls.reset()}>Reset</button>

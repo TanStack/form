@@ -3608,16 +3608,15 @@
       ]
     },
     "source:examples/svelte/field-groups/src/fieldGroups/DateRangeFields.svelte": {
-      "fingerprint": "68b795fc78fe74429b7629b3b7241649f0987e957fd96768a7f457b883bd598e",
+      "fingerprint": "ec8c1a41899f3d9fcb158de41851f693cd02f5f9a6686ec5164c6dac04010dac",
       "snapshot": {
-        "examples/svelte/field-groups/src/fieldGroups/DateRangeFields.svelte": "3bee055962d5399c3ea3b3dc4ad16618404dde5b1673cf7ee4d08d4cae7e9490"
+        "examples/svelte/field-groups/src/fieldGroups/DateRangeFields.svelte": "8fba20cfb4b917e334110dd8cbdef3332a004dd505532dcc3471482aba2b56fc"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
       "outcome": "no-change",
-      "reason": "This svelte example migrates its annotation helpers/shared aliases; the Lit query example additionally types controller updates through shared options. It does not change the shared options or validation task covered by the core skills. Adapter rendering workflows remain an explicit planning gap, so no new skill or redundant source mapping is justified.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Inspected the branch diff for examples/svelte/field-groups/src/fieldGroups/DateRangeFields.svelte against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Compared the example/doc diff with its adapter-owned annotation definitions; reviewed Solid accessor and Lit controller/update semantics where applicable. No runtime check of this adapter example was run."
+        "Changed: examples/svelte/field-groups/src/fieldGroups/DateRangeFields.svelte at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     },
     "source:examples/svelte/large-form/src/components/TextField.svelte": {
@@ -5399,16 +5398,15 @@
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "08abbb6b194c20f6ffa6b83731c73ae4e35d6621c2c5628d423dbc41ab87d3c8",
+      "fingerprint": "6ae8bb5a977e5879884df04f4c41629271083e0800b2c5595324420ffbd9693e",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "029dca1c88e50517a4d59ad57e289587bdb9f7dd218beecc429855e082cee704"
+        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "f66a0cd366281cb50e6f5e693509140c4c0f8624f3a102674a51b62ca1fcc2c0"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
       "outcome": "no-change",
-      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts",
-        "_artifacts/skill_spec.md"
+        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.public.ts": {
@@ -7528,16 +7526,15 @@
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.lib.ts": {
-      "fingerprint": "0dbddc4a3dcd0a5ac8e1ec37375f1d3a2ea560b8dab1b02c6e726e4186d3c6d9",
+      "fingerprint": "d911792a179d0f2bd16669c29086bbea145874ec0567b5a8fa7da3c034af8ef2",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "2d9a74b1bedf3830814adf80970fb3fe7cac664699a9f03de43ff234e959eed6"
+        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "ea00212a51620774d7b1289ad58a76d2a730ea73a7cdcd3e7260b3d1dc971fdd"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
       "outcome": "no-change",
-      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "packages/svelte-form/src/FieldGroup/withFields.lib.ts",
-        "_artifacts/skill_spec.md"
+        "Changed: packages/svelte-form/src/FieldGroup/withFields.lib.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     },
     "source:packages/angular-form/.attw.json": {
@@ -7983,15 +7980,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter.test.ts": {
-      "fingerprint": "6419dcdff3674f3624dea1d339715acc097ce08093d8b708f57f9a38b7a7ff02",
+      "fingerprint": "543d72b8eb1f114dd1e0a7bc3c2f65f218fa59247b0467f1182359e1a1e973a6",
       "snapshot": {
-        "packages/svelte-form/tests/adapter.test.ts": "960b86febad408ae5c4e4e1603e253131704c01e2588dc2415b436d48aab395c"
+        "packages/svelte-form/tests/adapter.test.ts": "70ea1359f3029117ce9c416a7918720f9d82ffd86f3c6701ab66da1525087b4f"
       },
-      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
       "outcome": "no-change",
       "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter.test.ts at 200228540c7b7bd8751eea360d81583c11807774"
+        "Changed: packages/svelte-form/tests/adapter.test.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     },
     "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
@@ -8031,15 +8028,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter/Summary.svelte": {
-      "fingerprint": "f7991442ade7e418e34d1fcf720681886da5b42474c44838a5ab425d7c0b11ca",
+      "fingerprint": "8e36738845714fd6a30523d85595fa645d038b1d358e7913a4a2f71be14142db",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/Summary.svelte": "a4bd26d2503041f3f26212f0d23af4ae4d55f0b1f88a37f61094c5c5b7281a32"
+        "packages/svelte-form/tests/adapter/Summary.svelte": "1116764d53da5ee5d3538afa4a374e431e687d92f6a40d055a039257209207ec"
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter/Summary.svelte in \"feat(svelte-form)!: port the form composition of React\""
+        "Changed: packages/svelte-form/tests/adapter/Summary.svelte at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     },
     "source:packages/svelte-form/tests/adapter/app-form.svelte.ts": {
@@ -8197,16 +8194,15 @@
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/Components.public.ts": {
-      "fingerprint": "9acc84e8ad6ae4b77cb100bfc9f464c209bb1bc2533d24a95eca6449324d672f",
+      "fingerprint": "5edb905f9ab242a11a8c438258fb0f89eab4bb3323569f8b3b2c8cc17cc91697",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/Components.public.ts": "70cccd4119786b240235a718e0a6975a936d024c4c8c36a5bd6d8d5cd66ec72d"
+        "packages/svelte-form/src/SvelteForm/Components.public.ts": "465f65e0327e9e53dfa1d155cf93fca57b0f1b8f461c97ac169a5eeb25f611e5"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
       "outcome": "no-change",
-      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "packages/svelte-form/src/SvelteForm/Components.public.ts",
-        "_artifacts/skill_spec.md"
+        "Changed: packages/svelte-form/src/SvelteForm/Components.public.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/Field.svelte": {
@@ -8236,15 +8232,15 @@
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": {
-      "fingerprint": "52e8d34b50058b37474fdbf654af1ff4a36f39333f81f0854e8057f906caf873",
+      "fingerprint": "686ac227d579d9909149852be86bf51aa7b777b4b2b9d58fd778f8c9d3d540bc",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": "501029f4002c51659955d286301b822ee925bc0f66fdb041b8feb0af015571d9"
+        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": "9768d0be537f081aafd6c3e1158b4358af7a89d9c5e27073824672cf2bdbf769"
       },
-      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
       "outcome": "no-change",
       "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "Changed: packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts at 200228540c7b7bd8751eea360d81583c11807774"
+        "Changed: packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": {
@@ -8261,16 +8257,15 @@
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": {
-      "fingerprint": "fe25f561fdc8864acc7c2bdd2291f422d7ec34859ca4bda2ba011301d4861444",
+      "fingerprint": "f720be80c70b302c4613cc1c457adc6df43887ff405fb8b69a49dfa82f3e3b65",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": "9d6c7ec22986fa269cfed77b48a3412563a4697b07d047559f05353d32aea3cf"
+        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": "b4a440bdf8705937bf9c327806ba3d2fde9a081791f51bd5a01966e6cd2d7e51"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
       "outcome": "no-change",
-      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts",
-        "_artifacts/skill_spec.md"
+        "Changed: packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts": {
@@ -8287,29 +8282,27 @@
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/formApiTypes.public.ts": {
-      "fingerprint": "fcf2475834d61c69b8ba8311a13482a6aa456df3e16fb2f24f20c24fca9ac833",
+      "fingerprint": "3e287edb3afd7122b6489b202054c45f39a061fe1aae082632c128df8d4b79e8",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/formApiTypes.public.ts": "0b70c510630a65b1236dd2c6e77563974be8418c3e6bcefeeddf57dba1c9a628"
+        "packages/svelte-form/src/SvelteForm/formApiTypes.public.ts": "6c069902b8a7ab9bce3bdd89503fd3b0efd0ddd25c424af3d5e965100ca5eeb3"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
       "outcome": "no-change",
-      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "packages/svelte-form/src/SvelteForm/formApiTypes.public.ts",
-        "_artifacts/skill_spec.md"
+        "Changed: packages/svelte-form/src/SvelteForm/formApiTypes.public.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     },
     "source:packages/svelte-form/tests/adapter/BaseForm.svelte": {
-      "fingerprint": "2a54084fa437832a1400278920e5678c2987d5395e0a59b12f371c91d86dcaeb",
+      "fingerprint": "ba2b70c390e233c9abc68dd41f9345b22973fd074f7f0c559760d3f8c57ba014",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/BaseForm.svelte": "74c98031f9a7a836abf4e4641e358053dc5bb231fcf3c8848fe11b4c12bd8bf2"
+        "packages/svelte-form/tests/adapter/BaseForm.svelte": "7330155c199086a6b55a9fa59536bed7d9a55d0888cb93959dd87a076104c47a"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
       "outcome": "no-change",
-      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "packages/svelte-form/tests/adapter/BaseForm.svelte",
-        "_artifacts/skill_spec.md"
+        "Changed: packages/svelte-form/tests/adapter/BaseForm.svelte at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     },
     "source:packages/svelte-form/tests/adapter/FormFieldComponents.svelte": {
@@ -8378,16 +8371,15 @@
       ]
     },
     "source:packages/svelte-form/tests/public/field-components/BookingForm.svelte": {
-      "fingerprint": "0f990e46a16949451579c1a5a3f0465289415e3cb33472930dd0352d4ff138ff",
+      "fingerprint": "4ee68126e06a54af450a84a569a5214eaa24b833223c508e12e6b9218d7964f1",
       "snapshot": {
-        "packages/svelte-form/tests/public/field-components/BookingForm.svelte": "dd76657e7435dc40a3ec94a8c4424b56c26e085d67e0682617e4c265588cbd22"
+        "packages/svelte-form/tests/public/field-components/BookingForm.svelte": "39e7f3767d1db3756f5c363be51b75972d55bf6f576178fab654cc9fc7c4f948"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
       "outcome": "no-change",
-      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
-        "packages/svelte-form/tests/public/field-components/BookingForm.svelte",
-        "_artifacts/skill_spec.md"
+        "Changed: packages/svelte-form/tests/public/field-components/BookingForm.svelte at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     },
     "source:packages/svelte-form/tests/public/field-components/DatePicker.svelte": {
@@ -8551,6 +8543,42 @@
       "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
         "Changed: packages/svelte-form/tests/adapter/ReactiveState.svelte at 200228540c7b7bd8751eea360d81583c11807774"
+      ]
+    },
+    "source:packages/svelte-form/src/Subscribe.svelte": {
+      "fingerprint": "d8854279293a6e2bda52083855b59f73a1d672e35c030ba6ae6dd767cae71655",
+      "snapshot": {
+        "packages/svelte-form/src/Subscribe.svelte": null
+      },
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
+      "outcome": "no-change",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/Subscribe.svelte at 63475c00f4d35f8308510620fe27fa899f57782e"
+      ]
+    },
+    "source:packages/svelte-form/src/reactiveState.lib.ts": {
+      "fingerprint": "3cc4321cefa41e5a75fbe2941db884794bc2696e5ec4e85b9f251449f47ce4c9",
+      "snapshot": {
+        "packages/svelte-form/src/reactiveState.lib.ts": "dcfd85a8b05c8863c30613890cd0ca8f168a168a79bfb2034b8a34bbba3138f3"
+      },
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
+      "outcome": "no-change",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/reactiveState.lib.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/NameFieldsImpl.svelte": {
+      "fingerprint": "3027bb97f5337a30573929c7717d0001e338d4a20d2b0a71a16d60b49a1e1f78",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/NameFieldsImpl.svelte": "e5bfd4dbe698e0bcc7829dbac2ef583a764a3e9218a72e12e68d5a1347c5d023"
+      },
+      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
+      "outcome": "no-change",
+      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/NameFieldsImpl.svelte at 63475c00f4d35f8308510620fe27fa899f57782e"
       ]
     }
   }
