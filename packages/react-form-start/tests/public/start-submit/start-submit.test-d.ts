@@ -6,18 +6,21 @@ import { createStartSubmit, useFormSubmit } from '../../../src'
 
 const options = formOptions({
   defaultValues: { name: '' },
+  onSubmitMeta: { draft: false },
   validators: [
+    { triggers: ['change'], run: () => undefined },
     {
       triggers: ['server'],
       run: ({ value, createOutput }) => createOutput(value.name.length),
     },
   ],
+  onSubmit: ({ meta }) => meta.draft,
 })
 const builder = createStartSubmit(options)
 const signup = builder.handler(
   ({ validatorOutputs, createOutput, createValidationError }) => {
-    const [length] = validatorOutputs
-    expectTypeOf(length).toEqualTypeOf<number>()
+    expectTypeOf(validatorOutputs).toEqualTypeOf<[undefined, number]>()
+    const [, length] = validatorOutputs
     if (!length) return createValidationError({ message: 'Required', code: 42 })
     return createOutput({ length })
   },

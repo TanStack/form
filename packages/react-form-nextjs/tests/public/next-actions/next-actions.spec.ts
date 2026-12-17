@@ -53,6 +53,7 @@ it('runs server validation before submitting decoded values', async () => {
   const onSubmit = vi.fn(() => undefined)
   const { action } = createNextActions(options, {
     decode: () => ({ name: '', password: '' }),
+    getValuesToRestore: () => undefined,
     onSubmit,
   })
   const result = await action(undefined, new FormData())
@@ -66,6 +67,7 @@ it('forwards decoder rejections', async () => {
     decode: async () => {
       throw error
     },
+    getValuesToRestore: () => undefined,
     onSubmit: () => undefined,
   })
   await expect(action(undefined, new FormData())).rejects.toBe(error)

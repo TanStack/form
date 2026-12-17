@@ -18,7 +18,8 @@
     "nextjs",
     "react",
     "tanstack",
-    "form"
+    "form",
+    "tanstack-intent"
   ],
   "scripts": {
     "clean": "premove ./build ./dist",
@@ -39,7 +40,8 @@
     "node": ">=18"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills/nextjs-server-actions"
   ],
   "dependencies": {
     "@tanstack/form-core": "workspace:*"

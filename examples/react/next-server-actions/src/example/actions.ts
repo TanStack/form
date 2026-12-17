@@ -14,6 +14,8 @@ const { submit, action } = createNextActions(formOpts, {
     const { username, age } = decode<FormValues>(data, { numbers: ['age'] })
     return { username, age }
   },
+  // This form has no sensitive fields.
+  getValuesToRestore: (value) => value,
   onSubmit: ({ value, createErrorMap }) => {
     if (isReservedUsername(value)) {
       const errors = createErrorMap()

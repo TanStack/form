@@ -1,18 +1,10 @@
 import { createServerSubmit } from '@tanstack/form-core'
 import type {
-  FormOptions,
-  ServerSubmitConfig,
+  AnyFormOptions,
+  ServerSubmitHandler,
   ServerSubmitReturn,
+  ServerSubmitReturnFor,
 } from '@tanstack/form-core'
-
-type SharedOptions<TValues, TValidators, TMeta> = FormOptions<
-  TValues,
-  unknown[],
-  TValidators,
-  unknown,
-  unknown,
-  TMeta
->
 
 type SubmitResult<
   TValues,
@@ -22,7 +14,26 @@ type SubmitResult<
   ReturnType<typeof createServerSubmit<TValues, [], TValidators, TResult>>
 >
 
-type Decode<TValues> = (data: FormData) => TValues | Promise<TValues>
+interface NextActionsConfig<
+  TOptions extends AnyFormOptions,
+  TResult extends ServerSubmitReturnFor<TOptions>,
+> {
+  onSubmit: ServerSubmitHandler<TOptions, TResult>
+  decode?: never
+  getValuesToRestore?: never
+}
+
+interface NativeOptions<TValues> {
+  decode: (data: FormData) => TValues | Promise<TValues>
+  getValuesToRestore: (value: TValues) => TValues | undefined
+}
+
+interface NextActionsConfigWithDecode<
+  TOptions extends AnyFormOptions,
+  TResult extends ServerSubmitReturnFor<TOptions>,
+> extends NativeOptions<TOptions['defaultValues']> {
+  onSubmit: ServerSubmitHandler<TOptions, TResult>
+}
 
 export interface NextActions<
   TValues,
@@ -44,43 +55,39 @@ export interface NextActionsWithDecode<
 }
 
 export function createNextActions<
-  TValues,
-  TValidators,
-  TResult extends ServerSubmitReturn<TValues, unknown>,
-  TMeta = undefined,
+  TOptions extends AnyFormOptions,
+  TResult extends ServerSubmitReturnFor<TOptions>,
 >(
-  options: SharedOptions<TValues, TValidators, TMeta>,
-  config: ServerSubmitConfig<NoInfer<TValues>, TValidators, [], TResult> & {
-    decode: Decode<NoInfer<TValues>>
-  },
-): NextActionsWithDecode<TValues, TValidators, TResult>
+  options: TOptions,
+  config: NextActionsConfigWithDecode<NoInfer<TOptions>, TResult>,
+): NextActionsWithDecode<
+  TOptions['defaultValues'],
+  TOptions['validators'],
+  TResult
+>
 
 export function createNextActions<
-  TValues,
-  TValidators,
-  TResult extends ServerSubmitReturn<TValues, unknown>,
-  TMeta = undefined,
+  TOptions extends AnyFormOptions,
+  TResult extends ServerSubmitReturnFor<TOptions>,
 >(
-  options: SharedOptions<TValues, TValidators, TMeta>,
-  config: ServerSubmitConfig<NoInfer<TValues>, TValidators, [], TResult> & {
-    decode?: never
-    getValuesToRestore?: never
-  },
-): NextActions<TValues, TValidators, TResult>
+  options: TOptions,
+  config: NextActionsConfig<NoInfer<TOptions>, TResult>,
+): NextActions<TOptions['defaultValues'], TOptions['validators'], TResult>
 
 export function createNextActions<
-  TValues,
-  TValidators,
-  TResult extends ServerSubmitReturn<TValues, unknown>,
-  TMeta = undefined,
+  TOptions extends AnyFormOptions,
+  TResult extends ServerSubmitReturnFor<TOptions>,
 >(
-  options: SharedOptions<TValues, TValidators, TMeta>,
-  config: ServerSubmitConfig<TValues, TValidators, [], TResult> & {
-    decode?: Decode<TValues>
-  },
+  options: TOptions,
+  config:
+    | NextActionsConfig<TOptions, TResult>
+    | NextActionsConfigWithDecode<TOptions, TResult>,
 ) {
-  const handler = createServerSubmit(options, config)
-  const submit = async (value: TValues) => handler({ value })
+  const handler = createServerSubmit(options, {
+    onSubmit: config.onSubmit,
+    getValuesToRestore: config.getValuesToRestore ?? (() => undefined),
+  })
+  const submit = async (value: TOptions['defaultValues']) => handler({ value })
   const { decode } = config
   if (!decode) return { submit }
 

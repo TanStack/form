@@ -44,7 +44,8 @@
     "skills/form-options",
     "skills/listeners",
     "skills/schema-validation",
-    "skills/validation"
+    "skills/validation",
+    "skills/custom-server-submission"
   ],
   "dependencies": {
     "@tanstack/store": "^0.11.3"

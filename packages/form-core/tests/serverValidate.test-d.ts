@@ -2,15 +2,61 @@ import { describe, expectTypeOf, it } from 'vitest'
 import { z } from 'zod'
 import { createServerSubmit, formOptions } from '../src'
 import type {
+  AnyFormOptions,
   FieldValidators,
   FormApi,
   FormGroupValidators,
+  ServerSubmitHandler,
   ServerSubmitOptions,
+  ServerSubmitReturnFor,
 } from '../src'
 
 type Values = { name: string }
 
 describe('server validation types', () => {
+  it('infers the submit callback and result for a custom adapter', async () => {
+    function createAdapter<
+      TOptions extends AnyFormOptions,
+      TResult extends ServerSubmitReturnFor<TOptions>,
+      TArgs extends unknown[] = [],
+    >(
+      options: TOptions,
+      onSubmit: ServerSubmitHandler<TOptions, TResult, TArgs>,
+    ) {
+      const submit = createServerSubmit(options, { onSubmit })
+      return (value: TOptions['defaultValues'], ...args: TArgs) =>
+        submit({ value }, ...args)
+    }
+
+    const options = formOptions({
+      defaultValues: { name: '' },
+      validators: [
+        { triggers: ['change'], run: () => undefined },
+        {
+          triggers: ['server'],
+          run: z.object({ name: z.string().transform((name) => name.length) }),
+        },
+      ],
+    })
+    const save = createAdapter(
+      options,
+      async ({ value, validatorOutputs, createOutput }, id: number) => {
+        expectTypeOf(value).toEqualTypeOf<Values>()
+        expectTypeOf(validatorOutputs).toEqualTypeOf<
+          [undefined, { name: number }]
+        >()
+        return createOutput({ id, length: validatorOutputs[1].name })
+      },
+    )
+    expectTypeOf(save).parameters.toEqualTypeOf<[Values, number]>()
+    const result = await save({ name: 'Tony' }, 1)
+    expectTypeOf(result.values).toEqualTypeOf<Values | undefined>()
+    if (result.success)
+      expectTypeOf(result.data).toEqualTypeOf<{ id: number; length: number }>()
+    // @ts-expect-error Return data through createOutput.
+    createAdapter(options, () => ({ id: 1 }))
+  })
+
   it('rejects passing the entire onSubmit context to a server action', () => {
     const options = { defaultValues: { name: '' } }
     const save = createServerSubmit(options, { onSubmit: () => undefined })

@@ -1,30 +1,33 @@
 # TanStack Form skill spec
 
-The first batch covers shared form configuration and validation in `@tanstack/form-core`. Every adapter can use this guidance through its form options and core dependency. React's public examples provide the current usage patterns. The second batch adds six React-specific workflows in `@tanstack/react-form`. The form-group batch adds multi-step validation and submission. The splitting batch adds typed section props and reusable field controls. The listener batch adds framework-agnostic form and field side effects in form-core.
+The first batch covers shared form configuration and validation in `@tanstack/form-core`. Every adapter can use this guidance through its form options and core dependency. React's public examples provide the current usage patterns. The second batch adds six React-specific workflows in `@tanstack/react-form`. The form-group batch adds multi-step validation and submission. The splitting batch adds typed section props and reusable field controls. The listener batch adds framework-agnostic form and field side effects in form-core. The server submission batch covers Next.js, TanStack Start and a core fallback for custom integrations.
 
 ## Domains and skill inventory
 
-| Domain             | Skill                  | Type      | Coverage                                                                                                  |
-| ------------------ | ---------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
-| Form configuration | `form-options`         | core      | Inline and shared options, inferred defaults, schema helpers, submission metadata, recursive field types. |
-| Validation         | `schema-validation`    | core      | Standard Schema providers, parsing helpers, mutable errors, transforms, parsed submission output.         |
-| Validation         | `validation`           | core      | Interaction and submission timing, predicates, async checks, error routing, watches, submission metadata. |
-| Form side effects  | `listeners`            | core      | Dependent updates, event scope, watches, debounce, async cancellation, submission metadata.               |
-| Form configuration | `async-initial-values` | framework | Async defaults, touched edits, refetch policies, record changes, reset.                                   |
-| React composition  | `app-forms`            | framework | Registered field/form controls, injected props, value matching, shared defaults, error inference.         |
-| React composition  | `splitting-forms`      | framework | Typed form props, value-specific field controls, shared options, one parent form instance.                |
-| React composition  | `form-context`         | framework | Typed providers and hooks, shared error types, nearest owner, explicit subscriptions.                     |
-| React fields       | `arrays`               | framework | Array controls, element inference, structural methods, stable keys, meta subscriptions.                   |
-| React composition  | `field-groups`         | framework | Virtual field contracts, bindings, watched paths, composition, registered controls.                       |
-| React rendering    | `subscriptions`        | framework | Subscribe and useSelector, atom shapes, snapshot reads, component scope.                                  |
-| React composition  | `form-groups`          | framework | Multi-step navigation, scoped submission, relative paths, complete validation after step unmount.         |
+| Domain             | Skill                      | Type      | Coverage                                                                                                  |
+| ------------------ | -------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
+| Form configuration | `form-options`             | core      | Inline and shared options, inferred defaults, schema helpers, submission metadata, recursive field types. |
+| Validation         | `schema-validation`        | core      | Standard Schema providers, parsing helpers, mutable errors, transforms, parsed submission output.         |
+| Validation         | `validation`               | core      | Interaction and submission timing, predicates, async checks, error routing, watches, submission metadata. |
+| Form side effects  | `listeners`                | core      | Dependent updates, event scope, watches, debounce, async cancellation, submission metadata.               |
+| Form configuration | `async-initial-values`     | framework | Async defaults, touched edits, refetch policies, record changes, reset.                                   |
+| React composition  | `app-forms`                | framework | Registered field/form controls, injected props, value matching, shared defaults, error inference.         |
+| React composition  | `splitting-forms`          | framework | Typed form props, value-specific field controls, shared options, one parent form instance.                |
+| React composition  | `form-context`             | framework | Typed providers and hooks, shared error types, nearest owner, explicit subscriptions.                     |
+| React fields       | `arrays`                   | framework | Array controls, element inference, structural methods, stable keys, meta subscriptions.                   |
+| React composition  | `field-groups`             | framework | Virtual field contracts, bindings, watched paths, composition, registered controls.                       |
+| React rendering    | `subscriptions`            | framework | Subscribe and useSelector, atom shapes, snapshot reads, component scope.                                  |
+| React composition  | `form-groups`              | framework | Multi-step navigation, scoped submission, relative paths, complete validation after step unmount.         |
+| Server submission  | `custom-server-submission` | core      | Custom transport, server validation, native snapshots, result handling and resets.                        |
+| Server submission  | `nextjs-server-actions`    | framework | Next.js Server Actions, typed submission, FormData decoding and safe native restoration.                  |
+| Server submission  | `start-server-functions`   | framework | Start server functions, route POSTs, redirects and one-time loader state.                                 |
 
-The four core skills ship under `packages/form-core/skills/<name>/SKILL.md`; React skills ship under `packages/react-form/skills/<name>/SKILL.md`. Provider details live in `schema-validation/references/schema-providers.md`. The skills link to each other only when another task becomes relevant; none requires loading the full batch.
+The five core skills ship under `packages/form-core/skills/<name>/SKILL.md`; React skills ship under `packages/react-form/skills/<name>/SKILL.md`. The two framework-specific server skills and their example files ship with `@tanstack/react-form-nextjs` and `@tanstack/react-form-start` respectively. Provider details live in `schema-validation/references/schema-providers.md`. The skills link to each other only when another task becomes relevant; none requires loading the full batch.
 
 ## Consequential decisions
 
 - Keep the first batch in form-core, as requested. Examples export configuration without framework hooks or JSX. Consumers retain their adapter and can import shared helpers from its public package.
-- Target the checked-out v2.0.0-alpha.3 API. Use ordered validator arrays with `run`, rather than v1 event-keyed validator objects.
+- Target the checked-out v2 API. Each skill records the version it was checked against. Use ordered validator arrays with `run`, rather than v1 event-keyed validator objects.
 - Use `formOptions` for extracted options and the schema helpers when schema input types should determine values. Both schema helpers retain runtime identity and require separate validator registration.
 - Do not supply explicit generic arguments to form creation or options helpers. Type application defaults or use schema helpers to guide inference. Application data types and supported form utility types remain appropriate.
 - Keep recursive value inference in `form-options`. Paths and values stay precise until a type repeats; deeper paths accept arbitrary suffixes and use reachable value unions including `undefined`. Recursive object/array unions accept both path forms; reachable `unknown` or `any` can erase value precision. Narrow those values for specific controls, or use a finite editable shape when every path requires precise checking. Package ownership and prerequisites stay unchanged.
@@ -49,15 +52,18 @@ The four core skills ship under `packages/form-core/skills/<name>/SKILL.md`; Rea
 
 The domain map records the source and remedy for each assessed failure:
 
-| Skill               | Failure modes                                                                                                                                                                                                                 |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `form-options`      | Supplying library-managed generics; assuming schema helpers validate; losing value or metadata inference; expecting exact paths and values throughout recursive data.                                                         |
-| `schema-validation` | Expecting transforms in editable values; returning parsed data without `createOutput`; inspecting errors without returning them; using synchronous parsing for async results.                                                 |
-| `validation`        | Using v1 configuration; confusing triggers, submission, and visibility; assuming field-error routing applies only to schemas or happens inside the callback; reading metadata without checking the event or optional context. |
-| `listeners`         | Confusing watched context with the event source; awaiting listener work through submission; assuming unmount cancellation or parent form notifications across groups.                                                         |
-| `app-forms`         | Treating explicit undefined like omission for replacement defaults; sharing validators or error boundaries as hook defaults.                                                                                                  |
-| `splitting-forms`   | Creating a separate form; erasing field types; expecting concrete errors from `ReactFormField`; omitting shared `onSubmitMeta`.                                                                                               |
-| `form-context`      | Assuming shared form errors have only the validators' custom properties when a submission handler can be supplied later.                                                                                                      |
+| Skill                      | Failure modes                                                                                                                                                                                                                 |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `form-options`             | Supplying library-managed generics; assuming schema helpers validate; losing value or metadata inference; expecting exact paths and values throughout recursive data.                                                         |
+| `schema-validation`        | Expecting transforms in editable values; returning parsed data without `createOutput`; inspecting errors without returning them; using synchronous parsing for async results.                                                 |
+| `validation`               | Using v1 configuration; confusing triggers, submission, and visibility; assuming field-error routing applies only to schemas or happens inside the callback; reading metadata without checking the event or optional context. |
+| `listeners`                | Confusing watched context with the event source; awaiting listener work through submission; assuming unmount cancellation or parent form notifications across groups.                                                         |
+| `app-forms`                | Treating explicit undefined like omission for replacement defaults; sharing validators or error boundaries as hook defaults.                                                                                                  |
+| `splitting-forms`          | Creating a separate form; erasing field types; expecting concrete errors from `ReactFormField`; omitting shared `onSubmitMeta`.                                                                                               |
+| `form-context`             | Assuming shared form errors have only the validators' custom properties when a submission handler can be supplied later.                                                                                                      |
+| `custom-server-submission` | Forwarding the client context, returning sensitive native input or expecting later snapshots to overwrite edits.                                                                                                              |
+| `nextjs-server-actions`    | Passing only submit to the hook, dropping the hydrated result or returning sensitive native values.                                                                                                                           |
+| `start-server-functions`   | Mixing the native strategies, omitting persistence before a redirect or reading a consumed cookie.                                                                                                                            |
 
 Editable input and parsed output have different types and lifetimes. The options and schema skills explain that boundary together. Validation timing and error visibility are separate policies, so the schema skill routes scheduling questions to the validation skill.
 
@@ -76,6 +82,9 @@ Reuse the existing checks. This batch changes guidance and packaging, so it does
 | Configure validation and delayed error visibility                  | Mount errors and pending validation are visible when configured; hidden errors block submission and become visible after an attempt.                            | React `public/validation-execution/mount-validation.spec.tsx`; `public/error-visibility/error-visibility.spec.tsx`.                              |
 | Select a typed action for form or group submission                 | Defaults and overrides reach the attempt's callbacks, validators, and listeners; interaction events carry no metadata.                                          | React `public/submission-handling/SubmitMetadata*.test-d.tsx`, `submit-metadata.spec.tsx`, and `submit-metadata-events.spec.tsx`.                |
 | Clear a dependent selection and debounce draft saves               | Country changes clear city; city edits remain; superseded or reset saves cannot apply completion effects; submission proceeds independently.                    | Disposable checks of the exact core skill examples through the React public API.                                                                 |
+| Connect a custom endpoint without a framework integration          | Only server validators supply parsed output. The client receives the full result and native restoration omits secrets.                                          | Core `serverValidate` and `validation-output`, React `public/server-submit`.                                                                     |
+| Submit a Next.js form before and after hydration                   | Server errors preserve safe input. A successful submission clears it while keeping success visible.                                                             | Next.js `public/next-actions` and `public/form-submit`, React `public/server-submit`.                                                            |
+| Restore a Start form after a redirect or route POST                | Hydrated submissions return state directly. Only the redirect consumes a cookie.                                                                                | Start `public/start-submit` and the two Start example routes.                                                                                    |
 
 Compile all TypeScript skill examples against the public core entry point and installed schema providers. Run Intent structural validation and maintainer checks separately from runtime and type checks. Record the actual outcomes below after execution.
 
@@ -83,16 +92,19 @@ Compile all TypeScript skill examples against the public core entry point and in
 
 Keep task success and observed skill loading as separate results. These prompts define cases; they are not recorded activation evidence.
 
-| Skill               | Should load                                                                                                                        | Adjacent task that should not load it                     |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `form-options`      | “Share the signup configuration across two TanStack forms. The account type can be personal or business, and age starts empty.”    | “Style this React form's submit button.”                  |
-| `schema-validation` | “Use our existing Valibot schema with TanStack Form and submit its parsed result.”                                                 | “Design a database schema for account storage.”           |
-| `validation`        | “Validate this TanStack form on blur and after the first submit, debounce the username lookup, and hide errors until interaction.” | “Replace this React input with a different UI component.” |
-| `listeners`         | “Clear the selected city when country changes, and debounce draft saving in our TanStack form.”                                    | “Show a live character count beside this input.”          |
+| Skill                      | Should load                                                                                                                        | Adjacent task that should not load it                     |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `form-options`             | “Share the signup configuration across two TanStack forms. The account type can be personal or business, and age starts empty.”    | “Style this React form's submit button.”                  |
+| `schema-validation`        | “Use our existing Valibot schema with TanStack Form and submit its parsed result.”                                                 | “Design a database schema for account storage.”           |
+| `validation`               | “Validate this TanStack form on blur and after the first submit, debounce the username lookup, and hide errors until interaction.” | “Replace this React input with a different UI component.” |
+| `listeners`                | “Clear the selected city when country changes, and debounce draft saving in our TanStack form.”                                    | “Show a live character count beside this input.”          |
+| `custom-server-submission` | “Our framework has no TanStack Form integration. Wire a signup form to our own endpoint and restore safe input after a POST.”      | “Use Next.js Server Actions for signup.”                  |
+| `nextjs-server-actions`    | “Make our Next.js TanStack signup form work before JavaScript loads and show rejected usernames beside the input.”                 | “Style the signup page in Next.js.”                       |
+| `start-server-functions`   | “Return our TanStack Start signup form to the same page with its field errors after a redirect.”                                   | “Fetch user data in a Start loader.”                      |
 
 ## Remaining work
 
-- The six React workflows are covered by the second batch, and the form-group batch covers scoped wizard validation and submission. Shared listeners now have a framework-agnostic core skill. Other adapter workflows and server integrations remain unassessed. Shared array mechanics may justify later core guidance; the React batch owns the rendering workflow.
+- The six React workflows are covered by the second batch, and the form-group batch covers scoped wizard validation and submission. Shared listeners now have a framework-agnostic core skill. Next.js and Start cover server submission, with a core fallback for custom transports. Other adapters and server integrations remain unassessed. Shared array mechanics may justify later core guidance; the React batch owns the rendering workflow.
 - The first consumer evaluation passed one positive task per skill, as recorded below. Adjacent negative activation tasks, repeated prompts, other agents or models, and a without-skill comparison remain unmeasured. These are possible follow-up evaluations.
 
 ## Coverage and batch history
@@ -275,3 +287,35 @@ React fresh-consumer evaluation:
 - Verification: Intent validates all four core skills. The core build and publint pass, and the React package type check passes with the disposable public fixtures included. All three exact TypeScript examples compile against the packed public core declarations with no framework ambient types. The local archive includes the listener skill and its relative links resolve.
 - All 50 focused React browser checks pass across normal and Strict Mode: 12 disposable example and listener checks plus 38 existing checks for field changes, group event boundaries, cross-group watches, and submission metadata. The disposable checks cover dependent-selection updates, repeated-edit debounce, superseded and reset save completion, submission proceeding without awaiting a listener, watched-field context, and explicit field-unmount cancellation. Checks, examples, and the local archive are preserved under `/tmp/tanstack-listeners-evaluation-4euwbU/`; temporary repository fixtures were removed afterward.
 - The packed skill appears in the Intent catalog and loads in a disposable consumer with an explicit core source allowlist. This verifies packaging and CLI loading; fresh consumer agent discovery, task selection, and non-React adapter runtime evaluation remain unmeasured.
+
+### React server submission batch — 2026-12-17
+
+- Reviewed `9e5e46709` with workspace version `2.0.0-alpha.4`. Use the checked-out public exports for this draft. The older migration guide describes different server helpers.
+- Ship one self-contained skill per integration. The Next.js hook returns action state, an action and the hydrated callback. The Start hook returns only the callback. Keep the two native Start strategies together because the decision depends on how the same form should receive its result.
+- Updated `schema-validation` to distinguish client submission from server triggers and point to the moved Next.js schema example. The server callbacks consume parsed output in validator order.
+- Keep complete examples in each package so the shared options, server code and client code can be compiled together. Import shared Next.js options from form-core because the React entry pulled client hooks into the Next.js 16.3 webpack server build.
+- Both adapter builds, publint and archive checks passed. Each archive contains one skill and its three example files. Intent validated both skills and the four core skills. Focused suites passed 8 Next.js, 13 Start, 34 React server submission and 9 core output checks.
+- Strict TypeScript and production builds passed for disposable Next.js, Start redirect and Start route POST apps. Chromium checks passed with and without JavaScript for all three. They checked server validation, reserved names with whitespace, edit retention, one POST per submission, reset and success. The redirect result disappeared on reload. Removing `persist()` from a disposable copy caused the native error check to fail as expected.
+- Two fresh consumer agents each saw the packed adapter plus React and core through the local Intent catalog. Each reported loading only its matching adapter skill and reading all three assets. Both built a username signup at `/` with a three-character minimum, a server rejection of `admin`, retained input on failure and cleared input on success. The Next.js task required Server Actions before and after hydration. The Start task required one-time redirect state without JavaScript and an in-page submit with JavaScript. Both implementations passed strict TypeScript, production builds and the same Chromium checks. One positive attempt per package does not measure negative activation or reliability.
+
+### Custom server submission — 2026-12-17
+
+- Added `@tanstack/form-core#custom-server-submission` for applications without a suitable integration and authors building one. The two framework skills remain independent. Their public APIs differ even though both call `createServerSubmit`. Some overlap keeps each workflow usable on its own.
+- Reviewed the core handler, public types and adapter implementations at `9e5e46709` (workspace version `2.0.0-alpha.4`). The transport supplies decoded values, trusted arguments and the native flag. The handler validates, selects safe restoration values when configured and returns a result for the client to apply.
+- Core type checking, 29 core checks and 34 React server submission checks passed. The packaged example compiled under strict TypeScript. A disposable transport exercised invalid, taken and successful signups. Removing the restoration filter caused the same checks to detect a password in a failed native response.
+- One fresh consumer built a signup integration for a backend without a framework adapter. It reported loading `custom-server-submission`, `form-options` and `schema-validation` from the local core archive. Its implementation passed strict compilation and the same transport checks. This exercise used an injected request function. It did not test an HTTP server or measure negative activation.
+
+### Explicit Next.js restoration — 2026-12-17
+
+- With the working tree changes to `createNextActions` on top of `9e5e46709`, native Next.js submissions require both `decode` and `getValuesToRestore`. Hydrated-only configurations omit both. The bundled signup example already selects the username explicitly. Direct core callers still get the submitted values by default.
+- Updated the Next.js guidance, the scope of the core default and the domain map. The skill tree already tracks the changed action factory, examples and public tests. The Next.js build, type check and all eight adapter checks passed. Disposable public API checks verified that the types reject either option alone and that an untyped native call without a restoration callback omits the snapshot.
+
+### Reusable server adapters — 2026-12-17
+
+- Added a custom adapter example that takes options inferred by `formOptions`. `ServerSubmitHandler` derives the callback context from those options. `ServerSubmitReturnFor` constrains the inferred return type so success data and validation errors stay specific. Next.js and Start use both helpers and keep their own transport APIs.
+- The core, Next.js and Start type checks, builds and publint passed. The core skill examples compiled against the built declarations, including checks for incorrect inputs, forwarded arguments and error types. All five Next.js and Start example projects type-checked. The focused suites passed 29 core, 9 Next.js, 13 Start and 34 React checks.
+
+### Shared and server-only validation — 2026-12-17
+
+- Updated the schema and three server submission skills to distinguish validator scheduling from which modules the browser loads. The signup examples share the minimum length rule and check availability in the server callback. The core example identifies `register` as the application's account creation function.
+- Built disposable Next.js and Start examples with `triggers: ['server']` and `skipOnSubmit: true`. In the Next.js webpack build and both Start native strategies, a distinct string in the shared validator appeared in client and server JavaScript. A string used only in the server callback appeared only in server JavaScript.

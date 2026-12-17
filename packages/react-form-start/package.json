@@ -18,7 +18,8 @@
     "tanstack-start",
     "react",
     "tanstack",
-    "form"
+    "form",
+    "tanstack-intent"
   ],
   "scripts": {
     "clean": "premove ./build ./dist",
@@ -39,7 +40,8 @@
     "node": ">=18"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills/start-server-functions"
   ],
   "dependencies": {
     "@tanstack/form-core": "workspace:*",
