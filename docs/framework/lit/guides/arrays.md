@@ -30,13 +30,21 @@ export class TestForm extends LitElement {
             name: `people`,
           },
           (peopleField) => {
-            return html`${repeat(
-              peopleField.state.value,
-              (_, index) => index,
-              (_, index) => {
-                return html` // ... `
-              },
-            )} `
+            return html`
+              ${repeat(
+                peopleField.state.value,
+                (_, index) => index,
+                (_, index) => {
+                  return html`<!-- Render the person fields here -->`
+                },
+              )}
+              <button
+                type="button"
+                @click=${() => peopleField.pushValue({ name: '', age: '' })}
+              >
+                Add Person
+              </button>
+            `
           },
         )}
       </form>
@@ -45,15 +53,7 @@ export class TestForm extends LitElement {
 }
 ```
 
-This will generate the mapped HTML every time you run pushValue on the field:
-
-```html
-<div class="container">
-  <button type="button" @click="${()" ="">
-    { peopleField.pushValue({name: "",age: ""}) }}> Add Person
-  </button>
-</div>
-```
+Clicking **Add Person** calls `pushValue` on the array field. The button stays below the rows rendered by `repeat`.
 
 Finally, you can use a subfield like so:
 
@@ -83,6 +83,13 @@ return html`
 ## Full Example
 
 ```typescript
+import { LitElement, html } from 'lit'
+import { customElement } from 'lit/decorators.js'
+
+import { TanStackFormController } from '@tanstack/lit-form'
+import { repeat } from 'lit/directives/repeat.js'
+
+@customElement('test-form')
 export class TestForm extends LitElement {
   #form = new TanStackFormController(this, {
     defaultValues: {
@@ -95,6 +102,7 @@ export class TestForm extends LitElement {
         id="form"
         @submit=${(e: Event) => {
           e.preventDefault();
+          void this.#form.api.handleSubmit();
         }}
       >
         <h1>Please enter your details</h1>
@@ -165,6 +173,7 @@ export class TestForm extends LitElement {
       </form>
     `;
   }
+}
 
 declare global {
   interface HTMLElementTagNameMap {
