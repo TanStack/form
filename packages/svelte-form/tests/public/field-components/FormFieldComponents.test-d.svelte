@@ -23,6 +23,16 @@
     ...sharedOptions,
     onSubmit: () => {},
   }))
+  appForm.useAppForm(() => ({
+    defaultValues: { name: '' },
+    // @ts-expect-error A component can't replace a namespace of the hook.
+    fieldComponents: { inputs: NumberField },
+  }))
+  appForm.useAppForm(() => ({
+    defaultValues: { name: '' },
+    // @ts-expect-error `reset` is a member of the form.
+    fieldComponents: { reset: NumberField },
+  }))
 
   // The schema helpers keep the field components of a form.
   const schema = {} as StandardSchemaV1<{ age: number }>

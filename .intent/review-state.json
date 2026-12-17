@@ -1327,15 +1327,15 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": {
-      "fingerprint": "fa7c7290adc11b426e1d13abeb0bdea7040dfa444bf43308e9d0d3d46aa19ebe",
+      "fingerprint": "79b9902fa152ec9bb84cbda7249b73f12f7913b75d7b17aa515756b029439db1",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": "5ca011aa9df39b6e2ce0a9475bee9adcfad1c5e84b46cff00461d44de5a63d93"
+        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": "848a5b9bdc02bde59cb3b4f75c4f18750ab04505fb908c8ebb742a55e1297137"
       },
-      "head": "faf9a850f39db645aab674dce917272cacd9d38f",
+      "head": "41abc09d9a5735acb4cb3509187238f2f22c6c0c",
       "outcome": "no-change",
-      "reason": "useAppForm and appFormOptions of the Svelte adapter take fieldComponents of one form, merged into the component tree of createFormHook. form-core exports two types for adapters to type their own options helper; the omitted-onSubmit marker becomes an exported interface so inferred options can name it. No skill describes either, and no skill covers the Svelte adapter's form composition; all three planning documents are unaffected.",
+      "reason": "The Svelte adapter's createFormHook, useAppForm and appFormOptions check registered components in types: a form's own field components must fit the hook's entries of the same name, and no component may take a name the form already uses. No skill covers the Svelte adapter's composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/createFormHookTypes.public.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/src/AppForm/createFormHookTypes.public.ts in \"feat(svelte-form): check per-form field components and component names\""
       ]
     },
     "source:packages/svelte-form/src/AppForm/initializeAppForm.lib.ts": {
@@ -6033,15 +6033,27 @@
       ]
     },
     "source:packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": {
-      "fingerprint": "fbe6c09fd26adf5b56a20ba578d26a5dde8b905d86a20743891cad8caef49502",
+      "fingerprint": "70cbb21d5e8d812049dc090a7b422e1729d378157b50a499bbab892e0fb129cc",
       "snapshot": {
-        "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": "53b481125c2b91012acd1c869d12e84ffbda7bf2e5970aa70a91934958cfe106"
+        "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": "a5943212adf4b3965f2a41c5c6ff9f13a8b0a2805b6a2c30a03405473469a210"
       },
-      "head": "faf9a850f39db645aab674dce917272cacd9d38f",
+      "head": "41abc09d9a5735acb4cb3509187238f2f22c6c0c",
       "outcome": "no-change",
-      "reason": "useAppForm and appFormOptions of the Svelte adapter take fieldComponents of one form, merged into the component tree of createFormHook. form-core exports two types for adapters to type their own options helper; the omitted-onSubmit marker becomes an exported interface so inferred options can name it. No skill describes either, and no skill covers the Svelte adapter's form composition; all three planning documents are unaffected.",
+      "reason": "The Svelte adapter's createFormHook, useAppForm and appFormOptions check registered components in types: a form's own field components must fit the hook's entries of the same name, and no component may take a name the form already uses. No skill covers the Svelte adapter's composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte in \"feat(svelte-form): check per-form field components and component names\""
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/componentNames.lib.ts": {
+      "fingerprint": "e61b99d20ba5ad926167f1a75d5f7fa1761db39624afcdbc489ab0cf7fb93719",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/componentNames.lib.ts": "c2810f0c4713036c08e76f7799050f1251c02978c4a0e21b748181000db55de2"
+      },
+      "head": "41abc09d9a5735acb4cb3509187238f2f22c6c0c",
+      "outcome": "no-change",
+      "reason": "The Svelte adapter's createFormHook, useAppForm and appFormOptions check registered components in types: a form's own field components must fit the hook's entries of the same name, and no component may take a name the form already uses. No skill covers the Svelte adapter's composition; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/AppForm/componentNames.lib.ts in \"feat(svelte-form): check per-form field components and component names\""
       ]
     }
   }
