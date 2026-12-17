@@ -2,15 +2,20 @@ import { createFormHook, getFormHookHelpers } from '@tanstack/svelte-form'
 import SubscribeButton from '../components/SubscribeButton.svelte'
 import TextField from '../components/TextField.svelte'
 
-const { fieldComponent } = getFormHookHelpers()
-const AppTextField = fieldComponent.strict(TextField, 'field')
+const { fieldComponent, formComponent } = getFormHookHelpers()
 
-export const {
-  appFormOptions,
-  defineAppFieldGroup,
-  useAppForm,
-  useFormContext,
-} = createFormHook({
-  fieldComponents: { TextField: AppTextField },
-  formComponents: { SubscribeButton },
+const AppTextField = fieldComponent.strict()({
+  component: TextField,
+  replaceProperty: 'field',
 })
+
+const AppSubscribeButton = formComponent.create({
+  component: SubscribeButton,
+  replaceProperty: 'form',
+})
+
+export const { appFormOptions, defineAppFieldGroup, useAppForm } =
+  createFormHook({
+    fieldComponents: { TextField: AppTextField },
+    formComponents: { SubscribeButton: AppSubscribeButton },
+  })

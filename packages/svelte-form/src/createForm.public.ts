@@ -12,7 +12,8 @@ export type CreateForm = <
   TFormData,
   const TValidatorConfig extends unknown[],
   TValidators,
-  TSubmitReturn,
+  // void lets omitted onSubmit resolve to no error type
+  TSubmitReturn = void,
   TSubmitMeta = undefined,
 >(
   options: () => FormOptions<

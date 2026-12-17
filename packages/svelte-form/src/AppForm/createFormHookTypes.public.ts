@@ -1,10 +1,11 @@
 import type {
   AnySvelteFormComponentMap,
-  SvelteFormComponentMap,
+  SvelteComponentTree,
+  SvelteFormComponents,
 } from './componentMap.public'
-import type { SvelteAppFormApi } from './SvelteAppFormApi.public'
+import type { CompatibleFormComponents } from './formComponent.public'
+import type { TanStackFormApi } from '../formApiTypes.public'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
-import type { Component } from 'svelte'
 import type {
   FormApi,
   FormOptions,
@@ -24,9 +25,13 @@ import type {
  * @example
  * ```ts
  * const { useAppForm } = createFormHook({
- *   formComponents: {},
+ *   formComponents: {
+ *     SubmitButton,
+ *   },
  *   fieldComponents: {
- *     TextField,
+ *     inputs: {
+ *       TextField,
+ *     },
  *   },
  *   defaultOptions: {
  *     forms: {
@@ -40,15 +45,26 @@ import type {
  *     },
  *   },
  * })
+ *
+ * // Form components are flat; field components retain their namespaces:
+ * // <form.SubmitButton />
+ * // <field.inputs.TextField />
  * ```
  *
  * @typeParam TFormComponents - Library-managed. Do not specify explicitly.
  * @typeParam TFieldComponents - Library-managed. Do not specify explicitly.
  */
 export interface CreateFormHookOptions<
-  TFormComponents extends Record<string, Component<any>>,
-  TFieldComponents extends Record<string, Component<any>>,
-> extends SvelteFormComponentMap<TFormComponents, TFieldComponents> {
+  in out TFormComponents extends SvelteFormComponents = Record<never, never>,
+  in out TFieldComponents extends SvelteComponentTree = Record<never, never>,
+> {
+  formComponents?: TFormComponents &
+    CompatibleFormComponents<
+      NoInfer<TFormComponents>,
+      TFormComponents,
+      TFieldComponents
+    >
+  fieldComponents?: TFieldComponents
   /**
    * Setup-time defaults for forms, rendered fields and array fields, and form
    * groups. Field defaults also apply to group subfields rendered through
@@ -67,7 +83,8 @@ export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
   TFormData,
   const TValidatorConfig extends unknown[],
   TValidators,
-  TSubmitReturn,
+  // void lets omitted onSubmit resolve to no error type
+  TSubmitReturn = void,
   TSubmitMeta = undefined,
 >(
   options: () => FormOptions<
@@ -78,7 +95,7 @@ export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
     unknown,
     TSubmitMeta
   >,
-) => SvelteAppFormApi<
+) => TanStackFormApi<
   FormApi<
     TFormData,
     GetFormErrorTypes<TValidators, TSubmitReturn>,
@@ -87,11 +104,31 @@ export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
   TComponents
 >
 
+/**
+ * App Form hooks and helpers bound to the components registered with
+ * `createFormHook`.
+ *
+ * @typeParam TComponents - Library-managed. Do not specify explicitly.
+ */
 export interface AppFormHookResult<
   TComponents extends AnySvelteFormComponentMap,
 > {
+  /**
+   * Defines reusable form options that retain the components registered with
+   * `createFormHook`.
+   *
+   * Use the result with `SvelteForm` when a child component needs the type of
+   * one known App Form, including its registered field and form components.
+   */
   appFormOptions: FormOptionsApi<TComponents>
+  /**
+   * Defines a field group whose fields expose the field components registered
+   * with `createFormHook`.
+   */
   defineAppFieldGroup: DefineFieldGroupFn<TComponents['fieldComponents']>
+  /**
+   * Creates a Svelte form API extended with the field and form components
+   * registered with `createFormHook`.
+   */
   useAppForm: UseAppFormHook<TComponents>
-  useFormContext: () => SvelteAppFormApi<FormApi<any, any, any>, TComponents>
 }
