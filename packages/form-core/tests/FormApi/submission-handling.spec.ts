@@ -1137,6 +1137,44 @@ describe('form - submission handling', () => {
       expect(form.getFieldMeta('rows[0].name')?.errors ?? []).toEqual([])
     })
 
+    it('keeps isSubmitting true when a reset abort listener starts a new submission', async () => {
+      const firstGate = promiseWithResolvers<void>()
+      const secondGate = promiseWithResolvers<void>()
+      let submissions = 0
+      const form = new InternalFormApi({
+        defaultValues: { rows: [{ name: 'a' }] },
+      })
+      const group = new InternalFormGroupApi({
+        form,
+        name: 'rows[0]',
+        onSubmit: async ({ signal }) => {
+          submissions += 1
+          if (submissions === 1) {
+            signal.addEventListener('abort', () => {
+              void group.handleSubmit()
+            })
+            await firstGate.promise
+            return undefined
+          }
+          await secondGate.promise
+          return undefined
+        },
+      })
+
+      const firstSubmit = group.handleSubmit()
+      await vi.waitFor(() => expect(submissions).toBe(1))
+      group.reset()
+      await vi.waitFor(() => expect(submissions).toBe(2))
+      expect(group.state.isSubmitting).toBe(true)
+
+      firstGate.resolve()
+      await firstSubmit
+      expect(group.state.isSubmitting).toBe(true)
+
+      secondGate.resolve()
+      await vi.waitFor(() => expect(group.state.isSubmitting).toBe(false))
+    })
+
     it('tracks moving group after ancestor removeFieldValue without adopting external edits', async () => {
       const form = new InternalFormApi({
         defaultValues: {

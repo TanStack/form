@@ -507,13 +507,19 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
       const submission = this.currentSubmission
       this.currentSubmission = null
       submission?.invalidate()
-      this.isSubmitting.set(false)
-      this.isSubmitSuccessful.set(false)
+      if (!this.hasActiveSubmission()) {
+        this.isSubmitting.set(false)
+        this.isSubmitSuccessful.set(false)
+      }
     })
   }
 
   setSubmissionAttempts(attempts: number): void {
     this.submissionAttempts.set(attempts)
+  }
+
+  private hasActiveSubmission(): boolean {
+    return this.currentSubmission !== null
   }
 }
 
