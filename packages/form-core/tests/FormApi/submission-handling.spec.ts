@@ -1114,6 +1114,29 @@ describe('form - submission handling', () => {
       ])
     })
 
+    it('does not route a removed group submission error to the replacement row', async () => {
+      const form = new InternalFormApi({
+        defaultValues: {
+          rows: [{ name: 'submitted' }, { name: 'replacement' }],
+        },
+      })
+      const group = new InternalFormGroupApi({
+        form,
+        name: 'rows[0]',
+        onSubmit: ({ formApi, createValidationError }) => {
+          formApi.removeFieldValue('rows', 0)
+          return createValidationError({
+            fields: { name: 'Removed row error' },
+          })
+        },
+      })
+
+      await group.handleSubmit()
+
+      expect(form.state.values.rows).toEqual([{ name: 'replacement' }])
+      expect(form.getFieldMeta('rows[0].name')?.errors ?? []).toEqual([])
+    })
+
     it('tracks moving group after ancestor removeFieldValue without adopting external edits', async () => {
       const form = new InternalFormApi({
         defaultValues: {
