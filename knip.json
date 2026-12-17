@@ -16,6 +16,7 @@
     }
   },
   "ignoreIssues": {
+    "packages/*/skills/*/assets/**": ["files"],
     "packages/form-devtools/src/components/ui/**": [
       "exports",
       "types",
