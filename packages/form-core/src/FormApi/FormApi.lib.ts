@@ -155,10 +155,10 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   _validationRuns = new ValidationRunTracker()
   _submissionHandler: FormSubmissionHandler<TFormData>
 
-  _resetSubmissions(): void {
-    this._submissionHandler.invalidate()
+  _resetSubmissions(keepOutcome = false, keepErrors = false): void {
+    this._submissionHandler.invalidate(keepOutcome)
     visitAllFormFields(this._fieldRootNode, (field) =>
-      field._formGroup?._resetSubmissions(),
+      field._formGroup?._resetSubmissions(keepOutcome, keepErrors),
     )
   }
 
@@ -282,21 +282,27 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
     }
 
     if (opts?.keepErrors) {
-      const previous = this._atoms.values.get()
       batch(() => {
         this._defaultValueCache = null
         if (shouldUpdateDefaultValues) {
           this._atoms.defaultValuesVersion.set((version) => version + 1)
         }
+        this._resetSubmissions(true, true)
         this._atoms.values.set(values ?? this._options.defaultValues)
-        this._cancelChangedValidation(previous)
+        this._cancelValidation()
+        visitAllFormFields(this._fieldRootNode, (field) =>
+          field._cancelValidation(),
+        )
       })
+      visitAllFormFields(this._fieldRootNode, (field) =>
+        field._notifyListener({ trigger: 'reset', seenFields: new WeakSet() }),
+      )
       this._notifyFormListener('reset', null)
       return
     }
 
     batch(() => {
-      this._resetSubmissions()
+      this._resetSubmissions(true)
       this._submissionHandler.setSubmissionAttempts(0)
       visitAllFormFields(this._fieldRootNode, (field) =>
         field._formGroup?._setSubmissionAttempts(0),
@@ -435,10 +441,13 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
         setBy(prev, fieldName, getBy(this.defaultValues, fieldName)),
       )
       this._cancelFieldValidation(fieldName)
-      if (opts?.keepErrors) return
 
       for (let index = fields.length - 1; index >= 0; index--) {
         const current = fields[index]!
+        if (opts?.keepErrors) {
+          current._cancelValidation()
+          continue
+        }
 
         current._resetValidation()
         current._defaultValueCache = null

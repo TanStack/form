@@ -116,9 +116,9 @@ export class InternalFormGroupApi<
   private readonly _validationRuns = new ValidationRunTracker()
   private readonly _submissionHandler: FormGroupSubmissionHandler<TGroupValue>
 
-  _resetSubmissions(): void {
-    this._submissionHandler.invalidate()
-    pruneErrorTargets(removeSourceErrors(this._onSubmitSource))
+  _resetSubmissions(keepOutcome = false, keepErrors = false): void {
+    this._submissionHandler.invalidate(keepOutcome)
+    if (!keepErrors) pruneErrorTargets(removeSourceErrors(this._onSubmitSource))
   }
   /** Invalidates group state when reset or remount replaces its trie node. */
   _groupFieldVersion = createAtom(0)
@@ -347,7 +347,7 @@ export class InternalFormGroupApi<
     // reset listeners. Integrate with form/field reset and owner reconstruction;
     // group reset notification policy remains deferred.
     batch(() => {
-      this._resetSubmissions()
+      this._resetSubmissions(true)
       this._groupField._cancelValidation()
       const previousValue = this.value
       this.form._atoms.values.set((prev: TFormData) =>

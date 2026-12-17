@@ -131,4 +131,27 @@ describe('resetting around a submission', () => {
     expect(form.state.errors).toEqual([{ message: 'Invalid code' }])
     expect(form.state.submissionAttempts).toBe(1)
   })
+
+  it('cancels a submission still in validation when reset keeps the errors', async () => {
+    const onSubmit = vi.fn()
+    const form = new InternalFormApi({
+      defaultValues: { code: '' },
+      validators: [
+        {
+          triggers: [],
+          run: async () => {
+            await Promise.resolve()
+            return undefined
+          },
+        },
+      ],
+      onSubmit,
+    })
+
+    const submission = form.handleSubmit()
+    form.reset(undefined, { keepErrors: true })
+    await submission
+
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
 })

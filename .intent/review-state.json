@@ -3,7 +3,7 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "0e4435ae2ac8736de81889b212ee0de2edf261f9f592446e522f5f5e16636fad",
+      "fingerprint": "051cb2dea662fd33a2e274318e4dea6ba7097c3ff8729daf906eaec4f6fef5cf",
       "snapshot": {
         "examples/react/basic-splitting-form/src/sharedForm.ts": "38b1c538d02c1f2238e3c85f82d56b6528d2034ccbf07cc8df596cacb17a71c9",
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
@@ -15,7 +15,7 @@
         "packages/form-core/src/FormApi/formSubmit.public.ts": "98e222aac816281988bbddd72bdc503b662fcd887b59485708f40bddbb96d656",
         "packages/form-core/src/deep-keys.public.ts": "4b79d2f21e72ca5810c72bd2e7a821cb8519395939c1d84e6e5ef74230fde05f",
         "packages/form-core/src/submissionAttempt.lib.ts": "3d4d44d4b43b55ad77d2fe0299b4e80cf760e7024e9187d58fa8b92ca46a16ad",
-        "packages/form-core/src/submissionHandler.lib.ts": "8f0bfd4bffcb3c3126fa96efef75b19f75762e1898c6dbf37c8e40a222fd1f29",
+        "packages/form-core/src/submissionHandler.lib.ts": "9e6752031d479050360660ba3d2a4059114df900a4b3602d26416f879bd1f722",
         "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "8da58b8cd442d01de045a8f4e4112e03ec6a0a4a9615a099a92d925cd1a8c21b",
         "packages/form-core/tests/deep-keys.test-d.ts": "a85725c53ed6c377c8f92b1023f56e317ee93757cc501837c0400bb07a7b8ecd",
@@ -43,11 +43,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "72fcf0095ff59770c2ce44a22a54565809dcffb0",
+      "head": "1f59ce46edbe6a2e0846c992093cdbab15080211",
       "outcome": "no-change",
-      "reason": "The skill does not cover resets during a submission or the reset options; its guidance and examples stay correct.",
+      "reason": "A reset that keeps errors now also cancels pending submissions and subtree validation and notifies field reset listeners, and only a reset keeps the outcome of running callbacks. The skills do not cover keepErrors or resets during a submission; the listeners skill already states that reset reaches listeners and cancels pending work, so its guidance stays correct.",
       "evidence": [
-        "Changed: packages/form-core/src/FormApi/formOptions.public.ts, packages/svelte-form/src/createForm.public.ts, packages/svelte-form/src/types.public.ts in \"fix(form-core)!: keep the outcome of a reset during onSubmit, add keepErrors\""
+        "Changed: packages/form-core/src/submissionHandler.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
@@ -92,7 +92,7 @@
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "9779301fbe06ac1bb119875980ff0e7a23ed9d791b2d67db0ed6cf952c6865b0",
+      "fingerprint": "65231e8cbbf6a8d6507cf9df12ccedbbf3f1f7143fe2a7774344d934e10ea405",
       "snapshot": {
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/showing-errors.md": "e29ef3af10de27b726486cddab6c71a50772ea1ca4860cdf551af8775d426e3f",
@@ -112,7 +112,7 @@
         "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "71b1f27997b0accacdac25c3d79f1edc473caa6e68424190c1affa34d7eb0768",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "c9e055306dfdde70c4c2492d899d73484a903ed9bb0062ba52d187dbbd4bb2ac",
         "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
-        "packages/form-core/src/submissionHandler.lib.ts": "8f0bfd4bffcb3c3126fa96efef75b19f75762e1898c6dbf37c8e40a222fd1f29",
+        "packages/form-core/src/submissionHandler.lib.ts": "9e6752031d479050360660ba3d2a4059114df900a4b3602d26416f879bd1f722",
         "packages/form-core/src/validation/results/errors.lib.ts": "dc6496f154785981e290a65745aecc9ecc8273ada152de5db87172cd722fe465",
         "packages/form-core/src/validation/results/results.public.ts": "df19d826721bab296203becca7ad4ec0b9b79389ded483a58ce9be9fadce0541",
         "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
@@ -146,15 +146,15 @@
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "641cd782efef95b3febb112ce2a688e876188113",
+      "head": "1f59ce46edbe6a2e0846c992093cdbab15080211",
       "outcome": "no-change",
-      "reason": "The skill does not cover resets during a submission or the reset options; its guidance and examples stay correct.",
+      "reason": "A reset that keeps errors now also cancels pending submissions and subtree validation and notifies field reset listeners, and only a reset keeps the outcome of running callbacks. The skills do not cover keepErrors or resets during a submission; the listeners skill already states that reset reaches listeners and cancels pending work, so its guidance stays correct.",
       "evidence": [
-        "Read the skill; none of its guidance or examples reset during onSubmit or rely on the reset options."
+        "Changed: packages/form-core/src/submissionHandler.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "aadc03808e91419608821f019ee409bde1f8210df584a901f4802d35686e51eb",
+      "fingerprint": "65606f4e81cbee611494a3214929d7e7b34bc0c10a59af0d4a92996b382f625a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "92865ef500dca3a1bf3611b585427bb0d6ba12b8bea817621105bdef83d51bf1",
         "_artifacts/skill_spec.md": "d57eebe001e3c371e1cc777cf3284261ce4c0c422f590633ce8b3764d23ace30",
@@ -208,7 +208,7 @@
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "009a155d136f7b88e7832c827e90ce0503a0398fad7bbeaac7de6fa2ba237b01",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "472ab30c68deabcc9d748f404e99295a8b1ca150dac3e3b7484d0fbda74fe0d3",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "7802ba489bf57a0a35ad68453cac0543aec6b0dbe0242bbdc51558d20e8e2255",
         "packages/form-core/src/FormApi/FormApi.public.ts": "a9458f7305b3088d41e115d00f65005028d306ddce95ebeaec0db5672d8b031f",
         "packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts": "6baaa6fd6e9932779d40b176bc3dd38772ed8b68c8fafdb3622f0f7a64ec000d",
         "packages/form-core/src/FormApi/array-methods.lib.ts": "64fd1f3c401f1781009a3b672048d02049d5ee3769120d228061c39ec1f82631",
@@ -216,7 +216,7 @@
         "packages/form-core/src/FormApi/formOptions.lib.ts": "291fb1e96752cb9ec53715753c3f934cd48b499390fef48070ef7eccbc7c7ee0",
         "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
         "packages/form-core/src/FormApi/formSubmit.public.ts": "98e222aac816281988bbddd72bdc503b662fcd887b59485708f40bddbb96d656",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "9492550d40da7700374c8209e9ad1c94769972944865daeeb6fb3f3225315009",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "f115f92b9f8a05bc6bbb701e416f3ac205551ac4a64696bb5fc853fe8c02f4d5",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "3e74fcdc1351fa1d7c28a9db46a5bf6ceeff882b1ec088488ae57b65c712071d",
         "packages/form-core/src/deep-keys.public.ts": "4b79d2f21e72ca5810c72bd2e7a821cb8519395939c1d84e6e5ef74230fde05f",
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
@@ -239,7 +239,7 @@
         "packages/form-core/src/pipeline/validation/validation.public.ts": "c9e055306dfdde70c4c2492d899d73484a903ed9bb0062ba52d187dbbd4bb2ac",
         "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
         "packages/form-core/src/submissionAttempt.lib.ts": "3d4d44d4b43b55ad77d2fe0299b4e80cf760e7024e9187d58fa8b92ca46a16ad",
-        "packages/form-core/src/submissionHandler.lib.ts": "8f0bfd4bffcb3c3126fa96efef75b19f75762e1898c6dbf37c8e40a222fd1f29",
+        "packages/form-core/src/submissionHandler.lib.ts": "9e6752031d479050360660ba3d2a4059114df900a4b3602d26416f879bd1f722",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
         "packages/form-core/src/validation/results/errors.lib.ts": "dc6496f154785981e290a65745aecc9ecc8273ada152de5db87172cd722fe465",
         "packages/form-core/src/validation/results/parseIssues.lib.ts": "0bc0b59b7e6e1c578efd16479b6a82e8249a7868bbe360f8f4a0e29f512d2dbf",
@@ -398,15 +398,15 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "72fcf0095ff59770c2ce44a22a54565809dcffb0",
+      "head": "02793fdf7d02de932e93d25582eaeea7bdfd3650",
       "outcome": "no-change",
-      "reason": "No new skill or domain: the change refines reset, which async-initial-values already covers.",
+      "reason": "A reset that keeps errors now also cancels pending submissions and subtree validation and notifies field reset listeners, and only a reset keeps the outcome of running callbacks. The skills do not cover keepErrors or resets during a submission; the listeners skill already states that reset reaches listeners and cancels pending work, so its guidance stays correct.",
       "evidence": [
-        "Changed: packages/form-core/src/FormApi/formOptions.public.ts, packages/svelte-form/src/createForm.public.ts, packages/svelte-form/src/types.public.ts in \"fix(form-core)!: keep the outcome of a reset during onSubmit, add keepErrors\""
+        "Changed: packages/form-core/src/FormApi/FormApi.lib.ts, packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "37eb65bf6d2aafa6c868bc30be72f8550f9063beed4f3b82b36d2c4df12341d1",
+      "fingerprint": "d2ca1175e4d800ffa48ac0f68f497555ac860f551a0ea8607be3d7b716c50973",
       "snapshot": {
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
         "docs/framework/react/guides/field-components.md": "40f3985123f2375734dfbe8f166fb80e04e7955b9cbf0b754ed7113021aea861",
@@ -415,11 +415,11 @@
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "12d4e5e32497016cf2e8fb913132411ae646c9c92abe3ac3d33d4d0675a955fd",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "b67e0980f6a7d586ad67e2477b01481c00491d244c2db5953d5c03bb4029ab2e",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "472ab30c68deabcc9d748f404e99295a8b1ca150dac3e3b7484d0fbda74fe0d3",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "7802ba489bf57a0a35ad68453cac0543aec6b0dbe0242bbdc51558d20e8e2255",
         "packages/form-core/src/FormApi/FormApi.public.ts": "a9458f7305b3088d41e115d00f65005028d306ddce95ebeaec0db5672d8b031f",
         "packages/form-core/src/FormApi/formOptions.lib.ts": "291fb1e96752cb9ec53715753c3f934cd48b499390fef48070ef7eccbc7c7ee0",
         "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "9492550d40da7700374c8209e9ad1c94769972944865daeeb6fb3f3225315009",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "f115f92b9f8a05bc6bbb701e416f3ac205551ac4a64696bb5fc853fe8c02f4d5",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "3e74fcdc1351fa1d7c28a9db46a5bf6ceeff882b1ec088488ae57b65c712071d",
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
         "packages/form-core/src/defaultOptions.public.ts": "ad7a82e0411d736655ed94375063ab0327c066be6e74b66fac91987ff3d48eec",
@@ -470,11 +470,11 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1"
       },
-      "head": "72fcf0095ff59770c2ce44a22a54565809dcffb0",
+      "head": "02793fdf7d02de932e93d25582eaeea7bdfd3650",
       "outcome": "no-change",
-      "reason": "The skill does not cover resets during a submission or the reset options; its guidance and examples stay correct.",
+      "reason": "A reset that keeps errors now also cancels pending submissions and subtree validation and notifies field reset listeners, and only a reset keeps the outcome of running callbacks. The skills do not cover keepErrors or resets during a submission; the listeners skill already states that reset reaches listeners and cancels pending work, so its guidance stays correct.",
       "evidence": [
-        "Changed: packages/form-core/src/FormApi/formOptions.public.ts in \"fix(form-core)!: keep the outcome of a reset during onSubmit, add keepErrors\""
+        "Changed: packages/form-core/src/FormApi/FormApi.lib.ts, packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
@@ -606,7 +606,7 @@
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
-      "fingerprint": "420553ecf37c36740470317b12021b7cd1e9724ccc44557f32f6319c5cc1b4f7",
+      "fingerprint": "2e200d86f5df26403b19f90618ba1c7fd58333a1b3e278c0e3d15102e67f37b7",
       "snapshot": {
         "examples/react/multi-step-wizard/src/features/wizard/page.tsx": "ffa1a5c4bbb2ce41cd9d9f24e11924b9bb5c7239c657bf708796493045f24773",
         "examples/react/multi-step-wizard/src/features/wizard/shared-form.tsx": "91b099f15e32fb817bdc9d987f1195c03c970c9584d88c96fa178f09691f7b4d",
@@ -615,7 +615,7 @@
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "3e74fcdc1351fa1d7c28a9db46a5bf6ceeff882b1ec088488ae57b65c712071d",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "c9e055306dfdde70c4c2492d899d73484a903ed9bb0062ba52d187dbbd4bb2ac",
-        "packages/form-core/src/submissionHandler.lib.ts": "8f0bfd4bffcb3c3126fa96efef75b19f75762e1898c6dbf37c8e40a222fd1f29",
+        "packages/form-core/src/submissionHandler.lib.ts": "9e6752031d479050360660ba3d2a4059114df900a4b3602d26416f879bd1f722",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
         "packages/form-core/src/validation/state.public.ts": "5ff8cdc5d1ac36aa8d1cb2a681bf95d06bbf161045868306e4f0e8462adb06cc",
         "packages/react-form/skills/form-groups/SKILL.md": "5a63f47685db2a6d070237d8624d69541848312f4760ffecbc03a33a5cfb7ab2",
@@ -641,11 +641,11 @@
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "641cd782efef95b3febb112ce2a688e876188113",
+      "head": "1f59ce46edbe6a2e0846c992093cdbab15080211",
       "outcome": "no-change",
-      "reason": "The skill does not cover resets during a submission or the reset options; its guidance and examples stay correct.",
+      "reason": "A reset that keeps errors now also cancels pending submissions and subtree validation and notifies field reset listeners, and only a reset keeps the outcome of running callbacks. The skills do not cover keepErrors or resets during a submission; the listeners skill already states that reset reaches listeners and cancels pending work, so its guidance stays correct.",
       "evidence": [
-        "Read the skill; none of its guidance or examples reset during onSubmit or rely on the reset options."
+        "Changed: packages/form-core/src/submissionHandler.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/react-form/skills/choosing-form-options-modes/SKILL.md": {
@@ -4757,18 +4757,15 @@
       ]
     },
     "source:packages/vue-form/src/VueForm/fieldView.lib.ts": {
-      "fingerprint": "2823dedbabb1499c18c2fcc8895698a6f1934f4fc9bd2832a61f16fc09a23a5c",
+      "fingerprint": "2b53329951d6549980a0b5e7efb67132af8a4bba169cb82b0c115a04c99cca8c",
       "snapshot": {
-        "packages/vue-form/src/VueForm/fieldView.lib.ts": "89632ec3af2cd13bc9915a19e39e1e39bd0a70638e36892acebef647cbd56532"
+        "packages/vue-form/src/VueForm/fieldView.lib.ts": "e93d70a8cebe323e742104205a134768eef46781be11ad8958114d2577bc7768"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "1f59ce46edbe6a2e0846c992093cdbab15080211",
       "outcome": "no-change",
-      "reason": "The vue-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "A reset that keeps errors now also cancels pending submissions and subtree validation and notifies field reset listeners, and only a reset keeps the outcome of running callbacks. The skills do not cover keepErrors or resets during a submission; the listeners skill already states that reset reaches listeners and cancels pending work, so its guidance stays correct.",
       "evidence": [
-        "packages/vue-form/src/VueForm/fieldView.lib.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/vue-form/src/VueForm/fieldView.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/vue-form/src/VueForm/formApiTypes.public.ts": {
@@ -5377,14 +5374,14 @@
       ]
     },
     "skill:packages/form-core/skills/listeners/SKILL.md": {
-      "fingerprint": "d04f1bb2f60c7f24a4429896ab9d239dfee7d81e0bc374a12e7001eb8abbde01",
+      "fingerprint": "bb0aa677bb44c8939a28cbcc184bd3c68e63206131786027efd51fee810bed3b",
       "snapshot": {
         "packages/form-core/skills/listeners/SKILL.md": "53c73f72b4fd58df1c6840fb8ff0ece16f163eaf260cec725d02ebff15c6cd95",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "12d4e5e32497016cf2e8fb913132411ae646c9c92abe3ac3d33d4d0675a955fd",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "b67e0980f6a7d586ad67e2477b01481c00491d244c2db5953d5c03bb4029ab2e",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "009a155d136f7b88e7832c827e90ce0503a0398fad7bbeaac7de6fa2ba237b01",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "472ab30c68deabcc9d748f404e99295a8b1ca150dac3e3b7484d0fbda74fe0d3",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "7802ba489bf57a0a35ad68453cac0543aec6b0dbe0242bbdc51558d20e8e2255",
         "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
         "packages/form-core/src/pipeline/eventContext.lib.ts": "c9f3f88d5af94dd43059661aa3cb6af2f9fa9e78bb852fb804d91969787c53dd",
         "packages/form-core/src/pipeline/events.public.ts": "99167242f6638b79e3a7863666e77f51aebdb5d1f173a7fa5650ee3135af3e4f",
@@ -5395,7 +5392,7 @@
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
         "packages/form-core/src/pipeline/runPipeline.lib.ts": "5082be1aeb251514bb957b80a08f78f5c21576bc9877a7cac8d0a9465fde227b",
         "packages/form-core/src/pipeline/selection.lib.ts": "051775d42f4a5e924bde742dcb2e89fb31cde91d545e1ecb79be9137dd99b4e9",
-        "packages/form-core/src/submissionHandler.lib.ts": "8f0bfd4bffcb3c3126fa96efef75b19f75762e1898c6dbf37c8e40a222fd1f29",
+        "packages/form-core/src/submissionHandler.lib.ts": "9e6752031d479050360660ba3d2a4059114df900a4b3602d26416f879bd1f722",
         "packages/react-form/tests/public/field-changes/UnrenderedFieldChange.tsx": "7cc244b03f4b04a5130539116700c56acdb423e28ebac8988277808923902729",
         "packages/react-form/tests/public/field-changes/field-changes.spec.tsx": "397e3296bc92d354608c79af90584fb684fc6530ccb57960b2a3e2694a1b17dc",
         "packages/react-form/tests/public/group-events/CrossGroupWatches.tsx": "8f3313385bffc4ed1966942ea64eacb49514dd0fd2c59b6aa2ff8b5d87b870ce",
@@ -5408,11 +5405,11 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "691b48f61b6fa4ba0f959ae3b00dfc6273bbe71aaf60d379b4f4783d223ebde6",
         "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx": "b3eba324c0782aa9743f0e9982bfa013f9bbe25ee2bb10250a53d224b38f2470"
       },
-      "head": "72fcf0095ff59770c2ce44a22a54565809dcffb0",
+      "head": "02793fdf7d02de932e93d25582eaeea7bdfd3650",
       "outcome": "no-change",
-      "reason": "The skill does not cover resets during a submission or the reset options; its guidance and examples stay correct.",
+      "reason": "A reset that keeps errors now also cancels pending submissions and subtree validation and notifies field reset listeners, and only a reset keeps the outcome of running callbacks. The skills do not cover keepErrors or resets during a submission; the listeners skill already states that reset reaches listeners and cancels pending work, so its guidance stays correct.",
       "evidence": [
-        "Changed: packages/form-core/src/FormApi/formOptions.public.ts in \"fix(form-core)!: keep the outcome of a reset during onSubmit, add keepErrors\""
+        "Changed: packages/form-core/src/FormApi/FormApi.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/angular-form/tests/tanstack-field.spec.ts": {
@@ -5684,15 +5681,15 @@
       ]
     },
     "source:packages/form-core/tests/FormApi/handleSubmit.lib.spec.ts": {
-      "fingerprint": "da2550e97b9daded39aa6101c9e3cd7659f2939e923af7fccfe659a0cc2b355a",
+      "fingerprint": "e494df6727fc80e2cb15c8c1266e60d4a7fc6364111e5437c8d8bed0b2011296",
       "snapshot": {
-        "packages/form-core/tests/FormApi/handleSubmit.lib.spec.ts": "35dc49170335bb958a1591030397c6c811665dc43a497b4ea15551b9197a12dc"
+        "packages/form-core/tests/FormApi/handleSubmit.lib.spec.ts": "a972c1923db6734c097a7c93719079caab9c11ceb35498c280c0aaf54ee505d9"
       },
-      "head": "641cd782efef95b3febb112ce2a688e876188113",
-      "outcome": "out-of-scope",
-      "reason": "A test or public type file that no skill maps.",
+      "head": "1f59ce46edbe6a2e0846c992093cdbab15080211",
+      "outcome": "no-change",
+      "reason": "A reset that keeps errors now also cancels pending submissions and subtree validation and notifies field reset listeners, and only a reset keeps the outcome of running callbacks. The skills do not cover keepErrors or resets during a submission; the listeners skill already states that reset reaches listeners and cancels pending work, so its guidance stays correct.",
       "evidence": [
-        "Unmapped change."
+        "Changed: packages/form-core/tests/FormApi/handleSubmit.lib.spec.ts in \"fix(form-core): implement CodeRabbit feedback\""
       ]
     },
     "source:packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx": {
