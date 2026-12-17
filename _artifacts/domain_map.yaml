@@ -40,6 +40,7 @@ skills:
       - looseSchema
       - defaultValues
       - option reuse
+      - reset defaults, submission status and attempt counts after saving
       - onSubmitMeta defaults and per-attempt overrides
       - recursive field paths and reachable value unions
     tasks:
@@ -138,6 +139,7 @@ skills:
       - when
       - skipOnSubmit
       - triggerDebounceMs
+      - server triggers and independent client submit checks
       - bailIfInvalid
       - watchFields
       - createErrorMap
@@ -408,6 +410,7 @@ skills:
     covers:
       - FormGroup
       - group.handleSubmit
+      - group.reset and step submission outcomes
       - group.Subscribe
       - group error types and ValidationIssue fallback
       - parent metadata defaults and explicit forwarding to final submission
@@ -618,6 +621,7 @@ skills:
       - useFormSubmit
       - withServerFn and getServerState
       - withRouteHandler and serverContext
+      - forwarding middleware context to onSubmit
     tasks:
       - Connect a hydrated form to a Start server function with server validation.
       - Restore a native submission once after redirecting to a Start route.

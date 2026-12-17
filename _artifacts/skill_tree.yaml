@@ -35,11 +35,18 @@ skills:
       path: skills/form-options/SKILL.md,
       description:
         'Use when choosing or sharing typed TanStack Form options, defining
-        initial values or submission metadata, understanding recursive field
-        value inference, or deciding between formOptions, strictSchema, and
-        looseSchema in any framework adapter.',
+        initial values, resetting after a save, choosing submission metadata,
+        understanding recursive field value inference, or deciding between
+        formOptions, strictSchema, and looseSchema in any framework adapter.',
       sources:
         [
+          TanStack/form:packages/form-core/src/FormApi/formState.lib.ts,
+          TanStack/form:packages/form-core/src/utils.lib.ts,
+          TanStack/form:packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx,
+          TanStack/form:packages/react-form/tests/public/submission-handling/submission-cleanup.spec.tsx,
+          TanStack/form:packages/react-form/tests/public/submission-handling/FormSubmissionErrors.tsx,
+          TanStack/form:packages/react-form/tests/public/submission-handling/ResetAfterSave.tsx,
+          TanStack/form:packages/react-form/tests/public/submission-handling/reset-after-save.spec.tsx,
           TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts,
           TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts,
           TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts,
@@ -137,6 +144,10 @@ skills:
         visibility.',
       sources:
         [
+          TanStack/form:packages/form-core/src/pipeline/validation/serverValidation.lib.ts,
+          TanStack/form:packages/form-core/src/pipeline/validation/selection.lib.ts,
+          TanStack/form:packages/form-core/src/validation/routedErrors.lib.ts,
+          TanStack/form:packages/form-core/tests/validation-errors.test.ts,
           TanStack/form:docs/overview.md,
           TanStack/form:docs/framework/react/guides/showing-errors.md,
           TanStack/form:docs/framework/react/guides/handling-submissions.md,
@@ -372,6 +383,14 @@ skills:
         across unmounted steps.',
       sources:
         [
+          TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts,
+          TanStack/form:packages/form-core/src/FormGroupApi/formGroupState.lib.ts,
+          TanStack/form:packages/react-form/tests/public/touched-state/SubmissionTouch.tsx,
+          TanStack/form:packages/react-form/tests/public/touched-state/touched-state.spec.tsx,
+          TanStack/form:packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx,
+          TanStack/form:packages/react-form/tests/public/submission-handling/submission-cleanup.spec.tsx,
+          TanStack/form:packages/react-form/tests/public/submission-handling/GroupSubmissionErrors.tsx,
+          TanStack/form:packages/react-form/tests/public/submission-handling/UnmountGroupSubmission.tsx,
           TanStack/form:examples/react/multi-step-wizard/src/features/wizard/*,
           TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts,
           TanStack/form:packages/form-core/src/FieldApi/fieldOptions.lib.ts,
@@ -495,6 +514,7 @@ skills:
           TanStack/form:examples/react/nextjs/src/example/*,
           TanStack/form:examples/react/nextjs/src/components/TextField.tsx,
           TanStack/form:examples/react/next-server-actions/src/example/*,
+          TanStack/form:examples/react/next-server-actions/src/components/NumberField.tsx,
           TanStack/form:examples/react/next-server-actions-zod/src/example/*,
           TanStack/form:packages/form-core/src/FormApi/formServerState.public.ts,
           TanStack/form:packages/form-core/src/FormApi/formServerState.lib.ts,
@@ -504,8 +524,9 @@ skills:
           TanStack/form:packages/react-form-nextjs/skills/nextjs-server-actions/assets/*,
         ],
       requires: [],
-      purpose: Submit typed values and native FormData through the same Next.js
-        Server Actions and restore the result in React.,
+      purpose:
+        Submit typed values and native FormData through the same Next.js Server
+        Actions and restore the result in React.,
     },
     {
       name: start-server-functions,
@@ -521,6 +542,7 @@ skills:
         [
           TanStack/form:packages/react-form-start/src/*,
           TanStack/form:packages/react-form-start/tests/public/start-submit/*,
+          TanStack/form:examples/react/tanstack-start/src/form.ts,
           TanStack/form:examples/react/tanstack-start/src/example/*,
           TanStack/form:examples/react/tanstack-start/src/routes/index.tsx,
           TanStack/form:examples/react/tanstack-start/src/components/TextField.tsx,
@@ -549,6 +571,8 @@ skills:
         a framework without a suitable TanStack Form integration.,
       sources:
         [
+          TanStack/form:packages/form-core/src/FormApi/initializeForm.lib.ts,
+          TanStack/form:packages/form-core/src/submissionError.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/formServerState.public.ts,
           TanStack/form:packages/form-core/src/FormApi/formServerState.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts,

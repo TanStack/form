@@ -17,6 +17,7 @@ sources:
   - TanStack/form:examples/react/nextjs/src/example/*
   - TanStack/form:examples/react/nextjs/src/components/TextField.tsx
   - TanStack/form:examples/react/next-server-actions/src/example/*
+  - TanStack/form:examples/react/next-server-actions/src/components/NumberField.tsx
   - TanStack/form:examples/react/next-server-actions-zod/src/example/*
   - TanStack/form:packages/form-core/src/FormApi/formServerState.public.ts
   - TanStack/form:packages/form-core/src/FormApi/formServerState.lib.ts
@@ -36,7 +37,7 @@ In [form-options.ts](assets/form-options.ts), use `triggers: ['change', 'server'
 
 **The Client Component imports the shared validators.** Even with `triggers: ['server']`, a validator runs on client submit by default. Adding `skipOnSubmit: true` skips that check but leaves the validator in the client bundle.
 
-In [actions.ts](assets/actions.ts), call `createNextActions(options, { decode, getValuesToRestore, onSubmit })` and export the two async functions from a `'use server'` module. After hydration, `submit(value)` receives editable values directly. For a native submission, `action(previousState, formData)` calls `decode` first. Decode named controls into the editable shape, including any numeric or nested fields. Both paths validate before calling `onSubmit`.
+In [actions.ts](assets/actions.ts), call `createNextActions(options, { decode, getValuesToRestore, onSubmit })` and export the two async functions from a `'use server'` module. After hydration, `submit(value)` receives editable values directly. For a native submission, `action(previousState, formData)` calls `decode` first. Decode named controls into the editable shape, including any numeric or nested fields. For example, if a number input uses `valueAsNumber` after hydration, convert its native text entry to a number too. Handle an empty entry explicitly so it cannot silently become zero. Both paths validate before calling `onSubmit`.
 
 Keep database access and private rules inside the Server Action. If a large schema is only needed on the server, import it in the `'use server'` module and parse `value` in `onSubmit`.
 

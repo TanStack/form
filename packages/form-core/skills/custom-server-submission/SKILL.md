@@ -9,6 +9,8 @@ metadata:
   library: '@tanstack/form-core'
   library_version: '2.0.0-alpha.4'
 sources:
+  - TanStack/form:packages/form-core/src/FormApi/initializeForm.lib.ts
+  - TanStack/form:packages/form-core/src/submissionError.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formServerState.public.ts
   - TanStack/form:packages/form-core/src/FormApi/formServerState.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts

@@ -49,11 +49,13 @@ Choose how a browser without JavaScript should submit. All three choices use `on
 
 For the complete redirect example, read [form.ts](assets/form.ts), [form-options.ts](assets/example/form-options.ts), [actions.ts](assets/example/actions.ts) and [routes/index.tsx](assets/routes/index.tsx) together. The paths are relative to the app’s `src` directory.
 
-In `src/example/form-options.ts`, use `triggers: ['change', 'server']` to check the minimum username length while typing and again on the server. The server function's `.validator` checks the request shape. Only form validators with an enabled `'server'` trigger validate the submitted values on the server. Keep the same validator order in React and on the server. This example uses Zod, but the project's existing Standard Schema provider can supply the schema.
+In `src/example/form-options.ts`, use `triggers: ['change', 'server']` to check the minimum username length while typing and again on the server. For hydrated calls, the server function's `.validator` checks that the request has its own `value` property. Validate the contents before using them. Only form validators with an enabled `'server'` trigger validate the submitted values on the server. Keep the same validator order in React and on the server. This example uses Zod, but the project's existing Standard Schema provider can supply the schema.
 
 **Shared validators ship to the browser.** Even with `triggers: ['server']`, a validator runs on client submit by default. Adding `skipOnSubmit: true` skips that check but leaves the validator in the client bundle.
 
 In `src/example/actions.ts`, import `createStartSubmit` from `../form` and call `createStartSubmit(options).handler(onSubmit)`. Keep database access and private rules in a server-only module that `onSubmit` calls. If a large schema is only needed on the server, import it there and parse `value` before saving.
+
+For a hydrated-only form with data supplied by Start middleware, declare extra parameters after the submission context in `onSubmit`. For example, if authentication middleware supplies a user ID, register the middleware with `.middleware([auth])` and forward the ID with `.handler((ctx) => signup(ctx, ctx.context.userId))` and read the ID as the second argument of `onSubmit`. Keep the matching `.validator(signup.validator)` on the server function.
 
 The example shares the length check and reserves `admin` in the server `onSubmit`. Check availability using the trimmed name from `validatorOutputs[0].username`. Return `createValidationError({ fields: { username: 'Name taken' } })` to reject a submission. After saving, `reset(undefined, { keepSubmitStatus: true })` clears the input and retains success.
 

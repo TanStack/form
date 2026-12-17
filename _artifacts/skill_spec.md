@@ -6,7 +6,7 @@ The first batch covers shared form configuration and validation in `@tanstack/fo
 
 | Domain             | Skill                      | Type      | Coverage                                                                                                  |
 | ------------------ | -------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
-| Form configuration | `form-options`             | core      | Inline and shared options, inferred defaults, schema helpers, submission metadata, recursive field types. |
+| Form configuration | `form-options`             | core      | Shared options, inferred defaults, schema helpers, submit metadata, resets after saving, recursive types. |
 | Validation         | `schema-validation`        | core      | Standard Schema providers, parsing helpers, mutable errors, transforms, parsed submission output.         |
 | Validation         | `validation`               | core      | Interaction and submission timing, predicates, async checks, error routing, watches, submission metadata. |
 | Form side effects  | `listeners`                | core      | Dependent updates, event scope, watches, debounce, async cancellation, submission metadata.               |
@@ -17,7 +17,7 @@ The first batch covers shared form configuration and validation in `@tanstack/fo
 | React fields       | `arrays`                   | framework | Array controls, element inference, structural methods, stable keys, meta subscriptions.                   |
 | React composition  | `field-groups`             | framework | Virtual field contracts, bindings, watched paths, composition, registered controls.                       |
 | React rendering    | `subscriptions`            | framework | Subscribe and useSelector, atom shapes, snapshot reads, component scope.                                  |
-| React composition  | `form-groups`              | framework | Multi-step navigation, scoped submission, relative paths, complete validation after step unmount.         |
+| React composition  | `form-groups`              | framework | Step navigation, scoped submission and reset, relative paths, final validation after step unmount.        |
 | Server submission  | `custom-server-submission` | core      | Custom transport, server validation, native snapshots, result handling and resets.                        |
 | Server submission  | `nextjs-server-actions`    | framework | Next.js Server Actions, typed submission, FormData decoding and safe native restoration.                  |
 | Server submission  | `start-server-functions`   | framework | Start server functions, route POSTs, redirects and one-time loader state.                                 |
