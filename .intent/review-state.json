@@ -154,7 +154,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "65606f4e81cbee611494a3214929d7e7b34bc0c10a59af0d4a92996b382f625a",
+      "fingerprint": "32f97bf22a9ed3e772538c23ac392f7e12dbfec5e8e2dc0d309be16a4b65bf3e",
       "snapshot": {
         "_artifacts/domain_map.yaml": "92865ef500dca3a1bf3611b585427bb0d6ba12b8bea817621105bdef83d51bf1",
         "_artifacts/skill_spec.md": "d57eebe001e3c371e1cc777cf3284261ce4c0c422f590633ce8b3764d23ace30",
@@ -208,7 +208,7 @@
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "009a155d136f7b88e7832c827e90ce0503a0398fad7bbeaac7de6fa2ba237b01",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "7802ba489bf57a0a35ad68453cac0543aec6b0dbe0242bbdc51558d20e8e2255",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "5be45682b2a4a77173d1b01b06308516f5c7b664790b4834aec3abf43ab4daa5",
         "packages/form-core/src/FormApi/FormApi.public.ts": "a9458f7305b3088d41e115d00f65005028d306ddce95ebeaec0db5672d8b031f",
         "packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts": "6baaa6fd6e9932779d40b176bc3dd38772ed8b68c8fafdb3622f0f7a64ec000d",
         "packages/form-core/src/FormApi/array-methods.lib.ts": "64fd1f3c401f1781009a3b672048d02049d5ee3769120d228061c39ec1f82631",
@@ -398,15 +398,15 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "02793fdf7d02de932e93d25582eaeea7bdfd3650",
+      "head": "b3c6dde04ba1e3c462aac5a2f418906f189f6d36",
       "outcome": "no-change",
-      "reason": "A reset that keeps errors now also cancels pending submissions and subtree validation and notifies field reset listeners, and only a reset keeps the outcome of running callbacks. The skills do not cover keepErrors or resets during a submission; the listeners skill already states that reset reaches listeners and cancels pending work, so its guidance stays correct.",
+      "reason": "A reset that keeps errors now also cancels group submissions and all pending validation, and bumps the internal array version of restored arrays so array subscribers re-render. The skills do not cover these internals, so no guidance changes.",
       "evidence": [
-        "Changed: packages/form-core/src/FormApi/FormApi.lib.ts, packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
+        "Changed: packages/form-core/src/FormApi/FormApi.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "d2ca1175e4d800ffa48ac0f68f497555ac860f551a0ea8607be3d7b716c50973",
+      "fingerprint": "fab6edff88a8c59c965bd4610a451c5d5a73b3d80356317af0c468844fc73459",
       "snapshot": {
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
         "docs/framework/react/guides/field-components.md": "40f3985123f2375734dfbe8f166fb80e04e7955b9cbf0b754ed7113021aea861",
@@ -415,7 +415,7 @@
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "12d4e5e32497016cf2e8fb913132411ae646c9c92abe3ac3d33d4d0675a955fd",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "b67e0980f6a7d586ad67e2477b01481c00491d244c2db5953d5c03bb4029ab2e",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "7802ba489bf57a0a35ad68453cac0543aec6b0dbe0242bbdc51558d20e8e2255",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "5be45682b2a4a77173d1b01b06308516f5c7b664790b4834aec3abf43ab4daa5",
         "packages/form-core/src/FormApi/FormApi.public.ts": "a9458f7305b3088d41e115d00f65005028d306ddce95ebeaec0db5672d8b031f",
         "packages/form-core/src/FormApi/formOptions.lib.ts": "291fb1e96752cb9ec53715753c3f934cd48b499390fef48070ef7eccbc7c7ee0",
         "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
@@ -470,11 +470,11 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1"
       },
-      "head": "02793fdf7d02de932e93d25582eaeea7bdfd3650",
+      "head": "b3c6dde04ba1e3c462aac5a2f418906f189f6d36",
       "outcome": "no-change",
-      "reason": "A reset that keeps errors now also cancels pending submissions and subtree validation and notifies field reset listeners, and only a reset keeps the outcome of running callbacks. The skills do not cover keepErrors or resets during a submission; the listeners skill already states that reset reaches listeners and cancels pending work, so its guidance stays correct.",
+      "reason": "A reset that keeps errors now also cancels group submissions and all pending validation, and bumps the internal array version of restored arrays so array subscribers re-render. The skills do not cover these internals, so no guidance changes.",
       "evidence": [
-        "Changed: packages/form-core/src/FormApi/FormApi.lib.ts, packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
+        "Changed: packages/form-core/src/FormApi/FormApi.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
@@ -5374,14 +5374,14 @@
       ]
     },
     "skill:packages/form-core/skills/listeners/SKILL.md": {
-      "fingerprint": "bb0aa677bb44c8939a28cbcc184bd3c68e63206131786027efd51fee810bed3b",
+      "fingerprint": "67e1a80cf8d06a6696b6ee52a6484c66b6c4c99b9c696adf4bfd059c9f498988",
       "snapshot": {
         "packages/form-core/skills/listeners/SKILL.md": "53c73f72b4fd58df1c6840fb8ff0ece16f163eaf260cec725d02ebff15c6cd95",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "12d4e5e32497016cf2e8fb913132411ae646c9c92abe3ac3d33d4d0675a955fd",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "b67e0980f6a7d586ad67e2477b01481c00491d244c2db5953d5c03bb4029ab2e",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "009a155d136f7b88e7832c827e90ce0503a0398fad7bbeaac7de6fa2ba237b01",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "7802ba489bf57a0a35ad68453cac0543aec6b0dbe0242bbdc51558d20e8e2255",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "5be45682b2a4a77173d1b01b06308516f5c7b664790b4834aec3abf43ab4daa5",
         "packages/form-core/src/FormApi/formOptions.public.ts": "1082c1df639e6ee0ab4804c38aa06246e35418ba1b52c9e37fadca7a2ba87166",
         "packages/form-core/src/pipeline/eventContext.lib.ts": "c9f3f88d5af94dd43059661aa3cb6af2f9fa9e78bb852fb804d91969787c53dd",
         "packages/form-core/src/pipeline/events.public.ts": "99167242f6638b79e3a7863666e77f51aebdb5d1f173a7fa5650ee3135af3e4f",
@@ -5405,9 +5405,9 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "691b48f61b6fa4ba0f959ae3b00dfc6273bbe71aaf60d379b4f4783d223ebde6",
         "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx": "b3eba324c0782aa9743f0e9982bfa013f9bbe25ee2bb10250a53d224b38f2470"
       },
-      "head": "02793fdf7d02de932e93d25582eaeea7bdfd3650",
+      "head": "b3c6dde04ba1e3c462aac5a2f418906f189f6d36",
       "outcome": "no-change",
-      "reason": "A reset that keeps errors now also cancels pending submissions and subtree validation and notifies field reset listeners, and only a reset keeps the outcome of running callbacks. The skills do not cover keepErrors or resets during a submission; the listeners skill already states that reset reaches listeners and cancels pending work, so its guidance stays correct.",
+      "reason": "A reset that keeps errors now also cancels group submissions and all pending validation, and bumps the internal array version of restored arrays so array subscribers re-render. The skills do not cover these internals, so no guidance changes.",
       "evidence": [
         "Changed: packages/form-core/src/FormApi/FormApi.lib.ts in \"fix(form-core): implement CodeRabbit feedback\""
       ]
@@ -5702,6 +5702,30 @@
       "reason": "A test or public type file that no skill maps.",
       "evidence": [
         "Unmapped change."
+      ]
+    },
+    "source:packages/react-form/tests/public/field-state/ArrayReplacement.tsx": {
+      "fingerprint": "e5a64885b85d426f79f97e996042f23c8c0b3e975f48f7ec19988c08b08c9c2a",
+      "snapshot": {
+        "packages/react-form/tests/public/field-state/ArrayReplacement.tsx": "2c56816b93de699d315c6dc42725a74f6b3cac08e3735de8db48173ce7f48483"
+      },
+      "head": "b3c6dde04ba1e3c462aac5a2f418906f189f6d36",
+      "outcome": "out-of-scope",
+      "reason": "A test or public type file that no skill maps.",
+      "evidence": [
+        "Changed: packages/react-form/tests/public/field-state/ArrayReplacement.tsx in \"fix(form-core): implement CodeRabbit feedback\""
+      ]
+    },
+    "source:packages/react-form/tests/public/field-state/field-state.spec.tsx": {
+      "fingerprint": "3304f61c6761cf53a56778badb06a2589ed0092d2a34e3baf865dba267b07a7b",
+      "snapshot": {
+        "packages/react-form/tests/public/field-state/field-state.spec.tsx": "d525d2f2b620e8eaebbf14e06ac3139484c94f5f84bddda7c104b562853e829f"
+      },
+      "head": "b3c6dde04ba1e3c462aac5a2f418906f189f6d36",
+      "outcome": "out-of-scope",
+      "reason": "A test or public type file that no skill maps.",
+      "evidence": [
+        "Changed: packages/react-form/tests/public/field-state/field-state.spec.tsx in \"fix(form-core): implement CodeRabbit feedback\""
       ]
     }
   }
