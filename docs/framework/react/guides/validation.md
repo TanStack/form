@@ -476,7 +476,10 @@ TanStack Form natively supports all libraries following the [Standard Schema spe
 
 _Note:_ make sure to use the latest version of the schema libraries as older versions might not support Standard Schema yet.
 
-If a schema's Standard Schema validator returns a promise, pass it to an async validator such as `onChangeAsync` or `onBlurAsync`. For example, Yup's Standard Schema validator returns a promise even when every rule is synchronous; passing it to `onChange` throws `async function passed to sync validator`.
+> [!IMPORTANT]
+> If your Standard Schema validator returns a promise, pass the schema to an async validator such as `onChangeAsync` or `onBlurAsync`.
+>
+> **Using Yup?** Its Standard Schema validator returns a promise even when all validation rules are synchronous. Passing it to `onChange` throws `async function passed to sync validator`.
 
 > Validation will not provide you with transformed values. See [submission handling](./submission-handling.md) for more information.
 
