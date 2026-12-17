@@ -6,6 +6,8 @@ import AppForm from './adapter/AppForm.svelte'
 import FieldGroup from './adapter/FieldGroup.svelte'
 import IdentityFieldGroup from './adapter/IdentityFieldGroup.svelte'
 import ParityForm from './adapter/ParityForm.svelte'
+import Composition from './adapter/Composition.svelte'
+import FormFieldComponents from './adapter/FormFieldComponents.svelte'
 
 describe('Svelte Form v2 adapter', () => {
   it('renders reactive fields, arrays, subscriptions, groups, and resets', async () => {
@@ -43,10 +45,26 @@ describe('Svelte Form v2 adapter', () => {
     expect(getByTestId('summary')).toHaveTextContent(
       JSON.stringify({ guest: { name: 'Tony' } }),
     )
+    expect(getByTestId('context-name')).toHaveTextContent('Tony')
     await getByRole('button', { name: 'Update label' }).click()
     expect(getByTestId('app-field')).toHaveTextContent(
       'Guest name:guest.name:Tony',
     )
+  })
+
+  it('keeps context pairs apart and forwards bindings', async () => {
+    const { getByRole, getByTestId } = await render(Composition)
+    expect(getByTestId('context-name')).toHaveTextContent('Tony')
+    await getByRole('button', { name: 'Increment' }).click()
+    expect(getByTestId('count')).toHaveTextContent('1')
+  })
+
+  it('adds the field components of one form to the ones of its hook', async () => {
+    const { getByTestId } = await render(FormFieldComponents)
+    expect(getByTestId('app-field')).toHaveTextContent('Name:name:Tony')
+    const numbers = getByTestId('number-field').elements()
+    expect(numbers[0]).toHaveTextContent('Age:age:30')
+    expect(numbers[1]).toHaveTextContent('Shared age:age:41')
   })
 
   it('maps reusable logical fields and forwards methods and atoms', async () => {
@@ -105,6 +123,9 @@ describe('Svelte Form v2 adapter', () => {
       initialArrayRuns + 1,
     )
     expect(getByTestId('array-length')).toHaveTextContent('2')
+
+    await getByRole('button', { name: 'Blur array' }).click()
+    expect(getByTestId('array-blurred')).toHaveTextContent('true')
 
     await unmount()
     expect(mountCalls - unmountCalls).toBe(0)

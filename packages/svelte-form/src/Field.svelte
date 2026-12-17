@@ -30,12 +30,13 @@
 
   function useDynamicFieldSelector<TSelected>(
     getField: () => AnyInternalFieldApi,
-    selector: (field: AnyInternalFieldApi) => TSelected,
+    getSelector: () => (field: AnyInternalFieldApi) => TSelected,
   ) {
-    let selected = $state.raw(selector(getField()))
+    let selected = $state.raw(getSelector()(getField()))
 
     $effect(() => {
       const field = getField()
+      const selector = getSelector()
       const update = () => {
         const next = selector(field)
         if (!shallow(selected, next)) selected = next
@@ -80,6 +81,7 @@
       form: AnyInternalFormApi & FormApi<TFormData, TFormError, TSubmitMeta>
     },
     array = false,
+    subscribeToMeta = () => false,
   ): FieldApi<
     TFieldValue,
     ToFieldError<TFieldValidators, TInheritedFieldError>,
@@ -107,14 +109,17 @@
 
     const selected = useDynamicFieldSelector(
       () => fieldApi,
-      (array
-        ? (field) => ({
-            length: field.value.length,
-            version: (field.meta as InternalBaseFieldMeta)._arrayVersion,
-          })
-        : (field) => ({ value: field.value, meta: field.meta })) as (
-        field: AnyInternalFieldApi,
-      ) => any,
+      (): ((field: AnyInternalFieldApi) => any) => {
+        if (!array) return (field) => ({ value: field.value, meta: field.meta })
+        // Read outside the selector, so toggling it selects again.
+        const withMeta = subscribeToMeta()
+        return (field) => ({
+          length: field.value.length,
+          metaOrArrayVersion: withMeta
+            ? field.meta
+            : (field.meta as InternalBaseFieldMeta)._arrayVersion,
+        })
+      },
     )
 
     return new Proxy({} as AnyInternalFieldApi, {
@@ -144,6 +149,7 @@
 
   interface Props extends InternalFieldOptions {
     array?: boolean
+    subscribeToMeta?: boolean
     children: Snippet<[any]>
     fieldComponents?: Record<string, any>
   }
@@ -151,6 +157,7 @@
   let {
     children,
     array = false,
+    subscribeToMeta = false,
     fieldComponents = {},
     ...fieldOptions
   }: Props = $props()
@@ -158,6 +165,7 @@
   const fieldApi = createField(
     () => fieldOptions,
     untrack(() => array),
+    () => subscribeToMeta,
   )
   Object.assign(
     fieldApi,
