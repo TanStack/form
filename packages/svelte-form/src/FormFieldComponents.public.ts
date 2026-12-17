@@ -93,27 +93,36 @@ type WithFieldOption<TProp, TOption, TFieldOption> = 0 extends 1 & TProp
     ? [TOption] extends [TProp]
       ? TFieldOption
       : TProp
-    : TProp extends Snippet<infer TArgs extends Array<unknown>>
-      ? Snippet<{
-          [I in keyof TArgs]: WithFieldOption<TArgs[I], TOption, TFieldOption>
-        }>
-      : TProp extends ReadonlyArray<unknown>
-        ? // Maps the items, so a tuple keeps its positions and length.
-          {
-            [I in keyof TProp]: WithFieldOption<TProp[I], TOption, TFieldOption>
-          }
-        : // A section of options, whose `options` may be optional.
-          'options' extends keyof TProp
-          ? NonNullable<TProp['options']> extends ReadonlyArray<TOption>
-            ? {
-                [K in keyof TProp]: WithFieldOption<
-                  TProp[K],
-                  TOption,
-                  TFieldOption
-                >
-              }
+    : // Checks each member too, such as the option of `string | Option`.
+      TProp extends TOption
+      ? [TOption] extends [TProp]
+        ? TFieldOption
+        : TProp
+      : TProp extends Snippet<infer TArgs extends Array<unknown>>
+        ? Snippet<{
+            [I in keyof TArgs]: WithFieldOption<TArgs[I], TOption, TFieldOption>
+          }>
+        : TProp extends ReadonlyArray<unknown>
+          ? // Maps the items, so a tuple keeps its positions and length.
+            {
+              [I in keyof TProp]: WithFieldOption<
+                TProp[I],
+                TOption,
+                TFieldOption
+              >
+            }
+          : // A section of options, whose `options` may be optional.
+            'options' extends keyof TProp
+            ? NonNullable<TProp['options']> extends ReadonlyArray<TOption>
+              ? {
+                  [K in keyof TProp]: WithFieldOption<
+                    TProp[K],
+                    TOption,
+                    TFieldOption
+                  >
+                }
+              : TProp
             : TProp
-          : TProp
 
 type WithFieldOptions<TProps, TOption, TFieldOption> = {
   [K in keyof TProps]: WithFieldOption<TProps[K], TOption, TFieldOption>

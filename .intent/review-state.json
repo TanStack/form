@@ -6063,15 +6063,15 @@
       ]
     },
     "source:packages/svelte-form/src/FormFieldComponents.public.ts": {
-      "fingerprint": "2388b0e7a4a6cd86fbe4f2a588c72c3118272c94e03d44a4949c0f406189b1a0",
+      "fingerprint": "4ee8d2dffec9ad94ff822c038e9982a8a058787ace2473578e749941c092a7ac",
       "snapshot": {
-        "packages/svelte-form/src/FormFieldComponents.public.ts": "536fe48ff8b123579bd5f66772cb679c59aac62377ef2cac0e5c2a223f80b1cd"
+        "packages/svelte-form/src/FormFieldComponents.public.ts": "462bded04645642247c41e7902688165012454f4d2144b2e1179ea1a6883db52"
       },
-      "head": "c9d16f7d61352403fbb44be1cacec3a4c4a092eb",
+      "head": "4185c6f5466be4c1c63281f6743172b88db9f992",
       "outcome": "no-change",
-      "reason": "On the Svelte form, a field component with an options prop, required or not, takes options whose value the field holds, and the component's own option in options, groups of options and snippets takes the caller's option. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
+      "reason": "Options of a Svelte field component typed as a union such as string | Option are checked against the field per member, so a wrong option no longer passes. No skill covers the Svelte adapter's field components, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FormFieldComponents.public.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/src/FormFieldComponents.public.ts in \"fix(svelte-form): check options of a union such as string | Option\""
       ]
     },
     "source:packages/svelte-form/src/formFieldComponents.lib.ts": {
@@ -6123,15 +6123,15 @@
       ]
     },
     "source:packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": {
-      "fingerprint": "44681e397b30eae03fcece6557cdaf8854ee669b7e63279e55399cd58d7b3ba0",
+      "fingerprint": "b866fef2b69e1a06672f78ec976e10de1bcc0e60fb85364ffe803b2d5874b1f4",
       "snapshot": {
-        "packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": "25a09bf2140ed12a1a34454ca04a051504a3d584e4c68d3c49d0c501a3c8ad7d"
+        "packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": "08172384457a74546c27672cc7ad00a8bbd122d3776bc054c012b44ef757b3c5"
       },
-      "head": "c9d16f7d61352403fbb44be1cacec3a4c4a092eb",
+      "head": "4185c6f5466be4c1c63281f6743172b88db9f992",
       "outcome": "no-change",
-      "reason": "On the Svelte form, a field component with an options prop, required or not, takes options whose value the field holds, and the component's own option in options, groups of options and snippets takes the caller's option. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
+      "reason": "Options of a Svelte field component typed as a union such as string | Option are checked against the field per member, so a wrong option no longer passes. No skill covers the Svelte adapter's field components, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte in \"fix(svelte-form): check options of a union such as string | Option\""
       ]
     },
     "source:examples/svelte/large-form/src/features/people/EmergencyContactFields.svelte": {

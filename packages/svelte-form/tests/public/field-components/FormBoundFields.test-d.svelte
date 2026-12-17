@@ -2,10 +2,12 @@
   import { expectTypeOf } from 'vitest'
   import { appForm } from '../../adapter/app-form.svelte.js'
   import { ChoiceField } from '../../adapter/choice-field.js'
+  import ChoiceFieldComponent from '../../adapter/ChoiceField.svelte'
   import { NumberField } from '../../adapter/form-field-components.js'
   import { mount } from 'svelte'
-  import type { ComponentProps } from 'svelte'
-  import type { SvelteForm } from '../../../src/index.js'
+  import type { Component, ComponentProps } from 'svelte'
+  import { getFormHookHelpers } from '../../../src/index.js'
+  import type { SvelteForm, SvelteFormField } from '../../../src/index.js'
   import type { guestFieldGroup } from '../../adapter/form-bound-fields.js'
 
   type Build = 'railpack' | 'dockerfile'
@@ -13,6 +15,15 @@
     { value: 'railpack', label: 'Railpack', os: 'linux' },
     { value: 'dockerfile', label: 'Dockerfile', os: 'any' },
   ] as const
+
+  // Options may also be plain strings.
+  const MixedChoiceField = getFormHookHelpers().fieldComponent.loose()({
+    component: ChoiceFieldComponent as Component<{
+      field: SvelteFormField<string>
+      options?: ReadonlyArray<string | { value: string; label: string }>
+    }>,
+    replaceProperty: 'field',
+  })
 
   const form = appForm.useAppForm(() => ({
     defaultValues: {
@@ -22,7 +33,7 @@
       guest: { name: '' },
       guests: [{ name: '' }],
     },
-    fieldComponents: { NumberField, ChoiceField },
+    fieldComponents: { NumberField, ChoiceField, MixedChoiceField },
   }))
   const target = document.body
 
@@ -54,6 +65,15 @@
   const nixpacks = [{ value: 'nixpacks', label: 'Nixpacks' }] as const
   // @ts-expect-error An option holds a value of the field.
   new form.ChoiceField({ target, props: { name: 'build', options: nixpacks } })
+  new form.MixedChoiceField({
+    target,
+    props: { name: 'build', options: ['other', builds[0]] },
+  })
+  new form.MixedChoiceField({
+    target,
+    // @ts-expect-error An option holds a value of the field.
+    props: { name: 'build', options: ['other', ...nixpacks] },
+  })
   // Sections of options are checked too.
   new form.ChoiceField({
     target,
