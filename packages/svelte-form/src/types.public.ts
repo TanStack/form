@@ -3,6 +3,7 @@ import type {
   FieldApi,
   FormApi,
   FormOptions,
+  FormOptionsApi,
   GetSharedFormErrorTypes,
 } from '@tanstack/form-core'
 import type {
@@ -11,13 +12,40 @@ import type {
 } from './AppForm/componentMap.public'
 import type { TanStackFormApi } from './formApiTypes.public'
 
+type ComponentOrDefault<TComponents> =
+  TComponents extends AnySvelteFormComponentMap
+    ? TComponents
+    : DefaultSvelteFormComponentMap
+
+type OptionsInferredForm<TOptions extends AnyFormOptions> =
+  TOptions extends FormOptions<
+    infer TFormData,
+    any,
+    infer TFormValidators,
+    infer TSubmitReturn,
+    infer TComponents,
+    infer TSubmitMeta
+  >
+    ? TanStackFormApi<
+        FormApi<
+          TFormData,
+          GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
+          TSubmitMeta
+        >,
+        ComponentOrDefault<TComponents>
+      >
+    : never
+
 /**
  * A type helper for forms passed to reusable Svelte components.
  *
  * Use `SvelteForm<typeof options>` to retain the value type from reusable form
- * options. Use `SvelteForm` to accept any form from `createForm` or `useAppForm`.
+ * options. Use `SvelteForm<typeof appFormOptions>` to accept any form of one
+ * `createFormHook`, with its registered components. Use `SvelteForm` to accept
+ * any form from `createForm` or `useAppForm`.
  *
- * @typeParam TOptions - The type of reusable form or app-form options.
+ * @typeParam TOptions - The type of reusable form options or an
+ * `appFormOptions` helper.
  *
  * @example
  * ```svelte
@@ -41,27 +69,14 @@ import type { TanStackFormApi } from './formApiTypes.public'
  * </script>
  * ```
  */
-export type SvelteForm<TOptions extends AnyFormOptions = any> =
-  unknown extends TOptions
-    ? TanStackFormApi<FormApi<any, any, any>, any>
-    : TOptions extends FormOptions<
-          infer TFormData,
-          any,
-          infer TFormValidators,
-          infer TSubmitReturn,
-          infer TComponents,
-          infer TSubmitMeta
-        >
-      ? TanStackFormApi<
-          FormApi<
-            TFormData,
-            GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
-            TSubmitMeta
-          >,
-          TComponents extends AnySvelteFormComponentMap
-            ? TComponents
-            : DefaultSvelteFormComponentMap
-        >
+export type SvelteForm<
+  TOptions extends AnyFormOptions | FormOptionsApi<unknown> = any,
+> = unknown extends TOptions
+  ? TanStackFormApi<FormApi<any, any, any>, any>
+  : TOptions extends AnyFormOptions
+    ? OptionsInferredForm<TOptions>
+    : TOptions extends FormOptionsApi<infer TComponents>
+      ? TanStackFormApi<FormApi<any, any, any>, ComponentOrDefault<TComponents>>
       : never
 
 /**

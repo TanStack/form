@@ -2,6 +2,7 @@
   import { InternalFormGroupApi } from '@tanstack/form-core/internals'
   import { useSelector } from '@tanstack/svelte-store'
   import { withComponentProps } from './utils.lib.js'
+  import { attachFormFieldComponents } from './formFieldComponents.lib'
   import type {
     FormApi,
     FormGroupApi,
@@ -80,6 +81,8 @@
         internals,
         withComponentProps(props, { source: group.atom }),
       )
+    if (form._fieldComponents)
+      attachFormFieldComponents(group, form._fieldComponents)
     return group
   }
 </script>

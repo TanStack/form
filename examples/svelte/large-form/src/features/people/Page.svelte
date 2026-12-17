@@ -19,15 +19,9 @@
   }}
 >
   <h1>Personal Information</h1>
-  <form.Field name="fullName">
-    {#snippet children(field)}<field.TextField label="Full Name" />{/snippet}
-  </form.Field>
-  <form.Field name="email">
-    {#snippet children(field)}<field.TextField label="Email" />{/snippet}
-  </form.Field>
-  <form.Field name="phone">
-    {#snippet children(field)}<field.TextField label="Phone" />{/snippet}
-  </form.Field>
+  <form.TextField name="fullName" label="Full Name" />
+  <form.TextField name="email" label="Email" />
+  <form.TextField name="phone" label="Phone" />
   <AddressFields {form} />
   <h2>Emergency Contact</h2>
   <FieldGroupEmergencyContact
@@ -37,7 +31,5 @@
       phone: 'emergencyContact.phone',
     }}
   />
-  <form.AppForm>
-    <form.SubscribeButton label="Submit" />
-  </form.AppForm>
+  <form.SubscribeButton label="Submit" />
 </form>

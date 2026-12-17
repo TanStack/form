@@ -18,6 +18,8 @@ import type {
   WithoutFunction,
 } from '../Components.public'
 import type { FieldGroupApi } from './FieldGroupApi.public'
+import type { SvelteComponentTree } from '../AppForm/componentMap.public'
+import type { FormFieldComponents } from '../FormFieldComponents.public'
 
 declare const fieldGroupFieldsSymbol: unique symbol
 declare const fieldGroupFieldComponentsSymbol: unique symbol
@@ -28,27 +30,25 @@ export type FieldGroupFieldsOf<TGroup> = TGroup extends {
   : never
 export type SvelteFieldGroup<
   TFields extends FieldGroupFields,
-  TFieldComponents extends Record<string, Component<any>> = Record<
-    never,
-    never
-  >,
-> = FieldGroupApi<FieldGroupFieldData<TFields>, TFieldComponents> & {
-  readonly [fieldGroupFieldsSymbol]: TFields
-  readonly [fieldGroupFieldComponentsSymbol]: TFieldComponents
-}
+  TFieldComponents extends SvelteComponentTree = Record<never, never>,
+> = FieldGroupApi<FieldGroupFieldData<TFields>, TFieldComponents> &
+  FormFieldComponents<
+    FieldGroupFieldData<TFields>,
+    unknown,
+    TFieldComponents,
+    FieldGroupApi<FieldGroupFieldData<TFields>, TFieldComponents>
+  > & {
+    readonly [fieldGroupFieldsSymbol]: TFields
+    readonly [fieldGroupFieldComponentsSymbol]: TFieldComponents
+  }
 export type FieldGroupFieldComponentsOf<TGroup> = TGroup extends {
-  readonly [fieldGroupFieldComponentsSymbol]: infer TComponents extends Record<
-    string,
-    Component<any>
-  >
+  readonly [fieldGroupFieldComponentsSymbol]: infer TComponents extends
+    SvelteComponentTree
 }
   ? TComponents
   : never
 export type FieldGroupForm<
-  TFieldComponents extends Record<string, Component<any>> = Record<
-    never,
-    never
-  >,
+  TFieldComponents extends SvelteComponentTree = Record<never, never>,
   TFormData = any,
 > = FormApi<TFormData, any, any> &
   SvelteTanStackFormComponents<FormApi<TFormData, any, any>, TFieldComponents>
@@ -86,7 +86,7 @@ export type FieldGroupWithFieldsFn<
 
 export interface FieldGroupDefinition<
   TFields extends FieldGroupFields,
-  TComponents extends Record<string, Component<any>>,
+  TComponents extends SvelteComponentTree,
 > {
   /** The virtual field-group API injected into the bound component. */
   fields: SvelteFieldGroup<TFields, TComponents>
@@ -95,9 +95,9 @@ export interface FieldGroupDefinition<
 }
 
 /** Signature shared by `defineFieldGroup` and app-form field-group definers. */
-export type DefineFieldGroupFn<
-  TComponents extends Record<string, Component<any>>,
-> = <const TFields extends FieldGroupFields>(
+export type DefineFieldGroupFn<TComponents extends SvelteComponentTree> = <
+  const TFields extends FieldGroupFields,
+>(
   defineFn: (helper: FieldGroupHelper) => TFields,
 ) => FieldGroupDefinition<TFields, TComponents>
 

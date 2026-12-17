@@ -8,9 +8,5 @@
   const { fields }: Props = $props()
 </script>
 
-<fields.Field name="fullName">
-  {#snippet children(field)}<field.TextField label="Full Name" />{/snippet}
-</fields.Field>
-<fields.Field name="phone">
-  {#snippet children(field)}<field.TextField label="Phone" />{/snippet}
-</fields.Field>
+<fields.TextField name="fullName" label="Full Name" />
+<fields.TextField name="phone" label="Phone" />
