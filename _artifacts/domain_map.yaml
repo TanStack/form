@@ -614,7 +614,7 @@ skills:
     packages:
       - '@tanstack/react-form-start'
     covers:
-      - createStartSubmit
+      - createStartForm and its createStartSubmit method
       - useFormSubmit
       - withServerFn and getServerState
       - withRouteHandler and serverContext
@@ -623,9 +623,9 @@ skills:
       - Restore a native submission once after redirecting to a Start route.
       - Render a native POST result directly in the current route without a cookie.
     failure_modes:
-      - mistake: Redirect before requesting persistence
-        mechanism: The server function only saves the native result when onResult calls persist.
-        correct_pattern: Call persist before redirecting and read getServerState once through a server function in the destination loader.
+      - mistake: Disable persistence when the destination needs the result
+        mechanism: The server function saves native results before onResult unless persist is false or its predicate returns false.
+        correct_pattern: Keep persistence enabled and read getServerState once through a server function in the destination loader.
         source: packages/react-form-start/tests/public/start-submit/start-submit.spec.ts
         priority: HIGH
         status: active

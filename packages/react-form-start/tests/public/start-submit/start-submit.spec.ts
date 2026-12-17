@@ -1,7 +1,7 @@
 import { formOptions } from '@tanstack/form-core'
 import { decode } from 'decode-formdata'
 import { beforeEach, expect, it, vi } from 'vitest'
-import { createStartSubmit } from '../../../src'
+import { createStartForm } from '../../../src'
 
 const cookies = vi.hoisted(() => new Map<string, string>())
 vi.mock('@tanstack/react-start/server', () => ({
@@ -14,6 +14,7 @@ beforeEach(() => {
   cookies.clear()
 })
 
+const { createStartSubmit } = createStartForm({})
 const options = formOptions({
   defaultValues: { name: '', password: '' },
   validators: [
@@ -88,8 +89,7 @@ it('saves only selected values on failure and respects a successful reset across
     .withServerFn({
       ...native,
       cookieId: 'signup',
-      onResult: ({ persist }) => {
-        persist()
+      onResult: () => {
         throw redirect
       },
     })
@@ -108,36 +108,80 @@ it('saves only selected values on failure and respects a successful reset across
   expect(result).not.toHaveProperty('values')
 })
 
-it('leaves persistence optional and skips native callbacks for hydrated requests', async () => {
+it('allows native submissions to opt out of persistence', async () => {
   const response = new Response('accepted')
-  const onResult = vi.fn(() => response)
   const signup = createStartSubmit(options)
     .handler(() => {})
-    .withServerFn({ ...native, cookieId: 'signup', onResult })
-  const result = await signup({
-    data: { value: { name: 'Alice', password: 'secret' } },
-  })
-  expect(result.success).toBe(true)
-  expect(onResult).not.toHaveBeenCalled()
+    .withServerFn({
+      ...native,
+      cookieId: 'signup',
+      persist: false,
+      onResult: () => response,
+    })
   expect(await signup({ data: post('Alice') })).toBe(response)
   expect(await signup.getServerState()).toBeUndefined()
 })
 
-function persistentForm(cookieId: string, cookieSecret?: string) {
-  return createStartSubmit(options)
+it('saves only selected native results and skips native callbacks after hydration', async () => {
+  const onResult = vi.fn(() => new Response())
+  const signup = createStartSubmit(options)
+    .handler(() => {})
+    .withServerFn({
+      ...native,
+      cookieId: 'signup',
+      persist: ({ result }) => !result.success,
+      onResult,
+    })
+  const result = await signup({
+    data: { value: { name: '', password: 'secret' } },
+  })
+  expect(result.success).toBe(false)
+  expect(onResult).not.toHaveBeenCalled()
+  expect(await signup.getServerState()).toBeUndefined()
+
+  await signup({ data: post('') })
+  expect((await signup.getServerState())?.success).toBe(false)
+  await signup({ data: post('Alice') })
+  expect(await signup.getServerState()).toBeUndefined()
+  expect(onResult).toHaveBeenCalledTimes(2)
+})
+
+function persistentForm(cookieId: string, submit = createStartSubmit) {
+  return submit(options)
     .handler(() => {})
     .withServerFn({
       ...native,
       cookieId,
-      cookieSecret,
-      onResult: ({ persist }) => {
-        persist()
-        return new Response()
-      },
+      onResult: () => new Response(),
     })
 }
 
-it('keeps form cookies independent and discards tampered state', async () => {
+it('keeps the same cookie ID independent across applications', async () => {
+  const admin = createStartForm({ cookie: { prefix: 'admin' } })
+  const store = createStartForm({ cookie: { prefix: 'store' } })
+  const first = persistentForm('signup', admin.createStartSubmit)
+  const second = persistentForm('signup', store.createStartSubmit)
+  const unprefixed = persistentForm('signup')
+
+  await first({ data: post('Alice') })
+  await second({ data: post('Bob') })
+  await unprefixed({ data: post('Carol') })
+  expect([...cookies.keys()]).toEqual([
+    '_tanstack_form_admin_signup',
+    '_tanstack_form_store_signup',
+    '_tanstack_form_signup',
+  ])
+  const copied = cookies.get('_tanstack_form_admin_signup')!
+  expect((await first.getServerState())?.values?.name).toBe('Alice')
+  expect((await second.getServerState())?.values?.name).toBe('Bob')
+  expect((await unprefixed.getServerState())?.values?.name).toBe('Carol')
+  expect(cookies.size).toBe(0)
+
+  cookies.set('_tanstack_form_store_signup', copied)
+  expect(await second.getServerState()).toBeUndefined()
+})
+
+it('keeps form cookies independent and discards malformed state', async () => {
   const first = persistentForm('first')
   const second = persistentForm('second')
   await first({ data: post('Alice') })
@@ -159,10 +203,7 @@ it('fails closed when untyped callers omit the restoration policy', async () => 
   const direct = save.withServerFn({
     decode,
     cookieId: 'signup',
-    onResult: ({ persist }) => {
-      persist()
-      return new Response()
-    },
+    onResult: () => new Response(),
   })
   await direct({ data: post('Alice') })
   expect(await direct.getServerState()).toMatchObject({
@@ -171,12 +212,24 @@ it('fails closed when untyped callers omit the restoration policy', async () => 
   })
 })
 
-it('expires saved state even when the browser keeps the cookie', async () => {
-  const form = persistentForm('signup')
-  await form({ data: post('Alice') })
+it('expires saved results after 60 seconds by default or the configured lifetime', async () => {
+  const start = Date.now()
+  vi.setSystemTime(start)
   try {
-    vi.setSystemTime(Date.now() + 61_000)
-    expect(await form.getServerState()).toBeUndefined()
+    const forms = createStartForm({ cookie: { maxAgeSeconds: 120 } })
+    const standard = persistentForm('signup')
+    const extended = persistentForm('extended', forms.createStartSubmit)
+    const expired = persistentForm('expired', forms.createStartSubmit)
+    await standard({ data: post('Alice') })
+    await extended({ data: post('Bob') })
+    await expired({ data: post('Carol') })
+
+    vi.setSystemTime(start + 60_000)
+    expect(await standard.getServerState()).toBeUndefined()
+    expect((await extended.getServerState())?.values?.name).toBe('Bob')
+
+    vi.setSystemTime(start + 120_000)
+    expect(await expired.getServerState()).toBeUndefined()
   } finally {
     vi.useRealTimers()
   }
@@ -190,13 +243,75 @@ it('reports oversized form state instead of losing it during a redirect', async 
   expect(await form.getServerState()).toBeUndefined()
 })
 
-it('reads state across handlers that share a secret and rejects a different key', async () => {
-  const secret = 'a'.repeat(32)
-  const form = persistentForm('signup', secret)
+it('stores selected values in plaintext by default', async () => {
+  const form = persistentForm('signup')
   await form({ data: post('Alice') })
-  const reader = persistentForm('signup', secret)
-  expect((await reader.getServerState())?.values?.name).toBe('Alice')
+  const [cookie] = cookies.values()
+  expect(cookie).toContain('Alice')
+  expect(cookie).not.toContain('secret')
+})
+
+it('uses application protection and never falls back to plaintext when opening fails', async () => {
+  const store = new Map<string, string>()
+  const forms = createStartForm({
+    cookie: {
+      protection: {
+        async seal(payload) {
+          store.set('token', payload)
+          return 'token'
+        },
+        async open(cookie) {
+          return store.get(cookie)
+        },
+      },
+    },
+  })
+  const form = forms
+    .createStartSubmit(options)
+    .handler(() => {})
+    .withServerFn({
+      ...native,
+      cookieId: 'signup',
+      onResult: () => new Response(),
+    })
+
   await form({ data: post('Alice') })
-  const rotated = persistentForm('signup', 'b'.repeat(32))
-  expect(await rotated.getServerState()).toBeUndefined()
+  expect([...cookies.values()]).toEqual(['token'])
+  expect((await form.getServerState())?.values?.name).toBe('Alice')
+
+  await persistentForm('signup')({ data: post('Bob') })
+  expect(await form.getServerState()).toBeUndefined()
+  expect(cookies.size).toBe(0)
+})
+
+it('overrides cookie protection for one form without changing the shared defaults', async () => {
+  const forms = createStartForm({
+    cookie: {
+      protection: {
+        seal: (payload) => 'shared:' + payload,
+        open: (cookie) => cookie.slice('shared:'.length),
+      },
+    },
+  })
+  const submit = forms.createStartSubmit(options).handler(() => {})
+  const onResult = () => new Response()
+  const signup = submit.withServerFn({
+    ...native,
+    cookieId: 'signup',
+    cookieProtection: {
+      seal: (payload) => 'signup:' + payload,
+      open: (cookie) => cookie.slice('signup:'.length),
+    },
+    onResult,
+  })
+  const login = submit.withServerFn({ ...native, cookieId: 'login', onResult })
+
+  await signup({ data: post('Alice') })
+  await login({ data: post('Bob') })
+  expect([...cookies.values()]).toEqual([
+    expect.stringMatching(/^signup:/),
+    expect.stringMatching(/^shared:/),
+  ])
+  expect((await signup.getServerState())?.values?.name).toBe('Alice')
+  expect((await login.getServerState())?.values?.name).toBe('Bob')
 })

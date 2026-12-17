@@ -13,6 +13,7 @@ requires: []
 sources:
   - TanStack/form:packages/react-form-start/src/*
   - TanStack/form:packages/react-form-start/tests/public/start-submit/*
+  - TanStack/form:examples/react/tanstack-start/src/form.ts
   - TanStack/form:examples/react/tanstack-start/src/example/*
   - TanStack/form:examples/react/tanstack-start/src/routes/index.tsx
   - TanStack/form:examples/react/tanstack-start/src/components/TextField.tsx
@@ -26,6 +27,16 @@ sources:
   - TanStack/form:packages/react-form-start/skills/start-server-functions/assets/**
 ---
 
+Import `createStartForm` from `@tanstack/react-form-start` and call it once in `src/form.ts`. Export the returned `createStartSubmit` for your actions. For route POSTs and hydrated-only forms, the default settings are enough.
+
+```ts
+import { createStartForm } from '@tanstack/react-form-start'
+
+export const { createStartSubmit } = createStartForm({})
+```
+
+For redirects, [form.ts](assets/form.ts) shows how to configure cookie protection instead. This example uses `iron-session` 9 and reads `SESSION_SECRET` during the request. Set it to the same random secret of at least 32 characters on all servers.
+
 Choose how a browser without JavaScript should submit. All three choices use `onSubmit: useFormSubmit(submitSignup)` in `useForm`. Import the hook from `@tanstack/react-form-start`. It returns the callback directly.
 
 | Browser behavior                                | Handler after `createStartSubmit(options).handler(...)` | Native result                                             |
@@ -36,13 +47,13 @@ Choose how a browser without JavaScript should submit. All three choices use `on
 
 ## Share validation and submission
 
-For the complete example, read [form-options.ts](assets/example/form-options.ts), [actions.ts](assets/example/actions.ts) and [routes/index.tsx](assets/routes/index.tsx) together. The paths are relative to the app’s `src` directory.
+For the complete redirect example, read [form.ts](assets/form.ts), [form-options.ts](assets/example/form-options.ts), [actions.ts](assets/example/actions.ts) and [routes/index.tsx](assets/routes/index.tsx) together. The paths are relative to the app’s `src` directory.
 
 In `src/example/form-options.ts`, use `triggers: ['change', 'server']` to check the minimum username length while typing and again on the server. The server function's `.validator` checks the request shape. Only form validators with an enabled `'server'` trigger validate the submitted values on the server. Keep the same validator order in React and on the server. This example uses Zod, but the project's existing Standard Schema provider can supply the schema.
 
 **Shared validators ship to the browser.** Even with `triggers: ['server']`, a validator runs on client submit by default. Adding `skipOnSubmit: true` skips that check but leaves the validator in the client bundle.
 
-In `src/example/actions.ts`, use `createStartSubmit(options).handler(onSubmit)` from `@tanstack/react-form-start`. Keep database access and private rules in a server-only module that `onSubmit` calls. If a large schema is only needed on the server, import it there and parse `value` before saving.
+In `src/example/actions.ts`, import `createStartSubmit` from `../form` and call `createStartSubmit(options).handler(onSubmit)`. Keep database access and private rules in a server-only module that `onSubmit` calls. If a large schema is only needed on the server, import it there and parse `value` before saving.
 
 The example shares the length check and reserves `admin` in the server `onSubmit`. Check availability using the trimmed name from `validatorOutputs[0].username`. Return `createValidationError({ fields: { username: 'Name taken' } })` to reject a submission. After saving, `reset(undefined, { keepSubmitStatus: true })` clears the input and retains success.
 
@@ -50,9 +61,13 @@ Both native strategies require `decode(formData)` to produce the editable value 
 
 ## POST to the server function and redirect
 
-Finish `actions.ts` with the following code. Here `signup` is the shared handler and `native` contains the decoder and restoration policy. Pair the selected handler with its own `.validator`. For a native POST to `submitSignup.url`, `onResult` must return a response or throw a redirect. Call `persist()` before redirecting when the destination needs the result. Hydrated calls return the result directly and skip `onResult`.
+Finish `actions.ts` with the following code. Here `signup` is the shared handler and `native` contains the decoder and restoration policy. Pair the selected handler with its own `.validator`. For a native POST to `submitSignup.url`, `onResult` must return a response or throw a redirect. The handler saves native results before calling `onResult` by default. Set `persist: false` to skip saving or `persist: ({ result }) => !result.success` to save only failed submissions. Hydrated calls return the result directly and skip both persistence and `onResult`.
 
-Give each form a distinct `cookieId`. The encrypted cookie expires after 60 seconds and the reader deletes it on read. Use a shared server-only random `cookieSecret` of at least 32 bytes across processes. The default key is process-local. Keep the entire result small. Saving oversized state throws a `RangeError`. Use a route POST for larger results.
+Give each form a distinct `cookieId`. When applications share a domain, set a different `cookie.prefix` in each application’s `createStartForm` call. The cookie expires after 60 seconds by default. Set `cookie.maxAgeSeconds` in `createStartForm` to change that lifetime. The reader deletes the cookie on read. By default the cookie is unsigned plaintext. The browser can read and modify it. Never use restored state for authorization.
+
+Set `cookie.protection` in `createStartForm` to share `seal` and `open` across forms. A form can override these callbacks with `cookieProtection` in `withServerFn`. Both callbacks can be asynchronous. Seal the serialized payload and return the original string from `open`, or `undefined` if verification fails. For example, use `sealData` and `unsealData` from `iron-session` with a server-only secret.
+
+Keep the entire result small. Saving oversized state throws a `RangeError`. Use a route POST for larger results.
 
 ```ts
 import { redirect } from '@tanstack/react-router'
@@ -61,8 +76,7 @@ import { createServerFn } from '@tanstack/react-start'
 const handler = signup.withServerFn({
   ...native,
   cookieId: 'signup',
-  onResult: ({ persist }) => {
-    persist()
+  onResult: () => {
     throw redirect({ to: '/', statusCode: 303 })
   },
 })

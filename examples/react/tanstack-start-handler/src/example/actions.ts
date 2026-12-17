@@ -1,7 +1,9 @@
-import { createStartSubmit } from '@tanstack/react-form-start'
+import { createStartForm } from '@tanstack/react-form-start'
 import { createServerFn } from '@tanstack/react-start'
 import { decode } from 'decode-formdata'
 import { signupOptions } from './form-options'
+
+const { createStartSubmit } = createStartForm({})
 
 const signup = createStartSubmit(signupOptions)
   .handler(({ validatorOutputs, reset, createValidationError }) => {

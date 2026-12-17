@@ -6,85 +6,107 @@ import {
 } from '@tanstack/react-start/server'
 import { parse, stringify } from 'devalue'
 
-const maxAge = 60
-const encoder = new TextEncoder()
-let localKey: Promise<CryptoKey> | undefined
-
-async function getKey(secret?: string) {
-  if (secret === undefined) {
-    return (localKey ??= crypto.subtle.generateKey(
-      { name: 'AES-GCM', length: 256 },
-      false,
-      ['encrypt', 'decrypt'],
-    ))
-  }
-  const bytes = encoder.encode(secret)
-  if (bytes.length < 32)
-    throw new Error('cookieSecret must contain at least 32 bytes')
-  const hash = await crypto.subtle.digest('SHA-256', bytes)
-  return crypto.subtle.importKey('raw', hash, 'AES-GCM', false, [
-    'encrypt',
-    'decrypt',
-  ])
+export interface CookieProtection {
+  /**
+   * Protects the serialized submission result, expiry time, form ID, and
+   * prefix. Return the string to store in the cookie.
+   *
+   * If this callback throws or rejects, the submission fails before
+   * `onResult` runs.
+   */
+  seal: (payload: string) => string | Promise<string>
+  /**
+   * Verifies the cookie and returns the original serialized payload.
+   * Return `undefined` to discard an invalid cookie. If this callback
+   * throws or rejects, `getServerState` also returns `undefined`.
+   */
+  open: (cookie: string) => string | undefined | Promise<string | undefined>
 }
 
-export function createStateCookie<T>(id: string, secret?: string) {
-  const name = '_tanstack_form_' + encodeURIComponent(id)
-  const additionalData = encoder.encode(name)
+export interface StateCookieOptions {
+  /**
+   * Prefix for form cookie IDs. Choose a prefix and `cookieId` that give
+   * each form a unique cookie name across applications sharing a domain.
+   *
+   * With `prefix: 'admin'` and `cookieId: 'signup'`, the cookie name
+   * is `_tanstack_form_admin_signup`. Without a prefix, it is
+   * `_tanstack_form_signup`.
+   *
+   * @default ''
+   */
+  prefix?: string
+  /**
+   * How long a saved submission result remains available, in seconds.
+   * The server checks the same expiry time even if the browser keeps
+   * the cookie longer. Reading the result deletes the cookie.
+   *
+   * @default 60
+   */
+  maxAgeSeconds?: number
+  /**
+   * Use `seal` to protect a saved result and `open` to verify it and
+   * recover the original payload. Both callbacks can be asynchronous.
+   * Set `cookieProtection` in `withServerFn` to override them for one form.
+   *
+   * @remarks
+   * **Important:** Without these callbacks, the browser can read and
+   * modify the saved result. Keep sensitive data out of plaintext cookies.
+   *
+   * @default The cookie contains unsigned plaintext.
+   */
+  protection?: CookieProtection
+}
+
+export function createStateCookie<T>(
+  id: string,
+  { protection, prefix = '', maxAgeSeconds = 60 }: StateCookieOptions,
+) {
+  const scope = prefix ? encodeURIComponent(prefix) + '_' : ''
+  const name = '_tanstack_form_' + scope + encodeURIComponent(id)
   return {
     async save(state: T) {
-      const iv = crypto.getRandomValues(new Uint8Array(12))
-      const payload = encoder.encode(
-        stringify([Date.now() + maxAge * 1000, state]),
-      )
-      // Reserve room for the nonce, authentication tag and cookie attributes.
-      if (payload.length > 2900)
-        throw new RangeError('Form state exceeds the cookie size limit')
-      const encrypted = await crypto.subtle.encrypt(
-        { name: 'AES-GCM', iv, additionalData },
-        await getKey(secret),
-        payload,
-      )
-      const value = btoa(
-        String.fromCharCode(...iv, ...new Uint8Array(encrypted)),
-      )
-        .replaceAll('+', '-')
-        .replaceAll('/', '_')
-        .replaceAll('=', '')
-      if (name.length + value.length > 4000)
-        throw new RangeError('Form state exceeds the cookie size limit')
+      const payload = stringify([
+        id,
+        Date.now() + maxAgeSeconds * 1000,
+        state,
+        prefix,
+      ])
+      const value = protection ? await protection.seal(payload) : payload
+      if (name.length + encodeURIComponent(value).length > 4000) {
+        throw new RangeError(
+          'Form state exceeds the cookie size limit. Use withRouteHandler() to submit without cookies.',
+        )
+      }
       setCookie(name, value, {
         path: '/',
         httpOnly: true,
         sameSite: 'lax',
         secure: getRequestProtocol() === 'https',
-        maxAge,
+        maxAge: maxAgeSeconds,
       })
     },
     async read(): Promise<T | undefined> {
       const value = getCookie(name)
       if (value === undefined) return
       deleteCookie(name, { path: '/' })
-      const key = await getKey(secret)
       try {
-        const bytes = Uint8Array.from(
-          atob(value.replaceAll('-', '+').replaceAll('_', '/')),
-          (c) => c.charCodeAt(0),
+        const payload = protection ? await protection.open(value) : value
+        if (payload === undefined) return
+        const [cookieId, expires, state, cookiePrefix = ''] = parse(payload)
+        if (
+          cookieId === id &&
+          cookiePrefix === prefix &&
+          typeof expires === 'number' &&
+          expires > Date.now() &&
+          typeof state?.success === 'boolean' &&
+          typeof state['~tanstackForm']?.id === 'string' &&
+          Array.isArray(state['~tanstackForm'].validationResults)
         )
-        const decrypted = await crypto.subtle.decrypt(
-          { name: 'AES-GCM', iv: bytes.subarray(0, 12), additionalData },
-          key,
-          bytes.subarray(12),
-        )
-        const [expires, state] = parse(new TextDecoder().decode(decrypted)) as [
-          number,
-          T,
-        ]
-        return expires > Date.now() ? state : undefined
+          return state
       } catch {
-        // Invalid, tampered or encrypted with a previous key.
-        return undefined
+        // Discard cookies that cannot be opened or decoded.
       }
+      return undefined
     },
   }
 }

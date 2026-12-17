@@ -1,6 +1,6 @@
-import { createStartSubmit } from '@tanstack/react-form-start'
 import { redirect } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
+import { createStartSubmit } from '../form'
 import { options } from './form-options'
 
 const signup = createStartSubmit(options).handler(
@@ -26,8 +26,7 @@ const native = {
 const handler = signup.withServerFn({
   ...native,
   cookieId: 'signup',
-  onResult: ({ persist }) => {
-    persist()
+  onResult: () => {
     throw redirect({ to: '/', statusCode: 303 })
   },
 })

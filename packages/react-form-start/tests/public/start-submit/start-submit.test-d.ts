@@ -2,7 +2,7 @@ import { formOptions } from '@tanstack/form-core'
 import { createMiddleware, createServerFn } from '@tanstack/react-start'
 import { decode } from 'decode-formdata'
 import { expectTypeOf, it } from 'vitest'
-import { createStartSubmit, useFormSubmit } from '../../../src'
+import { createStartForm, useFormSubmit } from '../../../src'
 
 const options = formOptions({
   defaultValues: { name: '' },
@@ -15,6 +15,15 @@ const options = formOptions({
     },
   ],
   onSubmit: ({ meta }) => meta.draft,
+})
+const { createStartSubmit } = createStartForm({
+  cookie: {
+    prefix: 'example',
+    protection: {
+      seal: async (payload) => payload,
+      open: (cookie) => cookie,
+    },
+  },
 })
 const builder = createStartSubmit(options)
 const signup = builder.handler(
@@ -31,8 +40,17 @@ const route = signup.withRouteHandler({
 })
 const direct = signup.withServerFn({
   cookieId: 'test',
+  cookieProtection: {
+    seal: (payload) => payload,
+    open: (cookie) => cookie,
+  },
   decode,
   getValuesToRestore: () => undefined,
+  persist: ({ result }) => {
+    if (result.success)
+      expectTypeOf(result.data).toEqualTypeOf<{ length: number }>()
+    return !result.success
+  },
   onResult: ({ result }) => {
     if (result.success)
       expectTypeOf(result.data).toEqualTypeOf<{ length: number }>()

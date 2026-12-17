@@ -1,7 +1,7 @@
-import { createStartSubmit } from '@tanstack/react-form-start'
 import { redirect } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { decode } from 'decode-formdata'
+import { createStartSubmit } from '../form'
 import { signupOptions } from './form-options'
 
 const signup = createStartSubmit(signupOptions)
@@ -21,8 +21,7 @@ const signup = createStartSubmit(signupOptions)
     decode,
     // Don't store the password in the cookie.
     getValuesToRestore: ({ username }) => ({ username, password: '' }),
-    onResult: ({ persist }) => {
-      persist()
+    onResult: () => {
       throw redirect({ to: '/', statusCode: 303 })
     },
   })
