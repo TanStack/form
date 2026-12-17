@@ -102,6 +102,7 @@ export class TestForm extends LitElement {
         id="form"
         @submit=${(e: Event) => {
           e.preventDefault();
+          void this.#form.api.handleSubmit();
         }}
       >
         <h1>Please enter your details</h1>
