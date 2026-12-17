@@ -158,3 +158,34 @@ function ProfileForm() {
 ```
 
 <!-- TODO: Link to query integration guide -->
+
+## Resetting after a submission
+
+A reset inside `onSubmit`, as above, keeps the outcome of the submission:
+`isSubmitSuccessful` becomes `true` once `onSubmit` finished. A reset from
+elsewhere while `onSubmit` runs aborts its `signal`, and the errors it returns
+no longer apply.
+
+After a failed submission, reset with `keepErrors` to restore values while the
+user still sees why it failed:
+
+```ts fixture=reactHook
+const form = useForm({
+  defaultValues: { email: '', password: '' },
+  onSubmit: async ({ value, createErrorMap }) => {
+    const response = await fetch('/login', {
+      method: 'POST',
+      body: JSON.stringify(value),
+    })
+    return response.ok
+      ? null
+      : createErrorMap({ fields: { password: 'Wrong password' } })
+  },
+  onSubmitInvalid: ({ formApi }) => {
+    formApi.resetField('password', { keepErrors: true })
+  },
+})
+```
+
+`formApi.reset(undefined, { keepErrors: true })` restores every value the same
+way.

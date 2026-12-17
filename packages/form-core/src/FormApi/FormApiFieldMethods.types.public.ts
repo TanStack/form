@@ -64,6 +64,9 @@ export type GetFieldValueFn<in out TFormData> = <
  * formApi.setFieldValue('profile.name', 'Grace')
  * formApi.resetField('profile.name')
  * // `profile.name` is restored from `defaultValues`.
+ *
+ * formApi.resetField('password', { keepErrors: true })
+ * // `password` is restored, and its errors stay.
  * ```
  *
  * @param DeepKeys - The field path to reset.
@@ -74,7 +77,20 @@ export type ResetFieldFn<in out TFormData> = <
   TDeepKeys extends DeepKeys<TFormData>,
 >(
   DeepKeys: TDeepKeys,
+  opts?: ResetFieldOptions,
 ) => void
+
+/** Options of `resetField` and `field.reset`. */
+export interface ResetFieldOptions {
+  /**
+   * Whether to restore the value only, and keep the field's errors with the
+   * state that shows them. Use it after a failed submission, so the user still
+   * sees why it failed.
+   *
+   * @default false
+   */
+  keepErrors?: boolean
+}
 
 /**
  * Type-safe methods for reading, updating, and resetting individual field

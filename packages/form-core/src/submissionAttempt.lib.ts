@@ -171,6 +171,11 @@ export class SubmissionAttempt<TError = any> {
     return this.attached && this.isActive()
   }
 
+  /** Whether `onSubmit` or `onSubmitInvalid` already runs. */
+  isRunningCallbacks = (): boolean => {
+    return this.phase === 'callbacks'
+  }
+
   /**
    * Enters the callback phase. Returns `false` if the attempt is no longer validating.
    */

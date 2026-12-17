@@ -110,6 +110,7 @@ For schema-derived defaults or value inference, load `@tanstack/form-core#form-o
 
 - For background refetches, decide whether untouched values may update, local edits should remain, or the UI should request a deliberate reload.
 - To replace edits and establish a new baseline deliberately, call `form.reset(nextValues)` after the application has chosen to accept those values.
+- After a save, `formApi.reset(savedValues)` inside `onSubmit` sets the new baseline and keeps `isSubmitSuccessful`. After a failed submission, `formApi.resetField(name, { keepErrors: true })` restores a value, such as a password, and keeps its errors.
 - For a different record, remount a keyed editor or deliberately reset the existing form. Updating defaults alone can preserve touched values from the previous record.
 
 ## Common mistakes

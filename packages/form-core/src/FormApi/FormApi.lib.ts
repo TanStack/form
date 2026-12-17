@@ -78,6 +78,7 @@ import type {
 } from '../validation/errorStorage.lib'
 import type { FormSubmissionHandler } from '../submissionHandler.lib'
 import type { SubmissionAttempt } from '../submissionAttempt.lib'
+import type { ResetFieldOptions } from './FormApiFieldMethods.types.public'
 
 export interface FormMetaAtoms {
   isDirty: Atom<boolean>
@@ -154,10 +155,10 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   _validationRuns = new ValidationRunTracker()
   _submissionHandler: FormSubmissionHandler<TFormData>
 
-  _resetSubmissions(): void {
-    this._submissionHandler.invalidate()
+  _resetSubmissions(keepOutcome = false, keepErrors = false): void {
+    this._submissionHandler.invalidate(keepOutcome)
     visitAllFormFields(this._fieldRootNode, (field) =>
-      field._formGroup?._resetSubmissions(),
+      field._formGroup?._resetSubmissions(keepOutcome, keepErrors),
     )
   }
 
@@ -280,8 +281,32 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
       this._options = { ...this._options, defaultValues: values }
     }
 
+    if (opts?.keepErrors) {
+      const fields: Array<AnyInternalFieldApi> = []
+      visitAllFormFields(this._fieldRootNode, (field) => {
+        fields.push(field)
+      })
+      batch(() => {
+        this._defaultValueCache = null
+        if (shouldUpdateDefaultValues) {
+          this._atoms.defaultValuesVersion.set((version) => version + 1)
+        }
+        this._resetSubmissions(true, true)
+        const bumpRestoredArrays = trackRestoredArrays(fields)
+        this._atoms.values.set(values ?? this._options.defaultValues)
+        bumpRestoredArrays()
+        this._cancelValidation()
+        fields.forEach((field) => field._cancelValidation())
+      })
+      fields.forEach((field) =>
+        field._notifyListener({ trigger: 'reset', seenFields: new WeakSet() }),
+      )
+      this._notifyFormListener('reset', null)
+      return
+    }
+
     batch(() => {
-      this._resetSubmissions()
+      this._resetSubmissions(true)
       this._submissionHandler.setSubmissionAttempts(0)
       visitAllFormFields(this._fieldRootNode, (field) =>
         field._formGroup?._setSubmissionAttempts(0),
@@ -410,19 +435,27 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
 
   resetField = <TFieldName extends DeepKeys<TFormData>>(
     fieldName: TFieldName,
-    opts?: FieldApiOverrideOptions,
+    opts?: FieldApiOverrideOptions & ResetFieldOptions,
   ) => {
     const field = opts?.fieldApiOverride ?? this._tryGetFieldApi(fieldName)
     const fields = field ? collectFieldSubtree(field) : []
 
     batch(() => {
+      const bumpRestoredArrays = opts?.keepErrors
+        ? trackRestoredArrays(fields)
+        : undefined
       this._atoms.values.set((prev) =>
         setBy(prev, fieldName, getBy(this.defaultValues, fieldName)),
       )
+      bumpRestoredArrays?.()
       this._cancelFieldValidation(fieldName)
 
       for (let index = fields.length - 1; index >= 0; index--) {
         const current = fields[index]!
+        if (opts?.keepErrors) {
+          current._cancelValidation()
+          continue
+        }
 
         current._resetValidation()
         current._defaultValueCache = null
@@ -743,4 +776,20 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
 
   handleSubmit = (submitMeta?: TSubmitMeta) =>
     this._submissionHandler.handleSubmit(submitMeta)
+}
+
+// A same-length array keeps the length array subscribers watch, and a reset
+// that keeps errors keeps the meta too, so bump the version like setFieldValue.
+function trackRestoredArrays(fields: Array<AnyInternalFieldApi>): () => void {
+  const previous = fields.map((field) => field._getValue())
+  return () => {
+    fields.forEach((field, index) => {
+      const value = field._getValue()
+      if (!Array.isArray(value) || value === previous[index]) return
+      field._setMeta((meta) => ({
+        ...meta,
+        _arrayVersion: meta._arrayVersion + 1,
+      }))
+    })
+  }
 }
