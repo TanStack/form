@@ -6,19 +6,9 @@
 
 <section>
   <h2>Address</h2>
-  <form.Field name="address.line1">
-    {#snippet children(field)}<field.TextField label="Address Line 1" />{/snippet}
-  </form.Field>
-  <form.Field name="address.line2">
-    {#snippet children(field)}<field.TextField label="Address Line 2" />{/snippet}
-  </form.Field>
-  <form.Field name="address.city">
-    {#snippet children(field)}<field.TextField label="City" />{/snippet}
-  </form.Field>
-  <form.Field name="address.state">
-    {#snippet children(field)}<field.TextField label="State" />{/snippet}
-  </form.Field>
-  <form.Field name="address.zip">
-    {#snippet children(field)}<field.TextField label="ZIP Code" />{/snippet}
-  </form.Field>
+  <form.TextField name="address.line1" label="Address Line 1" />
+  <form.TextField name="address.line2" label="Address Line 2" />
+  <form.TextField name="address.city" label="City" />
+  <form.TextField name="address.state" label="State" />
+  <form.TextField name="address.zip" label="ZIP Code" />
 </section>

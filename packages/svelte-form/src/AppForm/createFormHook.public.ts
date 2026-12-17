@@ -2,18 +2,20 @@ import { formOptions } from '@tanstack/form-core'
 import { createInternalForm } from '../createForm.svelte'
 import { defineFieldGroup } from '../FieldGroup/withFields.public'
 import { createAppFormInitializer } from './initializeAppForm.lib'
-import { useFormContext } from './contexts.lib'
 import type {
   AppFormHookResult,
   CreateFormHookOptions,
   UseAppFormHook,
 } from './createFormHookTypes.public'
-import type { Component } from 'svelte'
-import type { AnyFormOptions, FormOptions } from '@tanstack/form-core'
+import type {
+  SvelteComponentTree,
+  SvelteFormComponents,
+} from './componentMap.public'
+import type { AnyFormOptions } from '@tanstack/form-core'
 
 export function createFormHook<
-  const TFormComponents extends Record<string, Component<any>>,
-  const TFieldComponents extends Record<string, Component<any>>,
+  const TFormComponents extends SvelteFormComponents = Record<never, never>,
+  const TFieldComponents extends SvelteComponentTree = Record<never, never>,
 >(
   createOptions: CreateFormHookOptions<TFormComponents, TFieldComponents>,
 ): AppFormHookResult<{
@@ -31,7 +33,6 @@ export function createFormHook<
   }>
 
   return {
-    useFormContext: useFormContext as never,
     appFormOptions: formOptions as never,
     defineAppFieldGroup: defineFieldGroup as never,
     useAppForm,

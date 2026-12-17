@@ -15,44 +15,17 @@ import type {
   SvelteComponent,
 } from 'svelte'
 import type {
+  SvelteFormArrayFieldProps,
   SvelteFormFieldProps,
   SvelteFormSubscribeProps,
   WithoutFunction,
 } from '../Components.public'
+import type { SvelteComponentTree } from '../AppForm/componentMap.public'
 import type { ReadonlyAtom } from '@tanstack/svelte-store'
 import type { SvelteFieldComponentsType } from '../fieldComponentsType.lib'
 
-export type FieldGroupFieldComponent<
-  TFieldData,
-  TFieldComponents extends Record<string, Component<any>>,
-> = (new <const TFieldName extends DeepKeys<TFieldData>>(
-  options: ComponentConstructorOptions<
-    SvelteFormFieldProps<
-      TFieldData,
-      TFieldName,
-      DeepValue<TFieldData, TFieldName>,
-      FieldValidators<
-        TFieldData,
-        DeepValue<TFieldData, TFieldName>,
-        unknown,
-        any
-      >,
-      ValidationIssue,
-      unknown,
-      ScopedErrorTypes,
-      TFieldComponents,
-      any
-    >
-  >,
-) => SvelteComponent) &
-  Component<any> &
-  WithoutFunction<Component>
-
-export type FieldGroupArrayFieldComponent<
-  TFieldData,
-  TFieldComponents extends Record<string, Component<any>>,
-> = (new <
-  const TFieldName extends DeepKeysWhereValueIncludes<TFieldData, Array<any>>,
+export type FieldGroupFieldComponent<TFieldData> = (new <
+  const TFieldName extends DeepKeys<TFieldData>,
 >(
   options: ComponentConstructorOptions<
     SvelteFormFieldProps<
@@ -68,7 +41,30 @@ export type FieldGroupArrayFieldComponent<
       ValidationIssue,
       unknown,
       ScopedErrorTypes,
-      TFieldComponents,
+      any
+    >
+  >,
+) => SvelteComponent) &
+  Component<any> &
+  WithoutFunction<Component>
+
+export type FieldGroupArrayFieldComponent<TFieldData> = (new <
+  const TFieldName extends DeepKeysWhereValueIncludes<TFieldData, Array<any>>,
+>(
+  options: ComponentConstructorOptions<
+    SvelteFormArrayFieldProps<
+      TFieldData,
+      TFieldName,
+      DeepValue<TFieldData, TFieldName>,
+      FieldValidators<
+        TFieldData,
+        DeepValue<TFieldData, TFieldName>,
+        unknown,
+        any
+      >,
+      ValidationIssue,
+      unknown,
+      ScopedErrorTypes,
       any
     >
   >,
@@ -86,23 +82,17 @@ export type FieldGroupSubscribeComponent = (new <const TSelected>(
 
 export interface FieldGroupApi<
   TFieldData,
-  TFieldComponents extends Record<string, Component<any>> = Record<
-    never,
-    never
-  >,
+  TFieldComponents extends SvelteComponentTree = Record<never, never>,
 >
   extends
     FormApiFieldMethods<TFieldData>,
     FormApiArrayMethods<TFieldData>,
     SvelteFieldComponentsType<TFieldComponents> {
   atom: ReadonlyAtom<TFieldData>
-  Field: FieldGroupFieldComponent<TFieldData, TFieldComponents>
-  ArrayField: FieldGroupArrayFieldComponent<TFieldData, TFieldComponents>
+  Field: FieldGroupFieldComponent<TFieldData>
+  ArrayField: FieldGroupArrayFieldComponent<TFieldData>
   Subscribe: FieldGroupSubscribeComponent
 }
 
-export type AnyFieldGroupApi = FieldGroupApi<
-  any,
-  Record<string, Component<any>>
->
+export type AnyFieldGroupApi = FieldGroupApi<any, SvelteComponentTree>
 export type FieldGroupFormState = FormState<unknown, ScopedErrorTypes>

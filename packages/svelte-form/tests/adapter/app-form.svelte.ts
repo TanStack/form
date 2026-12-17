@@ -1,14 +1,32 @@
 import { createFormHook, getFormHookHelpers } from '../../src/index.js'
 import TextFieldComponent from './TextField.svelte'
-import Summary from './Summary.svelte'
-import { appContext } from './app-context.js'
+import SummaryComponent from './Summary.svelte'
+import Counter from './Counter.svelte'
 
-const { fieldComponent } = getFormHookHelpers()
-const TextField = fieldComponent.strict(TextFieldComponent, 'field')
+const { fieldComponent, formComponent, formContext } = getFormHookHelpers()
 
 export const appForm = createFormHook({
-  fieldComponents: { TextField },
-  formComponents: { Summary },
+  fieldComponents: {
+    inputs: {
+      TextField: fieldComponent.strict()({
+        component: TextFieldComponent,
+        replaceProperty: 'field',
+      }),
+    },
+  },
+  formComponents: {
+    Summary: formComponent.create({
+      component: SummaryComponent,
+      replaceProperty: 'form',
+    }),
+    Counter,
+  },
 })
 
-appContext.useFormContext = appForm.useFormContext
+export const guestOptions = appForm.appFormOptions({
+  defaultValues: { guest: { name: 'Tony' } },
+})
+
+export const [getGuestForm, setGuestForm] = formContext.create(guestOptions)
+
+export const [, setOtherGuestForm] = formContext.create(guestOptions)

@@ -1,3 +1,5 @@
+import type { Component } from 'svelte'
+
 export function withComponentProps<
   TProps extends object,
   TExtra extends object,
@@ -28,3 +30,42 @@ export function withComponentProps<
     },
   })
 }
+
+/**
+ * The exports of a wrapped component, read lazily: the component renders after
+ * its wrapper returns, and its server build returns nothing.
+ */
+export function forwardExports(
+  getExports: () => Record<PropertyKey, unknown> | undefined,
+): Record<PropertyKey, unknown> {
+  return new Proxy(
+    {},
+    {
+      get: (_, property) => getExports()?.[property],
+      has: (_, property) => property in (getExports() ?? {}),
+    },
+  )
+}
+
+/**
+ * Similar to `Omit`, but preserves union props.
+ */
+export type OmitProps<TProps, TKey extends PropertyKey> = TProps extends unknown
+  ? Omit<TProps, TKey>
+  : never
+
+/** The exports of a component, which `bind:this` receives. */
+export type ComponentExports<TComponent> =
+  TComponent extends Component<any, infer TExports> ? TExports : {}
+
+type UnionToIntersection<T> = (
+  T extends unknown ? (arg: T) => void : never
+) extends (arg: infer TIntersection) => void
+  ? TIntersection
+  : never
+
+/**
+ * `unknown` for a single type, `never` for a union. Rejects a union of prop
+ * keys, since a wrapper injects only one of them.
+ */
+export type NotUnion<T> = [T] extends [UnionToIntersection<T>] ? unknown : never
