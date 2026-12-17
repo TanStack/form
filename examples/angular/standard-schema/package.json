@@ -23,7 +23,7 @@
   "devDependencies": {
     "@analogjs/vite-plugin-angular": "^2.7.2",
     "@angular/compiler-cli": "^22.1.1",
-    "@tanstack/devtools-vite": "^0.7.0",
+    "@tanstack/devtools-vite": "^0.8.7",
     "typescript": "^6.0.2",
     "vite": "^8.2.1"
   }
