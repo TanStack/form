@@ -169,6 +169,7 @@ export class InternalFormGroupApi<
     const groupField = this.form._getOrCreateFieldApi({ name }, 'internal')
 
     if (groupField !== this._groupField) {
+      this._resetSubmissions()
       this._groupField._cancelValidation()
       this._groupField = groupField
       this._groupFieldVersion.set((version) => version + 1)
