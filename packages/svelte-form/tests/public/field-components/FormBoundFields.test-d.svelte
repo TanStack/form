@@ -2,6 +2,8 @@
   import { expectTypeOf } from 'vitest'
   import { appForm } from '../../adapter/app-form.svelte.js'
   import { NumberField } from '../../adapter/form-field-components.js'
+  import { mount } from 'svelte'
+  import type { ComponentProps } from 'svelte'
   import type { SvelteForm } from '../../../src/index.js'
   import type { guestFieldGroup } from '../../adapter/form-bound-fields.js'
 
@@ -26,6 +28,15 @@
   new form.inputs.TextField({ target, props: { name: 'nmae', label: 'Name' } })
   // @ts-expect-error A component takes its own props.
   new form.inputs.TextField({ target, props: { name: 'name' } })
+  expectTypeOf<
+    ComponentProps<typeof form.inputs.TextField>['label']
+  >().toEqualTypeOf<string>()
+  mount(form.inputs.TextField, {
+    target,
+    props: { name: 'guest.name', label: 'Guest' },
+  })
+  // @ts-expect-error A text field does not fit a number.
+  mount(form.inputs.TextField, { target, props: { name: 'age', label: 'Age' } })
   // A form of any values still renders its components, by any name.
   type AnyAppForm = SvelteForm<typeof appForm.appFormOptions>
   expectTypeOf<AnyAppForm['inputs']>().toHaveProperty('TextField')

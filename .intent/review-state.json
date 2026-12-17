@@ -5835,15 +5835,15 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/helperFactories.lib.ts": {
-      "fingerprint": "ce3b4f756b55cac4a518ac77a8f398bf57721a6e5ec0755394c2d639d22e6290",
+      "fingerprint": "595398c2b19fd6d17fef397acd0df1ece866cea88f1bb32c64bacc09a4201cc1",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/helperFactories.lib.ts": "cc3ebd6ff8ca4059aed80878f39d51d5745046c81be0d455cb078d247f480109"
+        "packages/svelte-form/src/AppForm/helperFactories.lib.ts": "5df17269d345b2f0be56d25789c50ea33e59cffdb3dc3daaa105362b95351363"
       },
-      "head": "13a0ae5b9f99971bc82ceaa3fb25b1231a058c1b",
+      "head": "00295dbdf267c58bb81cdaa5199e0912d9897801",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "A Svelte field component on the form is typed like a generic Svelte component, a class and a function, so ComponentProps and mount keep its props instead of any. No skill covers the Svelte adapter's field components, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/helperFactories.lib.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/src/AppForm/helperFactories.lib.ts in \"fix(svelte-form): keep field component props in ComponentProps and mount\""
       ]
     },
     "source:packages/svelte-form/src/fieldComponentsType.lib.ts": {
@@ -6063,15 +6063,15 @@
       ]
     },
     "source:packages/svelte-form/src/FormFieldComponents.public.ts": {
-      "fingerprint": "f89dfc4552c16de0ce5f05fe05b18fc65aea36a5de8e595b39561a88f93f8d54",
+      "fingerprint": "c125c82bfbf3918e17a61e8b9106237735beddd79b8262cd175512e88fc16efc",
       "snapshot": {
-        "packages/svelte-form/src/FormFieldComponents.public.ts": "acfd6865ec41a17718bda8e1483dc6fefd209b7ff6ef9daf824bb13e13806d4f"
+        "packages/svelte-form/src/FormFieldComponents.public.ts": "24e54ef87433470c00326ed699c07b074075719dbdc3fe733fd4bd3ec8539045"
       },
-      "head": "13a0ae5b9f99971bc82ceaa3fb25b1231a058c1b",
+      "head": "00295dbdf267c58bb81cdaa5199e0912d9897801",
       "outcome": "no-change",
-      "reason": "Adds field components on the Svelte form and its groups, by the name of their field and with their namespaces, which no skill covers. The React skills and all three planning documents are unaffected.",
+      "reason": "A Svelte field component on the form is typed like a generic Svelte component, a class and a function, so ComponentProps and mount keep its props instead of any. No skill covers the Svelte adapter's field components, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FormFieldComponents.public.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/src/FormFieldComponents.public.ts in \"fix(svelte-form): keep field component props in ComponentProps and mount\""
       ]
     },
     "source:packages/svelte-form/src/formFieldComponents.lib.ts": {
@@ -6123,15 +6123,15 @@
       ]
     },
     "source:packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": {
-      "fingerprint": "98a9a07f31e3a5b5640e6eab9d1f1e99f72be74591022c6e104ad3a7d691e55f",
+      "fingerprint": "d5ac458336ff29e0412a4645d3786dddafe20a6a4a11b0347d7fc2d80712e6ae",
       "snapshot": {
-        "packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": "9b531558c71b6dbb931c41e66135d29a22c0857e3f5b9fed51db9541d8bd8994"
+        "packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": "09664c655406127bf752ed1c8ae4ba1537ce4798494fe70d0a52f8388e3efba6"
       },
-      "head": "13a0ae5b9f99971bc82ceaa3fb25b1231a058c1b",
+      "head": "00295dbdf267c58bb81cdaa5199e0912d9897801",
       "outcome": "no-change",
-      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
+      "reason": "A Svelte field component on the form is typed like a generic Svelte component, a class and a function, so ComponentProps and mount keep its props instead of any. No skill covers the Svelte adapter's field components, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte in \"fix(svelte-form): keep field component props in ComponentProps and mount\""
       ]
     },
     "source:examples/svelte/large-form/src/features/people/EmergencyContactFields.svelte": {

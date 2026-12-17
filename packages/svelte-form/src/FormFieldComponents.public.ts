@@ -7,6 +7,7 @@ import type {
 import type {
   Component,
   ComponentConstructorOptions,
+  ComponentInternals,
   SvelteComponent,
 } from 'svelte'
 
@@ -61,15 +62,20 @@ export type FormFieldProps<
   >
 >
 
-// Callable too, so a form fits the `SvelteForm` type of its hook.
-type NamedFieldComponent<TFieldData, TNames, TFormData, TComponent> = (new <
-  TName extends TNames & DeepKeys<TFieldData>,
->(
-  options: ComponentConstructorOptions<
-    FormFieldProps<TFieldData, TName, TFormData> & PropsOf<TComponent>
-  >,
-) => SvelteComponent & ComponentExports<TComponent>) &
-  Component<any, any>
+// Typed like a generic Svelte component: a class for markup, and a function
+// for `mount` and `ComponentProps`, which use the constraint of `TName`.
+type NamedFieldComponent<TFieldData, TNames, TFormData, TComponent> = {
+  new <TName extends TNames & DeepKeys<TFieldData>>(
+    options: ComponentConstructorOptions<
+      FormFieldProps<TFieldData, TName, TFormData> & PropsOf<TComponent>
+    >,
+  ): SvelteComponent & ComponentExports<TComponent>
+  <TName extends TNames & DeepKeys<TFieldData>>(
+    this: void,
+    internals: ComponentInternals,
+    props: FormFieldProps<TFieldData, TName, TFormData> & PropsOf<TComponent>,
+  ): ComponentExports<TComponent>
+}
 
 type FormFieldComponent<TFieldData, TFormData, TComponent> =
   TComponent extends ExactFieldBrand<infer TExact>
