@@ -6063,15 +6063,15 @@
       ]
     },
     "source:packages/svelte-form/src/FormFieldComponents.public.ts": {
-      "fingerprint": "4ee8d2dffec9ad94ff822c038e9982a8a058787ace2473578e749941c092a7ac",
+      "fingerprint": "486d18100a19cb6260a25de79da1f50ca5cdaef3265954a8eb994fbe645cf1f8",
       "snapshot": {
-        "packages/svelte-form/src/FormFieldComponents.public.ts": "462bded04645642247c41e7902688165012454f4d2144b2e1179ea1a6883db52"
+        "packages/svelte-form/src/FormFieldComponents.public.ts": "bbdfe645ea0b5a98dd8d281462e1d4498e5a2686602dc052c81edde9fef531b1"
       },
-      "head": "4185c6f5466be4c1c63281f6743172b88db9f992",
+      "head": "f809ed5a7cfd389f4d0ab029bb915f141fa1315d",
       "outcome": "no-change",
-      "reason": "Options of a Svelte field component typed as a union such as string | Option are checked against the field per member, so a wrong option no longer passes. No skill covers the Svelte adapter's field components, so no guidance changes.",
+      "reason": "A section of options, such as groups, whose options also hold other items such as strings is now checked against the field like a top-level options array. No skill covers the Svelte adapter's field components, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FormFieldComponents.public.ts in \"fix(svelte-form): check options of a union such as string | Option\""
+        "Changed: packages/svelte-form/src/FormFieldComponents.public.ts in \"fix(svelte-form): check sections whose options also hold strings\""
       ]
     },
     "source:packages/svelte-form/src/formFieldComponents.lib.ts": {
@@ -6123,15 +6123,15 @@
       ]
     },
     "source:packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": {
-      "fingerprint": "b866fef2b69e1a06672f78ec976e10de1bcc0e60fb85364ffe803b2d5874b1f4",
+      "fingerprint": "09cd9dd7d37302890c7581a8a2048fd3c5cc0810489059f09c0108ea6890ad82",
       "snapshot": {
-        "packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": "08172384457a74546c27672cc7ad00a8bbd122d3776bc054c012b44ef757b3c5"
+        "packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte": "9580b4aef8ad934609a4fbb633c9f1b74cf2e172e893695499a9864ef51feecd"
       },
-      "head": "4185c6f5466be4c1c63281f6743172b88db9f992",
+      "head": "f809ed5a7cfd389f4d0ab029bb915f141fa1315d",
       "outcome": "no-change",
-      "reason": "Options of a Svelte field component typed as a union such as string | Option are checked against the field per member, so a wrong option no longer passes. No skill covers the Svelte adapter's field components, so no guidance changes.",
+      "reason": "A section of options, such as groups, whose options also hold other items such as strings is now checked against the field like a top-level options array. No skill covers the Svelte adapter's field components, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte in \"fix(svelte-form): check options of a union such as string | Option\""
+        "Changed: packages/svelte-form/tests/public/field-components/FormBoundFields.test-d.svelte in \"fix(svelte-form): check sections whose options also hold strings\""
       ]
     },
     "source:examples/svelte/large-form/src/features/people/EmergencyContactFields.svelte": {

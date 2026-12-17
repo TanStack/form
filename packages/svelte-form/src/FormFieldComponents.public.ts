@@ -111,16 +111,19 @@ type WithFieldOption<TProp, TOption, TFieldOption> = 0 extends 1 & TProp
                 TFieldOption
               >
             }
-          : // A section of options, whose `options` may be optional.
+          : // A section of options, whose `options` may be optional and may
+            // also hold other items, such as strings.
             'options' extends keyof TProp
-            ? NonNullable<TProp['options']> extends ReadonlyArray<TOption>
-              ? {
-                  [K in keyof TProp]: WithFieldOption<
-                    TProp[K],
-                    TOption,
-                    TFieldOption
-                  >
-                }
+            ? NonNullable<TProp['options']> extends ReadonlyArray<infer TItem>
+              ? [TOption] extends [TItem]
+                ? {
+                    [K in keyof TProp]: WithFieldOption<
+                      TProp[K],
+                      TOption,
+                      TFieldOption
+                    >
+                  }
+                : TProp
               : TProp
             : TProp
 

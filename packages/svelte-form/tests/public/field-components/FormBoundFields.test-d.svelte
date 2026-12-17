@@ -21,6 +21,10 @@
     component: ChoiceFieldComponent as Component<{
       field: SvelteFormField<string>
       options?: ReadonlyArray<string | { value: string; label: string }>
+      groups?: ReadonlyArray<{
+        heading: string
+        options: ReadonlyArray<string | { value: string; label: string }>
+      }>
     }>,
     replaceProperty: 'field',
   })
@@ -73,6 +77,14 @@
     target,
     // @ts-expect-error An option holds a value of the field.
     props: { name: 'build', options: ['other', ...nixpacks] },
+  })
+  new form.MixedChoiceField({
+    target,
+    props: {
+      name: 'build',
+      // @ts-expect-error An option in a section holds a value of the field.
+      groups: [{ heading: 'Other', options: ['other', ...nixpacks] }],
+    },
   })
   // Sections of options are checked too.
   new form.ChoiceField({
