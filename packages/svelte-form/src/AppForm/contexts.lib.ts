@@ -24,16 +24,3 @@ export function useFormComponentContext(): AnyInternalFormApi {
   }
   return form
 }
-
-// The pair's own setter wins over a registered form component.
-export function useFormContext(key: symbol): AnyInternalFormApi {
-  const form =
-    getContext<AnyInternalFormApi | undefined>(key) ??
-    getContext<AnyInternalFormApi | undefined>(formContextKey)
-  if (form === undefined) {
-    throw new Error(
-      'TanStack Form: The getter of `formContext.create()` must be used below its setter or within a registered form component.',
-    )
-  }
-  return form
-}

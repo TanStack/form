@@ -2,12 +2,11 @@ import type { AnyFormOptions, FormOptionsApi } from '@tanstack/form-core'
 import type { SvelteForm } from '../types.public'
 
 /**
- * A typed form context, in the shape of Svelte's own `createContext`: a getter
- * and a setter.
+ * A typed form context, made with Svelte's own `createContext`: a getter and a
+ * setter.
  *
- * - The getter reads the form of its own setter. Without one above it, it reads
- *   the form of the nearest registered form component, and throws without
- *   either. Other pairs' setters do not affect it.
+ * - The getter reads the form of its own setter, and throws without one above
+ *   it. Other pairs' setters do not affect it.
  * - The setter makes a form available to the children of the component that
  *   calls it.
  *

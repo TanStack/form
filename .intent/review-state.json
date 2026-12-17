@@ -5769,15 +5769,15 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/contexts.lib.ts": {
-      "fingerprint": "e9011b52f35ad7dba037172319fa6290e25e10a07b232dd99654cfc227174025",
+      "fingerprint": "de12da1d880ca3c8ad6fedb57020388249eadc548cbf56e5d1aaa807f24c7e7d",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/contexts.lib.ts": "32577913d798e6cc390492619592166501fdf52b9d1abd4cff044a1623ac04ef"
+        "packages/svelte-form/src/AppForm/contexts.lib.ts": "3f4dd6c77029c612baaaed38f9a19c6d2a73371c59e3ebf819c7e0b69e8525f0"
       },
-      "head": "08814cd3191d3eb198610b388e9e5f95e5124a83",
+      "head": "3c1b6b8cf59eef5fcfb42c36a7abe4c0546736b5",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "formContext.create of the Svelte adapter now returns the [get, set] pair of Svelte's createContext, and its getter no longer falls back to a registered form component. No skill covers the Svelte adapter's form contexts, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/contexts.lib.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/src/AppForm/contexts.lib.ts in \"feat(svelte-form)!: make form contexts with Svelte's createContext\""
       ]
     },
     "source:packages/svelte-form/src/AppForm/createFormHook.public.ts": {
@@ -5841,27 +5841,27 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/formContext.public.ts": {
-      "fingerprint": "57fc1bc7547a2097f0723b4664b0186c8843137ae522d4ba8502e275fc29bca2",
+      "fingerprint": "9d06922fbabc01cd651f482f42d482a167b686492b09b2187f2f5f1e5c5294f3",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/formContext.public.ts": "fccf900161c095f8f4344cb5bd1a79195ac50076a48b333df03e1a6aded93f89"
+        "packages/svelte-form/src/AppForm/formContext.public.ts": "1e6ebbd2e078b7966b52c1e74017720a1657ebea1dd0f1463ad0f2fbc7e68635"
       },
-      "head": "08814cd3191d3eb198610b388e9e5f95e5124a83",
+      "head": "3c1b6b8cf59eef5fcfb42c36a7abe4c0546736b5",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "formContext.create of the Svelte adapter now returns the [get, set] pair of Svelte's createContext, and its getter no longer falls back to a registered form component. No skill covers the Svelte adapter's form contexts, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/formContext.public.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/src/AppForm/formContext.public.ts in \"feat(svelte-form)!: make form contexts with Svelte's createContext\""
       ]
     },
     "source:packages/svelte-form/src/AppForm/helperFactories.lib.ts": {
-      "fingerprint": "95aaef8396548fba6b0b97287363584d608a96c57c91ccc5ba2923a69a00e8cb",
+      "fingerprint": "04a948ef2fa602af8d7eb3b65cde60aba4707dbd785093f64daf89e3e50d4ba8",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/helperFactories.lib.ts": "87bad1b4fa1e9ec0a4e5577799c207cb2467597a33df5ee47ae8bf0d197b2a1f"
+        "packages/svelte-form/src/AppForm/helperFactories.lib.ts": "490b0c55795d67a44373231cb640993620d3bb4a851abd7df7a1a5d4d041a269"
       },
-      "head": "08814cd3191d3eb198610b388e9e5f95e5124a83",
+      "head": "3c1b6b8cf59eef5fcfb42c36a7abe4c0546736b5",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "formContext.create of the Svelte adapter now returns the [get, set] pair of Svelte's createContext, and its getter no longer falls back to a registered form component. No skill covers the Svelte adapter's form contexts, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/helperFactories.lib.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/src/AppForm/helperFactories.lib.ts in \"feat(svelte-form)!: make form contexts with Svelte's createContext\""
       ]
     },
     "source:packages/svelte-form/src/fieldComponentsType.lib.ts": {

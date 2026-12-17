@@ -1,10 +1,6 @@
-import { setContext } from 'svelte'
+import { createContext } from 'svelte'
 import { withComponentProps } from '../utils.lib.js'
-import {
-  useFieldContext,
-  useFormComponentContext,
-  useFormContext,
-} from './contexts.lib'
+import { useFieldContext, useFormComponentContext } from './contexts.lib'
 import FormComponent from './FormComponent.svelte'
 import type { Component } from 'svelte'
 
@@ -68,10 +64,6 @@ export function bindFormComponent(
   }) as AnyComponent
 }
 
-export function createFormContext(
-  _options: unknown,
-): [get: () => unknown, set: <TForm>(form: TForm) => TForm] {
-  // Each pair gets its own key, so its getter never reads another pair's form.
-  const key = Symbol('TanStack Form context')
-  return [() => useFormContext(key), (form) => setContext(key, form)]
+export function createFormContext(_options: unknown) {
+  return createContext()
 }

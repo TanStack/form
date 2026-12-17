@@ -5,7 +5,7 @@
 Feat(svelte): port the form composition of React
 
 - `getFormHookHelpers()` now returns `fieldComponent`, `formComponent` and `formContext`.
-- `formContext.create(options)` returns a typed `[get, set]` pair, like Svelte's `createContext`. Its getter also reads the form of a registered form component.
+- `formContext.create(options)` returns a typed `[get, set]` pair from Svelte's `createContext`, so Svelte 5.40 or later is required.
 - `fieldComponents` can be grouped in namespaces: `<field.inputs.TextField />`.
 - `fieldComponents` and `formComponents` are now optional in `createFormHook`.
 - `form.ArrayField` takes `subscribeToMeta` to update when the array field's meta changes.

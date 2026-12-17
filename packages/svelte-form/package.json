@@ -50,6 +50,6 @@
     "vitest-browser-svelte": "^3.1.0"
   },
   "peerDependencies": {
-    "svelte": "^5.0.0"
+    "svelte": "^5.40.0"
   }
 }
