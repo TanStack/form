@@ -15,16 +15,17 @@ import type {
   SvelteComponent,
 } from 'svelte'
 import type {
+  SvelteFormArrayFieldProps,
   SvelteFormFieldProps,
-  SvelteFormSubscribeProps,
   WithoutFunction,
 } from '../Components.public'
+import type { SvelteComponentTree } from '../AppForm/componentMap.public'
 import type { ReadonlyAtom } from '@tanstack/svelte-store'
 import type { SvelteFieldComponentsType } from '../fieldComponentsType.lib'
 
 export type FieldGroupFieldComponent<
   TFieldData,
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
 > = (new <const TFieldName extends DeepKeys<TFieldData>>(
   options: ComponentConstructorOptions<
     SvelteFormFieldProps<
@@ -50,12 +51,12 @@ export type FieldGroupFieldComponent<
 
 export type FieldGroupArrayFieldComponent<
   TFieldData,
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
 > = (new <
   const TFieldName extends DeepKeysWhereValueIncludes<TFieldData, Array<any>>,
 >(
   options: ComponentConstructorOptions<
-    SvelteFormFieldProps<
+    SvelteFormArrayFieldProps<
       TFieldData,
       TFieldName,
       DeepValue<TFieldData, TFieldName>,
@@ -76,33 +77,29 @@ export type FieldGroupArrayFieldComponent<
   Component<any> &
   WithoutFunction<Component>
 
-export type FieldGroupSubscribeComponent = (new <const TSelected>(
-  options: ComponentConstructorOptions<
-    SvelteFormSubscribeProps<unknown, ScopedErrorTypes, TSelected>
-  >,
-) => SvelteComponent) &
-  Component<any> &
-  WithoutFunction<Component>
-
 export interface FieldGroupApi<
   TFieldData,
-  TFieldComponents extends Record<string, Component<any>> = Record<
-    never,
-    never
-  >,
+  TFieldComponents extends SvelteComponentTree = Record<never, never>,
 >
   extends
     FormApiFieldMethods<TFieldData>,
     FormApiArrayMethods<TFieldData>,
     SvelteFieldComponentsType<TFieldComponents> {
   atom: ReadonlyAtom<TFieldData>
+  /**
+   * The values of the field group, reactive per key like `form.state`:
+   * `{fields.value.start}`.
+   */
+  readonly value: TFieldData
+  /**
+   * The state of the form the field group is in, reactive per key like
+   * `form.state`. A field group fits several forms, so its `values` are
+   * `unknown`: read the group's own with `value`.
+   */
+  readonly state: FieldGroupFormState
   Field: FieldGroupFieldComponent<TFieldData, TFieldComponents>
   ArrayField: FieldGroupArrayFieldComponent<TFieldData, TFieldComponents>
-  Subscribe: FieldGroupSubscribeComponent
 }
 
-export type AnyFieldGroupApi = FieldGroupApi<
-  any,
-  Record<string, Component<any>>
->
+export type AnyFieldGroupApi = FieldGroupApi<any, SvelteComponentTree>
 export type FieldGroupFormState = FormState<unknown, ScopedErrorTypes>

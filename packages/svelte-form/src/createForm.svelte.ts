@@ -1,26 +1,20 @@
 import { InternalFormApi } from '@tanstack/form-core/internals'
-import { useSelector } from '@tanstack/svelte-store'
 import { onMount } from 'svelte'
 import Field from './Field.svelte'
 import FormGroup from './FormGroup.svelte'
-import Subscribe from './Subscribe.svelte'
 import { withComponentProps } from './utils.lib.js'
+import { createReactiveState } from './reactiveState.lib.js'
 import type { AnyFormOptions } from '@tanstack/form-core'
-import type { Component } from 'svelte'
 import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
 import type { SvelteTanStackFormComponents } from './Components.public'
+import type { SvelteComponentTree } from './AppForm/componentMap.public'
 
 export interface InternalSvelteFormApi
-  extends AnyInternalFormApi, SvelteTanStackFormComponents<any, any> {
-  _Subscribe: Component<any>
-  useSelector: <TSelected = any>(
-    selector?: (state: any) => TSelected,
-  ) => { readonly current: TSelected }
-}
+  extends AnyInternalFormApi, SvelteTanStackFormComponents<any, any> {}
 
 export function attachSvelteFormComponents(
   form: AnyInternalFormApi,
-  fieldComponents: Record<string, Component<any>> | null,
+  fieldComponents: SvelteComponentTree | null,
 ): InternalSvelteFormApi {
   const result = form as InternalSvelteFormApi
 
@@ -41,16 +35,12 @@ export function attachSvelteFormComponents(
         fieldComponents: fieldComponents ?? {},
       }),
     )) as never
-  result._Subscribe = (internals, props) => Subscribe(internals, props)
-  result.Subscribe = ((internals: any, props: any) =>
-    Subscribe(
-      internals,
-      withComponentProps(props, { source: form.atom }),
-    )) as never
   result.FormGroup = ((internals: any, props: any) =>
     FormGroup(internals, withComponentProps(props, { form }))) as never
-  result.useSelector = ((selector?: (state: any) => any) =>
-    useSelector(form.atom, selector)) as never
+  Object.defineProperty(result, 'state', {
+    configurable: true,
+    get: createReactiveState(form.atom),
+  })
 
   return result
 }

@@ -14,9 +14,7 @@ import type {
   FormApi,
   FormGroupApi,
   FormGroupOptions,
-  FormGroupState,
   FormGroupValidators,
-  FormState,
   ScopedErrorTypes,
   ToFieldError,
   ToFormGroupErrorTypes,
@@ -28,43 +26,47 @@ import type {
   SvelteComponent,
 } from 'svelte'
 import type { SvelteFieldComponentsType } from './fieldComponentsType.lib'
+import type { SvelteComponentTree } from './AppForm/componentMap.public'
+import type {
+  AcceptsFieldBrand,
+  ExactFieldBrand,
+} from './AppForm/fieldComponent.lib'
 
 export type WithoutFunction<T> = {
   [K in keyof T as T[K] extends Function ? never : K]: T[K]
 }
 
-type ExactFieldBrand<out TValue> = {
-  readonly __tanstackFieldExactType: TValue
-}
-type AcceptsFieldBrand<out TAcceptedValue> = {
-  readonly __tanstackFieldAcceptsType: TAcceptedValue
-}
-type CompatibleFieldKey<TKey, TComponent, TTargetValue> =
-  TComponent extends ExactFieldBrand<infer TExact>
-    ? [TExact] extends [TTargetValue]
-      ? [TTargetValue] extends [TExact]
-        ? TKey
-        : never
+type CompatibleFieldKey<TKey, TComponent, TTargetValue> = [TComponent] extends [
+  ExactFieldBrand<infer TExact>,
+]
+  ? [TExact] extends [TTargetValue]
+    ? [TTargetValue] extends [TExact]
+      ? TKey
       : never
-    : TComponent extends AcceptsFieldBrand<infer TLoose>
-      ? [TTargetValue] extends [TLoose]
-        ? TKey
-        : never
-      : TKey
+    : never
+  : [TComponent] extends [AcceptsFieldBrand<infer TLoose>]
+    ? [TTargetValue] extends [TLoose]
+      ? TKey
+      : never
+    : TKey
+
 type FilteredFieldComponents<
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
   TTargetValue,
 > = {
   [
-    K in keyof TFieldComponents as CompatibleFieldKey<
-      K,
-      TFieldComponents[K],
-      TTargetValue
-    >
-  ]: TFieldComponents[K]
+    K in keyof TFieldComponents as TFieldComponents[K] extends Component<any>
+      ? CompatibleFieldKey<K, TFieldComponents[K], TTargetValue>
+      : K
+  ]: TFieldComponents[K] extends infer TComp extends Component<any>
+    ? TComp
+    : TFieldComponents[K] extends SvelteComponentTree
+      ? FieldComponentsMatchingType<TFieldComponents[K], TTargetValue>
+      : never
 }
+
 type FieldComponentsMatchingType<
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
   TTargetValue,
 > = unknown extends TTargetValue
   ? TFieldComponents
@@ -76,32 +78,9 @@ export type TanStackFieldApi<
   TFieldValue,
   TFieldError,
   TForm,
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
 > = FieldApi<TFieldValue, TFieldError, TForm> &
   FieldComponentsMatchingType<TFieldComponents, TFieldValue>
-
-interface SvelteSubscribeProps<TSourceData, TSelected> {
-  selector: (state: TSourceData) => TSelected
-  when?: (selected: NoInfer<TSelected>) => boolean
-  children: Snippet<[NoInfer<TSelected>]>
-}
-
-export type SvelteFormSubscribeProps<
-  TFormData,
-  TFormError extends ScopedErrorTypes,
-  TSelected,
-> = SvelteSubscribeProps<FormState<TFormData, TFormError>, TSelected>
-
-export type SvelteFormSubscribeComponent<
-  TFormData,
-  TFormError extends ScopedErrorTypes,
-> = (new <const TSelected>(
-  options: ComponentConstructorOptions<
-    SvelteFormSubscribeProps<TFormData, TFormError, TSelected>
-  >,
-) => SvelteComponent) &
-  Component<any> &
-  WithoutFunction<Component>
 
 export interface SvelteFormFieldProps<
   TFieldData,
@@ -116,7 +95,7 @@ export interface SvelteFormFieldProps<
   TInheritedFieldError,
   TFormData,
   TFormError extends ScopedErrorTypes,
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
   TSubmitMeta = undefined,
 > extends FieldApiOptions<
   TFieldData,
@@ -140,9 +119,47 @@ export interface SvelteFormFieldProps<
   >
 }
 
+export interface SvelteFormArrayFieldProps<
+  TFieldData,
+  TFieldName,
+  TFieldValue,
+  TFieldValidators extends FieldValidators<
+    TFieldData,
+    TFieldValue,
+    TFormData,
+    NoInfer<TSubmitMeta>
+  >,
+  TInheritedFieldError,
+  TFormData,
+  TFormError extends ScopedErrorTypes,
+  TFieldComponents extends SvelteComponentTree,
+  TSubmitMeta = undefined,
+> extends SvelteFormFieldProps<
+  TFieldData,
+  TFieldName,
+  TFieldValue,
+  TFieldValidators,
+  TInheritedFieldError,
+  TFormData,
+  TFormError,
+  TFieldComponents,
+  TSubmitMeta
+> {
+  /**
+   * Whether `ArrayField` also updates when the array field's meta changes.
+   *
+   * - Set to `true` when the snippet reads `field.meta`, including
+   *   validation errors and flags from subfields.
+   * - This option does not subscribe to every change in individual item values.
+   *
+   * @default false
+   */
+  subscribeToMeta?: boolean
+}
+
 export type SvelteFormFieldComponent<
   TForm,
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
 > = (new <
   TFieldName extends DeepKeys<FormDataOf<TForm>>,
   const TFieldValidators extends FieldValidators<
@@ -171,7 +188,7 @@ export type SvelteFormFieldComponent<
 
 export type SvelteFormArrayFieldComponent<
   TForm,
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
 > = (new <
   TFieldName extends DeepKeysWhereValueIncludes<FormDataOf<TForm>, Array<any>>,
   const TFieldValidators extends FieldValidators<
@@ -182,7 +199,7 @@ export type SvelteFormArrayFieldComponent<
   >,
 >(
   options: ComponentConstructorOptions<
-    SvelteFormFieldProps<
+    SvelteFormArrayFieldProps<
       FormDataOf<TForm>,
       TFieldName,
       DeepValue<FormDataOf<TForm>, TFieldName>,
@@ -198,22 +215,11 @@ export type SvelteFormArrayFieldComponent<
   Component<any> &
   WithoutFunction<Component>
 
-export type SvelteFormGroupSubscribeComponent<
-  TGroupValue,
-  TGroupError extends ScopedErrorTypes,
-> = (new <const TSelected>(
-  options: ComponentConstructorOptions<
-    SvelteSubscribeProps<FormGroupState<TGroupValue, TGroupError>, TSelected>
-  >,
-) => SvelteComponent) &
-  Component<any> &
-  WithoutFunction<Component>
-
 export type SvelteFormGroupFieldComponent<
   TGroupValue,
   TInheritedFieldError,
   TForm,
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
 > = (new <
   TFieldName extends DeepKeys<TGroupValue>,
   const TFieldValidators extends FieldValidators<
@@ -244,7 +250,7 @@ export type SvelteFormGroupArrayFieldComponent<
   TGroupValue,
   TInheritedFieldError,
   TForm,
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
 > = (new <
   TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
   const TFieldValidators extends FieldValidators<
@@ -255,7 +261,7 @@ export type SvelteFormGroupArrayFieldComponent<
   >,
 >(
   options: ComponentConstructorOptions<
-    SvelteFormFieldProps<
+    SvelteFormArrayFieldProps<
       TGroupValue,
       TFieldName,
       DeepValue<TGroupValue, TFieldName>,
@@ -275,7 +281,7 @@ export interface SvelteFormGroupApi<
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TForm,
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
 > extends FormGroupApi<TGroupValue, TGroupError, TForm> {
   Field: SvelteFormGroupFieldComponent<
     TGroupValue,
@@ -291,7 +297,6 @@ export interface SvelteFormGroupApi<
     TForm,
     TFieldComponents
   >
-  Subscribe: SvelteFormGroupSubscribeComponent<TGroupValue, TGroupError>
 }
 
 export interface SvelteFormGroupProps<
@@ -303,7 +308,7 @@ export interface SvelteFormGroupProps<
     NoInfer<TSubmitMeta>
   >,
   TFormError extends ScopedErrorTypes,
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
   TSubmitReturn = void,
   TSubmitMeta = undefined,
 > extends Omit<
@@ -335,7 +340,7 @@ export interface SvelteFormGroupProps<
 
 export type SvelteFormGroupComponent<
   TForm,
-  TFieldComponents extends Record<string, Component<any>>,
+  TFieldComponents extends SvelteComponentTree,
 > = (new <
   TGroupName extends DeepKeys<FormDataOf<TForm>>,
   TGroupValue extends DeepValue<FormDataOf<TForm>, TGroupName>,
@@ -363,16 +368,9 @@ export type SvelteFormGroupComponent<
 
 export interface SvelteTanStackFormComponents<
   TForm,
-  TFieldComponents extends Record<string, Component<any>> = Record<
-    never,
-    never
-  >,
+  TFieldComponents extends SvelteComponentTree = Record<never, never>,
 > extends SvelteFieldComponentsType<TFieldComponents> {
   Field: SvelteFormFieldComponent<TForm, TFieldComponents>
   ArrayField: SvelteFormArrayFieldComponent<TForm, TFieldComponents>
-  Subscribe: SvelteFormSubscribeComponent<
-    FormDataOf<TForm>,
-    FormErrorTypesOf<TForm>
-  >
   FormGroup: SvelteFormGroupComponent<TForm, TFieldComponents>
 }

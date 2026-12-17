@@ -1,82 +1,39 @@
-import { brandComponentFactory, wrapField } from './fieldComponentHelpers.lib'
-import type { Component, ComponentProps } from 'svelte'
-import type { SvelteFormField } from '../types.public'
+import {
+  createFormContext,
+  fieldComponentFactory,
+  prepareFormComponent,
+} from './helperFactories.lib'
+import type { FieldComponentHelper } from './fieldComponent.public'
+import type { FormComponentHelper } from './formComponent.public'
+import type { FormContextHelper } from './formContext.public'
 
-type ExactFieldBrand<out TValue> = {
-  readonly __tanstackFieldExactType: TValue
-}
-type AcceptsFieldBrand<out TAcceptedValue> = {
-  readonly __tanstackFieldAcceptsType: TAcceptedValue
-}
-type AnyFieldComponent = Component<any>
-type PropsOf<TComponent extends AnyFieldComponent> = ComponentProps<TComponent>
-type FieldValuePropKeys<TProps> = {
-  [K in keyof TProps]-?: TProps[K] extends SvelteFormField<any> ? K : never
-}[keyof TProps]
-type FieldValueFromProp<TProp> =
-  TProp extends SvelteFormField<infer TValue> ? TValue : never
-type PublicPropsReplacingField<
-  TProps,
-  TFieldPropKey extends keyof TProps,
-> = Omit<TProps, TFieldPropKey>
-
-type StrictInjectedFieldComponent<
-  TComponent extends AnyFieldComponent,
-  TProps = PropsOf<TComponent>,
-  TFieldPropKey extends FieldValuePropKeys<TProps> = FieldValuePropKeys<TProps>,
-> = Component<PublicPropsReplacingField<TProps, TFieldPropKey>> &
-  ExactFieldBrand<FieldValueFromProp<TProps[TFieldPropKey]>>
-type LooseInjectedFieldComponent<
-  TComponent extends AnyFieldComponent,
-  TProps = PropsOf<TComponent>,
-  TFieldPropKey extends FieldValuePropKeys<TProps> = FieldValuePropKeys<TProps>,
-> = Component<PublicPropsReplacingField<TProps, TFieldPropKey>> &
-  AcceptsFieldBrand<FieldValueFromProp<TProps[TFieldPropKey]>>
-
-interface FieldComponentHelper {
-  strict: <
-    TComponent extends AnyFieldComponent,
-    TProps = PropsOf<TComponent>,
-    TFieldPropKey extends FieldValuePropKeys<TProps> =
-      FieldValuePropKeys<TProps>,
-  >(
-    Component: TComponent,
-    fieldPropKey: TFieldPropKey,
-  ) => StrictInjectedFieldComponent<TComponent, TProps, TFieldPropKey>
-  loose: <
-    TComponent extends AnyFieldComponent,
-    TProps = PropsOf<TComponent>,
-    TFieldPropKey extends FieldValuePropKeys<TProps> =
-      FieldValuePropKeys<TProps>,
-  >(
-    Component: TComponent,
-    fieldPropKey: TFieldPropKey,
-  ) => LooseInjectedFieldComponent<TComponent, TProps, TFieldPropKey>
-}
-
-interface FieldBrandHelper {
-  strict: <TValue>() => <TComponent extends AnyFieldComponent>(
-    component: TComponent,
-  ) => TComponent & ExactFieldBrand<TValue>
-  loose: <TValue>() => <TComponent extends AnyFieldComponent>(
-    component: TComponent,
-  ) => TComponent & AcceptsFieldBrand<TValue>
-}
-
+/**
+ * Prepares reusable components for registration with `createFormHook`.
+ *
+ * Obtain these helpers from {@link getFormHookHelpers}.
+ */
 export interface FormHookHelpers {
-  fieldBrand: FieldBrandHelper
+  /**
+   * Prepares field components with value-type matching and optional field API
+   * injection. Register the results in `createFormHook`'s `fieldComponents`.
+   */
   fieldComponent: FieldComponentHelper
+  /**
+   * Prepares form components that receive the form API. Register the results
+   * in `createFormHook`'s `formComponents`.
+   */
+  formComponent: FormComponentHelper
+  /** Creates a typed form context: a getter and a setter. */
+  formContext: FormContextHelper
 }
 
 export function getFormHookHelpers(): FormHookHelpers {
   return {
+    formComponent: { create: prepareFormComponent as never },
+    formContext: { create: createFormContext as never },
     fieldComponent: {
-      strict: wrapField as FieldComponentHelper['strict'],
-      loose: wrapField as FieldComponentHelper['loose'],
-    },
-    fieldBrand: {
-      strict: brandComponentFactory as FieldBrandHelper['strict'],
-      loose: brandComponentFactory as FieldBrandHelper['loose'],
-    },
+      loose: fieldComponentFactory,
+      strict: fieldComponentFactory,
+    } as FieldComponentHelper,
   }
 }

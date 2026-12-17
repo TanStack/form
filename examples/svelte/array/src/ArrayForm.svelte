@@ -11,11 +11,7 @@
   }))
 </script>
 
-<form.Subscribe selector={(state) => state.values.items.length}>
-  {#snippet children(amount)}
-    <h2>Item amount: {amount.toLocaleString()}</h2>
-  {/snippet}
-</form.Subscribe>
+<h2>Item amount: {form.state.values.items.length.toLocaleString()}</h2>
 <form
   onsubmit={(event) => {
     event.preventDefault()

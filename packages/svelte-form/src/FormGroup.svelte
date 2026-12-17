@@ -75,11 +75,6 @@
         internals,
         group._getFormFieldOptions(props, withComponentProps),
       )
-    group.Subscribe = (internals: any, props: any) =>
-      form._Subscribe(
-        internals,
-        withComponentProps(props, { source: group.atom }),
-      )
     return group
   }
 </script>

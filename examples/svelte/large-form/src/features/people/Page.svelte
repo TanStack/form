@@ -37,7 +37,5 @@
       phone: 'emergencyContact.phone',
     }}
   />
-  <form.AppForm>
-    <form.SubscribeButton label="Submit" />
-  </form.AppForm>
+  <form.SubscribeButton label="Submit" />
 </form>
