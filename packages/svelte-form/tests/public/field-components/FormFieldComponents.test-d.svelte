@@ -1,7 +1,10 @@
 <script lang="ts">
   import { expectTypeOf } from 'vitest'
   import { appForm } from '../../adapter/app-form.svelte.js'
-  import type { SvelteForm } from '../../../src/index.js'
+  import TextField from '../../adapter/TextField.svelte'
+  import { createFormHook, getFormHookHelpers } from '../../../src/index.js'
+  import type { SvelteForm, SvelteFormField } from '../../../src/index.js'
+  import type { Component } from 'svelte'
   import type { StandardSchemaV1 } from '@tanstack/form-core'
   import {
     NumberField,
@@ -32,6 +35,30 @@
     defaultValues: { name: '' },
     // @ts-expect-error `reset` is a member of the form.
     fieldComponents: { reset: NumberField },
+  }))
+
+  // A replacement must take every field value the component of the hook takes.
+  const { fieldComponent } = getFormHookHelpers()
+  const LooseText = fieldComponent.loose()({
+    component: TextField,
+    replaceProperty: 'field',
+  })
+  const ChoiceText = fieldComponent.loose()({
+    component: TextField as Component<{
+      field: SvelteFormField<'a' | 'b'>
+      label: string
+    }>,
+    replaceProperty: 'field',
+  })
+  appForm.useAppForm(() => ({
+    defaultValues: { name: '' },
+    fieldComponents: { inputs: { TextField: LooseText } },
+  }))
+  const looseForm = createFormHook({ fieldComponents: { LooseText } })
+  looseForm.useAppForm(() => ({
+    defaultValues: { name: '' },
+    // @ts-expect-error The hook's component also takes other strings.
+    fieldComponents: { LooseText: ChoiceText },
   }))
 
   // The schema helpers keep the field components of a form.

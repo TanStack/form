@@ -1327,15 +1327,15 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": {
-      "fingerprint": "b37a61a62906734a7dad5f1da177c075c4dae3204cf9bbdda6f1488491bab51b",
+      "fingerprint": "742bbe0f5c15989d5188b822cde738a278cc3837bd55f0ca0c84390b17585d42",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": "09f519984b41d5750674a36baaa63480cef793962a58d7f66b19c051b76fe23d"
+        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": "da7dddcf89a6c0f0a8dc38dfd1af925701494827c3495603019f82a7904b2507"
       },
-      "head": "13a0ae5b9f99971bc82ceaa3fb25b1231a058c1b",
+      "head": "029a931aa0939b2934f00a7ce11d188f05954da0",
       "outcome": "no-change",
-      "reason": "The Svelte adapter's createFormHook, useAppForm and appFormOptions check registered components in types: a form's own field components must fit the hook's entries of the same name, and no component may take a name the form already uses. No skill covers the Svelte adapter's composition; the React skills and all three planning documents are unaffected.",
+      "reason": "A form's replacement of a hook field component is checked against the field values the hook's component takes, in the right direction: a wider replacement fits, a narrower one is rejected. No skill covers the Svelte adapter's field components, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/createFormHookTypes.public.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/src/AppForm/createFormHookTypes.public.ts in \"fix(svelte-form): check that a replaced field component takes every field of the hook's\""
       ]
     },
     "source:packages/svelte-form/src/AppForm/initializeAppForm.lib.ts": {
@@ -6027,15 +6027,15 @@
       ]
     },
     "source:packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": {
-      "fingerprint": "a6c0207d2f50f679f8b8ca79ffe77e15b56ea8180f6378ab63346139dbc94ff4",
+      "fingerprint": "3131d73fdcb07ffc3671e0208510d4aeb9c3acaf7e97028ca6039a4fad99d243",
       "snapshot": {
-        "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": "c1605cafe22060750b5698bfc8a12141bc14d6f25a0c2432f6c33239179638d1"
+        "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": "dc10ed65a255f8b20cb61c8aeb64d5e9e03dd34c388be608fd67c523ae06dae1"
       },
-      "head": "6600b618be8984d62ea9887310ef1217a4812b8e",
+      "head": "029a931aa0939b2934f00a7ce11d188f05954da0",
       "outcome": "no-change",
-      "reason": "Removes field components from the Svelte field API, so they render only on the form and its groups; the Svelte examples move to form.X. No skill covers the Svelte adapter's form composition; the React skills and all three planning documents are unaffected.",
+      "reason": "A form's replacement of a hook field component is checked against the field values the hook's component takes, in the right direction: a wider replacement fits, a narrower one is rejected. No skill covers the Svelte adapter's field components, so no guidance changes.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "Changed: packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte in \"fix(svelte-form): check that a replaced field component takes every field of the hook's\""
       ]
     },
     "source:packages/svelte-form/src/AppForm/componentNames.lib.ts": {

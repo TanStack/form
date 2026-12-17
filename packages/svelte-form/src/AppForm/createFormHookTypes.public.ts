@@ -27,6 +27,7 @@ import type {
   TanStackFormDefaultOptions,
 } from '@tanstack/form-core'
 import type { Component } from 'svelte'
+import type { AcceptsFieldBrand, ExactFieldBrand } from './fieldComponent.lib'
 
 /**
  * Configures the components and reusable defaults returned by
@@ -117,6 +118,36 @@ export interface FormFieldComponentsOption<
   fieldComponents?: TFieldComponents
 }
 
+/** Whether `TAdded` takes every field that `TBase` takes, by their brands. */
+type TakesFieldsOf<TAdded, TBase> =
+  TAdded extends ExactFieldBrand<infer TValue>
+    ? TBase extends ExactFieldBrand<infer TBaseValue>
+      ? [TValue, TBaseValue] extends [TBaseValue, TValue]
+        ? true
+        : false
+      : false
+    : TAdded extends AcceptsFieldBrand<infer TValue>
+      ? TBase extends
+          | ExactFieldBrand<infer TBaseValue>
+          | AcceptsFieldBrand<infer TBaseValue>
+        ? [TBaseValue] extends [TValue]
+          ? true
+          : false
+        : false
+      : // A component without a brand takes any field.
+        true
+
+/**
+ * A replacement fits where the hook's component is used: it takes the props
+ * the hook's component takes, and every field it takes.
+ */
+type FittingComponent<TAdded, TBase, TName extends PropertyKey> =
+  TakesFieldsOf<TAdded, TBase> extends true
+    ? TBase extends Component<infer TProps, infer TExports>
+      ? Component<TProps, TExports>
+      : never
+    : `"${TName & string}" must take every field the component of the hook takes`
+
 /**
  * Field components of one form, checked against the ones of the hook: an entry
  * that the hook also has may only add to its namespace, or replace its
@@ -126,7 +157,7 @@ export interface FormFieldComponentsOption<
 type FittingFieldComponents<TAdded, TBase> = {
   [K in keyof TAdded]: K extends keyof TBase
     ? TBase[K] extends Component<any>
-      ? TBase[K]
+      ? FittingComponent<TAdded[K], TBase[K], K>
       : TAdded[K] extends Component<any>
         ? TBase[K]
         : FittingFieldComponents<TAdded[K], TBase[K]>
