@@ -61,7 +61,7 @@ function encodeCookieNamePart(value: string) {
   return encodeURIComponent(value).replaceAll('_', '%5F')
 }
 
-function getCookieName(id: string, prefix: string | undefined) {
+function getCookieName(id: string, prefix: string) {
   const encodedId = encodeCookieNamePart(id)
   if (!prefix) {
     return `_tanstack_form_${encodedId}`
@@ -71,7 +71,7 @@ function getCookieName(id: string, prefix: string | undefined) {
 
 export function createStateCookie<T>(
   id: string,
-  { protection, prefix, maxAgeSeconds = 60 }: StateCookieOptions,
+  { protection, prefix = '', maxAgeSeconds = 60 }: StateCookieOptions,
 ) {
   const name = getCookieName(id, prefix)
   return {

@@ -10,6 +10,7 @@ metadata:
   library: '@tanstack/form-core'
   library_version: '2.0.0-alpha.4'
 sources:
+  - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formState.lib.ts
   - TanStack/form:packages/form-core/src/utils.lib.ts
   - TanStack/form:packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx
@@ -118,7 +119,7 @@ Each attempt captures its metadata before listeners and validation start. Updati
 
 ## Reset after saving
 
-Inside `onSubmit`, call `formApi.reset(savedValues, { keepSubmitStatus: true })` after a successful save. This makes the saved values the new defaults and lets the running callback finish updating the outcome. Pass `undefined` for the values to return to the current defaults. To show replacement values while keeping the old defaults for the next reset, add `updateDefaultValues: false`.
+Inside `onSubmit`, call `formApi.reset(savedValues, { keepSubmitStatus: true })` after a successful save. This makes the saved values the new defaults and lets the running callback finish updating the outcome. Pass `undefined` to return to the current defaults. If the whole form value can be `null`, `formApi.reset(null)` sets both the value and the defaults to `null`. To show replacement values while keeping the old defaults for the next reset, add `updateDefaultValues: false`.
 
 Use `isSubmitted` to tell whether an attempt has completed and `isSubmitSuccessful` to check its outcome. Both flags keep the previous result during a retry. Use `isSubmitting` for pending UI. Clearing errors leaves the last outcome intact.
 

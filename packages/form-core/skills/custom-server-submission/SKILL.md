@@ -127,7 +127,9 @@ export function clientOptions(
 
 **Select safe values even on failure.** When you call `createServerSubmit` directly, omitting `getValuesToRestore` returns all submitted values on a native submission. `getValuesToRestore` synchronously selects a complete snapshot or returns `undefined` to use defaults. It can receive invalid input. The example keeps the original username and clears the password. Hydrated calls omit this snapshot.
 
-Only the initial `serverState` restores a value snapshot. Later results can update errors and submission status while preserving edits. An explicit `reset` can replace values and bypasses `getValuesToRestore`. Keep reset values, error details and success data safe for the browser. Use `keepSubmitStatus: true` to retain the outcome and `keepSubmissionAttempts: true` to retain the counter independently.
+Only the initial `serverState` restores a value snapshot. Later results can update errors and submission status while preserving edits. You can keep passing the same `serverState` after a hydrated submission. Rerendering with it leaves the newer result in place. Read current errors and submission status from the form.
+
+An explicit `reset` can replace values and bypasses `getValuesToRestore`. For a nullable form, `reset(null)` clears the value to `null`, while `reset(undefined)` restores the current defaults. Keep reset values, error details and success data safe for the browser. Use `keepSubmitStatus: true` to retain the outcome and `keepSubmissionAttempts: true` to retain the counter independently.
 
 ## Build a reusable adapter
 

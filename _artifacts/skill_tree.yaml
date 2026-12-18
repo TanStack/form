@@ -40,6 +40,7 @@ skills:
         formOptions, strictSchema, and looseSchema in any framework adapter.',
       sources:
         [
+          TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/formState.lib.ts,
           TanStack/form:packages/form-core/src/utils.lib.ts,
           TanStack/form:packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx,
@@ -540,6 +541,7 @@ skills:
         restoring values and field errors after a Start redirect.',
       sources:
         [
+          TanStack/form:packages/react-form-start/package.json,
           TanStack/form:packages/react-form-start/src/*,
           TanStack/form:packages/react-form-start/tests/public/start-submit/*,
           TanStack/form:examples/react/tanstack-start/src/form.ts,

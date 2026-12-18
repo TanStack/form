@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.4'
 requires: []
 sources:
+  - TanStack/form:packages/react-form-start/package.json
   - TanStack/form:packages/react-form-start/src/*
   - TanStack/form:packages/react-form-start/tests/public/start-submit/*
   - TanStack/form:examples/react/tanstack-start/src/form.ts
@@ -26,6 +27,8 @@ sources:
   - TanStack/form:packages/react-form/tests/public/server-submit/*
   - TanStack/form:packages/react-form-start/skills/start-server-functions/assets/**
 ---
+
+Use `@tanstack/react-start` in the adapter’s peer dependency range of `^1.168.25`.
 
 Import `createStartForm` from `@tanstack/react-form-start` and call it once in `src/form.ts`. Export the returned `createStartSubmit` for your actions. For route POSTs and hydrated-only forms, the default settings are enough.
 
