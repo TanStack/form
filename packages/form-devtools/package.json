@@ -26,7 +26,7 @@
     "test:lib:dev": "pnpm test:lib --watch",
     "test:types": "tsc",
     "test:build": "attw --config-path ../../.attw.json --exclude-entrypoints ./style.css --pack .",
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && tsdown",
     "dev": "vite build --watch"
   },
   "type": "module",
