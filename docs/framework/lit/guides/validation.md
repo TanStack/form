@@ -13,11 +13,11 @@ At the core of TanStack Form's functionalities is the concept of validation. Tan
 
 It's up to you! The `field()` method accepts some callbacks as validators such as `onChange` or `onBlur`. Those callbacks are passed the current value of the field, as well as the fieldAPI object, so that you can perform the validation. If you find a validation error, simply return the error message as string and it will be available in `field.state.meta.errors`.
 
-Here is an example:
+Here is an example. Return the tagged `html` template from your component's `render()` method:
 
 ```ts
 import { html, nothing } from 'lit'
-;`${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     validators: {
@@ -50,7 +50,7 @@ In the example above, the validation is done at each keystroke (`onChange`). If,
 
 ```ts
 import { html, nothing } from 'lit'
-;`${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     validators: {
@@ -84,7 +84,7 @@ So you can control when the validation is done by implementing the desired callb
 
 ```ts
 import { html, nothing } from 'lit'
-;`${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     validators: {
@@ -123,7 +123,7 @@ Once you have your validation in place, you can map the errors from an array to 
 
 ```ts
 import { html, nothing } from 'lit'
-;`${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     validators: {
@@ -146,7 +146,7 @@ Or use the `errorMap` property to access the specific error you're looking for:
 
 ```ts
 import { html, nothing } from 'lit'
-;`${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     validators: {
@@ -170,7 +170,7 @@ It's worth mentioning that our `errors` array and the `errorMap` matches the typ
 ```ts
 import { html, nothing } from 'lit'
 
-;`${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     validators: {
@@ -178,11 +178,10 @@ import { html, nothing } from 'lit'
     },
   },
   (field) => {
+    // errorMap.onChange is { isOldEnough: boolean } | undefined.
     return html`
       <!-- ... -->
-      <!-- errorMap.onChange is type `{isOldEnough: false} | undefined` -->
-      <!-- meta.errors is type `Array<{isOldEnough: false} | undefined>` -->
-      ${!field.state.meta.errorMap['onChange']?.isOldEnough
+      ${field.state.meta.errorMap['onChange']?.isOldEnough === false
         ? html`<em>The user is not old enough</em>`
         : nothing}
     `
@@ -377,7 +376,7 @@ To do this, we have dedicated `onChangeAsync`, `onBlurAsync`, and other methods 
 
 ```ts
 import { html, nothing } from 'lit'
-;`${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     validators: {
@@ -412,7 +411,7 @@ Synchronous and Asynchronous validations can coexist. For example, it is possibl
 
 ```ts
 import { html, nothing } from 'lit'
-;`${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     validators: {
@@ -455,7 +454,7 @@ While async calls are the way to go when validating against the database, runnin
 Instead, we enable an easy method for debouncing your `async` calls by adding a single property:
 
 ```ts
-;`${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     asyncDebounceMs: 500,
@@ -474,7 +473,7 @@ Instead, we enable an easy method for debouncing your `async` calls by adding a 
 This will debounce every async call with a 500ms delay. You can even override this property on a per-validation property:
 
 ```ts
-;`${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     asyncDebounceMs: 500,
@@ -554,7 +553,7 @@ Async validations on form and field level are supported as well:
 import { html } from 'lit'
 import { z } from 'zod'
 
-${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     validators: {
@@ -574,7 +573,7 @@ ${this.#form.field(
   (field) => {
     return html`<!-- ... -->`
   },
-)}
+)}`
 ```
 
 If you need even more control over your Standard Schema validation, you can combine a Standard Schema with a callback function like so:
@@ -583,7 +582,7 @@ If you need even more control over your Standard Schema validation, you can comb
 import { html } from 'lit'
 import { z } from 'zod'
 
-${this.#form.field(
+html`${this.#form.field(
   {
     name: 'age',
     asyncDebounceMs: 500,
@@ -600,7 +599,7 @@ ${this.#form.field(
   (field) => {
     return html`<!-- ... -->`
   },
-)}
+)}`
 ```
 
 ## Preventing invalid forms from being submitted
