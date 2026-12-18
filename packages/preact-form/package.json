@@ -32,7 +32,7 @@
     "test:types:ts59": "tsc",
     "test:lib": "vitest",
     "test:lib:dev": "pnpm run test:lib --watch",
-    "test:build": "publint --strict",
+    "test:build": "publint --strict && attw --config-path ../../.attw.json --pack .",
     "build": "tsdown"
   },
   "type": "module",
