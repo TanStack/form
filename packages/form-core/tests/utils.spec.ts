@@ -192,6 +192,8 @@ describe('deleteBy', () => {
     expect(deleteBy(structure, 'kids[3].name')).toBe(structure)
     expect(deleteBy(structure, 'nonexistent[3].nonexistent')).toBe(structure)
     expect(deleteBy(structure, 'mother.address.city')).toBe(structure)
+    expect(deleteBy(structure, ['kids', -1])).toBe(structure)
+    expect(deleteBy(structure, [])).toBe(structure)
   })
 
   it('should not corrupt primitive values when deleting through them', () => {

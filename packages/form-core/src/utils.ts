@@ -110,7 +110,7 @@ export function deleteBy(obj: any, _path: any) {
 
     if (remainingPath.length === 1) {
       if (Array.isArray(parent) && typeof key === 'number') {
-        return key < parent.length
+        return key >= 0 && key < parent.length
           ? parent.filter((_, i) => i !== key)
           : parent
       }
