@@ -1,5 +1,5 @@
 import { withComponentProps } from '../utils.lib.js'
-import { useFieldContext } from './contexts.lib'
+import { useFieldContext } from './contexts.lib.js'
 import type { Component } from 'svelte'
 
 type AnyFieldComponent = Component<any>

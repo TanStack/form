@@ -3,7 +3,7 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "22f801d64784855300eb77df015e70f8e6d129f1dd81d03e5e222e884b47bcf3",
+      "fingerprint": "e05ba0db86cdbee0d6af1ac3fb2824902e9cc117ed6950334a977d930e66c1e6",
       "snapshot": {
         "examples/react/basic-splitting-form/src/sharedForm.ts": "38b1c538d02c1f2238e3c85f82d56b6528d2034ccbf07cc8df596cacb17a71c9",
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
@@ -24,7 +24,7 @@
         "packages/form-core/tests/deep-keys.test-d.ts": "a85725c53ed6c377c8f92b1023f56e317ee93757cc501837c0400bb07a7b8ecd",
         "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
         "packages/lit-form/src/tanstack-form-controller.ts": "b5f497d0fc8cfcc709039b8352f41493fced5177f8f70ed35d86c5ec01d1b9a7",
-        "packages/lit-form/src/types.public.ts": "0bc5244de0f35feee3edcf940177258c2bfb5b7b2d8b59fb26c9e5b4f7150752",
+        "packages/lit-form/src/types.public.ts": "d2e7f243030bdd48c6c183467d8ecdc6210dc152e070fe684291bf2f0e5ae0cf",
         "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "f9459970f7d55d4d38f6a0839923ecbf18fa5804d189d2a36e261eb4d1a06350",
         "packages/preact-form/src/PreactForm/useForm.public.ts": "e951a546f7382eb4bea39540ea02db3a22dbf142beb31da9dcea6b4a43638b1e",
         "packages/preact-form/src/types.public.ts": "55b981cd2fcd025fc67f16fe4236ce664dba1625b46c5346ddf638befacbaef7",
@@ -44,22 +44,18 @@
         "packages/solid-form/src/createForm.public.ts": "18fd710affd27264ed56ba82b261a6569b44c506b732e7ec2fbcb40aa09cbe50",
         "packages/solid-form/src/types.public.ts": "a6b05e2fcd8b0850c16bf16146bab75afcd9a6d6a94bf53ad1bfd689d125abfa",
         "packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "1df4b94b7b1c7325e46a3f111ec562eca5d76c37c455d5f4ec730bd560f9adf3",
-        "packages/svelte-form/src/createForm.public.ts": "f1d9c91f49f0ebb20d41fa13223f45024edef0eb86ed836708e94564d536ccb4",
-        "packages/svelte-form/src/types.public.ts": "841acc3c1f3f962f3b75574c7a2d3ac9df6f0ed9bb3e89bcabd9a049ea20ecae",
+        "packages/svelte-form/src/createForm.public.ts": "c539e3a4172b3c25161fc090036f07d598c9dfe76f3e2f53e0bf8e001d0b73a8",
+        "packages/svelte-form/src/types.public.ts": "8db692e1a7319a1b2dea631e37e80b8c1ef6aef791540ad1b58bad73785aed8e",
         "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "8fcd08be5fe011ef666eb3cfd92505fa8a72960d5518c3575cecf06324a09eb0",
         "packages/vue-form/src/VueForm/useForm.public.ts": "22d231508518c79b80669e15293d43f213873433fe6970fce943543ef1dc7db8",
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "728668faa9516dbd2cf4cf371f7aa4ac3fe7823b",
-      "outcome": "updated",
-      "reason": "Clarify null versus undefined resets and map the form reset implementation.",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/form-core/skills/form-options/SKILL.md",
-        "packages/form-core/skills/form-options/SKILL.md",
-        "packages/form-core/src/FormApi/FormApi.lib.ts",
-        "packages/form-core/src/submissionHandler.lib.ts",
-        "packages/form-core/src/utils.lib.ts"
+        "Changed: packages/lit-form/src/types.public.ts, packages/svelte-form/src/createForm.public.ts, packages/svelte-form/src/types.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
@@ -166,7 +162,7 @@
       "evidence": ["packages/form-core/src/submissionHandler.lib.ts"]
     },
     "planning:_artifacts": {
-      "fingerprint": "ecf843e2dbac8a439fba7caedac79e1d8bcfcde0cdce03975773968a644431e7",
+      "fingerprint": "fc4c8002c9e5a4f5dd2dd6e8a933f76e6f01fda8a5f02c6bcb83cddc03416928",
       "snapshot": {
         "_artifacts/domain_map.yaml": "67ef1c938c9bee15aec2d03d7ffc2af90410809a8eefd73eead16fdf4f0bad96",
         "_artifacts/skill_spec.md": "60c6759a09461f0e132b86c1896c1a2998af1e9a10fe4f7fec2f1aa9e8811e5f",
@@ -301,7 +297,7 @@
         "packages/form-core/tests/validation/submitMetadata.test-d.ts": "693966f28e9c74657814785e7bcc3243707c549e56b17367bdc24ff841c11698",
         "packages/form-core/tests/validator-error-routing.test-d.ts": "dd4b0c77b74c07ba0f7970da5b6f90eeee9a0e03e4557d34222eaf03e8311782",
         "packages/lit-form/src/tanstack-form-controller.ts": "b5f497d0fc8cfcc709039b8352f41493fced5177f8f70ed35d86c5ec01d1b9a7",
-        "packages/lit-form/src/types.public.ts": "0bc5244de0f35feee3edcf940177258c2bfb5b7b2d8b59fb26c9e5b4f7150752",
+        "packages/lit-form/src/types.public.ts": "d2e7f243030bdd48c6c183467d8ecdc6210dc152e070fe684291bf2f0e5ae0cf",
         "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "f9459970f7d55d4d38f6a0839923ecbf18fa5804d189d2a36e261eb4d1a06350",
         "packages/preact-form/src/PreactForm/useForm.public.ts": "e951a546f7382eb4bea39540ea02db3a22dbf142beb31da9dcea6b4a43638b1e",
         "packages/preact-form/src/types.public.ts": "55b981cd2fcd025fc67f16fe4236ce664dba1625b46c5346ddf638befacbaef7",
@@ -318,18 +314,16 @@
         "packages/react-form-nextjs/tests/public/form-submit/form-submit.spec.tsx": "51e8593c9eed61c17df4d30281aafa39055edffdb29a94f0b3cc56eb74be6bee",
         "packages/react-form-nextjs/tests/public/next-actions/next-actions.spec.ts": "51320ad4e1380a4c2f3fdc3b9b4ec5bcb6855b4f3bbd9b2d71dac1e99a5182db",
         "packages/react-form-nextjs/tests/public/next-actions/next-actions.test-d.ts": "f70e5631aabbe1b333ef39752945ee0b1572bb29c64dfd2311ddbed4dfe9cfa3",
-        "packages/react-form-start/package.json": "2a63b39bd577f1ef6f2a29c28ab03661408040e97a8780b5fc5b1b0f96f1c361",
+        "packages/react-form-start/package.json": "8d822ea34c3235fe1f394e950360cfa69e59b310399dd8b8546abf5db535d96c",
         "packages/react-form-start/skills/start-server-functions/SKILL.md": "c37f11d00e7e50ffc8982e33dc12f787b6f96a1cc30890511d8b2366640f35a1",
         "packages/react-form-start/skills/start-server-functions/assets/example/actions.ts": "173b5f4bb6246b375b186b43aff399368005ca2bd32300e30b77bffdf772a92e",
         "packages/react-form-start/skills/start-server-functions/assets/example/form-options.ts": "502efc7f916ae994078806d8f25232764bbe54b22f2eea8e5cde799d7cc0e1d8",
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
-        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
-        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "cf3d60e71a455d9fb0d40f603cd827718dfaee690db2be51ded4460e62f289a9",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/skills/app-forms/SKILL.md": "7f61e7045d5ee57ee82eaaa71660a66780ce51f1fb3bc30513c846126eb66b99",
@@ -474,20 +468,18 @@
         "packages/solid-form/src/createForm.public.ts": "18fd710affd27264ed56ba82b261a6569b44c506b732e7ec2fbcb40aa09cbe50",
         "packages/solid-form/src/types.public.ts": "a6b05e2fcd8b0850c16bf16146bab75afcd9a6d6a94bf53ad1bfd689d125abfa",
         "packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "1df4b94b7b1c7325e46a3f111ec562eca5d76c37c455d5f4ec730bd560f9adf3",
-        "packages/svelte-form/src/createForm.public.ts": "f1d9c91f49f0ebb20d41fa13223f45024edef0eb86ed836708e94564d536ccb4",
-        "packages/svelte-form/src/types.public.ts": "841acc3c1f3f962f3b75574c7a2d3ac9df6f0ed9bb3e89bcabd9a049ea20ecae",
+        "packages/svelte-form/src/createForm.public.ts": "c539e3a4172b3c25161fc090036f07d598c9dfe76f3e2f53e0bf8e001d0b73a8",
+        "packages/svelte-form/src/types.public.ts": "8db692e1a7319a1b2dea631e37e80b8c1ef6aef791540ad1b58bad73785aed8e",
         "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "8fcd08be5fe011ef666eb3cfd92505fa8a72960d5518c3575cecf06324a09eb0",
         "packages/vue-form/src/VueForm/useForm.public.ts": "22d231508518c79b80669e15293d43f213873433fe6970fce943543ef1dc7db8",
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "728668faa9516dbd2cf4cf371f7aa4ac3fe7823b",
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
       "outcome": "no-change",
-      "reason": "Restoring the documented prefix default fits existing redirect coverage and source mappings.",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/react-form-start/skills/start-server-functions/SKILL.md",
-        "packages/react-form-start/src/stateCookie.ts",
-        "_artifacts/skill_tree.yaml"
+        "Changed: packages/react-form-start/package.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -1409,32 +1401,27 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": {
-      "fingerprint": "db401ee30ff54f36c07697697377956b5c215914bfc94767d6d11481107da595",
+      "fingerprint": "7499c70e4471c3748d52d68f3bc666c39a65a034d27ccb741aee49a6e77d2cd2",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": "9f3d2d606b482ec6115a73c3574933c92405cac8926437632ee9cd74589922b0"
+        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": "e86c3f4f83ec2ed0945bc7467ab47c46faf9ea52823ee14ae510e5e3d68b26a3"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/AppForm/createFormHookTypes.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/svelte-form/src/AppForm/initializeAppForm.lib.ts": {
-      "fingerprint": "f37af87259f7b02d36a2b7dd588f7ce1943835c583327a1878db7745b3aa255f",
+      "fingerprint": "279c9a14a43083d4dc2fc0b26766067065cd72109f6d105bc7a8ac3e8557d12c",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/initializeAppForm.lib.ts": "4977705effd762b0a3785f30a745f94ae762cc5897d375abbe8ac95f5ca1a251"
+        "packages/svelte-form/src/AppForm/initializeAppForm.lib.ts": "bd618c2757e64ae0ad18706efaf31ec64c39e844e8d668d38448cfb3f5c9fcd7"
       },
-      "head": "83321559b8d5f34cd9a0a15a370cfe9ec0aae9e1",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The svelte hook types and initializer adopt scoped defaultOptions and forward TanStackFormDefaultOptions to the shared core resolver. Published hook guidance currently targets React and was updated for these common semantics. Existing core guidance contains no obsolete svelte hook defaults recipe; the planning records deliberately leave svelte composition workflows unassessed.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Read packages/svelte-form/src/AppForm/initializeAppForm.lib.ts and its branch diff with the corresponding createFormHook types/initializer, and compared the scoped forms/fields/formGroups configuration with the shared core resolver and revised React app-forms guidance.",
-        "Searched all published skills and the three planning records for removed default option properties, listenersMerge, and the new default scopes/composition modes. Old names remain only in the deliberate migration explanation and historical planning evidence.",
-        "Core type checks and the public React default-option checks passed. No runtime or type check for this adapter was run; this decision concerns the existing published guidance and does not claim adapter behavior validation."
+        "Changed: packages/svelte-form/src/AppForm/initializeAppForm.lib.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/svelte-form/tests/adapter/DefaultOptions.svelte": {
@@ -4067,17 +4054,15 @@
       ]
     },
     "source:packages/lit-form/src/index.ts": {
-      "fingerprint": "f241d96f2c11e89c39fd723d61551823c5c4ab88d22062f0db553a6d2c229a72",
+      "fingerprint": "71fee80986e23b18a5948d44ea29f7f8aef2e22925cec389668a959214f7ff4c",
       "snapshot": {
-        "packages/lit-form/src/index.ts": "2d68d1af164f0215b7a7d7bb962afe3f9ce5b1452d5b4dda903b5163a01c65e0"
+        "packages/lit-form/src/index.ts": "5ca45ae8abbc8c80cad891ca4b155873b6814413e5307bc91fac13fe989e6cc5"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The lit-form change implements, exports, uses, or tests adapter-owned form/field annotations and renamed inference types. Current published framework workflows are React-owned; shared core configuration/validation guidance uses inferred callbacks and no removed annotation helpers. The existing planning gap for other adapter workflows remains appropriate, so this file requires no additional guidance or source mapping.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Inspected the branch diff for packages/lit-form/src/index.ts against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Inspected adapter annotation definitions and integration diffs, including the Solid field accessor and Lit controller/core-API distinction. No adapter-specific runtime or type-check result is claimed.",
-        "_artifacts/domain_map.yaml and _artifacts/skill_spec.md retain the explicit gap for other adapter workflows."
+        "Changed: packages/lit-form/src/index.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/lit-form/src/types.public.ts": {
@@ -4095,18 +4080,15 @@
       ]
     },
     "source:packages/lit-form/src/with-fields.ts": {
-      "fingerprint": "b4b15857e35d922debc2eea40f644aa85676496b8d84ae2789fd6dd0a9bf79ba",
+      "fingerprint": "7abd22f4a7623a3c310bafbf94d75f1ac132e44df4cecd8cf46ffd8645cebf6a",
       "snapshot": {
-        "packages/lit-form/src/with-fields.ts": "55cf4866b16c05004b7157c1d5cf1daa1ff14d09eec6d348c1adffe744e9b9e2"
+        "packages/lit-form/src/with-fields.ts": "b53accce7cd866a5b00db6f576ed15b62f0fb979ea97063dc9a6cca0d1017447"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The lit-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/lit-form/src/with-fields.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/lit-form/src/with-fields.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/lit-form/tests/form-controller.spec.ts": {
@@ -4595,47 +4577,39 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts": {
-      "fingerprint": "f38123ff8079d1d1fd255855359da606951f28a6aa95e5667456aacd54df2bf0",
+      "fingerprint": "bd58e78baa5cf165b04035287e0bc438390063d045a8538cf3032f92833fdbb0",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts": "5af90824ca2dcb9cf0cf26400d193846c3dd109cdf2e09746868fa9f7fcf9187"
+        "packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts": "839112b64830c12216844953c92c66a4eea1a10f1c9661d05f725e18f5e91f7b"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts": {
-      "fingerprint": "bc4a51d0a9af25dd92dadf0c5857824079a617b46e922cdad54ecf78113fad21",
+      "fingerprint": "5e7895dc9be9abe775e6608cc3701037aefaaeb4b5a6740bc79050eb582f532d",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts": "13d061fe8a9c40fad6f41aa0097ba873f4c12f350cb953d2839f87966598bfa4"
+        "packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts": "5d3eda09be6aa05e07bf7ab4832246db335b7fa822b1b68409bcd3e7f170689e"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The svelte-form change implements, exports, uses, or tests adapter-owned form/field annotations and renamed inference types. Current published framework workflows are React-owned; shared core configuration/validation guidance uses inferred callbacks and no removed annotation helpers. The existing planning gap for other adapter workflows remains appropriate, so this file requires no additional guidance or source mapping.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Inspected the branch diff for packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Inspected adapter annotation definitions and integration diffs, including the Solid field accessor and Lit controller/core-API distinction. No adapter-specific runtime or type-check result is claimed.",
-        "_artifacts/domain_map.yaml and _artifacts/skill_spec.md retain the explicit gap for other adapter workflows."
+        "Changed: packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/svelte-form/src/Components.public.ts": {
-      "fingerprint": "f3c717ce46850928228b0c940ceb8c5282fe17af6d9eabbc35899fde52c81c4c",
+      "fingerprint": "33893221166d707f82bbc02e0e2e163e191b96e72dda918275f889958d73d842",
       "snapshot": {
-        "packages/svelte-form/src/Components.public.ts": "d0bd1338ebc94f92baaf625de4937f60bb4d24f105c9200608205e1a01bb51e5"
+        "packages/svelte-form/src/Components.public.ts": "ab3ccbce9dcf1554f2cbf9dbdd6b79b3ca4e0a608ff749b1af519eee10ed155d"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/svelte-form/src/Components.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/Components.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/svelte-form/src/createForm.public.ts": {
@@ -4653,18 +4627,15 @@
       ]
     },
     "source:packages/svelte-form/src/formApiTypes.public.ts": {
-      "fingerprint": "eb3b7d75f5a3c576a2a4614622a1466b19d4681e6973e9beef22269cffc01b45",
+      "fingerprint": "113333a677f8090635243554976c863031443d9c38131163ccfea0194d7c6ce9",
       "snapshot": {
-        "packages/svelte-form/src/formApiTypes.public.ts": "af5686ba0e90d81890b0f0741d0023b9e23bec0a0ae718e5d3cd66ba29a8ca71"
+        "packages/svelte-form/src/formApiTypes.public.ts": "1dd08a5d7a511e0e9d22a1259808e7df7df3189e6ce41661948d89675f21ed1a"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/svelte-form/src/formApiTypes.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/formApiTypes.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/svelte-form/src/formType.public.ts": {
@@ -4682,17 +4653,15 @@
       ]
     },
     "source:packages/svelte-form/src/index.ts": {
-      "fingerprint": "f3c938227d39901406eed7f5ab314c78cfc2f9c1c3533173d35108df49b73e31",
+      "fingerprint": "bceed444212ee1a8afddd4bde8658880ebb2acec4219b3f179521aa87f60b55e",
       "snapshot": {
-        "packages/svelte-form/src/index.ts": "b66da8b98b4c9fcf5902a70019792c13954914c8b834f2a1cbca3905b9d771a9"
+        "packages/svelte-form/src/index.ts": "0ff42dd4a2975eae00e446e1cc2ad53040ca73805b31d526b283ca9ecfd2b51b"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The svelte-form change implements, exports, uses, or tests adapter-owned form/field annotations and renamed inference types. Current published framework workflows are React-owned; shared core configuration/validation guidance uses inferred callbacks and no removed annotation helpers. The existing planning gap for other adapter workflows remains appropriate, so this file requires no additional guidance or source mapping.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Inspected the branch diff for packages/svelte-form/src/index.ts against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Inspected adapter annotation definitions and integration diffs, including the Solid field accessor and Lit controller/core-API distinction. No adapter-specific runtime or type-check result is claimed.",
-        "_artifacts/domain_map.yaml and _artifacts/skill_spec.md retain the explicit gap for other adapter workflows."
+        "Changed: packages/svelte-form/src/index.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/svelte-form/src/types.public.ts": {
@@ -5326,18 +5295,15 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/Components.lib.ts": {
-      "fingerprint": "b9e0b762f318c129288c6caca41c6065ca44e634ee83dc39ae4fff1fd1e00ddf",
+      "fingerprint": "3ff88c1def1282b225f942308eee68c0ead9761dbfb3ca298e2a634dc114105c",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/Components.lib.ts": "5fc5c129f12a2977605abd5f48a87e97da1838d600de9bfbf14099a19d1cbd4c"
+        "packages/svelte-form/src/AppForm/Components.lib.ts": "3e0bf7f638fc2122e6943b6e6158a1a83b3e4a2556c727d48f034d8748812e72"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/svelte-form/src/AppForm/Components.lib.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/AppForm/Components.lib.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/svelte-form/src/Field.svelte": {
@@ -5356,33 +5322,27 @@
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "c61214721eccd0496698e83b5fbe741ae806b0bab1cdcd0e71b06fac5f13115b",
+      "fingerprint": "03cdddc612e8bc5dd3e4048eb30bd35c3df8d2b68b6b94f840e51f0633e5e6e4",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "f3cad4ff9a9fabead2cf31cde71423cc0f10993f7d29100ed802fa463ed63d97"
+        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "23800bca819cd495df32253078e2189e790101a00cd4254068f41f33dfd73a1a"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.public.ts": {
-      "fingerprint": "347359d49de7514ef4e351ccdae4070badda5576e9a738ddb81a54204c4db7df",
+      "fingerprint": "0a837cfab5f286b55667d4fce68cabd8dc47f7c7e481feeb8aba6c0256758a77",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/withFields.public.ts": "83a0100dd4ff2974fa24183d6537caf9eaf79a349605e5ab36880740ef8fb2d3"
+        "packages/svelte-form/src/FieldGroup/withFields.public.ts": "7a74fb63b289e4577bcadb76bcf2a2f50da452a360b83cd176a98f74a0f95f5e"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/svelte-form/src/FieldGroup/withFields.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/FieldGroup/withFields.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/svelte-form/src/FormGroup.svelte": {
@@ -5401,18 +5361,15 @@
       ]
     },
     "source:packages/svelte-form/src/createForm.svelte.ts": {
-      "fingerprint": "036cb205ca455b259dd2ba3e905b6b7ca863638877b2a3845622d8d455536ac5",
+      "fingerprint": "d648e5dc45b9b06e8729d6ccd535cc135e4597f9cf5ef3400b06a8f5c28a5bb2",
       "snapshot": {
-        "packages/svelte-form/src/createForm.svelte.ts": "b1c9aaa035b5acb296b58b87e5a41fcb9055015381e128a53026bd3d4e84ab5a"
+        "packages/svelte-form/src/createForm.svelte.ts": "ef693f4ddadce873c42a92db0b532fb6572218e5eac4eca49aae5cf27269a9d6"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/svelte-form/src/createForm.svelte.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/svelte-form/src/createForm.svelte.ts at b44377d466140654ebc41907624a10d0b55c6f19"
       ]
     },
     "source:packages/vue-form/src/AppForm/Components.lib.ts": {
@@ -5803,7 +5760,7 @@
       ]
     },
     "skill:packages/react-form-start/skills/start-server-functions/SKILL.md": {
-      "fingerprint": "29d2343acbf74007554bc4ebea57c9db534b6fe67c20d847610e16c92440f7ff",
+      "fingerprint": "8f027230ddc4455e76b9154172f2052347500ea2ad96eae5543f74f86486601f",
       "snapshot": {
         "examples/react/tanstack-start-handler/src/example/actions.ts": "47e9009148e6ee08cb65c386bdb61302d9f99ae679e68ad9e2a5352a893ce122",
         "examples/react/tanstack-start-handler/src/example/form-options.ts": "50c5db4ec4cf5ac9b4dcd1b2beaee80ef16fcf12f109f21489d8c5acf7e11838",
@@ -5817,18 +5774,16 @@
         "packages/form-core/src/FormApi/formServerState.public.ts": "4f3059736dc742d413eec7c5a71dac4c9d09491c1d766431362a62767acb55ec",
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
-        "packages/react-form-start/package.json": "2a63b39bd577f1ef6f2a29c28ab03661408040e97a8780b5fc5b1b0f96f1c361",
+        "packages/react-form-start/package.json": "8d822ea34c3235fe1f394e950360cfa69e59b310399dd8b8546abf5db535d96c",
         "packages/react-form-start/skills/start-server-functions/SKILL.md": "c37f11d00e7e50ffc8982e33dc12f787b6f96a1cc30890511d8b2366640f35a1",
         "packages/react-form-start/skills/start-server-functions/assets/example/actions.ts": "173b5f4bb6246b375b186b43aff399368005ca2bd32300e30b77bffdf772a92e",
         "packages/react-form-start/skills/start-server-functions/assets/example/form-options.ts": "502efc7f916ae994078806d8f25232764bbe54b22f2eea8e5cde799d7cc0e1d8",
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
-        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
-        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "cf3d60e71a455d9fb0d40f603cd827718dfaee690db2be51ded4460e62f289a9",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/tests/public/server-submit/ActionProfile.tsx": "849bf722803a8091526adad82ef65775bb77d7d17c5f12fdf6e29f43159efc91",
@@ -5838,13 +5793,11 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "ecdf02f8fc7b294ae8c55576a09dbd886452b79468345d2af63dfb40e222892b",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "c3316a66ec4dd7bc8198e743609bfc94f57a8bd842339efd813cd0b9b644e255"
       },
-      "head": "728668faa9516dbd2cf4cf371f7aa4ac3fe7823b",
-      "outcome": "updated",
-      "reason": "Removed the explicit prefix workaround. The cookie now defaults to the empty string and all 18 Start checks passed.",
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/react-form-start/skills/start-server-functions/SKILL.md",
-        "packages/react-form-start/src/stateCookie.ts",
-        "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts"
+        "Changed: packages/react-form-start/package.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
       ]
     },
     "source:examples/react/next-server-actions-zod/src/app/shared-code.ts": {
@@ -7192,6 +7145,258 @@
       "reason": "An internal symbol rename leaves public calling conventions and results unchanged.",
       "evidence": [
         "packages/form-core/src/validation/results/validationOutput.lib.ts"
+      ]
+    },
+    "source:.attw.json": {
+      "fingerprint": "1e0ccae75bc9d7b98b3ce7fb2f755c5d77e3aa4c2f817cbc90f6e874c87a1de0",
+      "snapshot": {
+        ".attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: .attw.json at b44377d466140654ebc41907624a10d0b55c6f19"
+      ]
+    },
+    "source:packages/form-devtools/tsconfig.build.json": {
+      "fingerprint": "4f3b23b7c467447972d1f4b537a2f39fc46ab89905c1f13204974936ec9ee6be",
+      "snapshot": {
+        "packages/form-devtools/tsconfig.build.json": null
+      },
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-devtools/tsconfig.build.json at b44377d466140654ebc41907624a10d0b55c6f19"
+      ]
+    },
+    "source:packages/form-devtools/tsdown.config.ts": {
+      "fingerprint": "645c04c24eb91c22d5c4e579f8093a603f8e8b7f8022f297ce34d4428c3b9447",
+      "snapshot": {
+        "packages/form-devtools/tsdown.config.ts": "7a68b3cbf26043688da6e9bc7d7e23234c184e848bb6e46106e92b3587e70554"
+      },
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-devtools/tsdown.config.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+      ]
+    },
+    "source:packages/lit-form/tsconfig.build.json": {
+      "fingerprint": "f3cfaebb4458b2847275bb45332aa6a7911800874bec9a6cdc386e82c41c46fb",
+      "snapshot": {
+        "packages/lit-form/tsconfig.build.json": null
+      },
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/lit-form/tsconfig.build.json at b44377d466140654ebc41907624a10d0b55c6f19"
+      ]
+    },
+    "source:packages/lit-form/tsdown.config.ts": {
+      "fingerprint": "83c6b9fb4e3a8a393daccc4f8e27ef5045073815c645f8a523e2ce6ae42e076e",
+      "snapshot": {
+        "packages/lit-form/tsdown.config.ts": "ab7a51d12c91f52846658490393f89fa15900c54ae3bcef1755fdf06c160b36f"
+      },
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/lit-form/tsdown.config.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+      ]
+    },
+    "source:packages/svelte-form/.attw.json": {
+      "fingerprint": "d5ef1bcd6145ccad39e44d47dabdfa1415a0bab3b96a2166db20a05d01846a09",
+      "snapshot": {
+        "packages/svelte-form/.attw.json": "075fc6f72ca707481454d949f7898b7fb25619f1c3d7017c3fa4dcf858f76150"
+      },
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/svelte-form/.attw.json at b44377d466140654ebc41907624a10d0b55c6f19"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/createFormHook.public.ts": {
+      "fingerprint": "15f2decb54e591a1c2c82b1e79e8e5d355a921decc1db9049189633f3d6b545c",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/createFormHook.public.ts": "912f153cb4c331d4c50f96a05d1489fc7a2aebc7658d22c62f17486f0bada4bc"
+      },
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/svelte-form/src/AppForm/createFormHook.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/fieldComponentHelpers.lib.ts": {
+      "fingerprint": "4dd05c47d207843a77302ce1009569542bf6af75fba24c5ed2587c56f9e14424",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/fieldComponentHelpers.lib.ts": "782a8e2aaac8c823445f63285d7e3dbc0798d9ee1493691237b7b9eb90fba34f"
+      },
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/svelte-form/src/AppForm/fieldComponentHelpers.lib.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+      ]
+    },
+    "source:packages/svelte-form/src/FieldGroup/withFields.lib.ts": {
+      "fingerprint": "93cc9bcf4b0f34821453d8fb9fc739ab74a23ecd61ca7d8aef5b75f3db6972ec",
+      "snapshot": {
+        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "63dd2b2d36d5e8335b691165eb5711535aab8ef29bc7dbb961005a8280db77c7"
+      },
+      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/svelte-form/src/FieldGroup/withFields.lib.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+      ]
+    },
+    "source:packages/angular-form/.attw.json": {
+      "fingerprint": "0e8d618754adf30d4c63348cbd044f2b57f0bbdaf9d647c9eba2db3cbf9fcb91",
+      "snapshot": {
+        "packages/angular-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/angular-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/form-core/.attw.json": {
+      "fingerprint": "d1bddce6701802bdde30fe03ebbbc5e83431fd27ab482d91ca25a449ff178cca",
+      "snapshot": {
+        "packages/form-core/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-core/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/form-devtools/.attw.json": {
+      "fingerprint": "99465725016c0b62a107a6c2c4fb810b6d0bd4c0aeab98067fe9108501f6fddf",
+      "snapshot": {
+        "packages/form-devtools/.attw.json": "6655db0d6c688cd1008bbb93834936f25ef6fad8c32091209392b488ee1b35a2"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-devtools/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/lit-form/.attw.json": {
+      "fingerprint": "1dfb55486049ab306f457e486f9b74d55f3977c1772550f0d01282031fad5571",
+      "snapshot": {
+        "packages/lit-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/lit-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/preact-form/.attw.json": {
+      "fingerprint": "0bf582136ca862945cc2f1f1ea56d5962bb7f05b7a84827ce23cad49ffbbbdec",
+      "snapshot": {
+        "packages/preact-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/preact-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/react-form-devtools/.attw.json": {
+      "fingerprint": "676742d0a4092633445426bb62a4663ad808a69f44759572e434f2a9ef5bcb6c",
+      "snapshot": {
+        "packages/react-form-devtools/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form-devtools/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/react-form-nextjs/.attw.json": {
+      "fingerprint": "40d04e5360321819e14b8ffef57a0796af512402699c4199d97956b872cd846a",
+      "snapshot": {
+        "packages/react-form-nextjs/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form-nextjs/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/react-form-start/.attw.json": {
+      "fingerprint": "384fda60c61bb7ea6d5042a927324e470545150505415a19e3b4c8983c195aa9",
+      "snapshot": {
+        "packages/react-form-start/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form-start/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/react-form/.attw.json": {
+      "fingerprint": "0ed2ea056e3cb384cc29d29b3d42fcdc6fe1d08d145b7141728d71043e502844",
+      "snapshot": {
+        "packages/react-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/solid-form-devtools/.attw.json": {
+      "fingerprint": "89e28f5ef85fc42000397b089e2d827f6450d2abfc5ecf1a63162f10ba1a47dc",
+      "snapshot": {
+        "packages/solid-form-devtools/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/solid-form-devtools/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/solid-form/.attw.json": {
+      "fingerprint": "397ed2517cb23672f1e248d4a465d8ef230074dc853b1ebaf26e203c3636544e",
+      "snapshot": {
+        "packages/solid-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/solid-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/vue-form/.attw.json": {
+      "fingerprint": "04bfa7451e5ac773c3a3eba3c0395da004746792f608f548599ea5405a83e44e",
+      "snapshot": {
+        "packages/vue-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/vue-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
       ]
     }
   }
