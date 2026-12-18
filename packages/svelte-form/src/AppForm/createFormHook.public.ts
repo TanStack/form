@@ -1,13 +1,13 @@
 import { formOptions } from '@tanstack/form-core'
-import { createInternalForm } from '../createForm.svelte'
-import { defineFieldGroup } from '../FieldGroup/withFields.public'
-import { createAppFormInitializer } from './initializeAppForm.lib'
-import { useFormContext } from './contexts.lib'
+import { createInternalForm } from '../createForm.svelte.js'
+import { defineFieldGroup } from '../FieldGroup/withFields.public.js'
+import { createAppFormInitializer } from './initializeAppForm.lib.js'
+import { useFormContext } from './contexts.lib.js'
 import type {
   AppFormHookResult,
   CreateFormHookOptions,
   UseAppFormHook,
-} from './createFormHookTypes.public'
+} from './createFormHookTypes.public.js'
 import type { Component } from 'svelte'
 import type { AnyFormOptions, FormOptions } from '@tanstack/form-core'
 

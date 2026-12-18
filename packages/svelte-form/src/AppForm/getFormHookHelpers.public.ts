@@ -1,6 +1,9 @@
-import { brandComponentFactory, wrapField } from './fieldComponentHelpers.lib'
+import {
+  brandComponentFactory,
+  wrapField,
+} from './fieldComponentHelpers.lib.js'
 import type { Component, ComponentProps } from 'svelte'
-import type { SvelteFormField } from '../types.public'
+import type { SvelteFormField } from '../types.public.js'
 
 type ExactFieldBrand<out TValue> = {
   readonly __tanstackFieldExactType: TValue

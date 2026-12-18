@@ -8,7 +8,7 @@ import { withComponentProps } from './utils.lib.js'
 import type { AnyFormOptions } from '@tanstack/form-core'
 import type { Component } from 'svelte'
 import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
-import type { SvelteTanStackFormComponents } from './Components.public'
+import type { SvelteTanStackFormComponents } from './Components.public.js'
 
 export interface InternalSvelteFormApi
   extends AnyInternalFormApi, SvelteTanStackFormComponents<any, any> {

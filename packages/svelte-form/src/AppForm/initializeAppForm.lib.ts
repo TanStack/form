@@ -1,5 +1,5 @@
 import { InternalFormApi } from '@tanstack/form-core/internals'
-import { attachSvelteAppFormComponents } from './Components.lib'
+import { attachSvelteAppFormComponents } from './Components.lib.js'
 import type {
   AnyFormOptions,
   TanStackFormDefaultOptions,
