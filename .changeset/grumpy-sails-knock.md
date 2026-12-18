@@ -1,5 +1,5 @@
 ---
-"@tanstack/react-form-nextjs": minor
+'@tanstack/react-form-nextjs': minor
 ---
 
 Feat: Add `createNextActions` SSR integration
