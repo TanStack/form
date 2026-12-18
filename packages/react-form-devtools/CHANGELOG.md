@@ -1,5 +1,13 @@
 # @tanstack/react-form-devtools
 
+## 1.0.0-alpha.5
+
+### Patch Changes
+
+- [#2541](https://github.com/TanStack/form/pull/2541) [`0dbbb6a`](https://github.com/TanStack/form/commit/0dbbb6a4485b57600e83fdbd3493cf0a96bb2f42) - Chore: Bump `@tanstack/devtools` dependency
+- Updated dependencies [[`0dbbb6a`](https://github.com/TanStack/form/commit/0dbbb6a4485b57600e83fdbd3493cf0a96bb2f42)]:
+  - @tanstack/form-devtools@1.0.0-alpha.5
+
 ## 1.0.0-alpha.4
 
 ### Patch Changes
