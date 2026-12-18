@@ -57,12 +57,23 @@ export interface StateCookieOptions {
   protection?: CookieProtection
 }
 
+function encodeCookieNamePart(value: string) {
+  return encodeURIComponent(value).replaceAll('_', '%5F')
+}
+
+function getCookieName(id: string, prefix: string | undefined) {
+  const encodedId = encodeCookieNamePart(id)
+  if (!prefix) {
+    return `_tanstack_form_${encodedId}`
+  }
+  return `_tanstack_form_${encodeCookieNamePart(prefix)}_${encodedId}`
+}
+
 export function createStateCookie<T>(
   id: string,
-  { protection, prefix = '', maxAgeSeconds = 60 }: StateCookieOptions,
+  { protection, prefix, maxAgeSeconds = 60 }: StateCookieOptions,
 ) {
-  const scope = prefix ? encodeURIComponent(prefix) + '_' : ''
-  const name = '_tanstack_form_' + scope + encodeURIComponent(id)
+  const name = getCookieName(id, prefix)
   return {
     async save(state: T) {
       const payload = stringify([

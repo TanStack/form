@@ -181,6 +181,20 @@ it('keeps the same cookie ID independent across applications', async () => {
   expect(await second.getServerState()).toBeUndefined()
 })
 
+it('keeps a prefixed form independent from an unprefixed ID containing the prefix', async () => {
+  const admin = createStartForm({ cookie: { prefix: 'admin' } })
+  const prefixed = persistentForm('signup', admin.createStartSubmit)
+  const unprefixed = persistentForm('admin_signup')
+
+  await prefixed({ data: post('Alice') })
+  await unprefixed({ data: post('Bob') })
+
+  expect([
+    (await prefixed.getServerState())?.values?.name,
+    (await unprefixed.getServerState())?.values?.name,
+  ]).toEqual(['Alice', 'Bob'])
+})
+
 it('keeps form cookies independent and discards malformed state', async () => {
   const first = persistentForm('first')
   const second = persistentForm('second')
