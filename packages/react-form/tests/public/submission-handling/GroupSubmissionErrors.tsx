@@ -54,11 +54,17 @@ export function GroupSubmissionErrors({
           <group.Subscribe
             selector={(state) => ({
               isSubmitting: state.isSubmitting,
+              isSubmitted: state.isSubmitted,
+              isValid: state.isValid,
               isSubmitSuccessful: state.isSubmitSuccessful,
             })}
           >
             {(state) => (
               <>
+                <output aria-label="Valid">{String(state.isValid)}</output>
+                <output aria-label="Submitted">
+                  {String(state.isSubmitted)}
+                </output>
                 <output aria-label="Submitting">
                   {String(state.isSubmitting)}
                 </output>
@@ -68,6 +74,12 @@ export function GroupSubmissionErrors({
               </>
             )}
           </group.Subscribe>
+          <button
+            type="button"
+            onClick={() => group.reset({ keepSubmitStatus: true })}
+          >
+            Keep status
+          </button>
           <button type="submit">Submit</button>
           <button type="button" onClick={() => group.reset()}>
             Reset

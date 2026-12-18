@@ -6,6 +6,7 @@ import type {
   FormattedValidationError,
   ValidationIssue,
 } from '../validation/results/results.public'
+import type { FormGroupResetOptions } from '../FormGroupApi/FormGroupApi.public'
 import type { FormApiFieldMethods } from './FormApiFieldMethods.types.public'
 import type { FormApiArrayMethods } from './FormApiArrayMethods.types.public'
 import type { ReadonlyAtom } from '@tanstack/store'
@@ -107,6 +108,12 @@ export interface FormState<
    */
   isSubmitting: boolean
   /**
+   * Whether a submission has completed, including a failed submission.
+   * Canceled attempts leave the previous outcome unchanged. Reset clears
+   * both outcome flags unless you pass `keepSubmitStatus: true`.
+   */
+  isSubmitted: boolean
+  /**
    * Whether the last completed form submission succeeded.
    *
    * Success requires validation to pass and `onSubmit` to finish without
@@ -114,7 +121,7 @@ export interface FormState<
    *
    * - The previous result remains while a new attempt runs.
    * - Superseded or canceled attempts cannot update this flag.
-   * - The flag starts as `false`. Resetting or unmounting the form clears it.
+   * - A restored server submission sets the initial outcome.
    */
   isSubmitSuccessful: boolean
   /**
@@ -129,17 +136,17 @@ export interface FormState<
    * attempts.
    *
    * - Each `handleSubmit()` call increments the count before validation.
-   * - `formApi.reset()` sets the count to `0`.
+   * - `formApi.reset()` sets the count to `0` unless you keep submission attempts.
    * - Form group submissions do not increment this count.
    */
   submissionAttempts: number
 }
 
 /**
- * Controls whether {@link FormApi.reset | reset} replaces the form's default
- * values when new values are supplied.
+ * Controls which defaults and submission state the form keeps on reset.
+ * Reset always clears the submission state of all form groups.
  */
-export interface FormResetOptions {
+export interface FormResetOptions extends FormGroupResetOptions {
   /**
    * Whether the values supplied to `reset` also replace the form's `defaultValues`.
    *
@@ -166,8 +173,9 @@ export interface FormResetOptions {
  *
  * @remarks
  * **Important:** An empty error array does not guarantee a successful submission.
- * Supersession, reset, unmount, or server-state replacement aborts the attempt's
- * signal and pending validation. Cancellation before callbacks start resolves
+ * A newer submission or unmount aborts the attempt. Reset does too unless
+ * callbacks have started and you pass `keepSubmitStatus: true`.
+ * Cancellation before callbacks start resolves
  * with `[]`. Callbacks that already started are still awaited, but their results
  * cannot update form state after cancellation.
  *
@@ -188,12 +196,12 @@ export type HandleSubmitFn<in out TFormData, TSubmitMeta = undefined> = (
  * - Omitting `values` restores the current `defaultValues`.
  * - Supplying `values` also replaces `defaultValues` unless
  *   `opts.updateDefaultValues` is `false`.
- * - Results from pending validation and submission cannot update the reset state.
+ * - Reset cancels pending validation, even with `keepSubmitStatus`.
  *
  * @remarks
- * **Important:** Reset aborts submission signals but does not wait for callbacks
- * that already started. Their submission promises still settle with the
- * callbacks' results or exceptions.
+ * **Important:** Reset aborts a running callback's signal unless you pass
+ * `keepSubmitStatus: true`. Either way, reset returns immediately and the
+ * submission promise still settles with the callback's result or exception.
  *
  * @param values - Replacement values for the entire form.
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
@@ -267,8 +275,9 @@ export interface FormApi<
    * superseding the form's pending attempt. Later edits do not cancel it or
    * replace its captured values. Group submissions remain independent.
    *
-   * Supersession, reset, unmount, or server-state replacement aborts the attempt's
-   * callback signal and pending validation. Cancellation before callbacks start
+   * A newer submission or unmount aborts the attempt. Reset does too unless
+   * callbacks have started and you pass `keepSubmitStatus: true`.
+   * Cancellation before callbacks start
    * resolves with `[]`. Callbacks already started are still awaited with normal
    * error handling, while their results cannot update form state. Submission
    * state tracks only the current attempt.
@@ -288,7 +297,9 @@ export interface FormApi<
    * to those values. This can apply expected values immediately while fresh
    * data is fetched from the backend.
    *
-   * Results from validation or submission work pending at reset are discarded.
+   * Pass `keepSubmitStatus: true` to retain the last outcome and allow active
+   * submission callbacks to update it. Reset always cancels pending validation.
+   * Pass `keepSubmissionAttempts: true` to retain the counter independently.
    *
    * Pass `{ updateDefaultValues: false }` as the options argument to preserve
    * the existing `defaultValues` when supplying values.

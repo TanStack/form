@@ -81,7 +81,7 @@ describe('parseValidationResult', () => {
     expect(isErrorResult(result)).toBe(true)
   })
 
-  it('preserves an empty error map without storing an error', () => {
+  it('treats an empty error map as success', () => {
     const result = { fields: {} }
     const resultWithEmptyEntries = {
       form: [],
@@ -93,11 +93,11 @@ describe('parseValidationResult', () => {
 
     expect(parseValidationResult(result)).toEqual({
       self: null,
-      subfields: {},
+      subfields: null,
     })
     expect(parseValidationResult(resultWithEmptyEntries)).toEqual({
       self: null,
-      subfields: {},
+      subfields: null,
     })
     expect(isErrorResult(result)).toBe(false)
     expect(isErrorResult(resultWithEmptyEntries)).toBe(false)

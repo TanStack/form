@@ -1,15 +1,23 @@
 ---
 name: form-options
 description: Use when choosing or sharing typed TanStack Form options, defining
-  initial values or submission metadata, understanding recursive field value
+  initial values, resetting after a save, choosing submission metadata, understanding recursive field value
   inference, or deciding between formOptions, strictSchema, and looseSchema in
   any framework adapter.
 metadata:
   purpose: Choose reusable form options that preserve value and callback inference across framework adapters.
   type: core
   library: '@tanstack/form-core'
-  library_version: '2.0.0-alpha.3'
+  library_version: '2.0.0-alpha.4'
 sources:
+  - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/formState.lib.ts
+  - TanStack/form:packages/form-core/src/utils.lib.ts
+  - TanStack/form:packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/submission-cleanup.spec.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/FormSubmissionErrors.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/ResetAfterSave.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/reset-after-save.spec.tsx
   - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
   - TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
@@ -109,6 +117,14 @@ The `onSubmitMeta` option determines the metadata type for callbacks and `handle
 
 Each attempt captures its metadata before listeners and validation start. Updating the default while async validation is pending affects later attempts. The captured metadata reaches that attempt's validators, submit listeners, `onSubmit`, and `onSubmitInvalid`. Other events receive `undefined`; read [validation](../validation/SKILL.md) for event narrowing and metadata-dependent checks.
 
+## Reset after saving
+
+Inside `onSubmit`, call `formApi.reset(savedValues, { keepSubmitStatus: true })` after a successful save. This makes the saved values the new defaults and lets the running callback finish updating the outcome. Pass `undefined` to return to the current defaults. If the whole form value can be `null`, `formApi.reset(null)` sets both the value and the defaults to `null`. To show replacement values while keeping the old defaults for the next reset, add `updateDefaultValues: false`.
+
+Use `isSubmitted` to tell whether an attempt has completed and `isSubmitSuccessful` to check its outcome. Both flags keep the previous result during a retry. Use `isSubmitting` for pending UI. Clearing errors leaves the last outcome intact.
+
+By default, reset clears the outcome and aborts the callback's signal. Even with `keepSubmitStatus`, reset cancels pending validation and clears the attempt count unless you also pass `keepSubmissionAttempts: true`. Keep the count when fields should stay touched and rules based on `submissionAttempts` should stay active.
+
 ## Type complete schema defaults
 
 ```ts
@@ -194,4 +210,4 @@ Narrow the returned value before reading properties or passing it to a control t
 
 Check types where the options are consumed by the adapter. A union field must accept every intended member. Empty arrays must accept the intended items. Loose defaults must retain their empty states in callbacks. For recursive values, check precise fields before the repeated type and narrow the broader values below it. Confirm that schema validation is registered separately when required.
 
-The helper behavior and these boundaries are established in the [public options source](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts) and [options type cases](https://github.com/TanStack/form/blob/main/packages/form-core/tests/FormApi/formOptions.public.test-d.ts). These instructions target v2.0.0-alpha.3; use the installed version's API when working with another release.
+The helper behavior and these boundaries are established in the [public options source](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts) and [options type cases](https://github.com/TanStack/form/blob/main/packages/form-core/tests/FormApi/formOptions.public.test-d.ts). These instructions target v2.0.0-alpha.4; use the installed version's API when working with another release.

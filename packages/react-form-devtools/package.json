@@ -54,7 +54,7 @@
     "dist"
   ],
   "dependencies": {
-    "@tanstack/devtools": "^0.12.2",
+    "@tanstack/devtools": "^0.17.0",
     "@tanstack/devtools-utils": "^0.5.0",
     "@tanstack/form-devtools": "workspace:*"
   },

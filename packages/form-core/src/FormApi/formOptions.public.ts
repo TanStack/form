@@ -7,28 +7,31 @@ import type { ErrorVisibilityFn } from './errorVisibility.public'
 import type { FormOptionsValidators } from '../pipeline/validation/formValidators.public'
 import type { FormListeners } from '../pipeline/listeners/formListeners.public'
 import type { GetFormErrorTypes } from '../validation/state.public'
-import type { ServerFormState } from './formServerState.public'
+import type { ServerStateInput } from './formServerState.public'
 import type {
   StandardSchemaInput,
   StandardSchemaV1,
 } from '../validation/results/standardSchema.public'
+import type { Awaitable } from '../types.public'
 import type { Editable, InferUnion } from '../utils.public'
 
 declare const formOptionsTypePayloadSymbol: unique symbol
 /**
- * Marks an omitted `onSubmit` so shared options can add a handler later.
+ * Marks omitted submission sources so shared options can add a handler later.
  *
  * **Important**: Internal use only.
  */
-declare const omittedSubmitReturn: unique symbol
+declare const omittedSubmitReturnSymbol: unique symbol
 
 type FormOptionsSubmitReturn<TSubmitReturn> =
-  TSubmitReturn extends typeof omittedSubmitReturn ? unknown : TSubmitReturn
+  TSubmitReturn extends typeof omittedSubmitReturnSymbol
+    ? unknown
+    : TSubmitReturn
 
 type OmittedSubmitKey<TSubmitReturn> = unknown extends TSubmitReturn
   ? never
-  : TSubmitReturn extends typeof omittedSubmitReturn
-    ? 'onSubmit'
+  : TSubmitReturn extends typeof omittedSubmitReturnSymbol
+    ? 'onSubmit' | 'serverState'
     : never
 
 type TryGetValidatorOutputs<TValidators> =
@@ -213,10 +216,10 @@ export interface FormOptions<
     // explicit undefined is tsconfig-dependent, so leave this
     | undefined
   /**
-   * Used by server-side rendering (SSR) integrations to restore form state
-   * from the server on the client.
+   * Applies each new server result. Only the initial result restores a value
+   * snapshot. An explicit server reset can replace values and defaults later.
    */
-  serverState?: NoInfer<ServerFormState<TFormData>> | null
+  serverState?: ServerStateInput<NoInfer<TFormData>, TSubmitReturn> | null
   /**
    * Handles submission after field and form submission validation succeeds.
    * A returned promise is awaited before submission finishes.
@@ -244,7 +247,7 @@ export interface FormOptions<
   onSubmit?: FormOptionsOnSubmitFn<
     TFormData,
     TryGetValidatorOutputs<TValidators>,
-    TSubmitReturn,
+    Awaitable<TSubmitReturn>,
     NoInfer<TSubmitMeta>
   >
   /**
@@ -292,7 +295,7 @@ export type FormOptionsStrictSchemaFn<out TPayload> = <
   TSchema extends StandardSchemaV1<any, any>,
   const TValidatorConfig extends unknown[],
   TValidators,
-  TSubmitReturn = typeof omittedSubmitReturn,
+  TSubmitReturn = typeof omittedSubmitReturnSymbol,
   TSubmitMeta = undefined,
 >(
   schema: TSchema,
@@ -350,7 +353,7 @@ export type FormOptionsLooseSchemaFn<out TPayload> = <
   const TFormData extends Editable<StandardSchemaInput<TSchema>>,
   const TValidatorConfig extends unknown[],
   TValidators,
-  TSubmitReturn = typeof omittedSubmitReturn,
+  TSubmitReturn = typeof omittedSubmitReturnSymbol,
   TSubmitMeta = undefined,
 >(
   schema: TSchema,
@@ -389,7 +392,7 @@ export interface FormOptionsApi<out TPayload> {
     TFormData,
     const TValidatorConfig extends unknown[],
     TValidators,
-    TSubmitReturn = typeof omittedSubmitReturn,
+    TSubmitReturn = typeof omittedSubmitReturnSymbol,
     TSubmitMeta = undefined,
   >(
     options: FormOptions<

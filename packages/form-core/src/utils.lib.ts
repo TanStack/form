@@ -4,6 +4,7 @@ import type {
   ResolvedInternalFieldUpdateOptions,
 } from './types.lib'
 import type { ReadonlyOneOrMany, Updater } from './types.public'
+import type { FormResetOptions } from './FormApi/FormApi.public'
 import type { AnyInternalFormApi } from './FormApi/FormApi.lib'
 import type { AnyInternalFieldApi } from './FieldApi/FieldApi.lib'
 
@@ -55,6 +56,28 @@ export function canonicalFieldName(name: string | NameSegments): string {
         : `${index === 0 ? '' : '.'}${segment}`,
     )
     .join('')
+}
+
+/**
+ * `value === undefined ? fallback : value`
+ *
+ * For cases where `null` must be preserved. If it doesn't matter, use `??`.
+ */
+export function definedOr<TValue>(
+  value: TValue | undefined,
+  fallback: TValue,
+): TValue {
+  return value === undefined ? fallback : value
+}
+
+export function resolveFormResetOptions(
+  options?: FormResetOptions,
+): Required<FormResetOptions> {
+  return {
+    updateDefaultValues: options?.updateDefaultValues ?? true,
+    keepSubmitStatus: options?.keepSubmitStatus ?? false,
+    keepSubmissionAttempts: options?.keepSubmissionAttempts ?? false,
+  }
 }
 
 export function resolveFieldUpdateOptions(

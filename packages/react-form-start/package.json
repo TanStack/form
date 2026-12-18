@@ -18,7 +18,8 @@
     "tanstack-start",
     "react",
     "tanstack",
-    "form"
+    "form",
+    "tanstack-intent"
   ],
   "scripts": {
     "clean": "premove ./build ./dist",
@@ -39,18 +40,19 @@
     "node": ">=18"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills/start-server-functions"
   ],
   "dependencies": {
     "@tanstack/form-core": "workspace:*",
-    "decode-formdata": "^0.9.0",
     "devalue": "^5.3.2"
   },
   "devDependencies": {
-    "@tanstack/react-start": "^1.168.40"
+    "@tanstack/react-start": "^1.168.25",
+    "decode-formdata": "^0.9.0"
   },
   "peerDependencies": {
-    "@tanstack/react-start": "^1.134.9"
+    "@tanstack/react-start": "^1.168.25"
   },
   "peerDependenciesMeta": {
     "@tanstack/react-start": {

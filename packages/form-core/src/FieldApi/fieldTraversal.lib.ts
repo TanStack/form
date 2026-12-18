@@ -8,8 +8,8 @@ import type { InternalRootFieldApi } from './RootFieldApi.lib'
 import type { AnyInternalFormApi } from '../FormApi/FormApi.lib'
 import type { NameSegments } from '../utils.lib'
 
-const stop = Symbol('stop field traversal')
-type FieldTraversalStop = typeof stop
+const stopSymbol = Symbol('stop field traversal')
+type FieldTraversalStop = typeof stopSymbol
 
 type FieldVisitor = (
   field: AnyInternalFieldApi,
@@ -112,7 +112,7 @@ export function visitFieldAndAncestors(
 
   while (!current._isRoot) {
     const parent: AnyInternalFieldApi | InternalRootFieldApi = current._parent
-    if (visitor(current, stop) === stop) return
+    if (visitor(current, stopSymbol) === stopSymbol) return
     current = parent
   }
 }
@@ -133,7 +133,7 @@ function visitFields(
 
   while (stack.length > 0) {
     const field = stack.pop()!
-    if (visitor(field, stop) === stop) return
+    if (visitor(field, stopSymbol) === stopSymbol) return
 
     const children = field._children
     for (let index = children.length - 1; index >= 0; index--) {
