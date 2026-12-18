@@ -25,7 +25,7 @@
     "test:lib": "vitest --passWithNoTests",
     "test:lib:dev": "pnpm test:lib --watch",
     "test:types": "tsc",
-    "test:build": "attw --config-path ../../.attw.json --exclude-entrypoints ./style.css --pack .",
+    "test:build": "attw --pack",
     "build": "vite build && tsdown",
     "dev": "vite build --watch"
   },

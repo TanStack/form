@@ -34,7 +34,7 @@
     "test:lib": "vitest",
     "test:lib:dev": "pnpm test:lib --watch",
     "test:types": "tsc",
-    "test:build": "publint --strict && attw --config-path ../../.attw.json --pack .",
+    "test:build": "publint --strict && attw --pack",
     "build": "tsdown"
   },
   "peerDependencies": {

@@ -166,7 +166,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7b3a90649bd5cdb08f50853ecb3cdcad215dc900724bb751841a76d0cca775c1",
+      "fingerprint": "fc4c8002c9e5a4f5dd2dd6e8a933f76e6f01fda8a5f02c6bcb83cddc03416928",
       "snapshot": {
         "_artifacts/domain_map.yaml": "67ef1c938c9bee15aec2d03d7ffc2af90410809a8eefd73eead16fdf4f0bad96",
         "_artifacts/skill_spec.md": "60c6759a09461f0e132b86c1896c1a2998af1e9a10fe4f7fec2f1aa9e8811e5f",
@@ -318,7 +318,7 @@
         "packages/react-form-nextjs/tests/public/form-submit/form-submit.spec.tsx": "51e8593c9eed61c17df4d30281aafa39055edffdb29a94f0b3cc56eb74be6bee",
         "packages/react-form-nextjs/tests/public/next-actions/next-actions.spec.ts": "51320ad4e1380a4c2f3fdc3b9b4ec5bcb6855b4f3bbd9b2d71dac1e99a5182db",
         "packages/react-form-nextjs/tests/public/next-actions/next-actions.test-d.ts": "f70e5631aabbe1b333ef39752945ee0b1572bb29c64dfd2311ddbed4dfe9cfa3",
-        "packages/react-form-start/package.json": "b419f59cf3bb7d33a652270caaf0795dab82295037f7a155566a3ee22885695b",
+        "packages/react-form-start/package.json": "8d822ea34c3235fe1f394e950360cfa69e59b310399dd8b8546abf5db535d96c",
         "packages/react-form-start/skills/start-server-functions/SKILL.md": "c37f11d00e7e50ffc8982e33dc12f787b6f96a1cc30890511d8b2366640f35a1",
         "packages/react-form-start/skills/start-server-functions/assets/example/actions.ts": "173b5f4bb6246b375b186b43aff399368005ca2bd32300e30b77bffdf772a92e",
         "packages/react-form-start/skills/start-server-functions/assets/example/form-options.ts": "502efc7f916ae994078806d8f25232764bbe54b22f2eea8e5cde799d7cc0e1d8",
@@ -479,11 +479,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
       "outcome": "no-change",
       "reason": "Trivial changes",
       "evidence": [
-        "Changed: packages/lit-form/src/types.public.ts, packages/react-form-start/package.json, packages/svelte-form/src/createForm.public.ts, packages/svelte-form/src/types.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/react-form-start/package.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -5774,7 +5774,7 @@
       ]
     },
     "skill:packages/react-form-start/skills/start-server-functions/SKILL.md": {
-      "fingerprint": "00bfe71116f3644b671bad905003cbc2e67d012967fee4051aee30a8c64e3a03",
+      "fingerprint": "8f027230ddc4455e76b9154172f2052347500ea2ad96eae5543f74f86486601f",
       "snapshot": {
         "examples/react/tanstack-start-handler/src/example/actions.ts": "47e9009148e6ee08cb65c386bdb61302d9f99ae679e68ad9e2a5352a893ce122",
         "examples/react/tanstack-start-handler/src/example/form-options.ts": "50c5db4ec4cf5ac9b4dcd1b2beaee80ef16fcf12f109f21489d8c5acf7e11838",
@@ -5788,7 +5788,7 @@
         "packages/form-core/src/FormApi/formServerState.public.ts": "4f3059736dc742d413eec7c5a71dac4c9d09491c1d766431362a62767acb55ec",
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
-        "packages/react-form-start/package.json": "b419f59cf3bb7d33a652270caaf0795dab82295037f7a155566a3ee22885695b",
+        "packages/react-form-start/package.json": "8d822ea34c3235fe1f394e950360cfa69e59b310399dd8b8546abf5db535d96c",
         "packages/react-form-start/skills/start-server-functions/SKILL.md": "c37f11d00e7e50ffc8982e33dc12f787b6f96a1cc30890511d8b2366640f35a1",
         "packages/react-form-start/skills/start-server-functions/assets/example/actions.ts": "173b5f4bb6246b375b186b43aff399368005ca2bd32300e30b77bffdf772a92e",
         "packages/react-form-start/skills/start-server-functions/assets/example/form-options.ts": "502efc7f916ae994078806d8f25232764bbe54b22f2eea8e5cde799d7cc0e1d8",
@@ -5807,11 +5807,11 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "ecdf02f8fc7b294ae8c55576a09dbd886452b79468345d2af63dfb40e222892b",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "c3316a66ec4dd7bc8198e743609bfc94f57a8bd842339efd813cd0b9b644e255"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
       "outcome": "no-change",
       "reason": "Trivial changes",
       "evidence": [
-        "Changed: packages/react-form-start/package.json at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/react-form-start/package.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
       ]
     },
     "source:examples/react/next-server-actions-zod/src/app/shared-code.ts": {
@@ -7471,6 +7471,150 @@
       "reason": "Trivial changes",
       "evidence": [
         "Changed: packages/svelte-form/src/FieldGroup/withFields.lib.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+      ]
+    },
+    "source:packages/angular-form/.attw.json": {
+      "fingerprint": "0e8d618754adf30d4c63348cbd044f2b57f0bbdaf9d647c9eba2db3cbf9fcb91",
+      "snapshot": {
+        "packages/angular-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/angular-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/form-core/.attw.json": {
+      "fingerprint": "d1bddce6701802bdde30fe03ebbbc5e83431fd27ab482d91ca25a449ff178cca",
+      "snapshot": {
+        "packages/form-core/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-core/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/form-devtools/.attw.json": {
+      "fingerprint": "99465725016c0b62a107a6c2c4fb810b6d0bd4c0aeab98067fe9108501f6fddf",
+      "snapshot": {
+        "packages/form-devtools/.attw.json": "6655db0d6c688cd1008bbb93834936f25ef6fad8c32091209392b488ee1b35a2"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/form-devtools/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/lit-form/.attw.json": {
+      "fingerprint": "1dfb55486049ab306f457e486f9b74d55f3977c1772550f0d01282031fad5571",
+      "snapshot": {
+        "packages/lit-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/lit-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/preact-form/.attw.json": {
+      "fingerprint": "0bf582136ca862945cc2f1f1ea56d5962bb7f05b7a84827ce23cad49ffbbbdec",
+      "snapshot": {
+        "packages/preact-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/preact-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/react-form-devtools/.attw.json": {
+      "fingerprint": "676742d0a4092633445426bb62a4663ad808a69f44759572e434f2a9ef5bcb6c",
+      "snapshot": {
+        "packages/react-form-devtools/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form-devtools/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/react-form-nextjs/.attw.json": {
+      "fingerprint": "40d04e5360321819e14b8ffef57a0796af512402699c4199d97956b872cd846a",
+      "snapshot": {
+        "packages/react-form-nextjs/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form-nextjs/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/react-form-start/.attw.json": {
+      "fingerprint": "384fda60c61bb7ea6d5042a927324e470545150505415a19e3b4c8983c195aa9",
+      "snapshot": {
+        "packages/react-form-start/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form-start/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/react-form/.attw.json": {
+      "fingerprint": "0ed2ea056e3cb384cc29d29b3d42fcdc6fe1d08d145b7141728d71043e502844",
+      "snapshot": {
+        "packages/react-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/react-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/solid-form-devtools/.attw.json": {
+      "fingerprint": "89e28f5ef85fc42000397b089e2d827f6450d2abfc5ecf1a63162f10ba1a47dc",
+      "snapshot": {
+        "packages/solid-form-devtools/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/solid-form-devtools/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/solid-form/.attw.json": {
+      "fingerprint": "397ed2517cb23672f1e248d4a465d8ef230074dc853b1ebaf26e203c3636544e",
+      "snapshot": {
+        "packages/solid-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/solid-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
+      ]
+    },
+    "source:packages/vue-form/.attw.json": {
+      "fingerprint": "04bfa7451e5ac773c3a3eba3c0395da004746792f608f548599ea5405a83e44e",
+      "snapshot": {
+        "packages/vue-form/.attw.json": "ac7ef8ae701676dd2b562b1246bb863d4b39c21e865165998837a18da7ecfc1e"
+      },
+      "head": "09395ced2ffbfa9bb2a5aa58364a11785b34cae6",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
+      "evidence": [
+        "Changed: packages/vue-form/.attw.json at 09395ced2ffbfa9bb2a5aa58364a11785b34cae6"
       ]
     }
   }

@@ -20,7 +20,7 @@
     "test:types": "vue-tsc --noEmit",
     "test:lib": "vitest",
     "test:lib:dev": "pnpm run test:lib --watch",
-    "test:build": "publint --strict && attw --config-path ../../.attw.json --pack .",
+    "test:build": "publint --strict && attw --pack",
     "build": "tsdown"
   },
   "type": "module",

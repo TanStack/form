@@ -26,7 +26,7 @@
     "test:lib": "vitest --passWithNoTests",
     "test:lib:dev": "pnpm test:lib --watch",
     "test:types": "tsc",
-    "test:build": "attw --config-path ../../.attw.json --pack .",
+    "test:build": "attw --pack",
     "build": "tsdown"
   },
   "type": "module",

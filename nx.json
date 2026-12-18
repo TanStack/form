@@ -59,7 +59,7 @@
     "test:build": {
       "cache": true,
       "dependsOn": ["build"],
-      "inputs": ["production", "{workspaceRoot}/.attw.json"]
+      "inputs": ["production"]
     }
   },
   "analytics": false
