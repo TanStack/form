@@ -1,5 +1,11 @@
 # @tanstack/form-core
 
+## 2.0.0-alpha.5
+
+### Minor Changes
+
+- [#2541](https://github.com/TanStack/form/pull/2541) [`0dbbb6a`](https://github.com/TanStack/form/commit/0dbbb6a4485b57600e83fdbd3493cf0a96bb2f42) - Feat: Add `createServerSubmit` building block for SSR adapters
+
 ## 2.0.0-alpha.4
 
 ### Minor Changes
