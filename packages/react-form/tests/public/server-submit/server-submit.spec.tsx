@@ -46,6 +46,27 @@ it('restores the snapshot once and resets to updated defaults', async () => {
   expect(invalid).not.toHaveBeenCalled()
 })
 
+it('ignores unchanged serverState after a hydrated submission', async () => {
+  const initial = await save({ value: options.defaultValues, native: true })
+  const props = { submit: save, invalid: vi.fn(), completed: vi.fn() }
+  const screen = await render(<Profile {...props} initial={initial} />)
+  const form = screen.getByLabelText('Form')
+  await screen.getByLabelText('Name', { exact: true }).fill('Invalid')
+  await screen.getByText('Save').click()
+  await expect
+    .element(form)
+    .toHaveTextContent('2 false true false Invalid Reserved')
+
+  await screen.rerender(<Profile {...props} initial={initial} />)
+  await expect
+    .element(form)
+    .toHaveTextContent('2 false true false Invalid Reserved')
+
+  const next = await save({ value: options.defaultValues })
+  await screen.rerender(<Profile {...props} initial={next} />)
+  await expect.element(form).toHaveTextContent('3 true true false')
+})
+
 it('reruns mount validators after restoration and keeps errors from server-only validators', async () => {
   const values = { name: 'Invalid' }
   const initial = await save({ value: values, native: true })

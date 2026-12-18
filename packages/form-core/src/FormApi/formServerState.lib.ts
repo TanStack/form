@@ -214,15 +214,23 @@ export function createServerSubmitImpl(
 function applyNewServerResult({
   form,
   response,
+  source,
   apply,
 }: {
   form: AnyInternalFormApi
   response: Result
+  source: 'serverState' | 'onSubmit'
   apply: (payload: Payload) => void
 }) {
   const payload = response['~tanstackForm']
-  if (form._lastServerResultId === payload.id) return
-  form._lastServerResultId = payload.id
+  const last = form._lastServerState
+  if (source === 'serverState') {
+    // A later submission can finish while renders still supply the same serverState.
+    if (last.optionId === payload.id) return
+    last.optionId = payload.id
+  }
+  if (last.appliedId === payload.id) return
+  last.appliedId = payload.id
   batch(() => apply(payload))
 }
 
@@ -230,6 +238,7 @@ export function restoreServerState(form: AnyInternalFormApi, response: Result) {
   applyNewServerResult({
     form,
     response,
+    source: 'serverState',
     apply({ reset, validationResults }) {
       // Construction already applied the reset. Leave mount validation running.
       if (reset && !reset.keepSubmitStatus) return
@@ -245,6 +254,7 @@ export function applyServerStateUpdate(
   applyNewServerResult({
     form,
     response,
+    source: 'serverState',
     apply(payload) {
       form._submissionHandler.recordServerSubmission(response.success)
       applyServerPayload(form, payload)
@@ -260,6 +270,7 @@ export function applyServerSubmission(
   applyNewServerResult({
     form,
     response,
+    source: 'onSubmit',
     apply(payload) {
       applyServerPayload(form, payload, submission)
     },
