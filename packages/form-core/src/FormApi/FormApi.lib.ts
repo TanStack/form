@@ -1,6 +1,7 @@
 import { batch, compareDeep } from '@tanstack/store'
 import {
   callUpdater,
+  definedOr,
   getBy,
   getTargetField,
   isNotNil,
@@ -289,7 +290,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
       this._atoms.meta.errorFields.set(new Set<AnyInternalFieldApi>())
       this._atoms.meta.fieldValidationCount.set(0)
       this._atoms.meta.validationCount.set(0)
-      this._atoms.values.set(values ?? this._options.defaultValues)
+      this._atoms.values.set(definedOr(values, this._options.defaultValues))
     })
 
     this._notifyFormListener('reset', null)

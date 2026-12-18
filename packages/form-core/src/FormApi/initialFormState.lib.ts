@@ -1,3 +1,4 @@
+import { definedOr } from '../utils.lib'
 import type { InternalServerState } from './formOptions.lib'
 import type { FormValidationResult } from '../validation/results/results.public'
 
@@ -30,8 +31,8 @@ export function getInitialFormValues<TFormData>(
   serverState?: InternalServerState<TFormData>,
 ): TFormData {
   const reset = serverState?.['~tanstackForm'].reset
-  if (reset) return reset.values ?? defaultValues
-  return serverState?.values === undefined ? defaultValues : serverState.values
+  if (reset) return definedOr(reset.values, defaultValues)
+  return definedOr(serverState?.values, defaultValues)
 }
 
 /** Builds scalar atom seeds and unprocessed results for later runtime binding. */

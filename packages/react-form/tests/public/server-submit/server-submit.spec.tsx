@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react'
 import { promiseWithResolvers } from '../../test-utils'
 import { createServerSubmit } from '../../../src'
 import { Profile, options } from './Profile'
+import { NullableSelection, selectionOptions } from './NullableSelection'
 
 const save = createServerSubmit(options, {
   onSubmit: ({ value, createErrorMap }) => {
@@ -359,3 +360,32 @@ it.each(['Edit', 'Reset'])(
       .toHaveValue(action === 'Edit' ? 'Saved' : 'Default')
   },
 )
+
+it.each([
+  { updateDefaultValues: true, expected: '[null,null]' },
+  { updateDefaultValues: false, expected: '[null,"Default"]' },
+])(
+  'restores a null server reset with updateDefaultValues=$updateDefaultValues',
+  async ({ updateDefaultValues, expected }) => {
+    const save = createServerSubmit(selectionOptions, {
+      onSubmit: ({ reset }) => reset(null, { updateDefaultValues }),
+    })
+    const initial = await save({ value: 'Selected', native: true })
+    const screen = await render(<NullableSelection serverState={initial} />)
+
+    await expect.element(screen.getByRole('status')).toHaveTextContent(expected)
+  },
+)
+
+it('applies a null server reset to a running form while keeping defaults', async () => {
+  const save = createServerSubmit(selectionOptions, {
+    onSubmit: ({ reset }) => reset(null, { updateDefaultValues: false }),
+  })
+  const screen = await render(<NullableSelection />)
+  const result = await save({ value: 'Selected' })
+  await screen.rerender(<NullableSelection serverState={result} />)
+
+  await expect
+    .element(screen.getByRole('status'))
+    .toHaveTextContent('[null,"Default"]')
+})

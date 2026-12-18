@@ -4,7 +4,7 @@ import {
   isServerSubmitResult,
 } from './FormApi/formServerState.lib'
 import { SubmissionAttempt } from './submissionAttempt.lib'
-import { getBy } from './utils.lib'
+import { definedOr, getBy } from './utils.lib'
 import {
   getParsedValidationErrors,
   getValidationErrors,
@@ -468,8 +468,7 @@ export function createFormSubmissionHandler<TFormData>(
         const values = form._atoms.values.get()
         return {
           values,
-          submitMeta:
-            submitMeta === undefined ? form._options.onSubmitMeta : submitMeta,
+          submitMeta: definedOr(submitMeta, form._options.onSubmitMeta),
           value: values,
           node: form._fieldRootNode,
           validators: form._validatorInstances,
@@ -525,10 +524,7 @@ export function createGroupSubmissionHandler<
       const values = group.form.state.values
       return {
         values,
-        submitMeta:
-          submitMeta === undefined
-            ? group.form._options.onSubmitMeta
-            : submitMeta,
+        submitMeta: definedOr(submitMeta, group.form._options.onSubmitMeta),
         value: getBy(values, group.name),
         node: group._groupField,
         validators: group._validatorInstances,

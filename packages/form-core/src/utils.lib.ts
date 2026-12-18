@@ -58,6 +58,18 @@ export function canonicalFieldName(name: string | NameSegments): string {
     .join('')
 }
 
+/**
+ * `value === undefined ? fallback : value`
+ *
+ * For cases where `null` must be preserved. If it doesn't matter, use `??`.
+ */
+export function definedOr<TValue>(
+  value: TValue | undefined,
+  fallback: TValue,
+): TValue {
+  return value === undefined ? fallback : value
+}
+
 export function resolveFormResetOptions(
   options?: FormResetOptions,
 ): Required<FormResetOptions> {

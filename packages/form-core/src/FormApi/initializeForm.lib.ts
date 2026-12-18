@@ -1,6 +1,6 @@
 import { createAtom } from '@tanstack/store'
 import { resolveDefaultOptions } from '../defaultOptions.lib'
-import { uuid } from '../utils.lib'
+import { definedOr, uuid } from '../utils.lib'
 import { InternalRootFieldApi } from '../FieldApi/RootFieldApi.lib'
 import { startFormMountValidation } from '../pipeline/validation/ownerValidation.lib'
 import { createFormSubmissionHandler } from '../submissionHandler.lib'
@@ -35,13 +35,12 @@ export function initializeForm<TFormData>(
 ) {
   const resolved = resolveDefaultOptions(options, form._defaultOptions?.forms)
   const { serverState } = resolved
+  const resetDefaults = serverState?.['~tanstackForm'].reset?.defaultValues
   const initialOptions: InternalFormOptions<TFormData> = {
     ...resolved,
     // Restore a native submission once, even if the adapter remounts the form.
     serverState: undefined,
-    defaultValues:
-      serverState?.['~tanstackForm'].reset?.defaultValues ??
-      resolved.defaultValues,
+    defaultValues: definedOr(resetDefaults, resolved.defaultValues),
     formId: resolved.formId ?? uuid(),
   }
   form._updateInstances(initialOptions)
