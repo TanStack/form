@@ -196,6 +196,33 @@ describe('deleteBy', () => {
     expect(deleteBy(structure, [])).toBe(structure)
   })
 
+  it('should not throw when deleting the length of an array', () => {
+    const arr = [1]
+    expect(deleteBy(arr, 'length')).toBe(arr)
+    expect(deleteBy({ arr }, 'arr.length').arr).toBe(arr)
+  })
+
+  it('should keep holes in sparse arrays', () => {
+    const sparse: Array<any> = [1, 2, 3, 5]
+    delete sparse[1]
+    const result = deleteBy(sparse, [3])
+    expect(result.length).toBe(3)
+    expect(result[0]).toBe(1)
+    expect(1 in result).toBe(false)
+    expect(result[2]).toBe(3)
+    expect(deleteBy(sparse, [1])).toBe(sparse)
+  })
+
+  it('should keep other properties on arrays', () => {
+    const arr: any = [1, 2]
+    arr.foo = { x: 1, y: 2 }
+    arr.bar = 'keep'
+    expect(deleteBy(arr, 'foo').bar).toBe('keep')
+    const nested = deleteBy(arr, 'foo.x')
+    expect(nested.bar).toBe('keep')
+    expect(nested.foo).toEqual({ y: 2 })
+  })
+
   it('should not corrupt primitive values when deleting through them', () => {
     const withPrimitives = { name: 'Marc', count: 5, nested: null }
     expect(deleteBy(withPrimitives, 'name.first')).toBe(withPrimitives)
