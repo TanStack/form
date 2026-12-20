@@ -1,5 +1,5 @@
 export * from '@tanstack/form-core'
 
-export * from './tanstack-form-controller.js'
-export * from './types.public.js'
-export * from './with-fields.js'
+export * from './tanstack-form-controller'
+export * from './types.public'
+export * from './with-fields'

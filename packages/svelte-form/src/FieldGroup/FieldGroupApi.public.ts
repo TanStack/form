@@ -18,9 +18,9 @@ import type {
   SvelteFormFieldProps,
   SvelteFormSubscribeProps,
   WithoutFunction,
-} from '../Components.public'
+} from '../Components.public.js'
 import type { ReadonlyAtom } from '@tanstack/svelte-store'
-import type { SvelteFieldComponentsType } from '../fieldComponentsType.lib'
+import type { SvelteFieldComponentsType } from '../fieldComponentsType.lib.js'
 
 export type FieldGroupFieldComponent<
   TFieldData,

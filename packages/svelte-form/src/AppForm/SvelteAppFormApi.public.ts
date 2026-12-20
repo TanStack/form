@@ -1,6 +1,6 @@
 import type { Component, Snippet } from 'svelte'
-import type { TanStackFormApi } from '../formApiTypes.public'
-import type { AnySvelteFormComponentMap } from './componentMap.public'
+import type { TanStackFormApi } from '../formApiTypes.public.js'
+import type { AnySvelteFormComponentMap } from './componentMap.public.js'
 
 export type AppFormComponent = Component<{ children: Snippet }>
 

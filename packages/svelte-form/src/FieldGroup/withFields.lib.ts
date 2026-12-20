@@ -5,7 +5,7 @@ import {
 } from '@tanstack/form-core/internals'
 import { withComponentProps } from '../utils.lib.js'
 import type { Component } from 'svelte'
-import type { AnyFieldGroupApi } from './FieldGroupApi.public'
+import type { AnyFieldGroupApi } from './FieldGroupApi.public.js'
 import type { InternalSvelteFormApi } from '../createForm.svelte.js'
 
 function attachSvelteFieldGroupComponents(
