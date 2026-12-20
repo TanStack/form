@@ -459,7 +459,7 @@ This sets the default debounce delay to 500ms. You can override it for an indivi
 />
 ```
 
-`onChangeAsync` runs 1500ms after the last change, while `onBlurAsync` uses the default 500ms delay after a blur. These are delays after events, not polling intervals. Validation triggered by form submission skips debounce delays, including when it re-runs the change and blur validators.
+In this example, `onChangeAsync` runs 1500ms after the last change, while `onBlurAsync` uses the default 500ms delay after a blur. These are delays after events, not polling intervals. Validation triggered by form submission skips debounce delays, including when it re-runs the change and blur validators.
 
 ## Validation through Schema Libraries
 
