@@ -49,6 +49,7 @@ skills:
           TanStack/form:packages/react-form/tests/public/submission-handling/ResetAfterSave.tsx,
           TanStack/form:packages/react-form/tests/public/submission-handling/reset-after-save.spec.tsx,
           TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts,
+          TanStack/form:packages/form-core/src/FormApi/formOptionsTypes.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts,
           TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts,
           TanStack/form:packages/form-core/src/deep-keys.public.ts,
@@ -216,9 +217,9 @@ skills:
       package: packages/react-form,
       path: skills/app-forms/SKILL.md,
       description:
-        'Use when building an application-wide React TanStack Form hook
-        with reusable registered field and form components, value-type
-        matching, injected props, or shared defaults.',
+        'Use when registering field controls for one React TanStack Form or
+        building a shared application hook with reusable field and form
+        components, value-type matching, injected props, or shared defaults.',
       sources:
         [
           TanStack/form:docs/framework/react/guides/default-options.md,
@@ -238,6 +239,8 @@ skills:
           TanStack/form:packages/form-core/src/pipeline/listeners/listeners.public.ts,
           TanStack/form:packages/form-core/src/validation/state.public.ts,
           TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts,
+          TanStack/form:packages/react-form/src/AppForm/appFormOptions.public.ts,
+          TanStack/form:packages/react-form/src/utils.lib.ts,
           TanStack/form:packages/react-form/src/AppForm/initializeAppForm.lib.ts,
           TanStack/form:packages/react-form/src/AppForm/ReactAppFormApi.lib.ts,
           TanStack/form:packages/react-form/src/AppForm/Components.lib.tsx,
@@ -280,6 +283,8 @@ skills:
       sources:
         [
           TanStack/form:packages/react-form/src/types.public.ts,
+          TanStack/form:packages/react-form/src/AppForm/appFormOptions.public.ts,
+          TanStack/form:packages/react-form/tests/public/field-components/PerFormFieldComponents.test-d.tsx,
           TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts,
           TanStack/form:packages/form-core/src/validation/state.public.ts,
           TanStack/form:packages/react-form/src/AppForm/helpers/formContext.public.ts,
@@ -334,6 +339,7 @@ skills:
       sources:
         [
           TanStack/form:packages/react-form/src/FieldGroup/withFields.public.ts,
+          TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts,
           TanStack/form:packages/react-form/src/FieldGroup/FieldGroupApi.public.ts,
           TanStack/form:packages/react-form/tests/FieldGroupApi.test-d.tsx,
           TanStack/form:docs/framework/react/guides/field-groups.md,
@@ -446,6 +452,9 @@ skills:
           TanStack/form:packages/react-form/src/ReactForm/formApiTypes.public.ts,
           TanStack/form:packages/react-form/src/ReactForm/Components.public.ts,
           TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts,
+          TanStack/form:packages/react-form/src/AppForm/appFormOptions.public.ts,
+          TanStack/form:packages/react-form/tests/public/field-components/PerFormFieldComponents.test-d.tsx,
+          TanStack/form:packages/react-form/tests/public/form-components/RegisteredComponents.test-d.tsx,
           TanStack/form:packages/react-form/tests/any-api-assignability.test-d.tsx,
           TanStack/form:packages/react-form/tests/public/field-state/FieldOwners.test-d.tsx,
           TanStack/form:packages/react-form/tests/public/form-options/SharedSubmitErrors.test-d.tsx,

@@ -224,6 +224,7 @@ skills:
     covers:
       - createFormHook
       - optional field and form component registration
+      - per-form fieldComponents on useAppForm and appFormOptions
       - getFormHookHelpers
       - fieldComponent
       - formComponent

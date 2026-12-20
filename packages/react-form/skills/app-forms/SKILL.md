@@ -1,8 +1,8 @@
 ---
 name: app-forms
-description: Use when building an application-wide React TanStack Form hook with
-  reusable registered field and form components, value-type matching, injected
-  props, or shared defaults.
+description: Use when registering field controls for one React TanStack Form or
+  building a shared application hook with reusable field and form components,
+  value-type matching, injected props, or shared defaults.
 metadata:
   purpose: Register reusable typed React controls and shared defaults through an application form hook.
   type: framework
@@ -28,6 +28,8 @@ sources:
   - TanStack/form:packages/form-core/src/pipeline/listeners/listeners.public.ts
   - TanStack/form:packages/form-core/src/validation/state.public.ts
   - TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts
+  - TanStack/form:packages/react-form/src/AppForm/appFormOptions.public.ts
+  - TanStack/form:packages/react-form/src/utils.lib.ts
   - TanStack/form:packages/react-form/src/AppForm/initializeAppForm.lib.ts
   - TanStack/form:packages/react-form/src/AppForm/ReactAppFormApi.lib.ts
   - TanStack/form:packages/react-form/src/AppForm/Components.lib.tsx
@@ -54,7 +56,7 @@ sources:
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx
 ---
 
-Define reusable controls, prepare the props that should receive a field or form, and register them once at module scope. This workflow is self-contained; no other skill is required. Preserve an existing application form hook when one already exists.
+Define shared controls and register them with `createFormHook` at module scope. This workflow is self-contained; no other skill is required. Preserve an existing application form hook when one already exists.
 
 `fieldComponents` and `formComponents` are independently optional. Register only the components you need; use `createFormHook({ defaultOptions })` for shared behavior without components, or `createFormHook({})` for an unconfigured application hook. The options object is still required.
 
@@ -161,6 +163,14 @@ Compose presets from prepared controls without passing the injected API props to
 Both field and form components support `React.memo` and `React.lazy`. Apply these wrappers before or after preparing the component with `fieldComponent` or `formComponent.create`. Use a `React.Suspense` boundary when rendering lazy controls.
 
 This is the v2.0.0-alpha.3 API. Do not introduce v1's `createFormHookContexts`, `form.AppField`, or `form.AppForm` patterns.
+
+## Keep a control out of the shared bundle
+
+Prefer registering field controls on `createFormHook`. Consider per-form `fieldComponents` when bundle size matters. For example, if the booking route loads separately, put `import { DatePicker } from './DatePicker'` in the booking form module and pass `fieldComponents: { DatePicker }` to `useAppForm`. This lets the route statically import the picker without making it a dependency of the shared hook. Check the build output to confirm which chunks include it.
+
+The form keeps the hook's controls. Choose distinct top-level names, including for namespaces. Registrations stay fixed for the form's lifetime and follow the same injection and value matching rules as shared controls. Keep `formComponents` on `createFormHook`.
+
+If an extracted section needs the local picker, define `bookingOptions` with `appFormOptions({ defaultValues: { startDate: '' }, fieldComponents: { DatePicker } })`. Pass `bookingOptions` to `useAppForm` and type the section prop as `ReactForm<typeof bookingOptions>`. Both `appFormOptions.strictSchema` and `appFormOptions.looseSchema` also accept `fieldComponents`.
 
 ## Choose component value matching
 

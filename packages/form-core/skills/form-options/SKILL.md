@@ -19,6 +19,7 @@ sources:
   - TanStack/form:packages/react-form/tests/public/submission-handling/ResetAfterSave.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/reset-after-save.spec.tsx
   - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
+  - TanStack/form:packages/form-core/src/FormApi/formOptionsTypes.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
   - TanStack/form:packages/form-core/src/deep-keys.public.ts
