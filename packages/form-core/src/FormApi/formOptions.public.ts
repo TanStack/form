@@ -1,4 +1,10 @@
 import type {
+  FormOptionsSubmitReturn,
+  InferredFormOptions,
+  LooseSchemaFormOptions,
+  OmittedSubmitReturn,
+} from './formOptionsTypes.lib'
+import type {
   FormOptionsOnSubmitFn,
   FormOptionsOnSubmitInvalidFn,
   GetValidatorOutputs,
@@ -16,54 +22,11 @@ import type { Awaitable } from '../types.public'
 import type { Editable, InferUnion } from '../utils.public'
 
 declare const formOptionsTypePayloadSymbol: unique symbol
-/**
- * Marks omitted submission sources so shared options can add a handler later.
- *
- * **Important**: Internal use only.
- */
-declare const omittedSubmitReturnSymbol: unique symbol
-
-type FormOptionsSubmitReturn<TSubmitReturn> =
-  TSubmitReturn extends typeof omittedSubmitReturnSymbol
-    ? unknown
-    : TSubmitReturn
-
-type OmittedSubmitKey<TSubmitReturn> = unknown extends TSubmitReturn
-  ? never
-  : TSubmitReturn extends typeof omittedSubmitReturnSymbol
-    ? 'onSubmit' | 'serverState'
-    : never
 
 type TryGetValidatorOutputs<TValidators> =
   TValidators extends ReadonlyArray<unknown>
     ? GetValidatorOutputs<TValidators>
     : []
-
-type InferredFormValidators<TValidators> = TValidators &
-  (TValidators extends ReadonlyArray<unknown> ? unknown : [])
-
-// Validators need context when the options are first made. However, the same context
-// can break when spreading or reusing form options.
-// This type removes the constraint so that it keeps playing nice when spread.
-type InferredFormOptions<
-  TFormData,
-  TValidators,
-  TSubmitReturn,
-  TPayload,
-  TSubmitMeta = undefined,
-> = Omit<
-  FormOptions<
-    TFormData,
-    [],
-    TValidators,
-    FormOptionsSubmitReturn<TSubmitReturn>,
-    TPayload,
-    TSubmitMeta
-  >,
-  'validators' | OmittedSubmitKey<TSubmitReturn>
-> & {
-  validators?: NoInfer<InferredFormValidators<TValidators>>
-}
 
 /**
  * Configures a form's initial values, validation, listeners, and submission.
@@ -295,7 +258,7 @@ export type FormOptionsStrictSchemaFn<out TPayload> = <
   TSchema extends StandardSchemaV1<any, any>,
   const TValidatorConfig extends unknown[],
   TValidators,
-  TSubmitReturn = typeof omittedSubmitReturnSymbol,
+  TSubmitReturn = OmittedSubmitReturn,
   TSubmitMeta = undefined,
 >(
   schema: TSchema,
@@ -315,27 +278,6 @@ export type FormOptionsStrictSchemaFn<out TPayload> = <
   TSubmitMeta
 >
 
-type LooseSchemaFormOptions<
-  TSchemaInput,
-  TFormData extends Editable<TSchemaInput>,
-  TValidatorConfig extends unknown[],
-  TValidators,
-  TSubmitReturn,
-  TSubmitMeta = undefined,
-> = Omit<
-  FormOptions<
-    InferUnion<TFormData, TSchemaInput>,
-    TValidatorConfig,
-    TValidators,
-    TSubmitReturn,
-    unknown,
-    TSubmitMeta
-  >,
-  'defaultValues'
-> & {
-  defaultValues: TFormData
-}
-
 /**
  * Function type for creating form options from a Standard Schema with defaults
  * that may omit properties or contain `null` or `undefined`.
@@ -353,7 +295,7 @@ export type FormOptionsLooseSchemaFn<out TPayload> = <
   const TFormData extends Editable<StandardSchemaInput<TSchema>>,
   const TValidatorConfig extends unknown[],
   TValidators,
-  TSubmitReturn = typeof omittedSubmitReturnSymbol,
+  TSubmitReturn = OmittedSubmitReturn,
   TSubmitMeta = undefined,
 >(
   schema: TSchema,
@@ -392,7 +334,7 @@ export interface FormOptionsApi<out TPayload> {
     TFormData,
     const TValidatorConfig extends unknown[],
     TValidators,
-    TSubmitReturn = typeof omittedSubmitReturnSymbol,
+    TSubmitReturn = OmittedSubmitReturn,
     TSubmitMeta = undefined,
   >(
     options: FormOptions<
