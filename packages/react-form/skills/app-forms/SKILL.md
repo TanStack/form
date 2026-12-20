@@ -172,6 +172,8 @@ The form keeps the hook's controls. Choose distinct top-level names, including f
 
 If an extracted section needs the local picker, define `bookingOptions` with `appFormOptions({ defaultValues: { startDate: '' }, fieldComponents: { DatePicker } })`. Pass `bookingOptions` to `useAppForm` and type the section prop as `ReactForm<typeof bookingOptions>`. Both `appFormOptions.strictSchema` and `appFormOptions.looseSchema` also accept `fieldComponents`.
 
+If a reusable section only needs shared form components such as `form.SubmitButton`, type its `form` prop as `ReactForm<typeof appFormOptions>`. Using the helper itself lets the section accept forms from the same hook with different field controls.
+
 ## Choose component value matching
 
 - Use `fieldComponent.strict()` for exact value-type matching. The example infers `string` from `ReactFormField<string>`; its registered input is exposed on exact string fields.

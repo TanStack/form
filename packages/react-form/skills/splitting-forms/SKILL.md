@@ -13,6 +13,7 @@ requires: []
 sources:
   - TanStack/form:docs/overview.md
   - TanStack/form:docs/framework/react/guides/splitting-forms.md
+  - TanStack/form:docs/framework/react/guides/form-components.md
   - TanStack/form:docs/framework/react/guides/handling-submissions.md
   - TanStack/form:examples/react/basic-splitting-form/src/*
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
