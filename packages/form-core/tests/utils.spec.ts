@@ -217,10 +217,30 @@ describe('deleteBy', () => {
     const arr: any = [1, 2]
     arr.foo = { x: 1, y: 2 }
     arr.bar = 'keep'
+    arr[0.5] = 'metadata'
     expect(deleteBy(arr, 'foo').bar).toBe('keep')
     const nested = deleteBy(arr, 'foo.x')
     expect(nested.bar).toBe('keep')
     expect(nested.foo).toEqual({ y: 2 })
+    const shifted = deleteBy(arr, [0])
+    expect(shifted).toHaveLength(1)
+    expect(shifted[0]).toBe(2)
+    expect(shifted.bar).toBe('keep')
+    expect(shifted[0.5]).toBe('metadata')
+  })
+
+  it('should delete fractional numeric properties without shifting elements', () => {
+    const arr: any = ['A', 'B']
+    arr[0.5] = 'metadata'
+    arr.bar = 'keep'
+    const result = deleteBy(arr, [0.5])
+    expect(result).not.toBe(arr)
+    expect(result).toHaveLength(2)
+    expect(result[0]).toBe('A')
+    expect(result[1]).toBe('B')
+    expect(result[0.5]).toBeUndefined()
+    expect(result.bar).toBe('keep')
+    expect(arr[0.5]).toBe('metadata')
   })
 
   it('should not corrupt primitive values when deleting through them', () => {

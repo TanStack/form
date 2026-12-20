@@ -110,11 +110,33 @@ export function deleteBy(obj: any, _path: any) {
 
     if (remainingPath.length === 1) {
       if (Array.isArray(parent) && typeof key === 'number') {
-        return key >= 0 &&
-          key < parent.length &&
-          Object.prototype.hasOwnProperty.call(parent, key)
-          ? parent.slice(0, key).concat(parent.slice(key + 1))
-          : parent
+        if (!Object.prototype.hasOwnProperty.call(parent, key)) {
+          return parent
+        }
+        if (!Number.isInteger(key)) {
+          const copy = Object.assign(parent.slice(), parent)
+          delete (copy as any)[key]
+          return copy
+        }
+        if (key < 0 || key >= parent.length) {
+          return parent
+        }
+        const copy = parent.slice(0, key).concat(parent.slice(key + 1))
+        for (const prop of Reflect.ownKeys(parent)) {
+          const index = typeof prop === 'string' ? Number(prop) : NaN
+          const isIndex =
+            String(index) === prop &&
+            Number.isInteger(index) &&
+            index >= 0 &&
+            index < 4294967295
+          if (
+            !isIndex &&
+            Object.getOwnPropertyDescriptor(parent, prop)?.enumerable
+          ) {
+            ;(copy as any)[prop] = (parent as any)[prop]
+          }
+        }
+        return copy
       }
       if (!Object.prototype.hasOwnProperty.call(parent, key)) {
         return parent
