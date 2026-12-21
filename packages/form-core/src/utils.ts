@@ -480,6 +480,10 @@ export const isGlobalFormValidationError = (
   return !!error && typeof error === 'object' && 'fields' in error
 }
 
+// Up to this many keys, scanning the key list in `evaluate` is faster than
+// building a Set from it.
+const EVALUATE_KEY_SCAN_LIMIT = 64
+
 export function evaluate<T>(objA: T, objB: T) {
   if (Object.is(objA, objB)) {
     return true
@@ -535,13 +539,25 @@ export function evaluate<T>(objA: T, objB: T) {
     return false
   }
 
-  for (const key of keysA) {
-    // performs recursive search down the object tree
+  // `keysB.includes(key)` for every key made this quadratic for long arrays
+  // and wide objects. Both sides usually list their keys in the same order,
+  // so compare the key at the same position first and only search `keysB`
+  // when it differs: a linear scan for small objects, a Set for larger ones.
+  let keysBSet: Set<string> | undefined
+  for (let i = 0; i < keysA.length; i++) {
+    const key = keysA[i]!
 
     if (
-      !keysB.includes(key) ||
-      !evaluate(objA[key as keyof T], objB[key as keyof T])
+      key !== keysB[i] &&
+      !(keysB.length > EVALUATE_KEY_SCAN_LIMIT
+        ? (keysBSet ??= new Set(keysB)).has(key)
+        : keysB.includes(key))
     ) {
+      return false
+    }
+
+    // performs recursive search down the object tree
+    if (!evaluate(objA[key as keyof T], objB[key as keyof T])) {
       return false
     }
   }
