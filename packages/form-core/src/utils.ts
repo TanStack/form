@@ -494,6 +494,12 @@ export function evaluate<T>(objA: T, objB: T) {
     return false
   }
 
+  // An array never equals a non-array: `[]` and `{}` both have zero own keys,
+  // so the key comparison below would otherwise report them as equal.
+  if (Array.isArray(objA) !== Array.isArray(objB)) {
+    return false
+  }
+
   if (objA instanceof Date && objB instanceof Date) {
     return objA.getTime() === objB.getTime()
   }

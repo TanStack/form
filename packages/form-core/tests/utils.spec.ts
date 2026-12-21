@@ -660,6 +660,13 @@ describe('determineFieldLevelErrorSourceAndValue', () => {
 })
 
 describe('evaluate', () => {
+  it('should treat an array and a plain object as unequal', () => {
+    expect(evaluate<unknown>([], {})).toEqual(false)
+    expect(evaluate<unknown>({}, [])).toEqual(false)
+    expect(evaluate<unknown>([undefined], { 0: undefined })).toEqual(false)
+    expect(evaluate<unknown>(['a'], { 0: 'a' })).toEqual(false)
+  })
+
   it('should test equality between primitives', () => {
     const numbersTrue = evaluate(1, 1)
     expect(numbersTrue).toEqual(true)
