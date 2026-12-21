@@ -9,11 +9,11 @@
   } from './app-form.svelte.js'
   import GuestName from './GuestName.svelte'
 
-  const form = appForm.useAppForm(() => guestOptions)
+  const form = appForm.createAppForm(() => guestOptions)
   // Another pair's setter does not change what `getGuestForm` reads.
   setGuestForm(form)
   setOtherGuestForm(
-    appForm.useAppForm(() => ({ defaultValues: { guest: { name: 'Other' } } })),
+    appForm.createAppForm(() => ({ defaultValues: { guest: { name: 'Other' } } })),
   )
 
   let count = $state(0)

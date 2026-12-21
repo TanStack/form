@@ -1,12 +1,8 @@
 import type { Component } from 'svelte'
 
 /**
- * A recursively nested collection of field components registered with
- * `createFormHook`.
- *
- * Component trees are inferred from `fieldComponents` in normal usage.
- * This type is primarily useful when building wrappers around
- * `createFormHook` or declaring reusable component registries.
+ * A type helper for grouping field components by name. You can nest groups
+ * to expose a component as `field.inputs.TextField`, for example.
  *
  * @example
  * ```ts
@@ -18,21 +14,29 @@ import type { Component } from 'svelte'
  * ```
  */
 export type SvelteComponentTree = {
+  /** A component or a group of components under this name. */
   readonly [name: string]: Component<any> | SvelteComponentTree
 }
 
-/** A flat collection of renderable form components. */
+/** A type helper for a flat collection of form components keyed by name. */
 export type SvelteFormComponents = {
+  /** The component to expose on the form under this name. */
   readonly [name: string]: Component<any>
 }
 
+/**
+ * The form and field components registered together with `createFormHook`.
+ *
+ * @typeParam TFormComponents - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldComponents - Library-managed. Do not specify explicitly.
+ */
 export interface SvelteFormComponentMap<
   out TFormComponents extends SvelteFormComponents,
   out TFieldComponents extends SvelteComponentTree,
 > {
-  /** Components exposed on each App Form API. */
+  /** Components available directly on each form, such as `form.SubmitButton`. */
   readonly formComponents: TFormComponents
-  /** Components and component namespaces exposed on each App Field API. */
+  /** Components and nested groups available on fields, such as `field.inputs.TextField`. */
   readonly fieldComponents: TFieldComponents
 }
 

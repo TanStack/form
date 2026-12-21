@@ -49,6 +49,17 @@ type CompatibleFormComponent<
       : never
     : TComponent
 
+/**
+ * Checks whether the form that `createFormHook` provides meets the prop
+ * requirements of each component prepared with `formComponent.create()`.
+ *
+ * If a form prop requires specific form or field components, register them
+ * in the same hook. This check skips components you register directly.
+ *
+ * @typeParam TComponents - Library-managed. Do not specify explicitly.
+ * @typeParam TFormComponents - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldComponents - Library-managed. Do not specify explicitly.
+ */
 export type CompatibleFormComponents<
   TComponents,
   TFormComponents extends SvelteFormComponents,
@@ -111,16 +122,13 @@ type InjectableFormPropKey<
 > = TPropKey & FormPropKeyConstraint<TProps, TPropKey> & NotUnion<TPropKey>
 
 /**
- * A component prepared by `formComponent.create()` to receive a form API through a
- * selected prop.
- *
- * Register the component in `createFormHook`'s `formComponents` to expose it on
- * each form API. Callers supply the remaining props.
+ * A Svelte component that gets its form from context. When you render it,
+ * pass only the remaining props.
  *
  * @remarks
- * **Important:** Render the component as a registered form component, such as
- * `<form.Save />`, or inside one. Rendering outside that form context throws an
- * error, even if a form prop is supplied.
+ * **Important:** Render the component through the form API, such as
+ * `<form.Reset />`, or inside a registered form component. Rendering it
+ * outside that context throws.
  *
  * @typeParam TComponent - Library-managed. Do not specify explicitly.
  * @typeParam TPropKey - Library-managed. Do not specify explicitly.
@@ -136,59 +144,68 @@ export interface FormComponentRegistration<
     >,
     FormComponentBrand<NonNullable<ComponentProps<TComponent>[TPropKey]>> {}
 
+/**
+ * Options for choosing which prop of a Svelte component receives the form.
+ *
+ * @typeParam TComponent - Library-managed. Do not specify explicitly.
+ * @typeParam TPropKey - Library-managed. Do not specify explicitly.
+ */
 export interface CreateFormComponentOptions<
   TComponent extends Component<any>,
   TPropKey extends StringProps<TComponent>,
 > {
+  /** The Svelte component that receives the form. */
   component: TComponent
+  /**
+   * The name of the prop to fill with the current form. Omit this prop when
+   * you render the prepared component.
+   *
+   * The prop must accept forms with any values and errors. Use `SvelteForm`
+   * for a prop that can accept any form.
+   */
   replaceProperty: InjectableFormPropKey<ComponentProps<TComponent>, TPropKey>
 }
 
 /**
- * Prepares reusable components to receive the form API from a registered form
- * component.
+ * Prepares Svelte components to receive the current form as a prop.
  *
- * Obtain this helper from `getFormHookHelpers().formComponent`.
+ * Use `getFormHookHelpers().formComponent` to access this helper.
  */
 export interface FormComponentHelper {
   /**
-   * Injects the nearest registered form component's form API into the selected prop.
+   * Returns a component that passes the current form to the prop named by
+   * `replaceProperty`. You supply the remaining props when you render it.
    *
-   * The prop must accept any form values and errors, such as `SvelteForm`.
-   * Register the result in `createFormHook`'s `formComponents`.
-   * Callers supply only the remaining props.
+   * The prop must accept forms with any values and errors, as `SvelteForm`
+   * does. If it requires specific form or field components, register them
+   * in the same `createFormHook` call.
    *
    * @remarks
-   * **Important:** Render the result as a registered form component or inside one.
-   * Rendering outside that context throws an error.
+   * **Important:** Register the result in `formComponents` and render it
+   * through the form API, or render it inside a registered form component.
+   * The nearest registered form component provides the form. Rendering
+   * without that context throws.
    *
    * @typeParam TComponent - Library-managed. Do not specify explicitly.
    * @typeParam TPropKey - Library-managed. Do not specify explicitly.
    *
    * @example
    * ```svelte
-   * <!-- ResetButton.svelte -->
    * <script lang="ts">
-   *   import type { SvelteForm } from '@tanstack/svelte-form'
+   *   // ResetButton takes { form: SvelteForm, label: string }.
+   *   const { formComponent } = getFormHookHelpers()
+   *   const Reset = formComponent.create({
+   *     component: ResetButton,
+   *     replaceProperty: 'form',
+   *   })
    *
-   *   const { form }: { form: SvelteForm } = $props()
+   *   // Make Reset available on each form created by this hook.
+   *   const { createAppForm } = createFormHook({ formComponents: { Reset } })
+   *   const form = createAppForm(() => ({ defaultValues: { name: '' } }))
    * </script>
    *
-   * <button type="button" onclick={() => form.reset()}>Reset</button>
-   * ```
-   *
-   * ```ts
-   * const { formComponent } = getFormHookHelpers()
-   *
-   * const ResetButton = formComponent.create({
-   *   component: ResetButtonComponent,
-   *   replaceProperty: 'form',
-   * })
-   *
-   * const { useAppForm } = createFormHook({
-   *   formComponents: { ResetButton },
-   * })
-   * // <form.ResetButton />
+   * <!-- Reset gets the form automatically. -->
+   * <form.Reset label="Reset" />
    * ```
    */
   create<

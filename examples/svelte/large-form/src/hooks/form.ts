@@ -14,7 +14,7 @@ const AppSubscribeButton = formComponent.create({
   replaceProperty: 'form',
 })
 
-export const { appFormOptions, defineAppFieldGroup, useAppForm } =
+export const { appFormOptions, defineAppFieldGroup, createAppForm } =
   createFormHook({
     fieldComponents: { TextField: AppTextField },
     formComponents: { SubscribeButton: AppSubscribeButton },

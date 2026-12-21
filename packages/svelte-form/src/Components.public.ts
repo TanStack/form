@@ -144,6 +144,22 @@ export interface SvelteFormFieldProps<
   >
 }
 
+/**
+ * Props for `ArrayField` on a form, form group or field group.
+ *
+ * By default, the field updates when the array structure changes, such as
+ * when you add, remove or move an item.
+ *
+ * @typeParam TFieldData - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldName - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldValidators - Library-managed. Do not specify explicitly.
+ * @typeParam TInheritedFieldError - Library-managed. Do not specify explicitly.
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ * @typeParam TFormError - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldComponents - Library-managed. Do not specify explicitly.
+ * @typeParam TSubmitMeta - Library-managed. Do not specify explicitly.
+ */
 export interface SvelteFormArrayFieldProps<
   TFieldData,
   TFieldName,
@@ -171,11 +187,12 @@ export interface SvelteFormArrayFieldProps<
   TSubmitMeta
 > {
   /**
-   * Whether `ArrayField` also updates when the array field's meta changes.
+   * Whether `ArrayField` tracks changes to the array field's meta as well
+   * as changes to the array structure.
    *
-   * - Set to `true` when the snippet reads `field.meta`, including
-   *   validation errors and flags from subfields.
-   * - This option does not subscribe to every change in individual item values.
+   * Enable this when the snippet displays `field.errors` or reads flags
+   * such as `field.meta.isBlurred`. This does not subscribe to every
+   * change in an item's value.
    *
    * @default false
    */

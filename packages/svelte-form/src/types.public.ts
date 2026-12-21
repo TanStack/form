@@ -39,34 +39,21 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
 /**
  * A type helper for forms passed to reusable Svelte components.
  *
- * Use `SvelteForm<typeof options>` to retain the value type from reusable form
- * options. Use `SvelteForm<typeof appFormOptions>` to accept any form of one
- * `createFormHook`, with its registered components. Use `SvelteForm` to accept
- * any form from `createForm` or `useAppForm`.
+ * Use `SvelteForm` to accept any Svelte form. If the component needs
+ * specific fields, use `SvelteForm<typeof options>` to preserve the field
+ * names and value types inferred from `formOptions`.
  *
- * @typeParam TOptions - The type of reusable form options or an
- * `appFormOptions` helper.
- *
- * @example
- * ```svelte
- * <script lang="ts">
- *   // Accepts any Svelte form.
- *   const { form }: { form: SvelteForm } = $props()
- * </script>
- * ```
+ * @typeParam TOptions - The type of a reusable options object or of the
+ * `appFormOptions` function returned by `createFormHook`.
  *
  * @example
- * ```svelte
- * <script lang="ts">
- *   // Keeps the value type from reusable form options.
- *   const profileOptions = formOptions({
- *     defaultValues: { name: '' },
- *   })
+ * ```ts
+ * // A reset button can reset any Svelte form.
+ * type ResetButtonProps = { form: SvelteForm }
  *
- *   type ProfileForm = SvelteForm<typeof profileOptions>
- *
- *   const { form }: { form: ProfileForm } = $props()
- * </script>
+ * // A profile editor needs a specific form
+ * const profileOptions = formOptions({ defaultValues: { name: '' } })
+ * type ProfileProps = { form: SvelteForm<typeof profileOptions> }
  * ```
  */
 export type SvelteForm<

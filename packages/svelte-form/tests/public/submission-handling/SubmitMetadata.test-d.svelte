@@ -6,7 +6,7 @@
   type Meta = 'save' | 'publish'
   const expectedMeta = undefined as Meta | undefined
   const expectedSubmitMeta = 'save' as Meta
-  const { useAppForm, appFormOptions } = createFormHook({
+  const { createAppForm, appFormOptions } = createFormHook({
     fieldComponents: {},
     formComponents: {},
   })
@@ -48,7 +48,7 @@
       expectTypeOf(meta).toEqualTypeOf<Meta>()
     },
   }))
-  const app = useAppForm(() => options)
+  const app = createAppForm(() => options)
   expectTypeOf(app.handleSubmit).parameter(0).toEqualTypeOf<Meta | undefined>()
   expectTypeOf<SvelteForm<typeof options>['handleSubmit']>()
     .parameter(0)

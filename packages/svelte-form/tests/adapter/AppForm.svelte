@@ -4,7 +4,7 @@
   import { appForm, guestOptions, setGuestForm } from './app-form.svelte.js'
   import GuestName from './GuestName.svelte'
 
-  const form = appForm.useAppForm(() => guestOptions)
+  const form = appForm.createAppForm(() => guestOptions)
   setGuestForm(form)
   let label = $state('Name')
 </script>

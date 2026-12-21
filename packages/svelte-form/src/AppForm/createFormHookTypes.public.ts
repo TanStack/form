@@ -4,6 +4,7 @@ import type {
   SvelteFormComponents,
 } from './componentMap.public.js'
 import type { CompatibleFormComponents } from './formComponent.public.js'
+import type { getFormHookHelpers } from './getFormHookHelpers.public.js'
 import type { TanStackFormApi } from '../formApiTypes.public.js'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public.js'
 import type {
@@ -15,41 +16,8 @@ import type {
 } from '@tanstack/form-core'
 
 /**
- * Configures the components and reusable defaults returned by
- * `createFormHook`.
- *
- * Form core resolves defaults against local options. Omitted local properties
- * inherit their defaults. Explicit `undefined` clears defaults only with `replaceDefault`. Listener arrays and
- * invalid-submit callbacks can compose using `{ value, behaviour }`.
- *
- * @example
- * ```ts
- * const { useAppForm } = createFormHook({
- *   formComponents: {
- *     SubmitButton,
- *   },
- *   fieldComponents: {
- *     inputs: {
- *       TextField,
- *     },
- *   },
- *   defaultOptions: {
- *     forms: {
- *       errorVisibility: ({ fieldState }) => fieldState.meta.isBlurred,
- *     },
- *     fields: {
- *       listeners: {
- *         value: [auditListener],
- *         behaviour: 'defaultFirst',
- *       },
- *     },
- *   },
- * })
- *
- * // Form components are flat; field components retain their namespaces:
- * // <form.SubmitButton />
- * // <field.inputs.TextField />
- * ```
+ * Components and default options shared by forms created with the same
+ * `createAppForm` function.
  *
  * @typeParam TFormComponents - Library-managed. Do not specify explicitly.
  * @typeParam TFieldComponents - Library-managed. Do not specify explicitly.
@@ -58,12 +26,29 @@ export interface CreateFormHookOptions<
   in out TFormComponents extends SvelteFormComponents = Record<never, never>,
   in out TFieldComponents extends SvelteComponentTree = Record<never, never>,
 > {
+  /**
+   * Components available on each form. Register `{ Summary }` to render
+   * `<form.Summary />`.
+   *
+   * See {@link getFormHookHelpers} to pass the form to a prop automatically.
+   *
+   * @default {}
+   */
   formComponents?: TFormComponents &
     CompatibleFormComponents<
       NoInfer<TFormComponents>,
       TFormComponents,
       TFieldComponents
     >
+  /**
+   * Components available on fields. You can nest them in groups.
+   * Register `{ inputs: { TextField } }` to render `<field.inputs.TextField />`.
+   *
+   * See {@link getFormHookHelpers} to pass the field to a prop automatically
+   * or restrict a component to specific field value types.
+   *
+   * @default {}
+   */
   fieldComponents?: TFieldComponents
   /**
    * Setup-time defaults for forms, rendered fields and array fields, and form
@@ -79,7 +64,19 @@ export interface CreateFormHookOptions<
   defaultOptions?: TanStackFormDefaultOptions
 }
 
-export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
+/**
+ * The signature of `createAppForm`. The returned form includes the hook's
+ * registered components and infers error types from validators and
+ * `onSubmit`. Omitting `onSubmit` adds no submission errors to the type.
+ *
+ * @typeParam TComponents - Library-managed. Do not specify explicitly.
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ * @typeParam TValidatorConfig - Library-managed. Do not specify explicitly.
+ * @typeParam TValidators - Library-managed. Do not specify explicitly.
+ * @typeParam TSubmitReturn - Library-managed. Do not specify explicitly.
+ * @typeParam TSubmitMeta - Library-managed. Do not specify explicitly.
+ */
+export type CreateAppForm<TComponents extends AnySvelteFormComponentMap> = <
   TFormData,
   const TValidatorConfig extends unknown[],
   TValidators,
@@ -105,8 +102,8 @@ export type UseAppFormHook<TComponents extends AnySvelteFormComponentMap> = <
 >
 
 /**
- * App Form hooks and helpers bound to the components registered with
- * `createFormHook`.
+ * Helpers for creating forms, reusable options and field groups with the
+ * components registered in `createFormHook`.
  *
  * @typeParam TComponents - Library-managed. Do not specify explicitly.
  */
@@ -114,21 +111,53 @@ export interface AppFormHookResult<
   TComponents extends AnySvelteFormComponentMap,
 > {
   /**
-   * Defines reusable form options that retain the components registered with
-   * `createFormHook`.
+   * Defines reusable form options that preserve the types of this hook's
+   * registered components.
    *
-   * Use the result with `SvelteForm` when a child component needs the type of
-   * one known App Form, including its registered field and form components.
+   * Use `SvelteForm<typeof appFormOptions>` to accept any Svelte form with
+   * this hook's registered form and field components. Use the type of the
+   * returned options object to also preserve a specific form's field names
+   * and value types.
+   *
+   * @example
+   * ```ts
+   * // A toolbar needs only the registered components.
+   * type ToolbarForm = SvelteForm<typeof appFormOptions>
+   *
+   * // A profile editor also needs the name field.
+   * const profileOptions = appFormOptions({ defaultValues: { name: '' } })
+   * type ProfileForm = SvelteForm<typeof profileOptions>
+   * ```
    */
   appFormOptions: FormOptionsApi<TComponents>
   /**
-   * Defines a field group whose fields expose the field components registered
-   * with `createFormHook`.
+   * Defines a reusable field group whose fields have access to this hook's
+   * registered field components. Use `bindComponent` on the result to map
+   * the group's fields to paths in a form.
+   *
+   * @example
+   * ```ts
+   * const contact = defineAppFieldGroup(({ strict }) => ({
+   *   name: strict<string>(),
+   *   email: strict<string>(),
+   * }))
+   * ```
    */
   defineAppFieldGroup: DefineFieldGroupFn<TComponents['fieldComponents']>
   /**
-   * Creates a Svelte form API extended with the field and form components
-   * registered with `createFormHook`.
+   * Creates a form with this hook's default options and registered form
+   * and field components.
+   *
+   * Call this during component initialization. When reactive values read by
+   * the options function change, Svelte updates the same form instance.
+   *
+   * @example
+   * ```ts
+   * const form = createAppForm(() => ({
+   *   defaultValues: { name: '' },
+   *   onSubmit: ({ value }) => saveProfile(value),
+   * }))
+   * ```
    */
-  useAppForm: UseAppFormHook<TComponents>
+  createAppForm: CreateAppForm<TComponents>
 }

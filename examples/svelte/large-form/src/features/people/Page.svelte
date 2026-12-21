@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { useAppForm } from '../../hooks/form.js'
+  import { createAppForm } from '../../hooks/form.js'
   import AddressFields from './AddressFields.svelte'
   import { FieldGroupEmergencyContact } from './emergency-contact.js'
   import { peopleFormOpts } from './shared-form.js'
 
-  const form = useAppForm(() => ({
+  const form = createAppForm(() => ({
     ...peopleFormOpts,
     onSubmit: ({ value }) => {
       alert(JSON.stringify(value, null, 2))

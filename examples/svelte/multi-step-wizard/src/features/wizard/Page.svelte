@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { useAppForm } from '../../hooks/form.js'
+  import { createAppForm } from '../../hooks/form.js'
   import { wizardFormOpts } from './shared-form.js'
   import Step1Form from './Step1Form.svelte'
   import Step2Form from './Step2Form.svelte'
@@ -8,7 +8,7 @@
   const setStep = (next: number) => {
     step = next
   }
-  const form = useAppForm(() => ({
+  const form = createAppForm(() => ({
     ...wizardFormOpts,
     onSubmit: ({ value }) => {
       alert(`Form submitted: ${JSON.stringify(value)}`)

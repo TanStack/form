@@ -25,12 +25,12 @@
   // @ts-expect-error `field` is not a form prop.
   formComponent.create({ component: TextFieldComponent, replaceProperty: 'field' })
 
-  const { useAppForm } = createFormHook({
+  const { createAppForm } = createFormHook({
     fieldComponents: { inputs: { TextField }, Hint },
     formComponents: { Summary },
   })
 
-  const form = useAppForm(() => ({
+  const form = createAppForm(() => ({
     defaultValues: { name: '', age: 0 },
   }))
 

@@ -8,6 +8,17 @@ import type {
 import type { TanStackFormApi } from './formApiTypes.public.js'
 import type { DefaultSvelteFormComponentMap } from './AppForm/componentMap.public.js'
 
+/**
+ * The signature of `createForm`. The returned form infers error types from
+ * validators and `onSubmit`. Omitting `onSubmit` adds no submission errors
+ * to the type.
+ *
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ * @typeParam TValidatorConfig - Library-managed. Do not specify explicitly.
+ * @typeParam TValidators - Library-managed. Do not specify explicitly.
+ * @typeParam TSubmitReturn - Library-managed. Do not specify explicitly.
+ * @typeParam TSubmitMeta - Library-managed. Do not specify explicitly.
+ */
 export type CreateForm = <
   TFormData,
   const TValidatorConfig extends unknown[],

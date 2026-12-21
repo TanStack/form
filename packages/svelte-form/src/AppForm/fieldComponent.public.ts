@@ -97,20 +97,47 @@ type InjectedFieldComponent<
 > &
   FieldBrand<TMode, TValue>
 
+/**
+ * Options for a field component that keeps all its props.
+ *
+ * @typeParam TComponent - Library-managed. Do not specify explicitly.
+ */
 interface FieldComponentWithoutPropOptions<
   TComponent extends AnyFieldComponent,
 > {
+  /** The Svelte component to prepare for registration. */
   component: TComponent
+  /**
+   * The name of the prop that receives the current field.
+   *
+   * When set, the prepared component no longer accepts that prop.
+   * If you omit `replaceProperty`, the component keeps all its original props.
+   */
   replaceProperty?: never
 }
 
+/**
+ * Options for a component that receives the current field through a prop.
+ *
+ * @typeParam TComponent - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldPropKey - Library-managed. Do not specify explicitly.
+ * @typeParam TValue - Library-managed. Do not specify explicitly.
+ * @typeParam TExplicit - Library-managed. Do not specify explicitly.
+ */
 interface FieldComponentWithPropOptions<
   TComponent extends AnyFieldComponent,
   TFieldPropKey extends keyof PropsOf<TComponent>,
   TValue,
   TExplicit extends boolean,
 > {
+  /** The Svelte component to prepare for registration. */
   component: TComponent
+  /**
+   * The name of the prop that receives the current field.
+   *
+   * When set, the prepared component no longer accepts that prop.
+   * If you omit `replaceProperty`, the component keeps all its original props.
+   */
   replaceProperty: InjectableFieldPropKey<
     PropsOf<TComponent>,
     TFieldPropKey,
@@ -119,11 +146,25 @@ interface FieldComponentWithPropOptions<
   >
 }
 
+/**
+ * Prepares a component for registration in `fieldComponents`.
+ *
+ * @typeParam TMode - Library-managed. Do not specify explicitly.
+ * @typeParam TValue - Library-managed. Do not specify explicitly.
+ * @typeParam TExplicit - Library-managed. Do not specify explicitly.
+ */
 interface FieldComponentPreparer<
   TMode extends FieldComponentMode,
   TValue = never,
   TExplicit extends boolean = false,
 > {
+  /**
+   * Supplies the current field to the prop named by `replaceProperty`.
+   * Unless you specify a value type, TypeScript infers it from that prop.
+   *
+   * @typeParam TComponent - Library-managed. Do not specify explicitly.
+   * @typeParam TFieldPropKey - Library-managed. Do not specify explicitly.
+   */
   <
     TComponent extends AnyFieldComponent,
     // The default lets IDEs suggest autocompletes. Once the user picked a value,
@@ -149,6 +190,12 @@ interface FieldComponentPreparer<
     >
   >
 
+  /**
+   * Keeps all component props. Unless you specify a value type, TypeScript
+   * infers it from the component's field props or uses `unknown` if it has none.
+   *
+   * @typeParam TComponent - Library-managed. Do not specify explicitly.
+   */
   <TComponent extends AnyFieldComponent>(
     options: FieldComponentWithoutPropOptions<TComponent>,
   ): PreservedFieldComponent<
@@ -162,34 +209,67 @@ interface FieldComponentPreparer<
   >
 }
 
+/**
+ * Selects how to determine the value type for a field component.
+ *
+ * @typeParam TMode - Library-managed. Do not specify explicitly.
+ */
 interface FieldComponentFactory<TMode extends FieldComponentMode> {
+  /** Infer the value type from the field props of the component you pass next. */
   (): FieldComponentPreparer<TMode>
+  /**
+   * Specify the value type to match when registering the component.
+   *
+   * @typeParam TValue - The value type the component accepts.
+   */
   <TValue>(): FieldComponentPreparer<TMode, TValue, true>
 }
 
 /**
  * Prepares field components for registration with `createFormHook`.
  *
- * The helpers control which field value types expose each registered component
- * in TypeScript. They can also inject the current field API into a component prop.
- *
- * @example
- * ```ts
- * const { fieldComponent } = getFormHookHelpers()
- *
- * // Only string fields expose it, and the field fills its `field` prop.
- * const TextField = fieldComponent.strict()({
- *   component: TextInput,
- *   replaceProperty: 'field',
- * })
- *
- * // Any field exposes it. It keeps its own props.
- * const Description = fieldComponent.loose<unknown>()({
- *   component: FieldDescription,
- * })
- * ```
+ * Call `strict()` or `loose()` to choose how TypeScript matches field value
+ * types. Pass the component options to the returned function.
  */
 export interface FieldComponentHelper {
+  /**
+   * Exposes the registered component on fields whose value type matches
+   * the component's value type exactly.
+   *
+   * For example, a component for `string` matches a `string` field but excludes
+   * a field typed as `'draft' | 'published'`. Use `loose()` to include both.
+   *
+   * @example
+   * ```ts
+   * // Infer string from TextInput's field prop of type SvelteFormField<string>.
+   * const TextField = fieldComponent.strict()({
+   *   component: TextInput,
+   *   replaceProperty: 'field',
+   * })
+   *
+   * // Specify string explicitly and keep all of Hint's props.
+   * const TextHint = fieldComponent.strict<string>()({ component: Hint })
+   * ```
+   */
   strict: FieldComponentFactory<'strict'>
+  /**
+   * Exposes the registered component on fields whose value type is assignable
+   * to the component's value type.
+   *
+   * For example, a component for `string` matches both `string` and
+   * `'draft' | 'published'` fields.
+   *
+   * @example
+   * ```ts
+   * // Infer string from TextPreview's field prop of type SvelteFormField<string>.
+   * const Preview = fieldComponent.loose()({
+   *   component: TextPreview,
+   *   replaceProperty: 'field',
+   * })
+   *
+   * // Make Hint available on every field and keep all its props.
+   * const FieldHint = fieldComponent.loose<unknown>()({ component: Hint })
+   * ```
+   */
   loose: FieldComponentFactory<'loose'>
 }
