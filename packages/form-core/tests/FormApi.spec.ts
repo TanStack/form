@@ -2100,6 +2100,81 @@ describe('form api', () => {
     expect(onSubmitInvalid).toHaveBeenCalledTimes(1) // not called again
   })
 
+  it('should rerun form-level onSubmit validators when fields only hold errors from them', async () => {
+    // See: https://github.com/TanStack/form/issues/2129
+    const onSubmit = vi.fn()
+    const onSubmitInvalid = vi.fn()
+
+    const form = new FormApi({
+      defaultValues: { people: [{ name: '' }] },
+      validators: {
+        onSubmit: ({ value }) => {
+          const fields: Record<string, string> = {}
+          value.people.forEach((person, i) => {
+            if (!person.name) fields[`people[${i}].name`] = 'Name is required'
+          })
+          return Object.keys(fields).length > 0 ? { fields } : undefined
+        },
+      },
+      onSubmit,
+      onSubmitInvalid,
+    })
+    form.mount()
+
+    const peopleField = new FieldApi({ form, name: 'people' })
+    peopleField.mount()
+    const firstName = new FieldApi({ form, name: 'people[0].name' })
+    firstName.mount()
+
+    await form.handleSubmit()
+    expect(firstName.state.meta.errors).toEqual(['Name is required'])
+
+    peopleField.pushValue({ name: '' })
+    const secondName = new FieldApi({ form, name: 'people[1].name' })
+    secondName.mount()
+
+    await form.handleSubmit()
+    expect(firstName.state.meta.errors).toEqual(['Name is required'])
+    expect(secondName.state.meta.errors).toEqual(['Name is required'])
+    expect(onSubmitInvalid).toHaveBeenCalledTimes(2)
+
+    firstName.setValue('Alice')
+    secondName.setValue('Bob')
+
+    await form.handleSubmit()
+    expect(firstName.state.meta.errors).toEqual([])
+    expect(secondName.state.meta.errors).toEqual([])
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+  })
+
+  it('should not run form-level validators on submit while a field-level validator fails', async () => {
+    const formOnSubmit = vi.fn(() => undefined)
+    const onSubmitInvalid = vi.fn()
+
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: { onSubmit: formOnSubmit },
+      onSubmitInvalid,
+    })
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onSubmit: ({ value }) => (value ? undefined : 'Name is required'),
+      },
+    })
+    field.mount()
+
+    await form.handleSubmit()
+    await form.handleSubmit()
+
+    expect(field.state.meta.errors).toEqual(['Name is required'])
+    expect(formOnSubmit).not.toHaveBeenCalled()
+    expect(onSubmitInvalid).toHaveBeenCalledTimes(2)
+  })
+
   it('should run all types of async validation on fields during submit', async () => {
     vi.useFakeTimers()
 
