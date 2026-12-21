@@ -229,6 +229,41 @@ describe('deleteBy', () => {
     expect(shifted[0.5]).toBe('metadata')
   })
 
+  it('should preserve an own __proto__ property without changing the prototype', () => {
+    const arr: any = [1, 2]
+    Object.defineProperty(arr, '__proto__', {
+      value: null,
+      enumerable: true,
+      configurable: true,
+      writable: true,
+    })
+
+    const result = deleteBy(arr, [0])
+
+    expect(result).toHaveLength(1)
+    expect(result[0]).toBe(2)
+    expect(Object.getPrototypeOf(result)).toBe(Array.prototype)
+    expect(Object.getOwnPropertyDescriptor(result, '__proto__')?.value).toBe(
+      null,
+    )
+    expect(result.filter((value: number) => value > 1)).toEqual([2])
+  })
+
+  it('should keep elements flat for array subclasses that do not spread in concat', () => {
+    class NonSpreadingArray extends Array<number> {
+      get [Symbol.isConcatSpreadable]() {
+        return false
+      }
+    }
+    const arr = new NonSpreadingArray(1, 2, 3)
+
+    const result = deleteBy(arr, [1])
+
+    expect(result).toHaveLength(2)
+    expect(result[0]).toBe(1)
+    expect(result[1]).toBe(3)
+  })
+
   it('should delete fractional numeric properties without shifting elements', () => {
     const arr: any = ['A', 'B']
     arr[0.5] = 'metadata'

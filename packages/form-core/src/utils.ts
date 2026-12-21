@@ -97,6 +97,28 @@ export function setBy(obj: any, _path: any, updater: Updater<any>) {
 export function deleteBy(obj: any, _path: any) {
   const path = makePathArray(_path)
 
+  function copyArray(parent: Array<any>) {
+    const copy = parent.slice()
+    for (const prop of Reflect.ownKeys(parent)) {
+      const index = typeof prop === 'string' ? Number(prop) : NaN
+      const isIndex =
+        String(index) === prop &&
+        Number.isInteger(index) &&
+        index >= 0 &&
+        index < 4294967295
+      const descriptor = Object.getOwnPropertyDescriptor(parent, prop)
+      if (!isIndex && descriptor?.enumerable) {
+        Object.defineProperty(copy, prop, {
+          value: (parent as any)[prop],
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        })
+      }
+    }
+    return copy
+  }
+
   function doDelete(parent: any, remainingPath: Array<string | number>): any {
     // Deleting a path that does not exist, or that passes through a
     // primitive value, is a noop. Returning the parent unchanged keeps
@@ -114,28 +136,15 @@ export function deleteBy(obj: any, _path: any) {
           return parent
         }
         if (!Number.isInteger(key)) {
-          const copy = Object.assign(parent.slice(), parent)
+          const copy = copyArray(parent)
           delete (copy as any)[key]
           return copy
         }
         if (key < 0 || key >= parent.length) {
           return parent
         }
-        const copy = parent.slice(0, key).concat(parent.slice(key + 1))
-        for (const prop of Reflect.ownKeys(parent)) {
-          const index = typeof prop === 'string' ? Number(prop) : NaN
-          const isIndex =
-            String(index) === prop &&
-            Number.isInteger(index) &&
-            index >= 0 &&
-            index < 4294967295
-          if (
-            !isIndex &&
-            Object.getOwnPropertyDescriptor(parent, prop)?.enumerable
-          ) {
-            ;(copy as any)[prop] = (parent as any)[prop]
-          }
-        }
+        const copy = copyArray(parent)
+        copy.splice(key, 1)
         return copy
       }
       if (!Object.prototype.hasOwnProperty.call(parent, key)) {
@@ -145,7 +154,7 @@ export function deleteBy(obj: any, _path: any) {
         if (key === 'length') {
           return parent
         }
-        const copy = Object.assign(parent.slice(), parent)
+        const copy = copyArray(parent)
         delete (copy as any)[key]
         return copy
       }
@@ -164,7 +173,7 @@ export function deleteBy(obj: any, _path: any) {
     }
 
     if (Array.isArray(parent)) {
-      const copy = Object.assign(parent.slice(), parent)
+      const copy = copyArray(parent)
       ;(copy as any)[key] = newChild
       return copy
     }
