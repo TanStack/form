@@ -1,6 +1,6 @@
 import { expectTypeOf, it } from 'vitest'
 import { z } from 'zod'
-import { FormApi, formOptions } from '../src'
+import { FieldApi, FormApi, formOptions } from '../src'
 import type {
   DeepKeys,
   GlobalFormValidationError,
@@ -454,4 +454,74 @@ it('should not allow promises to be returned from synchronous validators', () =>
       onChange: () => Promise.resolve('error'),
     },
   })
+})
+
+it('should handle recursive types and recursive Zod schemas without TS2589', () => {
+  type Expression =
+    | { value: string }
+    | { and: Expression[] }
+    | { not: Expression }
+
+  const expressionSchema: z.ZodType<Expression> = z.lazy(() =>
+    z.union([
+      z.object({ value: z.string() }),
+      z.object({ and: z.array(expressionSchema) }),
+      z.object({ not: expressionSchema }),
+    ]),
+  )
+
+  const formSchema = z.object({
+    title: z.string(),
+    expression: expressionSchema,
+  })
+
+  const form = new FormApi({
+    defaultValues: {
+      title: '',
+      expression: { value: '' } as Expression,
+    },
+    validators: {
+      onChange: formSchema,
+    },
+  })
+
+  expectTypeOf(form.getFieldValue('title')).toEqualTypeOf<string>()
+  expectTypeOf(form.getFieldValue('expression')).toEqualTypeOf<Expression>()
+  expectTypeOf(form.getFieldValue('expression.value')).toEqualTypeOf<string>()
+  expectTypeOf(form.getFieldValue('expression.and')).toEqualTypeOf<
+    Expression[]
+  >()
+  expectTypeOf(
+    form.getFieldValue('expression.and[0]'),
+  ).toEqualTypeOf<Expression>()
+  expectTypeOf(form.getFieldValue('expression.not')).toEqualTypeOf<Expression>()
+  expectTypeOf(
+    form.getFieldValue('expression.not.value'),
+  ).toEqualTypeOf<unknown>()
+
+  form.setFieldValue('title', 'hello')
+  // @ts-expect-error title must be string
+  form.setFieldValue('title', 123)
+  form.setFieldValue('expression.value', 'world')
+  // @ts-expect-error expression.value must be string
+  form.setFieldValue('expression.value', 123)
+  form.pushFieldValue('expression.and', { value: 'nested' })
+
+  const titleField = new FieldApi({
+    form,
+    name: 'title',
+  })
+  expectTypeOf(titleField.state.value).toEqualTypeOf<string>()
+
+  const valueField = new FieldApi({
+    form,
+    name: 'expression.value',
+  })
+  expectTypeOf(valueField.state.value).toEqualTypeOf<string>()
+
+  const nestedField = new FieldApi({
+    form,
+    name: 'expression.not.value',
+  })
+  expectTypeOf(nestedField.state.value).toEqualTypeOf<unknown>()
 })

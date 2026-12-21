@@ -107,3 +107,71 @@ it('should type array subfields', () => {
     )
   }
 })
+
+it('should support recursive form data types in useForm, Field, and Subscribe', () => {
+  type Expression =
+    | { value: string }
+    | { and: Expression[] }
+    | { not: Expression }
+
+  type FormValues = {
+    title: string
+    expression: Expression
+  }
+
+  function App() {
+    const form = useForm({
+      defaultValues: {
+        title: '',
+        expression: { value: '' },
+      } as FormValues,
+    })
+
+    return (
+      <>
+        <form.Field
+          name="title"
+          children={(field) => {
+            expectTypeOf(field.state.value).toEqualTypeOf<string>()
+            return null
+          }}
+        />
+        <form.Field
+          name="expression"
+          children={(field) => {
+            expectTypeOf(field.state.value).toEqualTypeOf<Expression>()
+            return null
+          }}
+        />
+        <form.Field
+          name="expression.value"
+          children={(field) => {
+            expectTypeOf(field.state.value).toEqualTypeOf<string>()
+            return null
+          }}
+        />
+        <form.Field
+          name="expression.and[0]"
+          children={(field) => {
+            expectTypeOf(field.state.value).toEqualTypeOf<Expression>()
+            return null
+          }}
+        />
+        <form.Field
+          name="expression.not.value"
+          children={(field) => {
+            expectTypeOf(field.state.value).toEqualTypeOf<unknown>()
+            return null
+          }}
+        />
+        <form.Subscribe
+          selector={(state) => state.values.title}
+          children={(title) => {
+            expectTypeOf(title).toEqualTypeOf<string>()
+            return null
+          }}
+        />
+      </>
+    )
+  }
+})
