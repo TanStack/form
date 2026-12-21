@@ -1,5 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": ["packages/*/dist/**"],
   "ignoreDependencies": ["@tanstack/devtools"],
   "ignoreWorkspaces": ["examples/**"]
 }
