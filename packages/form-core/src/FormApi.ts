@@ -2426,6 +2426,8 @@ export class FormApi<
         Object.entries(meta?.errorMap ?? {}).some(
           ([key, error]) =>
             error !== undefined &&
+            // An empty array is not an error, same as for `isFieldsValid`.
+            !(Array.isArray(error) && error.length === 0) &&
             // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
             meta.errorSourceMap?.[key as keyof ValidationErrorMapSource] !==
               'form',

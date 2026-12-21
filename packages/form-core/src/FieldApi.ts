@@ -1317,8 +1317,12 @@ export class FieldApi<
             fieldLevelError,
           })
 
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-        if (field.state.meta.errorMap?.[errorMapKey] !== newErrorValue) {
+        if (
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          field.state.meta.errorMap?.[errorMapKey] !== newErrorValue ||
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          field.state.meta.errorSourceMap?.[errorMapKey] !== newSource
+        ) {
           field.setMeta((prev) => ({
             ...prev,
             errorMap: {
@@ -1770,6 +1774,14 @@ export class FieldApi<
       errorMap: {
         ...prev.errorMap,
         ...errorMap,
+      },
+      // Errors set here did not come from a form validator, so drop any
+      // `form` source left by an earlier error on the same key.
+      errorSourceMap: {
+        ...prev.errorSourceMap,
+        ...Object.fromEntries(
+          Object.keys(errorMap).map((key) => [key, undefined]),
+        ),
       },
     }))
   }

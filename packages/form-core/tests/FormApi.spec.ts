@@ -2175,6 +2175,104 @@ describe('form api', () => {
     expect(onSubmitInvalid).toHaveBeenCalledTimes(2)
   })
 
+  it('should block submit when a field validator returns the same error a form validator returned before', async () => {
+    const onSubmit = vi.fn()
+    const onSubmitInvalid = vi.fn()
+
+    const form = new FormApi({
+      defaultValues: { name: 'Alice', reserved: true },
+      validators: {
+        onSubmit: ({ value }) =>
+          value.reserved ? { fields: { name: 'Invalid name' } } : undefined,
+      },
+      onSubmit,
+      onSubmitInvalid,
+    })
+    form.mount()
+
+    const nameField = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onSubmit: ({ value }) => (value ? undefined : 'Invalid name'),
+      },
+    })
+    nameField.mount()
+
+    await form.handleSubmit()
+    expect(nameField.state.meta.errors).toEqual(['Invalid name'])
+
+    form.setFieldValue('name', '', { dontValidate: true })
+    form.setFieldValue('reserved', false, { dontValidate: true })
+
+    await form.handleSubmit()
+    expect(nameField.state.meta.errors).toEqual(['Invalid name'])
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(onSubmitInvalid).toHaveBeenCalledTimes(2)
+  })
+
+  it('should keep an error set with field.setErrorMap over an earlier form validator error', async () => {
+    const onSubmit = vi.fn()
+    const onSubmitInvalid = vi.fn()
+
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: {
+        onSubmit: ({ value }) =>
+          value.name ? undefined : { fields: { name: 'Name is required' } },
+      },
+      onSubmit,
+      onSubmitInvalid,
+    })
+    form.mount()
+
+    const nameField = new FieldApi({ form, name: 'name' })
+    nameField.mount()
+
+    await form.handleSubmit()
+    expect(nameField.state.meta.errors).toEqual(['Name is required'])
+
+    form.setFieldValue('name', 'Alice', { dontValidate: true })
+    nameField.setErrorMap({ onSubmit: 'Rejected' as never })
+
+    await form.handleSubmit()
+    expect(nameField.state.meta.errors).toEqual(['Rejected'])
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(onSubmitInvalid).toHaveBeenCalledTimes(2)
+  })
+
+  it('should not treat an empty error array from a field validator as an error on submit', async () => {
+    const onSubmit = vi.fn()
+
+    const form = new FormApi({
+      defaultValues: { name: '', nickname: '' },
+      validators: {
+        onSubmit: ({ value }) =>
+          value.name ? undefined : { fields: { name: 'Name is required' } },
+      },
+      onSubmit,
+    })
+    form.mount()
+
+    const nameField = new FieldApi({ form, name: 'name' })
+    nameField.mount()
+    const nicknameField = new FieldApi({
+      form,
+      name: 'nickname',
+      validators: { onSubmit: () => [] },
+    })
+    nicknameField.mount()
+
+    await form.handleSubmit()
+    expect(nameField.state.meta.errors).toEqual(['Name is required'])
+
+    form.setFieldValue('name', 'Alice', { dontValidate: true })
+
+    await form.handleSubmit()
+    expect(nameField.state.meta.errors).toEqual([])
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+  })
+
   it('should run all types of async validation on fields during submit', async () => {
     vi.useFakeTimers()
 
