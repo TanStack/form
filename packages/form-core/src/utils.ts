@@ -108,12 +108,7 @@ export function deleteBy(obj: any, _path: any) {
         index < 4294967295
       const descriptor = Object.getOwnPropertyDescriptor(parent, prop)
       if (!isIndex && descriptor?.enumerable) {
-        Object.defineProperty(copy, prop, {
-          value: (parent as any)[prop],
-          writable: true,
-          enumerable: true,
-          configurable: true,
-        })
+        Object.defineProperty(copy, prop, descriptor)
       }
     }
     return copy
@@ -144,7 +139,7 @@ export function deleteBy(obj: any, _path: any) {
           return parent
         }
         const copy = copyArray(parent)
-        copy.splice(key, 1)
+        Array.prototype.splice.call(copy, key, 1)
         return copy
       }
       if (!Object.prototype.hasOwnProperty.call(parent, key)) {
@@ -160,6 +155,10 @@ export function deleteBy(obj: any, _path: any) {
       }
       const { [key]: remove, ...rest } = parent
       return rest
+    }
+
+    if (!Object.prototype.hasOwnProperty.call(parent, key)) {
+      return parent
     }
 
     const child = parent[key]

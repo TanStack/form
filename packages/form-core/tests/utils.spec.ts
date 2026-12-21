@@ -264,6 +264,45 @@ describe('deleteBy', () => {
     expect(result[1]).toBe(3)
   })
 
+  it('should delete elements when splice is shadowed', () => {
+    const arr: any = [1, 2]
+    arr.splice = 'metadata'
+
+    const result = deleteBy(arr, [0])
+
+    expect(result).toHaveLength(1)
+    expect(result[0]).toBe(2)
+    expect(result.splice).toBe('metadata')
+  })
+
+  it('should not evaluate enumerable accessors while copying arrays', () => {
+    const arr: any = [1, 2]
+    let reads = 0
+    Object.defineProperty(arr, 'lazy', {
+      enumerable: true,
+      configurable: true,
+      get() {
+        reads++
+        throw new Error('unavailable')
+      },
+    })
+
+    const result = deleteBy(arr, [0])
+
+    expect(result).toHaveLength(1)
+    expect(result[0]).toBe(2)
+    expect(reads).toBe(0)
+    expect(Object.getOwnPropertyDescriptor(result, 'lazy')?.get).toBeTypeOf(
+      'function',
+    )
+  })
+
+  it('should not traverse inherited nested properties', () => {
+    const obj = Object.create({ inner: { a: 1, b: 2 } })
+
+    expect(deleteBy(obj, 'inner.a')).toBe(obj)
+  })
+
   it('should delete fractional numeric properties without shifting elements', () => {
     const arr: any = ['A', 'B']
     arr[0.5] = 'metadata'
