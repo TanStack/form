@@ -3,7 +3,7 @@ import { resolveDefaultOptions } from '../defaultOptions.lib'
 import { devtools } from '../devtoolsBridge.lib'
 import { visitAllFormFields } from '../FieldApi/fieldTraversal.lib'
 import { getBy, setBy } from '../utils.lib'
-import { applyServerState } from './formServerState.lib'
+import { applyServerStateUpdate } from './formServerState.lib'
 import type { AnyInternalFormApi, InternalFormApi } from './FormApi.lib'
 import type { FormValidator } from '../pipeline/validation/formValidators.public'
 import type { ValidatorTriggers } from '../pipeline/events.public'
@@ -25,7 +25,7 @@ type InternalFormValidator<TFormData> = Omit<
 // Funky form options are cool and all, but just using `any` killed our type inference internally.
 // This is hacky, but it should do.
 export type FormOptionsOfType<TFormData> = Omit<
-  FormOptions<TFormData, any, any, any, any, any>,
+  FormOptions<TFormData, any, any, unknown, any, any>,
   'validators' | 'listeners' | 'onSubmit' | 'onSubmitInvalid'
 > & {
   validators?: ReadonlyArray<InternalFormValidator<NoInfer<TFormData>>>
@@ -36,6 +36,9 @@ export type FormOptionsOfType<TFormData> = Omit<
 export type InternalFormOptions<TFormData> = FormOptionsOfType<TFormData> & {
   formId: string
 }
+
+export type InternalServerState<TFormData> =
+  InternalFormOptions<TFormData>['serverState']
 
 // This scales with the amount of top-level fields, with the setter operation
 // scaling with the amount of touched fields.
@@ -74,7 +77,6 @@ function notifyDevtoolsDefaultValuesUpdate(form: AnyInternalFormApi): void {
  *
  * Rough work includes:
  * - Async default values
- * - Server state changing (from something like useActionState)
  * - updating listeners and validators
  */
 export function updateFormOptions<TFormData>(
@@ -96,13 +98,14 @@ export function updateFormOptions<TFormData>(
     form._defaultValueCache = null
     form._options = {
       ...resolvedOptions,
+      serverState: undefined,
       defaultValues: didDefaultValuesChange
         ? resolvedOptions.defaultValues
         : oldOptions.defaultValues,
       formId: resolvedOptions.formId ?? oldOptions.formId,
     }
 
-    form._updateInstances(oldOptions)
+    form._updateInstances(form._options, oldOptions)
 
     if (didDefaultValuesChange) {
       batch(() => {
@@ -128,11 +131,9 @@ export function updateFormOptions<TFormData>(
       })
     }
 
-    applyServerState(
-      form,
-      form._options.serverState ?? null,
-      resolvedOptions.defaultValues,
-    )
+    if (resolvedOptions.serverState) {
+      applyServerStateUpdate(form, resolvedOptions.serverState)
+    }
     if (didDefaultValuesChange) notifyDevtoolsDefaultValuesUpdate(form)
     devtools().updateForm?.(form)
   })

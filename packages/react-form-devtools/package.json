@@ -26,6 +26,7 @@
     "test:lib": "vitest --passWithNoTests",
     "test:lib:dev": "pnpm test:lib --watch",
     "test:types": "tsc",
+    "test:build": "attw --pack",
     "build": "tsdown"
   },
   "type": "module",
@@ -54,7 +55,7 @@
     "dist"
   ],
   "dependencies": {
-    "@tanstack/devtools": "^0.12.2",
+    "@tanstack/devtools": "^0.17.0",
     "@tanstack/devtools-utils": "^0.5.0",
     "@tanstack/form-devtools": "workspace:*"
   },

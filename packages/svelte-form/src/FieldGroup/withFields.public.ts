@@ -1,4 +1,4 @@
-import { defineFieldGroupRuntime } from './withFields.lib'
+import { defineFieldGroupRuntime } from './withFields.lib.js'
 import type {
   FieldGroupFieldBindings,
   FieldGroupFieldBindingsProps,
@@ -16,9 +16,9 @@ import type {
 import type {
   SvelteTanStackFormComponents,
   WithoutFunction,
-} from '../Components.public'
-import type { FieldGroupApi } from './FieldGroupApi.public'
-import type { SvelteComponentTree } from '../AppForm/componentMap.public'
+} from '../Components.public.js'
+import type { FieldGroupApi } from './FieldGroupApi.public.js'
+import type { SvelteComponentTree } from '../AppForm/componentMap.public.js'
 
 declare const fieldGroupFieldsSymbol: unique symbol
 declare const fieldGroupFieldComponentsSymbol: unique symbol

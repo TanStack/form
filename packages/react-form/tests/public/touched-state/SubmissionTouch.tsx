@@ -1,5 +1,14 @@
 import React, { useState } from 'react'
-import { useForm } from '../../../src'
+import { createServerSubmit, useForm } from '../../../src'
+
+const defaultValues = {
+  profile: { contact: { name: '', email: '' }, other: '' },
+  outside: '',
+}
+const submit = createServerSubmit(
+  { defaultValues },
+  { onSubmit: () => undefined },
+)
 
 export function SubmissionTouch({
   onEmailSubmit,
@@ -8,16 +17,10 @@ export function SubmissionTouch({
 }) {
   const [showGroup, setShowGroup] = useState(true)
   const [showEmail, setShowEmail] = useState(false)
-  const [serverState, setServerState] = useState({
-    values: undefined,
-    validationResults: [],
-    submissionAttempts: 0,
-  })
+  const [serverState, setServerState] =
+    useState<Awaited<ReturnType<typeof submit>>>()
   const form = useForm({
-    defaultValues: {
-      profile: { contact: { name: '', email: '' }, other: '' },
-      outside: '',
-    },
+    defaultValues,
     serverState,
     errorVisibility: ({ state, fieldState }) =>
       state.isTouched && fieldState.meta.isTouched,
@@ -58,6 +61,23 @@ export function SubmissionTouch({
                 </group.Subscribe>
                 <button onClick={() => group.handleSubmit()}>
                   Submit group
+                </button>
+                <group.Subscribe selector={(state) => state.isSubmitted}>
+                  {(submitted) => (
+                    <output aria-label="Group submitted">
+                      {String(submitted)}
+                    </output>
+                  )}
+                </group.Subscribe>
+                <button
+                  onClick={() =>
+                    group.reset({
+                      keepSubmissionAttempts: true,
+                      keepSubmitStatus: true,
+                    })
+                  }
+                >
+                  Keep group submission
                 </button>
                 <button onClick={() => group.reset()}>Reset group</button>
               </>
@@ -147,14 +167,20 @@ export function SubmissionTouch({
         )}
       </form.Subscribe>
       <button onClick={() => form.handleSubmit()}>Submit form</button>
-      <button onClick={() => form.reset()}>Reset form</button>
       <button
         onClick={() =>
-          setServerState({
-            values: undefined,
-            validationResults: [],
-            submissionAttempts: 0,
+          form.reset(undefined, {
+            keepSubmissionAttempts: true,
+            keepSubmitStatus: true,
           })
+        }
+      >
+        Keep form submission
+      </button>
+      <button onClick={() => form.reset()}>Reset form</button>
+      <button
+        onClick={async () =>
+          setServerState(await submit({ value: form.state.values }))
         }
       >
         Apply server state

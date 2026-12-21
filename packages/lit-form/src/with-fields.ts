@@ -27,8 +27,8 @@ import type {
   LitFieldMethods,
   LitSubscribeMethod,
   TanStackFormController,
-} from './tanstack-form-controller.js'
-import type { LitForm } from './types.public.js'
+} from './tanstack-form-controller'
+import type { LitForm } from './types.public'
 
 declare const fieldGroupFieldsSymbol: unique symbol
 

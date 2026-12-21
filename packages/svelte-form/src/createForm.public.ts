@@ -1,12 +1,12 @@
-import { createInternalForm, initializeForm } from './createForm.svelte'
+import { createInternalForm, initializeForm } from './createForm.svelte.js'
 import type {
   AnyFormOptions,
   FormApi,
   FormOptions,
   GetFormErrorTypes,
 } from '@tanstack/form-core'
-import type { TanStackFormApi } from './formApiTypes.public'
-import type { DefaultSvelteFormComponentMap } from './AppForm/componentMap.public'
+import type { TanStackFormApi } from './formApiTypes.public.js'
+import type { DefaultSvelteFormComponentMap } from './AppForm/componentMap.public.js'
 
 export type CreateForm = <
   TFormData,

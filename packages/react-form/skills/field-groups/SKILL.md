@@ -12,6 +12,7 @@ metadata:
 requires: []
 sources:
   - TanStack/form:packages/react-form/src/FieldGroup/withFields.public.ts
+  - TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts
   - TanStack/form:packages/react-form/src/FieldGroup/FieldGroupApi.public.ts
   - TanStack/form:packages/react-form/tests/FieldGroupApi.test-d.tsx
   - TanStack/form:docs/framework/react/guides/field-groups.md
@@ -139,7 +140,7 @@ Use virtual names for field components, `getFieldValue`, `setFieldValue`, valida
 
 Field groups can contain other field groups. Pass the current `fields` API as the nested section's `form` and bind its slots to the current virtual names. A field node should have only one rendered field consumer; a watched dependency need not also render an input.
 
-When using registered controls, define the group through the application's `defineAppFieldGroup` returned by `createFormHook`. This preserves the registered field components on `fields.Field`. Read [app forms](../app-forms/SKILL.md) when setting up that hook.
+When using registered controls, define the group through the application's `defineAppFieldGroup` returned by `createFormHook`. Register controls required by `fields.Field` on that hook. A control added by one `useAppForm` call is outside the group definition's shared type. Read [app forms](../app-forms/SKILL.md) when setting up that hook.
 
 A field group reuses fields within the parent's lifecycle. It does not create a separate validation or submission boundary. `form.FormGroup` provides that scoped behavior and is a different feature. Field groups may compose; form groups must not nest.
 

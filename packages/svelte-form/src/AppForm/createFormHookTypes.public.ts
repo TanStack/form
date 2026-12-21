@@ -2,10 +2,10 @@ import type {
   AnySvelteFormComponentMap,
   SvelteComponentTree,
   SvelteFormComponents,
-} from './componentMap.public'
-import type { CompatibleFormComponents } from './formComponent.public'
-import type { TanStackFormApi } from '../formApiTypes.public'
-import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
+} from './componentMap.public.js'
+import type { CompatibleFormComponents } from './formComponent.public.js'
+import type { TanStackFormApi } from '../formApiTypes.public.js'
+import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public.js'
 import type {
   FormApi,
   FormOptions,

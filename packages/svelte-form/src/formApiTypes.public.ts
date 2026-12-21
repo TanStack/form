@@ -3,12 +3,12 @@ import type {
   FormDataOf,
   FormErrorTypesOf,
 } from '@tanstack/form-core/internals'
-import type { SvelteTanStackFormComponents } from './Components.public'
+import type { SvelteTanStackFormComponents } from './Components.public.js'
 import type {
   AnySvelteFormComponentMap,
   DefaultSvelteFormComponentMap,
   SvelteComponentTree,
-} from './AppForm/componentMap.public'
+} from './AppForm/componentMap.public.js'
 
 export interface SvelteFormSelectors<
   TFormData,

@@ -5,7 +5,7 @@ import type {
   FormOptions,
   GetSharedFormErrorTypes,
 } from '@tanstack/form-core'
-import type { TanStackFormController } from './tanstack-form-controller.js'
+import type { TanStackFormController } from './tanstack-form-controller'
 
 /**
  * A type helper for forms passed to reusable Lit components.

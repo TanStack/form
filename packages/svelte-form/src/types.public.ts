@@ -9,8 +9,8 @@ import type {
 import type {
   AnySvelteFormComponentMap,
   DefaultSvelteFormComponentMap,
-} from './AppForm/componentMap.public'
-import type { TanStackFormApi } from './formApiTypes.public'
+} from './AppForm/componentMap.public.js'
+import type { TanStackFormApi } from './formApiTypes.public.js'
 
 type ComponentOrDefault<TComponents> =
   TComponents extends AnySvelteFormComponentMap

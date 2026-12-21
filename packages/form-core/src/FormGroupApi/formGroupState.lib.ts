@@ -99,6 +99,7 @@ export function createFormGroupStateAtom<
         isInvalid,
         canSubmit: !group._isSubmitting.get() && !isInvalid,
         isSubmitting: group._isSubmitting.get(),
+        isSubmitted: group._isSubmitted.get(),
         isSubmitSuccessful: group._isSubmitSuccessful.get(),
         isValidating: groupMeta.isValidating,
         submissionAttempts: group._submissionAttempts.get(),
@@ -150,6 +151,7 @@ export function getFormGroupStateOverrides(
       )
     },
     isSubmitting: () => group._isSubmitting.get(),
+    isSubmitted: () => group._isSubmitted.get(),
     isSubmitSuccessful: () => group._isSubmitSuccessful.get(),
     isValidating: () => {
       const meta = group._groupField._getBaseMeta()

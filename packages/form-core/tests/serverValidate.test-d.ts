@@ -1,19 +1,142 @@
 import { describe, expectTypeOf, it } from 'vitest'
 import { z } from 'zod'
-import { validateServerValues } from '../src/internals'
-import { formOptions } from '../src'
+import { createServerSubmit, formOptions } from '../src'
 import type {
+  AnyFormOptions,
   FieldValidators,
   FormApi,
   FormGroupValidators,
-  FormattedValidationErrorMap,
-  FormattedValidationResult,
-  ServerFormState,
+  ServerSubmitHandler,
+  ServerSubmitOptions,
+  ServerSubmitReturnFor,
 } from '../src'
 
 type Values = { name: string }
 
 describe('server validation types', () => {
+  it('infers the submit callback and result for a custom adapter', async () => {
+    function createAdapter<
+      TOptions extends AnyFormOptions,
+      TResult extends ServerSubmitReturnFor<TOptions>,
+      TArgs extends unknown[] = [],
+    >(
+      options: TOptions,
+      onSubmit: ServerSubmitHandler<TOptions, TResult, TArgs>,
+    ) {
+      const submit = createServerSubmit(options, { onSubmit })
+      return (value: TOptions['defaultValues'], ...args: TArgs) =>
+        submit({ value }, ...args)
+    }
+
+    const options = formOptions({
+      defaultValues: { name: '' },
+      validators: [
+        { triggers: ['change'], run: () => undefined },
+        {
+          triggers: ['server'],
+          run: z.object({ name: z.string().transform((name) => name.length) }),
+        },
+      ],
+    })
+    const save = createAdapter(
+      options,
+      async ({ value, validatorOutputs, createOutput }, id: number) => {
+        expectTypeOf(value).toEqualTypeOf<Values>()
+        expectTypeOf(validatorOutputs).toEqualTypeOf<
+          [undefined, { name: number }]
+        >()
+        return createOutput({ id, length: validatorOutputs[1].name })
+      },
+    )
+    expectTypeOf(save).parameters.toEqualTypeOf<[Values, number]>()
+    const result = await save({ name: 'Tony' }, 1)
+    expectTypeOf(result.values).toEqualTypeOf<Values | undefined>()
+    if (result.success)
+      expectTypeOf(result.data).toEqualTypeOf<{ id: number; length: number }>()
+    // @ts-expect-error Return data through createOutput.
+    createAdapter(options, () => ({ id: 1 }))
+  })
+
+  it('rejects passing the entire onSubmit context to a server action', () => {
+    const options = { defaultValues: { name: '' } }
+    const save = createServerSubmit(options, { onSubmit: () => undefined })
+    formOptions({
+      ...options,
+      // @ts-expect-error The form API cannot be serialized for a server action.
+      onSubmit: save,
+    })
+  })
+
+  it('types restored values as optional form values', async () => {
+    const value = { name: 'Tony' }
+    const submit = createServerSubmit(
+      { defaultValues: value },
+      { onSubmit: () => undefined },
+    )
+    const result = await submit({ value })
+    expectTypeOf(result.values).toEqualTypeOf<Values | undefined>()
+    // @ts-expect-error Submitted values must match the form.
+    await submit({ value: { name: 1 } })
+  })
+
+  it('requires complete reset values and accepts client reset options', () => {
+    createServerSubmit(
+      { defaultValues: { name: '', password: '' } },
+      {
+        onSubmit: ({ reset, value }) => {
+          reset()
+          reset(value, {
+            keepSubmitStatus: true,
+            keepSubmissionAttempts: true,
+            updateDefaultValues: false,
+          })
+          // @ts-expect-error A reset must include the password field.
+          reset({ name: 'Tony' })
+          // @ts-expect-error The server cannot run an updater on client values.
+          reset(() => value)
+        },
+      },
+    )
+  })
+
+  it('requires synchronous, complete restoration snapshots', () => {
+    const options = { defaultValues: { name: '', password: '' } }
+    createServerSubmit(options, {
+      // @ts-expect-error A restored snapshot must include the password field.
+      getValuesToRestore: (value) => ({ name: value.name }),
+      onSubmit: () => undefined,
+    })
+    createServerSubmit(options, {
+      // @ts-expect-error Restoration is synchronous.
+      getValuesToRestore: async (value) => value,
+      onSubmit: () => undefined,
+    })
+  })
+
+  it('infers required and optional arguments after the submitted values', async () => {
+    const save = createServerSubmit(
+      { defaultValues: { name: '' } },
+      {
+        onSubmit: async (
+          { value, createOutput },
+          id: number,
+          draft?: boolean,
+        ) => createOutput({ id, name: value.name, draft }),
+      },
+    )
+    expectTypeOf(save).parameters.toEqualTypeOf<
+      [ServerSubmitOptions<Values>, number, boolean?]
+    >()
+    const result = await save({ value: { name: 'Tony' } }, 1)
+    if (result.success) {
+      expectTypeOf(result.data).toEqualTypeOf<{
+        id: number
+        name: string
+        draft: boolean | undefined
+      }>()
+    }
+  })
+
   it('preserves server schema values and output inference', async () => {
     const options = formOptions({
       defaultValues: { name: '' },
@@ -26,65 +149,57 @@ describe('server validation types', () => {
         },
       ],
     })
-    const result = await validateServerValues(options, { name: 'Tony' })
-    if (!result.success) throw new Error('Expected success')
 
-    expectTypeOf(result.values).toEqualTypeOf<Values>()
-    expectTypeOf(result.validatorOutputs).toEqualTypeOf<
-      [{ nameLength: number }]
-    >()
-    expectTypeOf<null | FormattedValidationErrorMap<Values>>().toExtend<
-      ServerFormState<Values>['validationResults'][number]['result']
-    >()
-  })
-
-  it('preserves the form value shape in failed server results', async () => {
-    const options = formOptions({
-      defaultValues: { name: '' },
-      validators: [
-        {
-          run: ({ createErrorMap }) =>
-            createErrorMap({ fields: { name: 'Name is required' } }),
-          triggers: ['server'],
-        },
-      ],
-    })
-    const result = await validateServerValues(options, { name: '' })
-    if (result.success) throw new Error('Expected failure')
-
-    expectTypeOf(result.serverState).toEqualTypeOf<ServerFormState<Values>>()
-    expectTypeOf<
-      (typeof result.serverState.validationResults)[number]['result']
-    >().toEqualTypeOf<FormattedValidationResult<Values>>()
-  })
-
-  it('accepts server errors independently of client validator error shapes', () => {
-    const issue = { message: 'Invalid name', code: 400 }
-    const serverState: ServerFormState<Values> = {
-      values: { name: 'Tony' },
-      validationResults: [{ validatorIndex: 0, result: [issue], output: null }],
-      submissionAttempts: 1,
-    }
-
-    formOptions({
-      defaultValues: { name: '' },
-      serverState,
-      validators: [
-        {
-          run: () => ({ message: 'Different issue', reason: 'missing' }),
-          triggers: ['server'],
-        },
-      ],
-    })
-
-    formOptions({
-      defaultValues: { name: '' },
-      serverState: {
-        ...serverState,
-        // @ts-expect-error Server values must match the form's value shape.
-        values: { name: 123 },
+    const submit = createServerSubmit(options, {
+      getValuesToRestore: (value) => {
+        expectTypeOf(value).toEqualTypeOf<Values>()
+        return value
+      },
+      onSubmit: (ctx) => {
+        expectTypeOf(ctx.validatorOutputs).toEqualTypeOf<
+          [{ nameLength: number }]
+        >()
+        expectTypeOf(ctx.value).toEqualTypeOf<Values>()
+        if (!ctx.value.name) return ctx.createErrorMap()
+        return ctx.createOutput(ctx.validatorOutputs[0].nameLength)
       },
     })
+    expectTypeOf(submit).parameters.toEqualTypeOf<
+      [ServerSubmitOptions<Values>]
+    >()
+    const result = await submit({ value: { name: 'Tony' } })
+    if (result.success)
+      expectTypeOf(result.data).toEqualTypeOf<number | undefined>()
+    // @ts-expect-error Return data through createOutput.
+    createServerSubmit(options, { onSubmit: () => ({ id: 1 }) })
+  })
+
+  it('infers callback issues through onSubmit and only explicit outputs as data', async () => {
+    const options = { defaultValues: { name: '' } }
+    const save = createServerSubmit(options, {
+      onSubmit: async ({ value, createValidationError, createOutput }) => {
+        if (!value.name)
+          return createValidationError({ message: 'Required', code: 42 })
+        return createOutput({ id: value.name })
+      },
+    })
+    const result = await save({ value: options.defaultValues })
+    if (result.success)
+      expectTypeOf(result.data).toEqualTypeOf<{ id: string }>()
+    formOptions({
+      ...options,
+      serverState: result,
+      onSubmit: ({ value }) => save({ value }),
+      onSubmitInvalid: ({ formApi }) => {
+        expectTypeOf(formApi.state.errors).toEqualTypeOf<
+          Array<{ message: string; code: number }>
+        >()
+      },
+    })
+    const empty = await createServerSubmit(options, { onSubmit: () => {} })({
+      value: options.defaultValues,
+    })
+    if (empty.success) expectTypeOf(empty.data).toBeUndefined()
   })
 
   it('excludes schema outputs and client-only errors from server state types', () => {
@@ -119,8 +234,12 @@ describe('server validation types', () => {
       ],
     })
 
-    expectTypeOf(lengthOptions.serverState).toEqualTypeOf<
-      typeof uppercaseOptions.serverState
+    const saveLength = createServerSubmit(lengthOptions, { onSubmit: () => {} })
+    const saveUppercase = createServerSubmit(uppercaseOptions, {
+      onSubmit: () => {},
+    })
+    expectTypeOf(saveLength).returns.toEqualTypeOf<
+      ReturnType<typeof saveUppercase>
     >()
   })
 

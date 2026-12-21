@@ -2,10 +2,10 @@ import {
   createFormContext,
   fieldComponentFactory,
   prepareFormComponent,
-} from './helperFactories.lib'
-import type { FieldComponentHelper } from './fieldComponent.public'
-import type { FormComponentHelper } from './formComponent.public'
-import type { FormContextHelper } from './formContext.public'
+} from './helperFactories.lib.js'
+import type { FieldComponentHelper } from './fieldComponent.public.js'
+import type { FormComponentHelper } from './formComponent.public.js'
+import type { FormContextHelper } from './formContext.public.js'
 
 /**
  * Prepares reusable components for registration with `createFormHook`.

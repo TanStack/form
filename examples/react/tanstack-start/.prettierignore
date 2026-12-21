@@ -1,4 +1,1 @@
-**/build
-**/public
-pnpm-lock.yaml
-routeTree.gen.ts
+src/routeTree.gen.ts

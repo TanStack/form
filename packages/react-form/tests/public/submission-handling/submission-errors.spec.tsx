@@ -9,6 +9,87 @@ describe.each([
   { scope: 'form', Component: FormSubmissionErrors },
   { scope: 'group', Component: GroupSubmissionErrors },
 ])('$scope submission exceptions', ({ Component }) => {
+  it('cancels validation on retry without losing the previous success', async () => {
+    const retry = promiseWithResolvers<string | null>()
+    const validate = vi.fn(() => retry.promise).mockResolvedValueOnce(null)
+    const submit = vi.fn(() => null)
+    const screen = await render(
+      <Component submit={submit} validate={validate} />,
+    )
+    const save = screen.getByRole('button', { name: 'Submit' })
+    const success = screen.getByLabelText('Submit successful')
+    await save.click()
+    await expect.element(success).toHaveTextContent('true')
+    await save.click()
+    await expect.poll(() => validate.mock.calls.length).toBe(2)
+    await expect.element(success).toHaveTextContent('true')
+    await screen.getByText('Keep status').click()
+    await expect
+      .element(screen.getByLabelText('Submission result'))
+      .toHaveTextContent('Resolved: []')
+    retry.resolve(null)
+    await expect
+      .element(screen.getByLabelText('Submitting'))
+      .toHaveTextContent('false')
+    await expect.element(success).toHaveTextContent('true')
+    await expect
+      .element(screen.getByLabelText('Submitted'))
+      .toHaveTextContent('true')
+    expect(submit).toHaveBeenCalledOnce()
+  })
+
+  it('ignores a superseded callback while the replacement is pending', async () => {
+    const first = promiseWithResolvers<string | null>()
+    const second = promiseWithResolvers<string | null>()
+    const submit = vi
+      .fn(() => second.promise)
+      .mockReturnValueOnce(first.promise)
+    const screen = await render(<Component submit={submit} />)
+    const save = screen.getByRole('button', { name: 'Submit' })
+    await save.click()
+    await expect.poll(() => submit.mock.calls.length).toBe(1)
+    await screen.getByText('Keep status').click()
+    await save.click()
+    await expect.poll(() => submit.mock.calls.length).toBe(2)
+    first.resolve(null)
+    await expect
+      .element(screen.getByLabelText('Submission result'))
+      .toHaveTextContent('Resolved: []')
+    await expect
+      .element(screen.getByLabelText('Submitted'))
+      .toHaveTextContent('false')
+    second.resolve('Taken')
+    await expect
+      .element(screen.getByLabelText('Submitted'))
+      .toHaveTextContent('true')
+    await expect
+      .element(screen.getByLabelText('Submit successful'))
+      .toHaveTextContent('false')
+  })
+
+  it('retains the failed outcome when clearing validation errors', async () => {
+    const screen = await render(
+      <Component submit={() => null} validate={() => 'Required'} />,
+    )
+    await screen.getByRole('button', { name: 'Submit' }).click()
+    await expect
+      .element(screen.getByLabelText('Submitted'))
+      .toHaveTextContent('true')
+    await expect
+      .element(screen.getByLabelText('Valid', { exact: true }))
+      .toHaveTextContent('false')
+    await screen.getByText('Keep status').click()
+    await expect
+      .element(screen.getByLabelText('Valid', { exact: true }))
+      .toHaveTextContent('true')
+    await expect
+      .element(screen.getByLabelText('Submitted'))
+      .toHaveTextContent('true')
+    await expect
+      .element(screen.getByLabelText('Submit successful'))
+      .toHaveTextContent('false')
+  })
+
   it('rejects an unhandled submit exception after cleanup and allows retry', async () => {
     const error = new Error('Save failed')
     const submit = vi.fn().mockRejectedValueOnce(error).mockResolvedValue(null)
@@ -18,6 +99,9 @@ describe.each([
     await expect
       .element(screen.getByRole('status', { name: 'Submission result' }))
       .toHaveTextContent('Rejected: Save failed')
+    await expect
+      .element(screen.getByLabelText('Submitted'))
+      .toHaveTextContent('true')
     await expect
       .element(screen.getByRole('status', { name: 'Submitting', exact: true }))
       .toHaveTextContent('false')

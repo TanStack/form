@@ -4,9 +4,9 @@ import type {
   SvelteComponentTree,
   SvelteFormComponentMap,
   SvelteFormComponents,
-} from './componentMap.public'
-import type { TanStackFormApi } from '../formApiTypes.public'
-import type { ComponentExports, NotUnion, OmitProps } from '../utils.lib'
+} from './componentMap.public.js'
+import type { TanStackFormApi } from '../formApiTypes.public.js'
+import type { ComponentExports, NotUnion, OmitProps } from '../utils.lib.js'
 
 declare const formComponentSymbol: unique symbol
 

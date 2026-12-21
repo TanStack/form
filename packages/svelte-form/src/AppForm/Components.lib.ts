@@ -1,11 +1,11 @@
-import { attachSvelteFormComponents } from '../createForm.svelte'
-import { bindFormComponent } from './helperFactories.lib'
+import { attachSvelteFormComponents } from '../createForm.svelte.js'
+import { bindFormComponent } from './helperFactories.lib.js'
 import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
-import type { InternalSvelteFormApi } from '../createForm.svelte'
+import type { InternalSvelteFormApi } from '../createForm.svelte.js'
 import type {
   SvelteComponentTree,
   SvelteFormComponents,
-} from './componentMap.public'
+} from './componentMap.public.js'
 
 export function attachSvelteAppFormComponents(
   form: AnyInternalFormApi,

@@ -27,12 +27,12 @@ import type {
   Snippet,
   SvelteComponent,
 } from 'svelte'
-import type { SvelteFieldComponentsType } from './fieldComponentsType.lib'
-import type { SvelteComponentTree } from './AppForm/componentMap.public'
+import type { SvelteFieldComponentsType } from './fieldComponentsType.lib.js'
+import type { SvelteComponentTree } from './AppForm/componentMap.public.js'
 import type {
   AcceptsFieldBrand,
   ExactFieldBrand,
-} from './AppForm/fieldComponent.lib'
+} from './AppForm/fieldComponent.lib.js'
 
 export type WithoutFunction<T> = {
   [K in keyof T as T[K] extends Function ? never : K]: T[K]

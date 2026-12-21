@@ -81,9 +81,10 @@ export class SubmissionAttempt<TError = any> {
   readonly value: any
   /** Metadata captured before submission notifications and validation. */
   readonly submitMeta: unknown
+  /** An undefined outcome means validation was canceled. */
   private readonly onFinish: (
     attempt: SubmissionAttempt<TError>,
-    successful: boolean,
+    successful: boolean | undefined,
   ) => void
 
   /**
@@ -126,7 +127,7 @@ export class SubmissionAttempt<TError = any> {
 
   constructor(
     input: SubmissionInput,
-    onFinish: (attempt: SubmissionAttempt<TError>, successful: boolean) => void,
+    onFinish: SubmissionAttempt<TError>['onFinish'],
   ) {
     this.value = input.value
     this.submitMeta = input.submitMeta
@@ -136,7 +137,7 @@ export class SubmissionAttempt<TError = any> {
 
     visitFieldSubtree(input.node, (field) => {
       if (
-        field._listenerInstances?.length ||
+        field._listenerInstances ||
         field.form._watchingListenerFields.has(field.name)
       ) {
         this.fieldsToNotify.push(field)
@@ -146,7 +147,7 @@ export class SubmissionAttempt<TError = any> {
       // Unlike listeners, we don't need watching validators
       // - Groups should only care about subfields
       // - Forms check all fields anyway
-      if (!validators?.length) return
+      if (!validators) return
 
       this.fieldsToValidate.set(field, {
         value: getBy(input.values, field.name),
@@ -217,7 +218,7 @@ export class SubmissionAttempt<TError = any> {
     this.attached = false
     batch(() => {
       this.controller.abort()
-      this.onFinish(this, false)
+      this.onFinish(this, undefined)
       this.resolve([])
       this.runs.cancelAll()
     })

@@ -116,7 +116,7 @@ import { getFormHookHelpers } from '@tanstack/react-form'
 import type { ReactForm } from '@tanstack/react-form'
 import type { ReactNode } from 'react'
 
-interface FormElementProps {
+export interface FormElementProps {
   form: ReactForm
   children?: ReactNode
 }
@@ -169,6 +169,32 @@ And we're done! At the bottom of the page, you can see a larger snippet with som
 ## Additional features
 
 We've covered the basics of creating a form component. There are a few more things you can do with form components:
+
+### Accessing form components of any form
+
+You can use `ReactForm` to type a `form` prop that accepts any React form. To access the form components you registered, you'll need a type alias that includes those components.
+
+You can define the alias alongside `useAppForm` and use it for any form you create with that hook.
+
+```ts
+import { createFormHook } from '@tanstack/react-form'
+import { FormElementComponent } from './FormElement'
+import type { ReactForm } from '@tanstack/react-form'
+
+export const { useAppForm, appFormOptions } = createFormHook({
+  formComponents: {
+    Form: FormElementComponent,
+  },
+})
+
+// Pass the type of the `appFormOptions` function itself to ReactForm.
+export type AnyAppForm = ReactForm<typeof appFormOptions>
+
+interface ExampleProps {
+  // The component can render <form.Form />.
+  form: AnyAppForm
+}
+```
 
 ### Components without a `form` prop
 

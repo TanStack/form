@@ -8,7 +8,7 @@ export function UnmountGroupSubmission({
   onResult,
 }: {
   validate: () => null | Promise<string | null>
-  submit: () => null | Promise<string | null>
+  submit: (signal: AbortSignal) => null | Promise<string | null>
   onInvalid: () => void
   onResult: (errors: unknown) => void
 }) {
@@ -16,8 +16,8 @@ export function UnmountGroupSubmission({
   const [result, setResult] = useState('Pending')
   const form = useForm({
     defaultValues: { details: { name: 'submitted' } },
-    onSubmit: async ({ createErrorMap }) => {
-      const error = await submit()
+    onSubmit: async ({ createErrorMap, signal }) => {
+      const error = await submit(signal)
       return createErrorMap(error ? { form: error } : {})
     },
     onSubmitInvalid: onInvalid,
@@ -28,8 +28,8 @@ export function UnmountGroupSubmission({
       {showGroup && (
         <form.FormGroup
           name="details"
-          onSubmit={async ({ createErrorMap }) => {
-            const error = await submit()
+          onSubmit={async ({ createErrorMap, signal }) => {
+            const error = await submit(signal)
             return createErrorMap(error ? { form: error } : {})
           }}
           onSubmitInvalid={onInvalid}

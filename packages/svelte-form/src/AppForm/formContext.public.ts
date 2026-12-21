@@ -1,5 +1,5 @@
 import type { AnyFormOptions, FormOptionsApi } from '@tanstack/form-core'
-import type { SvelteForm } from '../types.public'
+import type { SvelteForm } from '../types.public.js'
 
 /**
  * A typed form context, made with Svelte's own `createContext`: a getter and a

@@ -1,4 +1,4 @@
-import type { SvelteComponentTree } from './AppForm/componentMap.public'
+import type { SvelteComponentTree } from './AppForm/componentMap.public.js'
 
 declare const fieldComponentsSymbol: unique symbol
 

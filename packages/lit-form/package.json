@@ -26,8 +26,8 @@
     "test:types:ts59": "tsc",
     "test:lib": "vitest",
     "test:lib:dev": "pnpm run test:lib --watch",
-    "test:build": "publint --strict",
-    "build": "tsc -p tsconfig.build.json"
+    "test:build": "attw --pack",
+    "build": "tsdown"
   },
   "type": "module",
   "types": "dist/index.d.ts",

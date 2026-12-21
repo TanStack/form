@@ -1,0 +1,195 @@
+import React from 'react'
+import { expectTypeOf } from 'vitest'
+import z from 'zod'
+import { createFormHook, getFormHookHelpers } from '../../../src'
+import type { ReactForm } from '../../../src'
+
+function TextInput({ label }: { label: string }) {
+  return <input aria-label={label} />
+}
+
+function DatePickerInput({ min }: { min: string }) {
+  return <input type="date" min={min} />
+}
+
+function SubmitButton({ label }: { label: string }) {
+  return <button type="submit">{label}</button>
+}
+
+const { useAppForm, appFormOptions } = createFormHook({
+  fieldComponents: { TextInput },
+  formComponents: { SubmitButton },
+})
+
+function ReusableSection({ form }: { form: ReactForm<typeof appFormOptions> }) {
+  return <form.SubmitButton label="Save" />
+}
+
+export function InlineForm() {
+  const form = useAppForm({
+    defaultValues: { startDate: '' },
+    fieldComponents: { DatePickerInput },
+  })
+
+  return (
+    <>
+      <form.Field name="startDate">
+        {(field) => (
+          <>
+            <field.TextInput label="Start date" />
+            <field.DatePickerInput min="2026-01-01" />
+            {/* @ts-expect-error the local component still requires min */}
+            <field.DatePickerInput />
+          </>
+        )}
+      </form.Field>
+      <ReusableSection form={form} />
+    </>
+  )
+}
+
+const baseOpts = appFormOptions({
+  defaultValues: { startDate: '' },
+  onSubmitMeta: { draft: false },
+  validators: [
+    { run: ({ value, createOutput }) => createOutput(value.startDate.trim()) },
+  ],
+})
+
+const sharedOpts = appFormOptions({
+  ...baseOpts,
+  fieldComponents: { DatePickerInput },
+})
+
+function SplitSection({ form }: { form: ReactForm<typeof sharedOpts> }) {
+  return (
+    <form.Field name="startDate">
+      {(field) => {
+        expectTypeOf(field.value).toEqualTypeOf<string>()
+        return (
+          <>
+            <field.TextInput label="Start date" />
+            <field.DatePickerInput min="2026-01-01" />
+          </>
+        )
+      }}
+    </form.Field>
+  )
+}
+
+export function SharedForm() {
+  const form = useAppForm(sharedOpts)
+
+  return (
+    <>
+      <form.Field name="startDate">
+        {(field) => {
+          expectTypeOf(field.TextInput).toEqualTypeOf<typeof TextInput>()
+          expectTypeOf(field.DatePickerInput).toEqualTypeOf<
+            typeof DatePickerInput
+          >()
+          return null
+        }}
+      </form.Field>
+      <SplitSection form={form} />
+      <ReusableSection form={form} />
+    </>
+  )
+}
+
+export function UnextendedForm() {
+  const form = useAppForm(baseOpts)
+
+  return (
+    <>
+      <form.Field name="startDate">
+        {(field) => {
+          expectTypeOf(field).not.toHaveProperty('DatePickerInput')
+          return <field.TextInput label="Start date" />
+        }}
+      </form.Field>
+      {/* @ts-expect-error this section requires the local date picker */}
+      <SplitSection form={form} />
+    </>
+  )
+}
+
+export function SharedFormWithSubmit() {
+  const form = useAppForm({
+    ...sharedOpts,
+    onSubmit: ({ value, validatorOutputs, meta }) => {
+      expectTypeOf(validatorOutputs).toEqualTypeOf<[string]>()
+      expectTypeOf(meta).toEqualTypeOf<{ draft: boolean }>()
+      expectTypeOf(value).toEqualTypeOf<{ startDate: string }>()
+    },
+  })
+
+  return <SplitSection form={form} />
+}
+
+const { fieldComponent } = getFormHookHelpers()
+const { useAppForm: useStrictForm } = createFormHook({
+  fieldComponents: {
+    TextInput: fieldComponent.strict<string>()({ component: TextInput }),
+  },
+})
+
+export function StrictFieldComponents() {
+  const form = useStrictForm({
+    defaultValues: { name: '', startDate: new Date('2026-01-01') },
+    fieldComponents: {
+      DatePickerInput: fieldComponent.strict<Date>()({
+        component: DatePickerInput,
+      }),
+    },
+  })
+
+  return (
+    <>
+      <form.Field name="name">
+        {(field) => {
+          expectTypeOf(field).not.toHaveProperty('DatePickerInput')
+          return <field.TextInput label="Name" />
+        }}
+      </form.Field>
+      <form.Field name="startDate">
+        {(field) => {
+          expectTypeOf(field).not.toHaveProperty('TextInput')
+          return <field.DatePickerInput min="2026-01-01" />
+        }}
+      </form.Field>
+    </>
+  )
+}
+
+const schema = z.object({ startDate: z.string() })
+const strictOpts = appFormOptions.strictSchema(schema, {
+  defaultValues: { startDate: '' },
+  fieldComponents: { DatePickerInput },
+})
+const looseOpts = appFormOptions.looseSchema(schema, {
+  defaultValues: { startDate: null },
+  fieldComponents: { DatePickerInput },
+})
+
+export function SchemaForms() {
+  const strict = useAppForm(strictOpts)
+  const loose = useAppForm(looseOpts)
+
+  return (
+    <>
+      <strict.Field name="startDate">
+        {(field) => {
+          expectTypeOf(field.value).toEqualTypeOf<string>()
+          return <field.DatePickerInput min="2026-01-01" />
+        }}
+      </strict.Field>
+      <loose.Field name="startDate">
+        {(field) => {
+          expectTypeOf(field.value).toEqualTypeOf<string | null>()
+          return <field.DatePickerInput min="2026-01-01" />
+        }}
+      </loose.Field>
+    </>
+  )
+}

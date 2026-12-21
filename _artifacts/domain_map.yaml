@@ -1,6 +1,6 @@
 library:
   name: TanStack Form
-  version: 2.0.0-alpha.3
+  version: 2.0.0-alpha.4
   repository: https://github.com/TanStack/form
   description: Typed form state and validation shared by framework adapters.
   primary_framework: framework-agnostic
@@ -23,6 +23,9 @@ domains:
   - name: React rendering
     slug: react-rendering
     description: Select reactive form state at the component that needs it.
+  - name: Server submission
+    slug: server-submission
+    description: Validate form submissions on the server and restore results before and after hydration.
 skills:
   - name: form-options
     slug: form-options
@@ -37,6 +40,7 @@ skills:
       - looseSchema
       - defaultValues
       - option reuse
+      - reset defaults, submission status and attempt counts after saving
       - onSubmitMeta defaults and per-attempt overrides
       - recursive field paths and reachable value unions
     tasks:
@@ -135,6 +139,7 @@ skills:
       - when
       - skipOnSubmit
       - triggerDebounceMs
+      - server triggers and independent client submit checks
       - bailIfInvalid
       - watchFields
       - createErrorMap
@@ -219,6 +224,7 @@ skills:
     covers:
       - createFormHook
       - optional field and form component registration
+      - per-form fieldComponents on useAppForm and appFormOptions
       - getFormHookHelpers
       - fieldComponent
       - formComponent
@@ -405,6 +411,7 @@ skills:
     covers:
       - FormGroup
       - group.handleSubmit
+      - group.reset and step submission outcomes
       - group.Subscribe
       - group error types and ValidationIssue fallback
       - parent metadata defaults and explicit forwarding to final submission
@@ -539,7 +546,116 @@ skills:
         source: packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx
         priority: HIGH
         status: active
+  - name: custom-server-submission
+    slug: custom-server-submission
+    domain: server-submission
+    description: Build a custom transport for form submissions when a dedicated framework integration does not fit.
+    type: core
+    packages:
+      - '@tanstack/form-core'
+    covers:
+      - createServerSubmit
+      - Server triggers and validatorOutputs
+      - ServerSubmitHandler and ServerSubmitReturnFor
+      - Native snapshots and serverState
+      - Server-requested resets
+    tasks:
+      - Connect an existing request handler to shared validation and return typed submission results.
+      - Use shared formOptions to type a reusable adapter's submit callback and forwarded arguments.
+      - Decode a native POST and restore only safe values, errors and status after a page load.
+    failure_modes:
+      - mistake: Forward the client submit context to the server
+        mechanism: The context includes a form API that cannot be serialized.
+        correct_pattern: Send editable values and supply trusted additional arguments on the server.
+        source: packages/form-core/tests/serverValidate.test-d.ts
+        priority: HIGH
+        status: active
+      - mistake: Return unfiltered values from a failed native submission
+        mechanism: Native submissions restore submitted input by default even when server validation fails.
+        correct_pattern: Select a safe complete snapshot or omit it with getValuesToRestore. Check reset values separately.
+        source: packages/form-core/tests/serverValidate.spec.ts
+        priority: CRITICAL
+        status: active
+      - mistake: Expect a later serverState snapshot to replace edits
+        mechanism: Only the initial result restores a snapshot.
+        correct_pattern: Request a reset explicitly when the server should replace current values.
+        source: packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx
+        priority: HIGH
+        status: active
+  - name: nextjs-server-actions
+    slug: nextjs-server-actions
+    domain: server-submission
+    description: Submit typed values and native FormData through Next.js Server Actions.
+    type: framework
+    packages:
+      - '@tanstack/react-form-nextjs'
+    covers:
+      - createNextActions
+      - useFormSubmit
+      - Server Actions and Client Components
+      - Native decoding and safe restoration
+    tasks:
+      - Return server validation errors through a Next.js Server Action after hydration.
+      - Keep a form usable before hydration and restore only safe values after a native submission.
+    failure_modes:
+      - mistake: Return a native snapshot containing a password
+        mechanism: Returning the full decoded value from getValuesToRestore includes sensitive fields even on failure.
+        correct_pattern: Supply getValuesToRestore alongside decode. Return a complete safe snapshot or undefined. Keep reset values safe as well.
+        source: packages/react-form-nextjs/src/createNextActions.ts
+        priority: CRITICAL
+        status: active
+      - mistake: Pass submit alone to the Next.js hook
+        mechanism: The hook needs both the typed submit function and an action that accepts FormData.
+        correct_pattern: Supply both decode and getValuesToRestore for native support or return submit(value) from the hydrated callback directly.
+        source: packages/react-form-nextjs/tests/public/next-actions/next-actions.test-d.ts
+        priority: HIGH
+        status: active
+  - name: start-server-functions
+    slug: start-server-functions
+    domain: server-submission
+    description: Send form values through a Start server function and restore native results through a loader.
+    type: framework
+    packages:
+      - '@tanstack/react-form-start'
+    covers:
+      - createStartForm and its createStartSubmit method
+      - useFormSubmit
+      - withServerFn and getServerState
+      - withRouteHandler and serverContext
+      - forwarding middleware context to onSubmit
+    tasks:
+      - Connect a hydrated form to a Start server function with server validation.
+      - Restore a native submission once after redirecting to a Start route.
+      - Render a native POST result directly in the current route without a cookie.
+    failure_modes:
+      - mistake: Disable persistence when the destination needs the result
+        mechanism: The server function saves native results before onResult unless persist is false or its predicate returns false.
+        correct_pattern: Keep persistence enabled and read getServerState once through a server function in the destination loader.
+        source: packages/react-form-start/tests/public/start-submit/start-submit.spec.ts
+        priority: HIGH
+        status: active
+      - mistake: Send FormData programmatically to the redirect strategy
+        mechanism: Only the route strategy accepts FormData from a programmatic server function call.
+        correct_pattern: POST to the server function URL for redirects or pass request.formData() through the route strategy.
+        source: packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts
+        priority: HIGH
+        status: active
 tensions:
+  - name: Shared validation and server-only code
+    skills:
+      - schema-validation
+      - custom-server-submission
+      - nextjs-server-actions
+      - start-server-functions
+    description: Shared validators give immediate feedback but ship to the browser even when a server trigger and skipOnSubmit prevent client execution.
+    implication: Share rules the browser needs. Keep database access, private rules and server-only schemas in server code called by the server onSubmit.
+  - name: Hydrated submission versus native restoration
+    skills:
+      - custom-server-submission
+      - nextjs-server-actions
+      - start-server-functions
+    description: The hydrated form already has editable values. A native POST may need to restore them after a page load.
+    implication: Return the full result to the hydrated form and explicitly select safe values for native restoration.
   - name: Event side effects versus validation and rendering
     skills:
       - listeners
@@ -590,6 +706,24 @@ tensions:
     description: Typed props check each component boundary, while a context hook cannot establish provider compatibility from its type.
     implication: Prefer typed props for extracted sections; use context when avoiding intermediate props is needed and keep provider compatibility explicit.
 cross_references:
+  - from: schema-validation
+    to: custom-server-submission
+    reason: Without a suitable integration, the application must carry server validation results through its own transport.
+  - from: custom-server-submission
+    to: schema-validation
+    reason: Shared schemas provide parsed input to the server callback.
+  - from: custom-server-submission
+    to: nextjs-server-actions
+    reason: Prefer the Next.js integration for Server Actions.
+  - from: custom-server-submission
+    to: start-server-functions
+    reason: Prefer the Start integration for server functions.
+  - from: schema-validation
+    to: nextjs-server-actions
+    reason: Next.js Server Actions must run shared form validators on both typed and decoded input.
+  - from: schema-validation
+    to: start-server-functions
+    reason: A Start server function needs a form validator with an enabled server trigger to validate values.
   - from: listeners
     to: validation
     reason: Listener return values do not affect validity or guarantee successful submission.
@@ -686,7 +820,7 @@ cross_references:
 gaps:
   - skill: future adapter batches
     question: Which adapter tasks should follow the shared core batch?
-    context: The React batch covers asynchronous defaults, registered components, typed form splitting, context, arrays, field groups, subscriptions, and form-group wizard submission. Shared listener guidance now covers side effects across adapters. Other adapter workflows and server integrations remain unassessed.
+    context: The React batch covers asynchronous defaults, registered components, typed form splitting, context, arrays, field groups, subscriptions, and form-group wizard submission. Shared listener guidance now covers side effects across adapters. Next.js Server Actions and TanStack Start server functions are covered. Other adapter workflows and server integrations remain unassessed.
     status: open
   - skill: consumer evaluation
     question: Do fresh consumer agents discover and complete these tasks through Intent?

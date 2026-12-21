@@ -1,9 +1,8 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
-import { formOptions } from '../src'
+import { createServerSubmit, formOptions } from '../src'
 import { InternalFormApi } from '../src/FormApi/FormApi.lib'
 import { InternalFormGroupApi } from '../src/FormGroupApi/FormGroupApi.lib'
-import { validateServerValues } from '../src/internals'
 import type { FormValidatorContext } from '../src'
 
 describe('validator outputs', () => {
@@ -294,12 +293,13 @@ describe('validator outputs', () => {
       ],
     })
 
-    const result = await validateServerValues(options, { name: ' Tony ' })
-
-    expect(result).toEqual({
+    const submit = createServerSubmit(options, {
+      onSubmit: ({ validatorOutputs, createOutput }) =>
+        createOutput(validatorOutputs),
+    })
+    expect(await submit({ value: { name: ' Tony ' } })).toMatchObject({
       success: true,
-      values: { name: ' Tony ' },
-      validatorOutputs: [undefined, { name: 'Tony' }, 6],
+      data: [undefined, { name: 'Tony' }, 6],
     })
   })
 
@@ -315,24 +315,17 @@ describe('validator outputs', () => {
       ],
     })
 
-    const result = await validateServerValues(options, { name: 'Tony' })
-
-    expect(result.success).toBe(false)
-    if (result.success) throw new Error('Expected failure')
-    const serialized = JSON.parse(JSON.stringify(result.serverState))
-    expect(serialized.validationResults).toEqual([
-      {
-        validatorIndex: 0,
-        result: null,
-        output: { name: 'Tony' },
-        hasOutput: true,
-      },
-      {
-        validatorIndex: 1,
-        result: [{ message: 'Rejected' }],
-        output: null,
-        hasOutput: false,
-      },
-    ])
+    const callback = vi.fn(() => undefined)
+    const result = await createServerSubmit(options, { onSubmit: callback })({
+      value: { name: 'Tony' },
+    })
+    expect(callback).not.toHaveBeenCalled()
+    expect(result).toMatchObject({ success: false })
+    expect(result).not.toHaveProperty('validatorOutputs')
+    const [first] = result['~tanstackForm'].validationResults
+    expect(first).toStrictEqual({
+      source: 0,
+      result: { self: null, subfields: null },
+    })
   })
 })

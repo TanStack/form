@@ -1,6 +1,5 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-import { TanStackDevtools } from '@tanstack/react-devtools'
-import { formDevtoolsPlugin } from '@tanstack/react-form-devtools'
+import Devtools from '../components/Devtools'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -16,17 +15,7 @@ export const Route = createRootRoute({
         title: 'TanStack Form + Start',
       },
     ],
-    links: [
-      {
-        rel: 'icon',
-        type: 'image/svg+xml',
-        href: '/emblem-light.svg',
-      },
-    ],
   }),
-  notFoundComponent: () => {
-    return <div>Not found</div>
-  },
   shellComponent: RootDocument,
 })
 
@@ -39,7 +28,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         {children}
         <Scripts />
-        <TanStackDevtools plugins={[formDevtoolsPlugin()]} />
+        {import.meta.env.DEV && <Devtools />}
       </body>
     </html>
   )

@@ -595,6 +595,38 @@ const Okay = fieldComponent.loose()({
 })
 ```
 
+## Optimize bundle size
+
+Registering field components with `createFormHook` makes it easy to share them across forms, but it also bundles them together. Lazy loading can help, but you might prefer static imports.
+
+To keep bundles small with static imports, use `createFormHook` for the essentials, such as basic inputs or wrappers. Register any other field components in the options for the forms that need them.
+
+```tsx fixture=react
+import { createFormHook } from '@tanstack/react-form'
+import { TextField } from './TextField'
+
+const { appFormOptions, useAppForm } = createFormHook({
+  fieldComponents: {},
+})
+
+const sharedOpts = appFormOptions({
+  defaultValues: { firstName: '' },
+  fieldComponents: {
+    TextField,
+  },
+})
+
+function Example() {
+  const form = useAppForm(sharedOpts)
+
+  return (
+    <form.Field name="firstName">
+      {(field) => <field.TextField label="First name" />}
+    </form.Field>
+  )
+}
+```
+
 ## Full example
 
 <!-- ::start:tabs variant="files" -->
