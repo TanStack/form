@@ -37,6 +37,7 @@ import type {
   ValidationError,
   ValidationErrorMap,
   ValidationErrorMapKeys,
+  ValidationErrorMapSource,
 } from './types'
 import type { ReadonlyStore, Store } from '@tanstack/store'
 
@@ -2415,6 +2416,26 @@ export class FormApi<
   }
 
   /**
+   * @private
+   * Whether any field has an error that did not come from a form-level validator.
+   */
+  _hasNonFormFieldErrors = (): boolean => {
+    return (Object.values(this.state.fieldMeta) as AnyFieldLikeMeta[]).some(
+      (meta) =>
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+        Object.entries(meta?.errorMap ?? {}).some(
+          ([key, error]) =>
+            error !== undefined &&
+            // An empty array is not an error, same as for `isFieldsValid`.
+            !(Array.isArray(error) && error.length === 0) &&
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+            meta.errorSourceMap?.[key as keyof ValidationErrorMapSource] !==
+              'form',
+        ),
+    )
+  }
+
+  /**
    * Handles the form submission, performs validation, and calls the appropriate onSubmit or onSubmitInvalid callbacks.
    */
   _handleSubmit = async (submitMeta?: TSubmitMeta): Promise<void> => {
@@ -2467,7 +2488,10 @@ export class FormApi<
 
     await this.validateAllFields('submit')
 
-    if (!this.state.isFieldsValid) {
+    // Errors left on fields by an earlier run of the form validators also make
+    // `isFieldsValid` false. Only stop here for errors from other sources, so the
+    // form validators run again below and can update their field errors.
+    if (!this.state.isFieldsValid && this._hasNonFormFieldErrors()) {
       done()
 
       this.options.onSubmitInvalid?.({
