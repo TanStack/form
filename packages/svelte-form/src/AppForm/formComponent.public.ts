@@ -125,14 +125,16 @@ type InjectableFormPropKey<
  * @typeParam TComponent - Library-managed. Do not specify explicitly.
  * @typeParam TPropKey - Library-managed. Do not specify explicitly.
  */
-export type FormComponentRegistration<
+export interface FormComponentRegistration<
   TComponent extends Component<any>,
   TPropKey extends StringProps<TComponent>,
-> = Component<
-  PropsWithoutForm<ComponentProps<TComponent>, TPropKey>,
-  ComponentExports<TComponent>
-> &
-  FormComponentBrand<NonNullable<ComponentProps<TComponent>[TPropKey]>>
+>
+  extends
+    Component<
+      PropsWithoutForm<ComponentProps<TComponent>, TPropKey>,
+      ComponentExports<TComponent>
+    >,
+    FormComponentBrand<NonNullable<ComponentProps<TComponent>[TPropKey]>> {}
 
 export interface CreateFormComponentOptions<
   TComponent extends Component<any>,
