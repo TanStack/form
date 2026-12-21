@@ -187,10 +187,142 @@ describe('deleteBy', () => {
   })
 
   it('should delete non-existent paths like a noop', () => {
-    expect(deleteBy(structure, 'nonexistent')).toEqual(structure)
-    expect(deleteBy(structure, 'nonexistent.nonexistent')).toEqual(structure)
-    expect(deleteBy(structure, 'kids[3].name')).toEqual(structure)
-    expect(deleteBy(structure, 'nonexistent[3].nonexistent')).toEqual(structure)
+    expect(deleteBy(structure, 'nonexistent')).toBe(structure)
+    expect(deleteBy(structure, 'nonexistent.nonexistent')).toBe(structure)
+    expect(deleteBy(structure, 'kids[3].name')).toBe(structure)
+    expect(deleteBy(structure, 'nonexistent[3].nonexistent')).toBe(structure)
+    expect(deleteBy(structure, 'mother.address.city')).toBe(structure)
+    expect(deleteBy(structure, ['kids', -1])).toBe(structure)
+    expect(deleteBy(structure, [])).toBe(structure)
+  })
+
+  it('should not throw when deleting the length of an array', () => {
+    const arr = [1]
+    expect(deleteBy(arr, 'length')).toBe(arr)
+    expect(deleteBy({ arr }, 'arr.length').arr).toBe(arr)
+  })
+
+  it('should keep holes in sparse arrays', () => {
+    const sparse: Array<any> = [1, 2, 3, 5]
+    delete sparse[1]
+    const result = deleteBy(sparse, [3])
+    expect(result.length).toBe(3)
+    expect(result[0]).toBe(1)
+    expect(1 in result).toBe(false)
+    expect(result[2]).toBe(3)
+    expect(deleteBy(sparse, [1])).toBe(sparse)
+  })
+
+  it('should keep other properties on arrays', () => {
+    const arr: any = [1, 2]
+    arr.foo = { x: 1, y: 2 }
+    arr.bar = 'keep'
+    arr[0.5] = 'metadata'
+    expect(deleteBy(arr, 'foo').bar).toBe('keep')
+    const nested = deleteBy(arr, 'foo.x')
+    expect(nested.bar).toBe('keep')
+    expect(nested.foo).toEqual({ y: 2 })
+    const shifted = deleteBy(arr, [0])
+    expect(shifted).toHaveLength(1)
+    expect(shifted[0]).toBe(2)
+    expect(shifted.bar).toBe('keep')
+    expect(shifted[0.5]).toBe('metadata')
+  })
+
+  it('should preserve an own __proto__ property without changing the prototype', () => {
+    const arr: any = [1, 2]
+    Object.defineProperty(arr, '__proto__', {
+      value: null,
+      enumerable: true,
+      configurable: true,
+      writable: true,
+    })
+
+    const result = deleteBy(arr, [0])
+
+    expect(result).toHaveLength(1)
+    expect(result[0]).toBe(2)
+    expect(Object.getPrototypeOf(result)).toBe(Array.prototype)
+    expect(Object.getOwnPropertyDescriptor(result, '__proto__')?.value).toBe(
+      null,
+    )
+    expect(result.filter((value: number) => value > 1)).toEqual([2])
+  })
+
+  it('should keep elements flat for array subclasses that do not spread in concat', () => {
+    class NonSpreadingArray extends Array<number> {
+      get [Symbol.isConcatSpreadable]() {
+        return false
+      }
+    }
+    const arr = new NonSpreadingArray(1, 2, 3)
+
+    const result = deleteBy(arr, [1])
+
+    expect(result).toHaveLength(2)
+    expect(result[0]).toBe(1)
+    expect(result[1]).toBe(3)
+  })
+
+  it('should delete elements when splice is shadowed', () => {
+    const arr: any = [1, 2]
+    arr.splice = 'metadata'
+
+    const result = deleteBy(arr, [0])
+
+    expect(result).toHaveLength(1)
+    expect(result[0]).toBe(2)
+    expect(result.splice).toBe('metadata')
+  })
+
+  it('should not evaluate enumerable accessors while copying arrays', () => {
+    const arr: any = [1, 2]
+    let reads = 0
+    Object.defineProperty(arr, 'lazy', {
+      enumerable: true,
+      configurable: true,
+      get() {
+        reads++
+        throw new Error('unavailable')
+      },
+    })
+
+    const result = deleteBy(arr, [0])
+
+    expect(result).toHaveLength(1)
+    expect(result[0]).toBe(2)
+    expect(reads).toBe(0)
+    expect(Object.getOwnPropertyDescriptor(result, 'lazy')?.get).toBeTypeOf(
+      'function',
+    )
+  })
+
+  it('should not traverse inherited nested properties', () => {
+    const obj = Object.create({ inner: { a: 1, b: 2 } })
+
+    expect(deleteBy(obj, 'inner.a')).toBe(obj)
+  })
+
+  it('should delete fractional numeric properties without shifting elements', () => {
+    const arr: any = ['A', 'B']
+    arr[0.5] = 'metadata'
+    arr.bar = 'keep'
+    const result = deleteBy(arr, [0.5])
+    expect(result).not.toBe(arr)
+    expect(result).toHaveLength(2)
+    expect(result[0]).toBe('A')
+    expect(result[1]).toBe('B')
+    expect(result[0.5]).toBeUndefined()
+    expect(result.bar).toBe('keep')
+    expect(arr[0.5]).toBe('metadata')
+  })
+
+  it('should not corrupt primitive values when deleting through them', () => {
+    const withPrimitives = { name: 'Marc', count: 5, nested: null }
+    expect(deleteBy(withPrimitives, 'name.first')).toBe(withPrimitives)
+    expect(deleteBy(withPrimitives, 'count.value')).toBe(withPrimitives)
+    expect(deleteBy(withPrimitives, 'count.value.deep')).toBe(withPrimitives)
+    expect(deleteBy(withPrimitives, 'nested.value')).toBe(withPrimitives)
   })
 
   it('should now throw an error when deleting a path with numeric keys', () => {

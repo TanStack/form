@@ -97,49 +97,93 @@ export function setBy(obj: any, _path: any, updater: Updater<any>) {
 export function deleteBy(obj: any, _path: any) {
   const path = makePathArray(_path)
 
-  function doDelete(parent: any): any {
-    if (!parent) return
-    if (path.length === 1) {
-      const finalPath = path[0]!
-      if (Array.isArray(parent) && typeof finalPath === 'number') {
-        return parent.filter((_, i) => i !== finalPath)
+  function copyArray(parent: Array<any>) {
+    const copy = parent.slice()
+    for (const prop of Reflect.ownKeys(parent)) {
+      const index = typeof prop === 'string' ? Number(prop) : NaN
+      const isIndex =
+        String(index) === prop &&
+        Number.isInteger(index) &&
+        index >= 0 &&
+        index < 4294967295
+      const descriptor = Object.getOwnPropertyDescriptor(parent, prop)
+      if (!isIndex && descriptor?.enumerable) {
+        Object.defineProperty(copy, prop, descriptor)
       }
-      const { [finalPath]: remove, ...rest } = parent
+    }
+    return copy
+  }
+
+  function doDelete(parent: any, remainingPath: Array<string | number>): any {
+    // Deleting a path that does not exist, or that passes through a
+    // primitive value, is a noop. Returning the parent unchanged keeps
+    // the original reference and avoids adding `undefined` keys or
+    // spreading a primitive into an object.
+    if (parent === null || typeof parent !== 'object') {
+      return parent
+    }
+
+    const key = remainingPath[0]!
+
+    if (remainingPath.length === 1) {
+      if (Array.isArray(parent) && typeof key === 'number') {
+        if (!Object.prototype.hasOwnProperty.call(parent, key)) {
+          return parent
+        }
+        if (!Number.isInteger(key)) {
+          const copy = copyArray(parent)
+          delete (copy as any)[key]
+          return copy
+        }
+        if (key < 0 || key >= parent.length) {
+          return parent
+        }
+        const copy = copyArray(parent)
+        Array.prototype.splice.call(copy, key, 1)
+        return copy
+      }
+      if (!Object.prototype.hasOwnProperty.call(parent, key)) {
+        return parent
+      }
+      if (Array.isArray(parent)) {
+        if (key === 'length') {
+          return parent
+        }
+        const copy = copyArray(parent)
+        delete (copy as any)[key]
+        return copy
+      }
+      const { [key]: remove, ...rest } = parent
       return rest
     }
 
-    const key = path.shift()
-
-    if (
-      typeof key === 'string' ||
-      (typeof key === 'number' && !Array.isArray(parent))
-    ) {
-      if (typeof parent === 'object') {
-        return {
-          ...parent,
-          [key]: doDelete(parent[key]),
-        }
-      }
+    if (!Object.prototype.hasOwnProperty.call(parent, key)) {
+      return parent
     }
 
-    if (typeof key === 'number') {
-      if (Array.isArray(parent)) {
-        if (key >= parent.length) {
-          return parent
-        }
-        const prefix = parent.slice(0, key)
-        return [
-          ...(prefix.length ? prefix : new Array(key)),
-          doDelete(parent[key]),
-          ...parent.slice(key + 1),
-        ]
-      }
+    const child = parent[key]
+    if (child === null || typeof child !== 'object') {
+      return parent
     }
 
-    throw new Error('It seems we have created an infinite loop in deleteBy. ')
+    const newChild = doDelete(child, remainingPath.slice(1))
+    if (newChild === child) {
+      return parent
+    }
+
+    if (Array.isArray(parent)) {
+      const copy = copyArray(parent)
+      ;(copy as any)[key] = newChild
+      return copy
+    }
+
+    return {
+      ...parent,
+      [key]: newChild,
+    }
   }
 
-  return doDelete(obj)
+  return doDelete(obj, path)
 }
 
 // Char codes used by the parser below.
