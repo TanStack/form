@@ -11,12 +11,13 @@ import type {
   ReactComponentTree,
   ReactFormComponents,
 } from './componentMap.public'
+import type { AppFormOptions, AppFormOptionsApi } from './appFormOptions.public'
+import type { WithLocalFields } from '../utils.lib'
 import type { TanStackFormApi } from '../ReactForm/formApiTypes.public'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
 import type {
   FormApi,
   FormOptions,
-  FormOptionsApi,
   GetFormErrorTypes,
   TanStackFormDefaultOptions,
 } from '@tanstack/form-core'
@@ -97,14 +98,15 @@ export type UseAppFormHook<
   // void lets omitted onSubmit resolve to no error type
   TSubmitReturn = void,
   TSubmitMeta = undefined,
+  const TLocalFields extends ReactComponentTree | undefined = undefined,
 >(
-  options: FormOptions<
+  options: AppFormOptions<
     TFormData,
     TValidatorConfig,
     TValidators,
     TSubmitReturn,
-    unknown,
-    TSubmitMeta
+    TSubmitMeta,
+    TLocalFields
   >,
 ) => TanStackFormApi<
   FormApi<
@@ -112,7 +114,7 @@ export type UseAppFormHook<
     GetFormErrorTypes<TValidators, TSubmitReturn>,
     TSubmitMeta
   >,
-  TComponents
+  WithLocalFields<TComponents, TLocalFields>
 >
 
 /**
@@ -148,7 +150,7 @@ export interface AppFormHookResult<
    * }
    * ```
    */
-  appFormOptions: FormOptionsApi<TComponents>
+  appFormOptions: AppFormOptionsApi<TComponents>
   /**
    * Defines a field group whose fields expose the field components registered
    * with `createFormHook`.

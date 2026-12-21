@@ -13,6 +13,7 @@ requires: []
 sources:
   - TanStack/form:docs/overview.md
   - TanStack/form:docs/framework/react/guides/splitting-forms.md
+  - TanStack/form:docs/framework/react/guides/form-components.md
   - TanStack/form:docs/framework/react/guides/handling-submissions.md
   - TanStack/form:examples/react/basic-splitting-form/src/*
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
@@ -24,6 +25,9 @@ sources:
   - TanStack/form:packages/react-form/src/ReactForm/formApiTypes.public.ts
   - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
   - TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts
+  - TanStack/form:packages/react-form/src/AppForm/appFormOptions.public.ts
+  - TanStack/form:packages/react-form/tests/public/field-components/PerFormFieldComponents.test-d.tsx
+  - TanStack/form:packages/react-form/tests/public/form-components/RegisteredComponents.test-d.tsx
   - TanStack/form:packages/react-form/tests/any-api-assignability.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/field-state/FieldOwners.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/form-options/SharedSubmitErrors.test-d.tsx
@@ -156,7 +160,9 @@ The `form.Field` render prop provides the reactive field to `TextField`. Passing
 
 ## Preserve the shared options contract
 
-If the application already uses `useAppForm`, keep that hook and derive the type from its `appFormOptions`. `ReactForm<typeof options>` also preserves registered components from those options. Read [app forms](../app-forms/SKILL.md) when registering controls or sharing application defaults; ordinary component extraction does not require a registry.
+If the application already uses `useAppForm`, keep that hook and derive the type from its `appFormOptions`. If a section uses a field control specific to that form, include `fieldComponents` in the shared options so `ReactForm<typeof options>` carries both shared and local controls. A control added only at the parent's `useAppForm` call is missing from the section's options type.
+
+Use `ReactForm<typeof appFormOptions>` (the helper itself) for a component that only needs shared form components such as `form.SubmitButton`. Forms from that hook can have different field controls, so this type does not require a particular field component map. Read [app forms](../app-forms/SKILL.md) when registering controls or sharing application defaults; ordinary component extraction does not require a registry.
 
 `ReactForm<typeof options>` preserves the metadata accepted by `handleSubmit`. Include a typed `onSubmitMeta` default in those shared options when sections submit different actions. Omitting it gives the shared form an `undefined` metadata type; adding metadata only in the parent does not update that shared contract. Load `@tanstack/form-core#form-options` for metadata defaults and per-attempt overrides.
 
