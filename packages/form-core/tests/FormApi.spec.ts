@@ -3111,6 +3111,81 @@ describe('form api', () => {
     await form.handleSubmit()
   })
 
+  it('should clear a form-level onSubmit error on a parent field when a sub-field changes', async () => {
+    vi.useRealTimers()
+    let asyncCalls = 0
+    let submitCalls = 0
+    const form = new FormApi({
+      defaultValues: {
+        entries: [{ name: 'a' }],
+      },
+      validators: {
+        onSubmitAsync: async () => {
+          asyncCalls++
+          return asyncCalls === 1
+            ? { fields: { entries: 'Refused' } }
+            : undefined
+        },
+      },
+      onSubmit: async () => {
+        submitCalls++
+      },
+    })
+    form.mount()
+
+    const entriesField = new FieldApi({ form, name: 'entries' })
+    entriesField.mount()
+
+    const subField = new FieldApi({ form, name: 'entries[0].name' })
+    subField.mount()
+
+    await form.handleSubmit()
+    expect(entriesField.state.meta.errorMap.onSubmit).toBe('Refused')
+    expect(form.state.canSubmit).toBe(false)
+
+    subField.handleChange('b')
+
+    expect(entriesField.state.meta.errorMap.onSubmit).toBe(undefined)
+    expect(entriesField.state.meta.errors).toEqual([])
+    expect(form.state.canSubmit).toBe(true)
+
+    await form.handleSubmit()
+    expect(asyncCalls).toBe(2)
+    expect(submitCalls).toBe(1)
+  })
+
+  it('should not clear a field-level onSubmit error on a parent field when a sub-field changes', async () => {
+    const form = new FormApi({
+      defaultValues: {
+        entries: [{ name: 'a' }],
+      },
+    })
+    form.mount()
+
+    const entriesField = new FieldApi({
+      form,
+      name: 'entries',
+      validators: {
+        onSubmit: ({ value }) =>
+          value[0]?.name === 'a' ? 'Refused' : undefined,
+      },
+    })
+    entriesField.mount()
+
+    const subField = new FieldApi({ form, name: 'entries[0].name' })
+    subField.mount()
+
+    await form.handleSubmit()
+    expect(entriesField.state.meta.errorMap.onSubmit).toBe('Refused')
+
+    subField.handleChange('b')
+
+    expect(entriesField.state.meta.errorMap.onSubmit).toBe('Refused')
+
+    await form.handleSubmit()
+    expect(entriesField.state.meta.errorMap.onSubmit).toBe(undefined)
+  })
+
   it("should set errors on a linked field from the form's onChange validator", async () => {
     const form = new FormApi({
       defaultValues: {
