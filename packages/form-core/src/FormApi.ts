@@ -2031,15 +2031,26 @@ export class FormApi<
           )
         }
 
+        // Collect the field meta changes and write them in one update after
+        // the loop. With a `setFieldMeta` per field, every later
+        // `getFieldMeta` rebuilt the derived meta of all fields, so applying
+        // many field errors took quadratic time.
+        const fieldMetaUpdates: Record<string, AnyFieldLikeMetaBase> =
+          Object.create(null)
+        let hasFieldMetaUpdates = false
+
         for (const field of allFieldsToProcess) {
-          if (
-            this.baseStore.state.fieldMetaBase[field] === undefined &&
-            !fieldErrors?.[field]
-          ) {
+          const baseFieldMeta = this.baseStore.state.fieldMetaBase[field]
+          if (baseFieldMeta === undefined && !fieldErrors?.[field]) {
             continue
           }
 
-          const fieldMeta = this.getFieldMeta(field) ?? defaultFieldMeta
+          // Before the first update, read the derived meta as before. After
+          // it, the rebuilt derived meta would carry the base meta's error
+          // maps, so read those directly.
+          const fieldMeta =
+            (hasFieldMetaUpdates ? baseFieldMeta : this.getFieldMeta(field)) ??
+            defaultFieldMeta
           const {
             errorMap: currentErrorMap,
             errorSourceMap: currentErrorMapSource,
@@ -2068,7 +2079,8 @@ export class FormApi<
           // This conditional check is required, otherwise we get runtime errors.
           // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
           if (currentErrorMap?.[errorMapKey] !== newErrorValue) {
-            this.setFieldMeta(field, (prev = defaultFieldMeta) => ({
+            const prev = baseFieldMeta ?? defaultFieldMeta
+            fieldMetaUpdates[field] = {
               ...prev,
               errorMap: {
                 ...prev.errorMap,
@@ -2078,8 +2090,16 @@ export class FormApi<
                 ...prev.errorSourceMap,
                 [errorMapKey]: newSource,
               },
-            }))
+            }
+            hasFieldMetaUpdates = true
           }
+        }
+
+        if (hasFieldMetaUpdates) {
+          this.baseStore.setState((prev) => ({
+            ...prev,
+            fieldMetaBase: { ...prev.fieldMetaBase, ...fieldMetaUpdates },
+          }))
         }
 
         if (!validateOpts?.dontUpdateFormErrorMap) {
