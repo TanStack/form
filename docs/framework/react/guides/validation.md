@@ -438,7 +438,7 @@ Instead, we enable an easy method for debouncing your `async` calls by adding a 
 />
 ```
 
-This will debounce every async call with a 500ms delay. You can even override this property on a per-validation property:
+This sets the default debounce delay to 500ms. You can override it for an individual validator:
 
 ```tsx
 <form.Field
@@ -459,7 +459,7 @@ This will debounce every async call with a 500ms delay. You can even override th
 />
 ```
 
-This will run `onChangeAsync` every 1500ms, whereas `onBlurAsync` will run every 500ms.
+In this example, `onChangeAsync` runs 1500ms after the last change, while `onBlurAsync` uses the default 500ms delay after a blur. These are delays after events, not polling intervals. Validation triggered by form submission skips debounce delays, including when it re-runs the change and blur validators.
 
 ## Validation through Schema Libraries
 
