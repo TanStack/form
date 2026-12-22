@@ -1147,7 +1147,7 @@ export class FormApi<
             ...(existingFieldMeta ?? {}),
             errorSourceMap: {
               ...(existingFieldMeta?.['errorSourceMap'] ?? {}),
-              onChange: 'form',
+              [errKey as never]: 'form',
             },
             errorMap: {
               ...(existingFieldMeta?.['errorMap'] ?? {}),
