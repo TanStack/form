@@ -261,5 +261,14 @@ export function useFieldGroup<
 
   useIsomorphicLayoutEffect(formLensApi.mount, [formLensApi])
 
+  // Keep the field group in sync when `fields` changes, for example when the
+  // field group renders an array item that was moved to another index.
+  useIsomorphicLayoutEffect(() => {
+    formLensApi.update(opts)
+  })
+
+  // Re-render with the new field names once `fields` was updated.
+  useSelector(formLensApi.fieldsMapStore)
+
   return formLensApi
 }

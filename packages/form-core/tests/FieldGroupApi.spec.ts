@@ -828,6 +828,104 @@ describe('field group api', () => {
     expect(groupNested.getFormFieldName('shouldBeB')).toBe('b')
   })
 
+  it('should apply new fields when updated', () => {
+    const defaultValues: FormValues = {
+      name: '',
+      age: 0,
+      people: [
+        { name: 'Alice', age: 1 },
+        { name: 'Bob', age: 2 },
+      ],
+      relatives: { father: { name: 'Dad', age: 3 } },
+    }
+
+    const form = new FormApi({ defaultValues })
+    form.mount()
+
+    const fieldGroup = new FieldGroupApi({
+      defaultValues: defaultValues.people[0]!,
+      form,
+      fields: `people[${0 as number}]`,
+    })
+    fieldGroup.mount()
+
+    const subscriber = vi.fn()
+    fieldGroup.store.subscribe(subscriber)
+
+    // same fields: nothing changes
+    fieldGroup.update({ fields: 'people[0]' })
+    expect(subscriber).not.toHaveBeenCalled()
+    expect(fieldGroup.state.values.name).toBe('Alice')
+
+    fieldGroup.update({ fields: 'people[1]' })
+    expect(fieldGroup.fieldsMap).toBe('people[1]')
+    expect(fieldGroup.getFormFieldName('name')).toBe('people[1].name')
+    expect(fieldGroup.state.values).toEqual({ name: 'Bob', age: 2 })
+    expect(subscriber).toHaveBeenCalledTimes(1)
+
+    fieldGroup.setFieldValue('age', 20)
+    expect(form.state.values.people[1]!.age).toBe(20)
+    expect(form.state.values.people[0]!.age).toBe(1)
+  })
+
+  it('should compare mapped fields shallowly when updated', () => {
+    const form = new FormApi({ defaultValues: { a: 'A', b: 'B', c: 'C' } })
+    form.mount()
+
+    type Key = 'a' | 'b' | 'c'
+    const fields: { first: Key; second: Key } = { first: 'a', second: 'b' }
+    const fieldGroup = new FieldGroupApi({
+      defaultValues: { first: '', second: '' },
+      form,
+      fields,
+    })
+    fieldGroup.mount()
+
+    const fieldsMap = fieldGroup.fieldsMap
+    fieldGroup.update({ fields: { first: 'a', second: 'b' } })
+    expect(fieldGroup.fieldsMap).toBe(fieldsMap)
+
+    fieldGroup.update({ fields: { first: 'c', second: 'a' } })
+    expect(fieldGroup.state.values).toEqual({ first: 'C', second: 'A' })
+    expect(fieldGroup.getFormFieldName('second')).toBe('a')
+  })
+
+  it('should follow the parent when the fields of a parent field group are updated', () => {
+    const defaultValues: FormValues = {
+      name: '',
+      age: 0,
+      people: [
+        { name: 'Alice', age: 1 },
+        { name: 'Bob', age: 2 },
+      ],
+      relatives: { father: { name: 'Dad', age: 3 } },
+    }
+
+    const form = new FormApi({ defaultValues })
+    form.mount()
+
+    const parentGroup = new FieldGroupApi({
+      defaultValues: { person: defaultValues.people[0]! },
+      form,
+      fields: { person: `people[${0 as number}]` },
+    })
+    parentGroup.mount()
+
+    const nestedGroup = new FieldGroupApi({
+      defaultValues: defaultValues.people[0]!,
+      form: parentGroup,
+      fields: 'person',
+    })
+    nestedGroup.mount()
+
+    expect(nestedGroup.state.values.name).toBe('Alice')
+
+    parentGroup.update({ fields: { person: 'people[1]' } })
+    expect(nestedGroup.fieldsMap).toBe('people[1]')
+    expect(nestedGroup.getFormFieldName('name')).toBe('people[1].name')
+    expect(nestedGroup.state.values.name).toBe('Bob')
+  })
+
   it('should allow setting and resetting field meta in field groups', () => {
     const form = new FormApi({
       defaultValues: {

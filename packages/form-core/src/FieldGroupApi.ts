@@ -1,4 +1,4 @@
-import { createStore } from '@tanstack/store'
+import { createStore, shallow } from '@tanstack/store'
 import { concatenatePaths, getBy, makePathArray } from './utils'
 import type {
   AnyFieldLikeMetaBase,
@@ -6,7 +6,7 @@ import type {
   UpdateMetaOptions,
   ValidationCause,
 } from './types'
-import type { ReadonlyStore } from '@tanstack/store'
+import type { ReadonlyStore, Store } from '@tanstack/store'
 import type { Updater } from './utils'
 import type {
   FormApi,
@@ -147,7 +147,25 @@ export class FieldGroupApi<
     TSubmitMeta
   >
 
-  readonly fieldsMap: TFields
+  /**
+   * The `fields` as passed in the options, before resolving them against a parent field group.
+   * Kept in a store so that changing them (for example after an array was reordered) updates
+   * the values of the field group.
+   */
+  private fieldsOptionStore: Store<TFields>
+
+  /**
+   * The fields of the field group, mapped to the true form DeepKeys.
+   * @private
+   */
+  fieldsMapStore: ReadonlyStore<TFields>
+
+  /**
+   * The fields of the field group, mapped to the true form DeepKeys.
+   */
+  get fieldsMap(): TFields {
+    return this.fieldsMapStore.state
+  }
 
   /**
    * Get the true name of the field. Not required within `Field` or `AppField`.
@@ -254,28 +272,32 @@ export class FieldGroupApi<
       TSubmitMeta
     >,
   ) {
-    if (opts.form instanceof FieldGroupApi) {
-      const group = opts.form
-      this.form = group.form as never
+    const parentGroup =
+      opts.form instanceof FieldGroupApi ? opts.form : undefined
+    this.form = (parentGroup ? parentGroup.form : opts.form) as never
+
+    this.fieldsOptionStore = createStore(opts.fields)
+    this.fieldsMapStore = createStore(() => {
+      const fieldsOption = this.fieldsOptionStore.state
+      if (!parentGroup) {
+        return fieldsOption
+      }
 
       // the DeepKey is already namespaced, so we need to ensure that we reference
-      // the form and not the group
-      if (typeof opts.fields === 'string') {
-        this.fieldsMap = group.getFormFieldName(opts.fields) as TFields
-      } else {
-        // TypeScript has a tough time with generics being a union for some reason
-        const fields = {
-          ...(opts.fields as FieldsMap<TFormData, TFieldGroupData>),
-        }
-        for (const key in fields) {
-          fields[key] = group.getFormFieldName(fields[key]) as never
-        }
-        this.fieldsMap = fields as never
+      // the form and not the group. Reading the parent's fields here also keeps
+      // nested field groups in sync when the parent's fields change.
+      if (typeof fieldsOption === 'string') {
+        return parentGroup.getFormFieldName(fieldsOption) as TFields
       }
-    } else {
-      this.form = opts.form
-      this.fieldsMap = opts.fields
-    }
+      // TypeScript has a tough time with generics being a union for some reason
+      const fields = {
+        ...(fieldsOption as FieldsMap<TFormData, TFieldGroupData>),
+      }
+      for (const key in fields) {
+        fields[key] = parentGroup.getFormFieldName(fields[key]) as never
+      }
+      return fields as never
+    })
 
     this.store = createStore(() => {
       const currFormStore = this.form.store.get()
@@ -297,6 +319,37 @@ export class FieldGroupApi<
         values,
       }
     })
+  }
+
+  /**
+   * Updates the field group with new options. Only a change of `fields` is applied,
+   * for example when the field group points to an array item that was moved.
+   */
+  update = (
+    opts: Pick<
+      FieldGroupOptions<
+        TFormData,
+        TFieldGroupData,
+        TFields,
+        TOnMount,
+        TOnChange,
+        TOnChangeAsync,
+        TOnBlur,
+        TOnBlurAsync,
+        TOnSubmit,
+        TOnSubmitAsync,
+        TOnDynamic,
+        TOnDynamicAsync,
+        TOnServer,
+        TSubmitMeta
+      >,
+      'fields'
+    >,
+  ) => {
+    // mapping objects are usually created inline on every render, so compare them shallowly
+    if (!shallow(this.fieldsOptionStore.state, opts.fields)) {
+      this.fieldsOptionStore.setState(() => opts.fields)
+    }
   }
 
   /**
