@@ -1,4 +1,4 @@
-import type { FormApi } from '@tanstack/form-core'
+import type { FieldApi, FormApi } from '@tanstack/form-core'
 import type { SvelteFormGroupApi } from '../Components.public.js'
 import type { FieldGroupApi } from '../FieldGroup/FieldGroupApi.public.js'
 import type { TanStackFormApi } from '../formApiTypes.public.js'
@@ -17,6 +17,13 @@ export type ReservedComponentName =
     >
   | keyof FieldGroupApi<any>
 
+/** The members of a field, which its components sit next to. */
+export type ReservedFieldComponentName = keyof FieldApi<
+  any,
+  any,
+  FormApi<any, any, any>
+>
+
 /** Form components, each replaced by an error message where its name is taken. */
 export type CheckedFormComponents<TComponents, TTaken extends PropertyKey> = {
   [K in keyof TComponents]: K extends TTaken
@@ -26,10 +33,10 @@ export type CheckedFormComponents<TComponents, TTaken extends PropertyKey> = {
 
 /**
  * Field components, each replaced by an error message where its name is taken.
- * Names inside a namespace don't sit on the form, so they are free.
+ * Names inside a namespace don't sit on the field itself, so they are free.
  */
 export type CheckedFieldComponents<TComponents, TTaken extends PropertyKey> = {
   [K in keyof TComponents]: K extends TTaken
-    ? `"${K & string}" is a member of the form or a form component, so a field component can't take its name`
+    ? `"${K & string}" is a member of the field, so a field component can't take its name`
     : TComponents[K]
 }

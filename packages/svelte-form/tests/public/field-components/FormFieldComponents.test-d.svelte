@@ -30,8 +30,13 @@
   }))
   appForm.createAppForm(() => ({
     defaultValues: { name: '' },
-    // @ts-expect-error `reset` is a member of the form.
-    fieldComponents: { reset: NumberField },
+    // @ts-expect-error `handleChange` is a member of the field.
+    fieldComponents: { handleChange: NumberField },
+  }))
+  // Field components sit on the field, so the names of the form are free.
+  const withFieldPart = appForm.createAppForm(() => ({
+    defaultValues: { age: 0 },
+    fieldComponents: { Field: NumberField },
   }))
 
   // The schema helpers keep the field components of a form.
@@ -65,6 +70,11 @@
     {expectTypeOf(field).toHaveProperty('NumberField')}
   {/snippet}
 </shared.Field>
+<withFieldPart.Field name="age">
+  {#snippet children(field)}
+    <field.Field label="Age" />
+  {/snippet}
+</withFieldPart.Field>
 <strict.Field name="age">
   {#snippet children(field)}
     {expectTypeOf(field).toHaveProperty('NumberField')}

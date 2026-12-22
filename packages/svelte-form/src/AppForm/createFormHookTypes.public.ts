@@ -9,6 +9,7 @@ import type {
   CheckedFieldComponents,
   CheckedFormComponents,
   ReservedComponentName,
+  ReservedFieldComponentName,
 } from './componentNames.lib.js'
 import type { getFormHookHelpers } from './getFormHookHelpers.public.js'
 import type { TanStackFormApi } from '../formApiTypes.public.js'
@@ -69,7 +70,7 @@ export interface CreateFormHookOptions<
   fieldComponents?: TFieldComponents &
     CheckedFieldComponents<
       NoInfer<TFieldComponents>,
-      ReservedComponentName | keyof NoInfer<TFormComponents>
+      ReservedFieldComponentName
     >
   /**
    * Setup-time defaults for forms, rendered fields and array fields, and form
@@ -135,7 +136,7 @@ interface AppFormFieldComponentsOption<
     > &
     CheckedFieldComponents<
       NoInfer<TFieldComponents>,
-      ReservedComponentName | keyof TComponents['formComponents']
+      ReservedFieldComponentName
     >
 }
 
