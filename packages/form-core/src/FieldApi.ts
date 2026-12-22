@@ -1511,23 +1511,30 @@ export class FieldApi<
             rawError = await new Promise((rawResolve, rawReject) => {
               if (field.timeoutIds.validations[validateObj.cause]) {
                 clearTimeout(field.timeoutIds.validations[validateObj.cause]!)
-                field.debouncedValidationResolvers[validateObj.cause]?.(
-                  undefined,
-                )
               }
 
-              field.debouncedValidationResolvers[validateObj.cause] = rawResolve
+              // A replaced run settles with its replacement, not before it:
+              // `handleSubmit` may be awaiting it and would submit a value
+              // that has not been validated yet.
+              const settleReplaced =
+                field.debouncedValidationResolvers[validateObj.cause]
+              const settle = (error: ValidationError | undefined) => {
+                settleReplaced?.(undefined)
+                rawResolve(error)
+              }
+
+              field.debouncedValidationResolvers[validateObj.cause] = settle
               field.timeoutIds.validations[validateObj.cause] = setTimeout(
                 async () => {
                   if (
                     field.debouncedValidationResolvers[validateObj.cause] ===
-                    rawResolve
+                    settle
                   ) {
                     delete field.debouncedValidationResolvers[validateObj.cause]
                   }
-                  if (controller.signal.aborted) return rawResolve(undefined)
+                  if (controller.signal.aborted) return settle(undefined)
                   try {
-                    rawResolve(
+                    settle(
                       await this.runValidator({
                         validate: validateObj.validate,
                         value: {
@@ -1540,6 +1547,7 @@ export class FieldApi<
                       }),
                     )
                   } catch (e) {
+                    settleReplaced?.(undefined)
                     rawReject(e)
                   }
                 },

@@ -1283,6 +1283,95 @@ describe('field api', () => {
     ])
   })
 
+  it('should not submit before the validation that replaced a pending one has run', async () => {
+    vi.useFakeTimers()
+
+    const onSubmit = vi.fn()
+    const onSubmitInvalid = vi.fn()
+    const form = new FormApi({
+      defaultValues: {
+        name: 'first',
+      },
+      onSubmit,
+      onSubmitInvalid,
+    })
+
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChangeAsyncDebounceMs: 500,
+        onChangeAsync: async ({ value }) => {
+          await sleep(100)
+          return value === 'other'
+            ? 'Please enter a different value'
+            : undefined
+        },
+      },
+    })
+
+    field.mount()
+
+    const submitted = form.handleSubmit()
+    // Flush microtasks only, so the validation timer is set but has not fired
+    for (let i = 0; i < 20; i++) await Promise.resolve()
+    field.setValue('other')
+
+    await vi.advanceTimersByTimeAsync(550)
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(form.state.isSubmitting).toBe(true)
+
+    await vi.runAllTimersAsync()
+    await submitted
+
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(onSubmitInvalid).toHaveBeenCalledTimes(1)
+    expect(form.state.isSubmitting).toBe(false)
+    expect(field.getMeta().errors).toStrictEqual([
+      'Please enter a different value',
+    ])
+  })
+
+  it('should shift array meta in order when inserts replace a pending validation', async () => {
+    vi.useFakeTimers()
+
+    const form = new FormApi({
+      defaultValues: {
+        items: ['a', 'b'],
+      },
+    })
+
+    form.mount()
+
+    const items = new FieldApi({
+      form,
+      name: 'items',
+      validators: {
+        onChangeAsyncDebounceMs: 500,
+        onChangeAsync: async () => undefined,
+      },
+    })
+    const first = new FieldApi({ form, name: 'items[0]' })
+    const second = new FieldApi({ form, name: 'items[1]' })
+
+    items.mount()
+    first.mount()
+    second.mount()
+    second.setMeta((prev) => ({ ...prev, isBlurred: true }))
+
+    const inserts = [items.insertValue(0, 'x'), items.insertValue(2, 'y')]
+    new FieldApi({ form, name: 'items[2]' }).mount()
+    new FieldApi({ form, name: 'items[3]' }).mount()
+    await vi.runAllTimersAsync()
+    await Promise.all(inserts)
+
+    expect(form.state.values.items).toStrictEqual(['x', 'a', 'y', 'b'])
+    expect(form.getFieldMeta('items[3]')?.isBlurred).toBe(true)
+    expect(form.getFieldMeta('items[2]')?.isBlurred).toBe(false)
+  })
+
   it('should run validation onBlur', () => {
     const form = new FormApi({
       defaultValues: {
