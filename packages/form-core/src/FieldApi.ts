@@ -1317,8 +1317,11 @@ export class FieldApi<
             fieldLevelError,
           })
 
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-        if (field.state.meta.errorMap?.[errorMapKey] !== newErrorValue) {
+        if (
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          field.state.meta.errorMap?.[errorMapKey] !== newErrorValue ||
+          field.state.meta.errorSourceMap[errorMapKey] !== newSource
+        ) {
           field.setMeta((prev) => ({
             ...prev,
             errorMap: {

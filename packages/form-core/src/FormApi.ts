@@ -1147,7 +1147,7 @@ export class FormApi<
             ...(existingFieldMeta ?? {}),
             errorSourceMap: {
               ...(existingFieldMeta?.['errorSourceMap'] ?? {}),
-              onChange: 'form',
+              [errKey as never]: 'form',
             },
             errorMap: {
               ...(existingFieldMeta?.['errorMap'] ?? {}),
@@ -2669,6 +2669,45 @@ export class FormApi<
             onMount: undefined,
           },
         }))
+
+        // A form-level onSubmit error on an ancestor field (e.g. a server
+        // error mapped to `entries`) judges the ancestor's whole value, so
+        // changing a sub-field (e.g. `entries[0].name`) makes it stale.
+        // Clear it, mirroring how changing the field itself clears its
+        // onSubmit error, so the next submit can re-run the form
+        // validators. Field-level onSubmit errors are left alone: the
+        // field's own submit validator re-runs on the next submit.
+        const fieldName = field.toString()
+        for (const ancestor of Object.keys(
+          this.baseStore.state.fieldMetaBase,
+        )) {
+          if (
+            !fieldName.startsWith(`${ancestor}.`) &&
+            !fieldName.startsWith(`${ancestor}[`)
+          ) {
+            continue
+          }
+          const ancestorMeta = this.baseStore.state.fieldMetaBase[
+            ancestor as never
+          ] as AnyFieldLikeMetaBase
+          if (
+            ancestorMeta.errorMap.onSubmit === undefined ||
+            ancestorMeta.errorSourceMap.onSubmit !== 'form'
+          ) {
+            continue
+          }
+          this.setFieldMeta(ancestor as DeepKeys<TFormData>, (prev) => ({
+            ...prev,
+            errorMap: {
+              ...prev.errorMap,
+              onSubmit: undefined,
+            },
+            errorSourceMap: {
+              ...prev.errorSourceMap,
+              onSubmit: undefined,
+            },
+          }))
+        }
       }
 
       this.baseStore.setState((prev) => {
