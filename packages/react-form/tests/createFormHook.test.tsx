@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { formOptions } from '@tanstack/form-core'
 import { userEvent } from 'vitest/browser'
+import { useState } from 'react'
 import { createFormHook, createFormHookContexts, useStore } from '../src'
 
 const user = userEvent.setup()
@@ -415,6 +416,156 @@ describe('createFormHook', () => {
     await expect
       .element(getByText('form.field.firstName', { exact: true }))
       .toBeInTheDocument()
+  })
+
+  it('should follow the new fields of withFieldGroup after array items are reordered', async () => {
+    type Person = { id: string; name: string; address: { city: string } }
+    const people: Person[] = [
+      { id: 'a', name: 'Alice', address: { city: 'Algiers' } },
+      { id: 'b', name: 'Bob', address: { city: 'Berlin' } },
+    ]
+
+    const CityGroup = withFieldGroup({
+      defaultValues: people[0]!.address,
+      render: function Render({ group }) {
+        return (
+          <group.Field name="city">
+            {(field) => (
+              <input
+                data-testid="city"
+                aria-label={field.name}
+                value={field.state.value}
+                readOnly
+              />
+            )}
+          </group.Field>
+        )
+      },
+    })
+
+    const PersonGroup = withFieldGroup({
+      defaultValues: people[0]!,
+      render: function Render({ group }) {
+        return (
+          <div>
+            <group.Field name="name">
+              {(field) => (
+                <input
+                  data-testid="name"
+                  aria-label={field.name}
+                  value={field.state.value}
+                  readOnly
+                />
+              )}
+            </group.Field>
+            <group.Subscribe selector={(state) => state.values.name}>
+              {(name) => <span data-testid="subscribed-name">{name}</span>}
+            </group.Subscribe>
+            <CityGroup form={group} fields="address" />
+          </div>
+        )
+      },
+    })
+
+    const Parent = () => {
+      const form = useAppForm({ defaultValues: { people } })
+
+      return (
+        <form.Field name="people" mode="array">
+          {(field) => (
+            <div>
+              {field.state.value.map((person, i) => (
+                <PersonGroup
+                  key={person.id}
+                  form={form}
+                  fields={`people[${i}]`}
+                />
+              ))}
+              <button type="button" onClick={() => field.moveValue(0, 1)}>
+                move
+              </button>
+              <button type="button" onClick={() => field.swapValues(0, 1)}>
+                swap
+              </button>
+            </div>
+          )}
+        </form.Field>
+      )
+    }
+
+    const { getByTestId, getByText } = await render(<Parent />)
+
+    // the rendered order follows the array, so the n-th group must show
+    // the values of `people[n]`.
+    const expectOrder = async (first: Person, second: Person) => {
+      for (const [i, person] of [first, second].entries()) {
+        await expect
+          .element(getByTestId('name').nth(i))
+          .toHaveAttribute('aria-label', `people[${i}].name`)
+        await expect
+          .element(getByTestId('name').nth(i))
+          .toHaveValue(person.name)
+        await expect
+          .element(getByTestId('city').nth(i))
+          .toHaveAttribute('aria-label', `people[${i}].address.city`)
+        await expect
+          .element(getByTestId('city').nth(i))
+          .toHaveValue(person.address.city)
+        await expect
+          .element(getByTestId('subscribed-name').nth(i))
+          .toHaveTextContent(person.name)
+      }
+    }
+
+    await expectOrder(people[0]!, people[1]!)
+
+    await user.click(getByText('move'))
+    await expectOrder(people[1]!, people[0]!)
+
+    await user.click(getByText('swap'))
+    await expectOrder(people[0]!, people[1]!)
+  })
+
+  it('should follow a changed fields mapping of withFieldGroup', async () => {
+    const ChildFormAsField = withFieldGroup({
+      defaultValues: { firstName: '' },
+      render: function Render({ group }) {
+        return (
+          <group.Field name="firstName">
+            {(field) => (
+              <input
+                aria-label="firstName"
+                value={field.state.value}
+                readOnly
+              />
+            )}
+          </group.Field>
+        )
+      },
+    })
+
+    const Parent = () => {
+      const form = useAppForm({
+        defaultValues: { john: 'John', jane: 'Jane' },
+      })
+      const [target, setTarget] = useState<'john' | 'jane'>('john')
+
+      return (
+        <>
+          <ChildFormAsField form={form} fields={{ firstName: target }} />
+          <button type="button" onClick={() => setTarget('jane')}>
+            switch
+          </button>
+        </>
+      )
+    }
+
+    const { getByLabelText, getByText } = await render(<Parent />)
+    const input = getByLabelText('firstName', { exact: true })
+    await expect.element(input).toHaveValue('John')
+
+    await user.click(getByText('switch'))
+    await expect.element(input).toHaveValue('Jane')
   })
 
   it('should allow mapping withFieldGroup to different values', async () => {
