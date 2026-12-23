@@ -1,7 +1,7 @@
 'use client'
 
 import { FormApi, functionalUpdate, mergeAndUpdate } from '@tanstack/form-core'
-import { useSelector } from '@tanstack/react-store'
+import { shallow, useSelector } from '@tanstack/react-store'
 import { useMemo, useRef, useState } from 'react'
 import { Field } from './useField'
 import { useIsomorphicLayoutEffect } from './useIsomorphicLayoutEffect'
@@ -153,6 +153,22 @@ export type ReactFormExtendedApi<
     TSubmitMeta
   >
 
+function compareSelection(a: unknown, b: unknown) {
+  if (Object.is(a, b)) return true
+  if (Array.isArray(a)) {
+    return Array.isArray(b) && a.length === b.length && shallow(a, b)
+  }
+  return (
+    typeof a === 'object' &&
+    a !== null &&
+    typeof b === 'object' &&
+    b !== null &&
+    Object.getPrototypeOf(a) === Object.prototype &&
+    Object.getPrototypeOf(b) === Object.prototype &&
+    shallow(a, b)
+  )
+}
+
 function LocalSubscribe({
   form,
   selector = (state) => state,
@@ -161,7 +177,7 @@ function LocalSubscribe({
   form: AnyFormApi
   selector?: (state: AnyFormState) => AnyFormState
 }>): ReturnType<FunctionComponent> {
-  const data = useSelector(form.store, selector)
+  const data = useSelector(form.store, selector, { compare: compareSelection })
 
   return <>{functionalUpdate(children, data)}</>
 }

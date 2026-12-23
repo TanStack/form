@@ -1111,6 +1111,50 @@ describe('useForm', () => {
       .toBeInTheDocument()
   })
 
+  it('only rerenders when an array or object selection changes', async () => {
+    const arrayRender = vi.fn()
+    const objectRender = vi.fn()
+
+    function Comp() {
+      const form = useForm({ defaultValues: { name: '', age: 0 } })
+      return (
+        <>
+          <button type="button" onClick={() => form.setFieldValue('age', 1)}>
+            Age
+          </button>
+          <button
+            type="button"
+            onClick={() => form.setFieldValue('name', 'Sam')}
+          >
+            Name
+          </button>
+          <form.Subscribe selector={(state) => [state.values.name]}>
+            {(value) => {
+              arrayRender(value)
+              return null
+            }}
+          </form.Subscribe>
+          <form.Subscribe selector={(state) => ({ name: state.values.name })}>
+            {(value) => {
+              objectRender(value)
+              return null
+            }}
+          </form.Subscribe>
+        </>
+      )
+    }
+
+    const screen = await render(<Comp />)
+    arrayRender.mockClear()
+    objectRender.mockClear()
+    await screen.getByText('Age').click()
+    expect(arrayRender).not.toHaveBeenCalled()
+    expect(objectRender).not.toHaveBeenCalled()
+    await screen.getByText('Name').click()
+    expect(arrayRender).toHaveBeenCalledWith(['Sam'])
+    expect(objectRender).toHaveBeenCalledWith({ name: 'Sam' })
+  })
+
   it('should render Subscribe without selector (default identity)', async () => {
     function Comp() {
       const form = useForm({
