@@ -130,13 +130,14 @@
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "97ef699e96a117619f230959c483e4d378a3fa42f9cd34c1e7ab86bd8b4b8078",
+      "fingerprint": "30cb7cc44dc4b86ce8414a70ccce13dfc3559726e51d22fec4c4d8d2fb871d9c",
       "snapshot": {
+        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/showing-errors.md": "e29ef3af10de27b726486cddab6c71a50772ea1ca4860cdf551af8775d426e3f",
         "docs/overview.md": "d0da1b9af7e03229c48c326c074911aed518726270203ec9d120a8a70cc1eb30",
         "examples/react/basic/src/index.tsx": "d465e5e0adfa91c78e309a28d6f838d0c09d491ae2ceb66619365ff675ffdae8",
-        "packages/form-core/skills/validation/SKILL.md": "c6a3b1b326752bb45f50a2e3c53cf7d3a0de55e9822ce52d633d0d0f10d05a32",
+        "packages/form-core/skills/validation/SKILL.md": "f1007c2de3e0a1a20e6737d64d5f17093cca6c86be63edf4a7d25199a06b8f93",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "121ef4a334bc351399f48c0f6dc458040c123419a44cf3f7a0e4f2a7f45ecc74",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
         "packages/form-core/src/FormApi/errorVisibility.public.ts": "249f22d944b5e4611417a15e1b28d71436b0b225e7f071af844b9e875e840694",
@@ -188,21 +189,21 @@
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "a178b119886d502be958c3f5564d23f008211e5d",
-      "outcome": "no-change",
-      "reason": "Keeping errors during field reset leaves validator scheduling, cancellation and visibility rules unchanged. Reset options are covered in form-options.",
+      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
+      "outcome": "updated",
+      "reason": "Mapped the existing validator purity, ordering and array rules to their source.",
       "evidence": [
         "packages/form-core/skills/validation/SKILL.md",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts",
-        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts"
+        "INVARIANTS.md"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e3d3d5ed9a33ce54bb9007f11f83a8a96aa68d481cc90fb239ee71b047bcfaba",
+      "fingerprint": "b93b7b714402c3fb9b0a63144c19cd71bb1b70bc69e78ffd93446af0f8e3c872",
       "snapshot": {
+        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "_artifacts/domain_map.yaml": "960fc15c0d36ce6e7a07f26aff98506cee6efabb9d38e0439a2e6c47f354f82f",
         "_artifacts/skill_spec.md": "2627de9b3a91efc5ebbddce2ef2acd9242f2e165c0e5870811f14e8473666a5b",
-        "_artifacts/skill_tree.yaml": "8f1344d46fb44959e7a0d58bb227a7ae376df13c4e032cd019b65f3949f98cc7",
+        "_artifacts/skill_tree.yaml": "e635054c2498730aa6860481fa5630f3aea416823e1087c692cc8b7e975b8ffb",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
@@ -265,12 +266,12 @@
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
-        "packages/form-core/skills/custom-server-submission/SKILL.md": "564b60dd72e3dcda08a548616f9b8961ab5b98eb9872f84f131fdff32147dc53",
+        "packages/form-core/skills/custom-server-submission/SKILL.md": "4c1c8d0d6ecb17c6ccb9a0176cab4a582e5102e3d6a2a81d6c25dc010dc3bde6",
         "packages/form-core/skills/form-options/SKILL.md": "9de20e975ab3299f60f1ccccf2a8706c1c2a741e56a060c39ca5647a29ed4ac6",
-        "packages/form-core/skills/listeners/SKILL.md": "53c73f72b4fd58df1c6840fb8ff0ece16f163eaf260cec725d02ebff15c6cd95",
+        "packages/form-core/skills/listeners/SKILL.md": "975887e2504a6fa8ac0ca88b344ca56072c6249075130bde2408e01b5601418c",
         "packages/form-core/skills/schema-validation/SKILL.md": "d8c98e6a09c64cea3a246c19082f4f5979e0e694402df38e1bd817c4b36a3e29",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
-        "packages/form-core/skills/validation/SKILL.md": "c6a3b1b326752bb45f50a2e3c53cf7d3a0de55e9822ce52d633d0d0f10d05a32",
+        "packages/form-core/skills/validation/SKILL.md": "f1007c2de3e0a1a20e6737d64d5f17093cca6c86be63edf4a7d25199a06b8f93",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "6404e5065d210b6b1b82d1d7721b0e1b81939e91f4877caeb51fb96de873e5fe",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "121ef4a334bc351399f48c0f6dc458040c123419a44cf3f7a0e4f2a7f45ecc74",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
@@ -354,7 +355,7 @@
         "packages/preact-form/src/PreactForm/useForm.public.ts": "e951a546f7382eb4bea39540ea02db3a22dbf142beb31da9dcea6b4a43638b1e",
         "packages/preact-form/src/types.public.ts": "55b981cd2fcd025fc67f16fe4236ce664dba1625b46c5346ddf638befacbaef7",
         "packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "31da5801a2f93d565855bc152bc107364a78476ed1fb1772e2a60e2702d39e69",
-        "packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md": "dc8c5beac1e8f4a247d3bb1df128ace3173d5a7e171b86451d25338e901ab2cd",
+        "packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md": "6621933c59f0d80a4745602bc72c193cb5cf52c06d0c819d14463635d2041cf8",
         "packages/react-form-nextjs/skills/nextjs-server-actions/assets/actions.ts": "cd9c195b8b75b30e3a96cd05c8f888c72fa685db7c3cd57f73967b56e2ffa39e",
         "packages/react-form-nextjs/skills/nextjs-server-actions/assets/form-options.ts": "239c68fbdbfc2cba99e8319d4cc5d67c897c8fbe69c735eba356dba65ff714be",
         "packages/react-form-nextjs/skills/nextjs-server-actions/assets/form.tsx": "af2bc4b676dfd9c3819596e99f1d384eaae3dd4534ca0662c82bbba035722ef7",
@@ -367,7 +368,7 @@
         "packages/react-form-nextjs/tests/public/next-actions/next-actions.spec.ts": "51320ad4e1380a4c2f3fdc3b9b4ec5bcb6855b4f3bbd9b2d71dac1e99a5182db",
         "packages/react-form-nextjs/tests/public/next-actions/next-actions.test-d.ts": "f70e5631aabbe1b333ef39752945ee0b1572bb29c64dfd2311ddbed4dfe9cfa3",
         "packages/react-form-start/package.json": "8d822ea34c3235fe1f394e950360cfa69e59b310399dd8b8546abf5db535d96c",
-        "packages/react-form-start/skills/start-server-functions/SKILL.md": "7aabe7ab2a616a3ea8d358c6221e178af565b0ff778063fbf415f92cafd42bfc",
+        "packages/react-form-start/skills/start-server-functions/SKILL.md": "63294e846dd668da3c664af050e31f76854a47e8e0aa6629ddb026163fa6f17a",
         "packages/react-form-start/skills/start-server-functions/assets/example/actions.ts": "584cde320717a2aa2cd63c61c0debd29925e92172999367877fa74c0ccc6a6ea",
         "packages/react-form-start/skills/start-server-functions/assets/example/form-options.ts": "502efc7f916ae994078806d8f25232764bbe54b22f2eea8e5cde799d7cc0e1d8",
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
@@ -381,13 +382,13 @@
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/skills/app-forms/SKILL.md": "8a819f9f852ab816735f6306acee2f17904aa3f368dea345309ec94276901845",
-        "packages/react-form/skills/arrays/SKILL.md": "e98bf1afee0a183b5e432cffed3c9675b129b98e0bff4ab2ca06b922f59c95a7",
+        "packages/react-form/skills/arrays/SKILL.md": "336f02e83dd3edb2c39d7bbe77e4b20044b671471ea2b4cc8deace8410f58094",
         "packages/react-form/skills/async-initial-values/SKILL.md": "8d6ea94f28e62b0c01a9c99adf01050b6af67d012c86e56cb7b50d0e736226c6",
-        "packages/react-form/skills/field-groups/SKILL.md": "5ffc420e057d7ad4c59d20815ea3e1aaae8462b114a0ccc525b6170dc922f443",
+        "packages/react-form/skills/field-groups/SKILL.md": "820913aa870058005d860a8341487fa32f576b5214b78b91ca19598e5f5527f5",
         "packages/react-form/skills/form-context/SKILL.md": "da54fe8a28a6db801bc596b9e5c70cb8e30830cea1fcbb112c8a7c4e0b0198b1",
-        "packages/react-form/skills/form-groups/SKILL.md": "946b36044a9600a7be18268093d3c43937d11babf02847063deec38f5f91b4c7",
-        "packages/react-form/skills/splitting-forms/SKILL.md": "721603aeb1d9490a36c5bb081f5643996ad3b226eba2dfd39ac5a36addfae89b",
-        "packages/react-form/skills/subscriptions/SKILL.md": "7e5a885b8b4c64fa42960e44e2920ce60012f347cfc8811101a5233dd148ac0f",
+        "packages/react-form/skills/form-groups/SKILL.md": "144df19d4664263a9497eff359d57023018e2bc0eee14ff591881c9736297c1f",
+        "packages/react-form/skills/splitting-forms/SKILL.md": "546513af9767d38baf71c82a34f3fdeb37dd8d83ed9f3a398cf38c32bd008f22",
+        "packages/react-form/skills/subscriptions/SKILL.md": "f85f16d2d8b464ae1db68c84774b837fc37734284de28ad15c2c795a9dda32df",
         "packages/react-form/src/AppForm/Components.lib.tsx": "a05a69f26f60e5d3c6380dcc941504bde81e27ab02d5a5e65631b73257e4983c",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "1653c93de09d9b79c6333793737769671272fed560a0a378ba5c65ff1bd13480",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "9cfc68efbb9a923794ddce7ee7db529412f25382702ccfa538b8c26badf144f7",
@@ -537,11 +538,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "b6ca890ece82cb18df68775cf9f1c29ac4114198",
+      "head": "10995c7b3c58667c80a935c576597623509baa4f",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "trivial changes",
       "evidence": [
-        "Changed: _artifacts/skill_spec.md at b6ca890ece82cb18df68775cf9f1c29ac4114198"
+        "Changed: packages/react-form/skills/splitting-forms/SKILL.md at 10995c7b3c58667c80a935c576597623509baa4f"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -625,8 +626,9 @@
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
-      "fingerprint": "c3dbcb9d261684d4e8b1579cec28720b3d16fe583eebc9ab99095d7bcab4b269",
+      "fingerprint": "f7ad8aeee6cac0a5572c2afc7ad014afff8d3c71f96a51f08b5702a42e2d9808",
       "snapshot": {
+        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts": "6baaa6fd6e9932779d40b176bc3dd38772ed8b68c8fafdb3622f0f7a64ec000d",
@@ -634,7 +636,7 @@
         "packages/form-core/src/deep-keys.public.ts": "4b79d2f21e72ca5810c72bd2e7a821cb8519395939c1d84e6e5ef74230fde05f",
         "packages/form-core/tests/FormApi/array-methods.lib.spec.ts": "0fd303e069876e7477f8f57a76b93f7aeb3d87c320ce1143dba88dee159bc2a5",
         "packages/form-core/tests/deep-keys.test-d.ts": "a85725c53ed6c377c8f92b1023f56e317ee93757cc501837c0400bb07a7b8ecd",
-        "packages/react-form/skills/arrays/SKILL.md": "e98bf1afee0a183b5e432cffed3c9675b129b98e0bff4ab2ca06b922f59c95a7",
+        "packages/react-form/skills/arrays/SKILL.md": "336f02e83dd3edb2c39d7bbe77e4b20044b671471ea2b4cc8deace8410f58094",
         "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
         "packages/react-form/tests/public/array-field-subscriptions/AppArrayMetaSubscriptions.tsx": "da3ba4a6a7b65c364eba06c7ce03c0e51d2e20181365ece9b07732d5ceacf7c5",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "9674452d276fb34ac3191780628ec1f13efa52692794e8698af9364fef8d10c3",
@@ -642,15 +644,12 @@
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440"
       },
-      "head": "d27b794153e75f9b4c07bdb058b74cc08560ea92",
+      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
       "outcome": "updated",
-      "reason": "Added guidance that unknown and any fields remain possible array locations, including deeper recursive paths, while array mutation methods infer unknown elements. Explain narrowing filter values and retaining precise elements through typed defaults. Added the missing deep-key implementation, public array-method types, and core type-test source mappings; existing row identity, mutation, and subscription guidance remains accurate.",
+      "reason": "Clarified that array paths use unpadded indices.",
       "evidence": [
-        "Compared the complete arrays skill and its typed PeopleEditor example with DeepKeysWhereValueIncludes, TryGetArrayElementType, FormApiArrayMethods.types.public.ts, FieldApi.public.ts, React form/group ArrayField props, and the unknown/any and recursive core type cases.",
-        "pnpm --dir packages/form-core build passed with publint, followed by passing pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types checks against the rebuilt core package.",
-        "pnpm exec tsc -p /tmp/tanstack-intent-array-review/tsconfig.json passed. The disposable fixture imports only the public React API and checks exact and broader recursive values, object and array paths in a recursive union, unknown/any recursive values, accepted array paths, unknown mutation and filter elements, group.ArrayField, typed-array elements, and rejection of known non-array paths and incorrect typed items.",
-        "pnpm exec intent validate packages/form-core/skills and pnpm exec intent validate packages/react-form/skills passed all 12 skills. Prettier checks for the five edited guidance/planning files and git diff --check passed.",
-        "This review changes guidance, planning, and review records only. Runtime/browser suites, other adapter suites, performance benchmarks, and consumer discovery were not run; no new runtime behavior is claimed."
+        "packages/react-form/skills/arrays/SKILL.md",
+        "INVARIANTS.md"
       ]
     },
     "skill:packages/react-form/skills/async-initial-values/SKILL.md": {
@@ -676,14 +675,15 @@
       ]
     },
     "skill:packages/react-form/skills/field-groups/SKILL.md": {
-      "fingerprint": "384569febee2ae60878a974125db098946d010f51acdb2345ccb741421b0117d",
+      "fingerprint": "411747320b6bdf127d9a550d73541237f66860bcba8a086002d46f01ca50dddb",
       "snapshot": {
+        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "docs/framework/react/guides/field-groups.md": "0e664dc02c343b134c11436eb77e5c2e21b9b329f7242ad382a080aa2d7541d0",
         "examples/react/field-groups/src/fieldGroups/dateRange.tsx": "bcc8e36ded3b37dafa7ea5999c9e1916ad7c79f27e02fff53a3cbdec09dee635",
         "examples/react/field-groups/src/fieldGroups/fieldBounds.tsx": "6afc5b4a591858e8f0112be748e9fa808527050e0a037a55e12ae3a79eb6455c",
         "examples/react/field-groups/src/fieldGroups/numberRange.tsx": "fd05d6caf09cf3f1e73450766881719250af5783ed8f3348dc0e99eed7f7d860",
         "examples/react/large-form/src/features/people/emergency-contact.tsx": "d1711ff4981c9d914f40515f7c16e1ab9d0821427770a568c0fee24e0a5468e3",
-        "packages/react-form/skills/field-groups/SKILL.md": "5ffc420e057d7ad4c59d20815ea3e1aaae8462b114a0ccc525b6170dc922f443",
+        "packages/react-form/skills/field-groups/SKILL.md": "820913aa870058005d860a8341487fa32f576b5214b78b91ca19598e5f5527f5",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "a7a98803760e7274898426ea13230b7e9a86004d07a7a1c98243e8b05277041e",
         "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "e4daaaf6cb3af4b9c9dfa5ceac0ddc5b8f83b6a4025f663065380c0c271f4e24",
         "packages/react-form/src/FieldGroup/withFields.public.ts": "653f3a368ebe6eac29715bcc2ec1a1e7b6b0f9e2233dd2977e9e2fc4ef308587",
@@ -693,11 +693,12 @@
         "packages/react-form/tests/public/field-groups/MemoizedFieldGroup.tsx": "c92a51ac28a42f337a0dce51867eb3d07773cca0ff79a39994278c087fa848dc",
         "packages/react-form/tests/public/field-groups/field-groups.spec.tsx": "332aa8911d3e912bc5f888d1c53ac7251f2b4f9ee367eb44465de36a865bd413"
       },
-      "head": "97aeb468848644cd04af40b7ffea3db517543b76",
+      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
       "outcome": "updated",
-      "reason": "Clarified which hook registrations reusable field groups can rely on.",
+      "reason": "Mapped the single field consumer rule to its source.",
       "evidence": [
-        "packages/react-form/src/AppForm/createFormHook.public.ts"
+        "packages/react-form/skills/field-groups/SKILL.md",
+        "INVARIANTS.md"
       ]
     },
     "skill:packages/react-form/skills/form-context/SKILL.md": {
@@ -726,11 +727,12 @@
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "54dea34a002d99a3af6fdf1231d3e52411c2aafa3a675706b541f35b85f5c84e",
+      "fingerprint": "41f0cb5b74a4b330df85fd373d76fcbdf974ad4c2475833ae60b7b12f789aff1",
       "snapshot": {
+        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
         "docs/migrate-from-v1.md": "bc49040929750d121125d4b98783b23a3993f148ea1d8eb5ee30098b9691aa56",
-        "packages/react-form/skills/subscriptions/SKILL.md": "7e5a885b8b4c64fa42960e44e2920ce60012f347cfc8811101a5233dd148ac0f",
+        "packages/react-form/skills/subscriptions/SKILL.md": "f85f16d2d8b464ae1db68c84774b837fc37734284de28ad15c2c795a9dda32df",
         "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "e4daaaf6cb3af4b9c9dfa5ceac0ddc5b8f83b6a4025f663065380c0c271f4e24",
         "packages/react-form/src/ReactForm/Components.lib.tsx": "cba848dc0bd38c972ac73bca02e83e3cd07aaf3dd5af6885dd479f6a6fe7f081",
         "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
@@ -742,16 +744,18 @@
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440"
       },
-      "head": "355cd869586c504a64caa196199741f8a239615f",
-      "outcome": "no-change",
-      "reason": "Trivial changes",
+      "head": "3c53b6709997b8da5d2ec03f21071b8ee4500321",
+      "outcome": "updated",
+      "reason": "Mapped INVARIANTS.md as a source. The React examples use Subscribe and useSelector and do not register manual subscription callbacks.",
       "evidence": [
-        "Changed: docs/migrate-from-v1.md at 355cd869586c504a64caa196199741f8a239615f"
+        "packages/react-form/skills/subscriptions/SKILL.md",
+        "INVARIANTS.md"
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
-      "fingerprint": "647616ab764af0705e958c77128ca1bd775a85d0c70dd17989edbf35f84e78e0",
+      "fingerprint": "3b35d6711335c7ef002bf4a61e865812c0fa30d03de32aae6a1869bbdfe2bdea",
       "snapshot": {
+        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "examples/react/multi-step-wizard/src/features/wizard/page.tsx": "ffa1a5c4bbb2ce41cd9d9f24e11924b9bb5c7239c657bf708796493045f24773",
         "examples/react/multi-step-wizard/src/features/wizard/shared-form.tsx": "91b099f15e32fb817bdc9d987f1195c03c970c9584d88c96fa178f09691f7b4d",
         "examples/react/multi-step-wizard/src/features/wizard/step1-subform.tsx": "f81a4e8aa0883755a5238b7be0af0a969e9d4e00165749048423f8881483728c",
@@ -770,7 +774,7 @@
         "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
-        "packages/react-form/skills/form-groups/SKILL.md": "946b36044a9600a7be18268093d3c43937d11babf02847063deec38f5f91b4c7",
+        "packages/react-form/skills/form-groups/SKILL.md": "144df19d4664263a9497eff359d57023018e2bc0eee14ff591881c9736297c1f",
         "packages/react-form/src/ReactForm/Components.lib.tsx": "cba848dc0bd38c972ac73bca02e83e3cd07aaf3dd5af6885dd479f6a6fe7f081",
         "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
         "packages/react-form/tests/FormGroup.test-d.tsx": "b667c3e988b17160641013948693071347908270eb03ce4135076bbef23946c8",
@@ -799,13 +803,12 @@
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "3357364d7e03a5a9124b84d46508a0ecb56dbfd2",
+      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
       "outcome": "updated",
-      "reason": "Show complete group values and second-argument options for scoped resets. Map group lookup and reset behavior.",
+      "reason": "Mapped group ownership, lifetimes and nesting limits to their source.",
       "evidence": [
         "packages/react-form/skills/form-groups/SKILL.md",
-        "packages/form-core/src/FieldApi/fieldState.lib.ts",
-        "packages/form-core/src/FieldApi/fieldTraversal.lib.ts"
+        "INVARIANTS.md"
       ]
     },
     "source:packages/react-form/skills/choosing-form-options-modes/SKILL.md": {
@@ -1297,8 +1300,9 @@
       ]
     },
     "skill:packages/react-form/skills/splitting-forms/SKILL.md": {
-      "fingerprint": "0039156a08b6bb01dd00107b161a80edf980e86d501268638b3febb8a5f4bafd",
+      "fingerprint": "605e809807f54ea94f1f8bcb11bacf9d204c743ee2ba66fa3d6d72fff3dff02a",
       "snapshot": {
+        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "docs/framework/react/guides/form-components.md": "8b0173e50610787cb276db97c70600f502f5d056b3df545e571890444bfc14dd",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/splitting-forms.md": "aa9dd754733c21d4e2265defb67798ab6f1b12549faceda1bc3dd03aa15356c2",
@@ -1314,7 +1318,7 @@
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "d2cdf3214e6ce457359e2c92084a9b69fa94263f63a629b21be3bf522302095a",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
-        "packages/react-form/skills/splitting-forms/SKILL.md": "721603aeb1d9490a36c5bb081f5643996ad3b226eba2dfd39ac5a36addfae89b",
+        "packages/react-form/skills/splitting-forms/SKILL.md": "546513af9767d38baf71c82a34f3fdeb37dd8d83ed9f3a398cf38c32bd008f22",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "9cfc68efbb9a923794ddce7ee7db529412f25382702ccfa538b8c26badf144f7",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "a7a98803760e7274898426ea13230b7e9a86004d07a7a1c98243e8b05277041e",
         "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
@@ -1330,12 +1334,11 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "38810b1c2f345ab0ab09c3436d214e917426e6d1d28f841dafe23a79fa0953e2",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6"
       },
-      "head": "a178b119886d502be958c3f5564d23f008211e5d",
+      "head": "10995c7b3c58667c80a935c576597623509baa4f",
       "outcome": "no-change",
-      "reason": "The parent still owns the full form reset and section props remain unchanged.",
+      "reason": "trivial changes",
       "evidence": [
-        "packages/react-form/skills/splitting-forms/SKILL.md",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts"
+        "Changed: packages/react-form/skills/splitting-forms/SKILL.md at 10995c7b3c58667c80a935c576597623509baa4f"
       ]
     },
     "source:packages/preact-form/src/AppForm/createFormHookTypes.public.ts": {
@@ -5504,9 +5507,10 @@
       ]
     },
     "skill:packages/form-core/skills/listeners/SKILL.md": {
-      "fingerprint": "cbdf6ac008b5a827d3e4f6210c6dc11762ddb2e8a253cc4cbaa70e2776ca2b9d",
+      "fingerprint": "c4e881d3771f15144bd46aa49243518f27919d037ea06fd16aaf0640125b48e7",
       "snapshot": {
-        "packages/form-core/skills/listeners/SKILL.md": "53c73f72b4fd58df1c6840fb8ff0ece16f163eaf260cec725d02ebff15c6cd95",
+        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "packages/form-core/skills/listeners/SKILL.md": "975887e2504a6fa8ac0ca88b344ca56072c6249075130bde2408e01b5601418c",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "6404e5065d210b6b1b82d1d7721b0e1b81939e91f4877caeb51fb96de873e5fe",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "121ef4a334bc351399f48c0f6dc458040c123419a44cf3f7a0e4f2a7f45ecc74",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
@@ -5535,14 +5539,12 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "691b48f61b6fa4ba0f959ae3b00dfc6273bbe71aaf60d379b4f4783d223ebde6",
         "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx": "b3eba324c0782aa9743f0e9982bfa013f9bbe25ee2bb10250a53d224b38f2470"
       },
-      "head": "a178b119886d502be958c3f5564d23f008211e5d",
-      "outcome": "no-change",
-      "reason": "Field resets still notify reset listeners and cancel pending work.",
+      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
+      "outcome": "updated",
+      "reason": "Mapped the existing listener array and pure callback rules to their source.",
       "evidence": [
         "packages/form-core/skills/listeners/SKILL.md",
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts",
-        "packages/form-core/src/FormApi/FormApi.lib.ts"
+        "INVARIANTS.md"
       ]
     },
     "source:packages/angular-form/tests/tanstack-field.spec.ts": {
@@ -5802,8 +5804,9 @@
       ]
     },
     "skill:packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md": {
-      "fingerprint": "41821e483b1c530166c77907cf9b4da87f126cee34dc245694297bfdc910c8dc",
+      "fingerprint": "affdac9349de15f4b2741e2bcb761ee4145ac1ebdd307bb8ac6e4675e12b5c5d",
       "snapshot": {
+        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "examples/react/next-server-actions-zod/src/example/actions.ts": "9246183d80e3f287306efe6c888fcf1a93ae6b802c46c13aa2be41b04cc29ab8",
         "examples/react/next-server-actions-zod/src/example/form-options.ts": "bf154160fa808cc3b88335f2cf1543c1a211b6a0d0887b97694de0c91021967f",
         "examples/react/next-server-actions-zod/src/example/form.tsx": "5f3381e8474dbe708d591698d53f2d2262915c09f3f7193aef961a699d042377",
@@ -5819,7 +5822,7 @@
         "packages/form-core/src/FormApi/formServerState.public.ts": "1a7cdd3e8df390f429a1401752cf23220b80ee48078848cf218523854f6fa3d0",
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
-        "packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md": "dc8c5beac1e8f4a247d3bb1df128ace3173d5a7e171b86451d25338e901ab2cd",
+        "packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md": "6621933c59f0d80a4745602bc72c193cb5cf52c06d0c819d14463635d2041cf8",
         "packages/react-form-nextjs/skills/nextjs-server-actions/assets/actions.ts": "cd9c195b8b75b30e3a96cd05c8f888c72fa685db7c3cd57f73967b56e2ffa39e",
         "packages/react-form-nextjs/skills/nextjs-server-actions/assets/form-options.ts": "239c68fbdbfc2cba99e8319d4cc5d67c897c8fbe69c735eba356dba65ff714be",
         "packages/react-form-nextjs/skills/nextjs-server-actions/assets/form.tsx": "af2bc4b676dfd9c3819596e99f1d384eaae3dd4534ca0662c82bbba035722ef7",
@@ -5838,18 +5841,18 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "3357364d7e03a5a9124b84d46508a0ecb56dbfd2",
+      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
       "outcome": "updated",
-      "reason": "The branch updates the Server Action and guidance to retain success with reset().",
+      "reason": "Mapped the existing native and hydrated submission guidance to its source.",
       "evidence": [
         "packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md",
-        "examples/react/nextjs/src/example/actions.ts",
-        "packages/form-core/src/FormApi/formServerState.lib.ts"
+        "INVARIANTS.md"
       ]
     },
     "skill:packages/react-form-start/skills/start-server-functions/SKILL.md": {
-      "fingerprint": "5697bb47260351df3d64ecf070a6b1bd9a03c0b9b042a14dc7187be902617ae6",
+      "fingerprint": "86f4c4ed8426f72f21445fc6937e11d02cb40cfeb6f0e7f9092e051a75d716af",
       "snapshot": {
+        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "examples/react/tanstack-start-handler/src/example/actions.ts": "28dd0dc40c7089e6a0ffcb644535d06626e46226073dc1b010ec51d518bc5cad",
         "examples/react/tanstack-start-handler/src/example/form-options.ts": "50c5db4ec4cf5ac9b4dcd1b2beaee80ef16fcf12f109f21489d8c5acf7e11838",
         "examples/react/tanstack-start-handler/src/routes/index.tsx": "9286df85a81a0e8e0fb60b74ada10b03a9a0958dd88b34c3aede9162af7133ba",
@@ -5863,7 +5866,7 @@
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
         "packages/react-form-start/package.json": "8d822ea34c3235fe1f394e950360cfa69e59b310399dd8b8546abf5db535d96c",
-        "packages/react-form-start/skills/start-server-functions/SKILL.md": "7aabe7ab2a616a3ea8d358c6221e178af565b0ff778063fbf415f92cafd42bfc",
+        "packages/react-form-start/skills/start-server-functions/SKILL.md": "63294e846dd668da3c664af050e31f76854a47e8e0aa6629ddb026163fa6f17a",
         "packages/react-form-start/skills/start-server-functions/assets/example/actions.ts": "584cde320717a2aa2cd63c61c0debd29925e92172999367877fa74c0ccc6a6ea",
         "packages/react-form-start/skills/start-server-functions/assets/example/form-options.ts": "502efc7f916ae994078806d8f25232764bbe54b22f2eea8e5cde799d7cc0e1d8",
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
@@ -5881,13 +5884,12 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "3357364d7e03a5a9124b84d46508a0ecb56dbfd2",
+      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
       "outcome": "updated",
-      "reason": "The branch updates the Start handler and guidance to retain success with reset().",
+      "reason": "Clarified when to apply new loader results during hydrated submission.",
       "evidence": [
         "packages/react-form-start/skills/start-server-functions/SKILL.md",
-        "examples/react/tanstack-start-handler/src/example/actions.ts",
-        "examples/react/tanstack-start/src/example/actions.ts"
+        "INVARIANTS.md"
       ]
     },
     "source:examples/react/next-server-actions-zod/src/app/shared-code.ts": {
@@ -5963,9 +5965,10 @@
       ]
     },
     "skill:packages/form-core/skills/custom-server-submission/SKILL.md": {
-      "fingerprint": "7b00519ff646222306706b78797492ff15d98cf51ed9bc111d547efcf0ac3783",
+      "fingerprint": "d7d0874af20d5d47fbd8c4ae6bf51240f8d7e7a774a570f020165464b7987da3",
       "snapshot": {
-        "packages/form-core/skills/custom-server-submission/SKILL.md": "564b60dd72e3dcda08a548616f9b8961ab5b98eb9872f84f131fdff32147dc53",
+        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "packages/form-core/skills/custom-server-submission/SKILL.md": "4c1c8d0d6ecb17c6ccb9a0176cab4a582e5102e3d6a2a81d6c25dc010dc3bde6",
         "packages/form-core/src/FormApi/FormApi.public.ts": "58e330145d5786b4f8566d2fa99c9c13dcdcde17b276d9bc233f8d92679072ff",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
         "packages/form-core/src/FormApi/formReset.lib.ts": "86c84314033eb68a35a2ce2ea41b6b4068ebf6a5222f53b42722c0019264000d",
@@ -5991,13 +5994,12 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "3357364d7e03a5a9124b84d46508a0ecb56dbfd2",
+      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
       "outcome": "updated",
-      "reason": "Explain when server resets apply, how to preserve defaults and when further resets are ignored.",
+      "reason": "Explained how to avoid duplicate POSTs and defer new serverState during hydrated submission.",
       "evidence": [
         "packages/form-core/skills/custom-server-submission/SKILL.md",
-        "packages/form-core/src/FormApi/FormApi.public.ts",
-        "packages/form-core/src/FormApi/formReset.lib.ts"
+        "INVARIANTS.md"
       ]
     },
     "source:examples/angular/array/vite.config.ts": {
@@ -7762,6 +7764,19 @@
       "reason": "Devtools uses the extracted group lookup internally without changing application APIs.",
       "evidence": [
         "packages/form-devtools/src/bridge/fields/fieldDebug/validatorsWithoutTriggers.ts"
+      ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "281289d5d099a4610b5adfb8258a48bfc655f37d619161609d13c6d1f2d820ab",
+      "snapshot": {
+        "CONTRIBUTING.md": "b13da09112c2eabc294cce5c6471916a63802f3925b0e54d768380caead70eb6"
+      },
+      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
+      "outcome": "no-change",
+      "reason": "The new link directs contributors to the invariants. Skills cite the invariants directly.",
+      "evidence": [
+        "CONTRIBUTING.md",
+        "INVARIANTS.md"
       ]
     }
   }

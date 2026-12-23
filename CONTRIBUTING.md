@@ -25,6 +25,8 @@ Every pull request must follow the [TanStack Form pull request template](.github
 
 ## Development
 
+Before changing form behavior or writing tests, review the [repository invariants](./INVARIANTS.md) to see which assumptions implementations and tests can rely on.
+
 If you have been assigned to fix an issue or develop a new feature, please follow these steps to get started:
 
 - Fork this repository.

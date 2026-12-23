@@ -9,6 +9,7 @@ metadata:
   library: '@tanstack/form-core'
   library_version: '2.0.0-alpha.4'
 sources:
+  - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/form-core/src/pipeline/validation/serverValidation.lib.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/selection.lib.ts
   - TanStack/form:packages/form-core/src/validation/routedErrors.lib.ts

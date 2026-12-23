@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.4'
 requires: []
 sources:
+  - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
   - TanStack/form:packages/form-core/src/FormGroupApi/formGroupReset.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts

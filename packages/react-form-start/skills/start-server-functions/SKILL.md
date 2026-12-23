@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.4'
 requires: []
 sources:
+  - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/react-form-start/package.json
   - TanStack/form:packages/react-form-start/src/*
   - TanStack/form:packages/react-form-start/tests/public/start-submit/*
@@ -93,7 +94,7 @@ export const submitSignup = createServerFn({ method: 'POST' })
 export const getSignupState = createServerFn().handler(handler.getServerState)
 ```
 
-In `src/routes/index.tsx`, use `loader: () => getSignupState()` and read the result with `Route.useLoaderData()`. Pass it directly as `serverState` so the form can restore values, errors and submission status. Set `method="post"` and `action={submitSignup.url}` on the form. Give each input `name={field.name}` and render messages from `field.errors`. After hydration, call `event.preventDefault()` in the submit handler and let `form.handleSubmit()` send the values. The Start hook wraps them as `{ data: { value } }` and returns the server result.
+In `src/routes/index.tsx`, use `loader: () => getSignupState()` and read the result with `Route.useLoaderData()`. Pass it directly as `serverState` so the form can restore values, errors and submission status. Set `method="post"` and `action={submitSignup.url}` on the form. Give each input `name={field.name}` and render messages from `field.errors`. After hydration, call `event.preventDefault()` in the submit handler and let `form.handleSubmit()` send the values. If the loader revalidates during a hydrated submission, wait until the submission finishes before passing a new `serverState` result. The Start hook wraps them as `{ data: { value } }` and returns the server result.
 
 ## POST to the current route instead
 

@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.4'
 requires: []
 sources:
+  - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/react-form-nextjs/src/*
   - TanStack/form:packages/react-form-nextjs/tests/public/next-actions/*
   - TanStack/form:packages/react-form-nextjs/tests/public/form-submit/*
