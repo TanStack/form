@@ -3578,6 +3578,27 @@ describe('form api', () => {
     expect(form.state.fieldMeta.nickname?.isTouched).toBe(true)
   })
 
+  it('should keep default field metadata when a field mounts after a submission attempt', async () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    form.mount()
+
+    await form.handleSubmit()
+
+    const nameField = new FieldApi({
+      form,
+      name: 'name',
+      defaultMeta: { isDirty: true },
+    })
+    nameField.mount()
+
+    expect(nameField.state.meta.isTouched).toBe(true)
+    expect(nameField.state.meta.isDirty).toBe(true)
+    expect(nameField.state.meta.errorMap).toEqual({})
+    expect(nameField.state.meta._pendingValidationsCount).toBe(0)
+  })
+
   it('should not mark fields as touched on mount when no submission was attempted', () => {
     const form = new FormApi({
       defaultValues: { name: '' },

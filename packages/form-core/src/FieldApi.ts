@@ -866,16 +866,18 @@ export class FieldApi<
     const info = this.getInfo()
     info.instance = this as never
 
+    this.update(this.options as never)
+
     // A field can mount after the user has already attempted a submission
     // (e.g. a virtualized form, where only some fields are rendered). The
     // submission marks every mounted field as touched, so a field which was
     // not rendered at that moment should still be considered touched when it
     // does mount. See https://github.com/TanStack/form/issues/2299
+    // This must run after `update` so the field's default metadata is
+    // initialized before `isTouched` is set.
     if (this.form.state.submissionAttempts > 0 && !this.getMeta().isTouched) {
       this.setMeta((prev) => ({ ...prev, isTouched: true }))
     }
-
-    this.update(this.options as never)
 
     const { onMount } = this.options.validators || {}
 
