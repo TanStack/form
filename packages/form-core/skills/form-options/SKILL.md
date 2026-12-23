@@ -11,6 +11,16 @@ metadata:
   library_version: '2.0.0-alpha.4'
 sources:
   - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts
+  - TanStack/form:packages/form-core/tests/FormApi/FormApi.lib.spec.ts
+  - TanStack/form:packages/form-core/tests/FormApi/submission-handling.spec.ts
+  - TanStack/form:packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts
+  - TanStack/form:examples/angular/query-integration/src/app.component.ts
+  - TanStack/form:examples/lit/query-integration/src/index.ts
+  - TanStack/form:examples/preact/query-integration/src/app.tsx
+  - TanStack/form:examples/react/query-integration/src/app.tsx
+  - TanStack/form:examples/solid/query-integration/src/App.tsx
+  - TanStack/form:examples/svelte/query-integration/src/QueryForm.svelte
   - TanStack/form:packages/form-core/src/FormApi/formState.lib.ts
   - TanStack/form:packages/form-core/src/utils.lib.ts
   - TanStack/form:packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx
@@ -120,13 +130,15 @@ Each attempt captures its metadata before listeners and validation start. Updati
 
 ## Reset after saving
 
-Inside `onSubmit`, call the callback’s `reset(savedValues)` after a successful save. This makes the saved values the new defaults and lets the running callback finish updating the outcome. Pass `undefined` to return to the current defaults. If the whole form value can be `null`, `formApi.reset(null)` sets both the value and the defaults to `null`. To show replacement values while keeping the old defaults for the next reset, add `keepDefaultValues: true`.
+After saving, call `reset(savedValues)` from the client’s `onSubmit` callback. It immediately makes the complete saved values the new defaults and lets the submission finish. Use `reset()` to restore the current defaults or `reset(draft, { keepDefaultValues: true })` to show temporary values. For a nullable form, `reset(null)` sets both the value and defaults to `null`.
+
+Both `onSubmit` and `onSubmitInvalid` provide this helper. You can call it after the callback finishes. It stops working when a newer submission starts, the form unmounts, or you discard the submission. To clear the outcome and abort the running callback's signal, call `reset(undefined, { discardSubmission: true })`.
+
+Outside the callback, `form.reset()` discards the submission by default. Use `form.reset(undefined, { keepSubmission: true })` to preserve the outcome and let a running callback finish updating it. Reset always cancels pending validation.
+
+Both reset methods clear the attempt count by default. Pass `keepSubmissionAttempts: true` in the second argument when fields should stay touched and rules based on `submissionAttempts` should stay active.
 
 Use `isSubmitted` to tell whether an attempt has completed and `isSubmitSuccessful` to check its outcome. Both flags keep the previous result during a retry. Use `isSubmitting` for pending UI. Clearing errors leaves the last outcome intact.
-
-Both submission callbacks can call their helper after completion until a newer attempt, discard or unmount.
-
-By default, `formApi.reset()` clears the outcome and aborts the callback's signal. Even with `keepSubmission`, reset cancels pending validation and clears the attempt count unless you also pass `keepSubmissionAttempts: true`. Keep the count when fields should stay touched and rules based on `submissionAttempts` should stay active.
 
 ## Type complete schema defaults
 

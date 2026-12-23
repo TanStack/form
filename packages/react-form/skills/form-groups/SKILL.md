@@ -12,6 +12,12 @@ metadata:
 requires: []
 sources:
   - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
+  - TanStack/form:packages/form-core/src/FormGroupApi/formGroupReset.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts
+  - TanStack/form:packages/form-core/src/FieldApi/fieldState.lib.ts
+  - TanStack/form:packages/form-core/src/FieldApi/fieldTraversal.lib.ts
+  - TanStack/form:packages/form-core/src/FieldApi/fieldTree.lib.ts
   - TanStack/form:packages/form-core/src/FormGroupApi/formGroupState.lib.ts
   - TanStack/form:packages/react-form/tests/public/touched-state/SubmissionTouch.tsx
   - TanStack/form:packages/react-form/tests/public/touched-state/touched-state.spec.tsx
@@ -190,7 +196,9 @@ The example reports a failed final submission and provides Back navigation. For 
 
 Render step status with `group.Subscribe` or `useSelector(group.atom, selector)`. Its state has group-relative `values`, `errors`, `submissionAttempts`, and submission flags. `form.Subscribe` reports parent state. Imperative reads of `group.state` do not subscribe React. Read [subscriptions](../subscriptions/SKILL.md) when choosing a reactive read.
 
-To restore just this step's defaults after saving, call the group submission callback’s `reset()`. To replace this group’s defaults, call `reset(savedGroupValues)`. The group's `isSubmitted` records completion, including failure, and `isSubmitSuccessful` records success. Add `keepSubmissionAttempts: true` independently to keep the count and its effect on touched fields. A parent `form.reset()` clears every group's submission state even when the parent keeps its own status and attempts.
+In the group's `onSubmit` or `onSubmitInvalid`, call `reset()` to restore this step's defaults and keep its submission outcome. Pass the complete group value to `reset(savedGroupValues)` to replace just this step's defaults. Use `reset(draft, { keepDefaultValues: true })` for temporary values.
+
+A direct `group.reset()` clears the group's outcome. Pass options second, as in `group.reset(undefined, { keepSubmission: true })`, to retain it. The group's `isSubmitted` records completion, including failure, and `isSubmitSuccessful` records success. Add `keepSubmissionAttempts: true` independently to keep the count and its effect on touched fields. A parent `form.reset()` clears every group's submission state even when the parent keeps its own status and attempts.
 
 In the group's `onSubmit`, report server validation failures by returning the result of `createErrorMap` or `createValidationError`, or a schema parsing result's `errors`. Merely calling a helper does not report its errors. Render group-level messages through `group.Subscribe` selecting `state.errors`, and field messages through `field.errors`.
 
