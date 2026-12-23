@@ -50,6 +50,12 @@ export type GetFieldValueFn<in out TFormData> = <
   DeepKeys: TDeepKeys,
 ) => DeepValue<TFormData, TDeepKeys>
 
+/** Options for resetting an individual field. */
+export interface ResetFieldOptions {
+  /** Keep errors on this field only. Subfield errors and interaction state still reset. */
+  keepErrors?: boolean
+}
+
 /**
  * Restores a field path from `defaultValues` and resets state for its field
  * subtree.
@@ -67,6 +73,7 @@ export type GetFieldValueFn<in out TFormData> = <
  * ```
  *
  * @param DeepKeys - The field path to reset.
+ * @param options - Set `keepErrors` to preserve errors on this field only.
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TDeepKeys - Library-managed. Do not specify explicitly.
  */
@@ -74,6 +81,7 @@ export type ResetFieldFn<in out TFormData> = <
   TDeepKeys extends DeepKeys<TFormData>,
 >(
   DeepKeys: TDeepKeys,
+  options?: ResetFieldOptions,
 ) => void
 
 /**
@@ -123,9 +131,7 @@ export interface FormApiFieldMethods<in out TFormData> {
    *
    * @example
    * ```ts
-   * formApi.setFieldValue('profile.name', 'Grace')
-   * formApi.resetField('profile.name')
-   * // `profile.name` is restored from `defaultValues`.
+   * formApi.resetField('password', { keepErrors: true })
    * ```
    */
   resetField: ResetFieldFn<TFormData>

@@ -1,4 +1,8 @@
-import { getBy, isStandardSchema } from '@tanstack/form-core/internals'
+import {
+  getBy,
+  getContainingFormGroup,
+  isStandardSchema,
+} from '@tanstack/form-core/internals'
 import { compareFieldPaths } from '../utils'
 import type {
   AnyInternalFieldApi,
@@ -97,7 +101,7 @@ export function getDevtoolsFieldErrors(
   })
 
   if (errorMap) {
-    const containingGroup = field._getFormGroup()
+    const containingGroup = getContainingFormGroup(field)
 
     appendValidatorErrors({
       destination: errors,

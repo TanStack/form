@@ -1,12 +1,7 @@
 import { batch, createAtom } from '@tanstack/store'
 import { ValidatorInstance } from '../pipeline/validation/ValidatorInstance.lib'
 import { ValidationRunTracker } from '../pipeline/runTracker.lib'
-import {
-  concatenateFieldNames,
-  getBy,
-  resolveFormResetOptions,
-  setBy,
-} from '../utils.lib'
+import { concatenateFieldNames, getBy } from '../utils.lib'
 import { resolveDefaultOptions } from '../defaultOptions.lib'
 import { startGroupValidation } from '../pipeline/validation/ownerValidation.lib'
 import { transformFieldOptionsFieldNames } from '../FieldApi/fieldOptions.lib'
@@ -18,8 +13,9 @@ import {
   applyRoutedValidationResult,
   pruneErrorTargets,
 } from '../validation/routedErrors.lib'
-import { visitFieldSubtree } from '../FieldApi/fieldTraversal.lib'
+import { setFormGroup } from '../FieldApi/fieldTree.lib'
 import { createGroupSubmissionHandler } from '../submissionHandler.lib'
+import { resetFormGroup } from './formGroupReset.lib'
 import {
   createFormGroupStateAtom,
   getFormGroupStateOverrides,
@@ -47,10 +43,9 @@ import type {
 import type {
   FormGroupApi,
   FormGroupOptions,
-  FormGroupResetOptions,
   FormGroupState,
 } from './FormGroupApi.public'
-import type { FormApi } from '../FormApi/FormApi.public'
+import type { FormApi, FormResetOptions } from '../FormApi/FormApi.public'
 import type { InternalFormApi } from '../FormApi/FormApi.lib'
 import type { ValidatorInstances } from '../pipeline/validation/ValidatorInstance.lib'
 import type { ReadonlyAtom } from '@tanstack/store'
@@ -125,8 +120,8 @@ export class InternalFormGroupApi<
   private readonly _validationRuns = new ValidationRunTracker()
   private readonly _submissionHandler: FormGroupSubmissionHandler<TGroupValue>
 
-  _resetSubmissions(opts?: FormGroupResetOptions): void {
-    this._submissionHandler.reset(resolveFormResetOptions(opts))
+  _resetSubmissions(opts?: FormResetOptions): void {
+    this._submissionHandler.reset(opts)
     pruneErrorTargets(removeSourceErrors(this._onSubmitSource))
   }
   /** Invalidates group state when reset or remount replaces its trie node. */
@@ -167,14 +162,14 @@ export class InternalFormGroupApi<
       { name: resolvedOptions.name },
       'internal',
     )
-    this._groupField._setFormGroup(this)
+    setFormGroup(this._groupField, this)
     this._updateInstances()
 
     this.atom = createFormGroupStateAtom(this)
   }
 
-  /** Attaches this group to the trie node at the given path. */
-  _attachToFieldTrie(name: string): void {
+  /** Attaches this group to the field at the given path. */
+  _attachToField(name: string): void {
     const groupField = this.form._getOrCreateFieldApi({ name }, 'internal')
 
     if (groupField !== this._groupField) {
@@ -183,7 +178,7 @@ export class InternalFormGroupApi<
       this._groupFieldVersion.set((version) => version + 1)
     }
 
-    groupField._setFormGroup(this)
+    setFormGroup(groupField, this)
     if (this._submissionAttempts.get() > 0) {
       groupField._setMeta((meta) =>
         meta.isTouched ? meta : { ...meta, isTouched: true },
@@ -250,7 +245,7 @@ export class InternalFormGroupApi<
   }
 
   mount = (): void => {
-    this._attachToFieldTrie(this.name)
+    this._attachToField(this.name)
     this._runGroupValidation('mount', { catchErrors: true })
   }
 
@@ -311,10 +306,6 @@ export class InternalFormGroupApi<
     })
   }
 
-  _visitGroupFields(visitor: (field: AnyInternalFieldApi) => void) {
-    visitFieldSubtree(this._groupField, visitor)
-  }
-
   _runGroupValidation(
     event: ClientValidationTrigger | 'mount',
     opts: GroupValidationOptions,
@@ -347,47 +338,8 @@ export class InternalFormGroupApi<
     return this._submissionHandler.handleSubmit(submitMeta)
   }
 
-  reset = (opts?: FormGroupResetOptions) => {
-    // TODO(workplan): Cancel older work, restore group values/meta, then dispatch
-    // reset listeners. Integrate with form/field reset and owner reconstruction;
-    // group reset notification policy remains deferred.
-    batch(() => {
-      this._resetSubmissions(opts)
-      this._groupField._cancelValidation()
-      const previousValue = this.value
-      this.form._atoms.values.set((prev: TFormData) =>
-        setBy(prev, this.name, getBy(this.form.defaultValues, this.name)),
-      )
-      if (!Object.is(previousValue, this.value)) {
-        this.form._cancelFieldValidation(this.name)
-      }
-      batch(() => {
-        this._visitGroupFields((field) => {
-          field._cancelValidation()
-          field._validatorInstances?.forEach((instance) =>
-            instance.resetRuntime(),
-          )
-          const isTouched =
-            field === this._groupField && this._submissionAttempts.get() > 0
-          field._setMeta((prev) => {
-            if (
-              prev.isTouched === isTouched &&
-              !prev.isDirty &&
-              !prev.isBlurred
-            )
-              return prev
-            return {
-              ...prev,
-              isTouched,
-              isDirty: false,
-              isBlurred: false,
-            }
-          })
-        })
-        this._clearRoutedErrors()
-      })
-      this._validatorInstances?.forEach((instance) => instance.resetRuntime())
-    })
+  reset = (values?: TGroupValue, opts?: FormResetOptions) => {
+    resetFormGroup(this, values, opts)
   }
 
   _cleanup() {
@@ -398,7 +350,7 @@ export class InternalFormGroupApi<
       this._validatorInstances?.forEach((instance) => {
         instance.resetRuntime()
       })
-      this._groupField._setFormGroup(null)
+      setFormGroup(this._groupField, null)
     })
   }
 }

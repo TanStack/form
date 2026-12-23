@@ -1,18 +1,17 @@
 import { batch, compareDeep } from '@tanstack/store'
 import {
   callUpdater,
-  definedOr,
   getBy,
   getTargetField,
   isNotNil,
   nameToFieldNodeSegments,
   resolveFieldUpdateOptions,
-  resolveFormResetOptions,
   setBy,
 } from '../utils.lib'
 import { devtools } from '../devtoolsBridge.lib'
 import {
   collectFieldSubtree,
+  getContainingFormGroup,
   getOrCreateFieldApi,
   tryGetFieldApi,
   visitAllFormFields,
@@ -40,8 +39,11 @@ import { runFormListenerPipeline } from '../pipeline/listeners/listeners.lib'
 import { updateFormOptions } from './formOptions.lib'
 import { initializeForm } from './initializeForm.lib'
 import { ArrayMethods } from './array-methods.lib'
+import { resetForm } from './formReset.lib'
+import type { ResetFieldOptions } from './FormApiFieldMethods.types.public'
 import type { Atom, ReadonlyAtom } from '@tanstack/store'
 import type { InternalRootFieldApi } from '../FieldApi/RootFieldApi.lib'
+import type { AnyInternalFormGroupApi } from '../FormGroupApi/FormGroupApi.lib'
 import type { FieldWatchRegistry } from '../FieldApi/linked-fields.lib'
 import type {
   AnyFieldApiOptions,
@@ -55,7 +57,6 @@ import type {
 } from '../pipeline/events.public'
 import type { FormListenerTriggers } from '../pipeline/listeners/formListeners.public'
 import type { FormOptionsOfType, InternalFormOptions } from './formOptions.lib'
-import type { FormGroupResetOptions } from '../FormGroupApi/FormGroupApi.public'
 import type { FormApi, FormResetOptions, FormState } from './FormApi.public'
 import type { ScopedErrorTypes } from '../validation/state.public'
 import type { TanStackFormDefaultOptions } from '../defaultOptions.public'
@@ -128,6 +129,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
 > {
   readonly _watchingListenerFields: FieldWatchRegistry = new Map()
   readonly _watchingValidatorFields: FieldWatchRegistry = new Map()
+  readonly _formGroups = new Set<AnyInternalFormGroupApi>()
   /**
    * Devtools use this to show what version of the library is being used.
    */
@@ -249,51 +251,12 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   }
 
   reset = (values?: TFormData, opts?: FormResetOptions) => {
-    const options = resolveFormResetOptions(opts)
-    this._reset(
+    resetForm({
+      form: this,
       values,
-      options.updateDefaultValues ? values : undefined,
-      options,
-    )
-  }
-
-  _reset(
-    values: TFormData | undefined,
-    defaultValues: TFormData | undefined,
-    opts: Required<FormGroupResetOptions>,
-  ) {
-    if (defaultValues !== undefined) {
-      this._options = { ...this._options, defaultValues }
-    }
-
-    batch(() => {
-      this._initialSubmitSuccessful = undefined
-      this._submissionHandler.reset(opts)
-      visitAllFormFields(this._fieldRootNode, (field) =>
-        field._formGroup?._resetSubmissions(),
-      )
-      this._cancelValidation()
-      this._listenerInstances?.forEach((instance) => instance.resetRuntime())
-      this._validatorInstances?.forEach((instance) => instance.resetRuntime())
-      this._onSubmitSource.resetRuntime()
-      this._defaultValueCache = null
-      this._atoms.resetVersion.set((version) => version + 1)
-      if (defaultValues !== undefined) {
-        this._atoms.defaultValuesVersion.set((version) => version + 1)
-      }
-      this._fieldRootNode._children.forEach((child) =>
-        child._kill({ listenerEvent: 'reset' }),
-      )
-      this._atoms.meta.isDirty.set(false)
-      this._atoms.meta.touchedFieldCount.set(0)
-      this._fieldRootNode._clearErrors()
-      this._atoms.meta.errorFields.set(new Set<AnyInternalFieldApi>())
-      this._atoms.meta.fieldValidationCount.set(0)
-      this._atoms.meta.validationCount.set(0)
-      this._atoms.values.set(definedOr(values, this._options.defaultValues))
+      defaultValues: opts?.keepDefaultValues ? undefined : values,
+      options: opts,
     })
-
-    this._notifyFormListener('reset', null)
   }
 
   _update(options: FormOptionsOfType<TFormData>) {
@@ -394,7 +357,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
 
   resetField = <TFieldName extends DeepKeys<TFormData>>(
     fieldName: TFieldName,
-    opts?: FieldApiOverrideOptions,
+    opts?: FieldApiOverrideOptions & ResetFieldOptions,
   ) => {
     const field = opts?.fieldApiOverride ?? this._tryGetFieldApi(fieldName)
     const fields = field ? collectFieldSubtree(field) : []
@@ -408,13 +371,14 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
       for (let index = fields.length - 1; index >= 0; index--) {
         const current = fields[index]!
 
-        current._resetValidation()
+        const keepErrors = current === field && opts?.keepErrors
+        current._resetValidation(keepErrors)
         current._defaultValueCache = null
         current._listenerInstances?.forEach((instance) =>
           instance.resetRuntime(),
         )
         current._validatorInstances?.forEach((instance) =>
-          instance.resetRuntime(),
+          instance.resetRuntime(keepErrors),
         )
         const groupSubmissionAttempts =
           current._formGroup?._submissionAttempts.get() ?? 0
@@ -626,7 +590,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
     causeValidation: boolean,
     canClearSource?: (source: ValidationErrorSource) => boolean,
   ): void {
-    const group = field?._getFormGroup()
+    const group = field ? getContainingFormGroup(field) : null
     const canClear = (source: ValidationErrorSource) => {
       if (canClearSource) return canClearSource(source)
       if (!causeValidation || source.scope === validationSourceScopes.onSubmit)

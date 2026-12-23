@@ -253,16 +253,18 @@ export class ValidatorInstance<TScope extends ValidatorScope>
   }
 
   /**
-   * Clears transient execution and error-target state.
+   * Clears transient execution state and optionally retains errors.
    *
    * The definition, owner, and scope are preserved.
    * The operation is ignored after disposal.
    */
-  resetRuntime(): void {
+  resetRuntime(keepErrors = false): void {
     if (this.disposed) return
 
     this._resetRuntime()
-    removeSourceErrors(this)
+    if (!keepErrors) {
+      removeSourceErrors(this)
+    }
   }
 
   /** Permanently disposes this source and releases its transient state. */

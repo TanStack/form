@@ -6,4 +6,5 @@
 **/dist
 **/docs/**/reference/**
 **/codemods/**/__testfixtures__
+.intent/review-state.json
 pnpm-lock.yaml

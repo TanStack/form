@@ -14,8 +14,7 @@ const signup = createStartSubmit(signupOptions)
       })
     }
 
-    // Reset the form, but keep the success message
-    reset(undefined, { keepSubmitStatus: true })
+    reset()
   })
   .withRouteHandler({
     decode,

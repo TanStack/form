@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { InternalFormApi } from '../../src/FormApi/FormApi.lib'
-import { formOptions } from '../../src'
+import { createServerSubmit, formOptions } from '../../src'
 import { sleep } from '../../src/pipeline/utils.lib'
 import { promiseWithResolvers } from '../test-utils'
+import type { SubmitResetFn } from '../../src'
 
 describe('InternalFormApi - fieldErrorTarget', () => {
   const nameIssue = expect.objectContaining({
@@ -1178,7 +1179,7 @@ describe('InternalFormApi - reset', () => {
     })
     expect(form.state.isSubmitting).toBe(true)
 
-    form.reset({ name: 'reset value' }, { updateDefaultValues: false })
+    form.reset({ name: 'reset value' }, { keepDefaultValues: true })
     expect(form.state.isSubmitting).toBe(false)
 
     finishRequest()
@@ -1516,6 +1517,195 @@ describe('InternalFormApi - handleSubmit', () => {
       }),
     )
     await expect(submission).resolves.toEqual([])
+  })
+
+  describe('when client onSubmit calls reset', () => {
+    it('updates defaults immediately and lets the pending submission succeed', async () => {
+      const saved = promiseWithResolvers<AbortSignal>()
+      const finish = promiseWithResolvers()
+      const form = new InternalFormApi({
+        defaultValues: { name: 'Original' },
+        onSubmit: async ({ value, reset, signal }) => {
+          reset({ name: value.name.trim() })
+          saved.resolve(signal)
+          await finish.promise
+        },
+      })
+
+      form.setFieldValue('name', ' Ada ')
+      const submission = form.handleSubmit()
+      const signal = await saved.promise
+      expect(signal.aborted).toBe(false)
+      expect(form.state).toMatchObject({
+        values: { name: 'Ada' },
+        isDirty: false,
+        isDefaultValue: true,
+        isSubmitting: true,
+        isSubmitted: false,
+        submissionAttempts: 0,
+      })
+
+      finish.resolve()
+      await expect(submission).resolves.toEqual([])
+      expect(form.state).toMatchObject({
+        isSubmitting: false,
+        isSubmitted: true,
+        isSubmitSuccessful: true,
+        submissionAttempts: 0,
+      })
+      form.setFieldValue('name', 'Edited')
+      form.reset()
+      expect(form.state.values).toEqual({ name: 'Ada' })
+    })
+
+    it('keeps the original defaults and reports errors after a temporary reset', async () => {
+      const form = new InternalFormApi({
+        defaultValues: { name: 'Original' },
+        onSubmit: ({ reset, createValidationError }) => {
+          reset({ name: 'Temporary' }, { keepDefaultValues: true })
+          return createValidationError('Rejected')
+        },
+      })
+
+      form.setFieldValue('name', 'Edited')
+      await expect(form.handleSubmit()).resolves.toMatchObject([
+        { message: 'Rejected' },
+      ])
+      expect(form.state).toMatchObject({
+        values: { name: 'Temporary' },
+        errors: [{ message: 'Rejected' }],
+        isDefaultValue: false,
+        isDirty: false,
+        isSubmitted: true,
+        isSubmitSuccessful: false,
+        submissionAttempts: 0,
+      })
+      form.reset()
+      expect(form.state.values).toEqual({ name: 'Original' })
+    })
+
+    it('discards the outcome and ignores later resets while keeping the attempt count', async () => {
+      const form = new InternalFormApi({
+        defaultValues: { name: 'Original' },
+        onSubmit: ({ reset, signal, createValidationError }) => {
+          reset(undefined, {
+            discardSubmission: true,
+            keepSubmissionAttempts: true,
+          })
+          expect(signal.aborted).toBe(true)
+          reset({ name: 'Ignored' })
+          return createValidationError('Rejected')
+        },
+      })
+
+      form.setFieldValue('name', 'Edited')
+      await expect(form.handleSubmit()).resolves.toMatchObject([
+        { message: 'Rejected' },
+      ])
+      expect(form.state).toMatchObject({
+        values: { name: 'Original' },
+        errors: [],
+        isDirty: false,
+        isSubmitting: false,
+        isSubmitted: false,
+        isSubmitSuccessful: false,
+        submissionAttempts: 1,
+      })
+    })
+
+    it('allows a reset after success until another submission starts', async () => {
+      // This is more of a QoL contract than hardcore enforced. If this seriously breaks things
+      // down the line in beta, feel free to remove. Don't modify once fully released, though.
+      const firstReset = promiseWithResolvers<SubmitResetFn<{ name: string }>>()
+      const form = new InternalFormApi({
+        defaultValues: { name: 'Original' },
+        onSubmit: ({ reset }) => firstReset.resolve(reset),
+      })
+
+      await form.handleSubmit()
+      const reset = await firstReset.promise
+      reset({ name: 'Saved' })
+      expect(form.state.values).toEqual({ name: 'Saved' })
+      expect(form.state.isSubmitSuccessful).toBe(true)
+
+      form.setFieldValue('name', 'Edited')
+      const next = form.handleSubmit()
+      reset({ name: 'Stale' })
+      await next
+      expect(form.state.values).toEqual({ name: 'Edited' })
+      expect(form.state.submissionAttempts).toBe(1)
+    })
+  })
+
+  describe('when server onSubmit calls reset', () => {
+    it('restores the client defaults only when the server returns its result', async () => {
+      const requested = promiseWithResolvers()
+      const finish = promiseWithResolvers()
+      const submit = createServerSubmit(
+        { defaultValues: { name: 'Server' } },
+        {
+          onSubmit: async ({ reset }) => {
+            reset()
+            requested.resolve()
+            await finish.promise
+          },
+        },
+      )
+      const form = new InternalFormApi({
+        defaultValues: { name: 'Client' },
+        onSubmit: ({ value }) => submit({ value }),
+      })
+
+      form.setFieldValue('name', 'Edited')
+      const submission = form.handleSubmit()
+      await requested.promise
+      expect(form.state).toMatchObject({
+        values: { name: 'Edited' },
+        isDirty: true,
+        isSubmitting: true,
+        submissionAttempts: 1,
+      })
+
+      finish.resolve()
+      await expect(submission).resolves.toEqual([])
+      expect(form.state).toMatchObject({
+        values: { name: 'Client' },
+        isDirty: false,
+        isSubmitting: false,
+        isSubmitted: true,
+        isSubmitSuccessful: true,
+        submissionAttempts: 0,
+      })
+    })
+
+    it('keeps the saved defaults and cleared attempt count across a temporary reset', async () => {
+      const options = formOptions({ defaultValues: { name: 'Original' } })
+      const submit = createServerSubmit(options, {
+        onSubmit: ({ value, reset }) => {
+          reset({ name: value.name.trim() })
+          reset(
+            { name: 'Temporary' },
+            { keepDefaultValues: true, keepSubmissionAttempts: true },
+          )
+        },
+      })
+      const form = new InternalFormApi({
+        ...options,
+        onSubmit: ({ value }) => submit({ value }),
+      })
+
+      form.setFieldValue('name', ' Ada ')
+      await form.handleSubmit()
+      expect(form.state).toMatchObject({
+        values: { name: 'Temporary' },
+        isDefaultValue: false,
+        isDirty: false,
+        isSubmitSuccessful: true,
+        submissionAttempts: 0,
+      })
+      form.reset()
+      expect(form.state.values).toEqual({ name: 'Ada' })
+    })
   })
 })
 

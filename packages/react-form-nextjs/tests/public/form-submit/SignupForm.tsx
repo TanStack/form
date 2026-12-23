@@ -9,7 +9,7 @@ const signup = createNextActions(options, {
     if (value.name === 'admin') {
       return createValidationError({ fields: { name: 'Name taken' } })
     }
-    return reset(undefined, { keepSubmitStatus: true })
+    return reset()
   },
 })
 

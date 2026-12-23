@@ -6,6 +6,7 @@ import type {
 } from './FieldApi.lib'
 import type { InternalRootFieldApi } from './RootFieldApi.lib'
 import type { AnyInternalFormApi } from '../FormApi/FormApi.lib'
+import type { AnyInternalFormGroupApi } from '../FormGroupApi/FormGroupApi.lib'
 import type { NameSegments } from '../utils.lib'
 
 const stopSymbol = Symbol('stop field traversal')
@@ -94,6 +95,25 @@ export function tryGetFieldApi(
   } else {
     return null
   }
+}
+
+/**
+ * Only the group's own field node stores the group, so subfields walk up
+ * their parent fields to find it.
+ */
+export function getContainingFormGroup(
+  field: AnyInternalFieldApi,
+): AnyInternalFormGroupApi | null {
+  let formGroup: AnyInternalFormGroupApi | null = null
+
+  visitFieldAndAncestors(field, (current, stop) => {
+    if (!current._formGroup) return
+
+    formGroup = current._formGroup
+    return stop
+  })
+
+  return formGroup
 }
 
 /**

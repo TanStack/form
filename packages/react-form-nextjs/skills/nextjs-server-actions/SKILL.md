@@ -41,7 +41,7 @@ In [actions.ts](assets/actions.ts), call `createNextActions(options, { decode, g
 
 Keep database access and private rules inside the Server Action. If a large schema is only needed on the server, import it in the `'use server'` module and parse `value` in `onSubmit`.
 
-The example shares the length check and reserves `admin` in the server `onSubmit`. Check availability using the trimmed name from `validatorOutputs[0].username`. Return `createValidationError({ fields: { username: 'Name taken' } })` for a rejected name. After saving, `reset(undefined, { keepSubmitStatus: true })` clears the input and retains success. A thrown decoder error rejects the action before validation, so represent ordinary missing input in a shape the schema can validate.
+The example shares the length check and reserves `admin` in the server `onSubmit`. Check availability using the trimmed name from `validatorOutputs[0].username`. Return `createValidationError({ fields: { username: 'Name taken' } })` for a rejected name. After saving, `reset()` clears the input and retains success. A thrown decoder error rejects the action before validation, so represent ordinary missing input in a shape the schema can validate.
 
 **Native submissions require both `decode` and `getValuesToRestore`.** The latter receives the decoded values even when validation fails. Choose what the browser can restore.
 

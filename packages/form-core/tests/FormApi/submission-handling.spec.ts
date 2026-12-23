@@ -275,7 +275,7 @@ describe('form - submission handling', () => {
         expect(finishValidator).toBeTypeOf('function')
       })
 
-      form.reset({ name: 'reset value' }, { updateDefaultValues: false })
+      form.reset({ name: 'reset value' }, { keepDefaultValues: true })
       finishValidator()
       const result = await submitPromise
 
@@ -309,7 +309,7 @@ describe('form - submission handling', () => {
         expect(finishValidator).toBeTypeOf('function')
       })
 
-      form.reset({ name: 'reset value' }, { updateDefaultValues: false })
+      form.reset({ name: 'reset value' }, { keepDefaultValues: true })
       finishValidator()
       const result = await submitPromise
 
@@ -416,7 +416,7 @@ describe('form - submission handling', () => {
         expect(onSubmit).toHaveBeenCalled()
       })
 
-      form.reset({ name: 'reset value' }, { updateDefaultValues: false })
+      form.reset({ name: 'reset value' }, { keepDefaultValues: true })
       pending.reject(error)
       await expect(submitPromise).rejects.toBe(error)
 

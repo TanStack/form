@@ -71,9 +71,9 @@ export function SubmissionTouch({
                 </group.Subscribe>
                 <button
                   onClick={() =>
-                    group.reset({
+                    group.reset(undefined, {
                       keepSubmissionAttempts: true,
-                      keepSubmitStatus: true,
+                      keepSubmission: true,
                     })
                   }
                 >
@@ -171,7 +171,7 @@ export function SubmissionTouch({
         onClick={() =>
           form.reset(undefined, {
             keepSubmissionAttempts: true,
-            keepSubmitStatus: true,
+            keepSubmission: true,
           })
         }
       >

@@ -9,6 +9,9 @@ metadata:
   library: '@tanstack/form-core'
   library_version: '2.0.0-alpha.4'
 sources:
+  - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
+  - TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts
+  - TanStack/form:packages/form-core/tests/FormApi/FormApi.lib.spec.ts
   - TanStack/form:packages/form-core/src/FormApi/initializeForm.lib.ts
   - TanStack/form:packages/form-core/src/submissionError.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formServerState.public.ts
@@ -71,7 +74,7 @@ export const submit = createServerSubmit(options, {
     if (id === undefined) {
       return createValidationError({ fields: { username: 'Name taken' } })
     }
-    reset(undefined, { keepSubmitStatus: true })
+    reset()
     return createOutput({ id })
   },
 })
@@ -129,7 +132,9 @@ export function clientOptions(
 
 Only the initial `serverState` restores a value snapshot. Later results can update errors and submission status while preserving edits. You can keep passing the same `serverState` after a hydrated submission. Rerendering with it leaves the newer result in place. Read current errors and submission status from the form.
 
-An explicit `reset` can replace values and bypasses `getValuesToRestore`. For a nullable form, `reset(null)` clears the value to `null`, while `reset(undefined)` restores the current defaults. Keep reset values, error details and success data safe for the browser. Use `keepSubmitStatus: true` to retain the outcome and `keepSubmissionAttempts: true` to retain the counter independently.
+A server `reset()` restores the client's defaults when the form applies the result. Pass complete values to `reset(savedValues)` to replace the defaults, or use `reset(draft, { keepDefaultValues: true })` for temporary values. For nullable forms, `reset(null)` sets the value to `null`. Explicit resets bypass `getValuesToRestore`, so keep reset values, error details and success data safe for the browser.
+
+By default, a reset keeps the submission outcome and clears the attempt count. Set `keepSubmissionAttempts: true` to retain the count. Set `discardSubmission: true` to clear the outcome and ignore subsequent reset calls for that submission.
 
 ## Build a reusable adapter
 

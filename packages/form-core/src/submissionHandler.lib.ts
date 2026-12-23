@@ -15,7 +15,7 @@ import {
   isSubmitError,
   submitErrorSymbol,
 } from './submissionError.lib'
-import type { FormGroupResetOptions } from './FormGroupApi/FormGroupApi.public'
+import type { FormResetOptions, SubmitResetFn } from './FormApi/FormApi.public'
 import type { ServerSubmitResult } from './FormApi/formServerState.public'
 import type { SubmissionInput } from './submissionAttempt.lib'
 import type {
@@ -83,6 +83,7 @@ interface SubmissionHandlerAdapter<
   TValue,
   TInstance extends AnyValidatorInstance,
 > {
+  reset: (values: TValue | undefined, options: FormResetOptions) => void
   capture: (submitMeta: unknown) => SubmissionInput
   /** Updates owner-specific state in the same batch as attempt registration. */
   onStart?: () => void
@@ -108,7 +109,10 @@ interface SubmissionHandlerAdapter<
    * The returned promise is awaited to settle or rethrow.
    */
   onSubmitInvalid: (
-    context: SubmitInvalidContext<unknown> & { value: TValue },
+    context: SubmitInvalidContext<unknown> & {
+      value: TValue
+      reset: SubmitResetFn<TValue>
+    },
   ) => Awaitable<void>
   applyServerSubmission?: (
     response: ServerSubmitResult<unknown, unknown, unknown>,
@@ -132,6 +136,12 @@ interface SubmissionValidation<TValue> {
   exception?: { error: unknown }
 }
 
+interface SubmissionCallbackOptions<TValue> {
+  submission: SubmissionAttempt<FormattedValidationError<TValue>>
+  validation: SubmissionValidation<TValue>
+  reset: SubmitResetFn<TValue>
+}
+
 type SubmissionFailure = Pick<
   SubmitInvalidContext<unknown>,
   'reason' | 'source' | 'error'
@@ -145,6 +155,19 @@ interface SubmissionOutcome<TError> {
 }
 
 class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
+  // The reset helper can outlive the attempt without retaining its fields.
+  private resetVersion = 0
+  private createReset(version: number): SubmitResetFn<TValue> {
+    return (values, options) => {
+      if (version !== this.resetVersion) return
+      this.adapter.reset(values, {
+        keepDefaultValues: options?.keepDefaultValues,
+        keepSubmissionAttempts: options?.keepSubmissionAttempts,
+        keepSubmission: !options?.discardSubmission,
+      })
+    }
+  }
+
   private currentSubmission: SubmissionAttempt<
     FormattedValidationError<TValue>
   > | null = null
@@ -203,6 +226,9 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
   private async runSubmission(
     submission: SubmissionAttempt<FormattedValidationError<TValue>>,
   ): Promise<void> {
+    this.resetVersion++
+    const version = this.resetVersion
+
     batch(() => {
       const previous = this.currentSubmission
       this.currentSubmission = submission
@@ -215,7 +241,11 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     const validation = await this.validateSubmission(submission)
     if (!submission.beginCallbacks()) return
 
-    const outcome = await this.runSubmissionCallbacks(submission, validation)
+    const outcome = await this.runSubmissionCallbacks({
+      submission,
+      validation,
+      reset: this.createReset(version),
+    })
     submission.complete(outcome.errors, outcome.successful)
   }
 
@@ -320,9 +350,9 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
   }
 
   private async runSubmissionCallbacks(
-    submission: SubmissionAttempt<FormattedValidationError<TValue>>,
-    validation: SubmissionValidation<TValue>,
+    options: SubmissionCallbackOptions<TValue>,
   ): Promise<SubmissionOutcome<FormattedValidationError<TValue>>> {
+    const { validation } = options
     let failure: SubmissionFailure | undefined
     if (validation.exception) {
       failure = {
@@ -333,26 +363,34 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     } else if (validation.hasFailed) {
       failure = { reason: 'validation', source: 'validators', error: undefined }
     } else {
-      failure = await this.runOnSubmit(submission, validation)
+      failure = await this.runOnSubmit(options)
     }
 
     if (failure) {
-      await this.runOnSubmitInvalid(submission, failure)
+      await this.runOnSubmitInvalid({
+        failure,
+        submission: options.submission,
+        reset: options.reset,
+      })
     }
 
     return { errors: validation.errors, successful: !failure }
   }
 
-  private async runOnSubmit(
-    submission: SubmissionAttempt<FormattedValidationError<TValue>>,
-    validation: SubmissionValidation<TValue>,
-  ): Promise<SubmissionFailure | undefined> {
+  private async runOnSubmit({
+    submission,
+    validation,
+    reset,
+  }: SubmissionCallbackOptions<TValue>): Promise<
+    SubmissionFailure | undefined
+  > {
     let submitError: FormValidationResult<TValue>
     try {
       const result = await this.adapter.onSubmit({
         value: submission.value,
         meta: submission.submitMeta,
         signal: submission.signal,
+        reset,
         validatorOutputs: validation.validatorOutputs,
         ...createSubmitHelpers(submission.value),
       })
@@ -400,16 +438,22 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     }
   }
 
-  private async runOnSubmitInvalid(
-    submission: SubmissionAttempt<FormattedValidationError<TValue>>,
-    failure: SubmissionFailure,
-  ): Promise<void> {
+  private async runOnSubmitInvalid({
+    submission,
+    failure,
+    reset,
+  }: {
+    submission: SubmissionAttempt<FormattedValidationError<TValue>>
+    failure: SubmissionFailure
+    reset: SubmitResetFn<TValue>
+  }): Promise<void> {
     let shouldThrow = failure.reason === 'exception'
     await this.adapter.onSubmitInvalid({
       ...failure,
       value: submission.value,
       meta: submission.submitMeta,
       signal: submission.signal,
+      reset,
       preventThrow: () => {
         shouldThrow = false
       },
@@ -419,6 +463,7 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
   }
 
   recordServerSubmission(successful: boolean): void {
+    this.resetVersion++
     batch(() => {
       this.submissionAttempts.set((attempts) => attempts + 1)
       this.isSubmitted.set(true)
@@ -428,14 +473,14 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
 
   reset({
     keepSubmissionAttempts,
-    keepSubmitStatus,
-  }: Required<FormGroupResetOptions>): void {
+    keepSubmission,
+  }: FormResetOptions = {}): void {
     batch(() => {
       if (!keepSubmissionAttempts) {
         this.submissionAttempts.set(0)
       }
 
-      if (!keepSubmitStatus) {
+      if (!keepSubmission) {
         this.invalidate()
       } else {
         // cancel() only discards attempts that are still validating.
@@ -447,6 +492,7 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
   /** Detach the attempt and restore the initial outcome, if any, on cleanup. */
   invalidate(isSubmitSuccessful?: boolean): void {
     batch(() => {
+      this.resetVersion++
       const submission = this.currentSubmission
       this.currentSubmission = null
       submission?.invalidate()
@@ -464,6 +510,7 @@ export function createFormSubmissionHandler<TFormData>(
 ): FormSubmissionHandler<TFormData> {
   return new SubmissionHandler<TFormData, InternalFormValidatorInstance>(
     {
+      reset: form.reset,
       capture: (submitMeta) => {
         const values = form._atoms.values.get()
         return {
@@ -520,6 +567,7 @@ export function createGroupSubmissionHandler<
   >,
 ): FormGroupSubmissionHandler<TGroupValue> {
   return new SubmissionHandler<TGroupValue, InternalGroupValidatorInstance>({
+    reset: group.reset,
     capture: (submitMeta) => {
       const values = group.form.state.values
       return {

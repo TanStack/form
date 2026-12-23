@@ -60,7 +60,7 @@ In `src/example/actions.ts`, import `createStartSubmit` from `../form` and call 
 
 For a hydrated-only form with data supplied by Start middleware, declare extra parameters after the submission context in `onSubmit`. For example, if authentication middleware supplies a user ID, register the middleware with `.middleware([auth])` and forward the ID with `.handler((ctx) => signup(ctx, ctx.context.userId))` and read the ID as the second argument of `onSubmit`. Keep the matching `.validator(signup.validator)` on the server function.
 
-The example shares the length check and reserves `admin` in the server `onSubmit`. Check availability using the trimmed name from `validatorOutputs[0].username`. Return `createValidationError({ fields: { username: 'Name taken' } })` to reject a submission. After saving, `reset(undefined, { keepSubmitStatus: true })` clears the input and retains success.
+The example shares the length check and reserves `admin` in the server `onSubmit`. Check availability using the trimmed name from `validatorOutputs[0].username`. Return `createValidationError({ fields: { username: 'Name taken' } })` to reject a submission. After saving, `reset()` clears the input and retains success.
 
 Both native strategies require `decode(formData)` to produce the editable value shape and `getValuesToRestore(value)` to select what the browser receives. Return a complete safe snapshot, blanking sensitive fields such as passwords, or `undefined` for defaults. A reset bypasses `getValuesToRestore`. Keep reset values, errors and success data safe to return too. A decoder rejection stops submission before the server validators run.
 

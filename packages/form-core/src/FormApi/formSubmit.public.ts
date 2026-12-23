@@ -11,7 +11,7 @@ import type {
 } from '../validation/results/standardSchema.public'
 import type { ParseValidatorCondition } from '../pipeline/validation/formValidators.public'
 import type { submitErrorSymbol } from '../submissionError.lib'
-import type { FormApi } from './FormApi.public'
+import type { FormApi, SubmitResetFn } from './FormApi.public'
 import type { ScopedErrorTypes } from '../validation/state.public'
 import type { Awaitable } from '../types.public'
 
@@ -143,31 +143,65 @@ interface SubmitHelpers<TFormData> extends SchemaParsingContext<
 }
 
 /**
- * Provides the cancellation signal and error helpers for form and form group
- * `onSubmit` callbacks.
+ * Submission metadata, an abort signal, and helpers for resetting values
+ * and reporting errors in a form or form group's `onSubmit` callback.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ * @typeParam TSubmitMeta - Library-managed. Do not specify explicitly.
  */
 export interface BaseSubmitContext<
   TFormData,
   TSubmitMeta = undefined,
 > extends SubmitHelpers<TFormData> {
-  /** Metadata selected when this submission attempt started. */
-  meta: TSubmitMeta
   /**
-   * Signals when this submission attempt is invalidated.
-   *
-   * - A newer submission of the same form or group aborts the signal.
-   * - Unmount aborts it. Reset also aborts it unless you pass
-   *   `keepSubmitStatus: true` to the submitting form or group.
-   * - Field edits during a submission do not abort the signal.
-   * - The same signal is passed to this attempt's `onSubmitInvalid`, if it runs.
+   * Resets the submitting form or group and keeps the submission outcome by default.
+   * Optionally pass new default values as the first argument.
    *
    * @remarks
-   * **Important:** Aborting prevents submission results from updating form or
-   * group state. Callbacks already started are still awaited, and their
-   * exceptions retain normal handling. Use the signal to stop external work
-   * that supports cancellation.
+   * **Important:** `reset` has no effect once the form or group unmounts, resets,
+   * or starts another submission.
+   *
+   * @example
+   * ```ts
+   * // Restore the defaults and reset the attempt count to zero.
+   * reset()
+   *
+   * // Replace both the current values and the defaults.
+   * reset({ name: 'Ada' })
+   *
+   * // Change the current values but keep the original defaults.
+   * reset({ name: 'Ada' }, { keepDefaultValues: true })
+   *
+   * // Restore the defaults and keep the attempt count.
+   * reset(undefined, { keepSubmissionAttempts: true })
+   *
+   * // Clear the outcome and abort the running callback's signal.
+   * reset(undefined, { discardSubmission: true })
+   * ```
+   */
+  reset: SubmitResetFn<TFormData>
+  /**
+   * The metadata passed to `handleSubmit` for this submission.
+   *
+   * If you omit the argument or pass `undefined`, both forms and groups
+   * use the form's `onSubmitMeta` value at the start of the submission.
+   */
+  meta: TSubmitMeta
+  /**
+   * An abort signal you can pass to cancellable work such as `fetch`.
+   * If `onSubmitInvalid` runs for this submission, it receives the same signal.
+   *
+   * While submission is in progress, the signal aborts if the same form or
+   * group unmounts or starts another submission. Field edits leave it active.
+   *
+   * The callback's `reset` helper aborts the signal only if you set
+   * `discardSubmission: true`. Calling `form.reset()` or `group.reset()` aborts
+   * it unless you set `keepSubmission: true`.
+   *
+   * @remarks
+   * **Important:** After the signal aborts, the form or group ignores this
+   * submission's results when updating its state. `handleSubmit()` still waits
+   * for running callbacks and handles their exceptions as usual.
    */
   signal: AbortSignal
 }
@@ -273,7 +307,7 @@ export interface SubmitInvalidContext<TSubmitMeta = undefined> {
    * The same signal passed to this attempt's `onSubmit`, if it ran.
    *
    * A newer submission or unmount aborts the signal. Reset also aborts it
-   * unless you pass `keepSubmitStatus: true` to the submitting form or group.
+   * unless you pass `keepSubmission: true` to the submitting form or group.
    * A running callback is still awaited. Aborting the signal leaves `reason`
    * unchanged and does not automatically suppress exceptions.
    */
@@ -337,6 +371,8 @@ export interface FormSubmitInvalidContext<
    * Field edits made while submission is pending do not replace these values.
    */
   value: TFormData
+  /** Reset this form while allowing submission to finish. */
+  reset: SubmitResetFn<TFormData>
   /**
    * The form whose submission failed. Use `formApi.state` to inspect current
    * values and validation state, including edits made since submission started.

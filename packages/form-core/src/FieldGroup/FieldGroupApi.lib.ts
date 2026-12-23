@@ -1,6 +1,7 @@
 import { createAtom, shallow } from '@tanstack/store'
 import { getBy } from '../utils.lib'
 import { transformFieldOptionsFieldNames } from '../FieldApi/fieldOptions.lib'
+import type { ResetFieldOptions } from '../FormApi/FormApiFieldMethods.types.public'
 import type { AnyInternalFormApi } from '../FormApi/FormApi.lib'
 import type { FieldGroupApi } from './FieldGroupApi.public'
 import type { ReadonlyAtom } from '@tanstack/store'
@@ -118,8 +119,8 @@ export class InternalFieldGroupApi implements FieldGroupApi<any> {
   ) =>
     this.form.setFieldValue(this._resolveFieldName(fieldName), value, options)
 
-  resetField = (fieldName: string) =>
-    this.form.resetField(this._resolveFieldName(fieldName))
+  resetField = (fieldName: string, options?: ResetFieldOptions) =>
+    this.form.resetField(this._resolveFieldName(fieldName), options)
 
   swapFieldValues = (
     fieldName: string,

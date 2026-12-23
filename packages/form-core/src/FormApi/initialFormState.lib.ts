@@ -43,7 +43,7 @@ export function createInitialFormState<TFormData>({
   mountResults = [],
   hasPendingMount = false,
 }: InitialFormStateOptions<TFormData>) {
-  const { keepSubmitStatus = true, keepSubmissionAttempts = true } =
+  const { keepSubmission = true, keepSubmissionAttempts = true } =
     serverState?.['~tanstackForm'].reset ?? {}
   const meta: InitialFormMeta = {
     isDirty: false,
@@ -51,7 +51,7 @@ export function createInitialFormState<TFormData>({
     fieldValidationCount: 0,
     validationCount: hasPendingMount ? 1 : 0,
     isSubmitting: false,
-    isSubmitSuccessful: keepSubmitStatus ? serverState?.success : undefined,
+    isSubmitSuccessful: keepSubmission ? serverState?.success : undefined,
     submissionAttempts: serverState && keepSubmissionAttempts ? 1 : 0,
   }
 
