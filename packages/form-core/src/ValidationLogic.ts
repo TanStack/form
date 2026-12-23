@@ -194,9 +194,8 @@ export const defaultValidationLogic: ValidationLogicFn = (props) => {
       })
     }
     case 'blur': {
-      // Run blur, server validation
       return props.runValidation({
-        validators: [onBlurValidator, onServerValidator],
+        validators: [onBlurValidator],
         form: props.form,
       })
     }

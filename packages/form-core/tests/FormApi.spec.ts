@@ -10,6 +10,27 @@ import type {
 } from '../src/index'
 
 describe('form api', () => {
+  it('keeps submit and server errors on blur until the value changes', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: { onBlur: () => undefined },
+    })
+    form.mount()
+    const field = new FieldApi({ form, name: 'name' })
+    field.mount()
+    form.setErrorMap({ onSubmit: 'required', onServer: 'taken' } as never)
+
+    field.handleBlur()
+    expect(form.state.errorMap).toMatchObject({
+      onSubmit: 'required',
+      onServer: 'taken',
+    })
+
+    field.handleChange('new name')
+    expect(form.state.errorMap.onSubmit).toBeUndefined()
+    expect(form.state.errorMap.onServer).toBeUndefined()
+  })
+
   it('should get default form state when default values are passed', () => {
     const form = new FormApi({
       defaultValues: {
