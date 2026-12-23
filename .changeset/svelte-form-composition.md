@@ -14,12 +14,14 @@ Feat(svelte): port the form composition of React
 
 BREAKING changes:
 
+- `createFormHook` no longer returns `useAppForm`. Use `createAppForm` instead.
 - `createFormHook` no longer returns `useFormContext`. Use `formComponent.create` or the getter of `formContext.create` instead.
 - `form.AppForm` no longer exists: registered form components provide their form themselves.
-- `SvelteAppFormApi` and `AppFormComponent` are removed. `useAppForm` returns a `TanStackFormApi`.
+- `SvelteAppFormApi` and `AppFormComponent` are removed. `createAppForm` returns a `TanStackFormApi`.
 
 | Old implementation                                            | New implementation                                                             |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `const { useAppForm } = createFormHook(options)`              | `const { createAppForm } = createFormHook(options)`                            |
 | `const { fieldComponent, fieldBrand } = getFormHookHelpers()` | `const { fieldComponent, formComponent } = getFormHookHelpers()`               |
 | `fieldComponent.strict(TextInput, 'field')`                   | `fieldComponent.strict()({ component: TextInput, replaceProperty: 'field' })`  |
 | `fieldComponent.loose(FieldErrors, 'field')`                  | `fieldComponent.loose()({ component: FieldErrors, replaceProperty: 'field' })` |
