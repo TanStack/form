@@ -3,7 +3,7 @@ id: SvelteTanStackFormComponents
 title: SvelteTanStackFormComponents
 ---
 
-Defined in: [packages/svelte-form/src/Components.public.ts:364](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L364)
+Defined in: [packages/svelte-form/src/Components.public.ts:423](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L423)
 
 ## Extends
 
@@ -17,7 +17,7 @@ Defined in: [packages/svelte-form/src/Components.public.ts:364](https://github.c
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* `Record`\<`string`, `Component`\<`any`\>\> = `Record`\<`never`, `never`\>
+`TFieldComponents` *extends* [`SvelteComponentTree`](../type-aliases/SvelteComponentTree.md) = `Record`\<`never`, `never`\>
 
 ## Properties
 
@@ -43,7 +43,7 @@ SvelteFieldComponentsType.[fieldComponentsSymbol]
 ArrayField: SvelteFormArrayFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:372](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L372)
+Defined in: [packages/svelte-form/src/Components.public.ts:428](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L428)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [packages/svelte-form/src/Components.public.ts:372](https://github.c
 Field: SvelteFormFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:371](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L371)
+Defined in: [packages/svelte-form/src/Components.public.ts:427](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L427)
 
 ***
 
@@ -63,7 +63,7 @@ Defined in: [packages/svelte-form/src/Components.public.ts:371](https://github.c
 FormGroup: SvelteFormGroupComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:377](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L377)
+Defined in: [packages/svelte-form/src/Components.public.ts:433](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L433)
 
 ***
 
@@ -73,4 +73,4 @@ Defined in: [packages/svelte-form/src/Components.public.ts:377](https://github.c
 Subscribe: SvelteFormSubscribeComponent<FormDataOf<TForm>, FormErrorTypesOf<TForm>>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:373](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L373)
+Defined in: [packages/svelte-form/src/Components.public.ts:429](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L429)

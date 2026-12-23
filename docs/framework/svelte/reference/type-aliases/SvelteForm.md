@@ -4,42 +4,33 @@ title: SvelteForm
 ---
 
 ```ts
-type SvelteForm<TOptions> = unknown extends TOptions ? TanStackFormApi<FormApi<any, any, any>, any> : TOptions extends FormOptions<infer TFormData, any, infer TFormValidators, infer TSubmitReturn, infer TComponents, infer TSubmitMeta> ? TanStackFormApi<FormApi<TFormData, GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>, TSubmitMeta>, TComponents extends AnySvelteFormComponentMap ? TComponents : DefaultSvelteFormComponentMap> : never;
+type SvelteForm<TOptions> = unknown extends TOptions ? TanStackFormApi<FormApi<any, any, any>, any> : TOptions extends AnyFormOptions ? OptionsInferredForm<TOptions> : TOptions extends FormOptionsApi<infer TComponents> ? TanStackFormApi<FormApi<any, any, any>, ComponentOrDefault<TComponents>> : never;
 ```
 
-Defined in: [packages/svelte-form/src/types.public.ts:44](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/types.public.ts#L44)
+Defined in: [packages/svelte-form/src/types.public.ts:59](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/types.public.ts#L59)
 
 A type helper for forms passed to reusable Svelte components.
 
-Use `SvelteForm<typeof options>` to retain the value type from reusable form
-options. Use `SvelteForm` to accept any form from `createForm` or `useAppForm`.
+Use `SvelteForm` to accept any Svelte form. If the component needs
+specific fields, use `SvelteForm<typeof options>` to preserve the field
+names and value types inferred from `formOptions`.
 
 ## Type Parameters
 
 ### TOptions
 
-`TOptions` *extends* `AnyFormOptions` = `any`
+`TOptions` *extends* `AnyFormOptions` \| `FormOptionsApi`\<`unknown`\> = `any`
 
-The type of reusable form or app-form options.
+The type of a reusable options object or of the
+`appFormOptions` function returned by `createFormHook`.
 
-## Examples
+## Example
 
-```svelte
-<script lang="ts">
-  // Accepts any Svelte form.
-  const { form }: { form: SvelteForm } = $props()
-</script>
-```
+```ts
+// A reset button can reset any Svelte form.
+type ResetButtonProps = { form: SvelteForm }
 
-```svelte
-<script lang="ts">
-  // Keeps the value type from reusable form options.
-  const profileOptions = formOptions({
-    defaultValues: { name: '' },
-  })
-
-  type ProfileForm = SvelteForm<typeof profileOptions>
-
-  const { form }: { form: ProfileForm } = $props()
-</script>
+// A profile editor needs a specific form
+const profileOptions = formOptions({ defaultValues: { name: '' } })
+type ProfileProps = { form: SvelteForm<typeof profileOptions> }
 ```

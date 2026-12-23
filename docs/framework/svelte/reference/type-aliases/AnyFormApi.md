@@ -7,7 +7,7 @@ title: AnyFormApi
 type AnyFormApi = FormApi<any, any, any>;
 ```
 
-Defined in: [packages/svelte-form/src/types.public.ts:102](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/types.public.ts#L102)
+Defined in: [packages/svelte-form/src/types.public.ts:104](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/types.public.ts#L104)
 
 The core form API for any form value and error types.
 

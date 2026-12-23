@@ -3,7 +3,7 @@ id: SvelteFormGroupApi
 title: SvelteFormGroupApi
 ---
 
-Defined in: [packages/svelte-form/src/Components.public.ts:274](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L274)
+Defined in: [packages/svelte-form/src/Components.public.ts:333](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L333)
 
 ## Extends
 
@@ -25,7 +25,7 @@ Defined in: [packages/svelte-form/src/Components.public.ts:274](https://github.c
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* `Record`\<`string`, `Component`\<`any`\>\>
+`TFieldComponents` *extends* [`SvelteComponentTree`](../type-aliases/SvelteComponentTree.md)
 
 ## Properties
 
@@ -37,7 +37,7 @@ ArrayField: SvelteFormGroupArrayFieldComponent<TGroupValue,
 | ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:287](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L287)
+Defined in: [packages/svelte-form/src/Components.public.ts:346](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L346)
 
 ***
 
@@ -49,7 +49,7 @@ Field: SvelteFormGroupFieldComponent<TGroupValue,
 | ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:280](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L280)
+Defined in: [packages/svelte-form/src/Components.public.ts:339](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L339)
 
 ***
 
@@ -59,4 +59,4 @@ Defined in: [packages/svelte-form/src/Components.public.ts:280](https://github.c
 Subscribe: SvelteFormGroupSubscribeComponent<TGroupValue, TGroupError>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:294](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L294)
+Defined in: [packages/svelte-form/src/Components.public.ts:353](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L353)

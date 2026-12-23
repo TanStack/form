@@ -7,7 +7,7 @@ title: SvelteFieldGroup
 type SvelteFieldGroup<TFields, TFieldComponents> = FieldGroupApi<FieldGroupFieldData<TFields>, TFieldComponents> & object;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:29](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L29)
+Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:30](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L30)
 
 ## Type Declaration
 
@@ -31,4 +31,4 @@ readonly [fieldGroupFieldsSymbol]: TFields;
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* `Record`\<`string`, `Component`\<`any`\>\> = `Record`\<`never`, `never`\>
+`TFieldComponents` *extends* [`SvelteComponentTree`](SvelteComponentTree.md) = `Record`\<`never`, `never`\>

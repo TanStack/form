@@ -3,7 +3,7 @@ id: SvelteFormGroupProps
 title: SvelteFormGroupProps
 ---
 
-Defined in: [packages/svelte-form/src/Components.public.ts:297](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L297)
+Defined in: [packages/svelte-form/src/Components.public.ts:356](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L356)
 
 ## Extends
 
@@ -33,7 +33,7 @@ Defined in: [packages/svelte-form/src/Components.public.ts:297](https://github.c
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* `Record`\<`string`, `Component`\<`any`\>\>
+`TFieldComponents` *extends* [`SvelteComponentTree`](../type-aliases/SvelteComponentTree.md)
 
 ### TSubmitReturn
 
@@ -51,4 +51,4 @@ Defined in: [packages/svelte-form/src/Components.public.ts:297](https://github.c
 children: Snippet<[SvelteFormGroupApi<TGroupValue, ToFormGroupErrorTypes<NoInfer<TGroupValidators>, NoInfer<TSubmitReturn>>, FormApi<TFormData, TFormError, TSubmitMeta>, TFieldComponents>]>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:321](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L321)
+Defined in: [packages/svelte-form/src/Components.public.ts:380](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L380)

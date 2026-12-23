@@ -7,7 +7,7 @@ title: FieldGroupWithFieldsFn
 type FieldGroupWithFieldsFn<TGroup> = <TProps, TPropName>(Component, fieldsPropName) => <TFormData, TParentFieldComponents>(options) => SvelteComponent & Component<any> & WithoutFunction<Component>;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:60](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L60)
+Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:53](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L53)
 
 ## Type Parameters
 

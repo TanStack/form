@@ -3,7 +3,7 @@ id: FieldGroupApi
 title: FieldGroupApi
 ---
 
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:87](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L87)
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:89](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L89)
 
 ## Extends
 
@@ -17,7 +17,7 @@ Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:87](htt
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* `Record`\<`string`, `Component`\<`any`\>\> = `Record`\<`never`, `never`\>
+`TFieldComponents` *extends* [`SvelteComponentTree`](../type-aliases/SvelteComponentTree.md) = `Record`\<`never`, `never`\>
 
 ## Properties
 
@@ -43,7 +43,7 @@ SvelteFieldComponentsType.[fieldComponentsSymbol]
 ArrayField: FieldGroupArrayFieldComponent<TFieldData, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:100](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L100)
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:99](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L99)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:100](ht
 atom: ReadonlyAtom<TFieldData>;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:98](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L98)
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:97](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L97)
 
 ***
 
@@ -63,7 +63,7 @@ Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:98](htt
 Field: FieldGroupFieldComponent<TFieldData, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:99](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L99)
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:98](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L98)
 
 ***
 
@@ -73,4 +73,4 @@ Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:99](htt
 Subscribe: FieldGroupSubscribeComponent;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:101](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L101)
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:100](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L100)

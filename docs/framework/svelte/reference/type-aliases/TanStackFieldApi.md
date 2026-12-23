@@ -7,7 +7,7 @@ title: TanStackFieldApi
 type TanStackFieldApi<TFieldValue, TFieldError, TForm, TFieldComponents> = FieldApi<TFieldValue, TFieldError, TForm> & FieldComponentsMatchingType<TFieldComponents, TFieldValue>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:75](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L75)
+Defined in: [packages/svelte-form/src/Components.public.ts:79](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L79)
 
 ## Type Parameters
 
@@ -25,4 +25,4 @@ Defined in: [packages/svelte-form/src/Components.public.ts:75](https://github.co
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* `Record`\<`string`, `Component`\<`any`\>\>
+`TFieldComponents` *extends* [`SvelteComponentTree`](SvelteComponentTree.md)

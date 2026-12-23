@@ -3,11 +3,15 @@ id: SvelteFormFieldProps
 title: SvelteFormFieldProps
 ---
 
-Defined in: [packages/svelte-form/src/Components.public.ts:106](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L106)
+Defined in: [packages/svelte-form/src/Components.public.ts:110](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L110)
 
 ## Extends
 
 - `FieldApiOptions`\<`TFieldData`, `TFieldName`, `TFieldValue`, `TFieldValidators`, `TInheritedFieldError`, `TFormData`, `TFormError`, `NoInfer`\<`TSubmitMeta`\>\>
+
+## Extended by
+
+- [`SvelteFormArrayFieldProps`](SvelteFormArrayFieldProps.md)
 
 ## Type Parameters
 
@@ -41,7 +45,7 @@ Defined in: [packages/svelte-form/src/Components.public.ts:106](https://github.c
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* `Record`\<`string`, `Component`\<`any`\>\>
+`TFieldComponents` *extends* [`SvelteComponentTree`](../type-aliases/SvelteComponentTree.md)
 
 ### TSubmitMeta
 
@@ -57,4 +61,4 @@ children: Snippet<[TanStackFieldApi<TFieldValue, FallbackToValidationIssue<
 | ExtractValidatorSelfError<NoInfer<TFieldValidators>, FieldValidators<any, any, any, any>>>, FormApi<TFormData, TFormError, TSubmitMeta>, TFieldComponents>]>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:131](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L131)
+Defined in: [packages/svelte-form/src/Components.public.ts:135](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L135)

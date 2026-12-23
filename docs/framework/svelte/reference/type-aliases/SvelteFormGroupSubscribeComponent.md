@@ -7,7 +7,7 @@ title: SvelteFormGroupSubscribeComponent
 type SvelteFormGroupSubscribeComponent<TGroupValue, TGroupError> = <TSelected>(options) => SvelteComponent & Component<any> & WithoutFunction<Component>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:201](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L201)
+Defined in: [packages/svelte-form/src/Components.public.ts:260](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L260)
 
 ## Type Parameters
 
