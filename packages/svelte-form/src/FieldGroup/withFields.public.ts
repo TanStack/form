@@ -17,11 +17,11 @@ import type {
   SvelteTanStackFormComponents,
   WithoutFunction,
 } from '../Components.public.js'
+import type { OmitProps } from '../utils.lib.js'
 import type { FieldGroupApi } from './FieldGroupApi.public.js'
 import type { SvelteComponentTree } from '../AppForm/componentMap.public.js'
 
 declare const fieldGroupFieldsSymbol: unique symbol
-declare const fieldGroupFieldComponentsSymbol: unique symbol
 export type FieldGroupFieldsOf<TGroup> = TGroup extends {
   readonly [fieldGroupFieldsSymbol]: infer TFields extends FieldGroupFields
 }
@@ -32,14 +32,11 @@ export type SvelteFieldGroup<
   TFieldComponents extends SvelteComponentTree = Record<never, never>,
 > = FieldGroupApi<FieldGroupFieldData<TFields>, TFieldComponents> & {
   readonly [fieldGroupFieldsSymbol]: TFields
-  readonly [fieldGroupFieldComponentsSymbol]: TFieldComponents
 }
-export type FieldGroupFieldComponentsOf<TGroup> = TGroup extends {
-  readonly [fieldGroupFieldComponentsSymbol]: infer TComponents extends
-    SvelteComponentTree
-}
-  ? TComponents
-  : never
+export type FieldGroupFieldComponentsOf<TGroup> =
+  TGroup extends SvelteFieldGroup<any, infer TFieldComponents>
+    ? TFieldComponents
+    : never
 export type FieldGroupForm<
   TFieldComponents extends SvelteComponentTree = Record<never, never>,
   TFormData = any,
@@ -63,7 +60,7 @@ export type FieldGroupWithFieldsFn<
   TParentFieldComponents extends FieldGroupFieldComponentsOf<TGroup>,
 >(
   options: ComponentConstructorOptions<
-    Omit<TProps, TPropName | 'form'> & {
+    OmitProps<TProps, TPropName | 'form'> & {
       form:
         | FieldGroupForm<TParentFieldComponents, TFormData>
         | FieldGroupApi<TFormData, TParentFieldComponents>

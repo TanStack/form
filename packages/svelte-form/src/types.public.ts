@@ -9,6 +9,8 @@ import type {
 import type {
   AnySvelteFormComponentMap,
   DefaultSvelteFormComponentMap,
+  SvelteComponentTree,
+  SvelteFormComponentMap,
 } from './AppForm/componentMap.public.js'
 import type { TanStackFormApi } from './formApiTypes.public.js'
 
@@ -16,6 +18,15 @@ type ComponentOrDefault<TComponents> =
   TComponents extends AnySvelteFormComponentMap
     ? TComponents
     : DefaultSvelteFormComponentMap
+
+/** Forms from the same hook share form components but can add different field components. */
+type SharedFormComponentMap<
+  TComponents = any,
+  TFieldComponents extends SvelteComponentTree = any,
+> = SvelteFormComponentMap<
+  ComponentOrDefault<TComponents>['formComponents'],
+  TFieldComponents
+>
 
 type OptionsInferredForm<TOptions extends AnyFormOptions> =
   TOptions extends FormOptions<
@@ -59,11 +70,14 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
 export type SvelteForm<
   TOptions extends AnyFormOptions | FormOptionsApi<unknown> = any,
 > = unknown extends TOptions
-  ? TanStackFormApi<FormApi<any, any, any>, any>
+  ? TanStackFormApi<FormApi<any, any, any>, SharedFormComponentMap>
   : TOptions extends AnyFormOptions
     ? OptionsInferredForm<TOptions>
     : TOptions extends FormOptionsApi<infer TComponents>
-      ? TanStackFormApi<FormApi<any, any, any>, ComponentOrDefault<TComponents>>
+      ? TanStackFormApi<
+          FormApi<any, any, any>,
+          SharedFormComponentMap<TComponents>
+        >
       : never
 
 /**

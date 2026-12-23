@@ -1,3 +1,7 @@
+import type {
+  AnySvelteFormComponentMap,
+  SvelteFormComponentMap,
+} from './AppForm/componentMap.public.js'
 import type { Component } from 'svelte'
 
 export function withComponentProps<
@@ -53,3 +57,13 @@ type UnionToIntersection<T> = (
  * keys, since a wrapper injects only one of them.
  */
 export type NotUnion<T> = [T] extends [UnionToIntersection<T>] ? unknown : never
+
+export type WithLocalFields<TComponents, TLocalFields> =
+  TComponents extends AnySvelteFormComponentMap
+    ? [TLocalFields] extends [undefined]
+      ? TComponents
+      : SvelteFormComponentMap<
+          TComponents['formComponents'],
+          TComponents['fieldComponents'] & TLocalFields
+        >
+    : TComponents
