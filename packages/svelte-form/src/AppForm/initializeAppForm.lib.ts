@@ -16,22 +16,6 @@ interface AnyCreateFormHookOptions {
   defaultOptions?: TanStackFormDefaultOptions
 }
 
-/** Joins two component trees, merging namespaces they share. */
-function mergeComponentTrees(
-  base: SvelteComponentTree,
-  added: SvelteComponentTree,
-): SvelteComponentTree {
-  const merged: Record<string, SvelteComponentTree[string]> = { ...base }
-  for (const [name, value] of Object.entries(added)) {
-    const current = merged[name]
-    merged[name] =
-      typeof current === 'object' && typeof value === 'object'
-        ? mergeComponentTrees(current, value)
-        : value
-  }
-  return merged
-}
-
 export function createAppFormInitializer(
   createOptions: AnyCreateFormHookOptions,
 ): (options: AnyFormOptions) => InternalSvelteFormApi {
@@ -46,7 +30,7 @@ export function createAppFormInitializer(
       new InternalFormApi(options, defaultOptions),
       createOptions.formComponents ?? {},
       fieldComponents
-        ? mergeComponentTrees(hookFieldComponents, fieldComponents)
+        ? { ...hookFieldComponents, ...fieldComponents }
         : hookFieldComponents,
     )
   }

@@ -6,8 +6,7 @@
 
   const form = appForm.createAppForm(() => ({
     defaultValues: { name: 'Tony', age: 30 },
-    // Joins the hook's `inputs` namespace.
-    fieldComponents: { inputs: { NumberField } },
+    fieldComponents: { numbers: { NumberField } },
   }))
   const shared = appForm.createAppForm(() => sharedOptions)
 </script>
@@ -19,7 +18,7 @@
 </form.Field>
 <form.Field name="age">
   {#snippet children(field)}
-    <field.inputs.NumberField label="Age" />
+    <field.numbers.NumberField label="Age" />
   {/snippet}
 </form.Field>
 <shared.Field name="age">

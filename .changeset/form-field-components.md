@@ -2,4 +2,4 @@
 '@tanstack/svelte-form': minor
 ---
 
-Feat(svelte): `createAppForm` and `appFormOptions` take `fieldComponents` of their own, which join the ones of `createFormHook` on the fields of that form, so a page loads only the components its forms use
+Feat(svelte): `createAppForm` and `appFormOptions` now accept `fieldComponents` for a single form. Use top-level component and namespace names distinct from those registered with `createFormHook`. Registrations stay fixed for the lifetime of the form.

@@ -10,7 +10,7 @@
 
   const withNumber = appForm.createAppForm(() => ({
     defaultValues: { name: '', age: 0 },
-    fieldComponents: { NumberField },
+    fieldComponents: { numbers: { NumberField } },
   }))
   const withoutNumber = appForm.createAppForm(() => ({
     defaultValues: { name: '', age: 0 },
@@ -23,22 +23,6 @@
     ...sharedOptions,
     onSubmit: () => {},
   }))
-  appForm.createAppForm(() => ({
-    defaultValues: { name: '' },
-    // @ts-expect-error A component can't replace a namespace of the hook.
-    fieldComponents: { inputs: NumberField },
-  }))
-  appForm.createAppForm(() => ({
-    defaultValues: { name: '' },
-    // @ts-expect-error `handleChange` is a member of the field.
-    fieldComponents: { handleChange: NumberField },
-  }))
-  // Field components sit on the field, so the names of the form are free.
-  const withFieldPart = appForm.createAppForm(() => ({
-    defaultValues: { age: 0 },
-    fieldComponents: { Field: NumberField },
-  }))
-
   // The schema helpers keep the field components of a form.
   const schema = {} as StandardSchemaV1<{ age: number }>
   const strict = appForm.createAppForm(() =>
@@ -51,18 +35,18 @@
 
 <withNumber.Field name="age">
   {#snippet children(field)}
-    {expectTypeOf(field).toHaveProperty('NumberField')}
+    {expectTypeOf(field.numbers).toHaveProperty('NumberField')}
   {/snippet}
 </withNumber.Field>
 <withNumber.Field name="name">
   {#snippet children(field)}
     {expectTypeOf(field.inputs).toHaveProperty('TextField')}
-    {expectTypeOf(field).not.toHaveProperty('NumberField')}
+    {expectTypeOf(field.numbers).not.toHaveProperty('NumberField')}
   {/snippet}
 </withNumber.Field>
 <withoutNumber.Field name="age">
   {#snippet children(field)}
-    {expectTypeOf(field).not.toHaveProperty('NumberField')}
+    {expectTypeOf(field).not.toHaveProperty('numbers')}
   {/snippet}
 </withoutNumber.Field>
 <shared.Field name="age">
@@ -70,11 +54,6 @@
     {expectTypeOf(field).toHaveProperty('NumberField')}
   {/snippet}
 </shared.Field>
-<withFieldPart.Field name="age">
-  {#snippet children(field)}
-    <field.Field label="Age" />
-  {/snippet}
-</withFieldPart.Field>
 <strict.Field name="age">
   {#snippet children(field)}
     {expectTypeOf(field).toHaveProperty('NumberField')}

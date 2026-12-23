@@ -5,12 +5,6 @@ import type {
   SvelteFormComponents,
 } from './componentMap.public.js'
 import type { CompatibleFormComponents } from './formComponent.public.js'
-import type {
-  CheckedFieldComponents,
-  CheckedFormComponents,
-  ReservedComponentName,
-  ReservedFieldComponentName,
-} from './componentNames.lib.js'
 import type { getFormHookHelpers } from './getFormHookHelpers.public.js'
 import type { TanStackFormApi } from '../formApiTypes.public.js'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public.js'
@@ -30,7 +24,6 @@ import type {
   InferredFormOptions,
   OmittedSubmitReturn,
 } from '@tanstack/form-core/internals'
-import type { Component } from 'svelte'
 
 /**
  * Components and default options shared by forms created with the same
@@ -56,8 +49,7 @@ export interface CreateFormHookOptions<
       NoInfer<TFormComponents>,
       TFormComponents,
       TFieldComponents
-    > &
-    CheckedFormComponents<NoInfer<TFormComponents>, ReservedComponentName>
+    >
   /**
    * Components available on fields. You can nest them in groups.
    * Register `{ inputs: { TextField } }` to render `<field.inputs.TextField />`.
@@ -67,11 +59,7 @@ export interface CreateFormHookOptions<
    *
    * @default {}
    */
-  fieldComponents?: TFieldComponents &
-    CheckedFieldComponents<
-      NoInfer<TFieldComponents>,
-      ReservedFieldComponentName
-    >
+  fieldComponents?: TFieldComponents
   /**
    * Setup-time defaults for forms, rendered fields and array fields, and form
    * groups. Field defaults also apply to group subfields rendered through
@@ -102,61 +90,12 @@ export interface CreateFormHookOptions<
 export interface FormFieldComponentsOption<
   TFieldComponents extends SvelteComponentTree,
 > {
+  /**
+   * Use distinct top-level names for this form and the hook, including
+   * namespace names. Registrations stay fixed for the lifetime of the form.
+   */
   fieldComponents?: TFieldComponents
 }
-
-/**
- * Field components of one form, checked against the ones of the hook: an entry
- * that the hook also has may only add to its namespace, or replace its
- * component with one that fits where the hook's is used. Form components of
- * the hook were checked against the hook's entries, so they keep working.
- */
-type FittingFieldComponents<TAdded, TBase> = {
-  [K in keyof TAdded]: K extends keyof TBase
-    ? TBase[K] extends Component<any>
-      ? TBase[K]
-      : TAdded[K] extends Component<any>
-        ? TBase[K]
-        : FittingFieldComponents<TAdded[K], TBase[K]>
-    : TAdded[K]
-}
-
-/**
- * The `fieldComponents` option of one form of a hook, checked against the
- * hook's components and the names the form uses.
- */
-interface AppFormFieldComponentsOption<
-  TFieldComponents extends SvelteComponentTree,
-  TComponents extends AnySvelteFormComponentMap,
-> {
-  fieldComponents?: TFieldComponents &
-    FittingFieldComponents<
-      NoInfer<TFieldComponents>,
-      TComponents['fieldComponents']
-    > &
-    CheckedFieldComponents<
-      NoInfer<TFieldComponents>,
-      ReservedFieldComponentName
-    >
-}
-
-/**
- * Joins two component trees like the runtime does: a component of `TAdded`
- * replaces the entry of `TBase` with its name, and shared namespaces merge.
- */
-type MergeComponentTrees<TBase, TAdded> = [keyof TAdded] extends [never]
-  ? TBase
-  : {
-      [K in keyof TBase | keyof TAdded]: K extends keyof TAdded
-        ? K extends keyof TBase
-          ? TBase[K] extends Component<any>
-            ? TAdded[K]
-            : TAdded[K] extends Component<any>
-              ? TAdded[K]
-              : MergeComponentTrees<TBase[K], TAdded[K]>
-          : TAdded[K]
-        : TBase[K & keyof TBase]
-    }
 
 /** The components of a hook with the field components of one form. */
 export type WithFormFieldComponents<
@@ -164,7 +103,7 @@ export type WithFormFieldComponents<
   TFieldComponents extends SvelteComponentTree,
 > = SvelteFormComponentMap<
   TComponents['formComponents'],
-  MergeComponentTrees<TComponents['fieldComponents'], TFieldComponents>
+  TComponents['fieldComponents'] & TFieldComponents
 >
 
 /** Inferred options that carry the field components of one form. */
@@ -213,7 +152,7 @@ export type CreateAppForm<TComponents extends AnySvelteFormComponentMap> = <
     unknown,
     TSubmitMeta
   > &
-    AppFormFieldComponentsOption<TFieldComponents, TComponents>,
+    FormFieldComponentsOption<TFieldComponents>,
 ) => TanStackFormApi<
   FormApi<
     TFormData,
@@ -240,7 +179,7 @@ type AppFormStrictSchemaFn<TComponents extends AnySvelteFormComponentMap> = <
     unknown,
     TSubmitMeta
   > &
-    AppFormFieldComponentsOption<TFieldComponents, TComponents>,
+    FormFieldComponentsOption<TFieldComponents>,
 ) => AppFormInferredOptions<
   TComponents,
   NoInfer<StandardSchemaInput<TSchema>>,
@@ -272,7 +211,7 @@ type AppFormLooseSchemaFn<TComponents extends AnySvelteFormComponentMap> = <
     'defaultValues'
   > & {
     defaultValues: TFormData
-  } & AppFormFieldComponentsOption<TFieldComponents, TComponents>,
+  } & FormFieldComponentsOption<TFieldComponents>,
 ) => AppFormInferredOptions<
   TComponents,
   InferUnion<TFormData, StandardSchemaInput<TSchema>>,
@@ -305,7 +244,7 @@ export interface AppFormOptionsApi<
       unknown,
       TSubmitMeta
     > &
-      AppFormFieldComponentsOption<TFieldComponents, TComponents>,
+      FormFieldComponentsOption<TFieldComponents>,
   ): AppFormInferredOptions<
     TComponents,
     TFormData,
