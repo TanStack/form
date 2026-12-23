@@ -9,6 +9,7 @@ metadata:
   library: '@tanstack/form-core'
   library_version: '2.0.0-alpha.3'
 sources:
+  - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts

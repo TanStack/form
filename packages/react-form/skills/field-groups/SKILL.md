@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/react-form/src/FieldGroup/withFields.public.ts
   - TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts
   - TanStack/form:packages/react-form/src/FieldGroup/FieldGroupApi.public.ts

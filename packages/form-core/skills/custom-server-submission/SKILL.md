@@ -9,6 +9,7 @@ metadata:
   library: '@tanstack/form-core'
   library_version: '2.0.0-alpha.4'
 sources:
+  - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
   - TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts
   - TanStack/form:packages/form-core/tests/FormApi/FormApi.lib.spec.ts
@@ -104,7 +105,7 @@ Return `createValidationError(...)` or a populated `createErrorMap()` for expect
 | Hydrated form                      | `submit({ value }, register)`               | Return the entire result from the client form's `onSubmit`. |
 | Browser POST that reloads the page | `submit({ value, native: true }, register)` | Pass the entire result to the new form as `serverState`.    |
 
-**Hydrated submission.** Send only the editable values through the application's transport. Build the handler arguments on the server so the caller cannot opt into native restoration by sending a flag. Passing the entire client callback context would include the form API. Preserve the result through serialization, including on validation failure. Returning just `success` or `data` loses the form's errors and reset instructions.
+**Hydrated submission.** Call `event.preventDefault()` before `form.handleSubmit()` so the browser does not also submit the form. Send only the editable values through the application's transport. Build the handler arguments on the server so the caller cannot opt into native restoration by sending a flag. Passing the entire client callback context would include the form API. Preserve the result through serialization, including on validation failure. Returning just `success` or `data` loses the form's errors and reset instructions.
 
 For example, pass the following options to the existing adapter's form creation API. Here `send` is the application's typed request function. Import the server result type with `import type` so the client has no runtime dependency on the server module.
 
@@ -130,7 +131,7 @@ export function clientOptions(
 
 **Select safe values even on failure.** When you call `createServerSubmit` directly, omitting `getValuesToRestore` returns all submitted values on a native submission. `getValuesToRestore` synchronously selects a complete snapshot or returns `undefined` to use defaults. It can receive invalid input. The example keeps the original username and clears the password. Hydrated calls omit this snapshot.
 
-Only the initial `serverState` restores a value snapshot. Later results can update errors and submission status while preserving edits. You can keep passing the same `serverState` after a hydrated submission. Rerendering with it leaves the newer result in place. Read current errors and submission status from the form.
+Only the initial `serverState` restores a value snapshot. Later results can update errors and submission status while preserving edits. While a hydrated submission is pending, keep passing the previously applied `serverState` and wait until submission finishes before supplying a new result. After submission, rerendering with the previously applied `serverState` leaves the hydrated result in place. Read current errors and submission status from the form.
 
 A server `reset()` restores the client's defaults when the form applies the result. Pass complete values to `reset(savedValues)` to replace the defaults, or use `reset(draft, { keepDefaultValues: true })` for temporary values. For nullable forms, `reset(null)` sets the value to `null`. Explicit resets bypass `getValuesToRestore`, so keep reset values, error details and success data safe for the browser.
 
