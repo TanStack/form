@@ -40,6 +40,7 @@ import { updateFormOptions } from './formOptions.lib'
 import { initializeForm } from './initializeForm.lib'
 import { ArrayMethods } from './array-methods.lib'
 import { resetForm } from './formReset.lib'
+import type { ResetFieldOptions } from './FormApiFieldMethods.types.public'
 import type { Atom, ReadonlyAtom } from '@tanstack/store'
 import type { InternalRootFieldApi } from '../FieldApi/RootFieldApi.lib'
 import type { AnyInternalFormGroupApi } from '../FormGroupApi/FormGroupApi.lib'
@@ -356,7 +357,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
 
   resetField = <TFieldName extends DeepKeys<TFormData>>(
     fieldName: TFieldName,
-    opts?: FieldApiOverrideOptions,
+    opts?: FieldApiOverrideOptions & ResetFieldOptions,
   ) => {
     const field = opts?.fieldApiOverride ?? this._tryGetFieldApi(fieldName)
     const fields = field ? collectFieldSubtree(field) : []
@@ -370,13 +371,14 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
       for (let index = fields.length - 1; index >= 0; index--) {
         const current = fields[index]!
 
-        current._resetValidation()
+        const keepErrors = current === field && opts?.keepErrors
+        current._resetValidation(keepErrors)
         current._defaultValueCache = null
         current._listenerInstances?.forEach((instance) =>
           instance.resetRuntime(),
         )
         current._validatorInstances?.forEach((instance) =>
-          instance.resetRuntime(),
+          instance.resetRuntime(keepErrors),
         )
         const groupSubmissionAttempts =
           current._formGroup?._submissionAttempts.get() ?? 0

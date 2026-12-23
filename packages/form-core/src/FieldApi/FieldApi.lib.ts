@@ -30,6 +30,7 @@ import {
   pruneFieldIfUnused,
   updateChildMetaCounts,
 } from './fieldTree.lib'
+import type { ResetFieldOptions } from '../FormApi/FormApiFieldMethods.types.public'
 import type { FieldApi, FieldApiOptions } from './FieldApi.public'
 import type {
   FieldValidator,
@@ -482,10 +483,10 @@ export class InternalFieldApi<
     })
   }
 
-  _resetValidation(): void {
+  _resetValidation(keepErrors = false): void {
     batch(() => {
       this._cancelValidation()
-      this._errorStore.clearTargetErrors()
+      if (!keepErrors) this._errorStore.clearTargetErrors()
     })
   }
 
@@ -611,8 +612,11 @@ export class InternalFieldApi<
     }
   }
 
-  reset = () => {
-    this.form.resetField(this.name, { fieldApiOverride: this })
+  reset = (options?: ResetFieldOptions) => {
+    this.form.resetField(this.name, {
+      fieldApiOverride: this,
+      keepErrors: options?.keepErrors,
+    })
   }
 
   /**

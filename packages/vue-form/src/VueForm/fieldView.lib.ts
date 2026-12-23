@@ -35,7 +35,7 @@ export function createFieldView(
     handleChange: (value, options) =>
       fieldApi.value.handleChange(value, options),
     handleBlur: () => fieldApi.value.handleBlur(),
-    reset: () => fieldApi.value.reset(),
+    reset: (options) => fieldApi.value.reset(options),
     swapValues: (indexA, indexB) => fieldApi.value.swapValues(indexA, indexB),
     moveValue: (fromIndex, toIndex, options) =>
       fieldApi.value.moveValue(fromIndex, toIndex, options),
