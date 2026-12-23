@@ -1517,7 +1517,7 @@ export class FormApi<
         fieldMetaValues.some((f) => f?.errorMap?.onMount),
       )
 
-      const isValidating = !!isFieldsValidating
+      const isValidating = !!isFieldsValidating || currBaseStore.isValidating
 
       // As `errors` is not a primitive, we need to aggressively persist the same referencial value for performance reasons
       let errors = prevVal?.errors ?? []
@@ -1572,6 +1572,7 @@ export class FormApi<
         prevVal.errorMap === errorMap &&
         prevVal.fieldMeta === this.fieldMetaDerived.state &&
         prevVal.errors === errors &&
+        prevVal.isValidating === isValidating &&
         prevVal.isFieldsValidating === isFieldsValidating &&
         prevVal.isFieldsValid === isFieldsValid &&
         prevVal.isFormValid === isFormValid &&
@@ -1592,6 +1593,7 @@ export class FormApi<
         errorMap,
         fieldMeta: this.fieldMetaDerived.state,
         errors,
+        isValidating,
         isFieldsValidating,
         isFieldsValid,
         isFormValid,

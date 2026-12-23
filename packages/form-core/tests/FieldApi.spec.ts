@@ -892,6 +892,64 @@ describe('field api', () => {
     storeunsub()
   })
 
+  it('should keep isValidating true while an overlapping debounced async validation is still in flight', async () => {
+    // Test for https://github.com/TanStack/form/issues/2045
+    // When a debounced async validation is still in flight and a newer one
+    // starts, the older one resolving must not clear `isValidating`.
+    vi.useFakeTimers()
+
+    const form = new FormApi({
+      defaultValues: {
+        name: 'a',
+      },
+    })
+
+    form.mount()
+
+    const resolvers: Array<() => void> = []
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChangeAsyncDebounceMs: 100,
+        onChangeAsync: () =>
+          new Promise<void>((resolve) => {
+            resolvers.push(resolve)
+          }),
+      },
+    })
+
+    const unsub = field.mount()
+
+    // First change: after the debounce, validator 1 is running.
+    field.handleChange('b')
+    await vi.advanceTimersByTimeAsync(100)
+    expect(resolvers).toHaveLength(1)
+    expect(field.getMeta().isValidating).toBe(true)
+    expect(form.state.isValidating).toBe(true)
+
+    // Second change while validator 1 is still in flight: validator 2 starts.
+    field.handleChange('c')
+    await vi.advanceTimersByTimeAsync(100)
+    expect(resolvers).toHaveLength(2)
+
+    // Validator 1 resolving must not clear `isValidating`: validator 2 is
+    // still in flight.
+    resolvers[0]!()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(field.getMeta().isValidating).toBe(true)
+    expect(form.state.isValidating).toBe(true)
+
+    resolvers[1]!()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(field.getMeta().isValidating).toBe(false)
+    expect(form.state.isValidating).toBe(false)
+
+    unsub()
+    vi.useRealTimers()
+  })
+
   it('should run async validation onChange', async () => {
     vi.useFakeTimers()
 

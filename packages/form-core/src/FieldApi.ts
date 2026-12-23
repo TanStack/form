@@ -1513,6 +1513,10 @@ export class FieldApi<
 
               field.timeoutIds.validations[validateObj.cause] = setTimeout(
                 async () => {
+                  // The timer has fired: clear the handle so a later run
+                  // doesn't mistake it for a still-pending timer and end a
+                  // validation which is not its own.
+                  field.timeoutIds.validations[validateObj.cause] = null
                   if (controller.signal.aborted) return rawResolve(undefined)
                   try {
                     rawResolve(
