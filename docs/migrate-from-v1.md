@@ -604,22 +604,22 @@ See [Arrays](./arrays) for usage and examples for each framework.
 Read metadata from the field API and return errors from validators or
 submit handlers. The internal field-registry helpers have no replacement.
 
-| v1                                                      | v2                                                                                                 |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `moveFieldValues(name, from, to)`                       | `moveFieldValue(name, from, to)`                                                                   |
-| `setFieldMeta(name, updater)`                           | `setFieldValue` update options, `handleSubmit()`, or `errorVisibility`                             |
-| `getFieldMeta(name)`                                    | `field.meta`                                                                                       |
+| v1                                                      | v2                                                                                              |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `moveFieldValues(name, from, to)`                       | `moveFieldValue(name, from, to)`                                                                |
+| `setFieldMeta(name, updater)`                           | `setFieldValue` update options, `handleSubmit()`, or `errorVisibility`                          |
+| `getFieldMeta(name)`                                    | `field.meta`                                                                                    |
 | `resetFieldMeta(...)`                                   | `resetField(name)`, `field.reset()`, or `reset(form.state.values, { keepDefaultValues: true })` |
-| `validateField(name, cause)`                            | validator `triggers` and `watchFields`                                                             |
-| `validateAllFields(cause)`                              | `handleSubmit()`                                                                                   |
-| `validateArrayFieldsStartingFrom(...)`                  | array methods run change validation unless `causeValidation: false`                                |
-| `validate(cause)`                                       | `validate('change' \| 'blur')`, which runs form-level validators only                              |
-| `getAllErrors()`                                        | `form.state.errors`, `field.errors`, `form.state.isValid`, or the `handleSubmit()` result          |
-| `setErrorMap(errorMap)`                                 | errors returned from validators, `onSubmit` error helpers, or `serverState`                        |
-| `deleteField(name)`                                     | `removeFieldValue` / `filterFieldValues` for array items, `setFieldValue` on the parent object     |
-| `getFieldInfo(name)`                                    | none; it exposed internal field registration                                                       |
-| `parseValuesWithSchema(schema)` and its `Async` variant | a schema validator plus `validatorOutputs` in `onSubmit`, or call the schema directly              |
-| `getFormGroupMeta(name)`                                | `group.state` from `form.FormGroup`                                                                |
+| `validateField(name, cause)`                            | validator `triggers` and `watchFields`                                                          |
+| `validateAllFields(cause)`                              | `handleSubmit()`                                                                                |
+| `validateArrayFieldsStartingFrom(...)`                  | array methods run change validation unless `causeValidation: false`                             |
+| `validate(cause)`                                       | `validate('change' \| 'blur')`, which runs form-level validators only                           |
+| `getAllErrors()`                                        | `form.state.errors`, `field.errors`, `form.state.isValid`, or the `handleSubmit()` result       |
+| `setErrorMap(errorMap)`                                 | errors returned from validators, `onSubmit` error helpers, or `serverState`                     |
+| `deleteField(name)`                                     | `removeFieldValue` / `filterFieldValues` for array items, `setFieldValue` on the parent object  |
+| `getFieldInfo(name)`                                    | none; it exposed internal field registration                                                    |
+| `parseValuesWithSchema(schema)` and its `Async` variant | a schema validator plus `validatorOutputs` in `onSubmit`, or call the schema directly           |
+| `getFormGroupMeta(name)`                                | `group.state` from `form.FormGroup`                                                             |
 
 ### Field metadata
 
