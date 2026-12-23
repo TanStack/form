@@ -168,15 +168,18 @@ it('preserves a submitted group contribution when resetting a parent field', asy
     .toHaveTextContent('true')
 })
 
-it('preserves group submission touch while server state clears self touch', async () => {
+it('touches fields outside the group when a server result arrives after group submission and edits', async () => {
   const screen = await render(<SubmissionTouch onEmailSubmit={() => null} />)
 
   await screen.getByRole('button', { name: 'Submit group' }).click()
   await screen.getByLabelText('Name', { exact: true }).fill('Edited')
   await screen.getByRole('button', { name: 'Apply server state' }).click()
   await expect
+    .element(screen.getByRole('status', { name: 'Outside touched' }))
+    .toHaveTextContent('true')
+  await expect
     .element(screen.getByRole('status', { name: 'Name touch' }))
-    .toHaveTextContent('{"touched":true,"self":false}')
+    .toHaveTextContent('{"touched":true,"self":true}')
   await expect
     .element(screen.getByRole('status', { name: 'Profile touch' }))
     .toHaveTextContent('{"touched":true,"self":false,"subfields":true}')
@@ -282,4 +285,31 @@ it('protects unmounted values from refreshed defaults after a form submission', 
   await expect
     .element(screen.getByRole('status', { name: 'Name touched' }))
     .toHaveTextContent('true')
+})
+
+it('keeps group attempts and parent touch only until the containing form resets', async () => {
+  const screen = await render(<SubmissionTouch onEmailSubmit={() => null} />)
+  await screen.getByLabelText('Name', { exact: true }).fill('Edited')
+  await screen.getByText('Submit group').click()
+  const submitted = screen.getByLabelText('Group submitted')
+  const attempts = screen.getByLabelText('Group attempts')
+  await expect.element(submitted).toHaveTextContent('true')
+  await screen.getByText('Keep group submission').click()
+  await expect.element(attempts).toHaveTextContent('1')
+  await expect.element(submitted).toHaveTextContent('true')
+  await expect
+    .element(screen.getByLabelText('Name touch'))
+    .toHaveTextContent('{"touched":true,"self":false}')
+  await expect
+    .element(screen.getByLabelText('Name errors'))
+    .toHaveTextContent('None')
+  await expect
+    .element(screen.getByLabelText('Form touched'))
+    .toHaveTextContent('true')
+  await screen.getByText('Keep form submission').click()
+  await expect.element(attempts).toHaveTextContent('0')
+  await expect.element(submitted).toHaveTextContent('false')
+  await expect
+    .element(screen.getByLabelText('Form touched'))
+    .toHaveTextContent('false')
 })

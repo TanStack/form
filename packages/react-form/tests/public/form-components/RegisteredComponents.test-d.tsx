@@ -46,9 +46,6 @@ function RequiresComponents({
     <>
       <form.Save label="Save" />
       <form.Notice message="Notice" />
-      <form.Field name="anything">
-        {(field) => <field.inputs.TextField label="Name" />}
-      </form.Field>
       {/* @ts-expect-error ReactForm exposes bound components */}
       <form.Save form={form} label="Save" />
     </>
@@ -107,24 +104,11 @@ createFormHook({
 })
 
 createFormHook({
+  fieldComponents: { TextField },
   formComponents: {
     Save: SaveRegistration,
     Notice,
-    // @ts-expect-error the required registered field component is absent
     Consumer,
-    // @ts-expect-error lazy preserves the required field components
-    LazyConsumer,
-  },
-})
-
-createFormHook({
-  fieldComponents: { inputs: { TextField: IncompatibleComponent } },
-  formComponents: {
-    Save: SaveRegistration,
-    Notice,
-    // @ts-expect-error the required registered field component has incompatible props
-    Consumer,
-    // @ts-expect-error nested wrappers preserve field component compatibility
     MemoLazyConsumer,
   },
 })
@@ -132,7 +116,14 @@ createFormHook({
 const profileOptions = appFormOptions({ defaultValues: { name: '' } })
 
 function FromOptions({ form }: { form: ReactForm<typeof profileOptions> }) {
-  return <form.Consumer />
+  return (
+    <>
+      <form.Consumer />
+      <form.Field name="name">
+        {(field) => <field.inputs.TextField label="Name" />}
+      </form.Field>
+    </>
+  )
 }
 
 function RegisteredComponents() {

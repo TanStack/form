@@ -3,6 +3,7 @@ import { getOrCreateFieldApi } from '../FieldApi/fieldTraversal.lib'
 import { getBy, nameToFieldNodeSegments } from '../utils.lib'
 import { replaceSourceErrors } from './errorStorage.lib'
 import { parseValidationResult } from './results/errors.lib'
+import type { ParsedValidationResult } from './results/errors.lib'
 import type { AnyInternalFieldApi } from '../FieldApi/FieldApi.lib'
 import type { InternalRootFieldApi } from '../FieldApi/RootFieldApi.lib'
 import type { ValidatorEvents } from '../pipeline/events.public'
@@ -16,11 +17,11 @@ import type {
   ValidationIssue,
 } from './results/results.public'
 
-interface RoutedValidationResultOptions<TValue> {
+interface ValidationRoutingOptions<TValue, TResult> {
   routingRoot: AnyInternalFieldApi | InternalRootFieldApi
   value: TValue
   source: ValidationErrorSource
-  result: FormValidationResult<TValue>
+  result: TResult
   sourceEvent: ValidatorEvents
   submission?: SubmissionAttempt
 }
@@ -82,15 +83,23 @@ export function pruneErrorTargets(
 }
 
 /** Replaces a form or group's complete error contribution. */
-export function applyRoutedValidationResult<TValue>({
+export function applyRoutedValidationResult<TValue>(
+  options: ValidationRoutingOptions<TValue, FormValidationResult<TValue>>,
+) {
+  applyParsedValidationResult({
+    ...options,
+    result: parseValidationResult(options.result),
+  })
+}
+
+export function applyParsedValidationResult<TValue>({
   routingRoot,
   value,
   source,
-  result,
+  result: parsed,
   sourceEvent,
   submission,
-}: RoutedValidationResultOptions<TValue>): void {
-  const parsed = parseValidationResult(result)
+}: ValidationRoutingOptions<TValue, ParsedValidationResult>): void {
   const subfields = Object.entries(parsed.subfields ?? {})
 
   let matchingSubfields = subfields

@@ -16,11 +16,11 @@ import type {
   FieldErrorTarget,
   FieldValidateResult,
   FormGroupValidateResult,
-  SuccessfulValidationResult,
   ValidationErrorMap,
   ValidationErrorMapHelper,
   ValidationIssue,
   ValidationOutput,
+  ValidationSuccess,
 } from '../../validation/results/results.public'
 import type { DeepKeys } from '../../deep-keys.public'
 
@@ -858,24 +858,23 @@ export type FieldValidators<
 
 // Scalars and branded returns share the runtime success classification. Error
 // collections additionally allow success when they contain no stored errors.
-type SuccessWithoutOutput<TResult> =
-  TResult extends SuccessfulValidationResult | void
-    ? TResult extends ValidationOutput<unknown>
+type SuccessWithoutOutput<TResult> = TResult extends ValidationSuccess
+  ? TResult extends ValidationOutput<unknown>
+    ? never
+    : undefined
+  : TResult extends ReadonlyArray<unknown>
+    ? [] extends TResult
+      ? undefined
+      : never
+    : TResult extends ValidationIssue
       ? never
-      : undefined
-    : TResult extends ReadonlyArray<unknown>
-      ? [] extends TResult
-        ? undefined
-        : never
-      : TResult extends ValidationIssue
-        ? never
-        : TResult extends ValidationErrorMap<any, any, any>
-          ? TResult extends { form: infer TForm }
-            ? [SuccessWithoutOutput<TForm>] extends [never]
-              ? never
-              : ErrorMapSuccess<TResult['fields']>
+      : TResult extends ValidationErrorMap<any, any, any>
+        ? TResult extends { form: infer TForm }
+          ? [SuccessWithoutOutput<TForm>] extends [never]
+            ? never
             : ErrorMapSuccess<TResult['fields']>
-          : never
+          : ErrorMapSuccess<TResult['fields']>
+        : never
 
 type RequiredErrorKeys<TFields> = {
   [K in keyof TFields]-?: {} extends Pick<TFields, K>

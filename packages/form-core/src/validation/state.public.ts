@@ -1,6 +1,5 @@
 import type {
   FieldErrorTarget,
-  SuccessfulValidationResult,
   ValidationErrorMap,
   ValidationIssue,
   ValidationSuccess,
@@ -158,15 +157,15 @@ export type GetFormErrorTypes<TValidators, TSubmitReturn> = ScopedErrorTypes<
   GetSubfieldErrors<TValidators, TSubmitReturn>
 >
 
-// Shared form types must accept submission handlers supplied later. Leave their
-// error types open when onSubmit is omitted; concrete forms use GetFormErrorTypes.
+// Shared form types must accept submission handlers supplied later, so
+// leave the types open when onSubmit is omitted.
 export type GetSharedFormErrorTypes<TValidators, TSubmitReturn> =
   unknown extends TSubmitReturn
     ? any
     : GetFormErrorTypes<TValidators, TSubmitReturn>
 
 type NormalizeValidationResult<TResult> = NormalizeValidationError<
-  Exclude<TResult, SuccessfulValidationResult>
+  Exclude<TResult, ValidationSuccess>
 >
 
 type NormalizeValidationError<TError> =

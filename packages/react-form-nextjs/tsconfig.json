@@ -1,6 +1,7 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "jsx": "react-jsx",
     "paths": {
       "@tanstack/form-core": ["../form-core/src/index.ts"],
       "@tanstack/form-core/internals": ["../form-core/src/internals.ts"]

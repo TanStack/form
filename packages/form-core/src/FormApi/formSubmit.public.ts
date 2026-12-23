@@ -78,33 +78,10 @@ export type CreateSubmitErrorMapFn<TFormData> = (
   >,
 ) => CreatedSubmitErrorMap<TFormData>
 
-/**
- * Provides the cancellation signal and error helpers for form and form group
- * `onSubmit` callbacks.
- *
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
- */
-export interface BaseSubmitContext<
+interface SubmitHelpers<TFormData> extends SchemaParsingContext<
   TFormData,
-  TSubmitMeta = undefined,
-> extends SchemaParsingContext<TFormData, CreatedSubmitErrorMap<TFormData>> {
-  /** Metadata selected when this submission attempt started. */
-  meta: TSubmitMeta
-  /**
-   * Signals when this submission attempt is invalidated.
-   *
-   * - A newer submission of the same form or group aborts the signal.
-   * - A reset or unmount also aborts it.
-   * - Field edits during a submission do not abort the signal.
-   * - The same signal is passed to this attempt's `onSubmitInvalid`, if it runs.
-   *
-   * @remarks
-   * **Important:** Aborting prevents submission results from updating form or
-   * group state. Callbacks already started are still awaited, and their
-   * exceptions retain normal handling. Use the signal to stop external work
-   * that supports cancellation.
-   */
-  signal: AbortSignal
+  CreatedSubmitErrorMap<TFormData>
+> {
   /**
    * Wraps existing errors so `onSubmit` can return them as validation errors.
    * Calling this helper alone does not update validation state.
@@ -166,17 +143,40 @@ export interface BaseSubmitContext<
 }
 
 /**
- * Gives the form's `onSubmit` callback its submitted values, validator outputs,
- * form API, and error helpers after submission validation succeeds.
+ * Provides the cancellation signal and error helpers for form and form group
+ * `onSubmit` callbacks.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TValidatorOutputs - Library-managed. Do not specify explicitly.
  */
-export interface FormSubmitContext<
+export interface BaseSubmitContext<
+  TFormData,
+  TSubmitMeta = undefined,
+> extends SubmitHelpers<TFormData> {
+  /** Metadata selected when this submission attempt started. */
+  meta: TSubmitMeta
+  /**
+   * Signals when this submission attempt is invalidated.
+   *
+   * - A newer submission of the same form or group aborts the signal.
+   * - Unmount aborts it. Reset also aborts it unless you pass
+   *   `keepSubmitStatus: true` to the submitting form or group.
+   * - Field edits during a submission do not abort the signal.
+   * - The same signal is passed to this attempt's `onSubmitInvalid`, if it runs.
+   *
+   * @remarks
+   * **Important:** Aborting prevents submission results from updating form or
+   * group state. Callbacks already started are still awaited, and their
+   * exceptions retain normal handling. Use the signal to stop external work
+   * that supports cancellation.
+   */
+  signal: AbortSignal
+}
+
+/** Submitted values, validator outputs, and error helpers shared by client and server forms. */
+export interface BaseFormSubmitContext<
   TFormData,
   TValidatorOutputs extends readonly unknown[],
-  TSubmitMeta = undefined,
-> extends BaseSubmitContext<TFormData, TSubmitMeta> {
+> extends SubmitHelpers<TFormData> {
   /**
    * The form values captured when this submission started, without schema
    * transformations applied.
@@ -185,14 +185,6 @@ export interface FormSubmitContext<
    * Read transformed validator results from `validatorOutputs`.
    */
   value: TFormData
-  /**
-   * The form handling this submission.
-   *
-   * @remarks
-   * **Important:** A user may edit fields during submission. `value` and `formApi.state.values` may not
-   * be equal.
-   */
-  formApi: FormApi<TFormData, ScopedErrorTypes<never, never>, TSubmitMeta>
   /**
    * Outputs from this submission's form validators, in validators array order.
    *
@@ -221,6 +213,31 @@ export interface FormSubmitContext<
    * ```
    */
   validatorOutputs: TValidatorOutputs
+}
+
+/**
+ * Gives the form's `onSubmit` callback its submitted values, validator outputs,
+ * form API, and error helpers after submission validation succeeds.
+ *
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ * @typeParam TValidatorOutputs - Library-managed. Do not specify explicitly.
+ */
+export interface FormSubmitContext<
+  TFormData,
+  TValidatorOutputs extends readonly unknown[],
+  TSubmitMeta = undefined,
+>
+  extends
+    BaseFormSubmitContext<TFormData, TValidatorOutputs>,
+    BaseSubmitContext<TFormData, TSubmitMeta> {
+  /**
+   * The form handling this submission.
+   *
+   * @remarks
+   * **Important:** A user may edit fields during submission. `value` and `formApi.state.values` may not
+   * be equal.
+   */
+  formApi: FormApi<TFormData, ScopedErrorTypes<never, never>, TSubmitMeta>
 }
 
 /**
@@ -255,9 +272,10 @@ export interface SubmitInvalidContext<TSubmitMeta = undefined> {
   /**
    * The same signal passed to this attempt's `onSubmit`, if it ran.
    *
-   * Aborted when the attempt is superseded or invalidated by reset, unmount, or
-   * server-state replacement. A running callback is still awaited. An aborted
-   * signal does not change `reason` or automatically suppress exceptions.
+   * A newer submission or unmount aborts the signal. Reset also aborts it
+   * unless you pass `keepSubmitStatus: true` to the submitting form or group.
+   * A running callback is still awaited. Aborting the signal leaves `reason`
+   * unchanged and does not automatically suppress exceptions.
    */
   signal: AbortSignal
   /**

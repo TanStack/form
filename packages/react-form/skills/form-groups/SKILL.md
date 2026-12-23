@@ -8,9 +8,17 @@ metadata:
   type: framework
   framework: React
   library: '@tanstack/react-form'
-  library_version: '2.0.0-alpha.3'
+  library_version: '2.0.0-alpha.4'
 requires: []
 sources:
+  - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
+  - TanStack/form:packages/form-core/src/FormGroupApi/formGroupState.lib.ts
+  - TanStack/form:packages/react-form/tests/public/touched-state/SubmissionTouch.tsx
+  - TanStack/form:packages/react-form/tests/public/touched-state/touched-state.spec.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/submission-cleanup.spec.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/GroupSubmissionErrors.tsx
+  - TanStack/form:packages/react-form/tests/public/submission-handling/UnmountGroupSubmission.tsx
   - TanStack/form:examples/react/multi-step-wizard/src/features/wizard/*
   - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts
   - TanStack/form:packages/form-core/src/FieldApi/fieldOptions.lib.ts
@@ -182,6 +190,8 @@ The example reports a failed final submission and provides Back navigation. For 
 
 Render step status with `group.Subscribe` or `useSelector(group.atom, selector)`. Its state has group-relative `values`, `errors`, `submissionAttempts`, and submission flags. `form.Subscribe` reports parent state. Imperative reads of `group.state` do not subscribe React. Read [subscriptions](../subscriptions/SKILL.md) when choosing a reactive read.
 
+To restore just this step's defaults after saving, call `group.reset({ keepSubmitStatus: true })`. The group's `isSubmitted` records completion, including failure, and `isSubmitSuccessful` records success. Add `keepSubmissionAttempts: true` independently to keep the count and its effect on touched fields. A parent `form.reset()` clears every group's submission state even when the parent keeps its own status and attempts.
+
 In the group's `onSubmit`, report server validation failures by returning the result of `createErrorMap` or `createValidationError`, or a schema parsing result's `errors`. Merely calling a helper does not report its errors. Render group-level messages through `group.Subscribe` selecting `state.errors`, and field messages through `field.errors`.
 
 Group validators support `fieldErrorTarget` for schema issues and returned error maps. Its default is `'field'`; `'field-and-self'` also reports field errors on the group, and `'self'` reports them only on the group. This option does not reroute errors returned by the group's `onSubmit`. Load `@tanstack/form-core#validation` for routing and inferred error types, or `@tanstack/form-core#schema-validation` for parsing helpers.
@@ -203,4 +213,4 @@ For reusable sections mapped into different form shapes, read [field groups](../
 - Submit valid data and confirm the parent callback receives the complete form exactly once.
 - Check both group-relative and parent-qualified error paths when adding server errors.
 
-The [wizard example](https://github.com/TanStack/form/tree/main/examples/react/multi-step-wizard/src/features/wizard), [public group API](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts), and [submission checks](https://github.com/TanStack/form/blob/main/packages/react-form/tests/public/submission-handling/group-submission.spec.tsx) establish these patterns for v2.0.0-alpha.3.
+The [wizard example](https://github.com/TanStack/form/tree/main/examples/react/multi-step-wizard/src/features/wizard), [public group API](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts), and [submission checks](https://github.com/TanStack/form/blob/main/packages/react-form/tests/public/submission-handling/group-submission.spec.tsx) establish these patterns for v2.0.0-alpha.4.

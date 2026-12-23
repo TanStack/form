@@ -9,6 +9,8 @@ import type {
 import type {
   AnyReactFormComponentMap,
   DefaultReactFormComponentMap,
+  ReactComponentTree,
+  ReactFormComponentMap,
 } from './AppForm/componentMap.public'
 import type { TanStackFormApi } from './ReactForm/formApiTypes.public'
 
@@ -16,6 +18,15 @@ type ComponentOrDefault<TComponents> =
   TComponents extends AnyReactFormComponentMap
     ? TComponents
     : DefaultReactFormComponentMap
+
+/** Forms from the same hook share form components but can add different field components. */
+type SharedFormComponentMap<
+  TComponents = any,
+  TFieldComponents extends ReactComponentTree = any,
+> = ReactFormComponentMap<
+  ComponentOrDefault<TComponents>['formComponents'],
+  TFieldComponents
+>
 
 type OptionsInferredForm<TOptions extends AnyFormOptions> =
   TOptions extends FormOptions<
@@ -69,11 +80,14 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
 export type ReactForm<
   TOptions extends AnyFormOptions | FormOptionsApi<unknown> = any,
 > = unknown extends TOptions
-  ? TanStackFormApi<FormApi<any, any, any>, any>
+  ? TanStackFormApi<FormApi<any, any, any>, SharedFormComponentMap>
   : TOptions extends AnyFormOptions
     ? OptionsInferredForm<TOptions>
     : TOptions extends FormOptionsApi<infer TComponents>
-      ? TanStackFormApi<FormApi<any, any, any>, ComponentOrDefault<TComponents>>
+      ? TanStackFormApi<
+          FormApi<any, any, any>,
+          SharedFormComponentMap<TComponents>
+        >
       : never
 
 /**

@@ -1,18 +1,20 @@
 import type { ValidationOutput, ValidationSuccess } from './results.public'
 
-export const VALIDATION_OUTPUT = Symbol('VALIDATION_OUTPUT')
+export const validationOutputSymbol = Symbol('Validation output')
 
 export function createOutput<TOutput>(
   value: TOutput,
 ): ValidationOutput<TOutput> {
-  return { [VALIDATION_OUTPUT]: value }
+  return { [validationOutputSymbol]: value }
 }
 
 export function isValidationOutput(
   value: unknown,
 ): value is ValidationOutput<unknown> {
   return (
-    typeof value === 'object' && value !== null && VALIDATION_OUTPUT in value
+    typeof value === 'object' &&
+    value !== null &&
+    validationOutputSymbol in value
   )
 }
 

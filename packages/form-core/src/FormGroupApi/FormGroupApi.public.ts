@@ -280,6 +280,20 @@ export interface FormGroupOptions<
     | undefined
 }
 
+export interface FormGroupResetOptions {
+  /**
+   * Keep the last completed outcome and let active submission callbacks finish
+   * updating the status. Reset still cancels pending validation.
+   * @default false
+   */
+  keepSubmitStatus?: boolean
+  /**
+   * Keep the attempt count. A positive count keeps fields touched.
+   * @default false
+   */
+  keepSubmissionAttempts?: boolean
+}
+
 export interface FormGroupState<
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
@@ -294,6 +308,8 @@ export interface FormGroupState<
   isInvalid: boolean
   canSubmit: boolean
   isSubmitting: boolean
+  /** Whether the group has completed a submission, including a failed one. */
+  isSubmitted: boolean
   isSubmitSuccessful: boolean
   isValidating: boolean
   submissionAttempts: number
@@ -321,5 +337,6 @@ export interface FormGroupApi<
    * `onSubmitInvalid` calls `preventThrow()`.
    */
   handleSubmit: HandleSubmitFn<TGroupValue, SubmitMetaOf<TForm>>
-  reset: () => void
+  /** Restore group defaults and reset only this group's submission state. */
+  reset: (opts?: FormGroupResetOptions) => void
 }

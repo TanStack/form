@@ -1,7 +1,12 @@
 import { batch, createAtom } from '@tanstack/store'
 import { ValidatorInstance } from '../pipeline/validation/ValidatorInstance.lib'
 import { ValidationRunTracker } from '../pipeline/runTracker.lib'
-import { concatenateFieldNames, getBy, setBy } from '../utils.lib'
+import {
+  concatenateFieldNames,
+  getBy,
+  resolveFormResetOptions,
+  setBy,
+} from '../utils.lib'
 import { resolveDefaultOptions } from '../defaultOptions.lib'
 import { startGroupValidation } from '../pipeline/validation/ownerValidation.lib'
 import { transformFieldOptionsFieldNames } from '../FieldApi/fieldOptions.lib'
@@ -42,6 +47,7 @@ import type {
 import type {
   FormGroupApi,
   FormGroupOptions,
+  FormGroupResetOptions,
   FormGroupState,
 } from './FormGroupApi.public'
 import type { FormApi } from '../FormApi/FormApi.public'
@@ -107,6 +113,9 @@ export class InternalFormGroupApi<
   get _isSubmitting() {
     return this._submissionHandler.atoms.isSubmitting
   }
+  get _isSubmitted() {
+    return this._submissionHandler.atoms.isSubmitted
+  }
   get _isSubmitSuccessful() {
     return this._submissionHandler.atoms.isSubmitSuccessful
   }
@@ -116,8 +125,8 @@ export class InternalFormGroupApi<
   private readonly _validationRuns = new ValidationRunTracker()
   private readonly _submissionHandler: FormGroupSubmissionHandler<TGroupValue>
 
-  _resetSubmissions(): void {
-    this._submissionHandler.invalidate()
+  _resetSubmissions(opts?: FormGroupResetOptions): void {
+    this._submissionHandler.reset(resolveFormResetOptions(opts))
     pruneErrorTargets(removeSourceErrors(this._onSubmitSource))
   }
   /** Invalidates group state when reset or remount replaces its trie node. */
@@ -339,16 +348,12 @@ export class InternalFormGroupApi<
     return this._submissionHandler.handleSubmit(submitMeta)
   }
 
-  _setSubmissionAttempts(attempts: number): void {
-    this._submissionHandler.setSubmissionAttempts(attempts)
-  }
-
-  reset = () => {
+  reset = (opts?: FormGroupResetOptions) => {
     // TODO(workplan): Cancel older work, restore group values/meta, then dispatch
     // reset listeners. Integrate with form/field reset and owner reconstruction;
     // group reset notification policy remains deferred.
     batch(() => {
-      this._resetSubmissions()
+      this._resetSubmissions(opts)
       this._groupField._cancelValidation()
       const previousValue = this.value
       this.form._atoms.values.set((prev: TFormData) =>
@@ -363,17 +368,23 @@ export class InternalFormGroupApi<
           field._validatorInstances?.forEach((instance) =>
             instance.resetRuntime(),
           )
+          const isTouched =
+            field === this._groupField && this._submissionAttempts.get() > 0
           field._setMeta((prev) => {
-            if (!prev.isTouched && !prev.isDirty && !prev.isBlurred) return prev
+            if (
+              prev.isTouched === isTouched &&
+              !prev.isDirty &&
+              !prev.isBlurred
+            )
+              return prev
             return {
               ...prev,
-              isTouched: false,
+              isTouched,
               isDirty: false,
               isBlurred: false,
             }
           })
         })
-        this._setSubmissionAttempts(0)
         this._clearRoutedErrors()
       })
       this._validatorInstances?.forEach((instance) => instance.resetRuntime())

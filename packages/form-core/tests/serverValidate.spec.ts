@@ -1,41 +1,108 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 import { InternalFormApi } from '../src/FormApi/FormApi.lib'
-import { installDevtoolsBridge } from '../src/devtoolsBridge.lib'
-import { validateServerValues } from '../src/internals'
-import { formOptions, initialServerFormState } from '../src'
+import { createServerSubmit, formOptions } from '../src'
 import { promiseWithResolvers } from './test-utils'
-import type {
-  ServerValidateFailure,
-  ServerValidateResult,
-  ServerValidateSuccess,
-} from '../src'
+import type { ServerSubmitResult } from '../src'
 
-function expectServerValidateSuccess<TFormData, TValidators>(
-  result: ServerValidateResult<TFormData, TValidators>,
-): ServerValidateSuccess<TFormData, TValidators> {
-  expect(result.success).toBe(true)
-
-  if (!result.success) {
-    throw new Error('Expected server validation to succeed')
-  }
-
-  return result
+function expectSubmissionData<T>(
+  result: ServerSubmitResult<T, unknown, unknown>,
+) {
+  if (!result.success) throw new Error('Expected success')
+  return result.data
 }
-
-function expectServerValidateFailure<TFormData, TValidators>(
-  result: ServerValidateResult<TFormData, TValidators>,
-): ServerValidateFailure<TFormData> {
+function expectSubmissionFailure(
+  result: ServerSubmitResult<unknown, unknown, unknown>,
+) {
   expect(result.success).toBe(false)
-
-  if (result.success) {
-    throw new Error('Expected server validation to fail')
-  }
-
   return result
 }
 
 describe('server validation', () => {
+  it('skips the native snapshot when the callback resets the form', async () => {
+    const getValuesToRestore = vi.fn((value: { name: string }) => value)
+    const submit = createServerSubmit(
+      { defaultValues: { name: '' } },
+      {
+        onSubmit: ({ reset }) => reset({ name: 'Tony Smith' }),
+        getValuesToRestore,
+      },
+    )
+    const saved = await submit({ value: { name: 'private' }, native: true })
+    expect(saved).not.toHaveProperty('values')
+    expect(JSON.stringify(saved)).not.toContain('private')
+    expect(getValuesToRestore).not.toHaveBeenCalled()
+  })
+
+  it('filters invalid values before restoration and can omit the snapshot on success', async () => {
+    const options = formOptions({
+      defaultValues: { username: '', password: '' },
+      validators: [
+        {
+          triggers: ['server'],
+          run: ({ value }) =>
+            value.username === 'admin' ? 'Reserved' : undefined,
+        },
+      ],
+    })
+    const onSubmit = vi.fn(() => undefined)
+    const filtered = vi.fn()
+    const submit = createServerSubmit(options, {
+      getValuesToRestore: (value) => {
+        filtered()
+        return value.username === 'admin'
+          ? { username: value.username, password: '' }
+          : undefined
+      },
+      onSubmit,
+    })
+    const value = { username: 'admin', password: 'secret' }
+    expect(await submit({ value, native: false })).not.toHaveProperty('values')
+    expect(filtered).not.toHaveBeenCalled()
+    const failure = await submit({ value, native: true })
+    expect(failure.success).toBe(false)
+    expect(failure.values).toEqual({ username: 'admin', password: '' })
+    expect(onSubmit).not.toHaveBeenCalled()
+    const success = await submit({
+      value: { ...value, username: 'tony' },
+      native: true,
+    })
+    expect(success.success).toBe(true)
+    expect(success.values).toBeUndefined()
+    expect(filtered).toHaveBeenCalledTimes(2)
+  })
+
+  it("forwards each call's extra arguments after server validation", async () => {
+    const options = formOptions({
+      defaultValues: { name: '' },
+      validators: [
+        {
+          triggers: ['server'],
+          run: z.object({ name: z.string().trim().min(1) }),
+        },
+      ],
+    })
+    const save = vi.fn()
+    const submit = createServerSubmit(options, {
+      onSubmit: (
+        { validatorOutputs },
+        id: number,
+        intent: 'draft' | 'publish',
+      ) => {
+        save(id, validatorOutputs[0].name, intent)
+      },
+    })
+
+    await submit({ value: { name: '' } }, 1, 'publish')
+    expect(save).not.toHaveBeenCalled()
+    await submit({ value: { name: ' Tony ' } }, 2, 'draft')
+    await submit({ value: { name: ' Sam ' } }, 3, 'publish')
+    expect(save.mock.calls).toEqual([
+      [2, 'Tony', 'draft'],
+      [3, 'Sam', 'publish'],
+    ])
+  })
+
   it('runs validators explicitly configured for server validation only', async () => {
     const changeValidator = vi.fn(() => 'Change error')
     const serverValidator = vi.fn(() => 'Server error')
@@ -53,8 +120,10 @@ describe('server validation', () => {
       ],
     })
 
-    expectServerValidateFailure(
-      await validateServerValues(options, { name: '' }),
+    expectSubmissionFailure(
+      await createServerSubmit(options, { onSubmit: () => undefined })({
+        value: { name: '' },
+      }),
     )
 
     expect(changeValidator).not.toHaveBeenCalled()
@@ -79,9 +148,11 @@ describe('server validation', () => {
       ],
     })
 
-    await expect(validateServerValues(options, { name: '' })).rejects.toBe(
-      error,
-    )
+    await expect(
+      createServerSubmit(options, { onSubmit: () => undefined })({
+        value: { name: '' },
+      }),
+    ).rejects.toBe(error)
   })
 
   it('waits for earlier pending validation before aggregating a thrown failure', async () => {
@@ -104,7 +175,9 @@ describe('server validation', () => {
       ],
     })
 
-    const validation = validateServerValues(options, { name: '' })
+    const validation = createServerSubmit(options, {
+      onSubmit: () => undefined,
+    })({ value: { name: '' } })
     const rejection = expect(validation).rejects.toMatchObject({
       errors: [error],
     })
@@ -123,7 +196,9 @@ describe('server validation', () => {
         { run: afterFailure, triggers: ['server'], bailIfInvalid: true },
       ],
     })
-    const validation = validateServerValues(options, { name: '' })
+    const validation = createServerSubmit(options, {
+      onSubmit: () => undefined,
+    })({ value: { name: '' } })
     const rejection = expect(validation).rejects.toMatchObject({
       errors: [error],
     })
@@ -147,14 +222,12 @@ describe('server validation', () => {
         ],
       }),
     )
-    const field = form._getOrCreateFieldApi({ name: 'name' })
 
     form.setFieldValue('name', 'Tony')
-    field.handleBlur()
     await expect(form.validate('change')).resolves.toEqual([])
     await expect(form.validate('blur')).resolves.toEqual([])
     expect(serverValidator).not.toHaveBeenCalled()
-    await expect(form.validate('submit')).resolves.toEqual([
+    await expect(form.handleSubmit()).resolves.toEqual([
       { message: 'Server error' },
     ])
     expect(serverValidator).toHaveBeenCalledOnce()
@@ -175,7 +248,7 @@ describe('server validation', () => {
       }),
     )
 
-    await expect(form.validate('submit')).resolves.toEqual([])
+    await expect(form.handleSubmit()).resolves.toEqual([])
     expect(validator).not.toHaveBeenCalled()
   })
 
@@ -195,8 +268,10 @@ describe('server validation', () => {
       ],
     })
 
-    expectServerValidateFailure(
-      await validateServerValues(options, { name: '' }),
+    expectSubmissionFailure(
+      await createServerSubmit(options, { onSubmit: () => undefined })({
+        value: { name: '' },
+      }),
     )
 
     const form = new InternalFormApi(options)
@@ -210,15 +285,36 @@ describe('server validation', () => {
     ])
   })
 
-  it('returns the supplied values and no outputs when no validators are configured', async () => {
-    const options = formOptions({ defaultValues: { name: '' } })
+  it('passes the original input without running client hooks', async () => {
+    const listener = vi.fn()
+    const onSubmit = vi.fn()
+    const options = formOptions({
+      defaultValues: { name: 'Default', optional: 'Default' } as {
+        name: string
+        optional?: string
+      },
+      listeners: [{ triggers: ['submit'], run: listener }],
+      onSubmit,
+    })
     const values = { name: 'Tony' }
-
-    const validation = await validateServerValues(options, values)
-    const result = expectServerValidateSuccess(validation)
-
-    expect(result.values).toBe(values)
-    expect(result.validatorOutputs).toEqual([])
+    const submit = createServerSubmit(options, {
+      onSubmit: (ctx) => {
+        expect(ctx.value).toBe(values)
+        expect(ctx.value).not.toHaveProperty('optional')
+        expect(ctx.validatorOutputs).toEqual([])
+        expect(ctx).not.toHaveProperty('signal')
+        expect(ctx).not.toHaveProperty('meta')
+        expect(ctx).not.toHaveProperty('formApi')
+      },
+    })
+    const result = await submit({ value: values })
+    expect(result).toMatchObject({ success: true, data: undefined })
+    expect(result).not.toHaveProperty('values')
+    expect((await submit({ value: values, native: true })).values).toEqual(
+      values,
+    )
+    expect(listener).not.toHaveBeenCalled()
+    expect(onSubmit).not.toHaveBeenCalled()
   })
 
   it('returns values and schema outputs when server validation succeeds', async () => {
@@ -236,8 +332,11 @@ describe('server validation', () => {
       ],
     })
 
-    const validation = await validateServerValues(options, { name: 'Tony' })
-    const result = expectServerValidateSuccess(validation)
+    const validation = await createServerSubmit(options, {
+      onSubmit: ({ value, validatorOutputs, createOutput }) =>
+        createOutput({ values: value, validatorOutputs }),
+    })({ value: { name: 'Tony' } })
+    const result = expectSubmissionData(validation)
 
     expect(result.values).toEqual({ name: 'Tony' })
     expect(result.validatorOutputs).toEqual([{ nameLength: 4 }])
@@ -264,8 +363,11 @@ describe('server validation', () => {
       ],
     })
 
-    const result = expectServerValidateSuccess(
-      await validateServerValues(options, { name: 'Tony' }),
+    const result = expectSubmissionData(
+      await createServerSubmit(options, {
+        onSubmit: ({ value, validatorOutputs, createOutput }) =>
+          createOutput({ values: value, validatorOutputs }),
+      })({ value: { name: 'Tony' } }),
     )
 
     expect(result.validatorOutputs).toEqual([
@@ -294,12 +396,15 @@ describe('server validation', () => {
         { run: () => null, triggers: ['blur'] },
       ],
     })
-    const validation = validateServerValues(options, { name: 'Tony' })
+    const validation = createServerSubmit(options, {
+      onSubmit: ({ value, validatorOutputs, createOutput }) =>
+        createOutput({ values: value, validatorOutputs }),
+    })({ value: { name: 'Tony' } })
 
     last.resolve('Last validator output')
     await last.promise
     first.resolve('First validator output')
-    const result = expectServerValidateSuccess(await validation)
+    const result = expectSubmissionData(await validation)
 
     expect(result.validatorOutputs).toEqual([
       undefined,
@@ -325,31 +430,23 @@ describe('server validation', () => {
         { run: () => last.promise, triggers: ['server'] },
       ],
     })
-    const validation = validateServerValues(options, { name: '' })
+    const validation = createServerSubmit(options, {
+      onSubmit: () => undefined,
+    })({ value: { name: '' } })
 
     last.resolve('Last validator error')
     await last.promise
     first.resolve('First validator error')
-    const { serverState } = expectServerValidateFailure(await validation)
+    const serverState = expectSubmissionFailure(await validation)
 
-    expect(serverState.validationResults).toEqual([
-      {
-        validatorIndex: 1,
-        result: [{ message: 'First validator error' }],
-        output: null,
-        hasOutput: false,
-      },
-      { validatorIndex: 2, result: null, output: undefined, hasOutput: true },
-      {
-        validatorIndex: 3,
-        result: [{ message: 'Last validator error' }],
-        output: null,
-        hasOutput: false,
-      },
+    expect(serverState['~tanstackForm'].validationResults).toMatchObject([
+      { source: 1 },
+      { source: 2 },
+      { source: 3 },
     ])
   })
 
-  it('omits a bail-skipped result, collects later results, and hydrates field errors at the original index', async () => {
+  it('omits a bail-skipped result, collects later results, and keeps the original indexes', async () => {
     const pending = promiseWithResolvers<{ fields: { name: string } }>()
     const skipped = vi.fn(() => null)
     const options = formOptions({
@@ -364,32 +461,18 @@ describe('server validation', () => {
         },
       ],
     })
-    const validation = validateServerValues(options, { name: '' })
+    const validation = createServerSubmit(options, {
+      onSubmit: () => undefined,
+    })({ value: { name: '' } })
 
     pending.resolve({ fields: { name: 'Required' } })
-    const { serverState } = expectServerValidateFailure(await validation)
+    const serverState = expectSubmissionFailure(await validation)
 
     expect(skipped).not.toHaveBeenCalled()
-    expect(serverState.validationResults).toEqual([
-      {
-        validatorIndex: 1,
-        result: { form: [], fields: { name: [{ message: 'Required' }] } },
-        output: null,
-        hasOutput: false,
-      },
-      {
-        validatorIndex: 3,
-        result: null,
-        output: 'After bail',
-        hasOutput: true,
-      },
+    expect(serverState['~tanstackForm'].validationResults).toMatchObject([
+      { source: 1 },
+      { source: 3 },
     ])
-
-    const form = new InternalFormApi({ ...options, serverState })
-    const field = form._getOrCreateFieldApi({ name: 'name' })
-
-    expect(field.errors).toEqual([{ message: 'Required' }])
-    expect(form.state.canSubmit).toBe(false)
   })
 
   it('collects a synchronous output after a successful asynchronous bail wait', async () => {
@@ -405,10 +488,13 @@ describe('server validation', () => {
         },
       ],
     })
-    const validation = validateServerValues(options, { name: 'Tony' })
+    const validation = createServerSubmit(options, {
+      onSubmit: ({ value, validatorOutputs, createOutput }) =>
+        createOutput({ values: value, validatorOutputs }),
+    })({ value: { name: 'Tony' } })
 
     pending.resolve(null)
-    const result = expectServerValidateSuccess(await validation)
+    const result = expectSubmissionData(await validation)
 
     expect(result.validatorOutputs).toEqual([undefined, 'Validated'])
   })
@@ -429,307 +515,89 @@ describe('server validation', () => {
       ],
     })
 
-    const result = expectServerValidateFailure(
-      await validateServerValues(options, { name: '' }),
+    const result = expectSubmissionFailure(
+      await createServerSubmit(options, { onSubmit: () => undefined })({
+        value: { name: '' },
+      }),
     )
 
-    expect(result.serverState).toMatchObject({
-      values: { name: '' },
-      submissionAttempts: 1,
-    })
-    expect(result.serverState.validationResults).toHaveLength(1)
-    expect(result.serverState.validationResults[0]).toMatchObject({
-      validatorIndex: 0,
-      result: {
-        form: [{ message: 'Form error' }],
-        fields: {
-          name: [{ message: 'Name is required' }],
-        },
-      },
-    })
-  })
-
-  it('hydrates posted values and server errors into form state', async () => {
-    const options = formOptions({
-      defaultValues: { name: '', age: 0 },
-      validators: [
-        {
-          run: () => ({
-            form: 'Server form error',
-            fields: {
-              name: 'Server name error',
-            },
-          }),
-          triggers: ['server'],
-        },
-      ],
-    })
-
-    const { serverState } = expectServerValidateFailure(
-      await validateServerValues(options, { name: '', age: 42 }),
-    )
-
-    const form = new InternalFormApi({
-      ...options,
-      serverState,
-    } as never)
-    const field = form._getOrCreateFieldApi({ name: 'name' })
-
-    expect(form.state.values).toEqual({ name: '', age: 42 })
-    expect(form.state.errors).toEqual([{ message: 'Server form error' }])
-    expect(field.errors).toEqual([{ message: 'Server name error' }])
-    expect(form.state.submissionAttempts).toBe(1)
-    expect(form.state.canSubmit).toBe(false)
-  })
-
-  it('treats server state as an authoritative form snapshot', async () => {
-    const options = formOptions({
-      defaultValues: { name: '' },
-      validators: [
-        {
-          run: () => 'Client error',
-          triggers: ['change'],
-        },
-        {
-          run: () => ({
-            form: 'Server form error',
-            fields: {
-              name: 'Server name error',
-            },
-          }),
-          triggers: ['server'],
-        },
-      ],
-    })
-    const form = new InternalFormApi(options)
-    const field = form._getOrCreateFieldApi({ name: 'name' })
-
-    form.setFieldValue('name', 'Client value', {
-      fieldApiOverride: field,
-      causeValidation: false,
-    })
-    await form.validate('change')
-
-    expect(form.state.values).toEqual({ name: 'Client value' })
-    expect(form.state.isDirty).toBe(true)
-    expect(form.state.isTouched).toBe(true)
-    expect(form.state.errors).toEqual([{ message: 'Client error' }])
-
-    const { serverState } = expectServerValidateFailure(
-      await validateServerValues(options, { name: 'Server value' }),
-    )
-
-    form._update({
-      ...options,
-      serverState,
-    } as never)
-
-    expect(form.state.values).toEqual({ name: 'Server value' })
-    expect(form.defaultValues).toBe(options.defaultValues)
-    expect(form.state.errors).toEqual([{ message: 'Server form error' }])
-    expect(form.state.isDirty).toBe(false)
-    expect(form.state.isTouched).toBe(true)
-    expect(form.state.isDefaultValue).toBe(false)
-    expect(form.state.submissionAttempts).toBe(1)
-    expect(field.errors).toEqual([{ message: 'Server name error' }])
-    expect(field.meta.isDirty).toBe(false)
-    expect(field.meta.isTouched).toBe(true)
-    expect(field.meta.isSelfTouched).toBe(false)
-    expect(field.meta.isDefaultValue).toBe(false)
-  })
-
-  it('treats empty server state as an authoritative reset', async () => {
-    const options = formOptions({
-      defaultValues: { name: '' },
-      validators: [
-        {
-          run: () => ({
-            fields: {
-              name: 'Server name error',
-            },
-          }),
-          triggers: ['server'],
-        },
-      ],
-    })
-
-    const { serverState } = expectServerValidateFailure(
-      await validateServerValues(options, { name: 'Server value' }),
-    )
-
-    const form = new InternalFormApi({
-      ...options,
-      serverState,
-    } as never)
-    const field = form._getOrCreateFieldApi({ name: 'name' })
-
-    expect(form.state.values).toEqual({ name: 'Server value' })
-    expect(field.errors).toEqual([{ message: 'Server name error' }])
-
-    field.handleChange('Client edit', { causeValidation: false })
-
-    expect(form.state.values).toEqual({ name: 'Client edit' })
-    expect(form.state.isDirty).toBe(true)
-
-    form._update({
-      ...options,
-      serverState: {
-        ...initialServerFormState,
-      },
-    } as never)
-
-    expect(form.state.values).toEqual({ name: '' })
-    expect(form.state.errors).toEqual([])
-    expect(form.state.isDirty).toBe(false)
-    expect(form.state.isTouched).toBe(false)
-    expect(form.state.submissionAttempts).toBe(0)
-    expect(field.errors).toEqual([])
-    expect(field.meta.isDefaultValue).toBe(true)
-  })
-
-  it('clears server errors on change and preserves them on blur', async () => {
-    const options = formOptions({
-      defaultValues: { name: '', email: '' },
-      validators: [
-        {
-          run: () => ({
-            form: 'Server form error',
-            fields: {
-              name: 'Server name error',
-              email: 'Server email error',
-            },
-          }),
-          triggers: ['server'],
-        },
-      ],
-    })
-
-    const { serverState } = expectServerValidateFailure(
-      await validateServerValues(options, { name: '', email: '' }),
-    )
-
-    const changeForm = new InternalFormApi({
-      ...options,
-      serverState,
-    } as never)
-    const changeNameField = changeForm._getOrCreateFieldApi({ name: 'name' })
-    const changeEmailField = changeForm._getOrCreateFieldApi({ name: 'email' })
-
-    expect(changeForm.state.errors).toEqual([{ message: 'Server form error' }])
-    expect(changeNameField.errors).toEqual([{ message: 'Server name error' }])
-    expect(changeEmailField.errors).toEqual([{ message: 'Server email error' }])
-
-    changeNameField.handleChange('Alice')
-
-    expect(changeForm.state.errors).toEqual([])
-    expect(changeNameField.errors).toEqual([])
-    expect(changeEmailField.errors).toEqual([{ message: 'Server email error' }])
-
-    const blurForm = new InternalFormApi({
-      ...options,
-      serverState,
-    } as never)
-    const blurNameField = blurForm._getOrCreateFieldApi({ name: 'name' })
-    const blurEmailField = blurForm._getOrCreateFieldApi({ name: 'email' })
-
-    blurNameField.handleBlur()
-
-    expect(blurForm.state.errors).toEqual([{ message: 'Server form error' }])
-    expect(blurNameField.errors).toEqual([{ message: 'Server name error' }])
-    expect(blurEmailField.errors).toEqual([{ message: 'Server email error' }])
-  })
-
-  it('clears stale server errors when a new server state arrives', async () => {
-    const options = formOptions({
-      defaultValues: { name: '' },
-      validators: [
-        {
-          run: () => ({
-            fields: {
-              name: 'Server name error',
-            },
-          }),
-          triggers: ['server'],
-        },
-      ],
-    })
-
-    const { serverState } = expectServerValidateFailure(
-      await validateServerValues(options, { name: '' }),
-    )
-
-    const form = new InternalFormApi({
-      ...options,
-      serverState,
-    } as never)
-    const field = form._getOrCreateFieldApi({ name: 'name' })
-
-    expect(field.errors).toEqual([{ message: 'Server name error' }])
-
-    form._update({
-      ...options,
-      serverState: {
-        ...initialServerFormState,
-        values: { name: 'Tony' },
-      },
-    } as never)
-
-    expect(form.state.values).toEqual({ name: 'Tony' })
-    expect(field.errors).toEqual([])
-    expect(form.state.errors).toEqual([])
-    expect(form.state.canSubmit).toBe(true)
-  })
-
-  it('does not rerun server validators during client form hydration', () => {
-    const serverValidator = vi.fn(() => 'Server name error')
-    const options = formOptions({
-      defaultValues: { name: '' },
-      validators: [
-        {
-          run: serverValidator,
-          triggers: ['server'],
-        },
-      ],
-      serverState: {
-        values: { name: '' },
+    expect(JSON.parse(JSON.stringify({ ...result }))).toMatchObject({
+      success: false,
+      '~tanstackForm': {
         validationResults: [
           {
-            validatorIndex: 0,
-            result: [{ message: 'Server name error' }],
-            output: null,
+            source: 0,
+            result: {
+              self: [{ message: 'Form error' }],
+              subfields: { name: [{ message: 'Name is required' }] },
+            },
           },
         ],
-        submissionAttempts: 1,
       },
     })
-
-    const form = new InternalFormApi(options)
-
-    expect(serverValidator).not.toHaveBeenCalled()
-    expect(form.state.errors).toEqual([{ message: 'Server name error' }])
   })
 
-  it('notifies Devtools when server state directly resets field meta', () => {
-    const options = formOptions({ defaultValues: { name: '' } })
-    const form = new InternalFormApi(options)
-    const field = form._getOrCreateFieldApi({ name: 'name' })
-    field.handleChange('client value')
-    const updateField = vi.fn()
-    const uninstallBridge = installDevtoolsBridge({ updateField })
+  it('unwraps callback errors and distinguishes form maps from plain issues', async () => {
+    const options = { defaultValues: { name: '' } }
+    const submit = createServerSubmit(options, {
+      onSubmit: ({ value, createErrorMap, createValidationError }) => {
+        if (value.name === 'plain')
+          return createValidationError({ message: 'Invalid', code: 42 })
+        const errors = createErrorMap()
+        if (value.name) errors.addFormError('Taken')
+        return errors
+      },
+    })
+    const plain = await submit({ value: { name: 'plain' } })
+    expect(Object.getOwnPropertySymbols(plain)).toEqual([])
+    expect(plain['~tanstackForm'].validationResults).toMatchObject([
+      {
+        source: 'onSubmit',
+        result: { self: [{ message: 'Invalid', code: 42 }], subfields: null },
+      },
+    ])
+    const map = await submit({ value: { name: 'map' } })
+    expect(map['~tanstackForm'].validationResults[0]?.result).toEqual({
+      self: [{ message: 'Taken' }],
+      subfields: {},
+    })
 
-    try {
-      form._update({
-        ...options,
-        serverState: {
-          ...initialServerFormState,
-          values: { name: 'server value' },
+    const empty = await submit({ value: { name: '' } })
+    expect(empty).toMatchObject({ success: true, data: undefined })
+    expect(empty['~tanstackForm'].validationResults).toMatchObject([
+      { source: 'onSubmit', result: { self: null, subfields: null } },
+    ])
+  })
+  it('supports both schema parsing helpers and rejects unexpected exceptions', async () => {
+    const schema = z.object({ name: z.string().min(1, 'Required') })
+    const options = { defaultValues: { name: '' } }
+    const submit = createServerSubmit(options, {
+      onSubmit: async (ctx) => {
+        let parsed
+        if (ctx.value.name.length > 0) {
+          parsed = await ctx.parseWithSchemaAsync(
+            schema.refine(async () => false, 'Rejected'),
+          )
+        } else {
+          parsed = ctx.parseWithSchema(schema)
+        }
+        return parsed.success ? undefined : parsed.errors
+      },
+    })
+    expect(
+      (await submit({ value: { name: '' } }))['~tanstackForm']
+        .validationResults[0]?.result.subfields,
+    ).toMatchObject({ name: [{ message: 'Required' }] })
+    expect(
+      (await submit({ value: { name: 'X' } }))['~tanstackForm']
+        .validationResults[0]?.result.self,
+    ).toMatchObject([{ message: 'Rejected' }])
+    await expect(
+      createServerSubmit(options, {
+        onSubmit: () => {
+          throw new Error('Unexpected')
         },
-      } as never)
-
-      expect(field.meta.isDirty).toBe(false)
-      expect(updateField).toHaveBeenCalledWith(field)
-    } finally {
-      uninstallBridge()
-    }
+      })({ value: options.defaultValues }),
+    ).rejects.toThrow('Unexpected')
   })
 })

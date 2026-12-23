@@ -1,4 +1,4 @@
-import type { VALIDATION_OUTPUT } from './validationOutput.lib'
+import type { validationOutputSymbol } from './validationOutput.lib'
 import type { OneOrMany, ReadonlyOneOrMany } from '../../types.public'
 import type { DeepKeys } from '../../deep-keys.public'
 
@@ -38,7 +38,7 @@ export type FieldErrorTarget = 'field' | 'field-and-self' | 'self'
  * ```
  */
 export interface ValidationOutput<out TOutput> {
-  readonly [VALIDATION_OUTPUT]: TOutput
+  readonly [validationOutputSymbol]: TOutput
 }
 
 export type ValidationFailureItem = ValidationIssue | string
@@ -46,7 +46,7 @@ export type ValidationFailure<
   TItem extends ValidationFailureItem = ValidationFailureItem,
 > = ReadonlyOneOrMany<TItem>
 export type ValidationSuccess =
-  null | undefined | false | void | ValidationOutput<unknown>
+  ValidValidationResult | void | ValidationOutput<unknown>
 
 export type ValidationFieldMap<TFormData, TError> = Partial<
   Record<DeepKeys<TFormData>, TError>
@@ -144,10 +144,6 @@ export type ValidationErrorInput = ReadonlyOneOrMany<ValidationErrorValue>
 /** A validator return value that indicates success without providing output data. */
 export type ValidValidationResult = null | undefined | false
 
-/** A validator return value that indicates success, with or without output data. */
-export type SuccessfulValidationResult =
-  ValidValidationResult | ValidationOutput<unknown>
-
 /**
  * One or more validation errors, or `null`, `undefined`, or `false` for success.
  */
@@ -167,7 +163,7 @@ export type FormGroupValidationError<TGroupValue> =
  * @typeParam TGroupValue - Library-managed. Do not specify explicitly.
  */
 export type FormGroupValidateResult<TGroupValue> =
-  SuccessfulValidationResult | FormGroupValidationError<TGroupValue>
+  ValidationSuccess | FormGroupValidationError<TGroupValue>
 
 /** A field validator's success result or errors. Field validators do not provide output data. */
 export type FieldValidateResult = ValidationResult

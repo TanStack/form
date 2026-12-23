@@ -100,30 +100,36 @@ it('cancels form submission validation when the form unmounts', async () => {
   expect(onInvalid).not.toHaveBeenCalled()
 })
 
-it('settles a detached form callback after the form unmounts', async () => {
-  const pending = promiseWithResolvers<string | null>()
-  const submit = vi.fn(() => pending.promise)
-  const onInvalid = vi.fn()
-  const onResult = vi.fn()
-  const screen = await render(
-    <UnmountGroupSubmission
-      validate={() => null}
-      submit={submit}
-      onInvalid={onInvalid}
-      onResult={onResult}
-    />,
-  )
+it.each(['form', 'group'])(
+  'aborts the %s signal and awaits the callback when the form unmounts',
+  async (scope) => {
+    const pending = promiseWithResolvers<string | null>()
+    const submit = vi.fn((_signal: AbortSignal) => pending.promise)
+    const onInvalid = vi.fn()
+    const onResult = vi.fn()
+    const screen = await render(
+      <UnmountGroupSubmission
+        validate={() => null}
+        submit={submit}
+        onInvalid={onInvalid}
+        onResult={onResult}
+      />,
+    )
 
-  await screen.getByRole('button', { name: 'Submit form' }).click()
-  await vi.waitFor(() => expect(submit).toHaveBeenCalledOnce())
-  await screen.unmount()
-  expect(onResult).not.toHaveBeenCalled()
-  pending.resolve('Late submit error')
+    await screen.getByRole('button', { name: `Submit ${scope}` }).click()
+    await vi.waitFor(() => expect(submit).toHaveBeenCalledOnce())
+    const signal = submit.mock.calls[0]![0]
+    expect(signal.aborted).toBe(false)
+    await screen.unmount()
+    expect(signal.aborted).toBe(true)
+    expect(onResult).not.toHaveBeenCalled()
+    pending.resolve('Late submit error')
 
-  await vi.waitFor(() =>
-    expect(onResult).toHaveBeenCalledExactlyOnceWith([
-      { form: [{ message: 'Late submit error' }], fields: {} },
-    ]),
-  )
-  expect(onInvalid).toHaveBeenCalledOnce()
-})
+    await vi.waitFor(() =>
+      expect(onResult).toHaveBeenCalledExactlyOnceWith([
+        { form: [{ message: 'Late submit error' }], fields: {} },
+      ]),
+    )
+    expect(onInvalid).toHaveBeenCalledOnce()
+  },
+)

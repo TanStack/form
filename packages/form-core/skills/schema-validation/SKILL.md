@@ -7,13 +7,13 @@ metadata:
   purpose: Integrate Standard Schema validation and use parsed submission output while preserving editable form values.
   type: core
   library: '@tanstack/form-core'
-  library_version: '2.0.0-alpha.3'
+  library_version: '2.0.0-alpha.4'
 sources:
   - TanStack/form:docs/framework/react/guides/validation-outputs.md
   - TanStack/form:docs/framework/react/guides/handling-submissions.md
   - TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts
   - TanStack/form:examples/react/standard-schema/src/index.tsx
-  - TanStack/form:examples/react/next-server-actions-zod/src/app/shared-code.ts
+  - TanStack/form:examples/react/next-server-actions-zod/src/example/form-options.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/standardSchema.lib.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/validation.public.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/formValidators.public.ts
@@ -57,9 +57,15 @@ Pass the options to the adapter's form creation API. Its public package can also
 
 Put the schema directly in `run`. A compatible schema needs no TanStack-specific schema adapter. `strictSchema` and `looseSchema` provide types without registering runtime validation. Read [form options](../form-options/SKILL.md) when choosing between complete and incomplete defaults.
 
-This validator runs on change and on submission. Omit `triggers` for submission-only validation at form, field, or form-group scope. Read [validation](../validation/SKILL.md) for scheduling and async policies.
+This validator runs on change and on client submission. Omit `triggers` for client submission-only validation at form, field, or form-group scope. Read [validation](../validation/SKILL.md) for scheduling and async policies.
 
 When using Valibot, ArkType, or Effect, read [schema providers](references/schema-providers.md) for the supported integration shape. Check the installed provider version for Standard Schema support.
+
+To reuse the schema on the server, add `'server'` to the form validator's triggers. Only validators selected for the server supply parsed output there. Even with `triggers: ['server']`, client submission runs the validator by default. Setting `skipOnSubmit: true` skips the client submit check while the shared schema still ships in the client bundle.
+
+To keep a large schema or private rules out of the browser, import them only in server code. Parse `value` in the server `onSubmit` and return `createValidationError(...)` for invalid input.
+
+For the framework wiring, load `@tanstack/react-form-nextjs#nextjs-server-actions` or `@tanstack/react-form-start#start-server-functions` through Intent in the corresponding app. When no suitable integration exists, read [custom server submission](../custom-server-submission/SKILL.md).
 
 ## Choose the schema's scope
 
@@ -130,4 +136,4 @@ Successful parsing stays local until a form or group validator returns `createOu
 
 Submit invalid data and confirm that submission is blocked and messages reach the expected fields. Submit valid data and check the parsed output's type and value. Confirm that the editable input remains unchanged by schema transforms.
 
-The [public schema example](https://github.com/TanStack/form/blob/main/examples/react/standard-schema/src/index.tsx), [adapter output type cases](https://github.com/TanStack/form/blob/main/packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx), and [schema runner](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/standardSchema.lib.ts) establish these integration rules for v2.0.0-alpha.3.
+The [public schema example](https://github.com/TanStack/form/blob/main/examples/react/standard-schema/src/index.tsx), [adapter output type cases](https://github.com/TanStack/form/blob/main/packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx), and [schema runner](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/standardSchema.lib.ts) establish these integration rules for v2.0.0-alpha.4.

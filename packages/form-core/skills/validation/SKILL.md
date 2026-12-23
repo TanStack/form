@@ -7,8 +7,12 @@ metadata:
   purpose: Configure validation timing, conditional and async checks, field errors, and error visibility through the shared form-core API.
   type: core
   library: '@tanstack/form-core'
-  library_version: '2.0.0-alpha.3'
+  library_version: '2.0.0-alpha.4'
 sources:
+  - TanStack/form:packages/form-core/src/pipeline/validation/serverValidation.lib.ts
+  - TanStack/form:packages/form-core/src/pipeline/validation/selection.lib.ts
+  - TanStack/form:packages/form-core/src/validation/routedErrors.lib.ts
+  - TanStack/form:packages/form-core/tests/validation-errors.test.ts
   - TanStack/form:docs/overview.md
   - TanStack/form:docs/framework/react/guides/showing-errors.md
   - TanStack/form:docs/framework/react/guides/handling-submissions.md
@@ -70,7 +74,7 @@ export const profileOptions = formOptions({
 
 Pass these options to the adapter's form creation API. Its public package can also supply the core helpers. Keep callbacks inside a typed options declaration. Read [form options](../form-options/SKILL.md) when sharing configuration.
 
-Use an ordered `validators` array of objects with `run`. This is the v2.0.0-alpha.3 API. The v1 `validators: { onChange, onChangeAsync }` configuration does not apply.
+Use an ordered `validators` array of objects with `run`. This is the v2.0.0-alpha.4 API. The v1 `validators: { onChange, onChangeAsync }` configuration does not apply.
 
 ## Select events independently from submission
 
@@ -80,10 +84,13 @@ Use an ordered `validators` array of objects with `run`. This is the v2.0.0-alph
 | `triggers: ['change']`               | Also runs on value changes.                                               |
 | `triggers: ['blur']`                 | Also runs on blur. Wire the input's blur handler.                         |
 | `triggers: ['mount']`                | Also runs during initialization or mounting for that scope.               |
+| `triggers: ['server']`               | Also runs a form validator when `createServerSubmit` receives values.     |
 | `skipOnSubmit: true`                 | Skips client submission validation independently of interaction triggers. |
 | `triggerDebounceMs: 300`             | Delays change and blur validation. Submission validation is immediate.    |
 
 `triggers` is optional for form, field, and form-group validators. Do not put `'submit'` in `triggers`; submission has its own policy.
+
+Only form validators with an enabled `'server'` trigger run on the server. Use `triggers: ['change', 'server']` to share a rule while typing and on the server. Even with `skipOnSubmit: true`, shared validators ship to the browser. Keep private rules in the server handler. Read [custom server submission](../custom-server-submission/SKILL.md) for transport and framework choices.
 
 For a delay based on current form values, pass a callback such as `triggerDebounceMs: ({ value }) => value.name ? 300 : 0` to a form validator. Field and form-group validators also support delay callbacks. Repeated change or blur events restart the delay; mount, server, and submission validation are not delayed.
 
@@ -117,7 +124,7 @@ Predicates and debounce callbacks must be synchronous and have no side effects. 
 
 ## Validate for the selected submission action
 
-Form, field, and form-group validators receive the attempt's `meta` on submission. Narrow `context.event` to `'submit'` before using metadata that is required only for submission. Other events, including mount and server validation, receive `undefined`.
+Form, field, and form-group validators receive the attempt's `meta` on submission. Narrow `context.event` to `'submit'` before using metadata that is required only for submission. Server validation has no submission metadata. Other client events receive `undefined`.
 
 ```ts
 import { formOptions } from '@tanstack/form-core'
@@ -217,4 +224,4 @@ Use `fieldState.meta.isBlurred`, `isTouched`, and `state.submissionAttempts` to 
 
 Check invalid and valid submission, each configured interaction trigger, and any conditional or async path. Verify that hidden errors still block submission. Confirm that changing a watched field checks the dependent field. Display messages with `error.message`.
 
-The [basic example](https://github.com/TanStack/form/blob/main/examples/react/basic/src/index.tsx), [public validation types](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts), [form validator types](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts), and [public error-visibility tests](https://github.com/TanStack/form/tree/main/packages/react-form/tests/public/error-visibility) establish these rules for v2.0.0-alpha.3.
+The [basic example](https://github.com/TanStack/form/blob/main/examples/react/basic/src/index.tsx), [public validation types](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/validation.public.ts), [form validator types](https://github.com/TanStack/form/blob/main/packages/form-core/src/pipeline/validation/formValidators.public.ts), and [public error-visibility tests](https://github.com/TanStack/form/tree/main/packages/react-form/tests/public/error-visibility) establish these rules for v2.0.0-alpha.4.

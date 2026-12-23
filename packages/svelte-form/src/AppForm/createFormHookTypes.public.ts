@@ -1,9 +1,9 @@
 import type {
   AnySvelteFormComponentMap,
   SvelteFormComponentMap,
-} from './componentMap.public'
-import type { SvelteAppFormApi } from './SvelteAppFormApi.public'
-import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public'
+} from './componentMap.public.js'
+import type { SvelteAppFormApi } from './SvelteAppFormApi.public.js'
+import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public.js'
 import type { Component } from 'svelte'
 import type {
   FormApi,
