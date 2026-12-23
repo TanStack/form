@@ -705,8 +705,11 @@ export class FieldApi<
     listeners: Record<ListenerCause, ReturnType<typeof setTimeout> | null>
     formListeners: Record<ListenerCause, ReturnType<typeof setTimeout> | null>
   }
-  private debouncedValidationResolvers: Partial<
-    Record<ValidationCause, (error: ValidationError | undefined) => void>
+  private debouncedValidations: Partial<
+    Record<
+      ValidationCause,
+      { settlePending?: () => void; replaced: Array<() => void> }
+    >
   > = {}
 
   /**
@@ -917,6 +920,7 @@ export class FieldApi<
           ] = null
         }
       }
+      this.debouncedValidations = {}
       for (const [key, timeout] of Object.entries(this.timeoutIds.listeners)) {
         if (timeout) {
           clearTimeout(timeout)
@@ -1513,41 +1517,46 @@ export class FieldApi<
                 clearTimeout(field.timeoutIds.validations[validateObj.cause]!)
               }
 
-              // A replaced run settles with its replacement, not before it:
-              // `handleSubmit` may be awaiting it and would submit a value
+              // Replaced runs settle with the newest run, not before it:
+              // `handleSubmit` may be awaiting one and would submit a value
               // that has not been validated yet.
-              const settleReplaced =
-                field.debouncedValidationResolvers[validateObj.cause]
-              const settle = (error: ValidationError | undefined) => {
-                settleReplaced?.(undefined)
-                rawResolve(error)
+              const previous = field.debouncedValidations[validateObj.cause]
+              const run: NonNullable<typeof previous> = {
+                settlePending: () => rawResolve(undefined),
+                replaced: previous?.replaced ?? [],
+              }
+              if (previous) {
+                previous.replaced = []
+                if (previous.settlePending) {
+                  run.replaced.push(previous.settlePending)
+                }
+              }
+              const settleReplaced = () => {
+                run.replaced.forEach((settle) => settle())
+                run.replaced = []
               }
 
-              field.debouncedValidationResolvers[validateObj.cause] = settle
+              field.debouncedValidations[validateObj.cause] = run
               field.timeoutIds.validations[validateObj.cause] = setTimeout(
                 async () => {
-                  if (
-                    field.debouncedValidationResolvers[validateObj.cause] ===
-                    settle
-                  ) {
-                    delete field.debouncedValidationResolvers[validateObj.cause]
-                  }
-                  if (controller.signal.aborted) return settle(undefined)
+                  run.settlePending = undefined
                   try {
-                    settle(
-                      await this.runValidator({
-                        validate: validateObj.validate,
-                        value: {
-                          value: field.store.state.value,
-                          fieldApi: field,
-                          signal: controller.signal,
-                          validationSource: 'field',
-                        },
-                        type: 'validateAsync',
-                      }),
-                    )
+                    const error = controller.signal.aborted
+                      ? undefined
+                      : await this.runValidator({
+                          validate: validateObj.validate,
+                          value: {
+                            value: field.store.state.value,
+                            fieldApi: field,
+                            signal: controller.signal,
+                            validationSource: 'field',
+                          },
+                          type: 'validateAsync',
+                        })
+                    settleReplaced()
+                    rawResolve(error)
                   } catch (e) {
-                    settleReplaced?.(undefined)
+                    settleReplaced()
                     rawReject(e)
                   }
                 },

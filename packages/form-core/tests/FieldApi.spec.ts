@@ -1334,6 +1334,92 @@ describe('field api', () => {
     ])
   })
 
+  it('should not submit when the validation that replaced a pending one is itself replaced', async () => {
+    vi.useFakeTimers()
+
+    const onSubmit = vi.fn()
+    const onSubmitInvalid = vi.fn()
+    const form = new FormApi({
+      defaultValues: {
+        name: 'first',
+      },
+      onSubmit,
+      onSubmitInvalid,
+    })
+
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChangeAsyncDebounceMs: 500,
+        onChangeAsync: async ({ value }) => {
+          await sleep(100)
+          return value === 'other'
+            ? 'Please enter a different value'
+            : undefined
+        },
+      },
+    })
+
+    field.mount()
+
+    const submitted = form.handleSubmit()
+    for (let i = 0; i < 20; i++) await Promise.resolve()
+    field.setValue('second')
+
+    await vi.advanceTimersByTimeAsync(550)
+    field.setValue('other')
+
+    await vi.advanceTimersByTimeAsync(200)
+    expect(onSubmit).not.toHaveBeenCalled()
+
+    await vi.runAllTimersAsync()
+    await submitted
+
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(onSubmitInvalid).toHaveBeenCalledTimes(1)
+  })
+
+  it('should not count a validation from before an unmount after remounting', async () => {
+    vi.useFakeTimers()
+
+    const form = new FormApi({
+      defaultValues: {
+        name: 'test',
+      },
+    })
+
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChangeAsyncDebounceMs: 500,
+        onChangeAsync: async () => undefined,
+        onBlurAsyncDebounceMs: 1000,
+        onBlurAsync: async () => undefined,
+      },
+    })
+
+    const unmount = field.mount()
+    field.setValue('first')
+    await vi.advanceTimersByTimeAsync(100)
+    unmount()
+
+    field.mount()
+    field.setValue('second')
+    field.handleBlur()
+
+    await vi.advanceTimersByTimeAsync(600)
+    expect(field.getMeta().isValidating).toBe(true)
+
+    await vi.runAllTimersAsync()
+    expect(field.getMeta().isValidating).toBe(false)
+  })
+
   it('should shift array meta in order when inserts replace a pending validation', async () => {
     vi.useFakeTimers()
 
