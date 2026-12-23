@@ -3,7 +3,7 @@ id: FormGroupState
 title: FormGroupState
 ---
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:283](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L283)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:290](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L290)
 
 ## Type Parameters
 
@@ -23,7 +23,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:283](https://github.com/TanStac
 canSubmit: boolean;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:295](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L295)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:302](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L302)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:295](https://github.com/TanStac
 errors: FallbackToValidationIssue<TGroupError["selfError"]>[];
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:289](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L289)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:296](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L296)
 
 ***
 
@@ -43,7 +43,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:289](https://github.com/TanStac
 isDirty: boolean;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:291](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L291)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:298](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L298)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:291](https://github.com/TanStac
 isInvalid: boolean;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:294](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L294)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:301](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L301)
 
 ***
 
@@ -63,7 +63,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:294](https://github.com/TanStac
 isPristine: boolean;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:292](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L292)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:299](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L299)
 
 ***
 
@@ -73,7 +73,19 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:292](https://github.com/TanStac
 isSubmitSuccessful: boolean;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:297](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L297)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:306](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L306)
+
+***
+
+### isSubmitted
+
+```ts
+isSubmitted: boolean;
+```
+
+Defined in: [FormGroupApi/FormGroupApi.public.ts:305](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L305)
+
+Whether the group has completed a submission, including a failed one.
 
 ***
 
@@ -83,7 +95,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:297](https://github.com/TanStac
 isSubmitting: boolean;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:296](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L296)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:303](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L303)
 
 ***
 
@@ -93,7 +105,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:296](https://github.com/TanStac
 isTouched: boolean;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:290](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L290)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:297](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L297)
 
 ***
 
@@ -103,7 +115,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:290](https://github.com/TanStac
 isValid: boolean;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:293](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L293)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:300](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L300)
 
 ***
 
@@ -113,7 +125,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:293](https://github.com/TanStac
 isValidating: boolean;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:298](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L298)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:307](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L307)
 
 ***
 
@@ -123,7 +135,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:298](https://github.com/TanStac
 meta: unknown;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:288](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L288)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:295](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L295)
 
 ***
 
@@ -133,7 +145,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:288](https://github.com/TanStac
 submissionAttempts: number;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:299](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L299)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:308](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L308)
 
 ***
 
@@ -143,4 +155,4 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:299](https://github.com/TanStac
 values: TGroupValue;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:287](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L287)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:294](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L294)

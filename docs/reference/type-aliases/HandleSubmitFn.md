@@ -7,7 +7,7 @@ title: HandleSubmitFn
 type HandleSubmitFn<TFormData, TSubmitMeta> = (meta?) => Promise<FormattedValidationError<TFormData>[]>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:181](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L181)
+Defined in: [FormApi/FormApi.public.ts:261](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L261)
 
 Validates the form and calls `onSubmit` when validation succeeds.
 
@@ -51,7 +51,8 @@ Strings become issue objects. The array is empty if no errors are produced.
 ## Remarks
 
 **Important:** An empty error array does not guarantee a successful submission.
-Supersession, reset, unmount, or server-state replacement aborts the attempt's
-signal and pending validation. Cancellation before callbacks start resolves
+A newer submission or unmount aborts the attempt. Reset does too unless
+callbacks have started and you pass `keepSubmission: true`.
+Cancellation before callbacks start resolves
 with `[]`. Callbacks that already started are still awaited, but their results
 cannot update form state after cancellation.

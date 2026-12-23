@@ -5,10 +5,6 @@ title: SchemaParsingContext
 
 Defined in: [validation/results/standardSchema.public.ts:131](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/standardSchema.public.ts#L131)
 
-## Extended by
-
-- [`BaseSubmitContext`](BaseSubmitContext.md)
-
 ## Type Parameters
 
 ### TValue

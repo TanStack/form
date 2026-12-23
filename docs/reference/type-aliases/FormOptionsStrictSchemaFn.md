@@ -7,7 +7,7 @@ title: FormOptionsStrictSchemaFn
 type FormOptionsStrictSchemaFn<TPayload> = <TSchema, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(schema, options) => InferredFormOptions<NoInfer<StandardSchemaInput<TSchema>>, TValidators, TSubmitReturn, TPayload, TSubmitMeta>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:291](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L291)
+Defined in: [FormApi/formOptions.public.ts:257](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L257)
 
 Function type for creating form options whose default values match a Standard
 Schema's input type.
@@ -42,7 +42,7 @@ Library-managed. Do not specify explicitly.
 
 ### TSubmitReturn
 
-`TSubmitReturn` = *typeof* `omittedSubmitReturn`
+`TSubmitReturn` = `OmittedSubmitReturn`
 
 Library-managed. Do not specify explicitly.
 

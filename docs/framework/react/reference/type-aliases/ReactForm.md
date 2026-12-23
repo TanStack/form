@@ -4,10 +4,10 @@ title: ReactForm
 ---
 
 ```ts
-type ReactForm<TOptions> = unknown extends TOptions ? TanStackFormApi<FormApi<any, any, any>, any> : TOptions extends AnyFormOptions ? OptionsInferredForm<TOptions> : TOptions extends FormOptionsApi<infer TComponents> ? TanStackFormApi<FormApi<any, any, any>, ComponentOrDefault<TComponents>> : never;
+type ReactForm<TOptions> = unknown extends TOptions ? TanStackFormApi<FormApi<any, any, any>, SharedFormComponentMap> : TOptions extends AnyFormOptions ? OptionsInferredForm<TOptions> : TOptions extends FormOptionsApi<infer TComponents> ? TanStackFormApi<FormApi<any, any, any>, SharedFormComponentMap<TComponents>> : never;
 ```
 
-Defined in: [packages/react-form/src/types.public.ts:69](https://github.com/TanStack/form/blob/main/packages/react-form/src/types.public.ts#L69)
+Defined in: [packages/react-form/src/types.public.ts:80](https://github.com/TanStack/form/blob/main/packages/react-form/src/types.public.ts#L80)
 
 A type helper for forms passed to reusable React components.
 

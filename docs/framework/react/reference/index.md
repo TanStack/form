@@ -11,6 +11,8 @@ title: "@tanstack/react-form"
 ## Interfaces
 
 - [AppFormHookResult](interfaces/AppFormHookResult.md)
+- [AppFormOptions](interfaces/AppFormOptions.md)
+- [AppFormOptionsApi](interfaces/AppFormOptionsApi.md)
 - [Atom](interfaces/Atom.md)
 - [AtomOptions](interfaces/AtomOptions.md)
 - [BaseAtom](interfaces/BaseAtom.md)
@@ -29,6 +31,7 @@ title: "@tanstack/react-form"
 - [InternalBaseAtom](interfaces/InternalBaseAtom.md)
 - [InternalReadonlyAtom](interfaces/InternalReadonlyAtom.md)
 - [InteropSubscribable](interfaces/InteropSubscribable.md)
+- [LooseSchemaAppFormOptions](interfaces/LooseSchemaAppFormOptions.md)
 - [ReactFormArrayFieldProps](interfaces/ReactFormArrayFieldProps.md)
 - [ReactFormComponentMap](interfaces/ReactFormComponentMap.md)
 - [ReactFormFieldProps](interfaces/ReactFormFieldProps.md)

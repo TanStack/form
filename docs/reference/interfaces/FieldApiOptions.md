@@ -3,7 +3,7 @@ id: FieldApiOptions
 title: FieldApiOptions
 ---
 
-Defined in: [FieldApi/FieldApi.public.ts:212](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L212)
+Defined in: [FieldApi/FieldApi.public.ts:214](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L214)
 
 ## Type Parameters
 
@@ -47,7 +47,7 @@ Defined in: [FieldApi/FieldApi.public.ts:212](https://github.com/TanStack/form/b
 optional errorBoundary?: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:232](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L232)
+Defined in: [FieldApi/FieldApi.public.ts:234](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L234)
 
 Route descendant field errors from form and form group validators to this field.
 
@@ -59,7 +59,7 @@ Route descendant field errors from form and form group validators to this field.
 optional errorVisibility?: ErrorVisibilityFn<TFormData>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:228](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L228)
+Defined in: [FieldApi/FieldApi.public.ts:230](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L230)
 
 ***
 
@@ -71,7 +71,7 @@ optional listeners?: FieldListeners<TFieldData, TFieldValue, NoInfer<FallbackToV
 | ExtractValidatorSelfError<TFieldValidators, FieldValidators<any, any, any, any>>>>, TFormData, TFormError, NoInfer<TSubmitMeta>>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:234](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L234)
+Defined in: [FieldApi/FieldApi.public.ts:236](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L236)
 
 ***
 
@@ -81,7 +81,7 @@ Defined in: [FieldApi/FieldApi.public.ts:234](https://github.com/TanStack/form/b
 name: TFieldName;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:227](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L227)
+Defined in: [FieldApi/FieldApi.public.ts:229](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L229)
 
 ***
 
@@ -91,4 +91,4 @@ Defined in: [FieldApi/FieldApi.public.ts:227](https://github.com/TanStack/form/b
 optional validators?: TFieldValidators;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:233](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L233)
+Defined in: [FieldApi/FieldApi.public.ts:235](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L235)

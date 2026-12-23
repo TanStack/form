@@ -4,10 +4,10 @@ title: ResetFieldFn
 ---
 
 ```ts
-type ResetFieldFn<TFormData> = <TDeepKeys>(DeepKeys) => void;
+type ResetFieldFn<TFormData> = <TDeepKeys>(DeepKeys, options?) => void;
 ```
 
-Defined in: [FormApi/FormApiFieldMethods.types.public.ts:73](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L73)
+Defined in: [FormApi/FormApiFieldMethods.types.public.ts:80](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L80)
 
 Restores a field path from `defaultValues` and resets state for its field
 subtree.
@@ -40,6 +40,12 @@ Library-managed. Do not specify explicitly.
 `TDeepKeys`
 
 The field path to reset.
+
+### options?
+
+[`ResetFieldOptions`](../interfaces/ResetFieldOptions.md)
+
+Set `keepErrors` to preserve errors on this field only.
 
 ## Returns
 

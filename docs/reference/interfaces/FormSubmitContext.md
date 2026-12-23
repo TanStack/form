@@ -3,14 +3,14 @@ id: FormSubmitContext
 title: FormSubmitContext
 ---
 
-Defined in: [FormApi/formSubmit.public.ts:175](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L175)
+Defined in: [FormApi/formSubmit.public.ts:259](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L259)
 
 Gives the form's `onSubmit` callback its submitted values, validator outputs,
 form API, and error helpers after submission validation succeeds.
 
 ## Extends
 
-- [`BaseSubmitContext`](BaseSubmitContext.md)\<`TFormData`, `TSubmitMeta`\>
+- [`BaseFormSubmitContext`](BaseFormSubmitContext.md)\<`TFormData`, `TValidatorOutputs`\>.[`BaseSubmitContext`](BaseSubmitContext.md)\<`TFormData`, `TSubmitMeta`\>
 
 ## Type Parameters
 
@@ -38,7 +38,7 @@ Library-managed. Do not specify explicitly.
 createErrorMap: CreateSubmitErrorMapFn<TFormData>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:165](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L165)
+Defined in: [FormApi/formSubmit.public.ts:142](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L142)
 
 Builds a mutable map of submission errors from optional initial errors.
 
@@ -71,7 +71,7 @@ formOptions({
 
 #### Inherited from
 
-[`BaseSubmitContext`](BaseSubmitContext.md).[`createErrorMap`](BaseSubmitContext.md#createerrormap)
+[`BaseFormSubmitContext`](BaseFormSubmitContext.md).[`createErrorMap`](BaseFormSubmitContext.md#createerrormap)
 
 ***
 
@@ -81,7 +81,7 @@ formOptions({
 createValidationError: CreateValidationErrorFn<TFormData>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:135](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L135)
+Defined in: [FormApi/formSubmit.public.ts:112](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L112)
 
 Wraps existing errors so `onSubmit` can return them as validation errors.
 Calling this helper alone does not update validation state.
@@ -112,7 +112,7 @@ formOptions({
 
 #### Inherited from
 
-[`BaseSubmitContext`](BaseSubmitContext.md).[`createValidationError`](BaseSubmitContext.md#createvalidationerror)
+[`BaseFormSubmitContext`](BaseFormSubmitContext.md).[`createValidationError`](BaseFormSubmitContext.md#createvalidationerror)
 
 ***
 
@@ -122,7 +122,7 @@ formOptions({
 formApi: FormApi<TFormData, ScopedErrorTypes<never, never>, TSubmitMeta>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:195](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L195)
+Defined in: [FormApi/formSubmit.public.ts:274](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L274)
 
 The form handling this submission.
 
@@ -139,9 +139,12 @@ be equal.
 meta: TSubmitMeta;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:92](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L92)
+Defined in: [FormApi/formSubmit.public.ts:189](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L189)
 
-Metadata selected when this submission attempt started.
+The metadata passed to `handleSubmit` for this submission.
+
+If you omit the argument or pass `undefined`, both forms and groups
+use the form's `onSubmitMeta` value at the start of the submission.
 
 #### Inherited from
 
@@ -164,7 +167,7 @@ Throws for promise-like schema results; use `parseWithSchemaAsync` instead.
 
 #### Inherited from
 
-[`BaseSubmitContext`](BaseSubmitContext.md).[`parseWithSchema`](BaseSubmitContext.md#parsewithschema)
+[`BaseFormSubmitContext`](BaseFormSubmitContext.md).[`parseWithSchema`](BaseFormSubmitContext.md#parsewithschema)
 
 ***
 
@@ -180,7 +183,48 @@ Parses with synchronous or asynchronous schemas and always returns a promise.
 
 #### Inherited from
 
-[`BaseSubmitContext`](BaseSubmitContext.md).[`parseWithSchemaAsync`](BaseSubmitContext.md#parsewithschemaasync)
+[`BaseFormSubmitContext`](BaseFormSubmitContext.md).[`parseWithSchemaAsync`](BaseFormSubmitContext.md#parsewithschemaasync)
+
+***
+
+### reset
+
+```ts
+reset: SubmitResetFn<TFormData>;
+```
+
+Defined in: [FormApi/formSubmit.public.ts:182](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L182)
+
+Resets the submitting form or group and keeps the submission outcome by default.
+Optionally pass new default values as the first argument.
+
+#### Remarks
+
+**Important:** `reset` has no effect once the form or group unmounts, resets,
+or starts another submission.
+
+#### Example
+
+```ts
+// Restore the defaults and reset the attempt count to zero.
+reset()
+
+// Replace both the current values and the defaults.
+reset({ name: 'Ada' })
+
+// Change the current values but keep the original defaults.
+reset({ name: 'Ada' }, { keepDefaultValues: true })
+
+// Restore the defaults and keep the attempt count.
+reset(undefined, { keepSubmissionAttempts: true })
+
+// Clear the outcome and abort the running callback's signal.
+reset(undefined, { discardSubmission: true })
+```
+
+#### Inherited from
+
+[`BaseSubmitContext`](BaseSubmitContext.md).[`reset`](BaseSubmitContext.md#reset)
 
 ***
 
@@ -190,21 +234,23 @@ Parses with synchronous or asynchronous schemas and always returns a promise.
 signal: AbortSignal;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:107](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L107)
+Defined in: [FormApi/formSubmit.public.ts:206](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L206)
 
-Signals when this submission attempt is invalidated.
+An abort signal you can pass to cancellable work such as `fetch`.
+If `onSubmitInvalid` runs for this submission, it receives the same signal.
 
-- A newer submission of the same form or group aborts the signal.
-- A reset or unmount also aborts it.
-- Field edits during a submission do not abort the signal.
-- The same signal is passed to this attempt's `onSubmitInvalid`, if it runs.
+While submission is in progress, the signal aborts if the same form or
+group unmounts or starts another submission. Field edits leave it active.
+
+The callback's `reset` helper aborts the signal only if you set
+`discardSubmission: true`. Calling `form.reset()` or `group.reset()` aborts
+it unless you set `keepSubmission: true`.
 
 #### Remarks
 
-**Important:** Aborting prevents submission results from updating form or
-group state. Callbacks already started are still awaited, and their
-exceptions retain normal handling. Use the signal to stop external work
-that supports cancellation.
+**Important:** After the signal aborts, the form or group ignores this
+submission's results when updating its state. `handleSubmit()` still waits
+for running callbacks and handles their exceptions as usual.
 
 #### Inherited from
 
@@ -218,7 +264,7 @@ that supports cancellation.
 validatorOutputs: TValidatorOutputs;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:223](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L223)
+Defined in: [FormApi/formSubmit.public.ts:249](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L249)
 
 Outputs from this submission's form validators, in validators array order.
 
@@ -247,6 +293,10 @@ formOptions({
 })
 ```
 
+#### Inherited from
+
+[`BaseFormSubmitContext`](BaseFormSubmitContext.md).[`validatorOutputs`](BaseFormSubmitContext.md#validatoroutputs)
+
 ***
 
 ### value
@@ -255,10 +305,14 @@ formOptions({
 value: TFormData;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:187](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L187)
+Defined in: [FormApi/formSubmit.public.ts:221](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L221)
 
 The form values captured when this submission started, without schema
 transformations applied.
 
 Field edits made while submission is pending do not replace these values.
 Read transformed validator results from `validatorOutputs`.
+
+#### Inherited from
+
+[`BaseFormSubmitContext`](BaseFormSubmitContext.md).[`value`](BaseFormSubmitContext.md#value)

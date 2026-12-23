@@ -3,7 +3,7 @@ id: AnyFormOptions
 title: AnyFormOptions
 ---
 
-Defined in: [FormApi/formOptions.public.ts:481](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L481)
+Defined in: [FormApi/formOptions.public.ts:426](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L426)
 
 Form options whose data, validator, and submission return types are erased.
 
@@ -22,7 +22,7 @@ values, validators, or submission results.
 readonly optional [formOptionsTypePayloadSymbol]?: any;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:90](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L90)
+Defined in: [FormApi/formOptions.public.ts:56](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L56)
 
 INTERNAL USE ONLY
 
@@ -42,7 +42,7 @@ Omit.[formOptionsTypePayloadSymbol]
 defaultValues: any;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:117](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L117)
+Defined in: [FormApi/formOptions.public.ts:83](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L83)
 
 The values your form starts with.
 
@@ -84,7 +84,7 @@ Omit.defaultValues
 optional errorVisibility?: ErrorVisibilityFn<any>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:144](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L144)
+Defined in: [FormApi/formOptions.public.ts:110](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L110)
 
 Controls when fields expose validation errors. Return `true` to show errors
 or `false` to hide them. This only affects their visibility and does not
@@ -117,7 +117,7 @@ Omit.errorVisibility
 optional formId?: string;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:126](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L126)
+Defined in: [FormApi/formOptions.public.ts:92](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L92)
 
 Identifies this form through `formApi.formId`.
 
@@ -136,7 +136,7 @@ preserved across option updates. Supplying a new `formId` replaces it.
 optional listeners?: FormListeners<any, NoInfer<GetFormErrorTypes<any, unknown>>, any>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:204](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L204)
+Defined in: [FormApi/formOptions.public.ts:170](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L170)
 
 Callbacks for change, blur, submit, mount, and reset events.
 
@@ -174,7 +174,7 @@ Omit.listeners
 optional onSubmit?: FormOptionsOnSubmitFn<any, any, any, any>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:485](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L485)
+Defined in: [FormApi/formOptions.public.ts:430](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L430)
 
 ***
 
@@ -184,7 +184,7 @@ Defined in: [FormApi/formOptions.public.ts:485](https://github.com/TanStack/form
 optional onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<any, any, any>;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:486](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L486)
+Defined in: [FormApi/formOptions.public.ts:431](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L431)
 
 ***
 
@@ -194,7 +194,7 @@ Defined in: [FormApi/formOptions.public.ts:486](https://github.com/TanStack/form
 optional onSubmitMeta?: any;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:119](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L119)
+Defined in: [FormApi/formOptions.public.ts:85](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L85)
 
 Default metadata used when a submission does not supply an override.
 
@@ -209,13 +209,15 @@ Omit.onSubmitMeta
 ### serverState?
 
 ```ts
-optional serverState?: NoInfer<ServerFormState<any>> | null;
+optional serverState?: 
+  | ServerStateInput<any, any>
+  | null;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:219](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L219)
+Defined in: [FormApi/formOptions.public.ts:185](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L185)
 
-Used by server-side rendering (SSR) integrations to restore form state
-from the server on the client.
+Applies each new server result. Only the initial result restores a value
+snapshot. An explicit server reset can replace values and defaults later.
 
 #### Inherited from
 
@@ -231,7 +233,7 @@ Omit.serverState
 optional validators?: any;
 ```
 
-Defined in: [FormApi/formOptions.public.ts:175](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L175)
+Defined in: [FormApi/formOptions.public.ts:141](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formOptions.public.ts#L141)
 
 An ordered array of validators for the complete form values.
 

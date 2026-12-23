@@ -3,7 +3,7 @@ id: FormApiFieldMethods
 title: FormApiFieldMethods
 ---
 
-Defined in: [FormApi/FormApiFieldMethods.types.public.ts:85](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L85)
+Defined in: [FormApi/FormApiFieldMethods.types.public.ts:93](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L93)
 
 Type-safe methods for reading, updating, and resetting individual field
 values.
@@ -28,7 +28,7 @@ Library-managed. Do not specify explicitly.
 getFieldValue: GetFieldValueFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiFieldMethods.types.public.ts:114](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L114)
+Defined in: [FormApi/FormApiFieldMethods.types.public.ts:122](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L122)
 
 Reads the current value at a field path.
 
@@ -53,7 +53,7 @@ be resolved at runtime.
 resetField: ResetFieldFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiFieldMethods.types.public.ts:131](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L131)
+Defined in: [FormApi/FormApiFieldMethods.types.public.ts:137](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L137)
 
 Restores a field path from `defaultValues` and resets state for its field
 subtree.
@@ -65,9 +65,7 @@ it.
 #### Example
 
 ```ts
-formApi.setFieldValue('profile.name', 'Grace')
-formApi.resetField('profile.name')
-// `profile.name` is restored from `defaultValues`.
+formApi.resetField('password', { keepErrors: true })
 ```
 
 ***
@@ -78,7 +76,7 @@ formApi.resetField('profile.name')
 setFieldValue: SetFieldValueFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiFieldMethods.types.public.ts:99](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L99)
+Defined in: [FormApi/FormApiFieldMethods.types.public.ts:107](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L107)
 
 Updates the current value at a field path.
 
