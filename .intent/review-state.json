@@ -198,7 +198,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "054c9ba7460d092b2f205da754a65a8841d3746e6f2ad57af8cfd8b5b40b2264",
+      "fingerprint": "7f7e46882c15bc50978ea5ba9cc32073e9e37a605c6d030360c9a7081f65f164",
       "snapshot": {
         "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "_artifacts/domain_map.yaml": "960fc15c0d36ce6e7a07f26aff98506cee6efabb9d38e0439a2e6c47f354f82f",
@@ -386,7 +386,7 @@
         "packages/react-form/skills/form-context/SKILL.md": "da54fe8a28a6db801bc596b9e5c70cb8e30830cea1fcbb112c8a7c4e0b0198b1",
         "packages/react-form/skills/form-groups/SKILL.md": "144df19d4664263a9497eff359d57023018e2bc0eee14ff591881c9736297c1f",
         "packages/react-form/skills/splitting-forms/SKILL.md": "2f5474895bc9cef1604dcecd72df406ca6b82951c2f8a1a01fcbdbc4731e15cd",
-        "packages/react-form/skills/subscriptions/SKILL.md": "ae8d775d871738f7bbc772dc44a005c3d4f3503b2b748840a95be7331dbd3e41",
+        "packages/react-form/skills/subscriptions/SKILL.md": "f85f16d2d8b464ae1db68c84774b837fc37734284de28ad15c2c795a9dda32df",
         "packages/react-form/src/AppForm/Components.lib.tsx": "a05a69f26f60e5d3c6380dcc941504bde81e27ab02d5a5e65631b73257e4983c",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "1653c93de09d9b79c6333793737769671272fed560a0a378ba5c65ff1bd13480",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "9cfc68efbb9a923794ddce7ee7db529412f25382702ccfa538b8c26badf144f7",
@@ -536,14 +536,14 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
+      "head": "3c53b6709997b8da5d2ec03f21071b8ee4500321",
       "outcome": "updated",
-      "reason": "Added the invariant source to ten existing skills. Task coverage, ownership and prerequisites remain unchanged.",
+      "reason": "The skill tree maps INVARIANTS.md to subscriptions. The existing React rendering task, ownership and prerequisites still apply.",
       "evidence": [
         "_artifacts/skill_tree.yaml",
-        "INVARIANTS.md",
         "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md"
+        "_artifacts/skill_spec.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -728,12 +728,12 @@
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "37f2154f5dff7d03bc3a3720e754fca8b2e578075bba21af21bfd1e19ea0a108",
+      "fingerprint": "41f0cb5b74a4b330df85fd373d76fcbdf974ad4c2475833ae60b7b12f789aff1",
       "snapshot": {
         "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
         "docs/migrate-from-v1.md": "bc49040929750d121125d4b98783b23a3993f148ea1d8eb5ee30098b9691aa56",
-        "packages/react-form/skills/subscriptions/SKILL.md": "ae8d775d871738f7bbc772dc44a005c3d4f3503b2b748840a95be7331dbd3e41",
+        "packages/react-form/skills/subscriptions/SKILL.md": "f85f16d2d8b464ae1db68c84774b837fc37734284de28ad15c2c795a9dda32df",
         "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "e4daaaf6cb3af4b9c9dfa5ceac0ddc5b8f83b6a4025f663065380c0c271f4e24",
         "packages/react-form/src/ReactForm/Components.lib.tsx": "cba848dc0bd38c972ac73bca02e83e3cd07aaf3dd5af6885dd479f6a6fe7f081",
         "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
@@ -745,9 +745,9 @@
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440"
       },
-      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
+      "head": "3c53b6709997b8da5d2ec03f21071b8ee4500321",
       "outcome": "updated",
-      "reason": "Explained why manual subscribers must handle their own errors.",
+      "reason": "Mapped INVARIANTS.md as a source. The React examples use Subscribe and useSelector and do not register manual subscription callbacks.",
       "evidence": [
         "packages/react-form/skills/subscriptions/SKILL.md",
         "INVARIANTS.md"
