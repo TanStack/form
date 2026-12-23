@@ -2090,7 +2090,7 @@ describe('form api', () => {
     expect(onSubmitInvalid).toHaveBeenCalledTimes(1)
     expect(onSubmit).not.toHaveBeenCalled()
 
-    // User switches type to 'Card' — PIN is no longer required
+    // User switches type to 'Card' â€” PIN is no longer required
     form.setFieldValue('type', 'Card')
 
     // Second submit: the onBlur error is stale (PIN field still has it), but
@@ -4522,5 +4522,94 @@ describe('form transform', () => {
     field.mount()
 
     expect(field.state.meta.errorMap.onChange).toBe('Error')
+  })
+})
+
+describe('form-level async validation status', () => {
+  it('should set isValidating while a deferred form-level async validator is pending', async () => {
+    vi.useFakeTimers()
+    const resolvers: Array<() => void> = []
+    const form = new FormApi({
+      defaultValues: { name: 'a' },
+      validators: {
+        onChangeAsync: () =>
+          new Promise<void>((resolve) => {
+            resolvers.push(resolve)
+          }),
+      },
+    })
+    form.mount()
+    const field = new FieldApi({ form, name: 'name' })
+    const unsub = field.mount()
+
+    field.handleChange('b')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(resolvers).toHaveLength(1)
+    expect(form.state.isFormValidating).toBe(true)
+    expect(form.state.isValidating).toBe(true)
+
+    resolvers[0]!()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(form.state.isFormValidating).toBe(false)
+    expect(form.state.isValidating).toBe(false)
+
+    unsub()
+    vi.useRealTimers()
+  })
+
+  it('should keep isFormValidating true until all overlapping form-level async validations settle', async () => {
+    vi.useFakeTimers()
+    const resolvers: Array<() => void> = []
+    const form = new FormApi({
+      defaultValues: { name: 'a' },
+      validators: {
+        onChangeAsync: () =>
+          new Promise<void>((resolve) => {
+            resolvers.push(resolve)
+          }),
+      },
+    })
+    form.mount()
+    const field = new FieldApi({ form, name: 'name' })
+    const unsub = field.mount()
+
+    field.handleChange('b')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(resolvers).toHaveLength(1)
+
+    field.handleChange('c')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(resolvers).toHaveLength(2)
+    expect(form.state.isFormValidating).toBe(true)
+    expect(form.state.isValidating).toBe(true)
+
+    resolvers[0]!()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(form.state.isFormValidating).toBe(true)
+    expect(form.state.isValidating).toBe(true)
+
+    resolvers[1]!()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(form.state.isFormValidating).toBe(false)
+    expect(form.state.isValidating).toBe(false)
+
+    unsub()
+    vi.useRealTimers()
+  })
+
+  it('should not treat a seeded defaultState.isValidating as an in-flight validation', () => {
+    const form = new FormApi({
+      defaultValues: { name: 'a' },
+      defaultState: { isValidating: true },
+    })
+    form.mount()
+    const field = new FieldApi({ form, name: 'name' })
+    field.mount()
+
+    field.handleChange('b')
+
+    expect(field.state.meta.isTouched).toBe(true)
+    expect(form.state.isValidating).toBe(false)
+    expect(form.state.canSubmit).toBe(true)
   })
 })

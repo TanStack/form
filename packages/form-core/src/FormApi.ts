@@ -683,6 +683,10 @@ export type BaseFormState<
    */
   isValidating: boolean
   /**
+   * A boolean indicating if a form-level async validator is currently running.
+   */
+  isFormValidating: boolean
+  /**
    * A counter for tracking the number of submission attempts.
    */
   submissionAttempts: number
@@ -723,10 +727,6 @@ export type DerivedFormState<
   in out TOnDynamicAsync extends undefined | FormAsyncValidateOrFn<TFormData>,
   in out TOnServer extends undefined | FormAsyncValidateOrFn<TFormData>,
 > = {
-  /**
-   * A boolean indicating if the form is currently validating.
-   */
-  isFormValidating: boolean
   /**
    * A boolean indicating if the form is valid.
    */
@@ -894,6 +894,7 @@ function getDefaultFormState<
     isSubmitted: defaultState.isSubmitted ?? false,
     isSubmitting: defaultState.isSubmitting ?? false,
     isValidating: defaultState.isValidating ?? false,
+    isFormValidating: defaultState.isFormValidating ?? false,
     submissionAttempts: defaultState.submissionAttempts ?? 0,
     isSubmitSuccessful: defaultState.isSubmitSuccessful ?? false,
     validationMetaMap: defaultState.validationMetaMap ?? {
@@ -982,6 +983,12 @@ export class FormApi<
     TOnServer,
     TSubmitMeta
   > = {}
+
+  /**
+   * Number of form-level `validateAsync` runs still in flight.
+   * `isFormValidating` stays true until the last one settles.
+   */
+  _pendingFormValidationsCount = 0
 
   baseStore!: Store<
     BaseFormState<
@@ -1517,7 +1524,8 @@ export class FormApi<
         fieldMetaValues.some((f) => f?.errorMap?.onMount),
       )
 
-      const isValidating = !!isFieldsValidating || currBaseStore.isValidating
+      const isValidating =
+        !!isFieldsValidating || currBaseStore.isFormValidating
 
       // As `errors` is not a primitive, we need to aggressively persist the same referencial value for performance reasons
       let errors = prevVal?.errors ?? []
@@ -2177,6 +2185,7 @@ export class FormApi<
       validationLogic: this.options.validationLogic || defaultValidationLogic,
     })
 
+    this._pendingFormValidationsCount += 1
     if (!this.state.isFormValidating) {
       this.baseStore.setState((prev) => ({ ...prev, isFormValidating: true }))
     }
@@ -2333,31 +2342,39 @@ export class FormApi<
       TOnDynamic,
       TOnDynamicAsync
     > = {}
-    if (promises.length) {
-      results = await Promise.all(promises)
-      for (const fieldValidationResult of results) {
-        if (fieldValidationResult?.fieldErrors) {
-          const { errorMapKey } = fieldValidationResult
+    try {
+      if (promises.length) {
+        results = await Promise.all(promises)
+        for (const fieldValidationResult of results) {
+          if (fieldValidationResult?.fieldErrors) {
+            const { errorMapKey } = fieldValidationResult
 
-          for (const [field, fieldError] of Object.entries(
-            fieldValidationResult.fieldErrors,
-          )) {
-            const oldErrorMap =
-              fieldsErrorMap[field as DeepKeys<TFormData>] || {}
-            const newErrorMap = {
-              ...oldErrorMap,
-              [errorMapKey]: fieldError,
+            for (const [field, fieldError] of Object.entries(
+              fieldValidationResult.fieldErrors,
+            )) {
+              const oldErrorMap =
+                fieldsErrorMap[field as DeepKeys<TFormData>] || {}
+              const newErrorMap = {
+                ...oldErrorMap,
+                [errorMapKey]: fieldError,
+              }
+              fieldsErrorMap[field as DeepKeys<TFormData>] = newErrorMap
             }
-            fieldsErrorMap[field as DeepKeys<TFormData>] = newErrorMap
           }
         }
       }
+    } finally {
+      this._pendingFormValidationsCount = Math.max(
+        0,
+        this._pendingFormValidationsCount - 1,
+      )
+      if (this._pendingFormValidationsCount === 0) {
+        this.baseStore.setState((prev) => ({
+          ...prev,
+          isFormValidating: false,
+        }))
+      }
     }
-
-    this.baseStore.setState((prev) => ({
-      ...prev,
-      isFormValidating: false,
-    }))
 
     return fieldsErrorMap
   }
