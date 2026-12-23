@@ -70,6 +70,11 @@ describe('Svelte Form v2 adapter', () => {
     const numbers = getByTestId('number-field').elements()
     expect(numbers[0]).toHaveTextContent('Age:age:30')
     expect(numbers[1]).toHaveTextContent('Shared age:age:41')
+    const summaries = getByTestId('summary').elements()
+    expect(summaries[0]).toHaveTextContent(
+      JSON.stringify({ name: 'Tony', age: 30 }),
+    )
+    expect(summaries[1]).toHaveTextContent(JSON.stringify({ age: 41 }))
   })
 
   it('maps reusable logical fields and forwards methods and atoms', async () => {

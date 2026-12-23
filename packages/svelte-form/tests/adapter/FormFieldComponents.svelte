@@ -26,3 +26,5 @@
     <field.NumberField label="Shared age" />
   {/snippet}
 </shared.Field>
+<form.Summary />
+<shared.Summary />

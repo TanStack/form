@@ -11,7 +11,6 @@ import type {
 } from '@tanstack/form-core'
 import type { SvelteFormSelectors } from './formApiTypes.public.js'
 import type { SvelteTanStackFormComponents } from './Components.public.js'
-import type { SvelteComponentTree } from './AppForm/componentMap.public.js'
 
 export class InternalSvelteFormApi
   extends InternalFormApi<any>
@@ -27,19 +26,18 @@ export class InternalSvelteFormApi
   constructor(
     options: AnyFormOptions,
     defaultOptions?: TanStackFormDefaultOptions,
-    fieldComponents: SvelteComponentTree = {},
   ) {
     super(options, defaultOptions)
 
     this.Field = ((internals, props) =>
       Field(
         internals,
-        withComponentProps(props, { form: this, fieldComponents }),
+        withComponentProps(props, { form: this }),
       )) as InternalSvelteFormApi['Field']
     this.ArrayField = ((internals, props) =>
       Field(
         internals,
-        withComponentProps(props, { form: this, array: true, fieldComponents }),
+        withComponentProps(props, { form: this, array: true }),
       )) as InternalSvelteFormApi['ArrayField']
     this.Subscribe = ((internals, props) =>
       Subscribe(

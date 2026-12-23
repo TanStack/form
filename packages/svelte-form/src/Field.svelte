@@ -145,8 +145,7 @@
     )
 
     return new Proxy({} as AnyInternalFieldApi, {
-      get(target, property) {
-        if (Reflect.has(target, property)) return Reflect.get(target, property)
+      get(_, property) {
         const field = fieldApi
         const state = selected.current
         if (property === 'value') {
@@ -158,8 +157,9 @@
         if (property === 'errors') {
           return array ? field.errors : (state as any).meta.errors
         }
-        const value = Reflect.get(field, property, field)
-        return typeof value === 'function' ? value.bind(field) : value
+        // Public field methods are arrow functions. Binding components here
+        // would give them a new identity on every read.
+        return Reflect.get(field, property)
       },
     }) as never
   }
@@ -183,14 +183,12 @@
      */
     subscribeToMeta?: boolean
     children: Snippet<[any]>
-    fieldComponents?: Record<string, any>
   }
 
   let {
     children,
     array = false,
     subscribeToMeta = false,
-    fieldComponents = {},
     ...fieldOptions
   }: Props = $props()
 
@@ -198,10 +196,6 @@
     () => fieldOptions,
     untrack(() => array),
     () => subscribeToMeta,
-  )
-  Object.assign(
-    fieldApi,
-    untrack(() => fieldComponents),
   )
   setContext(fieldContextKey, fieldApi)
 </script>
