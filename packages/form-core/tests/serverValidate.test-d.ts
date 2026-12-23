@@ -79,16 +79,16 @@ describe('server validation types', () => {
     await submit({ value: { name: 1 } })
   })
 
-  it('requires complete reset values and accepts client reset options', () => {
+  it('requires complete reset values and accepts server reset options', () => {
     createServerSubmit(
       { defaultValues: { name: '', password: '' } },
       {
         onSubmit: ({ reset, value }) => {
           reset()
           reset(value, {
-            keepSubmitStatus: true,
+            discardSubmission: false,
             keepSubmissionAttempts: true,
-            updateDefaultValues: false,
+            keepDefaultValues: true,
           })
           // @ts-expect-error A reset must include the password field.
           reset({ name: 'Tony' })

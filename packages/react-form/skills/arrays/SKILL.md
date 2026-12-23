@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:INVARIANTS.md
   - TanStack/form:docs/framework/react/guides/array-fields.md
   - TanStack/form:docs/arrays.md
   - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
@@ -107,7 +108,7 @@ export function PeopleEditor() {
 }
 ```
 
-Use a persistent item identifier as the React key. Field names still use the current index, such as `people[0].name`. Do not replace the index in a field path with an item ID or generate keys during rendering.
+Use a persistent item identifier as the React key. Build field names with the current index exactly as it appears in `field.name`, such as `people[0].name`. Avoid zero padding like `people[00].name`. Do not replace the index in a field path with an item ID or generate keys during rendering.
 
 `subscribeToMeta` defaults to `false`. Enable it when the array callback reads errors or meta flags, including subfield flags. It does not subscribe to every item value change. Omit it when only rendering the row structure.
 

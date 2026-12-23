@@ -220,8 +220,7 @@ it.each(['native', 'hydrated'])(
   'uses the saved name as the new default after a %s submission',
   async (path) => {
     const submit = createServerSubmit(options, {
-      onSubmit: ({ value, reset }) =>
-        reset({ name: value.name.trim() }, { keepSubmitStatus: true }),
+      onSubmit: ({ value, reset }) => reset({ name: value.name.trim() }),
     })
     const value = { name: ' Tony ' }
     const initial =
@@ -260,12 +259,15 @@ it.each(['native', 'hydrated'])(
   async (path) => {
     const submit = createServerSubmit(options, {
       onSubmit: ({ reset, createValidationError }) => {
-        reset({ name: 'Tony' }, { keepSubmissionAttempts: true })
+        reset(
+          { name: 'Tony' },
+          { keepSubmissionAttempts: true, discardSubmission: true },
+        )
         reset(
           { name: 'Anthony' },
           {
-            updateDefaultValues: false,
-            keepSubmitStatus: true,
+            keepDefaultValues: true,
+            discardSubmission: false,
             keepSubmissionAttempts: true,
           },
         )
@@ -292,16 +294,16 @@ it.each(['native', 'hydrated'])(
         .toMatchObject([[[{ message: 'Rejected' }]]])
     }
     const name = screen.getByLabelText('Name', { exact: true })
-    await expect.element(name).toHaveValue('Anthony')
+    await expect.element(name).toHaveValue('Tony')
     await expect
       .element(screen.getByLabelText('Form'))
-      .toHaveTextContent('1 false false false')
+      .toHaveTextContent('1 false false true')
     await expect
       .element(screen.getByLabelText('Submitted'))
       .toHaveTextContent('false')
     await expect
       .element(screen.getByLabelText('Field'))
-      .toHaveTextContent('true false false')
+      .toHaveTextContent('true false true')
     await screen.getByText('Reset').click()
     await expect.element(name).toHaveValue('Tony')
   },
@@ -312,7 +314,7 @@ it('ignores stale field errors after a hydrated server reset', async () => {
     onSubmit: ({ reset, createValidationError }) => {
       reset(
         { name: 'Changed' },
-        { keepSubmitStatus: true, updateDefaultValues: false },
+        { discardSubmission: false, keepDefaultValues: true },
       )
       return createValidationError({
         form: 'Rejected',
@@ -362,13 +364,13 @@ it.each(['Edit', 'Reset'])(
 )
 
 it.each([
-  { updateDefaultValues: true, expected: '[null,null]' },
-  { updateDefaultValues: false, expected: '[null,"Default"]' },
+  { keepDefaultValues: false, expected: '[null,null]' },
+  { keepDefaultValues: true, expected: '[null,"Default"]' },
 ])(
-  'restores a null server reset with updateDefaultValues=$updateDefaultValues',
-  async ({ updateDefaultValues, expected }) => {
+  'restores a null server reset with keepDefaultValues=$keepDefaultValues',
+  async ({ keepDefaultValues, expected }) => {
     const save = createServerSubmit(selectionOptions, {
-      onSubmit: ({ reset }) => reset(null, { updateDefaultValues }),
+      onSubmit: ({ reset }) => reset(null, { keepDefaultValues }),
     })
     const initial = await save({ value: 'Selected', native: true })
     const screen = await render(<NullableSelection serverState={initial} />)
@@ -379,7 +381,7 @@ it.each([
 
 it('applies a null server reset to a running form while keeping defaults', async () => {
   const save = createServerSubmit(selectionOptions, {
-    onSubmit: ({ reset }) => reset(null, { updateDefaultValues: false }),
+    onSubmit: ({ reset }) => reset(null, { keepDefaultValues: true }),
   })
   const screen = await render(<NullableSelection />)
   const result = await save({ value: 'Selected' })

@@ -3,7 +3,7 @@ id: SubmitInvalidContext
 title: SubmitInvalidContext
 ---
 
-Defined in: [FormApi/formSubmit.public.ts:252](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L252)
+Defined in: [FormApi/formSubmit.public.ts:303](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L303)
 
 Identifies why a form or form-group submission failed and lets
 `onSubmitInvalid` suppress its exception.
@@ -27,7 +27,7 @@ Identifies why a form or form-group submission failed and lets
 error: unknown;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:281](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L281)
+Defined in: [FormApi/formSubmit.public.ts:333](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L333)
 
 The exception from validation or `onSubmit`. Always `undefined` when
 `reason` is `validation`.
@@ -42,7 +42,7 @@ An exception can also be `undefined`; check `reason` to distinguish the cases.
 meta: TSubmitMeta;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:254](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L254)
+Defined in: [FormApi/formSubmit.public.ts:305](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L305)
 
 Metadata selected when this submission attempt started.
 
@@ -54,7 +54,7 @@ Metadata selected when this submission attempt started.
 preventThrow: () => void;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:295](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L295)
+Defined in: [FormApi/formSubmit.public.ts:347](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L347)
 
 Prevents this submission's exception from rejecting `handleSubmit()`.
 
@@ -78,10 +78,10 @@ collected validation errors, or an empty array.
 ### reason
 
 ```ts
-reason: "exception" | "validation";
+reason: "validation" | "exception";
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:268](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L268)
+Defined in: [FormApi/formSubmit.public.ts:320](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L320)
 
 How submission failed:
 - `validation` for reported validation errors
@@ -95,23 +95,24 @@ How submission failed:
 signal: AbortSignal;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:262](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L262)
+Defined in: [FormApi/formSubmit.public.ts:314](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L314)
 
 The same signal passed to this attempt's `onSubmit`, if it ran.
 
-Aborted when the attempt is superseded or invalidated by reset, unmount, or
-server-state replacement. A running callback is still awaited. An aborted
-signal does not change `reason` or automatically suppress exceptions.
+A newer submission or unmount aborts the signal. Reset also aborts it
+unless you pass `keepSubmission: true` to the submitting form or group.
+A running callback is still awaited. Aborting the signal leaves `reason`
+unchanged and does not automatically suppress exceptions.
 
 ***
 
 ### source
 
 ```ts
-source: "validators" | "onSubmit";
+source: "onSubmit" | "validators";
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:274](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L274)
+Defined in: [FormApi/formSubmit.public.ts:326](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L326)
 
 Where submission failed:
 - `validators` failed during field and form or form-group validation

@@ -7,7 +7,7 @@ title: FieldErrors
 type FieldErrors<TFieldError> = unknown extends TFieldError ? ValidationIssue : TFieldError[];
 ```
 
-Defined in: [validation/state.public.ts:229](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L229)
+Defined in: [validation/state.public.ts:228](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/state.public.ts#L228)
 
 A field's error array, with string messages normalized to issue objects.
 

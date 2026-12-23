@@ -115,9 +115,9 @@ export class AppComponent {
   form = injectForm({
     defaultValues: emptyUser,
     errorVisibility: ({ fieldState }) => fieldState.meta.isTouched,
-    onSubmit: async ({ formApi, value }) => {
+    onSubmit: async ({ reset, value }) => {
       await this.saveUser.mutateAsync(value)
-      formApi.reset(value)
+      reset(value)
     },
   })
   canSubmit = injectSelector(this.form, (state) => state.canSubmit)

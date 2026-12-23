@@ -3,7 +3,7 @@ id: FormGroupOptions
 title: FormGroupOptions
 ---
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:202](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L202)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:209](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L209)
 
 ## Type Parameters
 
@@ -43,7 +43,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:202](https://github.com/TanStac
 form: FormApi<TFormData, TFormError, TSubmitMeta>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:214](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L214)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:221](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L221)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:214](https://github.com/TanStac
 name: TGroupName;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:215](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L215)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:222](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L222)
 
 ***
 
@@ -63,7 +63,7 @@ Defined in: [FormGroupApi/FormGroupApi.public.ts:215](https://github.com/TanStac
 optional onSubmit?: FormGroupSubmitFn<TFormData, TGroupValue, TGroupValidators, TFormError, TSubmitReturn, NoInfer<TSubmitMeta>>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:247](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L247)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:254](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L254)
 
 Called after group submission validation succeeds. The callback is awaited
 before submission finishes.
@@ -87,7 +87,7 @@ before submission finishes.
 optional onSubmitInvalid?: FormGroupOnSubmitInvalidFn<TFormData, TGroupValue, NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>, TFormError, NoInfer<TSubmitMeta>>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:271](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L271)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:278](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L278)
 
 Called when group validation fails or validation or submission throws. The
 callback is awaited before submission finishes.
@@ -113,4 +113,4 @@ callback is awaited before submission finishes.
 optional validators?: { [K in string | number | symbol]: TGroupValidators[K] & Record<Exclude<keyof TGroupValidators[K], keyof FormGroupValidator<TGroupValue, NoInfer<TSubmitMeta>>>, never> };
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:220](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L220)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:227](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L227)

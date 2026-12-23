@@ -30,7 +30,7 @@ import {
   pruneFieldIfUnused,
   updateChildMetaCounts,
 } from './fieldTree.lib'
-import { visitFieldAndAncestors } from './fieldTraversal.lib'
+import type { ResetFieldOptions } from '../FormApi/FormApiFieldMethods.types.public'
 import type { FieldApi, FieldApiOptions } from './FieldApi.public'
 import type {
   FieldValidator,
@@ -483,10 +483,10 @@ export class InternalFieldApi<
     })
   }
 
-  _resetValidation(): void {
+  _resetValidation(keepErrors = false): void {
     batch(() => {
       this._cancelValidation()
-      this._errorStore.clearTargetErrors()
+      if (!keepErrors) this._errorStore.clearTargetErrors()
     })
   }
 
@@ -612,8 +612,11 @@ export class InternalFieldApi<
     }
   }
 
-  reset = () => {
-    this.form.resetField(this.name, { fieldApiOverride: this })
+  reset = (options?: ResetFieldOptions) => {
+    this.form.resetField(this.name, {
+      fieldApiOverride: this,
+      keepErrors: options?.keepErrors,
+    })
   }
 
   /**
@@ -644,30 +647,6 @@ export class InternalFieldApi<
     pruneFieldIfUnused(this)
   }
 
-  /** Updates the form group occupying this trie node. */
-  _setFormGroup(formGroup: AnyInternalFormGroupApi | null): void {
-    if (this._formGroup === formGroup) return
-
-    this._formGroup = formGroup
-    devtools().updateField?.(this)
-
-    if (!formGroup) this._pruneIfUnused()
-  }
-
-  /** Returns the form group containing this trie node, if one exists. */
-  _getFormGroup(): AnyInternalFormGroupApi | null {
-    let formGroup: AnyInternalFormGroupApi | null = null
-
-    visitFieldAndAncestors(this, (field, stop) => {
-      if (!field._formGroup) return
-
-      formGroup = field._formGroup
-      return stop
-    })
-
-    return formGroup
-  }
-
   _getValue(): any {
     return this.form.getFieldValue(this.name)
   }
@@ -693,12 +672,6 @@ export class InternalFieldApi<
   get errors(): FieldErrors<any> {
     return this.state.meta.errors
   }
-
-  // data: ['a', 'b']
-  // name="data[0]" -> node created, meta created
-  // data.swapValues(0, 1) -> valid, but node errors
-  // -> swapValues or other arary mutations need to check runtime -> swap values in the array -> THAT's where the check has to occur.
-  // after we made the form data update, we getOrCreateNode() of the two elements
 
   swapValues = (indexA: number, indexB: number) => {
     if (this._isKilled) return

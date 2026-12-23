@@ -42,7 +42,7 @@ defaultOptions: {
 ### fields?
 
 ```ts
-optional fields?: ComposeOptions<Pick<FieldApiOptions<unknown, string, unknown, FieldValidators<unknown, unknown, unknown, unknown>, never, unknown, ScopedErrorTypes<ValidationIssue, ValidationIssue>, unknown>, "listeners" | "errorVisibility">, "listeners">;
+optional fields?: ComposeOptions<Pick<FieldApiOptions<unknown, string, unknown, FieldValidators<unknown, unknown, unknown, unknown>, never, unknown, ScopedErrorTypes<ValidationIssue, ValidationIssue>, unknown>, "errorVisibility" | "listeners">, "listeners">;
 ```
 
 Defined in: [defaultOptions.public.ts:199](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L199)
@@ -80,7 +80,7 @@ Put behavior that needs specific value types in the local form-group options.
 ### forms?
 
 ```ts
-optional forms?: ComposeOptions<Pick<FormOptions<unknown, [], unknown, void, unknown, unknown>, "listeners" | "errorVisibility" | "onSubmitInvalid">, "listeners" | "onSubmitInvalid">;
+optional forms?: ComposeOptions<Pick<FormOptions<unknown, [], unknown, void, unknown, unknown>, "errorVisibility" | "listeners" | "onSubmitInvalid">, "listeners" | "onSubmitInvalid">;
 ```
 
 Defined in: [defaultOptions.public.ts:188](https://github.com/TanStack/form/blob/main/packages/form-core/src/defaultOptions.public.ts#L188)

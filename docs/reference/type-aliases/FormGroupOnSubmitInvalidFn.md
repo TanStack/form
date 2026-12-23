@@ -7,7 +7,7 @@ title: FormGroupOnSubmitInvalidFn
 type FormGroupOnSubmitInvalidFn<TFormData, TGroupValue, TGroupError, TFormError, TSubmitMeta> = (context) => Awaitable<void>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:186](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L186)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:193](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L193)
 
 Handles validation failures and exceptions during a form group submission.
 

@@ -3,7 +3,12 @@ import type {
   ScopedErrorTypes,
   ToFormGroupErrorTypes,
 } from '../validation/state.public'
-import type { FormApi, HandleSubmitFn } from '../FormApi/FormApi.public'
+import type {
+  FormApi,
+  HandleSubmitFn,
+  ResetFn,
+  SubmitResetFn,
+} from '../FormApi/FormApi.public'
 import type {
   BaseSubmitContext,
   SubmitInvalidContext,
@@ -120,6 +125,8 @@ export interface FormGroupSubmitInvalidContext<
   in out TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
 > extends SubmitInvalidContext<TSubmitMeta> {
+  /** Reset this group while allowing submission to finish. */
+  reset: SubmitResetFn<TGroupValue>
   /** The group values for the failed submission. */
   value: TGroupValue
   /** The parent form API handling the failed submission. */
@@ -280,20 +287,6 @@ export interface FormGroupOptions<
     | undefined
 }
 
-export interface FormGroupResetOptions {
-  /**
-   * Keep the last completed outcome and let active submission callbacks finish
-   * updating the status. Reset still cancels pending validation.
-   * @default false
-   */
-  keepSubmitStatus?: boolean
-  /**
-   * Keep the attempt count. A positive count keeps fields touched.
-   * @default false
-   */
-  keepSubmissionAttempts?: boolean
-}
-
 export interface FormGroupState<
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
@@ -337,6 +330,6 @@ export interface FormGroupApi<
    * `onSubmitInvalid` calls `preventThrow()`.
    */
   handleSubmit: HandleSubmitFn<TGroupValue, SubmitMetaOf<TForm>>
-  /** Restore group defaults and reset only this group's submission state. */
-  reset: (opts?: FormGroupResetOptions) => void
+  /** Reset this group's values, defaults and submission state independently. */
+  reset: ResetFn<TGroupValue>
 }

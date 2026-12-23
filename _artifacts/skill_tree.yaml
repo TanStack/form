@@ -35,12 +35,31 @@ skills:
       path: skills/form-options/SKILL.md,
       description:
         'Use when choosing or sharing typed TanStack Form options, defining
-        initial values, resetting after a save, choosing submission metadata,
-        understanding recursive field value inference, or deciding between
-        formOptions, strictSchema, and looseSchema in any framework adapter.',
+        initial values, resetting a field, resetting after a save, choosing
+        submission metadata, understanding recursive field value inference, or
+        deciding between formOptions, strictSchema, and looseSchema in any
+        framework adapter.',
       sources:
         [
           TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts,
+          TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts,
+          TanStack/form:packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts,
+          TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts,
+          TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts,
+          TanStack/form:packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts,
+          TanStack/form:packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts,
+          TanStack/form:packages/vue-form/src/VueForm/fieldView.lib.ts,
+          TanStack/form:packages/react-form/tests/public/field-state/ResetFieldErrors.tsx,
+          TanStack/form:packages/react-form/tests/public/field-state/reset-field-errors.spec.tsx,
+          TanStack/form:packages/form-core/tests/FormApi/FormApi.lib.spec.ts,
+          TanStack/form:packages/form-core/tests/FormApi/submission-handling.spec.ts,
+          TanStack/form:packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts,
+          TanStack/form:examples/angular/query-integration/src/app.component.ts,
+          TanStack/form:examples/lit/query-integration/src/index.ts,
+          TanStack/form:examples/preact/query-integration/src/app.tsx,
+          TanStack/form:examples/react/query-integration/src/app.tsx,
+          TanStack/form:examples/solid/query-integration/src/App.tsx,
+          TanStack/form:examples/svelte/query-integration/src/QueryForm.svelte,
           TanStack/form:packages/form-core/src/FormApi/formState.lib.ts,
           TanStack/form:packages/form-core/src/utils.lib.ts,
           TanStack/form:packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx,
@@ -146,6 +165,7 @@ skills:
         visibility.',
       sources:
         [
+          TanStack/form:INVARIANTS.md,
           TanStack/form:packages/form-core/src/pipeline/validation/serverValidation.lib.ts,
           TanStack/form:packages/form-core/src/pipeline/validation/selection.lib.ts,
           TanStack/form:packages/form-core/src/validation/routedErrors.lib.ts,
@@ -311,6 +331,7 @@ skills:
         array errors and meta state.',
       sources:
         [
+          TanStack/form:INVARIANTS.md,
           TanStack/form:docs/framework/react/guides/array-fields.md,
           TanStack/form:docs/arrays.md,
           TanStack/form:packages/react-form/src/ReactForm/Components.public.ts,
@@ -338,6 +359,7 @@ skills:
         reusable sections with registered app controls.',
       sources:
         [
+          TanStack/form:INVARIANTS.md,
           TanStack/form:packages/react-form/src/FieldGroup/withFields.public.ts,
           TanStack/form:packages/react-form/src/AppForm/createFormHook.public.ts,
           TanStack/form:packages/react-form/src/FieldGroup/FieldGroupApi.public.ts,
@@ -364,6 +386,7 @@ skills:
         useSelector, and ArrayField.',
       sources:
         [
+          TanStack/form:INVARIANTS.md,
           TanStack/form:packages/react-form/src/types.public.ts,
           TanStack/form:docs/framework/react/guides/form-state.md,
           TanStack/form:packages/react-form/src/Subscribe.public.tsx,
@@ -390,7 +413,14 @@ skills:
         across unmounted steps.',
       sources:
         [
+          TanStack/form:INVARIANTS.md,
           TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts,
+          TanStack/form:packages/form-core/src/FormGroupApi/formGroupReset.lib.ts,
+          TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts,
+          TanStack/form:packages/form-core/src/FormApi/formSubmit.public.ts,
+          TanStack/form:packages/form-core/src/FieldApi/fieldState.lib.ts,
+          TanStack/form:packages/form-core/src/FieldApi/fieldTraversal.lib.ts,
+          TanStack/form:packages/form-core/src/FieldApi/fieldTree.lib.ts,
           TanStack/form:packages/form-core/src/FormGroupApi/formGroupState.lib.ts,
           TanStack/form:packages/react-form/tests/public/touched-state/SubmissionTouch.tsx,
           TanStack/form:packages/react-form/tests/public/touched-state/touched-state.spec.tsx,
@@ -439,6 +469,7 @@ skills:
         reusable controls by field value type.',
       sources:
         [
+          TanStack/form:INVARIANTS.md,
           TanStack/form:docs/overview.md,
           TanStack/form:docs/framework/react/guides/splitting-forms.md,
           TanStack/form:docs/framework/react/guides/form-components.md,
@@ -480,6 +511,7 @@ skills:
         autosave, or canceling asynchronous listener work.',
       sources:
         [
+          TanStack/form:INVARIANTS.md,
           TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts,
           TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts,
           TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts,
@@ -519,6 +551,7 @@ skills:
         values and field errors before hydration in the App Router.',
       sources:
         [
+          TanStack/form:INVARIANTS.md,
           TanStack/form:packages/react-form-nextjs/src/*,
           TanStack/form:packages/react-form-nextjs/tests/public/next-actions/*,
           TanStack/form:packages/react-form-nextjs/tests/public/form-submit/*,
@@ -551,6 +584,7 @@ skills:
         restoring values and field errors after a Start redirect.',
       sources:
         [
+          TanStack/form:INVARIANTS.md,
           TanStack/form:packages/react-form-start/package.json,
           TanStack/form:packages/react-form-start/src/*,
           TanStack/form:packages/react-form-start/tests/public/start-submit/*,
@@ -583,6 +617,10 @@ skills:
         a framework without a suitable TanStack Form integration.,
       sources:
         [
+          TanStack/form:INVARIANTS.md,
+          TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts,
+          TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts,
+          TanStack/form:packages/form-core/tests/FormApi/FormApi.lib.spec.ts,
           TanStack/form:packages/form-core/src/FormApi/initializeForm.lib.ts,
           TanStack/form:packages/form-core/src/submissionError.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/formServerState.public.ts,

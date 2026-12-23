@@ -1,3 +1,4 @@
+import { getContainingFormGroup } from '@tanstack/form-core/internals'
 import type { AnyValidatorInstance } from '@tanstack/form-core/internals'
 import type { ValidatorsWithoutTriggersSuspicion } from '../../../eventClientTypes'
 import type { FieldDebugCase } from './types'
@@ -27,7 +28,7 @@ export const validatorsWithoutTriggers = {
       (validatorIndex) => ({ scope: 'field', validatorIndex }),
     )
 
-    const group = field._getFormGroup()
+    const group = getContainingFormGroup(field)
     if (group) {
       appendValidatorsWithoutTriggers(
         validators,

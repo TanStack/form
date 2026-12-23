@@ -5,9 +5,7 @@ title: ValidationSuccess
 
 ```ts
 type ValidationSuccess = 
-  | null
-  | undefined
-  | false
+  | ValidValidationResult
   | void
 | ValidationOutput<unknown>;
 ```

@@ -3,7 +3,7 @@ id: FieldMeta
 title: FieldMeta
 ---
 
-Defined in: [FieldApi/FieldApi.public.ts:38](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L38)
+Defined in: [FieldApi/FieldApi.public.ts:39](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L39)
 
 ## Extends
 
@@ -23,7 +23,7 @@ Defined in: [FieldApi/FieldApi.public.ts:38](https://github.com/TanStack/form/bl
 errors: FieldErrors<TFieldError>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:48](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L48)
+Defined in: [FieldApi/FieldApi.public.ts:49](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L49)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [FieldApi/FieldApi.public.ts:48](https://github.com/TanStack/form/bl
 isBlurred: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:17](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L17)
+Defined in: [FieldApi/FieldApi.public.ts:18](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L18)
 
 #### Inherited from
 
@@ -47,7 +47,7 @@ Defined in: [FieldApi/FieldApi.public.ts:17](https://github.com/TanStack/form/bl
 isDefaultValue: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:40](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L40)
+Defined in: [FieldApi/FieldApi.public.ts:41](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L41)
 
 ***
 
@@ -57,7 +57,7 @@ Defined in: [FieldApi/FieldApi.public.ts:40](https://github.com/TanStack/form/bl
 isDirty: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:16](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L16)
+Defined in: [FieldApi/FieldApi.public.ts:17](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L17)
 
 #### Inherited from
 
@@ -71,7 +71,7 @@ Defined in: [FieldApi/FieldApi.public.ts:16](https://github.com/TanStack/form/bl
 isInvalid: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:43](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L43)
+Defined in: [FieldApi/FieldApi.public.ts:44](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L44)
 
 ***
 
@@ -81,7 +81,7 @@ Defined in: [FieldApi/FieldApi.public.ts:43](https://github.com/TanStack/form/bl
 isPristine: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:39](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L39)
+Defined in: [FieldApi/FieldApi.public.ts:40](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L40)
 
 ***
 
@@ -91,7 +91,7 @@ Defined in: [FieldApi/FieldApi.public.ts:39](https://github.com/TanStack/form/bl
 isSelfDirty: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:42](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L42)
+Defined in: [FieldApi/FieldApi.public.ts:43](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L43)
 
 ***
 
@@ -101,7 +101,7 @@ Defined in: [FieldApi/FieldApi.public.ts:42](https://github.com/TanStack/form/bl
 isSelfTouched: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:41](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L41)
+Defined in: [FieldApi/FieldApi.public.ts:42](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L42)
 
 ***
 
@@ -111,7 +111,7 @@ Defined in: [FieldApi/FieldApi.public.ts:41](https://github.com/TanStack/form/bl
 isSelfValid: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:44](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L44)
+Defined in: [FieldApi/FieldApi.public.ts:45](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L45)
 
 ***
 
@@ -121,7 +121,7 @@ Defined in: [FieldApi/FieldApi.public.ts:44](https://github.com/TanStack/form/bl
 isSelfValidating: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:45](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L45)
+Defined in: [FieldApi/FieldApi.public.ts:46](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L46)
 
 ***
 
@@ -131,7 +131,7 @@ Defined in: [FieldApi/FieldApi.public.ts:45](https://github.com/TanStack/form/bl
 isTouched: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:15](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L15)
+Defined in: [FieldApi/FieldApi.public.ts:16](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L16)
 
 #### Inherited from
 
@@ -145,7 +145,7 @@ Defined in: [FieldApi/FieldApi.public.ts:15](https://github.com/TanStack/form/bl
 isValid: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:46](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L46)
+Defined in: [FieldApi/FieldApi.public.ts:47](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L47)
 
 ***
 
@@ -155,7 +155,7 @@ Defined in: [FieldApi/FieldApi.public.ts:46](https://github.com/TanStack/form/bl
 isValidating: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:18](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L18)
+Defined in: [FieldApi/FieldApi.public.ts:19](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L19)
 
 #### Inherited from
 
@@ -169,7 +169,7 @@ Defined in: [FieldApi/FieldApi.public.ts:18](https://github.com/TanStack/form/bl
 original: OriginalFieldMeta<TFieldError>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:49](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L49)
+Defined in: [FieldApi/FieldApi.public.ts:50](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L50)
 
 ***
 
@@ -179,4 +179,4 @@ Defined in: [FieldApi/FieldApi.public.ts:49](https://github.com/TanStack/form/bl
 subfields: SubfieldsMeta;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:47](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L47)
+Defined in: [FieldApi/FieldApi.public.ts:48](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L48)

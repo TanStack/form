@@ -42,10 +42,10 @@ Library-managed. Do not specify explicitly.
 
 ## Properties
 
-### \[VALIDATION\_OUTPUT\]
+### \[validationOutputSymbol\]
 
 ```ts
-readonly [VALIDATION_OUTPUT]: TOutput;
+readonly [validationOutputSymbol]: TOutput;
 ```
 
 Defined in: [validation/results/results.public.ts:41](https://github.com/TanStack/form/blob/main/packages/form-core/src/validation/results/results.public.ts#L41)

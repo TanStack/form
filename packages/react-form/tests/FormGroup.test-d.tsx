@@ -8,6 +8,7 @@ import type {
   FormGroupApi,
   ScopedErrorTypes,
   StandardSchemaV1Issue,
+  SubmitResetFn,
   ValidationIssue,
 } from '../src'
 
@@ -37,7 +38,15 @@ function FormGroupTypes() {
         }),
       },
     ],
-    onSubmit: () => 'submitted' as const,
+    onSubmit: ({ reset, value }) => {
+      expectTypeOf(reset).toEqualTypeOf<SubmitResetFn<typeof value>>()
+      // @ts-expect-error Replacement values must be complete
+      reset({ budget: 2 })
+      return 'submitted' as const
+    },
+    onSubmitInvalid: ({ reset, value }) => {
+      expectTypeOf(reset).toEqualTypeOf<SubmitResetFn<typeof value>>()
+    },
   })
 
   return (
@@ -68,10 +77,16 @@ function FormGroupTypes() {
       ]}
     >
       {(group) => {
+        // @ts-expect-error Removed reset option
+        form.reset(undefined, { updateDefaultValues: false })
         expectTypeOf(form.state.isSubmitted).toEqualTypeOf<boolean>()
-        group.reset({ keepSubmitStatus: true, keepSubmissionAttempts: true })
-        // @ts-expect-error Only form resets accept replacement defaults
-        group.reset({ updateDefaultValues: false })
+        group.reset(undefined, {
+          keepSubmission: true,
+          keepSubmissionAttempts: true,
+        })
+        group.reset({ name: '', emails: [] }, { keepDefaultValues: true })
+        // @ts-expect-error Options belong in the second argument
+        group.reset({ keepSubmission: true })
         expectTypeOf(group.atom.get().values.name).toEqualTypeOf<string>()
         group.state.values.name
         expectTypeOf(group.state.isTouched).toEqualTypeOf<boolean>()
@@ -170,7 +185,11 @@ function FormGroupSubmitTypes() {
           triggers: [],
         },
       ]}
-      onSubmit={({ validatorOutputs, groupApi }) => {
+      onSubmit={({ validatorOutputs, groupApi, reset }) => {
+        expectTypeOf(reset).toEqualTypeOf<SubmitResetFn<GuestDetails>>()
+        reset(groupApi.value)
+        // @ts-expect-error Only ordinary resets accept keepSubmission
+        reset(undefined, { keepSubmission: true })
         expectTypeOf(validatorOutputs['length']).toEqualTypeOf<2>()
         expectTypeOf(validatorOutputs[0]).toEqualTypeOf<{
           nameLength: number
@@ -181,6 +200,7 @@ function FormGroupSubmitTypes() {
         >()
       }}
       onSubmitInvalid={(context) => {
+        expectTypeOf(context.reset).toEqualTypeOf<SubmitResetFn<GuestDetails>>()
         expectTypeOf(context.reason).toEqualTypeOf<'validation' | 'exception'>()
         expectTypeOf(context.source).toEqualTypeOf<'validators' | 'onSubmit'>()
         expectTypeOf(context.error).toEqualTypeOf<unknown>()

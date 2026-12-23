@@ -4,23 +4,23 @@ The first batch covers shared form configuration and validation in `@tanstack/fo
 
 ## Domains and skill inventory
 
-| Domain             | Skill                      | Type      | Coverage                                                                                                  |
-| ------------------ | -------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
-| Form configuration | `form-options`             | core      | Shared options, inferred defaults, schema helpers, submit metadata, resets after saving, recursive types. |
-| Validation         | `schema-validation`        | core      | Standard Schema providers, parsing helpers, mutable errors, transforms, parsed submission output.         |
-| Validation         | `validation`               | core      | Interaction and submission timing, predicates, async checks, error routing, watches, submission metadata. |
-| Form side effects  | `listeners`                | core      | Dependent updates, event scope, watches, debounce, async cancellation, submission metadata.               |
-| Form configuration | `async-initial-values`     | framework | Async defaults, touched edits, refetch policies, record changes, reset.                                   |
-| React composition  | `app-forms`                | framework | Registered field/form controls, injected props, value matching, shared defaults, error inference.         |
-| React composition  | `splitting-forms`          | framework | Typed form props, value-specific field controls, shared options, one parent form instance.                |
-| React composition  | `form-context`             | framework | Typed providers and hooks, shared error types, nearest owner, explicit subscriptions.                     |
-| React fields       | `arrays`                   | framework | Array controls, element inference, structural methods, stable keys, meta subscriptions.                   |
-| React composition  | `field-groups`             | framework | Virtual field contracts, bindings, watched paths, composition, registered controls.                       |
-| React rendering    | `subscriptions`            | framework | Subscribe and useSelector, atom shapes, snapshot reads, component scope.                                  |
-| React composition  | `form-groups`              | framework | Step navigation, scoped submission and reset, relative paths, final validation after step unmount.        |
-| Server submission  | `custom-server-submission` | core      | Custom transport, server validation, native snapshots, result handling and resets.                        |
-| Server submission  | `nextjs-server-actions`    | framework | Next.js Server Actions, typed submission, FormData decoding and safe native restoration.                  |
-| Server submission  | `start-server-functions`   | framework | Start server functions, route POSTs, redirects and one-time loader state.                                 |
+| Domain             | Skill                      | Type      | Coverage                                                                                                    |
+| ------------------ | -------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
+| Form configuration | `form-options`             | core      | Shared options, inferred defaults, schema helpers, submit metadata, field and form resets, recursive types. |
+| Validation         | `schema-validation`        | core      | Standard Schema providers, parsing helpers, mutable errors, transforms, parsed submission output.           |
+| Validation         | `validation`               | core      | Interaction and submission timing, predicates, async checks, error routing, watches, submission metadata.   |
+| Form side effects  | `listeners`                | core      | Dependent updates, event scope, watches, debounce, async cancellation, submission metadata.                 |
+| Form configuration | `async-initial-values`     | framework | Async defaults, touched edits, refetch policies, record changes, reset.                                     |
+| React composition  | `app-forms`                | framework | Registered field/form controls, injected props, value matching, shared defaults, error inference.           |
+| React composition  | `splitting-forms`          | framework | Typed form props, value-specific field controls, shared options, one parent form instance.                  |
+| React composition  | `form-context`             | framework | Typed providers and hooks, shared error types, nearest owner, explicit subscriptions.                       |
+| React fields       | `arrays`                   | framework | Array controls, element inference, structural methods, stable keys, meta subscriptions.                     |
+| React composition  | `field-groups`             | framework | Virtual field contracts, bindings, watched paths, composition, registered controls.                         |
+| React rendering    | `subscriptions`            | framework | Subscribe and useSelector, atom shapes, snapshot reads, component scope.                                    |
+| React composition  | `form-groups`              | framework | Step navigation, scoped submission and reset, relative paths, final validation after step unmount.          |
+| Server submission  | `custom-server-submission` | core      | Custom transport, server validation, native snapshots, result handling and resets.                          |
+| Server submission  | `nextjs-server-actions`    | framework | Next.js Server Actions, typed submission, FormData decoding and safe native restoration.                    |
+| Server submission  | `start-server-functions`   | framework | Start server functions, route POSTs, redirects and one-time loader state.                                   |
 
 The five core skills ship under `packages/form-core/skills/<name>/SKILL.md`; React skills ship under `packages/react-form/skills/<name>/SKILL.md`. The two framework-specific server skills and their example files ship with `@tanstack/react-form-nextjs` and `@tanstack/react-form-start` respectively. Provider details live in `schema-validation/references/schema-providers.md`. The skills link to each other only when another task becomes relevant; none requires loading the full batch.
 

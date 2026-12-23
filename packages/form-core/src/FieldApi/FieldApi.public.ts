@@ -1,3 +1,4 @@
+import type { ResetFieldOptions } from '../FormApi/FormApiFieldMethods.types.public'
 import type {
   ScopedErrorTypes,
   ToFieldError,
@@ -206,7 +207,8 @@ export interface FieldApi<
 
   handleBlur: FieldVoidFn
 
-  reset: FieldVoidFn
+  /** Restore the default value and optionally keep errors on this field only. */
+  reset: (options?: ResetFieldOptions) => void
 }
 
 export interface FieldApiOptions<

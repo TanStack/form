@@ -40,11 +40,11 @@ export function App() {
 
   const form = useForm({
     defaultValues: userQuery.data ?? emptyUser,
-    onSubmit: async ({ formApi, value }) => {
+    onSubmit: async ({ reset, value }) => {
       await saveUserMutation.mutateAsync(value)
 
       // Pass optimistic values to the form so that it doesn't show old values
-      formApi.reset(value)
+      reset(value)
     },
     // Only show errors if the field has been touched
     errorVisibility: ({ fieldState }) => fieldState.meta.isTouched,

@@ -76,7 +76,7 @@ export function GroupSubmissionErrors({
           </group.Subscribe>
           <button
             type="button"
-            onClick={() => group.reset({ keepSubmitStatus: true })}
+            onClick={() => group.reset(undefined, { keepSubmission: true })}
           >
             Keep status
           </button>

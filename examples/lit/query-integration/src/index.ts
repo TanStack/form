@@ -90,9 +90,9 @@ export class TanStackQueryForm extends LitElement {
     return {
       ...userFormOptions,
       defaultValues,
-      onSubmit: async ({ formApi, value }) => {
+      onSubmit: async ({ reset, value }) => {
         await this.saveUser.mutate(value)
-        formApi.reset(value)
+        reset(value)
       },
     }
   }

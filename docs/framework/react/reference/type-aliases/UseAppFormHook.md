@@ -4,10 +4,10 @@ title: UseAppFormHook
 ---
 
 ```ts
-type UseAppFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(options) => TanStackFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, TComponents>;
+type UseAppFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta, TLocalFields>(options) => TanStackFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, WithLocalFields<TComponents, TLocalFields>>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:91](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L91)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:92](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L92)
 
 ## Type Parameters
 
@@ -37,12 +37,16 @@ Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:91](https:
 
 `TSubmitMeta` = `undefined`
 
+### TLocalFields
+
+`TLocalFields` *extends* [`ReactComponentTree`](ReactComponentTree.md) \| `undefined` = `undefined`
+
 ## Parameters
 
 ### options
 
-`FormOptions`\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `unknown`, `TSubmitMeta`\>
+[`AppFormOptions`](../interfaces/AppFormOptions.md)\<`TFormData`, `TValidatorConfig`, `TValidators`, `TSubmitReturn`, `TSubmitMeta`, `TLocalFields`\>
 
 ## Returns
 
-[`TanStackFormApi`](TanStackFormApi.md)\<`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TSubmitMeta`\>, `TComponents`\>
+[`TanStackFormApi`](TanStackFormApi.md)\<`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TSubmitMeta`\>, `WithLocalFields`\<`TComponents`, `TLocalFields`\>\>

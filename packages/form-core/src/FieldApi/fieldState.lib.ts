@@ -1,4 +1,5 @@
 import { createFormStateProxy } from '../FormApi/formState.lib'
+import { getContainingFormGroup } from './fieldTraversal.lib'
 import type { FormMetaCountKey } from './RootFieldApi.lib'
 import type {
   AnyFieldMeta as AnyPublicFieldMeta,
@@ -252,7 +253,7 @@ function shouldDisplayErrors({
   isSomeTouched: boolean
 }): boolean {
   if (!field || !errorVisibility) return true
-  const group = field._getFormGroup()
+  const group = getContainingFormGroup(field)
   const stateOverrides = group?._getScopedFormStateOverrides()
 
   return errorVisibility({
@@ -311,7 +312,8 @@ export function getFieldTouchState(
 
   if (field) {
     const formAttempts = field.form._atoms.meta.submissionAttempts.get()
-    const groupAttempts = field._getFormGroup()?._submissionAttempts.get() ?? 0
+    const groupAttempts =
+      getContainingFormGroup(field)?._submissionAttempts.get() ?? 0
 
     isSubmitted = formAttempts > 0 || groupAttempts > 0
   }

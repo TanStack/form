@@ -17,6 +17,8 @@ Before analyzing or changing this repository, read and follow
 pull request, and changeset requirements apply to AI-assisted work as well as
 human-authored work.
 
+Read [INVARIANTS.md](./INVARIANTS.md) before changing form behavior or tests.
+
 Keep every change focused on one topic. Understand and verify all generated
 code, run the required checks, and provide a concise pull request description
 that follows the repository template.

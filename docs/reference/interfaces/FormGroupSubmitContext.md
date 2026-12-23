@@ -3,7 +3,7 @@ id: FormGroupSubmitContext
 title: FormGroupSubmitContext
 ---
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:35](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L35)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:40](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L40)
 
 Gives the group's `onSubmit` callback its submitted values, validator outputs,
 form and group APIs, and error helpers after group submission validation succeeds.
@@ -59,7 +59,7 @@ Library-managed. Do not specify explicitly.
 createErrorMap: CreateSubmitErrorMapFn<TGroupValue>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:165](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L165)
+Defined in: [FormApi/formSubmit.public.ts:142](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L142)
 
 Builds a mutable map of submission errors from optional initial errors.
 
@@ -102,7 +102,7 @@ formOptions({
 createValidationError: CreateValidationErrorFn<TGroupValue>;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:135](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L135)
+Defined in: [FormApi/formSubmit.public.ts:112](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L112)
 
 Wraps existing errors so `onSubmit` can return them as validation errors.
 Calling this helper alone does not update validation state.
@@ -143,7 +143,7 @@ formOptions({
 formApi: FormApi<TFormData, TFormError, TSubmitMeta>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:58](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L58)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:63](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L63)
 
 The form containing this group.
 
@@ -160,7 +160,7 @@ from the group values in `formApi.state.values`.
 groupApi: FormGroupApi<TGroupValue, TGroupError, FormApi<TFormData, TFormError, TSubmitMeta>>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:66](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L66)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:71](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L71)
 
 The group handling this submission.
 
@@ -177,9 +177,12 @@ be equal.
 meta: TSubmitMeta;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:92](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L92)
+Defined in: [FormApi/formSubmit.public.ts:189](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L189)
 
-Metadata selected when this submission attempt started.
+The metadata passed to `handleSubmit` for this submission.
+
+If you omit the argument or pass `undefined`, both forms and groups
+use the form's `onSubmitMeta` value at the start of the submission.
 
 #### Inherited from
 
@@ -222,27 +225,70 @@ Parses with synchronous or asynchronous schemas and always returns a promise.
 
 ***
 
+### reset
+
+```ts
+reset: SubmitResetFn<TGroupValue>;
+```
+
+Defined in: [FormApi/formSubmit.public.ts:182](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L182)
+
+Resets the submitting form or group and keeps the submission outcome by default.
+Optionally pass new default values as the first argument.
+
+#### Remarks
+
+**Important:** `reset` has no effect once the form or group unmounts, resets,
+or starts another submission.
+
+#### Example
+
+```ts
+// Restore the defaults and reset the attempt count to zero.
+reset()
+
+// Replace both the current values and the defaults.
+reset({ name: 'Ada' })
+
+// Change the current values but keep the original defaults.
+reset({ name: 'Ada' }, { keepDefaultValues: true })
+
+// Restore the defaults and keep the attempt count.
+reset(undefined, { keepSubmissionAttempts: true })
+
+// Clear the outcome and abort the running callback's signal.
+reset(undefined, { discardSubmission: true })
+```
+
+#### Inherited from
+
+[`BaseSubmitContext`](BaseSubmitContext.md).[`reset`](BaseSubmitContext.md#reset)
+
+***
+
 ### signal
 
 ```ts
 signal: AbortSignal;
 ```
 
-Defined in: [FormApi/formSubmit.public.ts:107](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L107)
+Defined in: [FormApi/formSubmit.public.ts:206](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L206)
 
-Signals when this submission attempt is invalidated.
+An abort signal you can pass to cancellable work such as `fetch`.
+If `onSubmitInvalid` runs for this submission, it receives the same signal.
 
-- A newer submission of the same form or group aborts the signal.
-- A reset or unmount also aborts it.
-- Field edits during a submission do not abort the signal.
-- The same signal is passed to this attempt's `onSubmitInvalid`, if it runs.
+While submission is in progress, the signal aborts if the same form or
+group unmounts or starts another submission. Field edits leave it active.
+
+The callback's `reset` helper aborts the signal only if you set
+`discardSubmission: true`. Calling `form.reset()` or `group.reset()` aborts
+it unless you set `keepSubmission: true`.
 
 #### Remarks
 
-**Important:** Aborting prevents submission results from updating form or
-group state. Callbacks already started are still awaited, and their
-exceptions retain normal handling. Use the signal to stop external work
-that supports cancellation.
+**Important:** After the signal aborts, the form or group ignores this
+submission's results when updating its state. `handleSubmit()` still waits
+for running callbacks and handles their exceptions as usual.
 
 #### Inherited from
 
@@ -256,7 +302,7 @@ that supports cancellation.
 validatorOutputs: TOutputs;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:98](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L98)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:103](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L103)
 
 Outputs from this submission's group validators, in validators array order.
 
@@ -293,7 +339,7 @@ Outputs from this submission's group validators, in validators array order.
 value: TGroupValue;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:50](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L50)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:55](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L55)
 
 The group values captured when this submission started, without schema
 transformations applied.

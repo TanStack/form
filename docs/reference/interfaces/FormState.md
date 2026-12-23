@@ -130,7 +130,7 @@ Use `isDefaultValue` to compare current values with their defaults.
 isSubmitSuccessful: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:119](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L119)
+Defined in: [FormApi/FormApi.public.ts:125](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L125)
 
 Whether the last completed form submission succeeded.
 
@@ -139,7 +139,21 @@ validation errors or exceptions.
 
 - The previous result remains while a new attempt runs.
 - Superseded or canceled attempts cannot update this flag.
-- The flag starts as `false`. Resetting or unmounting the form clears it.
+- A restored server submission sets the initial outcome.
+
+***
+
+### isSubmitted
+
+```ts
+isSubmitted: boolean;
+```
+
+Defined in: [FormApi/FormApi.public.ts:114](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L114)
+
+Whether a submission has completed, including a failed submission.
+Canceled attempts leave the previous outcome unchanged. Reset clears
+both outcome flags unless you pass `keepSubmission: true`.
 
 ***
 
@@ -170,7 +184,7 @@ Whether at least one field is touched.
 
 - Field changes and blurs mark fields touched by default.
 - Attempting to submit the form touches all fields.
-- Resetting the form clears touched state.
+- Resetting the form clears touched state
 
 ***
 
@@ -196,7 +210,7 @@ errors. Equivalent to `!isInvalid`.
 isValidating: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:126](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L126)
+Defined in: [FormApi/FormApi.public.ts:132](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L132)
 
 Whether any form, form group, or field validation is pending.
 
@@ -211,13 +225,13 @@ Pending validation alone does not make `canSubmit` `false`.
 submissionAttempts: number;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:135](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L135)
+Defined in: [FormApi/FormApi.public.ts:141](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L141)
 
 Number of form submission attempts recorded, including failed or canceled
 attempts.
 
 - Each `handleSubmit()` call increments the count before validation.
-- `formApi.reset()` sets the count to `0`.
+- `formApi.reset()` sets the count to `0` unless you keep submission attempts.
 - Form group submissions do not increment this count.
 
 ***

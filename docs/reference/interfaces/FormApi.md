@@ -3,7 +3,7 @@ id: FormApi
 title: FormApi
 ---
 
-Defined in: [FormApi/FormApi.public.ts:206](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L206)
+Defined in: [FormApi/FormApi.public.ts:286](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L286)
 
 Type-safe methods for reading, updating, and resetting individual field
 values.
@@ -36,7 +36,7 @@ Library-managed. Do not specify explicitly.
 atom: ReadonlyAtom<FormState<TFormData, TFormError>>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:219](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L219)
+Defined in: [FormApi/FormApi.public.ts:299](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L299)
 
 Read-only atom containing reactive `FormState` snapshots.
 
@@ -79,7 +79,7 @@ formApi.clearFieldValues('items')
 readonly defaultValues: TFormData;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:223](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L223)
+Defined in: [FormApi/FormApi.public.ts:303](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L303)
 
 The current baseline values used by `reset()` and `isDefaultValue`.
 
@@ -120,7 +120,7 @@ formApi.filterFieldValues('items', (item) => item % 2 === 0)
 readonly formId: string;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:230](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L230)
+Defined in: [FormApi/FormApi.public.ts:310](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L310)
 
 Stable identifier supplied by `FormOptions.formId` or generated at
 creation.
@@ -135,7 +135,7 @@ It is preserved across option updates until a new `formId` is supplied.
 getFieldValue: GetFieldValueFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiFieldMethods.types.public.ts:114](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L114)
+Defined in: [FormApi/FormApiFieldMethods.types.public.ts:122](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L122)
 
 Reads the current value at a field path.
 
@@ -164,7 +164,7 @@ be resolved at runtime.
 handleSubmit: HandleSubmitFn<TFormData, TSubmitMeta>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:281](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L281)
+Defined in: [FormApi/FormApi.public.ts:362](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L362)
 
 Runs submission validation and submits current values when validation
 succeeds.
@@ -183,8 +183,9 @@ Each call starts a fresh attempt with its own promise and captured values,
 superseding the form's pending attempt. Later edits do not cancel it or
 replace its captured values. Group submissions remain independent.
 
-Supersession, reset, unmount, or server-state replacement aborts the attempt's
-callback signal and pending validation. Cancellation before callbacks start
+A newer submission or unmount aborts the attempt. Reset does too unless
+callbacks have started and you pass `keepSubmission: true`.
+Cancellation before callbacks start
 resolves with `[]`. Callbacks already started are still awaited with normal
 error handling, while their results cannot update form state. Submission
 state tracks only the current attempt.
@@ -354,20 +355,41 @@ formApi.replaceFieldValue('items', 1, 'new item')
 reset: ResetFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:296](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L296)
+Defined in: [FormApi/FormApi.public.ts:396](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L396)
 
-Reset form values, metadata, validation state, and mounted fields.
+Resets the form to its current defaults or to the values you provide.
+Clears field metadata and errors, cancels pending validation, and
+marks the form as pristine.
 
-`reset()` restores the current `defaultValues`.
+Values you pass become the new `defaultValues` unless you set
+`keepDefaultValues: true`.
 
-`reset(values)` sets the current values and also updates `defaultValues`
-to those values. This can apply expected values immediately while fresh
-data is fetched from the backend.
+Reset clears the submission outcome and sets `submissionAttempts` to
+zero. Use `keepSubmission` to keep the outcome and `keepSubmissionAttempts`
+to keep the count. Neither option preserves group submissions.
 
-Results from validation or submission work pending at reset are discarded.
+#### Remarks
 
-Pass `{ updateDefaultValues: false }` as the options argument to preserve
-the existing `defaultValues` when supplying values.
+**Important:** Reset aborts a running submission callback's signal and
+prevents its result from updating the form unless you set
+`keepSubmission: true`. Reset returns immediately. `handleSubmit()`
+still waits for the callback.
+
+#### Example
+
+```ts
+// Discard edits and restore the current defaults.
+form.reset()
+
+// Make the saved values the defaults for future resets.
+form.reset(savedValues)
+
+// Load a draft that the next reset() will discard.
+form.reset(draft, { keepDefaultValues: true })
+
+// Restore defaults and keep the submission outcome.
+form.reset(undefined, { keepSubmission: true })
+```
 
 ***
 
@@ -377,7 +399,7 @@ the existing `defaultValues` when supplying values.
 resetField: ResetFieldFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiFieldMethods.types.public.ts:131](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L131)
+Defined in: [FormApi/FormApiFieldMethods.types.public.ts:137](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L137)
 
 Restores a field path from `defaultValues` and resets state for its field
 subtree.
@@ -389,9 +411,7 @@ it.
 #### Example
 
 ```ts
-formApi.setFieldValue('profile.name', 'Grace')
-formApi.resetField('profile.name')
-// `profile.name` is restored from `defaultValues`.
+formApi.resetField('password', { keepErrors: true })
 ```
 
 #### Inherited from
@@ -406,7 +426,7 @@ formApi.resetField('profile.name')
 setFieldValue: SetFieldValueFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApiFieldMethods.types.public.ts:99](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L99)
+Defined in: [FormApi/FormApiFieldMethods.types.public.ts:107](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts#L107)
 
 Updates the current value at a field path.
 
@@ -433,7 +453,7 @@ formApi.setFieldValue('visitCount', (count) => count + 1)
 readonly state: FormState<TFormData, TFormError>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:221](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L221)
+Defined in: [FormApi/FormApi.public.ts:301](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L301)
 
 Current values, validation status, and submission metadata.
 
@@ -476,7 +496,7 @@ formApi.swapFieldValues('items', 0, 2)
 validate: (signal) => Promise<FormattedValidationError<TFormData>[]>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:248](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L248)
+Defined in: [FormApi/FormApi.public.ts:328](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L328)
 
 Runs form-level validators enabled for the specified `'change'` or
 `'blur'` trigger.

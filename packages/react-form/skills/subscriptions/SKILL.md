@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:docs/framework/react/guides/form-state.md
   - TanStack/form:packages/react-form/src/Subscribe.public.tsx

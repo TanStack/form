@@ -21,6 +21,11 @@ export default defineConfig([
       'no-restricted-syntax': [
         'error',
         {
+          selector: "UpdateExpression[operator='++'][prefix=true]",
+          message:
+            'Write counter++ on its own line. If you need the updated value, read counter on the next line.',
+        },
+        {
           selector: "Identifier[name='IsAny']",
           message:
             'Prefer unknown extends T. If any and unknown require different behavior, inline the exact any check.',

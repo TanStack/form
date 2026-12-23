@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.4'
 requires: []
 sources:
+  - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/react-form-start/package.json
   - TanStack/form:packages/react-form-start/src/*
   - TanStack/form:packages/react-form-start/tests/public/start-submit/*
@@ -60,7 +61,7 @@ In `src/example/actions.ts`, import `createStartSubmit` from `../form` and call 
 
 For a hydrated-only form with data supplied by Start middleware, declare extra parameters after the submission context in `onSubmit`. For example, if authentication middleware supplies a user ID, register the middleware with `.middleware([auth])` and forward the ID with `.handler((ctx) => signup(ctx, ctx.context.userId))` and read the ID as the second argument of `onSubmit`. Keep the matching `.validator(signup.validator)` on the server function.
 
-The example shares the length check and reserves `admin` in the server `onSubmit`. Check availability using the trimmed name from `validatorOutputs[0].username`. Return `createValidationError({ fields: { username: 'Name taken' } })` to reject a submission. After saving, `reset(undefined, { keepSubmitStatus: true })` clears the input and retains success.
+The example shares the length check and reserves `admin` in the server `onSubmit`. Check availability using the trimmed name from `validatorOutputs[0].username`. Return `createValidationError({ fields: { username: 'Name taken' } })` to reject a submission. After saving, `reset()` clears the input and retains success.
 
 Both native strategies require `decode(formData)` to produce the editable value shape and `getValuesToRestore(value)` to select what the browser receives. Return a complete safe snapshot, blanking sensitive fields such as passwords, or `undefined` for defaults. A reset bypasses `getValuesToRestore`. Keep reset values, errors and success data safe to return too. A decoder rejection stops submission before the server validators run.
 
@@ -93,7 +94,7 @@ export const submitSignup = createServerFn({ method: 'POST' })
 export const getSignupState = createServerFn().handler(handler.getServerState)
 ```
 
-In `src/routes/index.tsx`, use `loader: () => getSignupState()` and read the result with `Route.useLoaderData()`. Pass it directly as `serverState` so the form can restore values, errors and submission status. Set `method="post"` and `action={submitSignup.url}` on the form. Give each input `name={field.name}` and render messages from `field.errors`. After hydration, call `event.preventDefault()` in the submit handler and let `form.handleSubmit()` send the values. The Start hook wraps them as `{ data: { value } }` and returns the server result.
+In `src/routes/index.tsx`, use `loader: () => getSignupState()` and read the result with `Route.useLoaderData()`. Pass it directly as `serverState` so the form can restore values, errors and submission status. Set `method="post"` and `action={submitSignup.url}` on the form. Give each input `name={field.name}` and render messages from `field.errors`. After hydration, call `event.preventDefault()` in the submit handler and let `form.handleSubmit()` send the values. If the loader revalidates during a hydrated submission, wait until the submission finishes before passing a new `serverState` result. The Start hook wraps them as `{ data: { value } }` and returns the server result.
 
 ## POST to the current route instead
 

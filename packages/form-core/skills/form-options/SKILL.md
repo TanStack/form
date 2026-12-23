@@ -1,7 +1,7 @@
 ---
 name: form-options
 description: Use when choosing or sharing typed TanStack Form options, defining
-  initial values, resetting after a save, choosing submission metadata, understanding recursive field value
+  initial values, resetting a field, resetting after a save, choosing submission metadata, understanding recursive field value
   inference, or deciding between formOptions, strictSchema, and looseSchema in
   any framework adapter.
 metadata:
@@ -11,6 +11,24 @@ metadata:
   library_version: '2.0.0-alpha.4'
 sources:
   - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts
+  - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
+  - TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts
+  - TanStack/form:packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts
+  - TanStack/form:packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts
+  - TanStack/form:packages/vue-form/src/VueForm/fieldView.lib.ts
+  - TanStack/form:packages/react-form/tests/public/field-state/ResetFieldErrors.tsx
+  - TanStack/form:packages/react-form/tests/public/field-state/reset-field-errors.spec.tsx
+  - TanStack/form:packages/form-core/tests/FormApi/FormApi.lib.spec.ts
+  - TanStack/form:packages/form-core/tests/FormApi/submission-handling.spec.ts
+  - TanStack/form:packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts
+  - TanStack/form:examples/angular/query-integration/src/app.component.ts
+  - TanStack/form:examples/lit/query-integration/src/index.ts
+  - TanStack/form:examples/preact/query-integration/src/app.tsx
+  - TanStack/form:examples/react/query-integration/src/app.tsx
+  - TanStack/form:examples/solid/query-integration/src/App.tsx
+  - TanStack/form:examples/svelte/query-integration/src/QueryForm.svelte
   - TanStack/form:packages/form-core/src/FormApi/formState.lib.ts
   - TanStack/form:packages/form-core/src/utils.lib.ts
   - TanStack/form:packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx
@@ -118,13 +136,23 @@ The `onSubmitMeta` option determines the metadata type for callbacks and `handle
 
 Each attempt captures its metadata before listeners and validation start. Updating the default while async validation is pending affects later attempts. The captured metadata reaches that attempt's validators, submit listeners, `onSubmit`, and `onSubmitInvalid`. Other events receive `undefined`; read [validation](../validation/SKILL.md) for event narrowing and metadata-dependent checks.
 
+## Reset one field
+
+Use `field.reset()` or `form.resetField('password')` to restore the default value and clear errors. In React, wrap the call in `onClick={() => field.reset()}` so the click event isn't passed as reset options.
+
+To clear a rejected password with an empty default and keep the submission error visible, call `formApi.resetField('password', { keepErrors: true })` in `onSubmitInvalid`. From the field itself, use `field.reset({ keepErrors: true })`. Only that field keeps its errors. Reset still clears subfield errors, resets dirty state, and cancels pending validation.
+
 ## Reset after saving
 
-Inside `onSubmit`, call `formApi.reset(savedValues, { keepSubmitStatus: true })` after a successful save. This makes the saved values the new defaults and lets the running callback finish updating the outcome. Pass `undefined` to return to the current defaults. If the whole form value can be `null`, `formApi.reset(null)` sets both the value and the defaults to `null`. To show replacement values while keeping the old defaults for the next reset, add `updateDefaultValues: false`.
+After saving, call `reset(savedValues)` from the client’s `onSubmit` callback. It immediately makes the complete saved values the new defaults and lets the submission finish. Use `reset()` to restore the current defaults or `reset(draft, { keepDefaultValues: true })` to show temporary values. For a nullable form, `reset(null)` sets both the value and defaults to `null`.
+
+Both `onSubmit` and `onSubmitInvalid` provide this helper. You can call it after the callback finishes. It stops working when a newer submission starts, the form unmounts, or you discard the submission. To clear the outcome and abort the running callback's signal, call `reset(undefined, { discardSubmission: true })`.
+
+Outside the callback, `form.reset()` discards the submission by default. Use `form.reset(undefined, { keepSubmission: true })` to preserve the outcome and let a running callback finish updating it. Reset always cancels pending validation.
+
+Both reset methods clear the attempt count by default. Pass `keepSubmissionAttempts: true` in the second argument when fields should stay touched and rules based on `submissionAttempts` should stay active.
 
 Use `isSubmitted` to tell whether an attempt has completed and `isSubmitSuccessful` to check its outcome. Both flags keep the previous result during a retry. Use `isSubmitting` for pending UI. Clearing errors leaves the last outcome intact.
-
-By default, reset clears the outcome and aborts the callback's signal. Even with `keepSubmitStatus`, reset cancels pending validation and clears the attempt count unless you also pass `keepSubmissionAttempts: true`. Keep the count when fields should stay touched and rules based on `submissionAttempts` should stay active.
 
 ## Type complete schema defaults
 
