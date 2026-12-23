@@ -175,14 +175,10 @@ export const defaultValidationLogic: ValidationLogicFn = (props) => {
       })
     }
     case 'submit': {
-      // Run change, blur, submit, server validation
+      // Run change, blur and submit validation. Server errors are kept until
+      // the value changes and passes validation.
       return props.runValidation({
-        validators: [
-          onChangeValidator,
-          onBlurValidator,
-          onSubmitValidator,
-          onServerValidator,
-        ],
+        validators: [onChangeValidator, onBlurValidator, onSubmitValidator],
         form: props.form,
       })
     }

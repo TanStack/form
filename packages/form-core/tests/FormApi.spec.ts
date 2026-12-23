@@ -31,6 +31,62 @@ describe('form api', () => {
     expect(form.state.errorMap.onServer).toBeUndefined()
   })
 
+  it('keeps a distributed submit field error on blur until the value changes', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    form.mount()
+    const field = new FieldApi({ form, name: 'name' })
+    field.mount()
+    form.setErrorMap({
+      onSubmit: { fields: { name: 'name is required' } },
+    } as never)
+
+    field.handleBlur()
+    expect(field.state.meta.errorMap.onSubmit).toBe('name is required')
+
+    field.handleChange('new name')
+    expect(field.state.meta.errorMap.onSubmit).toBeUndefined()
+  })
+
+  it('keeps a server error when change validation fails', () => {
+    const form = new FormApi({
+      defaultValues: { name: 'a' },
+      validators: {
+        onChange: ({ value }) =>
+          value.name === 'bad' ? 'invalid name' : undefined,
+      },
+    })
+    form.mount()
+    const field = new FieldApi({ form, name: 'name' })
+    field.mount()
+    form.setErrorMap({ onServer: 'taken' } as never)
+
+    field.handleChange('bad')
+    expect(form.state.errorMap.onChange).toBe('invalid name')
+    expect(form.state.errorMap.onServer).toBe('taken')
+
+    field.handleChange('good')
+    expect(form.state.errorMap.onChange).toBeUndefined()
+    expect(form.state.errorMap.onServer).toBeUndefined()
+  })
+
+  it('keeps a server error through submit validation', async () => {
+    const form = new FormApi({
+      defaultValues: { name: 'a' },
+      validators: {
+        onSubmit: () => undefined,
+      },
+    })
+    form.mount()
+    const field = new FieldApi({ form, name: 'name' })
+    field.mount()
+    form.setErrorMap({ onServer: 'taken' } as never)
+
+    await form.validate('submit')
+    expect(form.state.errorMap.onServer).toBe('taken')
+  })
+
   it('should get default form state when default values are passed', () => {
     const form = new FormApi({
       defaultValues: {

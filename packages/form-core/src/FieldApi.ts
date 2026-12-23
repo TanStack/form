@@ -1293,6 +1293,10 @@ export class FieldApi<
         field: AnyFieldApi,
         validateObj: SyncValidator<any>,
       ) => {
+        // The synthetic `server` validator only clears a stale server error when
+        // the value is valid; if an earlier validator in this pass errored, keep it.
+        if (validateObj.cause === 'server' && hasErrored) return
+
         const errorMapKey = getErrorMapKey(validateObj.cause)
 
         const fieldLevelError = validateObj.validate
@@ -1354,7 +1358,7 @@ export class FieldApi<
     if (
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
       this.state.meta.errorMap?.[submitErrKey] &&
-      cause !== 'submit' &&
+      cause === 'change' &&
       !hasErrored
     ) {
       this.setMeta((prev) => ({

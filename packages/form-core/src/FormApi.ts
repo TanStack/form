@@ -2006,6 +2006,10 @@ export class FormApi<
       for (const validateObj of validates) {
         if (!validateObj.validate) continue
 
+        // The synthetic `server` validator only clears a stale server error when
+        // the value is valid; if an earlier validator in this pass errored, keep it.
+        if (validateObj.cause === 'server' && hasErrored) continue
+
         const rawError = this.runValidator({
           validate: validateObj.validate,
           value: {
