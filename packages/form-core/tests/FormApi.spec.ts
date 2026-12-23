@@ -3556,6 +3556,55 @@ describe('form api', () => {
     expect(onInvalid).toHaveBeenCalledTimes(1)
   })
 
+  it('should mark fields which mount after a submission attempt as touched', async () => {
+    const form = new FormApi({
+      defaultValues: { name: '', nickname: '' },
+    })
+    form.mount()
+
+    // Only `name` is rendered when the user submits.
+    const nameField = new FieldApi({ form, name: 'name' })
+    nameField.mount()
+
+    await form.handleSubmit()
+    expect(nameField.state.meta.isTouched).toBe(true)
+
+    // `nickname` was not rendered at submit time (e.g. virtualized list),
+    // but once it mounts the user has already attempted a submission.
+    const nicknameField = new FieldApi({ form, name: 'nickname' })
+    nicknameField.mount()
+
+    expect(nicknameField.state.meta.isTouched).toBe(true)
+    expect(form.state.fieldMeta.nickname?.isTouched).toBe(true)
+  })
+
+  it('should not mark fields as touched on mount when no submission was attempted', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    form.mount()
+
+    const nameField = new FieldApi({ form, name: 'name' })
+    nameField.mount()
+
+    expect(nameField.state.meta.isTouched).toBe(false)
+  })
+
+  it('should stop marking fields as touched on mount after a reset', async () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    form.mount()
+
+    await form.handleSubmit()
+    form.reset()
+
+    const nameField = new FieldApi({ form, name: 'name' })
+    nameField.mount()
+
+    expect(nameField.state.meta.isTouched).toBe(false)
+  })
+
   it('should pass the handleSubmit default meta data to onSubmitInvalid', async () => {
     const form = new FormApi({
       onSubmitMeta: { dinosaur: 'Frank' } as { dinosaur: string },
