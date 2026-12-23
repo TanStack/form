@@ -157,7 +157,7 @@ export function ProfileEditor() {
 }
 ```
 
-Mount one `form.Field` per path and unmount it with its form. If several controls edit the same value, pass them the same `field` from the render prop. Passing the form prop alone does not subscribe a section to arbitrary form state. When a section displays a preview or status, read [subscriptions](../subscriptions/SKILL.md) and subscribe where that output is rendered.
+Mount one `form.Field` per path. A field can unmount before its form, but must not outlive it. If several controls edit the same value, pass them the same `field` from the render prop. Passing the form prop alone does not subscribe a section to arbitrary form state. When a section displays a preview or status, read [subscriptions](../subscriptions/SKILL.md) and subscribe where that output is rendered.
 
 ## Preserve the shared options contract
 

@@ -198,7 +198,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "7f7e46882c15bc50978ea5ba9cc32073e9e37a605c6d030360c9a7081f65f164",
+      "fingerprint": "b93b7b714402c3fb9b0a63144c19cd71bb1b70bc69e78ffd93446af0f8e3c872",
       "snapshot": {
         "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "_artifacts/domain_map.yaml": "960fc15c0d36ce6e7a07f26aff98506cee6efabb9d38e0439a2e6c47f354f82f",
@@ -374,9 +374,11 @@
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
+        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
+        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/skills/app-forms/SKILL.md": "8a819f9f852ab816735f6306acee2f17904aa3f368dea345309ec94276901845",
@@ -385,7 +387,7 @@
         "packages/react-form/skills/field-groups/SKILL.md": "820913aa870058005d860a8341487fa32f576b5214b78b91ca19598e5f5527f5",
         "packages/react-form/skills/form-context/SKILL.md": "da54fe8a28a6db801bc596b9e5c70cb8e30830cea1fcbb112c8a7c4e0b0198b1",
         "packages/react-form/skills/form-groups/SKILL.md": "144df19d4664263a9497eff359d57023018e2bc0eee14ff591881c9736297c1f",
-        "packages/react-form/skills/splitting-forms/SKILL.md": "2f5474895bc9cef1604dcecd72df406ca6b82951c2f8a1a01fcbdbc4731e15cd",
+        "packages/react-form/skills/splitting-forms/SKILL.md": "546513af9767d38baf71c82a34f3fdeb37dd8d83ed9f3a398cf38c32bd008f22",
         "packages/react-form/skills/subscriptions/SKILL.md": "f85f16d2d8b464ae1db68c84774b837fc37734284de28ad15c2c795a9dda32df",
         "packages/react-form/src/AppForm/Components.lib.tsx": "a05a69f26f60e5d3c6380dcc941504bde81e27ab02d5a5e65631b73257e4983c",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "1653c93de09d9b79c6333793737769671272fed560a0a378ba5c65ff1bd13480",
@@ -536,14 +538,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "3c53b6709997b8da5d2ec03f21071b8ee4500321",
-      "outcome": "updated",
-      "reason": "The skill tree maps INVARIANTS.md to subscriptions. The existing React rendering task, ownership and prerequisites still apply.",
+      "head": "10995c7b3c58667c80a935c576597623509baa4f",
+      "outcome": "no-change",
+      "reason": "trivial changes",
       "evidence": [
-        "_artifacts/skill_tree.yaml",
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md",
-        "packages/react-form/skills/subscriptions/SKILL.md"
+        "Changed: packages/react-form/skills/splitting-forms/SKILL.md at 10995c7b3c58667c80a935c576597623509baa4f"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -1301,7 +1300,7 @@
       ]
     },
     "skill:packages/react-form/skills/splitting-forms/SKILL.md": {
-      "fingerprint": "95cb1dcb9df6f3a09e4613c7ee4cc26a74452256dec8ccf9049a2c4e308a8441",
+      "fingerprint": "605e809807f54ea94f1f8bcb11bacf9d204c743ee2ba66fa3d6d72fff3dff02a",
       "snapshot": {
         "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "docs/framework/react/guides/form-components.md": "8b0173e50610787cb276db97c70600f502f5d056b3df545e571890444bfc14dd",
@@ -1319,7 +1318,7 @@
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "d2cdf3214e6ce457359e2c92084a9b69fa94263f63a629b21be3bf522302095a",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
-        "packages/react-form/skills/splitting-forms/SKILL.md": "2f5474895bc9cef1604dcecd72df406ca6b82951c2f8a1a01fcbdbc4731e15cd",
+        "packages/react-form/skills/splitting-forms/SKILL.md": "546513af9767d38baf71c82a34f3fdeb37dd8d83ed9f3a398cf38c32bd008f22",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "9cfc68efbb9a923794ddce7ee7db529412f25382702ccfa538b8c26badf144f7",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "a7a98803760e7274898426ea13230b7e9a86004d07a7a1c98243e8b05277041e",
         "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
@@ -1335,12 +1334,11 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "38810b1c2f345ab0ab09c3436d214e917426e6d1d28f841dafe23a79fa0953e2",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6"
       },
-      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
-      "outcome": "updated",
-      "reason": "Explained how controls share one mounted field and when to unmount it.",
+      "head": "10995c7b3c58667c80a935c576597623509baa4f",
+      "outcome": "no-change",
+      "reason": "trivial changes",
       "evidence": [
-        "packages/react-form/skills/splitting-forms/SKILL.md",
-        "INVARIANTS.md"
+        "Changed: packages/react-form/skills/splitting-forms/SKILL.md at 10995c7b3c58667c80a935c576597623509baa4f"
       ]
     },
     "source:packages/preact-form/src/AppForm/createFormHookTypes.public.ts": {
