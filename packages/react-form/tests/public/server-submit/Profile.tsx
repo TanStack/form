@@ -94,7 +94,7 @@ export function Profile({
         )}
       </form.Subscribe>
       <button onClick={() => setRefresh(true)}>Refresh</button>
-      <button onClick={() => form.reset(undefined, { keepSubmitStatus: true })}>
+      <button onClick={() => form.reset(undefined, { keepSubmission: true })}>
         Keep status
       </button>
       <button onClick={() => form.reset()}>Reset</button>

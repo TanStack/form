@@ -1,5 +1,5 @@
 import { batch } from '@tanstack/store'
-import { resolveFormResetOptions, uuid } from '../utils.lib'
+import { uuid } from '../utils.lib'
 import { removeSourceErrors } from '../validation/errorStorage.lib'
 import {
   applyParsedValidationResult,
@@ -21,7 +21,8 @@ import {
   isParsedErrorResult,
   parseValidationResult,
 } from '../validation/results/errors.lib'
-import type { FormResetOptions } from './FormApi.public'
+import { resetForm } from './formReset.lib'
+import type { SubmitResetOptions } from './FormApi.public'
 import type { AnyFormOptions } from './formOptions.public'
 import type {
   ServerSubmitConfig,
@@ -43,8 +44,13 @@ function applyServerPayload(
   submission?: SubmissionAttempt,
 ) {
   if (reset) {
-    form._reset(reset.values, reset.defaultValues, reset)
-    if (!reset.keepSubmitStatus) return
+    resetForm({
+      form,
+      values: reset.values,
+      options: reset,
+      defaultValues: reset.defaultValues,
+    })
+    if (!reset.keepSubmission) return
     if (submission && !submission.canApplyValidationResults()) return
   }
 
@@ -111,21 +117,23 @@ function applyServerValidationResults(
 function combineResets(
   previous: Payload['reset'],
   values: unknown,
-  opts: Required<FormResetOptions>,
+  options: SubmitResetOptions = {},
 ) {
-  const replaceDefaults = values !== undefined && opts.updateDefaultValues
-  let { keepSubmitStatus, keepSubmissionAttempts } = opts
+  if (previous?.keepSubmission === false) {
+    return previous
+  }
 
+  let keepSubmissionAttempts = options.keepSubmissionAttempts ?? false
   if (previous) {
-    // A later reset cannot restore a cleared attempt count or reattach a submission.
-    keepSubmitStatus &&= previous.keepSubmitStatus
     keepSubmissionAttempts &&= previous.keepSubmissionAttempts
   }
+
+  const replaceDefaults = values !== undefined && !options.keepDefaultValues
 
   return {
     defaultValues: replaceDefaults ? values : previous?.defaultValues,
     values: replaceDefaults ? undefined : values,
-    keepSubmitStatus,
+    keepSubmission: !options.discardSubmission,
     keepSubmissionAttempts,
   }
 }
@@ -179,11 +187,7 @@ export function createServerSubmitImpl(
           createOutput,
           reset(values, opts) {
             const payload = base['~tanstackForm']
-            payload.reset = combineResets(
-              payload.reset,
-              values,
-              resolveFormResetOptions(opts),
-            )
+            payload.reset = combineResets(payload.reset, values, opts)
           },
         },
         ...args,
@@ -241,7 +245,7 @@ export function restoreServerState(form: AnyInternalFormApi, response: Result) {
     source: 'serverState',
     apply({ reset, validationResults }) {
       // Construction already applied the reset. Leave mount validation running.
-      if (reset && !reset.keepSubmitStatus) return
+      if (reset && !reset.keepSubmission) return
       applyServerValidationResults(form, validationResults)
     },
   })

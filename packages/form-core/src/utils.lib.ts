@@ -4,7 +4,6 @@ import type {
   ResolvedInternalFieldUpdateOptions,
 } from './types.lib'
 import type { ReadonlyOneOrMany, Updater } from './types.public'
-import type { FormResetOptions } from './FormApi/FormApi.public'
 import type { AnyInternalFormApi } from './FormApi/FormApi.lib'
 import type { AnyInternalFieldApi } from './FieldApi/FieldApi.lib'
 
@@ -68,16 +67,6 @@ export function definedOr<TValue>(
   fallback: TValue,
 ): TValue {
   return value === undefined ? fallback : value
-}
-
-export function resolveFormResetOptions(
-  options?: FormResetOptions,
-): Required<FormResetOptions> {
-  return {
-    updateDefaultValues: options?.updateDefaultValues ?? true,
-    keepSubmitStatus: options?.keepSubmitStatus ?? false,
-    keepSubmissionAttempts: options?.keepSubmissionAttempts ?? false,
-  }
 }
 
 export function resolveFieldUpdateOptions(

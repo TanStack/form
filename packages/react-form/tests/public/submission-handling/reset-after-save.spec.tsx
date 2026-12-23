@@ -6,37 +6,37 @@ import { ResetAfterSave } from './ResetAfterSave'
 
 it.each([
   {
-    keepSubmitStatus: false,
+    keepSubmission: false,
     keepSubmissionAttempts: false,
     pending: 'Idle no outcome 0',
     settled: 'Idle no outcome 0',
     field: 'Untouched pristine',
   },
   {
-    keepSubmitStatus: true,
+    keepSubmission: true,
     keepSubmissionAttempts: false,
     pending: 'Pending no outcome 0',
     settled: 'Idle saved 0',
     field: 'Untouched pristine',
   },
   {
-    keepSubmitStatus: false,
+    keepSubmission: false,
     keepSubmissionAttempts: true,
     pending: 'Idle no outcome 1',
     settled: 'Idle no outcome 1',
     field: 'Touched pristine',
   },
   {
-    keepSubmitStatus: true,
+    keepSubmission: true,
     keepSubmissionAttempts: true,
     pending: 'Pending no outcome 1',
     settled: 'Idle saved 1',
     field: 'Touched pristine',
   },
 ])(
-  'resets inside onSubmit with keepSubmitStatus=$keepSubmitStatus and keepSubmissionAttempts=$keepSubmissionAttempts',
+  'resets inside onSubmit with keepSubmission=$keepSubmission and keepSubmissionAttempts=$keepSubmissionAttempts',
   async ({
-    keepSubmitStatus,
+    keepSubmission,
     keepSubmissionAttempts,
     pending,
     settled,
@@ -46,7 +46,7 @@ it.each([
     const finish = vi.fn((_signal: AbortSignal) => saved.promise)
     const screen = await render(
       <ResetAfterSave
-        options={{ keepSubmitStatus, keepSubmissionAttempts }}
+        options={{ keepSubmission, keepSubmissionAttempts }}
         finish={finish}
       />,
     )
@@ -60,7 +60,7 @@ it.each([
       .element(screen.getByLabelText('Field state'))
       .toHaveTextContent(field)
     await expect.element(status).toHaveTextContent(pending)
-    expect(finish.mock.calls[0]![0].aborted).toBe(!keepSubmitStatus)
+    expect(finish.mock.calls[0]![0].aborted).toBe(!keepSubmission)
     saved.resolve()
     await expect.element(status).toHaveTextContent(settled)
     await name.fill('Edited')
@@ -73,7 +73,7 @@ it.each([
 it('keeps the original defaults when saving without updating them', async () => {
   const screen = await render(
     <ResetAfterSave
-      options={{ keepSubmitStatus: true, updateDefaultValues: false }}
+      options={{ keepSubmission: true, keepDefaultValues: true }}
       finish={async () => {}}
     />,
   )

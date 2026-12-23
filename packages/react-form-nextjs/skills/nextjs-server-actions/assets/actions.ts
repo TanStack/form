@@ -14,7 +14,7 @@ const { submit, action } = createNextActions(options, {
       return createValidationError({ fields: { username: 'Name taken' } })
     }
     // Save parsed.username here.
-    reset(undefined, { keepSubmitStatus: true })
+    reset()
   },
 })
 

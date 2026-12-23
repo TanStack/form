@@ -85,7 +85,7 @@ it('does not run submission logic when decoding fails', async () => {
 it('saves only selected values on failure and respects a successful reset across redirects', async () => {
   const redirect = new Response(null, { status: 303 })
   const signup = createStartSubmit(options)
-    .handler(({ reset }) => reset(undefined, { keepSubmitStatus: true }))
+    .handler(({ reset }) => reset())
     .withServerFn({
       ...native,
       cookieId: 'signup',

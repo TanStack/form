@@ -126,7 +126,7 @@ it('applies resets after changed defaults and honors both keep flags independent
     onSubmit: ({ reset, createValidationError }) => {
       reset(undefined, {
         keepSubmissionAttempts: true,
-        keepSubmitStatus: false,
+        discardSubmission: true,
       })
       return createValidationError('Discarded')
     },
@@ -149,7 +149,7 @@ it('applies resets after changed defaults and honors both keep flags independent
     onSubmit: ({ reset }) =>
       reset(
         { name: 'Server' },
-        { keepSubmissionAttempts: false, keepSubmitStatus: true },
+        { keepSubmissionAttempts: false, discardSubmission: false },
       ),
   })
   await screen.rerender(
@@ -165,7 +165,7 @@ it('applies resets after changed defaults and honors both keep flags independent
     .toHaveTextContent('0 true true false false false')
   const temporary = createServerSubmit(actionOptions, {
     onSubmit: ({ reset }) =>
-      reset({ name: 'Temporary' }, { updateDefaultValues: false }),
+      reset({ name: 'Temporary' }, { keepDefaultValues: true }),
   })
   await screen.rerender(
     <ActionProfile

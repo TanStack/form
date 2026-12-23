@@ -1,6 +1,9 @@
 import { batch } from '@tanstack/store'
 import { runFieldListenerPipeline } from '../pipeline/listeners/listeners.lib'
-import { visitFieldAndAncestors } from './fieldTraversal.lib'
+import {
+  getContainingFormGroup,
+  visitFieldAndAncestors,
+} from './fieldTraversal.lib'
 import type { AnyInternalFieldApi } from './FieldApi.lib'
 import type { AnyInternalFormApi } from '../FormApi/FormApi.lib'
 import type { AnyInternalFormGroupApi } from '../FormGroupApi/FormGroupApi.lib'
@@ -79,7 +82,7 @@ export function handleFieldEvent(
 ): void {
   if (field._isKilled) return
 
-  const group = field._getFormGroup()
+  const group = getContainingFormGroup(field)
 
   const {
     markAsDirty,

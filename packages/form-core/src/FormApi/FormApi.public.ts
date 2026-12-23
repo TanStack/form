@@ -6,7 +6,6 @@ import type {
   FormattedValidationError,
   ValidationIssue,
 } from '../validation/results/results.public'
-import type { FormGroupResetOptions } from '../FormGroupApi/FormGroupApi.public'
 import type { FormApiFieldMethods } from './FormApiFieldMethods.types.public'
 import type { FormApiArrayMethods } from './FormApiArrayMethods.types.public'
 import type { ReadonlyAtom } from '@tanstack/store'
@@ -40,7 +39,7 @@ export interface FormState<
    *
    * - Field changes and blurs mark fields touched by default.
    * - Attempting to submit the form touches all fields.
-   * - Resetting the form clears touched state.
+   * - Resetting the form clears touched state
    */
   isTouched: boolean
   /**
@@ -110,7 +109,7 @@ export interface FormState<
   /**
    * Whether a submission has completed, including a failed submission.
    * Canceled attempts leave the previous outcome unchanged. Reset clears
-   * both outcome flags unless you pass `keepSubmitStatus: true`.
+   * both outcome flags unless you pass `keepSubmission: true`.
    */
   isSubmitted: boolean
   /**
@@ -143,22 +142,95 @@ export interface FormState<
 }
 
 /**
- * Controls which defaults and submission state the form keeps on reset.
- * Reset always clears the submission state of all form groups.
+ * What to keep when resetting a form or form group.
+ *
+ * Resetting the whole form always clears each group's submission outcome
+ * and attempt count.
  */
-export interface FormResetOptions extends FormGroupResetOptions {
+export interface FormResetOptions {
   /**
-   * Whether the values supplied to `reset` also replace the form's `defaultValues`.
+   * Whether to keep the current `defaultValues` when you pass new values.
+   * If you keep the defaults, the next `reset()` restores them.
    *
-   * When `false`, the form preserves the existing defaults.
-   * `isDefaultValue` and later `form.reset()` calls use those existing `defaultValues`.
-   *
-   * This option has no effect when reset values are omitted.
-   *
-   * @default true
+   * @default false
    */
-  updateDefaultValues?: boolean
+  keepDefaultValues?: boolean
+  /**
+   * Whether to keep the last submission outcome and let running submission
+   * callbacks update it. Reset still cancels pending validation.
+   *
+   * @default false
+   */
+  keepSubmission?: boolean
+  /**
+   * Whether to keep `submissionAttempts` independently of `keepSubmission`.
+   * If the count is greater than zero, fields remain touched.
+   *
+   * @default false
+   */
+  keepSubmissionAttempts?: boolean
 }
+
+/**
+ * Options for the `reset` helper in submission callbacks.
+ *
+ * By default, the helper keeps the submission outcome and resets the
+ * attempt count to zero.
+ */
+export interface SubmitResetOptions {
+  /**
+   * Whether to keep the current `defaultValues` when you pass new values.
+   * If you keep the defaults, the next `reset()` restores them.
+   *
+   * @default false
+   */
+  keepDefaultValues?: boolean
+  /**
+   * Whether to clear the submission outcome and prevent this attempt
+   * from updating it again.
+   *
+   * @remarks
+   * **Important:** When `true`, further calls to this attempt's `reset`
+   * helper have no effect. On the client, the reset also aborts the
+   * running submission callback's signal.
+   *
+   * @default false
+   */
+  discardSubmission?: boolean
+  /**
+   * Whether to keep `submissionAttempts` even if you discard the submission.
+   * If the count is greater than zero, fields remain touched.
+   *
+   * @default false
+   */
+  keepSubmissionAttempts?: boolean
+}
+
+/**
+ * Resets the submitting form or group and keeps the submission outcome
+ * by default. A server callback requests a reset that takes effect when
+ * the form applies the submission result.
+ *
+ * Call `reset()` to restore the current defaults. Pass values to replace
+ * both the current values and the defaults, or set `keepDefaultValues: true`
+ * to change only the current values. The attempt count returns to zero
+ * unless you set `keepSubmissionAttempts: true`.
+ *
+ * On the client, you can call this helper after the submission finishes.
+ * Calls have no effect once a new attempt starts, the form or group
+ * unmounts, or a reset discards the submission.
+ *
+ * @remarks
+ * **Important:** Set `discardSubmission: true` to clear the outcome.
+ * This disables further calls to the helper. On the client, it also aborts
+ * the signal of this submission’s running callback.
+ *
+ * @typeParam TValue - Library-managed. Do not specify explicitly.
+ */
+export type SubmitResetFn<in out TValue> = (
+  values?: TValue,
+  options?: SubmitResetOptions,
+) => void
 
 /**
  * Validates the form and calls `onSubmit` when validation succeeds.
@@ -174,7 +246,7 @@ export interface FormResetOptions extends FormGroupResetOptions {
  * @remarks
  * **Important:** An empty error array does not guarantee a successful submission.
  * A newer submission or unmount aborts the attempt. Reset does too unless
- * callbacks have started and you pass `keepSubmitStatus: true`.
+ * callbacks have started and you pass `keepSubmission: true`.
  * Cancellation before callbacks start resolves
  * with `[]`. Callbacks that already started are still awaited, but their results
  * cannot update form state after cancellation.
@@ -195,12 +267,12 @@ export type HandleSubmitFn<in out TFormData, TSubmitMeta = undefined> = (
  *
  * - Omitting `values` restores the current `defaultValues`.
  * - Supplying `values` also replaces `defaultValues` unless
- *   `opts.updateDefaultValues` is `false`.
- * - Reset cancels pending validation, even with `keepSubmitStatus`.
+ *   `opts.keepDefaultValues` is `true`.
+ * - Reset cancels pending validation, even with `keepSubmission`.
  *
  * @remarks
  * **Important:** Reset aborts a running callback's signal unless you pass
- * `keepSubmitStatus: true`. Either way, reset returns immediately and the
+ * `keepSubmission: true`. Either way, reset returns immediately and the
  * submission promise still settles with the callback's result or exception.
  *
  * @param values - Replacement values for the entire form.
@@ -276,7 +348,7 @@ export interface FormApi<
    * replace its captured values. Group submissions remain independent.
    *
    * A newer submission or unmount aborts the attempt. Reset does too unless
-   * callbacks have started and you pass `keepSubmitStatus: true`.
+   * callbacks have started and you pass `keepSubmission: true`.
    * Cancellation before callbacks start
    * resolves with `[]`. Callbacks already started are still awaited with normal
    * error handling, while their results cannot update form state. Submission
@@ -289,20 +361,37 @@ export interface FormApi<
    */
   handleSubmit: HandleSubmitFn<TFormData, TSubmitMeta>
   /**
-   * Reset form values, metadata, validation state, and mounted fields.
+   * Resets the form to its current defaults or to the values you provide.
+   * Clears field metadata and errors, cancels pending validation, and
+   * marks the form as pristine.
    *
-   * `reset()` restores the current `defaultValues`.
+   * Values you pass become the new `defaultValues` unless you set
+   * `keepDefaultValues: true`.
    *
-   * `reset(values)` sets the current values and also updates `defaultValues`
-   * to those values. This can apply expected values immediately while fresh
-   * data is fetched from the backend.
+   * Reset clears the submission outcome and sets `submissionAttempts` to
+   * zero. Use `keepSubmission` to keep the outcome and `keepSubmissionAttempts`
+   * to keep the count. Neither option preserves group submissions.
    *
-   * Pass `keepSubmitStatus: true` to retain the last outcome and allow active
-   * submission callbacks to update it. Reset always cancels pending validation.
-   * Pass `keepSubmissionAttempts: true` to retain the counter independently.
+   * @remarks
+   * **Important:** Reset aborts a running submission callback's signal and
+   * prevents its result from updating the form unless you set
+   * `keepSubmission: true`. Reset returns immediately. `handleSubmit()`
+   * still waits for the callback.
    *
-   * Pass `{ updateDefaultValues: false }` as the options argument to preserve
-   * the existing `defaultValues` when supplying values.
+   * @example
+   * ```ts
+   * // Discard edits and restore the current defaults.
+   * form.reset()
+   *
+   * // Make the saved values the defaults for future resets.
+   * form.reset(savedValues)
+   *
+   * // Load a draft that the next reset() will discard.
+   * form.reset(draft, { keepDefaultValues: true })
+   *
+   * // Restore defaults and keep the submission outcome.
+   * form.reset(undefined, { keepSubmission: true })
+   * ```
    */
   reset: ResetFn<TFormData>
 }

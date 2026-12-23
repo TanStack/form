@@ -14,6 +14,7 @@ import {
 } from './fieldTraversal.lib'
 import type { FormMetaCountKey, InternalRootFieldApi } from './RootFieldApi.lib'
 import type { AnyInternalFieldApi } from './FieldApi.lib'
+import type { AnyInternalFormGroupApi } from '../FormGroupApi/FormGroupApi.lib'
 import type { FieldDependencyChange } from '../devtoolsBridge.lib'
 import type { SubfieldsMetaFlags } from './fieldState.lib'
 import type { NameSegment } from '../utils.lib'
@@ -82,6 +83,30 @@ function notifyFieldSubtreeListeners(
   }
 }
 
+export function setFormGroup(
+  field: AnyInternalFieldApi,
+  formGroup: AnyInternalFormGroupApi | null,
+): void {
+  if (field._formGroup === formGroup) return
+
+  const old = field._formGroup
+  field._formGroup = formGroup
+
+  if (old) {
+    field.form._formGroups.delete(old)
+  }
+
+  if (formGroup) {
+    field.form._formGroups.add(formGroup)
+  }
+
+  devtools().updateField?.(field)
+
+  if (!formGroup) {
+    field._pruneIfUnused()
+  }
+}
+
 function prepareFormGroupsForFieldReplacement(
   fields: ReadonlyArray<AnyInternalFieldApi>,
 ): () => void {
@@ -97,7 +122,7 @@ function prepareFormGroupsForFieldReplacement(
 
     batch(() => {
       for (const { group, name } of formGroups) {
-        group._attachToFieldTrie(name)
+        group._attachToField(name)
       }
     })
   }

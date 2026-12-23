@@ -120,11 +120,13 @@ Each attempt captures its metadata before listeners and validation start. Updati
 
 ## Reset after saving
 
-Inside `onSubmit`, call `formApi.reset(savedValues, { keepSubmitStatus: true })` after a successful save. This makes the saved values the new defaults and lets the running callback finish updating the outcome. Pass `undefined` to return to the current defaults. If the whole form value can be `null`, `formApi.reset(null)` sets both the value and the defaults to `null`. To show replacement values while keeping the old defaults for the next reset, add `updateDefaultValues: false`.
+Inside `onSubmit`, call the callback’s `reset(savedValues)` after a successful save. This makes the saved values the new defaults and lets the running callback finish updating the outcome. Pass `undefined` to return to the current defaults. If the whole form value can be `null`, `formApi.reset(null)` sets both the value and the defaults to `null`. To show replacement values while keeping the old defaults for the next reset, add `keepDefaultValues: true`.
 
 Use `isSubmitted` to tell whether an attempt has completed and `isSubmitSuccessful` to check its outcome. Both flags keep the previous result during a retry. Use `isSubmitting` for pending UI. Clearing errors leaves the last outcome intact.
 
-By default, reset clears the outcome and aborts the callback's signal. Even with `keepSubmitStatus`, reset cancels pending validation and clears the attempt count unless you also pass `keepSubmissionAttempts: true`. Keep the count when fields should stay touched and rules based on `submissionAttempts` should stay active.
+Both submission callbacks can call their helper after completion until a newer attempt, discard or unmount.
+
+By default, `formApi.reset()` clears the outcome and aborts the callback's signal. Even with `keepSubmission`, reset cancels pending validation and clears the attempt count unless you also pass `keepSubmissionAttempts: true`. Keep the count when fields should stay touched and rules based on `submissionAttempts` should stay active.
 
 ## Type complete schema defaults
 

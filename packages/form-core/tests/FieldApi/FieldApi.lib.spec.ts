@@ -639,7 +639,7 @@ describe('InternalFieldApi - _getIsDefaultValue', () => {
 
     form.reset(
       { user: { firstName: 'Max', lastName: 'Hawk' } },
-      { updateDefaultValues: false },
+      { keepDefaultValues: true },
     )
 
     const user = form._getOrCreateFieldApi({ name: 'user' })

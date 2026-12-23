@@ -1,5 +1,5 @@
 import { createServerSubmitImpl } from './formServerState.lib'
-import type { ResetFn } from './FormApi.public'
+import type { SubmitResetFn } from './FormApi.public'
 import type { ParsedValidationResult } from '../validation/results/errors.lib'
 import type {
   CreateOutputFn,
@@ -42,8 +42,8 @@ type ServerValidatorOutputs<TValidators> = unknown extends TValidators
     : []
 
 /**
- * The submitted values, server validator outputs, and helpers available to
- * the server `onSubmit` callback.
+ * The submitted values, validator outputs, and helpers that `onSubmit`
+ * receives after server validation succeeds.
  *
  * @typeParam TValues - Library-managed. Do not specify explicitly.
  * @typeParam TValidators - Library-managed. Do not specify explicitly.
@@ -53,29 +53,57 @@ export interface ServerSubmitContext<
   TValidators,
 > extends BaseFormSubmitContext<TValues, ServerValidatorOutputs<TValidators>> {
   /**
-   * Requests a form reset when the client applies the server result.
+   * Requests a reset when the form applies the server result.
+   *
+   * Call `reset()` to restore the current defaults. Pass a complete set of
+   * values to replace both the current values and the defaults. To change
+   * only the current values, set `keepDefaultValues: true`.
+   *
+   * By default, the form keeps the submission outcome and clears the attempt
+   * count. Set `keepSubmissionAttempts: true` to keep the count. Set
+   * `discardSubmission: true` to clear the outcome and ignore further calls
+   * to `reset` for this submission.
    *
    * @remarks
-   * **Important:** A reset skips `getValuesToRestore`. Only pass values
-   * that are safe to send to the browser.
+   * **Important:** The server skips `getValuesToRestore` when you call
+   * `reset`. Pass only values that are safe to send to the browser.
    *
    * @example
    * ```ts
    * const options = formOptions({
-   *   defaultValues: { username: '', password: '' },
+   *   defaultValues: { displayName: '', bio: '' },
    * })
    *
    * const submit = createServerSubmit(options, {
    *   onSubmit: async ({ value, reset }) => {
-   *     await saveAccount(value)
-   *     // Keep the username and clear the password in the new defaults.
-   *     reset({ username: value.username, password: '' })
+   *     const profile = await saveProfile(value)
+   *     // Use the saved profile as the form's new defaults.
+   *     reset(profile)
    *   },
    * })
    * ```
    */
-  reset: ResetFn<TValues>
-  /** Return `createOutput(data)` from `onSubmit` to include `data` in the success result. */
+  reset: SubmitResetFn<TValues>
+  /**
+   * Wraps the data to include in a successful server submission.
+   *
+   * Return `createOutput(data)` from `onSubmit`. The caller can then read
+   * `result.data` after checking `result.success`.
+   *
+   * @remarks
+   * **Important:** If you send the submission result to the browser, make
+   * sure the data is safe to expose.
+   *
+   * @example
+   * ```ts
+   * createServerSubmit(options, {
+   *   onSubmit: async ({ value, createOutput }) => {
+   *     const account = await saveAccount(value)
+   *     return createOutput({ id: account.id })
+   *   },
+   * })
+   * ```
+   */
   createOutput: CreateOutputFn
 }
 
@@ -96,7 +124,7 @@ interface ServerSubmitResultBase<TValues> {
     reset?: {
       defaultValues?: TValues
       values?: TValues
-      keepSubmitStatus: boolean
+      keepSubmission: boolean
       keepSubmissionAttempts: boolean
     }
     validationResults: Array<{

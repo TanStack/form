@@ -71,7 +71,7 @@ export const submit = createServerSubmit(options, {
     if (id === undefined) {
       return createValidationError({ fields: { username: 'Name taken' } })
     }
-    reset(undefined, { keepSubmitStatus: true })
+    reset()
     return createOutput({ id })
   },
 })
@@ -129,7 +129,7 @@ export function clientOptions(
 
 Only the initial `serverState` restores a value snapshot. Later results can update errors and submission status while preserving edits. You can keep passing the same `serverState` after a hydrated submission. Rerendering with it leaves the newer result in place. Read current errors and submission status from the form.
 
-An explicit `reset` can replace values and bypasses `getValuesToRestore`. For a nullable form, `reset(null)` clears the value to `null`, while `reset(undefined)` restores the current defaults. Keep reset values, error details and success data safe for the browser. Use `keepSubmitStatus: true` to retain the outcome and `keepSubmissionAttempts: true` to retain the counter independently.
+An explicit `reset` can replace values and bypasses `getValuesToRestore`. For a nullable form, `reset(null)` clears the value to `null`, while `reset(undefined)` restores the current defaults. Keep reset values, error details and success data safe for the browser. Use `discardSubmission: true` to clear the outcome and `keepSubmissionAttempts: true` to retain the counter independently.
 
 ## Build a reusable adapter
 

@@ -96,7 +96,7 @@ export function createFormGroupComponent(
       // Reconnect before child fields run their stuff. Otherwise,
       // Strict Mode breaks for them.
       const group = groupRef.current!
-      group._attachToFieldTrie(group.name)
+      group._attachToField(group.name)
     }, [])
 
     useEffect(() => groupRef.current?.update({ ...props, form }))

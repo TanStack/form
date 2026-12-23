@@ -118,10 +118,9 @@ An editable profile usually needs a way to discard any changes. To do this, we c
 </button>
 ```
 
-## Reset the form after submission
+## Reset after successful submissions
 
-Let's say we're sending the edited profile data to an endpoint. In return, we receive the saved values.
-To optimistically update to new values while our query is updating, we can pass the new form values to `form.reset()`:
+Let's say we send the edited profile to an endpoint that returns the saved values. To make those values the form's new defaults, we can pass them to the `reset` helper from `onSubmit`.
 
 ```ts fixture=reactWithHelpers
 import { useForm } from '@tanstack/react-form'
@@ -145,10 +144,10 @@ function ProfileForm() {
   const form = useForm({
     defaultValues: query.data ?? emptyProfile,
 
-    onSubmit: async ({ value, formApi }) => {
+    onSubmit: async ({ value, reset }) => {
       const savedValues = await saveMutation.mutateAsync(value)
-      // While the query is updating, send the expected new values early
-      formApi.reset(savedValues)
+      // Use the saved values without waiting for the query to update.
+      reset(savedValues)
     },
   })
 
@@ -156,5 +155,13 @@ function ProfileForm() {
   return null
 }
 ```
+
+> [!NOTE] Why does `onSubmit` have its own `reset`?
+> You can also call `form.reset(savedValues)` inside `onSubmit`. The `reset` helper from `onSubmit` preserves these two flags by default.
+>
+> - `form.state.isSubmitSuccessful`
+> - `form.state.isSubmitted`
+>
+> Calling `form.reset()` clears both flags. The `reset` helper from `onSubmit` also ignores calls after the submission's signal has been aborted.
 
 <!-- TODO: Link to query integration guide -->

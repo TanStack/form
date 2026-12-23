@@ -50,9 +50,9 @@ export function App() {
 
   const form = createForm(() => ({
     defaultValues: userQuery.data ?? emptyUser,
-    onSubmit: async ({ formApi, value }) => {
+    onSubmit: async ({ reset, value }) => {
       await saveUserMutation.mutateAsync(value)
-      formApi.reset(value)
+      reset(value)
     },
     errorVisibility: ({ fieldState }) => fieldState.meta.isTouched,
   }))

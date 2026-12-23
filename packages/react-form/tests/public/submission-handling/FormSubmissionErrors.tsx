@@ -77,7 +77,7 @@ export function FormSubmissionErrors({
       </form.Subscribe>
       <button
         type="button"
-        onClick={() => form.reset(undefined, { keepSubmitStatus: true })}
+        onClick={() => form.reset(undefined, { keepSubmission: true })}
       >
         Keep status
       </button>

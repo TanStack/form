@@ -609,7 +609,7 @@ submit handlers. The internal field-registry helpers have no replacement.
 | `moveFieldValues(name, from, to)`                       | `moveFieldValue(name, from, to)`                                                                   |
 | `setFieldMeta(name, updater)`                           | `setFieldValue` update options, `handleSubmit()`, or `errorVisibility`                             |
 | `getFieldMeta(name)`                                    | `field.meta`                                                                                       |
-| `resetFieldMeta(...)`                                   | `resetField(name)`, `field.reset()`, or `reset(form.state.values, { updateDefaultValues: false })` |
+| `resetFieldMeta(...)`                                   | `resetField(name)`, `field.reset()`, or `reset(form.state.values, { keepDefaultValues: true })` |
 | `validateField(name, cause)`                            | validator `triggers` and `watchFields`                                                             |
 | `validateAllFields(cause)`                              | `handleSubmit()`                                                                                   |
 | `validateArrayFieldsStartingFrom(...)`                  | array methods run change validation unless `causeValidation: false`                                |
@@ -662,10 +662,10 @@ metadata by path.
 
 Use `form.resetField(name)` or `field.reset()` to reset one field's value and
 metadata. To clear every field's metadata while keeping the current values and
-defaults, pass the current values to `reset` with `updateDefaultValues: false`:
+defaults, pass the current values to `reset` with `keepDefaultValues: true`:
 
 ```tsx
-form.reset(form.state.values, { updateDefaultValues: false })
+form.reset(form.state.values, { keepDefaultValues: true })
 ```
 
 This also clears form-level errors, submission state, and dirty history.
