@@ -1184,7 +1184,7 @@ describe('field api', () => {
     expect(firstSettled).toBe(true)
   })
 
-  it('should let a running async validation finish when a newer one starts', async () => {
+  it('should settle a running async validation with the newer one that replaced it', async () => {
     vi.useFakeTimers()
 
     const form = new FormApi({
@@ -1225,10 +1225,11 @@ describe('field api', () => {
     expect(firstSettled).toBe(false)
 
     await vi.advanceTimersByTimeAsync(900)
-    expect(firstSettled).toBe(true)
+    expect(firstSettled).toBe(false)
 
     await vi.runAllTimersAsync()
     await second
+    expect(firstSettled).toBe(true)
 
     expect(field.getMeta().errors).toStrictEqual([
       'Please enter a different value',
@@ -1418,6 +1419,129 @@ describe('field api', () => {
 
     await vi.runAllTimersAsync()
     expect(field.getMeta().isValidating).toBe(false)
+  })
+
+  it('should settle replaced and pending validations on unmount', async () => {
+    vi.useFakeTimers()
+
+    const form = new FormApi({
+      defaultValues: {
+        name: 'test',
+      },
+    })
+
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChangeAsyncDebounceMs: 500,
+        onChangeAsync: async () => 'error',
+      },
+    })
+
+    const unmount = field.mount()
+    field.setValue('first', { dontValidate: true })
+    const settled = vi.fn()
+    void Promise.resolve(field.validate('change')).then(settled)
+    await vi.advanceTimersByTimeAsync(100)
+    void Promise.resolve(field.validate('change')).then(settled)
+    await vi.advanceTimersByTimeAsync(100)
+    unmount()
+
+    await vi.advanceTimersByTimeAsync(0)
+    expect(settled).toHaveBeenCalledTimes(2)
+    expect(form.getFieldMeta('name')?.errorMap.onChange).toBeUndefined()
+    expect(form.getFieldMeta('name')?.isValidating).toBe(false)
+  })
+
+  it('should not count a running validation from before an unmount after remounting', async () => {
+    vi.useFakeTimers()
+
+    const form = new FormApi({
+      defaultValues: {
+        name: 'test',
+      },
+    })
+
+    form.mount()
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChangeAsync: async () => {
+          await sleep(300)
+          return undefined
+        },
+        onBlurAsync: async () => {
+          await sleep(1000)
+          return undefined
+        },
+      },
+    })
+
+    const unmount = field.mount()
+    field.setValue('first')
+    await vi.advanceTimersByTimeAsync(100)
+    unmount()
+
+    field.mount()
+    field.handleBlur()
+
+    await vi.advanceTimersByTimeAsync(500)
+    expect(field.getMeta().isValidating).toBe(true)
+
+    await vi.runAllTimersAsync()
+    expect(field.getMeta().isValidating).toBe(false)
+  })
+
+  it('should shift array meta in order when an insert replaces a running validation', async () => {
+    vi.useFakeTimers()
+
+    const form = new FormApi({
+      defaultValues: {
+        items: ['a', 'b'],
+      },
+    })
+
+    form.mount()
+
+    const items = new FieldApi({
+      form,
+      name: 'items',
+      validators: {
+        onChangeAsyncDebounceMs: 500,
+        onChangeAsync: async () => {
+          await sleep(200)
+          return undefined
+        },
+      },
+    })
+
+    items.mount()
+    new FieldApi({ form, name: 'items[0]' }).mount()
+    const second = new FieldApi({ form, name: 'items[1]' })
+    second.mount()
+    second.setMeta((prev) => ({ ...prev, isBlurred: true }))
+
+    const inserts = [items.insertValue(0, 'x')]
+    new FieldApi({ form, name: 'items[2]' }).mount()
+    await vi.advanceTimersByTimeAsync(100)
+    inserts.push(items.insertValue(2, 'y'))
+    new FieldApi({ form, name: 'items[3]' }).mount()
+    await vi.advanceTimersByTimeAsync(600)
+    inserts.push(items.insertValue(0, 'z'))
+    new FieldApi({ form, name: 'items[4]' }).mount()
+
+    await vi.runAllTimersAsync()
+    await Promise.all(inserts)
+
+    expect(form.state.values.items).toStrictEqual(['z', 'x', 'a', 'y', 'b'])
+    expect(
+      [0, 1, 2, 3, 4].map((i) => form.getFieldMeta(`items[${i}]`)?.isBlurred),
+    ).toStrictEqual([false, false, false, false, true])
   })
 
   it('should shift array meta in order when inserts replace a pending validation', async () => {

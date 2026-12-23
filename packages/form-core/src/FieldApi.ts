@@ -708,9 +708,14 @@ export class FieldApi<
   private debouncedValidations: Partial<
     Record<
       ValidationCause,
-      { settlePending?: () => void; replaced: Array<() => void> }
+      {
+        controller: AbortController
+        settle: () => void
+        replaced: Array<() => void>
+      }
     >
   > = {}
+  private validationGeneration = 0
 
   /**
    * Initializes a new `FieldApi` instance.
@@ -920,7 +925,13 @@ export class FieldApi<
           ] = null
         }
       }
+      const abandonedRuns = Object.values(this.debouncedValidations)
       this.debouncedValidations = {}
+      for (const run of abandonedRuns) {
+        run.controller.abort()
+        run.replaced.forEach((settle) => settle())
+        run.settle()
+      }
       for (const [key, timeout] of Object.entries(this.timeoutIds.listeners)) {
         if (timeout) {
           clearTimeout(timeout)
@@ -941,11 +952,18 @@ export class FieldApi<
       }
 
       const fieldInfo = this.form.fieldInfo[this.name]
-      if (!fieldInfo) return
+      if (!fieldInfo) {
+        this.validationGeneration++
+        return
+      }
 
       // If a newer field instance has already been mounted for this name,
       // avoid touching its shared validation state during teardown.
       if (fieldInfo.instance !== this) return
+
+      // The pending count is reset below, so runs from before it must not
+      // decrement it again.
+      this.validationGeneration++
 
       for (const [key, validationMeta] of Object.entries(
         fieldInfo.validationMetaMap,
@@ -1482,6 +1500,11 @@ export class FieldApi<
       ),
     )
 
+    const generation = this.validationGeneration
+    const linkedGenerations = linkedFieldsWithAsyncValidators.map(
+      (linkedField) => linkedField.validationGeneration,
+    )
+
     batch(() => {
       if (hasAsyncValidators) {
         this.startValidation()
@@ -1517,29 +1540,30 @@ export class FieldApi<
                 clearTimeout(field.timeoutIds.validations[validateObj.cause]!)
               }
 
-              // Replaced runs settle with the newest run, not before it:
-              // `handleSubmit` may be awaiting one and would submit a value
-              // that has not been validated yet.
+              // Replaced runs settle with the newest run, in order and not
+              // before it: `handleSubmit` may be awaiting one and would submit
+              // a value that has not been validated yet.
               const previous = field.debouncedValidations[validateObj.cause]
               const run: NonNullable<typeof previous> = {
-                settlePending: () => rawResolve(undefined),
+                controller,
+                settle: () => rawResolve(undefined),
                 replaced: previous?.replaced ?? [],
               }
-              if (previous) {
-                previous.replaced = []
-                if (previous.settlePending) {
-                  run.replaced.push(previous.settlePending)
-                }
-              }
+              if (previous) run.replaced.push(previous.settle)
+
               const settleReplaced = () => {
+                // A newer run or an unmount has taken over the replaced runs
+                if (field.debouncedValidations[validateObj.cause] !== run) {
+                  return false
+                }
+                delete field.debouncedValidations[validateObj.cause]
                 run.replaced.forEach((settle) => settle())
-                run.replaced = []
+                return true
               }
 
               field.debouncedValidations[validateObj.cause] = run
               field.timeoutIds.validations[validateObj.cause] = setTimeout(
                 async () => {
-                  run.settlePending = undefined
                   try {
                     const error = controller.signal.aborted
                       ? undefined
@@ -1553,11 +1577,9 @@ export class FieldApi<
                           },
                           type: 'validateAsync',
                         })
-                    settleReplaced()
-                    rawResolve(error)
+                    if (settleReplaced()) rawResolve(error)
                   } catch (e) {
-                    settleReplaced()
-                    rawReject(e)
+                    if (settleReplaced()) rawReject(e)
                   }
                 },
                 validateObj.debounceMs,
@@ -1626,13 +1648,15 @@ export class FieldApi<
 
     // Only reset isValidating if we set it to true earlier
     batch(() => {
-      if (hasAsyncValidators) {
+      if (hasAsyncValidators && generation === this.validationGeneration) {
         this.endValidation()
       }
 
-      for (const linkedField of linkedFieldsWithAsyncValidators) {
-        linkedField.endValidation()
-      }
+      linkedFieldsWithAsyncValidators.forEach((linkedField, i) => {
+        if (linkedGenerations[i] === linkedField.validationGeneration) {
+          linkedField.endValidation()
+        }
+      })
     })
 
     return results.filter(Boolean)
