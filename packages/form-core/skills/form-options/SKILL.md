@@ -1,7 +1,7 @@
 ---
 name: form-options
 description: Use when choosing or sharing typed TanStack Form options, defining
-  initial values, resetting after a save, choosing submission metadata, understanding recursive field value
+  initial values, resetting a field, resetting after a save, choosing submission metadata, understanding recursive field value
   inference, or deciding between formOptions, strictSchema, and looseSchema in
   any framework adapter.
 metadata:
@@ -12,6 +12,14 @@ metadata:
 sources:
   - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts
+  - TanStack/form:packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts
+  - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
+  - TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts
+  - TanStack/form:packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts
+  - TanStack/form:packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts
+  - TanStack/form:packages/vue-form/src/VueForm/fieldView.lib.ts
+  - TanStack/form:packages/react-form/tests/public/field-state/ResetFieldErrors.tsx
+  - TanStack/form:packages/react-form/tests/public/field-state/reset-field-errors.spec.tsx
   - TanStack/form:packages/form-core/tests/FormApi/FormApi.lib.spec.ts
   - TanStack/form:packages/form-core/tests/FormApi/submission-handling.spec.ts
   - TanStack/form:packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts
@@ -127,6 +135,12 @@ After creating the form with these options, call `form.handleSubmit({ intent: 'p
 The `onSubmitMeta` option determines the metadata type for callbacks and `handleSubmit`. Omitting it infers `undefined`; callbacks and later submission arguments cannot widen that type. Declare the intended union, as above, when more than one action is allowed. Both schema helpers and adapter options helpers preserve this type.
 
 Each attempt captures its metadata before listeners and validation start. Updating the default while async validation is pending affects later attempts. The captured metadata reaches that attempt's validators, submit listeners, `onSubmit`, and `onSubmitInvalid`. Other events receive `undefined`; read [validation](../validation/SKILL.md) for event narrowing and metadata-dependent checks.
+
+## Reset one field
+
+Use `field.reset()` or `form.resetField('password')` to restore the default value and clear errors. In React, wrap the call in `onClick={() => field.reset()}` so the click event isn't passed as reset options.
+
+To clear a rejected password with an empty default and keep the submission error visible, call `formApi.resetField('password', { keepErrors: true })` in `onSubmitInvalid`. From the field itself, use `field.reset({ keepErrors: true })`. Only that field keeps its errors. Reset still clears subfield errors, resets dirty state, and cancels pending validation.
 
 ## Reset after saving
 

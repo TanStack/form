@@ -6,7 +6,7 @@ The first batch covers shared form configuration and validation in `@tanstack/fo
 
 | Domain             | Skill                      | Type      | Coverage                                                                                                  |
 | ------------------ | -------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
-| Form configuration | `form-options`             | core      | Shared options, inferred defaults, schema helpers, submit metadata, resets after saving, recursive types. |
+| Form configuration | `form-options`             | core      | Shared options, inferred defaults, schema helpers, submit metadata, field and form resets, recursive types. |
 | Validation         | `schema-validation`        | core      | Standard Schema providers, parsing helpers, mutable errors, transforms, parsed submission output.         |
 | Validation         | `validation`               | core      | Interaction and submission timing, predicates, async checks, error routing, watches, submission metadata. |
 | Form side effects  | `listeners`                | core      | Dependent updates, event scope, watches, debounce, async cancellation, submission metadata.               |

@@ -40,6 +40,7 @@ skills:
       - looseSchema
       - defaultValues
       - option reuse
+      - reset a field while keeping its own errors
       - reset defaults, submission status and attempt counts after saving
       - onSubmitMeta defaults and per-attempt overrides
       - recursive field paths and reachable value unions

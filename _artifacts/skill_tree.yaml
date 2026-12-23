@@ -35,13 +35,22 @@ skills:
       path: skills/form-options/SKILL.md,
       description:
         'Use when choosing or sharing typed TanStack Form options, defining
-        initial values, resetting after a save, choosing submission metadata,
-        understanding recursive field value inference, or deciding between
-        formOptions, strictSchema, and looseSchema in any framework adapter.',
+        initial values, resetting a field, resetting after a save, choosing
+        submission metadata, understanding recursive field value inference, or
+        deciding between formOptions, strictSchema, and looseSchema in any
+        framework adapter.',
       sources:
         [
           TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts,
+          TanStack/form:packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts,
+          TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts,
+          TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts,
+          TanStack/form:packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts,
+          TanStack/form:packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts,
+          TanStack/form:packages/vue-form/src/VueForm/fieldView.lib.ts,
+          TanStack/form:packages/react-form/tests/public/field-state/ResetFieldErrors.tsx,
+          TanStack/form:packages/react-form/tests/public/field-state/reset-field-errors.spec.tsx,
           TanStack/form:packages/form-core/tests/FormApi/FormApi.lib.spec.ts,
           TanStack/form:packages/form-core/tests/FormApi/submission-handling.spec.ts,
           TanStack/form:packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts,
