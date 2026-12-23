@@ -5,59 +5,57 @@ import Field from './Field.svelte'
 import FormGroup from './FormGroup.svelte'
 import Subscribe from './Subscribe.svelte'
 import { withComponentProps } from './utils.lib.js'
-import type { AnyFormOptions } from '@tanstack/form-core'
-import type { Component } from 'svelte'
-import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
+import type {
+  AnyFormOptions,
+  TanStackFormDefaultOptions,
+} from '@tanstack/form-core'
+import type { SvelteFormSelectors } from './formApiTypes.public.js'
 import type { SvelteTanStackFormComponents } from './Components.public.js'
 import type { SvelteComponentTree } from './AppForm/componentMap.public.js'
 
-export interface InternalSvelteFormApi
-  extends AnyInternalFormApi, SvelteTanStackFormComponents<any, any> {
-  _Subscribe: Component<any>
-  useSelector: <TSelected = any>(
-    selector?: (state: any) => TSelected,
-  ) => { readonly current: TSelected }
-}
+export class InternalSvelteFormApi
+  extends InternalFormApi<any>
+  implements SvelteTanStackFormComponents<any, any>
+{
+  Field: SvelteTanStackFormComponents<any, any>['Field']
+  ArrayField: SvelteTanStackFormComponents<any, any>['ArrayField']
+  Subscribe: SvelteTanStackFormComponents<any, any>['Subscribe']
+  FormGroup: SvelteTanStackFormComponents<any, any>['FormGroup']
+  useSelector: SvelteFormSelectors<any, any>['useSelector'] = (selector) =>
+    useSelector(this.atom, selector)
 
-export function attachSvelteFormComponents(
-  form: AnyInternalFormApi,
-  fieldComponents: SvelteComponentTree | null,
-): InternalSvelteFormApi {
-  const result = form as InternalSvelteFormApi
+  constructor(
+    options: AnyFormOptions,
+    defaultOptions?: TanStackFormDefaultOptions,
+    fieldComponents: SvelteComponentTree = {},
+  ) {
+    super(options, defaultOptions)
 
-  result.Field = ((internals: any, props: any) =>
-    Field(
-      internals,
-      withComponentProps(props, {
-        form,
-        fieldComponents: fieldComponents ?? {},
-      }),
-    )) as never
-  result.ArrayField = ((internals: any, props: any) =>
-    Field(
-      internals,
-      withComponentProps(props, {
-        form,
-        array: true,
-        fieldComponents: fieldComponents ?? {},
-      }),
-    )) as never
-  result._Subscribe = (internals, props) => Subscribe(internals, props)
-  result.Subscribe = ((internals: any, props: any) =>
-    Subscribe(
-      internals,
-      withComponentProps(props, { source: form.atom }),
-    )) as never
-  result.FormGroup = ((internals: any, props: any) =>
-    FormGroup(internals, withComponentProps(props, { form }))) as never
-  result.useSelector = ((selector?: (state: any) => any) =>
-    useSelector(form.atom, selector)) as never
-
-  return result
+    this.Field = ((internals, props) =>
+      Field(
+        internals,
+        withComponentProps(props, { form: this, fieldComponents }),
+      )) as InternalSvelteFormApi['Field']
+    this.ArrayField = ((internals, props) =>
+      Field(
+        internals,
+        withComponentProps(props, { form: this, array: true, fieldComponents }),
+      )) as InternalSvelteFormApi['ArrayField']
+    this.Subscribe = ((internals, props) =>
+      Subscribe(
+        internals,
+        withComponentProps(props, { source: this.atom }),
+      )) as InternalSvelteFormApi['Subscribe']
+    this.FormGroup = ((internals, props) =>
+      FormGroup(
+        internals,
+        withComponentProps(props, { form: this }),
+      )) as InternalSvelteFormApi['FormGroup']
+  }
 }
 
 export function initializeForm(options: AnyFormOptions): InternalSvelteFormApi {
-  return attachSvelteFormComponents(new InternalFormApi(options), null)
+  return new InternalSvelteFormApi(options)
 }
 
 export function createInternalForm(

@@ -20,6 +20,7 @@ describe('Svelte Form v2 adapter', () => {
     await name.clear()
     await userEvent.type(name, 'Updated')
     expect(getByTestId('name-value')).toHaveTextContent('Updated')
+    await expect.element(getByRole('status')).toHaveTextContent('Edited')
 
     await getByRole('button', { name: 'Push' }).click()
     expect(getByTestId('items')).toHaveTextContent('one,two')
@@ -28,6 +29,8 @@ describe('Svelte Form v2 adapter', () => {
     await guest.clear()
     await userEvent.type(guest, 'Changed')
     expect(getByTestId('group-value')).toHaveTextContent('Changed')
+    const selectedGuest = getByTestId('selected-guest')
+    await expect.element(selectedGuest).toHaveTextContent('Changed')
 
     await expect.element(getByTestId('visible')).not.toBeInTheDocument()
     await getByRole('button', { name: 'Show' }).click()
@@ -35,8 +38,10 @@ describe('Svelte Form v2 adapter', () => {
 
     await getByRole('button', { name: 'Reset' }).click()
     expect(name).toHaveValue('Rodney')
+    await expect.element(getByRole('status')).toHaveTextContent('Pristine')
     expect(getByTestId('items')).toHaveTextContent('reset')
     expect(getByTestId('group-value')).toHaveTextContent('Reset Guest')
+    await expect.element(selectedGuest).toHaveTextContent('Reset Guest')
   })
 
   it('provides typed app field and form contexts through form groups', async () => {
