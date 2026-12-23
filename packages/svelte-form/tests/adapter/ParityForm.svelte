@@ -65,6 +65,12 @@
     <ArrayObserver {field} />
   {/snippet}
 </form.ArrayField>
+<form.ArrayField name="people" subscribeToMeta>
+  {#snippet children(field)}
+    <span data-testid="array-blurred">{field.meta.isBlurred}</span>
+    <button type="button" onclick={field.handleBlur}>Blur array</button>
+  {/snippet}
+</form.ArrayField>
 <form.Field name="people[0].name">
   {#snippet children(field)}
     <button type="button" onclick={() => field.handleChange('Rodney')}>

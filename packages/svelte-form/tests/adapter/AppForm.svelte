@@ -1,26 +1,25 @@
 <svelte:options runes />
 
 <script lang="ts">
-  import { appForm } from './app-form.svelte.js'
+  import { appForm, guestOptions, setGuestForm } from './app-form.svelte.js'
+  import GuestName from './GuestName.svelte'
 
-  const form = appForm.useAppForm(() => ({
-    defaultValues: { guest: { name: 'Tony' } },
-  }))
+  const form = appForm.createAppForm(() => guestOptions)
+  setGuestForm(form)
   let label = $state('Name')
 </script>
 
-<form.AppForm>
-  <form.FormGroup name="guest">
-    {#snippet children(group)}
-      <group.Field name="name">
-        {#snippet children(field)}
-          <field.TextField {label} />
-        {/snippet}
-      </group.Field>
-    {/snippet}
-  </form.FormGroup>
-  <form.Summary />
-  <button type="button" onclick={() => (label = 'Guest name')}>
-    Update label
-  </button>
-</form.AppForm>
+<form.FormGroup name="guest">
+  {#snippet children(group)}
+    <group.Field name="name">
+      {#snippet children(field)}
+        <field.inputs.TextField {label} />
+      {/snippet}
+    </group.Field>
+  {/snippet}
+</form.FormGroup>
+<form.Summary />
+<GuestName />
+<button type="button" onclick={() => (label = 'Guest name')}>
+  Update label
+</button>

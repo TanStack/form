@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { appContext } from './app-context.js'
+  import type { SvelteForm } from '../../src/index.js'
 
-  const form = appContext.useFormContext!()
+  const { form }: { form: SvelteForm } = $props()
 </script>
 
 <form.Subscribe selector={(state) => state.values}>

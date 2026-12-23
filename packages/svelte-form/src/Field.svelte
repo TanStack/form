@@ -30,12 +30,13 @@
 
   function useDynamicFieldSelector<TSelected>(
     getField: () => AnyInternalFieldApi,
-    selector: (field: AnyInternalFieldApi) => TSelected,
+    getSelector: () => (field: AnyInternalFieldApi) => TSelected,
   ) {
-    let selected = $state.raw(selector(getField()))
+    let selected = $state.raw(getSelector()(getField()))
 
     $effect(() => {
       const field = getField()
+      const selector = getSelector()
       const update = () => {
         const next = selector(field)
         if (!shallow(selected, next)) selected = next
@@ -52,6 +53,28 @@
     }
   }
 
+  /**
+   * Creates a reactive field API that tracks the field's value and meta.
+   *
+   * In array mode, the field tracks structural changes such as adding,
+   * removing or moving items. Enable meta updates to react to changes in
+   * the array field's errors or flags. Neither array setting tracks every
+   * change to individual item values.
+   *
+   * @param options - A function that supplies the form and field options.
+   * @param array - Set to `true` for array mode. Defaults to `false`.
+   * @param subscribeToMeta - A getter that enables meta updates in array
+   * mode when it returns `true`. By default it returns `false`.
+   *
+   * @typeParam TFieldData - Library-managed. Do not specify explicitly.
+   * @typeParam TFieldName - Library-managed. Do not specify explicitly.
+   * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
+   * @typeParam TFieldValidators - Library-managed. Do not specify explicitly.
+   * @typeParam TInheritedFieldError - Library-managed. Do not specify explicitly.
+   * @typeParam TFormData - Library-managed. Do not specify explicitly.
+   * @typeParam TFormError - Library-managed. Do not specify explicitly.
+   * @typeParam TSubmitMeta - Library-managed. Do not specify explicitly.
+   */
   export function createField<
     TFieldData,
     TFieldName,
@@ -80,6 +103,7 @@
       form: AnyInternalFormApi & FormApi<TFormData, TFormError, TSubmitMeta>
     },
     array = false,
+    subscribeToMeta = () => false,
   ): FieldApi<
     TFieldValue,
     ToFieldError<TFieldValidators, TInheritedFieldError>,
@@ -107,14 +131,17 @@
 
     const selected = useDynamicFieldSelector(
       () => fieldApi,
-      (array
-        ? (field) => ({
-            length: field.value.length,
-            version: (field.meta as InternalBaseFieldMeta)._arrayVersion,
-          })
-        : (field) => ({ value: field.value, meta: field.meta })) as (
-        field: AnyInternalFieldApi,
-      ) => any,
+      (): ((field: AnyInternalFieldApi) => any) => {
+        if (!array) return (field) => ({ value: field.value, meta: field.meta })
+        // Read outside the selector, so toggling it selects again.
+        const withMeta = subscribeToMeta()
+        return (field) => ({
+          length: field.value.length,
+          metaOrArrayVersion: withMeta
+            ? field.meta
+            : (field.meta as InternalBaseFieldMeta)._arrayVersion,
+        })
+      },
     )
 
     return new Proxy({} as AnyInternalFieldApi, {
@@ -144,6 +171,17 @@
 
   interface Props extends InternalFieldOptions {
     array?: boolean
+    /**
+     * Whether to track changes to the array field's meta as well as changes
+     * to the array structure. Enable this to display errors or flags such
+     * as `field.meta.isBlurred`.
+     *
+     * This has no effect unless `array` is `true`. Array mode does not
+     * subscribe to every change in an item's value.
+     *
+     * @default false
+     */
+    subscribeToMeta?: boolean
     children: Snippet<[any]>
     fieldComponents?: Record<string, any>
   }
@@ -151,6 +189,7 @@
   let {
     children,
     array = false,
+    subscribeToMeta = false,
     fieldComponents = {},
     ...fieldOptions
   }: Props = $props()
@@ -158,6 +197,7 @@
   const fieldApi = createField(
     () => fieldOptions,
     untrack(() => array),
+    () => subscribeToMeta,
   )
   Object.assign(
     fieldApi,

@@ -3,7 +3,7 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "b64c18132a58982fab6436899294ffccc81d97c0969299ee8f55b7b4c5bc8b5b",
+      "fingerprint": "2446415c9a90812a1badf5d5826ffbb5d69564ca2840ddf89264f8d883e6cfed",
       "snapshot": {
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
         "examples/lit/query-integration/src/index.ts": "a4542f6acaf0697658181caf49ab0f9e746d9a947eeb1940247bc5058a46c970",
@@ -62,29 +62,19 @@
         "packages/solid-form/src/createForm.public.ts": "18fd710affd27264ed56ba82b261a6569b44c506b732e7ec2fbcb40aa09cbe50",
         "packages/solid-form/src/types.public.ts": "a6b05e2fcd8b0850c16bf16146bab75afcd9a6d6a94bf53ad1bfd689d125abfa",
         "packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "1df4b94b7b1c7325e46a3f111ec562eca5d76c37c455d5f4ec730bd560f9adf3",
-        "packages/svelte-form/src/createForm.public.ts": "c539e3a4172b3c25161fc090036f07d598c9dfe76f3e2f53e0bf8e001d0b73a8",
-        "packages/svelte-form/src/types.public.ts": "8db692e1a7319a1b2dea631e37e80b8c1ef6aef791540ad1b58bad73785aed8e",
-        "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "8fcd08be5fe011ef666eb3cfd92505fa8a72960d5518c3575cecf06324a09eb0",
+        "packages/svelte-form/src/createForm.public.ts": "775435802d1b8e9702840be34579862cd7390b333035c5f8d1cc98028bed2ca8",
+        "packages/svelte-form/src/types.public.ts": "996b415941b6ae4c7e70a86588553de984982028fc9ad8d778884eb074a14963",
+        "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "a142ed56023276a06a728b66b7ee4d94cb9f728f770c9405f291645a635d42d0",
         "packages/vue-form/src/VueForm/fieldView.lib.ts": "6a768758659eb0951f725679e56cffda1b993e5e53b58ae77f6c5815398ba3e2",
         "packages/vue-form/src/VueForm/useForm.public.ts": "22d231508518c79b80669e15293d43f213873433fe6970fce943543ef1dc7db8",
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "a178b119886d502be958c3f5564d23f008211e5d",
-      "outcome": "updated",
-      "reason": "Documented keepErrors, subfield clearing, cancellation and React click handler wrapping.",
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
       "evidence": [
-        "packages/form-core/skills/form-options/SKILL.md",
-        "packages/form-core/skills/form-options/SKILL.md",
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts",
-        "packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts",
-        "packages/form-core/src/FormApi/FormApi.lib.ts",
-        "packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts",
-        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts",
-        "packages/react-form/tests/public/field-state/ResetFieldErrors.tsx",
-        "packages/react-form/tests/public/field-state/reset-field-errors.spec.tsx",
-        "packages/vue-form/src/VueForm/fieldView.lib.ts"
+        "Changed: examples/svelte/large-form/src/features/people/Page.svelte, examples/svelte/large-form/src/features/people/shared-form.ts, examples/svelte/large-form/src/hooks/form.ts, examples/svelte/multi-step-wizard/src/features/wizard/Page.svelte, examples/svelte/multi-step-wizard/src/features/wizard/shared-form.ts, examples/svelte/multi-step-wizard/src/hooks/form.ts, packages/form-core/skills/form-options/SKILL.md, packages/svelte-form/src/AppForm/createFormHook.public.ts, packages/svelte-form/src/AppForm/createFormHookTypes.public.ts, packages/svelte-form/tests/adapter/AppForm.svelte, packages/svelte-form/tests/adapter/app-form.svelte.ts at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
@@ -198,7 +188,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "b93b7b714402c3fb9b0a63144c19cd71bb1b70bc69e78ffd93446af0f8e3c872",
+      "fingerprint": "fd56e65ccc6fcf08c881b2e0b976eeb0d9f08869d3cadcb1556a3b6c6286147d",
       "snapshot": {
         "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "_artifacts/domain_map.yaml": "960fc15c0d36ce6e7a07f26aff98506cee6efabb9d38e0439a2e6c47f354f82f",
@@ -374,11 +364,9 @@
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
-        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
-        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/skills/app-forms/SKILL.md": "8a819f9f852ab816735f6306acee2f17904aa3f368dea345309ec94276901845",
@@ -530,19 +518,19 @@
         "packages/solid-form/src/createForm.public.ts": "18fd710affd27264ed56ba82b261a6569b44c506b732e7ec2fbcb40aa09cbe50",
         "packages/solid-form/src/types.public.ts": "a6b05e2fcd8b0850c16bf16146bab75afcd9a6d6a94bf53ad1bfd689d125abfa",
         "packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "1df4b94b7b1c7325e46a3f111ec562eca5d76c37c455d5f4ec730bd560f9adf3",
-        "packages/svelte-form/src/createForm.public.ts": "c539e3a4172b3c25161fc090036f07d598c9dfe76f3e2f53e0bf8e001d0b73a8",
-        "packages/svelte-form/src/types.public.ts": "8db692e1a7319a1b2dea631e37e80b8c1ef6aef791540ad1b58bad73785aed8e",
-        "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "8fcd08be5fe011ef666eb3cfd92505fa8a72960d5518c3575cecf06324a09eb0",
+        "packages/svelte-form/src/createForm.public.ts": "775435802d1b8e9702840be34579862cd7390b333035c5f8d1cc98028bed2ca8",
+        "packages/svelte-form/src/types.public.ts": "996b415941b6ae4c7e70a86588553de984982028fc9ad8d778884eb074a14963",
+        "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "a142ed56023276a06a728b66b7ee4d94cb9f728f770c9405f291645a635d42d0",
         "packages/vue-form/src/VueForm/fieldView.lib.ts": "6a768758659eb0951f725679e56cffda1b993e5e53b58ae77f6c5815398ba3e2",
         "packages/vue-form/src/VueForm/useForm.public.ts": "22d231508518c79b80669e15293d43f213873433fe6970fce943543ef1dc7db8",
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "10995c7b3c58667c80a935c576597623509baa4f",
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
       "outcome": "no-change",
-      "reason": "trivial changes",
+      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
       "evidence": [
-        "Changed: packages/react-form/skills/splitting-forms/SKILL.md at 10995c7b3c58667c80a935c576597623509baa4f"
+        "Changed: _artifacts/skill_tree.yaml, examples/svelte/large-form/src/features/people/Page.svelte, examples/svelte/large-form/src/features/people/shared-form.ts, examples/svelte/large-form/src/hooks/form.ts, examples/svelte/multi-step-wizard/src/features/wizard/Page.svelte, examples/svelte/multi-step-wizard/src/features/wizard/shared-form.ts, examples/svelte/multi-step-wizard/src/hooks/form.ts, packages/form-core/skills/form-options/SKILL.md, packages/svelte-form/src/AppForm/createFormHook.public.ts, packages/svelte-form/src/AppForm/createFormHookTypes.public.ts, packages/svelte-form/tests/adapter/AppForm.svelte, packages/svelte-form/tests/adapter/app-form.svelte.ts at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -1484,27 +1472,27 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": {
-      "fingerprint": "7499c70e4471c3748d52d68f3bc666c39a65a034d27ccb741aee49a6e77d2cd2",
+      "fingerprint": "0cc60355905b50cb4e6cfe733c18f964435188271eb55135325592910687d0a1",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": "e86c3f4f83ec2ed0945bc7467ab47c46faf9ea52823ee14ae510e5e3d68b26a3"
+        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": "10bf7e4992d59d17792df7541289608b92df7919760012f3a95fbd2993fb9cc8"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/createFormHookTypes.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/svelte-form/src/AppForm/createFormHookTypes.public.ts at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
       ]
     },
     "source:packages/svelte-form/src/AppForm/initializeAppForm.lib.ts": {
-      "fingerprint": "279c9a14a43083d4dc2fc0b26766067065cd72109f6d105bc7a8ac3e8557d12c",
+      "fingerprint": "a2635158bd1f83c36af88682d0d3ee142d7e4b44b6199940aa39d47296072f03",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/initializeAppForm.lib.ts": "bd618c2757e64ae0ad18706efaf31ec64c39e844e8d668d38448cfb3f5c9fcd7"
+        "packages/svelte-form/src/AppForm/initializeAppForm.lib.ts": "8019dba975dffbf497e66b0b8733290fecf810820b036fbe74aabf7a225c4168"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/initializeAppForm.lib.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/svelte-form/src/AppForm/initializeAppForm.lib.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
       ]
     },
     "source:packages/svelte-form/tests/adapter/DefaultOptions.svelte": {
@@ -4666,39 +4654,41 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts": {
-      "fingerprint": "bd58e78baa5cf165b04035287e0bc438390063d045a8538cf3032f92833fdbb0",
+      "fingerprint": "8b9c4f6f191f121ea5265cb1cc66c5e2ae512486ff6624dae84585e8dbee6186",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts": "839112b64830c12216844953c92c66a4eea1a10f1c9661d05f725e18f5e91f7b"
+        "packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts": null
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/svelte-form/src/AppForm/SvelteAppFormApi.public.ts in \"feat(svelte-form)!: port the form composition of React\""
       ]
     },
     "source:packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts": {
-      "fingerprint": "5e7895dc9be9abe775e6608cc3701037aefaaeb4b5a6740bc79050eb582f532d",
+      "fingerprint": "df0305f6a3aabd9c659fe35c5cf519c65628d0d499285f5cc1596a3273ccd556",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts": "5d3eda09be6aa05e07bf7ab4832246db335b7fa822b1b68409bcd3e7f170689e"
+        "packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts": "03ddd8f7e021cbe2b97b63f2ca8a9ba69191aee5de24a8ec6cb20f4cba4e72d3"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "Svelte component registration and prop injection are specific to the adapter. The published app-forms workflow targets React.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts",
+        "_artifacts/domain_map.yaml"
       ]
     },
     "source:packages/svelte-form/src/Components.public.ts": {
-      "fingerprint": "33893221166d707f82bbc02e0e2e163e191b96e72dda918275f889958d73d842",
+      "fingerprint": "24dd75ccbb0b13191495b08069b08e597bfb7dd0f6a8c3152a922f4c10b91536",
       "snapshot": {
-        "packages/svelte-form/src/Components.public.ts": "ab3ccbce9dcf1554f2cbf9dbdd6b79b3ca4e0a608ff749b1af519eee10ed155d"
+        "packages/svelte-form/src/Components.public.ts": "93c40134dd5621d7025d6254f197f5d6927209b5d14fc4031ff265b106c2ac4a"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "Svelte array meta subscriptions affect rendering. The published array and subscription workflows target React.",
       "evidence": [
-        "Changed: packages/svelte-form/src/Components.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "packages/svelte-form/src/Components.public.ts",
+        "_artifacts/domain_map.yaml"
       ]
     },
     "source:packages/svelte-form/src/createForm.public.ts": {
@@ -4716,15 +4706,15 @@
       ]
     },
     "source:packages/svelte-form/src/formApiTypes.public.ts": {
-      "fingerprint": "113333a677f8090635243554976c863031443d9c38131163ccfea0194d7c6ce9",
+      "fingerprint": "44fe41d5044408d28c7df675f964df4d21aaeb219fdf2195925a9291e2ffeb42",
       "snapshot": {
-        "packages/svelte-form/src/formApiTypes.public.ts": "1dd08a5d7a511e0e9d22a1259808e7df7df3189e6ce41661948d89675f21ed1a"
+        "packages/svelte-form/src/formApiTypes.public.ts": "a66a9583f36d3449a77ee064351a218ba5fce714f9887372b76a812a180e6bed"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
       "evidence": [
-        "Changed: packages/svelte-form/src/formApiTypes.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/svelte-form/src/formApiTypes.public.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
       ]
     },
     "source:packages/svelte-form/src/formType.public.ts": {
@@ -4742,15 +4732,15 @@
       ]
     },
     "source:packages/svelte-form/src/index.ts": {
-      "fingerprint": "bceed444212ee1a8afddd4bde8658880ebb2acec4219b3f179521aa87f60b55e",
+      "fingerprint": "2d0eff223635e560bed9aa9d2400145344a01ee7a1cd0366a22b0258fa8970b1",
       "snapshot": {
-        "packages/svelte-form/src/index.ts": "0ff42dd4a2975eae00e446e1cc2ad53040ca73805b31d526b283ca9ecfd2b51b"
+        "packages/svelte-form/src/index.ts": "0a4783d8c03ca92857c860142aa0ac28516b7eab8c8614b3280f6c5fa66a933f"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
       "evidence": [
-        "Changed: packages/svelte-form/src/index.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/svelte-form/src/index.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
       ]
     },
     "source:packages/svelte-form/src/types.public.ts": {
@@ -4782,31 +4772,27 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter/TextField.svelte": {
-      "fingerprint": "caa0e0f926f697732c3fe6596c37735665050a41934714e25e3c17b08ce7609e",
+      "fingerprint": "7e37db8533fdd14fc0377b0ffb7fa0ac5cfbe5132fe7f9e60bc9b148324949d3",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/TextField.svelte": "7bfe3391ccf52fe112cbdbe3ae373d2c75e42c54bebb854dea95e8095cb9c89e"
+        "packages/svelte-form/tests/adapter/TextField.svelte": "029c22bda4b89f203cfa7c8a7da693308d6aa75b0d603cbfd8612ac583468f59"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
       "outcome": "no-change",
-      "reason": "The svelte-form change implements, exports, uses, or tests adapter-owned form/field annotations and renamed inference types. Current published framework workflows are React-owned; shared core configuration/validation guidance uses inferred callbacks and no removed annotation helpers. The existing planning gap for other adapter workflows remains appropriate, so this file requires no additional guidance or source mapping.",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected the branch diff for packages/svelte-form/tests/adapter/TextField.svelte against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Inspected adapter annotation definitions and integration diffs, including the Solid field accessor and Lit controller/core-API distinction. No adapter-specific runtime or type-check result is claimed.",
-        "_artifacts/domain_map.yaml and _artifacts/skill_spec.md retain the explicit gap for other adapter workflows."
+        "Changed: packages/svelte-form/tests/adapter/TextField.svelte in \"feat(svelte-form)!: port the form composition of React\""
       ]
     },
     "source:packages/svelte-form/tests/adapter/app-context.ts": {
-      "fingerprint": "fb74505c29f9ccc4312338cb2d836e938f3eaf3b7b4f70dc9b8efe59a59807db",
+      "fingerprint": "7ea42a24d1d339a89b3289fab366a65987d0337af54a687de503d8952a10beb4",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/app-context.ts": "d8478a845ec318dbe6ad79bb74d8999de5f8566c70f941e18444619fbcde6e24"
+        "packages/svelte-form/tests/adapter/app-context.ts": null
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
       "outcome": "no-change",
-      "reason": "The svelte-form change implements, exports, uses, or tests adapter-owned form/field annotations and renamed inference types. Current published framework workflows are React-owned; shared core configuration/validation guidance uses inferred callbacks and no removed annotation helpers. The existing planning gap for other adapter workflows remains appropriate, so this file requires no additional guidance or source mapping.",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Inspected the branch diff for packages/svelte-form/tests/adapter/app-context.ts against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Inspected adapter annotation definitions and integration diffs, including the Solid field accessor and Lit controller/core-API distinction. No adapter-specific runtime or type-check result is claimed.",
-        "_artifacts/domain_map.yaml and _artifacts/skill_spec.md retain the explicit gap for other adapter workflows."
+        "Changed: packages/svelte-form/tests/adapter/app-context.ts in \"feat(svelte-form)!: port the form composition of React\""
       ]
     },
     "source:packages/vue-form/src/AppForm/VueAppFormApi.public.ts": {
@@ -5384,54 +5370,52 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/Components.lib.ts": {
-      "fingerprint": "3ff88c1def1282b225f942308eee68c0ead9761dbfb3ca298e2a634dc114105c",
+      "fingerprint": "77f2348116a7e72bc1968686c2087b7f3a67c46253ded9d71768c267ee365dfb",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/Components.lib.ts": "3e0bf7f638fc2122e6943b6e6158a1a83b3e4a2556c727d48f034d8748812e72"
+        "packages/svelte-form/src/AppForm/Components.lib.ts": "53370415a7a2bdee9c074e2e33acdb237269e96b73e3ab9df855bb7e8c964344"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/Components.lib.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/svelte-form/src/AppForm/Components.lib.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
       ]
     },
     "source:packages/svelte-form/src/Field.svelte": {
-      "fingerprint": "e4242143bd21c2559a57e4b5c382b0e8e5a1cdaaae98ba363e4e7e6061f997eb",
+      "fingerprint": "8f7455764ef674000c87e7cc7dc30052a6bdf840502bccfc6a36884a51811317",
       "snapshot": {
-        "packages/svelte-form/src/Field.svelte": "eccf6eb2928b56a10bb4cc97d1e9a6a6bf9168aa289aaebd7033264b4f4608b8"
+        "packages/svelte-form/src/Field.svelte": "482e2436329a1a76baa5697750ca775d899ee73f475e9571d1aace80d9c4f923"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Svelte array meta subscriptions affect rendering. The published array and subscription workflows target React.",
       "evidence": [
-        "packages/svelte-form/src/Field.svelte: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/svelte-form/src/Field.svelte",
+        "_artifacts/domain_map.yaml"
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "03cdddc612e8bc5dd3e4048eb30bd35c3df8d2b68b6b94f840e51f0633e5e6e4",
+      "fingerprint": "0933b0a7737b15ed94232602f87fc3ac3da84c8cf320430c08f5182709d81b5d",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "23800bca819cd495df32253078e2189e790101a00cd4254068f41f33dfd73a1a"
+        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "7a55c1cf830f817fd79c57a3c728aa1d319b4e6c31847cb11a57097650d58d97"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.public.ts": {
-      "fingerprint": "0a837cfab5f286b55667d4fce68cabd8dc47f7c7e481feeb8aba6c0256758a77",
+      "fingerprint": "0e035566aa447f7a712f30dd5ca102c5577c4d24be66ab5b6ed2a5c251878d6e",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/withFields.public.ts": "7a74fb63b289e4577bcadb76bcf2a2f50da452a360b83cd176a98f74a0f95f5e"
+        "packages/svelte-form/src/FieldGroup/withFields.public.ts": "a3eff6931568049ae580822711fae2db30a3382e48760b9aa5f338430ea357ef"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/withFields.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/svelte-form/src/FieldGroup/withFields.public.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
       ]
     },
     "source:packages/svelte-form/src/FormGroup.svelte": {
@@ -5450,15 +5434,15 @@
       ]
     },
     "source:packages/svelte-form/src/createForm.svelte.ts": {
-      "fingerprint": "d648e5dc45b9b06e8729d6ccd535cc135e4597f9cf5ef3400b06a8f5c28a5bb2",
+      "fingerprint": "0ff146c45ec038275a5e386926e98b6ab74cdf9b487e15d58e0012128faf1b15",
       "snapshot": {
-        "packages/svelte-form/src/createForm.svelte.ts": "ef693f4ddadce873c42a92db0b532fb6572218e5eac4eca49aae5cf27269a9d6"
+        "packages/svelte-form/src/createForm.svelte.ts": "6f2afd9319cb5ed401d6823abdaa91ed20cd4f5f3f33da8283dacc0ce87fb72c"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
       "evidence": [
-        "Changed: packages/svelte-form/src/createForm.svelte.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/svelte-form/src/createForm.svelte.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
       ]
     },
     "source:packages/vue-form/src/AppForm/Components.lib.ts": {
@@ -7515,27 +7499,27 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/createFormHook.public.ts": {
-      "fingerprint": "15f2decb54e591a1c2c82b1e79e8e5d355a921decc1db9049189633f3d6b545c",
+      "fingerprint": "2ba623b2fd8b974479dce6fa7ae08531cacff12940a1ee9832a805fb49eb1925",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/createFormHook.public.ts": "912f153cb4c331d4c50f96a05d1489fc7a2aebc7658d22c62f17486f0bada4bc"
+        "packages/svelte-form/src/AppForm/createFormHook.public.ts": "f6478caae6b1f3c84e727d4100b5d8f93158f0c105758c8d940f78a6d04c8aa1"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/createFormHook.public.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/svelte-form/src/AppForm/createFormHook.public.ts at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
       ]
     },
     "source:packages/svelte-form/src/AppForm/fieldComponentHelpers.lib.ts": {
-      "fingerprint": "4dd05c47d207843a77302ce1009569542bf6af75fba24c5ed2587c56f9e14424",
+      "fingerprint": "cbdbf348dfa6e5257814ec09276a498e7850d6d93d3aca02e32d71224a9f4332",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/fieldComponentHelpers.lib.ts": "782a8e2aaac8c823445f63285d7e3dbc0798d9ee1493691237b7b9eb90fba34f"
+        "packages/svelte-form/src/AppForm/fieldComponentHelpers.lib.ts": null
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/fieldComponentHelpers.lib.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "Changed: packages/svelte-form/src/AppForm/fieldComponentHelpers.lib.ts in \"feat(svelte-form)!: port the form composition of React\""
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.lib.ts": {
@@ -7777,6 +7761,336 @@
       "evidence": [
         "CONTRIBUTING.md",
         "INVARIANTS.md"
+      ]
+    },
+    "source:examples/svelte/large-form/src/components/SubscribeButton.svelte": {
+      "fingerprint": "b9c87d6597435d6d86e8fbf84ee78b9976b4beb67290f27e93968265cc0e19b7",
+      "snapshot": {
+        "examples/svelte/large-form/src/components/SubscribeButton.svelte": "e8789226412f1b89ca78c8a581b626115627f0e73bd0d641b2f57652ee9cc0d9"
+      },
+      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "outcome": "no-change",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/large-form/src/components/SubscribeButton.svelte in \"feat(svelte-form)!: port the form composition of React\""
+      ]
+    },
+    "source:examples/svelte/large-form/src/features/people/Page.svelte": {
+      "fingerprint": "300c11cbf99ab47a56c023f3d99d08f5e7f1edcd8b7f93d4bf7829dc8e55eda0",
+      "snapshot": {
+        "examples/svelte/large-form/src/features/people/Page.svelte": "0fa4113eea1d25e64da82755719ad52d21fddce325266fef5d8634b51f3734ae"
+      },
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
+      "evidence": [
+        "Changed: examples/svelte/large-form/src/features/people/Page.svelte at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
+      ]
+    },
+    "source:examples/svelte/large-form/src/hooks/form.ts": {
+      "fingerprint": "604ab885891b70d2b4ab2d890fc09e737a2f3f5ffce6d207fe84eb165cc23607",
+      "snapshot": {
+        "examples/svelte/large-form/src/hooks/form.ts": "ab2fcffb1c667fa8b5316e4abf1ba6525116372f78e08fe8e31a318026a8aacf"
+      },
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
+      "evidence": [
+        "Changed: examples/svelte/large-form/src/hooks/form.ts at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
+      ]
+    },
+    "source:examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte": {
+      "fingerprint": "542e007793a8b36de060395c1b3fb20234aff21a25195c36a680cc5e9d0c85ba",
+      "snapshot": {
+        "examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte": "e8789226412f1b89ca78c8a581b626115627f0e73bd0d641b2f57652ee9cc0d9"
+      },
+      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "outcome": "no-change",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: examples/svelte/multi-step-wizard/src/components/SubscribeButton.svelte in \"feat(svelte-form)!: port the form composition of React\""
+      ]
+    },
+    "source:examples/svelte/multi-step-wizard/src/features/wizard/Page.svelte": {
+      "fingerprint": "fea22531662a2490d51edec8cd3bd131c139cf1f9f9d58f791a9d196f36cb4d4",
+      "snapshot": {
+        "examples/svelte/multi-step-wizard/src/features/wizard/Page.svelte": "faab161db6ce00999269f0afe627081530cec7ca4456f503849e33a9e1c26089"
+      },
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
+      "evidence": [
+        "Changed: examples/svelte/multi-step-wizard/src/features/wizard/Page.svelte at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
+      ]
+    },
+    "source:examples/svelte/multi-step-wizard/src/hooks/form.ts": {
+      "fingerprint": "e8465b82ac69e5c4c60c4b0375a036754302922dfc8c20a6c721908d5b279b1d",
+      "snapshot": {
+        "examples/svelte/multi-step-wizard/src/hooks/form.ts": "afff46ed19eb9f9bdfe7bd0fc05fc944acb99339692c1cda59515e7fade771cf"
+      },
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
+      "evidence": [
+        "Changed: examples/svelte/multi-step-wizard/src/hooks/form.ts at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/AppForm.svelte": {
+      "fingerprint": "e43fba3f347004a2fd3bbcbc18f9807ecfcb6f0411344f5a76da695b917b47ee",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/AppForm.svelte": null
+      },
+      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "outcome": "no-change",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/AppForm/AppForm.svelte in \"feat(svelte-form)!: port the form composition of React\""
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/FormComponent.svelte": {
+      "fingerprint": "6cb950ef8140f9f5d0fbe5a5907b16717f7c75df19993a05fc9cc42ea54a3a73",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/FormComponent.svelte": "2e79f140959b329abb751f61696f8be93789f56d0514b7f4d2e4e8a2444802ea"
+      },
+      "head": "08814cd3191d3eb198610b388e9e5f95e5124a83",
+      "outcome": "no-change",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/AppForm/FormComponent.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/componentMap.public.ts": {
+      "fingerprint": "7695f74796f1d4468d1bc3c07a11ff36c8f388c5cd8078c8ed84168519774425",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/componentMap.public.ts": "aa46cbe63d7fa0f741e91b6e17c412945847e163cf36531bb70922d141ad9fac"
+      },
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and prop injection are specific to the adapter. The published app-forms workflow targets React.",
+      "evidence": [
+        "packages/svelte-form/src/AppForm/componentMap.public.ts",
+        "_artifacts/domain_map.yaml"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/contexts.lib.ts": {
+      "fingerprint": "de12da1d880ca3c8ad6fedb57020388249eadc548cbf56e5d1aaa807f24c7e7d",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/contexts.lib.ts": "3f4dd6c77029c612baaaed38f9a19c6d2a73371c59e3ebf819c7e0b69e8525f0"
+      },
+      "head": "3c1b6b8cf59eef5fcfb42c36a7abe4c0546736b5",
+      "outcome": "no-change",
+      "reason": "formContext.create of the Svelte adapter now returns the [get, set] pair of Svelte's createContext, and its getter no longer falls back to a registered form component. No skill covers the Svelte adapter's form contexts, so no guidance changes.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/AppForm/contexts.lib.ts in \"feat(svelte-form)!: make form contexts with Svelte's createContext\""
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/fieldComponent.lib.ts": {
+      "fingerprint": "8929c4aa088641f28474853a7ea5177914d1a08d22bc2f3be287d106e47722db",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/fieldComponent.lib.ts": "0a9eb9650fab2bf923fcfd0741dfd4aafe7b75000bc30c88192107d0b0be6697"
+      },
+      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "outcome": "no-change",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/AppForm/fieldComponent.lib.ts in \"feat(svelte-form)!: port the form composition of React\""
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/fieldComponent.public.ts": {
+      "fingerprint": "e91da59017a88553f8324bb56f5603676f1280227d9e94c54ef72d36626ca6c5",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/fieldComponent.public.ts": "5d1b7aee02eb35ecb5629a1e7d0e8ba9d03d983850c9a65b395da0ee8a9fc407"
+      },
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and prop injection are specific to the adapter. The published app-forms workflow targets React.",
+      "evidence": [
+        "packages/svelte-form/src/AppForm/fieldComponent.public.ts",
+        "_artifacts/domain_map.yaml"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/formComponent.public.ts": {
+      "fingerprint": "a5c9e838cab63902bd61131d46186cda110a4f1399ed539b2bb39f13b5f1f404",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/formComponent.public.ts": "20549aaa2635f6222302bcff634144b13496748215fcffb5b88ef8d44415cbc9"
+      },
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and prop injection are specific to the adapter. The published app-forms workflow targets React.",
+      "evidence": [
+        "packages/svelte-form/src/AppForm/formComponent.public.ts",
+        "_artifacts/domain_map.yaml"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/formContext.public.ts": {
+      "fingerprint": "10a896c3424135045649a77b5ef5939ac9e5ce99e205579df8d50c9bae1e8a90",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/formContext.public.ts": "3c5b373fc15509ad78ed884592c8c8f881af570a5ebaa366957e7d5e44612591"
+      },
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "Svelte context pairs and component bindings are separate from passing reusable options to a form. The published context workflow targets React.",
+      "evidence": [
+        "packages/svelte-form/src/AppForm/formContext.public.ts",
+        "_artifacts/domain_map.yaml"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/helperFactories.lib.ts": {
+      "fingerprint": "1762cf6035c45b8a012cd9bfd4bf61cfb2d0e29c267c107d9681c9bfa2447d7a",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/helperFactories.lib.ts": "05d7a47a8e17dacd4b7647ab070ba5fbecba6059794ee8d15e52f1784aba15f1"
+      },
+      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
+      "outcome": "no-change",
+      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/AppForm/helperFactories.lib.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
+      ]
+    },
+    "source:packages/svelte-form/src/fieldComponentsType.lib.ts": {
+      "fingerprint": "aef6454940f1046057baae74de6c7013a15b2f26a44ea1a6bc9e006eb7e61e92",
+      "snapshot": {
+        "packages/svelte-form/src/fieldComponentsType.lib.ts": "78d0ad6373b991792e0224a129b12074b2b51ed18b3ad3b77f8c9af4672f2436"
+      },
+      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
+      "outcome": "no-change",
+      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/fieldComponentsType.lib.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
+      ]
+    },
+    "source:packages/svelte-form/src/utils.lib.ts": {
+      "fingerprint": "98f15330655869e4628ebcf96afdf4fa220f7456595fc35568de090d6d51cd40",
+      "snapshot": {
+        "packages/svelte-form/src/utils.lib.ts": "ef5b281b5fbb05cc0cc3689b0443c5a5b15a4c662b161f8586491fff96032cc8"
+      },
+      "head": "08814cd3191d3eb198610b388e9e5f95e5124a83",
+      "outcome": "no-change",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/utils.lib.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter.test.ts": {
+      "fingerprint": "b3f4a97b90613bda0c8691351af946de115227cadbb829a69b403988f161a5a1",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter.test.ts": "48027f9282a48dfea40de09aba4e0db8c43ab4a4a8d53521339c21c174ca587c"
+      },
+      "head": "a935015e985c99249bf0bac6282e5cb3b8c28296",
+      "outcome": "no-change",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter.test.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
+      "fingerprint": "beaed3f736536f7618bed0ad7dcd914823381097b36f75c36802959470483464",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/AppForm.svelte": "f1fa9a262eb08fd010c8b8c8887425861aeaea0f9ef1c9e6cd9de634ada7c7e9"
+      },
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/AppForm.svelte at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/GuestName.svelte": {
+      "fingerprint": "a6eb6a5e91595ff009087b97fb0373535e3b15049960f3c4cc3c1d5268722d0d",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/GuestName.svelte": "21e6dff6f29684830e7ef32eb979d34990981499e86efb5e3bb9d56b2cae8a2b"
+      },
+      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "outcome": "no-change",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/GuestName.svelte in \"feat(svelte-form)!: port the form composition of React\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/ParityForm.svelte": {
+      "fingerprint": "72ed0646885a724e0b8df9ad6bdb0af9e3bc0fec5e673d6e7ce5f47bf84a8ee4",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/ParityForm.svelte": "849985d3be261a46227071ccca6cfae430be5d1c3b0dd8904bb4711d43d2cadd"
+      },
+      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "outcome": "no-change",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/ParityForm.svelte in \"feat(svelte-form)!: port the form composition of React\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/Summary.svelte": {
+      "fingerprint": "f7991442ade7e418e34d1fcf720681886da5b42474c44838a5ab425d7c0b11ca",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/Summary.svelte": "a4bd26d2503041f3f26212f0d23af4ae4d55f0b1f88a37f61094c5c5b7281a32"
+      },
+      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "outcome": "no-change",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/Summary.svelte in \"feat(svelte-form)!: port the form composition of React\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/app-form.svelte.ts": {
+      "fingerprint": "e97089e4cb8f2bed497788d93ca1c65223a07e2a8fdb3f6e609f2f394926c526",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/app-form.svelte.ts": "1ee34014457a69bf3b350958b6cd718d043b1b14ccfb63f6f008e7e969b66e08"
+      },
+      "head": "08814cd3191d3eb198610b388e9e5f95e5124a83",
+      "outcome": "no-change",
+      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/app-form.svelte.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+      ]
+    },
+    "source:packages/svelte-form/tests/public/form-composition/FormComposition.test-d.svelte": {
+      "fingerprint": "547c22c741b01ba3c0213605eed5ee3fd1469797987ae7e082818552b3ab9a94",
+      "snapshot": {
+        "packages/svelte-form/tests/public/form-composition/FormComposition.test-d.svelte": "f6188faa6393cf6edef6c1f3311a396ebd4d399161b2ebfd7610f3aea8e23a0d"
+      },
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and prop injection are specific to the adapter. The published app-forms workflow targets React.",
+      "evidence": [
+        "packages/svelte-form/tests/public/form-composition/FormComposition.test-d.svelte",
+        "_artifacts/domain_map.yaml"
+      ]
+    },
+    "source:packages/svelte-form/src/context-keys.ts": {
+      "fingerprint": "6598ab568b281fef04ef9742669abf98729445ddf8fd910ca32cbba98b20a6f9",
+      "snapshot": {
+        "packages/svelte-form/src/context-keys.ts": "16ac75446eed38142cdc6dc00d13a697bc0a36485323e355b95fc4694041d9f1"
+      },
+      "head": "08814cd3191d3eb198610b388e9e5f95e5124a83",
+      "outcome": "no-change",
+      "reason": "Follows review of the Svelte adapter's form composition: context pairs, forwarded bindings, exports and meta subscriptions, and stricter prop types for prepared components. No skill covers the Svelte adapter's composition; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/src/context-keys.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/Composition.svelte": {
+      "fingerprint": "f4a5753603c1439463482f0b0ea6d99a343d97af08f08f4fade487681c977c3c",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/Composition.svelte": "78ec8b3257839d8c8ddacc27b9f75e899b8f52a1294659901e2155fe9cc142a9"
+      },
+      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "outcome": "no-change",
+      "reason": "Svelte context pairs and component bindings are separate from passing reusable options to a form. The published context workflow targets React.",
+      "evidence": [
+        "packages/svelte-form/tests/adapter/Composition.svelte",
+        "_artifacts/domain_map.yaml"
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/Counter.svelte": {
+      "fingerprint": "d01ba420684f55070ab2d35e7e67a9ede9aa764c1ea2ac1bdfe6071b52a29138",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/Counter.svelte": "42cd721724bd7624d44ab8cf366af144aac071e57882a9c406ffefd34b16fbe2"
+      },
+      "head": "a935015e985c99249bf0bac6282e5cb3b8c28296",
+      "outcome": "no-change",
+      "reason": "Follows review of the Svelte adapter's form composition: context pairs, forwarded bindings, exports and meta subscriptions, and stricter prop types for prepared components. No skill covers the Svelte adapter's composition; the React skills and all three planning documents are unaffected.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/adapter/Counter.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
       ]
     }
   }
