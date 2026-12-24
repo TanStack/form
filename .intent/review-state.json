@@ -192,12 +192,12 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e125b2b5b1bd260bd890eb909bc5fd5f4b3a5bd598a1a4caa5c79ff5c2da92d2",
+      "fingerprint": "db8b990ed3688098a9dd097720345132c33bf7c68804c03517d91fc16fc9fc09",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "_artifacts/domain_map.yaml": "960fc15c0d36ce6e7a07f26aff98506cee6efabb9d38e0439a2e6c47f354f82f",
         "_artifacts/skill_spec.md": "2627de9b3a91efc5ebbddce2ef2acd9242f2e165c0e5870811f14e8473666a5b",
-        "_artifacts/skill_tree.yaml": "c0fe2366c115acb4474eba8fd968c8836d71a0b4840146177c7a6445de1fc943",
+        "_artifacts/skill_tree.yaml": "67a6a407bb40afa1ab1cbc7bb77f9eed08a1efa1ec16d62c1fcb533aa13d25a9",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
@@ -368,9 +368,11 @@
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
+        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
+        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/skills/app-forms/SKILL.md": "a9cc7b03788d0d5a881ffb758ac7f9b9604f545a6c0e0116e5123953bee6d587",
@@ -533,13 +535,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
-      "outcome": "updated",
-      "reason": "Mapped Svelte option inference and the prop-name invariant to existing tasks. Ownership and prerequisites remain accurate.",
+      "head": "98ef4d64f77c0cef493df87fa5924a4e13dbb9c7",
+      "outcome": "no-change",
+      "reason": "The workspace ignore rule preserves the Svelte option inference and prop-name mappings. No further guidance changes are needed.",
       "evidence": [
-        "_artifacts/skill_tree.yaml",
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md"
+        "Changed: _artifacts/skill_tree.yaml at 98ef4d64f77c0cef493df87fa5924a4e13dbb9c7"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
