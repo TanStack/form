@@ -2645,6 +2645,78 @@ describe('field api', () => {
     expect(form.state.canSubmit).toBe(true)
   })
 
+  it('should remove the meta from deleted fields when the other fields are unchanged', () => {
+    const form = new FormApi({
+      defaultValues: {
+        firstName: 'John',
+        lastName: 'Doe',
+      },
+    })
+
+    const firstName = new FieldApi({
+      form,
+      name: 'firstName',
+    })
+
+    const lastName = new FieldApi({
+      form,
+      name: 'lastName',
+      validators: {
+        onChange: ({ value }) =>
+          value.length > 0 ? undefined : 'Last name is required',
+      },
+    })
+
+    form.mount()
+    firstName.mount()
+    lastName.mount()
+
+    lastName.setValue('')
+
+    expect(form.state.canSubmit).toBe(false)
+
+    form.deleteField('lastName')
+
+    expect(Object.keys(form.state.fieldMeta)).toStrictEqual(['firstName'])
+    expect(form.state.canSubmit).toBe(true)
+  })
+
+  it('should remove the meta from cleared array items', () => {
+    const form = new FormApi({
+      defaultValues: {
+        names: ['John', 'Martha'],
+      },
+    })
+
+    const namesField = new FieldApi({
+      form,
+      name: 'names',
+    })
+
+    const nameField = new FieldApi({
+      form,
+      name: 'names[1]',
+      validators: {
+        onChange: ({ value }) =>
+          value.length > 0 ? undefined : 'Name is required',
+      },
+    })
+
+    form.mount()
+    namesField.mount()
+    nameField.mount()
+
+    nameField.setValue('')
+
+    expect(form.state.canSubmit).toBe(false)
+
+    namesField.clearValues()
+
+    expect(form.state.values.names).toStrictEqual([])
+    expect(Object.keys(form.state.fieldMeta)).toStrictEqual(['names'])
+    expect(form.state.canSubmit).toBe(true)
+  })
+
   it('should debounce onChange listener', async () => {
     vi.useFakeTimers()
     const form = new FormApi({
