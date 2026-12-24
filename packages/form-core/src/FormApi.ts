@@ -1266,7 +1266,10 @@ export class FormApi<
 
         if (
           prevVal &&
-          originalMetaCount === Object.keys(currBaseStore.fieldMetaBase).length
+          originalMetaCount ===
+            Object.keys(currBaseStore.fieldMetaBase).length &&
+          // if a field was deleted, `prevVal` still has it
+          originalMetaCount === Object.keys(prevVal).length
         ) {
           return prevVal
         }
