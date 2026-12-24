@@ -1,7 +1,11 @@
 import React from 'react'
 import { expectTypeOf } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type {
+  AcceptsFieldBrand,
+  ExactFieldBrand,
+  ReactFormField,
+} from '../../../src'
 
 function TextInput(props: { field: ReactFormField<string>; label: string }) {
   return props.label
@@ -70,6 +74,10 @@ const StrictDefaultSummary = fieldComponent.strict()({
 expectTypeOf<Parameters<typeof InjectedText>[0]>().toEqualTypeOf<{
   label: string
 }>()
+expectTypeOf<typeof InjectedText>().toMatchTypeOf<ExactFieldBrand<string>>()
+expectTypeOf<typeof InjectedSummary>().toMatchTypeOf<
+  AcceptsFieldBrand<unknown>
+>()
 expectTypeOf<Parameters<typeof BrandedText>[0]>().toEqualTypeOf<{
   field: ReactFormField<string>
   label: string
