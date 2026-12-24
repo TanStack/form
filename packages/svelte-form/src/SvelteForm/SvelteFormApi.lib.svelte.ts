@@ -18,16 +18,18 @@ export class InternalSvelteFormApi
   ArrayField: SvelteTanStackFormComponents<any, any>['ArrayField']
   FormGroup: SvelteTanStackFormComponents<any, any>['FormGroup']
 
+  private readonly reactiveState? = createReactiveState(this.atom)
+
+  override get state() {
+    // The base constructor can read state before subclass fields initialize.
+    return this.reactiveState ?? super.state
+  }
+
   constructor(
     options: AnyFormOptions,
     defaultOptions?: TanStackFormDefaultOptions,
   ) {
     super(options, defaultOptions)
-
-    Object.defineProperty(this, 'state', {
-      configurable: true,
-      get: createReactiveState(this.atom),
-    })
 
     this.Field = ((internals, props) =>
       Field(

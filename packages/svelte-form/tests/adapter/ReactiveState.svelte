@@ -15,7 +15,8 @@
   }))
   const length = $derived(form.state.values.name.length)
   // A kept state still reads the current values.
-  const state = $derived(form.state)
+  const keptState = $derived(form.state)
+  let writable = $state<boolean>()
   $effect(() => {
     void form.state.isSubmitSuccessful
     onSuccessRead?.()
@@ -35,5 +36,15 @@
 </form.Field>
 <span data-testid="length">{length}</span>
 <span data-testid="submitted">{form.state.isSubmitSuccessful}</span>
-<span data-testid="kept-submitted">{state.isSubmitSuccessful}</span>
+<span data-testid="kept-submitted">{keptState.isSubmitSuccessful}</span>
+{#if keptState.isSubmitSuccessful}
+  <span data-testid="same-state">{keptState === form.state}</span>
+{/if}
+<button
+  type="button"
+  onclick={() => (writable = Reflect.set(form.state, 'isSubmitting', true))}
+>
+  Try changing isSubmitting
+</button>
+<span data-testid="writable">{writable}</span>
 <button type="button" onclick={() => form.handleSubmit()}>Submit</button>

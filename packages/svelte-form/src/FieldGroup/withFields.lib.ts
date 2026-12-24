@@ -37,8 +37,8 @@ function attachSvelteFieldGroupComponents(
       form.ArrayField(internals, resolveProps(props)),
   })
   Object.defineProperties(api, {
-    value: { configurable: true, get: createReactiveState(group.atom) },
-    state: { configurable: true, get: () => form.state },
+    value: { value: createReactiveState(group.atom, group.fieldNames) },
+    state: { value: form.state },
   })
   return api as never
 }

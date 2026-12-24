@@ -61,7 +61,14 @@ describe('Svelte Form v2 adapter', () => {
     await getByRole('button', { name: 'Submit' }).click()
     await expect.element(getByTestId('submitted')).toHaveTextContent('true')
     expect(getByTestId('kept-submitted')).toHaveTextContent('true')
+    expect(getByTestId('same-state')).toHaveTextContent('true')
     expect(successReads).toBe(2)
+  })
+
+  it('rejects writes to form state properties', async () => {
+    const { getByRole, getByTestId } = await render(ReactiveState)
+    await getByRole('button', { name: 'Try changing isSubmitting' }).click()
+    expect(getByTestId('writable')).toHaveTextContent('false')
   })
 
   it('provides typed app field and form contexts through form groups', async () => {
