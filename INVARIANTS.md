@@ -20,6 +20,18 @@ When you build a field name from a numeric array index, JavaScript converts the 
 
 **We assume field paths use the format returned by `field.name`.** We can compare paths directly as strings without accounting for alternate spellings like `users[00].name`.
 
+## Single property names
+
+When you prepare a component, choose which prop the library will supply for all callers. Do not choose the prop at random. Each caller needs to know which other props to pass.
+
+**We assume that the property name you configure has a single literal type.** For example, if the name has the type `'first' | 'second'`, TypeScript may let callers omit both props. The library supplies only one of them.
+
+This assumption applies to the following settings:
+
+- `replaceProperty` in `fieldComponent.strict()` and `fieldComponent.loose()`.
+- `replaceProperty` in `formComponent.create()`.
+- `fieldsPropName` in a field group's `bindComponent()`.
+
 ## Field lifetimes
 
 Fields typically render as descendants of their form in the component tree. When the form unmounts, so do its fields. A form group sits between the form and its subfields, so the same reasoning applies to the group.
