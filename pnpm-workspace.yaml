@@ -10,7 +10,7 @@ trustPolicyExclude:
   - semver@6.3.1 || 5.7.2
   - eslint-import-resolver-typescript@3.10.1
 packages:
-  - packages/**
+  - packages/*
   - examples/react/**
   - examples/vue/**
   - examples/solid/**

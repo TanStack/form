@@ -188,12 +188,12 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "fd56e65ccc6fcf08c881b2e0b976eeb0d9f08869d3cadcb1556a3b6c6286147d",
+      "fingerprint": "3ef56e3922d0d79af5dcb63811b58b42ac1563e5f76a80e382972aa4d6cf84ce",
       "snapshot": {
         "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
         "_artifacts/domain_map.yaml": "960fc15c0d36ce6e7a07f26aff98506cee6efabb9d38e0439a2e6c47f354f82f",
         "_artifacts/skill_spec.md": "2627de9b3a91efc5ebbddce2ef2acd9242f2e165c0e5870811f14e8473666a5b",
-        "_artifacts/skill_tree.yaml": "e635054c2498730aa6860481fa5630f3aea416823e1087c692cc8b7e975b8ffb",
+        "_artifacts/skill_tree.yaml": "257e803db0a0b7f54af0b82ba654227d84044df51a3566112a395e72b26a1f17",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
@@ -364,9 +364,11 @@
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
+        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
+        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/skills/app-forms/SKILL.md": "8a819f9f852ab816735f6306acee2f17904aa3f368dea345309ec94276901845",
@@ -526,11 +528,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "head": "5992a726cbdd85d1f7039d930ee00faafe8e2d86",
       "outcome": "no-change",
-      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
+      "reason": "Ignoring pnpm workspace configuration only changes which files trigger review. Form usage guidance is unchanged.",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml, examples/svelte/large-form/src/features/people/Page.svelte, examples/svelte/large-form/src/features/people/shared-form.ts, examples/svelte/large-form/src/hooks/form.ts, examples/svelte/multi-step-wizard/src/features/wizard/Page.svelte, examples/svelte/multi-step-wizard/src/features/wizard/shared-form.ts, examples/svelte/multi-step-wizard/src/hooks/form.ts, packages/form-core/skills/form-options/SKILL.md, packages/svelte-form/src/AppForm/createFormHook.public.ts, packages/svelte-form/src/AppForm/createFormHookTypes.public.ts, packages/svelte-form/tests/adapter/AppForm.svelte, packages/svelte-form/tests/adapter/app-form.svelte.ts at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
+        "Changed: _artifacts/skill_tree.yaml at 5992a726cbdd85d1f7039d930ee00faafe8e2d86"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
