@@ -58,6 +58,8 @@ sources:
   - TanStack/form:packages/preact-form/src/types.public.ts
   - TanStack/form:packages/solid-form/src/createForm.public.ts
   - TanStack/form:packages/solid-form/src/types.public.ts
+  - TanStack/form:packages/svelte-form/src/AppForm/appFormOptions.public.ts
+  - TanStack/form:packages/svelte-form/src/AppForm/createFormHook.public.ts
   - TanStack/form:packages/svelte-form/src/SvelteForm/createForm.public.ts
   - TanStack/form:packages/svelte-form/src/types.public.ts
   - TanStack/form:packages/vue-form/src/VueForm/useForm.public.ts
@@ -68,6 +70,7 @@ sources:
   - TanStack/form:packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts
   - TanStack/form:packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
   - TanStack/form:packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
+  - TanStack/form:packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte
   - TanStack/form:packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte
   - TanStack/form:packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataForm.tsx
