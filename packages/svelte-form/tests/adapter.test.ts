@@ -7,6 +7,7 @@ import FieldGroup from './adapter/FieldGroup.svelte'
 import IdentityFieldGroup from './adapter/IdentityFieldGroup.svelte'
 import ParityForm from './adapter/ParityForm.svelte'
 import Composition from './adapter/Composition.svelte'
+import FormFieldComponents from './adapter/FormFieldComponents.svelte'
 
 describe('Svelte Form v2 adapter', () => {
   it('renders reactive fields, arrays, subscriptions, groups, and resets', async () => {
@@ -19,6 +20,7 @@ describe('Svelte Form v2 adapter', () => {
     await name.clear()
     await userEvent.type(name, 'Updated')
     expect(getByTestId('name-value')).toHaveTextContent('Updated')
+    await expect.element(getByRole('status')).toHaveTextContent('Edited')
 
     await getByRole('button', { name: 'Push' }).click()
     expect(getByTestId('items')).toHaveTextContent('one,two')
@@ -27,6 +29,8 @@ describe('Svelte Form v2 adapter', () => {
     await guest.clear()
     await userEvent.type(guest, 'Changed')
     expect(getByTestId('group-value')).toHaveTextContent('Changed')
+    const selectedGuest = getByTestId('selected-guest')
+    await expect.element(selectedGuest).toHaveTextContent('Changed')
 
     await expect.element(getByTestId('visible')).not.toBeInTheDocument()
     await getByRole('button', { name: 'Show' }).click()
@@ -34,8 +38,10 @@ describe('Svelte Form v2 adapter', () => {
 
     await getByRole('button', { name: 'Reset' }).click()
     expect(name).toHaveValue('Rodney')
+    await expect.element(getByRole('status')).toHaveTextContent('Pristine')
     expect(getByTestId('items')).toHaveTextContent('reset')
     expect(getByTestId('group-value')).toHaveTextContent('Reset Guest')
+    await expect.element(selectedGuest).toHaveTextContent('Reset Guest')
   })
 
   it('provides typed app field and form contexts through form groups', async () => {
@@ -56,6 +62,19 @@ describe('Svelte Form v2 adapter', () => {
     expect(getByTestId('context-name')).toHaveTextContent('Tony')
     await getByRole('button', { name: 'Increment' }).click()
     expect(getByTestId('count')).toHaveTextContent('1')
+  })
+
+  it('adds the field components of one form to the ones of its hook', async () => {
+    const { getByTestId } = await render(FormFieldComponents)
+    expect(getByTestId('app-field')).toHaveTextContent('Name:name:Tony')
+    const numbers = getByTestId('number-field').elements()
+    expect(numbers[0]).toHaveTextContent('Age:age:30')
+    expect(numbers[1]).toHaveTextContent('Shared age:age:41')
+    const summaries = getByTestId('summary').elements()
+    expect(summaries[0]).toHaveTextContent(
+      JSON.stringify({ name: 'Tony', age: 30 }),
+    )
+    expect(summaries[1]).toHaveTextContent(JSON.stringify({ age: 41 }))
   })
 
   it('maps reusable logical fields and forwards methods and atoms', async () => {

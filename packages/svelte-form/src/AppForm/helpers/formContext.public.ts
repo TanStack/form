@@ -1,5 +1,5 @@
 import type { AnyFormOptions, FormOptionsApi } from '@tanstack/form-core'
-import type { SvelteForm } from '../types.public.js'
+import type { SvelteForm } from '../../types.public.js'
 
 /**
  * A getter and setter that share a form through the same Svelte context.

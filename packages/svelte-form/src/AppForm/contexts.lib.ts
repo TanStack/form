@@ -1,9 +1,12 @@
 import { getContext } from 'svelte'
-import { fieldContextKey, formContextKey } from '../context-keys.js'
 import type {
   AnyInternalFieldApi,
   AnyInternalFormApi,
 } from '@tanstack/form-core/internals'
+
+export const fieldContextKey = '__tanstack_field_context_key'
+// Set only by registered form components, never by `formContext` setters.
+export const formContextKey = '__tanstack_form_context_key'
 
 export function useFieldContext(): AnyInternalFieldApi {
   const field = getContext<AnyInternalFieldApi | undefined>(fieldContextKey)

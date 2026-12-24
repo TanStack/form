@@ -11,7 +11,11 @@
       guest: { name: 'Guest' },
     },
   }))
+
+  const isDirty = form.useSelector((state) => state.isDirty)
 </script>
+
+<output>{isDirty.current ? 'Edited' : 'Pristine'}</output>
 
 <form.Field
   name="name"
@@ -90,5 +94,10 @@
       {/snippet}
     </group.Field>
     <span data-testid="group-value">{group.state.values.name}</span>
+    <group.Subscribe selector={(state) => state.values.name}>
+      {#snippet children(name)}
+        <span data-testid="selected-guest">{name}</span>
+      {/snippet}
+    </group.Subscribe>
   {/snippet}
 </form.FormGroup>

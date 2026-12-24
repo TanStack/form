@@ -243,3 +243,26 @@ export function isPromiseLike<T>(
  */
 export const isReadonlyArray: (arg: any) => arg is ReadonlyArray<any> =
   Array.isArray
+
+/** Initializes the property on first access and caches it on that instance. */
+export function defineLazyInstanceProp<TClass extends object, TValue>(
+  classPrototype: TClass,
+  name: PropertyKey,
+  initialize: (instance: TClass) => TValue,
+): void {
+  Object.defineProperty(classPrototype, name, {
+    configurable: true,
+    enumerable: true,
+    get(this: TClass) {
+      const value = initialize(this)
+
+      Object.defineProperty(this, name, {
+        configurable: true,
+        enumerable: true,
+        writable: true,
+        value,
+      })
+      return value
+    },
+  })
+}

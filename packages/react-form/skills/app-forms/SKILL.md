@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.3'
 requires: []
 sources:
+  - TanStack/form:INVARIANTS.md
   - TanStack/form:docs/framework/react/guides/default-options.md
   - TanStack/form:docs/framework/react/guides/field-components.md
   - TanStack/form:docs/framework/react/guides/form-components.md
@@ -155,6 +156,8 @@ export function ProfileEditor() {
 ```
 
 `replaceProperty` supplies the current API and removes that prop from the prepared component's call site. The original `TextInput` still accepts an explicit field when used directly.
+
+Use a single string literal for `replaceProperty` on field and form components. With a union such as `'first' | 'second'`, TypeScript can let callers omit both props even though the helper supplies only one.
 
 Field components render through `field.Component` inside a field render callback, which provides context for injected field props. Rendering an injected field component without that context throws. Form components render through `form.Component`, which provides the owning form to prepared components below it. A prepared form component rendered directly needs an owning form provider; using the registered `form.Component` is the usual path.
 

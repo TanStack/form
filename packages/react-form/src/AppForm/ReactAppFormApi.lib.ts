@@ -1,7 +1,9 @@
-import { InternalFieldApi } from '@tanstack/form-core/internals'
+import {
+  InternalFieldApi,
+  defineLazyInstanceProp,
+} from '@tanstack/form-core/internals'
 import { useArrayFieldSubscription } from '../ReactForm/fieldSubscriptions.lib'
 import { InternalReactFormApi } from '../ReactForm/ReactFormApi.lib'
-import { defineLazyInstanceProp } from '../utils.lib'
 import {
   createFieldWithContext,
   createFormGroupWithContext,

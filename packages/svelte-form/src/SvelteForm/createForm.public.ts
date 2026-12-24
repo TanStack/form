@@ -1,4 +1,7 @@
-import { createInternalForm, initializeForm } from './createForm.svelte.js'
+import {
+  createInternalForm,
+  initializeForm,
+} from './SvelteFormApi.lib.svelte.js'
 import type {
   AnyFormOptions,
   FormApi,
@@ -6,7 +9,7 @@ import type {
   GetFormErrorTypes,
 } from '@tanstack/form-core'
 import type { TanStackFormApi } from './formApiTypes.public.js'
-import type { DefaultSvelteFormComponentMap } from './AppForm/componentMap.public.js'
+import type { DefaultSvelteFormComponentMap } from '../AppForm/componentMap.public.js'
 
 /**
  * The signature of `createForm`. The returned form infers error types from

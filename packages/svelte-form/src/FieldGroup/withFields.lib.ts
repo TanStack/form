@@ -6,7 +6,7 @@ import {
 import { withComponentProps } from '../utils.lib.js'
 import type { Component } from 'svelte'
 import type { AnyFieldGroupApi } from './FieldGroupApi.public.js'
-import type { InternalSvelteFormApi } from '../createForm.svelte.js'
+import type { InternalSvelteFormApi } from '../SvelteForm/SvelteFormApi.lib.svelte.js'
 
 function attachSvelteFieldGroupComponents(
   group: InternalFieldGroupApi,

@@ -3,7 +3,7 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "2446415c9a90812a1badf5d5826ffbb5d69564ca2840ddf89264f8d883e6cfed",
+      "fingerprint": "fd5e1e8d161c80bc0da004c764dd5f12b720b5f0929c22eef29deeef5142eff9",
       "snapshot": {
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
         "examples/lit/query-integration/src/index.ts": "a4542f6acaf0697658181caf49ab0f9e746d9a947eeb1940247bc5058a46c970",
@@ -15,7 +15,7 @@
         "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
-        "packages/form-core/skills/form-options/SKILL.md": "9de20e975ab3299f60f1ccccf2a8706c1c2a741e56a060c39ca5647a29ed4ac6",
+        "packages/form-core/skills/form-options/SKILL.md": "21bd6f5defeb1795211d63a1d005e605aee2181e7c0cd486fc0a04922dec58ca",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "6404e5065d210b6b1b82d1d7721b0e1b81939e91f4877caeb51fb96de873e5fe",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "121ef4a334bc351399f48c0f6dc458040c123419a44cf3f7a0e4f2a7f45ecc74",
         "packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts": "c8a4659c6b374429137c0ed9088d2a526eb07262418f8ded4b52e98374f9834d",
@@ -31,7 +31,7 @@
         "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "9ea4f5fea4e9ff185703febfee1a5e1f8c8d5d96dd44a7a13bc87026eea23645",
         "packages/form-core/src/submissionAttempt.lib.ts": "1e00d2e878d02f3a11504c2310dc8a28d6062b14661ef327283f7d9ab3f1afe9",
         "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
-        "packages/form-core/src/utils.lib.ts": "f3eaf8a086e1aafc053e90390e85e5a2cc06ea5ad5ea4f724bdb0e140397e015",
+        "packages/form-core/src/utils.lib.ts": "70d42d5041714565dffb51c59127d2a609081c7ab603dc11a20b8a13c57979cf",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
         "packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts": "8e5f89b3a14bcd7fb5314b127d6635ae28d6c34ff1cb4b4c76c6b54dd4a54ac0",
         "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "05606b604b033ea6bcb79c5c220f7dadf68160272794fdcfaacc2ff7915429da",
@@ -62,19 +62,23 @@
         "packages/solid-form/src/createForm.public.ts": "18fd710affd27264ed56ba82b261a6569b44c506b732e7ec2fbcb40aa09cbe50",
         "packages/solid-form/src/types.public.ts": "a6b05e2fcd8b0850c16bf16146bab75afcd9a6d6a94bf53ad1bfd689d125abfa",
         "packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "1df4b94b7b1c7325e46a3f111ec562eca5d76c37c455d5f4ec730bd560f9adf3",
-        "packages/svelte-form/src/createForm.public.ts": "775435802d1b8e9702840be34579862cd7390b333035c5f8d1cc98028bed2ca8",
-        "packages/svelte-form/src/types.public.ts": "996b415941b6ae4c7e70a86588553de984982028fc9ad8d778884eb074a14963",
+        "packages/svelte-form/src/AppForm/appFormOptions.public.ts": "79f3a15e8841ee4e429937c43427b468398a7772b14526ddf150bb6f5a08a2cb",
+        "packages/svelte-form/src/AppForm/createFormHook.public.ts": "a229f270c7d1ed824903ec3515ba946d1b3f245900159cdb0308af65fbcb5860",
+        "packages/svelte-form/src/SvelteForm/createForm.public.ts": "f7c9b7e2cb234ea811d4516f41b0ad4e0e9ae68c98e8b143408988a52fb776f3",
+        "packages/svelte-form/src/types.public.ts": "4bc44b0d79688d64062bba4f9626535e0729d31bfc7dd295187250d516422c92",
+        "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": "cff8f430463319a4d00fabd7c70eb6ccea861e83f7308fd199d539d2dba499f6",
         "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "a142ed56023276a06a728b66b7ee4d94cb9f728f770c9405f291645a635d42d0",
         "packages/vue-form/src/VueForm/fieldView.lib.ts": "6a768758659eb0951f725679e56cffda1b993e5e53b58ae77f6c5815398ba3e2",
         "packages/vue-form/src/VueForm/useForm.public.ts": "22d231508518c79b80669e15293d43f213873433fe6970fce943543ef1dc7db8",
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
-      "outcome": "no-change",
-      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "updated",
+      "reason": "Mapped the moved Svelte form factory, application options and inference test. Shared guidance already preserves typed adapter helpers.",
       "evidence": [
-        "Changed: examples/svelte/large-form/src/features/people/Page.svelte, examples/svelte/large-form/src/features/people/shared-form.ts, examples/svelte/large-form/src/hooks/form.ts, examples/svelte/multi-step-wizard/src/features/wizard/Page.svelte, examples/svelte/multi-step-wizard/src/features/wizard/shared-form.ts, examples/svelte/multi-step-wizard/src/hooks/form.ts, packages/form-core/skills/form-options/SKILL.md, packages/svelte-form/src/AppForm/createFormHook.public.ts, packages/svelte-form/src/AppForm/createFormHookTypes.public.ts, packages/svelte-form/tests/adapter/AppForm.svelte, packages/svelte-form/tests/adapter/app-form.svelte.ts at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
+        "packages/form-core/skills/form-options/SKILL.md",
+        "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte"
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
@@ -120,9 +124,9 @@
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "30cb7cc44dc4b86ce8414a70ccce13dfc3559726e51d22fec4c4d8d2fb871d9c",
+      "fingerprint": "c299a74befce721280296eb96dd0499c96effeb356eef358d83b845546bce012",
       "snapshot": {
-        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/showing-errors.md": "e29ef3af10de27b726486cddab6c71a50772ea1ca4860cdf551af8775d426e3f",
         "docs/overview.md": "d0da1b9af7e03229c48c326c074911aed518726270203ec9d120a8a70cc1eb30",
@@ -179,21 +183,21 @@
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
-      "outcome": "updated",
-      "reason": "Mapped the existing validator purity, ordering and array rules to their source.",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
       "evidence": [
         "packages/form-core/skills/validation/SKILL.md",
         "INVARIANTS.md"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "3ef56e3922d0d79af5dcb63811b58b42ac1563e5f76a80e382972aa4d6cf84ce",
+      "fingerprint": "db8b990ed3688098a9dd097720345132c33bf7c68804c03517d91fc16fc9fc09",
       "snapshot": {
-        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "_artifacts/domain_map.yaml": "960fc15c0d36ce6e7a07f26aff98506cee6efabb9d38e0439a2e6c47f354f82f",
         "_artifacts/skill_spec.md": "2627de9b3a91efc5ebbddce2ef2acd9242f2e165c0e5870811f14e8473666a5b",
-        "_artifacts/skill_tree.yaml": "257e803db0a0b7f54af0b82ba654227d84044df51a3566112a395e72b26a1f17",
+        "_artifacts/skill_tree.yaml": "67a6a407bb40afa1ab1cbc7bb77f9eed08a1efa1ec16d62c1fcb533aa13d25a9",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
@@ -257,7 +261,7 @@
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
         "packages/form-core/skills/custom-server-submission/SKILL.md": "4c1c8d0d6ecb17c6ccb9a0176cab4a582e5102e3d6a2a81d6c25dc010dc3bde6",
-        "packages/form-core/skills/form-options/SKILL.md": "9de20e975ab3299f60f1ccccf2a8706c1c2a741e56a060c39ca5647a29ed4ac6",
+        "packages/form-core/skills/form-options/SKILL.md": "21bd6f5defeb1795211d63a1d005e605aee2181e7c0cd486fc0a04922dec58ca",
         "packages/form-core/skills/listeners/SKILL.md": "975887e2504a6fa8ac0ca88b344ca56072c6249075130bde2408e01b5601418c",
         "packages/form-core/skills/schema-validation/SKILL.md": "d8c98e6a09c64cea3a246c19082f4f5979e0e694402df38e1bd817c4b36a3e29",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
@@ -316,7 +320,7 @@
         "packages/form-core/src/submissionError.lib.ts": "8e8aeeb5fb3b7e67866a434c197eb8583b4ac3cf51c0f15ec032a483c9599c8c",
         "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
-        "packages/form-core/src/utils.lib.ts": "f3eaf8a086e1aafc053e90390e85e5a2cc06ea5ad5ea4f724bdb0e140397e015",
+        "packages/form-core/src/utils.lib.ts": "70d42d5041714565dffb51c59127d2a609081c7ab603dc11a20b8a13c57979cf",
         "packages/form-core/src/validation/results/errors.lib.ts": "8593536c4539238fd472d1573eb8c555a9704dfdf917e221aa5aec0d953faf3c",
         "packages/form-core/src/validation/results/parseIssues.lib.ts": "0bc0b59b7e6e1c578efd16479b6a82e8249a7868bbe360f8f4a0e29f512d2dbf",
         "packages/form-core/src/validation/results/results.public.ts": "7ea8a7e861ec28f4dd5588347bca2065da14b6c5fef891d49e2dd8258cd93571",
@@ -371,16 +375,16 @@
         "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
-        "packages/react-form/skills/app-forms/SKILL.md": "8a819f9f852ab816735f6306acee2f17904aa3f368dea345309ec94276901845",
+        "packages/react-form/skills/app-forms/SKILL.md": "a9cc7b03788d0d5a881ffb758ac7f9b9604f545a6c0e0116e5123953bee6d587",
         "packages/react-form/skills/arrays/SKILL.md": "336f02e83dd3edb2c39d7bbe77e4b20044b671471ea2b4cc8deace8410f58094",
         "packages/react-form/skills/async-initial-values/SKILL.md": "8d6ea94f28e62b0c01a9c99adf01050b6af67d012c86e56cb7b50d0e736226c6",
-        "packages/react-form/skills/field-groups/SKILL.md": "820913aa870058005d860a8341487fa32f576b5214b78b91ca19598e5f5527f5",
+        "packages/react-form/skills/field-groups/SKILL.md": "e63e9fe13aeee9281598ba5a80490eb49ece2731b3ab9806cc2869639b722a69",
         "packages/react-form/skills/form-context/SKILL.md": "da54fe8a28a6db801bc596b9e5c70cb8e30830cea1fcbb112c8a7c4e0b0198b1",
         "packages/react-form/skills/form-groups/SKILL.md": "144df19d4664263a9497eff359d57023018e2bc0eee14ff591881c9736297c1f",
         "packages/react-form/skills/splitting-forms/SKILL.md": "546513af9767d38baf71c82a34f3fdeb37dd8d83ed9f3a398cf38c32bd008f22",
         "packages/react-form/skills/subscriptions/SKILL.md": "f85f16d2d8b464ae1db68c84774b837fc37734284de28ad15c2c795a9dda32df",
         "packages/react-form/src/AppForm/Components.lib.tsx": "a05a69f26f60e5d3c6380dcc941504bde81e27ab02d5a5e65631b73257e4983c",
-        "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "1653c93de09d9b79c6333793737769671272fed560a0a378ba5c65ff1bd13480",
+        "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "2ecb9181736cc142d94120c15fdaac9698f2f1fb6e533944cf43abe1a0a1d60d",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "9cfc68efbb9a923794ddce7ee7db529412f25382702ccfa538b8c26badf144f7",
         "packages/react-form/src/AppForm/contexts.lib.ts": "aa8d88d55a65dfe09ce3a9dc1ecbe031c6ac6258a1e544746a3ea32fd8854822",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "a7a98803760e7274898426ea13230b7e9a86004d07a7a1c98243e8b05277041e",
@@ -400,7 +404,7 @@
         "packages/react-form/src/Subscribe.public.tsx": "0950e879f9d69e6168f8ce62d7bfcacfe3c60ed2daff4b1d3ded7f68dd374263",
         "packages/react-form/src/index.ts": "98fded3044295566347c132d074f37aee2fbf37ecf713f06c9090c375b6d1a94",
         "packages/react-form/src/types.public.ts": "481cbd14d19d0aa77070ecd93522b048949aac859bfcec940062eb68f7bd8883",
-        "packages/react-form/src/utils.lib.ts": "7c3ae238a34a5f7e67fb4cd6768974b8444a47ba0e76b4235f8b203e50232108",
+        "packages/react-form/src/utils.lib.ts": "7b16d5cb6a957d3fb5caed993e70f9c86156056f0fdc43973a9aa2fada66a38a",
         "packages/react-form/tests/FieldGroupApi.test-d.tsx": "5634e78c656959e45e36374c384eea362d72676ae21cb0cb93956b08ebc2064f",
         "packages/react-form/tests/FormGroup.test-d.tsx": "b667c3e988b17160641013948693071347908270eb03ce4135076bbef23946c8",
         "packages/react-form/tests/any-api-assignability.test-d.tsx": "c4767222768373731a371aa6a44e2dfefecad843132b001462b690874fef2a95",
@@ -520,24 +524,28 @@
         "packages/solid-form/src/createForm.public.ts": "18fd710affd27264ed56ba82b261a6569b44c506b732e7ec2fbcb40aa09cbe50",
         "packages/solid-form/src/types.public.ts": "a6b05e2fcd8b0850c16bf16146bab75afcd9a6d6a94bf53ad1bfd689d125abfa",
         "packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "1df4b94b7b1c7325e46a3f111ec562eca5d76c37c455d5f4ec730bd560f9adf3",
-        "packages/svelte-form/src/createForm.public.ts": "775435802d1b8e9702840be34579862cd7390b333035c5f8d1cc98028bed2ca8",
-        "packages/svelte-form/src/types.public.ts": "996b415941b6ae4c7e70a86588553de984982028fc9ad8d778884eb074a14963",
+        "packages/svelte-form/src/AppForm/appFormOptions.public.ts": "79f3a15e8841ee4e429937c43427b468398a7772b14526ddf150bb6f5a08a2cb",
+        "packages/svelte-form/src/AppForm/createFormHook.public.ts": "a229f270c7d1ed824903ec3515ba946d1b3f245900159cdb0308af65fbcb5860",
+        "packages/svelte-form/src/SvelteForm/createForm.public.ts": "f7c9b7e2cb234ea811d4516f41b0ad4e0e9ae68c98e8b143408988a52fb776f3",
+        "packages/svelte-form/src/types.public.ts": "4bc44b0d79688d64062bba4f9626535e0729d31bfc7dd295187250d516422c92",
+        "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": "cff8f430463319a4d00fabd7c70eb6ccea861e83f7308fd199d539d2dba499f6",
         "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "a142ed56023276a06a728b66b7ee4d94cb9f728f770c9405f291645a635d42d0",
         "packages/vue-form/src/VueForm/fieldView.lib.ts": "6a768758659eb0951f725679e56cffda1b993e5e53b58ae77f6c5815398ba3e2",
         "packages/vue-form/src/VueForm/useForm.public.ts": "22d231508518c79b80669e15293d43f213873433fe6970fce943543ef1dc7db8",
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "5992a726cbdd85d1f7039d930ee00faafe8e2d86",
+      "head": "98ef4d64f77c0cef493df87fa5924a4e13dbb9c7",
       "outcome": "no-change",
-      "reason": "Ignoring pnpm workspace configuration only changes which files trigger review. Form usage guidance is unchanged.",
+      "reason": "The workspace ignore rule preserves the Svelte option inference and prop-name mappings. No further guidance changes are needed.",
       "evidence": [
-        "Changed: _artifacts/skill_tree.yaml at 5992a726cbdd85d1f7039d930ee00faafe8e2d86"
+        "Changed: _artifacts/skill_tree.yaml at 98ef4d64f77c0cef493df87fa5924a4e13dbb9c7"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "5e0006f594ef1b6273bb75223fcaaf02fe136c2ecfeb703bc7219195e5f2f235",
+      "fingerprint": "91eee8bcb0bf74fae00fd431ebe2f4e8b1dfacbf534a30d293a3996dca93649f",
       "snapshot": {
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
         "docs/framework/react/guides/field-components.md": "9e91f8ab850a00c23820ac4e74b3da31011d158b0571747338e4c5e236f83925",
         "docs/framework/react/guides/form-components.md": "8b0173e50610787cb276db97c70600f502f5d056b3df545e571890444bfc14dd",
@@ -555,9 +563,9 @@
         "packages/form-core/src/defaultOptions.public.ts": "ad7a82e0411d736655ed94375063ab0327c066be6e74b66fac91987ff3d48eec",
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
-        "packages/react-form/skills/app-forms/SKILL.md": "8a819f9f852ab816735f6306acee2f17904aa3f368dea345309ec94276901845",
+        "packages/react-form/skills/app-forms/SKILL.md": "a9cc7b03788d0d5a881ffb758ac7f9b9604f545a6c0e0116e5123953bee6d587",
         "packages/react-form/src/AppForm/Components.lib.tsx": "a05a69f26f60e5d3c6380dcc941504bde81e27ab02d5a5e65631b73257e4983c",
-        "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "1653c93de09d9b79c6333793737769671272fed560a0a378ba5c65ff1bd13480",
+        "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "2ecb9181736cc142d94120c15fdaac9698f2f1fb6e533944cf43abe1a0a1d60d",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "9cfc68efbb9a923794ddce7ee7db529412f25382702ccfa538b8c26badf144f7",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "a7a98803760e7274898426ea13230b7e9a86004d07a7a1c98243e8b05277041e",
         "packages/react-form/src/AppForm/helpers/fieldComponent.public.ts": "5136dfc04448f083317539fd136a76da43139d81a49a8dccb7de9d2298dc9153",
@@ -565,7 +573,7 @@
         "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "d35540b4e8a46076aeb576fbe83c32b977473da080a3f8bf07d9dc26ee196edf",
         "packages/react-form/src/AppForm/initializeAppForm.lib.ts": "757474d037f9550aef8d75f9d0591f40f83f0a1c2945388f72d8e88cdbda8457",
         "packages/react-form/src/types.public.ts": "481cbd14d19d0aa77070ecd93522b048949aac859bfcec940062eb68f7bd8883",
-        "packages/react-form/src/utils.lib.ts": "7c3ae238a34a5f7e67fb4cd6768974b8444a47ba0e76b4235f8b203e50232108",
+        "packages/react-form/src/utils.lib.ts": "7b16d5cb6a957d3fb5caed993e70f9c86156056f0fdc43973a9aa2fada66a38a",
         "packages/react-form/tests/createFormHook.test-d.tsx": "454c620865c2fd3a9c57252711bfd140fe115598cd902c80d7a8fd6d35657aaa",
         "packages/react-form/tests/public/field-components/BookingForm.tsx": "140947bf0a2f2c2b9aec99520f955e47265389aa925dba0d5ee19e9a036365c1",
         "packages/react-form/tests/public/field-components/DiscriminatedFieldProps.test-d.tsx": "ddf0aaed783b428c5c5b9e08c24a0e92287182209b5adfd055cd0ba1d1b4a4b9",
@@ -605,20 +613,18 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1"
       },
-      "head": "a178b119886d502be958c3f5564d23f008211e5d",
-      "outcome": "no-change",
-      "reason": "The optional reset argument leaves control registration and injected field props unchanged.",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "updated",
+      "reason": "Documented the single literal requirement for replaceProperty and mapped its invariant. Moving the lazy getter leaves React usage unchanged.",
       "evidence": [
         "packages/react-form/skills/app-forms/SKILL.md",
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts",
-        "packages/form-core/src/FormApi/FormApi.lib.ts"
+        "INVARIANTS.md"
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
-      "fingerprint": "f7ad8aeee6cac0a5572c2afc7ad014afff8d3c71f96a51f08b5702a42e2d9808",
+      "fingerprint": "21ba32be96be3650aaaadcb2b7ce6f556fddef5e59bbbe31ff04233fe359856d",
       "snapshot": {
-        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts": "6baaa6fd6e9932779d40b176bc3dd38772ed8b68c8fafdb3622f0f7a64ec000d",
@@ -634,9 +640,9 @@
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440"
       },
-      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
-      "outcome": "updated",
-      "reason": "Clarified that array paths use unpadded indices.",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
       "evidence": [
         "packages/react-form/skills/arrays/SKILL.md",
         "INVARIANTS.md"
@@ -665,15 +671,15 @@
       ]
     },
     "skill:packages/react-form/skills/field-groups/SKILL.md": {
-      "fingerprint": "411747320b6bdf127d9a550d73541237f66860bcba8a086002d46f01ca50dddb",
+      "fingerprint": "7364c52d9c3d936e9becea2e20ae9a7b8df6e598d5879f05d0fc2729bf7f4fb8",
       "snapshot": {
-        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/framework/react/guides/field-groups.md": "0e664dc02c343b134c11436eb77e5c2e21b9b329f7242ad382a080aa2d7541d0",
         "examples/react/field-groups/src/fieldGroups/dateRange.tsx": "bcc8e36ded3b37dafa7ea5999c9e1916ad7c79f27e02fff53a3cbdec09dee635",
         "examples/react/field-groups/src/fieldGroups/fieldBounds.tsx": "6afc5b4a591858e8f0112be748e9fa808527050e0a037a55e12ae3a79eb6455c",
         "examples/react/field-groups/src/fieldGroups/numberRange.tsx": "fd05d6caf09cf3f1e73450766881719250af5783ed8f3348dc0e99eed7f7d860",
         "examples/react/large-form/src/features/people/emergency-contact.tsx": "d1711ff4981c9d914f40515f7c16e1ab9d0821427770a568c0fee24e0a5468e3",
-        "packages/react-form/skills/field-groups/SKILL.md": "820913aa870058005d860a8341487fa32f576b5214b78b91ca19598e5f5527f5",
+        "packages/react-form/skills/field-groups/SKILL.md": "e63e9fe13aeee9281598ba5a80490eb49ece2731b3ab9806cc2869639b722a69",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "a7a98803760e7274898426ea13230b7e9a86004d07a7a1c98243e8b05277041e",
         "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "e4daaaf6cb3af4b9c9dfa5ceac0ddc5b8f83b6a4025f663065380c0c271f4e24",
         "packages/react-form/src/FieldGroup/withFields.public.ts": "653f3a368ebe6eac29715bcc2ec1a1e7b6b0f9e2233dd2977e9e2fc4ef308587",
@@ -683,9 +689,9 @@
         "packages/react-form/tests/public/field-groups/MemoizedFieldGroup.tsx": "c92a51ac28a42f337a0dce51867eb3d07773cca0ff79a39994278c087fa848dc",
         "packages/react-form/tests/public/field-groups/field-groups.spec.tsx": "332aa8911d3e912bc5f888d1c53ac7251f2b4f9ee367eb44465de36a865bd413"
       },
-      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "updated",
-      "reason": "Mapped the single field consumer rule to its source.",
+      "reason": "Clarified that bindComponent takes a single literal name for the binding prop.",
       "evidence": [
         "packages/react-form/skills/field-groups/SKILL.md",
         "INVARIANTS.md"
@@ -717,9 +723,9 @@
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "41f0cb5b74a4b330df85fd373d76fcbdf974ad4c2475833ae60b7b12f789aff1",
+      "fingerprint": "1071f979eebfdc89cba438326089b2b39e4f538609f135527f9216c46183c088",
       "snapshot": {
-        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
         "docs/migrate-from-v1.md": "bc49040929750d121125d4b98783b23a3993f148ea1d8eb5ee30098b9691aa56",
         "packages/react-form/skills/subscriptions/SKILL.md": "f85f16d2d8b464ae1db68c84774b837fc37734284de28ad15c2c795a9dda32df",
@@ -734,18 +740,18 @@
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440"
       },
-      "head": "3c53b6709997b8da5d2ec03f21071b8ee4500321",
-      "outcome": "updated",
-      "reason": "Mapped INVARIANTS.md as a source. The React examples use Subscribe and useSelector and do not register manual subscription callbacks.",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
       "evidence": [
         "packages/react-form/skills/subscriptions/SKILL.md",
         "INVARIANTS.md"
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
-      "fingerprint": "3b35d6711335c7ef002bf4a61e865812c0fa30d03de32aae6a1869bbdfe2bdea",
+      "fingerprint": "ee54faa51bf28f1b711a174e6008083329271f95bbf5f17430285e3700230696",
       "snapshot": {
-        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "examples/react/multi-step-wizard/src/features/wizard/page.tsx": "ffa1a5c4bbb2ce41cd9d9f24e11924b9bb5c7239c657bf708796493045f24773",
         "examples/react/multi-step-wizard/src/features/wizard/shared-form.tsx": "91b099f15e32fb817bdc9d987f1195c03c970c9584d88c96fa178f09691f7b4d",
         "examples/react/multi-step-wizard/src/features/wizard/step1-subform.tsx": "f81a4e8aa0883755a5238b7be0af0a969e9d4e00165749048423f8881483728c",
@@ -793,9 +799,9 @@
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
-      "outcome": "updated",
-      "reason": "Mapped group ownership, lifetimes and nesting limits to their source.",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
       "evidence": [
         "packages/react-form/skills/form-groups/SKILL.md",
         "INVARIANTS.md"
@@ -1290,9 +1296,9 @@
       ]
     },
     "skill:packages/react-form/skills/splitting-forms/SKILL.md": {
-      "fingerprint": "605e809807f54ea94f1f8bcb11bacf9d204c743ee2ba66fa3d6d72fff3dff02a",
+      "fingerprint": "995177403e169e94808e7df4c94bcd587d667d8208bf98cdb474d86c51602b6f",
       "snapshot": {
-        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/framework/react/guides/form-components.md": "8b0173e50610787cb276db97c70600f502f5d056b3df545e571890444bfc14dd",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/splitting-forms.md": "aa9dd754733c21d4e2265defb67798ab6f1b12549faceda1bc3dd03aa15356c2",
@@ -1324,11 +1330,12 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "38810b1c2f345ab0ab09c3436d214e917426e6d1d28f841dafe23a79fa0953e2",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6"
       },
-      "head": "10995c7b3c58667c80a935c576597623509baa4f",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "trivial changes",
+      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
       "evidence": [
-        "Changed: packages/react-form/skills/splitting-forms/SKILL.md at 10995c7b3c58667c80a935c576597623509baa4f"
+        "packages/react-form/skills/splitting-forms/SKILL.md",
+        "INVARIANTS.md"
       ]
     },
     "source:packages/preact-form/src/AppForm/createFormHookTypes.public.ts": {
@@ -1474,27 +1481,29 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": {
-      "fingerprint": "0cc60355905b50cb4e6cfe733c18f964435188271eb55135325592910687d0a1",
+      "fingerprint": "d30f698181b91e57ba8a09830491146bf5845bd8f37a53dd56592afe3f2f71db",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": "10bf7e4992d59d17792df7541289608b92df7919760012f3a95fbd2993fb9cc8"
+        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts": null
       },
-      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "The Svelte createAppForm rename and component typing changes preserve shared form options and submission metadata. Svelte composition belongs in adapter guidance. Existing core coverage, source mappings and package ownership remain accurate.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/createFormHookTypes.public.ts at 0ad5c82660e756eaed325c13311c9284fd5ad2e2"
+        "packages/svelte-form/src/AppForm/createFormHookTypes.public.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/AppForm/initializeAppForm.lib.ts": {
-      "fingerprint": "a2635158bd1f83c36af88682d0d3ee142d7e4b44b6199940aa39d47296072f03",
+      "fingerprint": "cb4d1dbc5260da8a161ea0e4dcb35fa3cce05f61795930e0b77f7322be743184",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/initializeAppForm.lib.ts": "8019dba975dffbf497e66b0b8733290fecf810820b036fbe74aabf7a225c4168"
+        "packages/svelte-form/src/AppForm/initializeAppForm.lib.ts": "91aefda848570e107038378098f5917deb0dd3558c5be898d32c83a9bf7f8ea6"
       },
-      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/initializeAppForm.lib.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
+        "packages/svelte-form/src/AppForm/initializeAppForm.lib.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/tests/adapter/DefaultOptions.svelte": {
@@ -4668,55 +4677,55 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts": {
-      "fingerprint": "df0305f6a3aabd9c659fe35c5cf519c65628d0d499285f5cc1596a3273ccd556",
+      "fingerprint": "794dd56771b153456455ea7a27218e02509bc1f881bbf60470abfb549de562cf",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts": "03ddd8f7e021cbe2b97b63f2ca8a9ba69191aee5de24a8ec6cb20f4cba4e72d3"
+        "packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts": null
       },
-      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Svelte component registration and prop injection are specific to the adapter. The published app-forms workflow targets React.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
         "packages/svelte-form/src/AppForm/getFormHookHelpers.public.ts",
-        "_artifacts/domain_map.yaml"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/Components.public.ts": {
-      "fingerprint": "24dd75ccbb0b13191495b08069b08e597bfb7dd0f6a8c3152a922f4c10b91536",
+      "fingerprint": "1d4002a4b65d1e16e240b9c97eef392a5d45fcf4ae2e33e6d288c0507677ed0c",
       "snapshot": {
-        "packages/svelte-form/src/Components.public.ts": "93c40134dd5621d7025d6254f197f5d6927209b5d14fc4031ff265b106c2ac4a"
+        "packages/svelte-form/src/Components.public.ts": null
       },
-      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Svelte array meta subscriptions affect rendering. The published array and subscription workflows target React.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
         "packages/svelte-form/src/Components.public.ts",
-        "_artifacts/domain_map.yaml"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/createForm.public.ts": {
-      "fingerprint": "19270e3cd562d25bd1ca704af40597c329ee2a46a3757957f7ae5124f980fbd2",
+      "fingerprint": "771dd25a2974441599d6ab5230ea4211782c25d754c0ce15c54dcf220825d47a",
       "snapshot": {
-        "packages/svelte-form/src/createForm.public.ts": "c38a3fdd2056680981d7b7f16c3df238abed20d0cd1e2e97794fefe8ff644f1b"
+        "packages/svelte-form/src/createForm.public.ts": null
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "The svelte-form change implements, exports, uses, or tests adapter-owned form/field annotations and renamed inference types. Current published framework workflows are React-owned; shared core configuration/validation guidance uses inferred callbacks and no removed annotation helpers. The existing planning gap for other adapter workflows remains appropriate, so this file requires no additional guidance or source mapping.",
+      "reason": "The form-options mapping already follows createForm to its new SvelteForm directory.",
       "evidence": [
-        "Inspected the branch diff for packages/svelte-form/src/createForm.public.ts against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Inspected adapter annotation definitions and integration diffs, including the Solid field accessor and Lit controller/core-API distinction. No adapter-specific runtime or type-check result is claimed.",
-        "_artifacts/domain_map.yaml and _artifacts/skill_spec.md retain the explicit gap for other adapter workflows."
+        "packages/svelte-form/src/createForm.public.ts",
+        "_artifacts/skill_tree.yaml"
       ]
     },
     "source:packages/svelte-form/src/formApiTypes.public.ts": {
-      "fingerprint": "44fe41d5044408d28c7df675f964df4d21aaeb219fdf2195925a9291e2ffeb42",
+      "fingerprint": "6416d3c246155564a16f2ebd8cfe5bcbf42705b63d7816dfb967443b066f1ba2",
       "snapshot": {
-        "packages/svelte-form/src/formApiTypes.public.ts": "a66a9583f36d3449a77ee064351a218ba5fce714f9887372b76a812a180e6bed"
+        "packages/svelte-form/src/formApiTypes.public.ts": null
       },
-      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/formApiTypes.public.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
+        "packages/svelte-form/src/formApiTypes.public.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/formType.public.ts": {
@@ -4734,15 +4743,16 @@
       ]
     },
     "source:packages/svelte-form/src/index.ts": {
-      "fingerprint": "2d0eff223635e560bed9aa9d2400145344a01ee7a1cd0366a22b0258fa8970b1",
+      "fingerprint": "3ec22005988356aed5bf7e13bc967fb76e48dc1a6a68a901ea65830e0ad552fd",
       "snapshot": {
-        "packages/svelte-form/src/index.ts": "0a4783d8c03ca92857c860142aa0ac28516b7eab8c8614b3280f6c5fa66a933f"
+        "packages/svelte-form/src/index.ts": "a70bc5caf463bdb9f6e3c346220bf26e32e1fc7bbcbffa1a9e49961c12aa46d7"
       },
-      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/index.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
+        "packages/svelte-form/src/index.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/types.public.ts": {
@@ -5372,79 +5382,81 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/Components.lib.ts": {
-      "fingerprint": "77f2348116a7e72bc1968686c2087b7f3a67c46253ded9d71768c267ee365dfb",
+      "fingerprint": "7c6069e8162ee97960f101d77c473c790ffa1912804cd6d76ffd65b15ed6bcae",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/Components.lib.ts": "53370415a7a2bdee9c074e2e33acdb237269e96b73e3ab9df855bb7e8c964344"
+        "packages/svelte-form/src/AppForm/Components.lib.ts": null
       },
-      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/Components.lib.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
+        "packages/svelte-form/src/AppForm/Components.lib.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/Field.svelte": {
-      "fingerprint": "8f7455764ef674000c87e7cc7dc30052a6bdf840502bccfc6a36884a51811317",
+      "fingerprint": "1741f3117930ce9970af2751297255e1e647382cc63fcec846e53a9d4bc53b59",
       "snapshot": {
-        "packages/svelte-form/src/Field.svelte": "482e2436329a1a76baa5697750ca775d899ee73f475e9571d1aace80d9c4f923"
+        "packages/svelte-form/src/Field.svelte": null
       },
-      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Svelte array meta subscriptions affect rendering. The published array and subscription workflows target React.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
         "packages/svelte-form/src/Field.svelte",
-        "_artifacts/domain_map.yaml"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "0933b0a7737b15ed94232602f87fc3ac3da84c8cf320430c08f5182709d81b5d",
+      "fingerprint": "08abbb6b194c20f6ffa6b83731c73ae4e35d6621c2c5628d423dbc41ab87d3c8",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "7a55c1cf830f817fd79c57a3c728aa1d319b4e6c31847cb11a57097650d58d97"
+        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "029dca1c88e50517a4d59ad57e289587bdb9f7dd218beecc429855e082cee704"
       },
-      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
+        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.public.ts": {
-      "fingerprint": "0e035566aa447f7a712f30dd5ca102c5577c4d24be66ab5b6ed2a5c251878d6e",
+      "fingerprint": "49e5cf5dfdda2e2c8f482f9c38f56a28a6628dd73227b8c09ceb6fc63a739e3f",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/withFields.public.ts": "a3eff6931568049ae580822711fae2db30a3382e48760b9aa5f338430ea357ef"
+        "packages/svelte-form/src/FieldGroup/withFields.public.ts": "71f60c944c6beedcfa30b6b5c85fcd4e1851e830be32ee3689644a9c24564bea"
       },
-      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/withFields.public.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
+        "packages/svelte-form/src/FieldGroup/withFields.public.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/FormGroup.svelte": {
-      "fingerprint": "5240a7b42ad076d2bdb587dab65fd66a5eebd38eecea08ac39722af5ca4ecd66",
+      "fingerprint": "8eb1d7164aa0f60fb1e7c78aeabb899a1559734b24cd4e63baa4cdb1bafd44f0",
       "snapshot": {
-        "packages/svelte-form/src/FormGroup.svelte": "09419b0f9b51931f8c9d7a381de6863cb36c07f4cb3f5e51b21ca5779b325b0f"
+        "packages/svelte-form/src/FormGroup.svelte": null
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "The svelte-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "packages/svelte-form/src/FormGroup.svelte: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/svelte-form/src/FormGroup.svelte",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/createForm.svelte.ts": {
-      "fingerprint": "0ff146c45ec038275a5e386926e98b6ab74cdf9b487e15d58e0012128faf1b15",
+      "fingerprint": "b3cdc0b4369f5782cba83aa5b0b735e0306fffd2b220ca2ab932afb6f1f2fad3",
       "snapshot": {
-        "packages/svelte-form/src/createForm.svelte.ts": "6f2afd9319cb5ed401d6823abdaa91ed20cd4f5f3f33da8283dacc0ce87fb72c"
+        "packages/svelte-form/src/createForm.svelte.ts": null
       },
-      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/createForm.svelte.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
+        "packages/svelte-form/src/createForm.svelte.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/vue-form/src/AppForm/Components.lib.ts": {
@@ -5493,9 +5505,9 @@
       ]
     },
     "skill:packages/form-core/skills/listeners/SKILL.md": {
-      "fingerprint": "c4e881d3771f15144bd46aa49243518f27919d037ea06fd16aaf0640125b48e7",
+      "fingerprint": "d80f73ca4bf13075c50114f42dca58269c08c0232f7e6e9635cf310932ea07e0",
       "snapshot": {
-        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "packages/form-core/skills/listeners/SKILL.md": "975887e2504a6fa8ac0ca88b344ca56072c6249075130bde2408e01b5601418c",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "6404e5065d210b6b1b82d1d7721b0e1b81939e91f4877caeb51fb96de873e5fe",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "121ef4a334bc351399f48c0f6dc458040c123419a44cf3f7a0e4f2a7f45ecc74",
@@ -5525,9 +5537,9 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "691b48f61b6fa4ba0f959ae3b00dfc6273bbe71aaf60d379b4f4783d223ebde6",
         "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx": "b3eba324c0782aa9743f0e9982bfa013f9bbe25ee2bb10250a53d224b38f2470"
       },
-      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
-      "outcome": "updated",
-      "reason": "Mapped the existing listener array and pure callback rules to their source.",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
       "evidence": [
         "packages/form-core/skills/listeners/SKILL.md",
         "INVARIANTS.md"
@@ -5790,9 +5802,9 @@
       ]
     },
     "skill:packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md": {
-      "fingerprint": "affdac9349de15f4b2741e2bcb761ee4145ac1ebdd307bb8ac6e4675e12b5c5d",
+      "fingerprint": "2b30a31bbecb581b4284b6fdec7e97146821578c667e3ac7d2c614f6d68acc23",
       "snapshot": {
-        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "examples/react/next-server-actions-zod/src/example/actions.ts": "9246183d80e3f287306efe6c888fcf1a93ae6b802c46c13aa2be41b04cc29ab8",
         "examples/react/next-server-actions-zod/src/example/form-options.ts": "bf154160fa808cc3b88335f2cf1543c1a211b6a0d0887b97694de0c91021967f",
         "examples/react/next-server-actions-zod/src/example/form.tsx": "5f3381e8474dbe708d591698d53f2d2262915c09f3f7193aef961a699d042377",
@@ -5827,18 +5839,18 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
-      "outcome": "updated",
-      "reason": "Mapped the existing native and hydrated submission guidance to its source.",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
       "evidence": [
         "packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md",
         "INVARIANTS.md"
       ]
     },
     "skill:packages/react-form-start/skills/start-server-functions/SKILL.md": {
-      "fingerprint": "86f4c4ed8426f72f21445fc6937e11d02cb40cfeb6f0e7f9092e051a75d716af",
+      "fingerprint": "1280ea147faaca05b944091ec200356e01b46af2e5026939c73e30fda16d883f",
       "snapshot": {
-        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "examples/react/tanstack-start-handler/src/example/actions.ts": "28dd0dc40c7089e6a0ffcb644535d06626e46226073dc1b010ec51d518bc5cad",
         "examples/react/tanstack-start-handler/src/example/form-options.ts": "50c5db4ec4cf5ac9b4dcd1b2beaee80ef16fcf12f109f21489d8c5acf7e11838",
         "examples/react/tanstack-start-handler/src/routes/index.tsx": "9286df85a81a0e8e0fb60b74ada10b03a9a0958dd88b34c3aede9162af7133ba",
@@ -5870,9 +5882,9 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
-      "outcome": "updated",
-      "reason": "Clarified when to apply new loader results during hydrated submission.",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
       "evidence": [
         "packages/react-form-start/skills/start-server-functions/SKILL.md",
         "INVARIANTS.md"
@@ -5951,9 +5963,9 @@
       ]
     },
     "skill:packages/form-core/skills/custom-server-submission/SKILL.md": {
-      "fingerprint": "d7d0874af20d5d47fbd8c4ae6bf51240f8d7e7a774a570f020165464b7987da3",
+      "fingerprint": "a9840b0fcb7274aa50eba81a8eba84e2d1e48ebbcff243eefa2247bf699574cb",
       "snapshot": {
-        "INVARIANTS.md": "01951e7778c8610d8310ae15659c73ccb02dae6cb0b975bd2c55d8116a3d256d",
+        "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "packages/form-core/skills/custom-server-submission/SKILL.md": "4c1c8d0d6ecb17c6ccb9a0176cab4a582e5102e3d6a2a81d6c25dc010dc3bde6",
         "packages/form-core/src/FormApi/FormApi.public.ts": "58e330145d5786b4f8566d2fa99c9c13dcdcde17b276d9bc233f8d92679072ff",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
@@ -5980,9 +5992,9 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "ffa56d595ed775250f1f79aa525900d6c2c8aae4",
-      "outcome": "updated",
-      "reason": "Explained how to avoid duplicate POSTs and defer new serverState during hydrated submission.",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
       "evidence": [
         "packages/form-core/skills/custom-server-submission/SKILL.md",
         "INVARIANTS.md"
@@ -7525,15 +7537,16 @@
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.lib.ts": {
-      "fingerprint": "93cc9bcf4b0f34821453d8fb9fc739ab74a23ecd61ca7d8aef5b75f3db6972ec",
+      "fingerprint": "0dbddc4a3dcd0a5ac8e1ec37375f1d3a2ea560b8dab1b02c6e726e4186d3c6d9",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "63dd2b2d36d5e8335b691165eb5711535aab8ef29bc7dbb961005a8280db77c7"
+        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "2d9a74b1bedf3830814adf80970fb3fe7cac664699a9f03de43ff234e959eed6"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/withFields.lib.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "packages/svelte-form/src/FieldGroup/withFields.lib.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/angular-form/.attw.json": {
@@ -7850,15 +7863,16 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/FormComponent.svelte": {
-      "fingerprint": "6cb950ef8140f9f5d0fbe5a5907b16717f7c75df19993a05fc9cc42ea54a3a73",
+      "fingerprint": "731c6609ecf34a66bce50a5d9135f919a14ac576cbe292415a1fe1511dbadbed",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/FormComponent.svelte": "2e79f140959b329abb751f61696f8be93789f56d0514b7f4d2e4e8a2444802ea"
+        "packages/svelte-form/src/AppForm/FormComponent.svelte": "aa28dfb00ab7e7094cf68cafe808e0b1438d1dd2c731154d092c5b051535842a"
       },
-      "head": "08814cd3191d3eb198610b388e9e5f95e5124a83",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/FormComponent.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "packages/svelte-form/src/AppForm/FormComponent.svelte",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/AppForm/componentMap.public.ts": {
@@ -7875,78 +7889,81 @@
       ]
     },
     "source:packages/svelte-form/src/AppForm/contexts.lib.ts": {
-      "fingerprint": "de12da1d880ca3c8ad6fedb57020388249eadc548cbf56e5d1aaa807f24c7e7d",
+      "fingerprint": "388ec33489c4b67cd1ad767fd14a79abe4da59f19508f56a3ea31212910eca3f",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/contexts.lib.ts": "3f4dd6c77029c612baaaed38f9a19c6d2a73371c59e3ebf819c7e0b69e8525f0"
+        "packages/svelte-form/src/AppForm/contexts.lib.ts": "94c4c3bc1ea5e0a398329fbb826caf12cdc46623811a34bac4fe645e5cd134c4"
       },
-      "head": "3c1b6b8cf59eef5fcfb42c36a7abe4c0546736b5",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "formContext.create of the Svelte adapter now returns the [get, set] pair of Svelte's createContext, and its getter no longer falls back to a registered form component. No skill covers the Svelte adapter's form contexts, so no guidance changes.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/contexts.lib.ts in \"feat(svelte-form)!: make form contexts with Svelte's createContext\""
+        "packages/svelte-form/src/AppForm/contexts.lib.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/AppForm/fieldComponent.lib.ts": {
-      "fingerprint": "8929c4aa088641f28474853a7ea5177914d1a08d22bc2f3be287d106e47722db",
+      "fingerprint": "38b5ff717e27fa11c929768788cb0aa7a03def388b86a820848006eae13ddbdf",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/fieldComponent.lib.ts": "0a9eb9650fab2bf923fcfd0741dfd4aafe7b75000bc30c88192107d0b0be6697"
+        "packages/svelte-form/src/AppForm/fieldComponent.lib.ts": null
       },
-      "head": "d48e92edab4df5f15af46bedc14257fae5d67746",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/fieldComponent.lib.ts in \"feat(svelte-form)!: port the form composition of React\""
+        "packages/svelte-form/src/AppForm/fieldComponent.lib.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/AppForm/fieldComponent.public.ts": {
-      "fingerprint": "e91da59017a88553f8324bb56f5603676f1280227d9e94c54ef72d36626ca6c5",
+      "fingerprint": "2db0a076d2a003a85e6e49d028a5d3bf40efb2eef783b004d0d31c9d878c372a",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/fieldComponent.public.ts": "5d1b7aee02eb35ecb5629a1e7d0e8ba9d03d983850c9a65b395da0ee8a9fc407"
+        "packages/svelte-form/src/AppForm/fieldComponent.public.ts": null
       },
-      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Svelte component registration and prop injection are specific to the adapter. The published app-forms workflow targets React.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
         "packages/svelte-form/src/AppForm/fieldComponent.public.ts",
-        "_artifacts/domain_map.yaml"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/AppForm/formComponent.public.ts": {
-      "fingerprint": "a5c9e838cab63902bd61131d46186cda110a4f1399ed539b2bb39f13b5f1f404",
+      "fingerprint": "751f87953af6ae266eab23050dfa929f7dbb1a20db01fdc75a102597e58bdbdb",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/formComponent.public.ts": "20549aaa2635f6222302bcff634144b13496748215fcffb5b88ef8d44415cbc9"
+        "packages/svelte-form/src/AppForm/formComponent.public.ts": null
       },
-      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Svelte component registration and prop injection are specific to the adapter. The published app-forms workflow targets React.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
         "packages/svelte-form/src/AppForm/formComponent.public.ts",
-        "_artifacts/domain_map.yaml"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/AppForm/formContext.public.ts": {
-      "fingerprint": "10a896c3424135045649a77b5ef5939ac9e5ce99e205579df8d50c9bae1e8a90",
+      "fingerprint": "d871beb89e2314c782f783cb79d497fba6a6d9b4363e866b8546d29fc8c4cc4e",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/formContext.public.ts": "3c5b373fc15509ad78ed884592c8c8f881af570a5ebaa366957e7d5e44612591"
+        "packages/svelte-form/src/AppForm/formContext.public.ts": null
       },
-      "head": "0ad5c82660e756eaed325c13311c9284fd5ad2e2",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Svelte context pairs and component bindings are separate from passing reusable options to a form. The published context workflow targets React.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
         "packages/svelte-form/src/AppForm/formContext.public.ts",
-        "_artifacts/domain_map.yaml"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/AppForm/helperFactories.lib.ts": {
-      "fingerprint": "1762cf6035c45b8a012cd9bfd4bf61cfb2d0e29c267c107d9681c9bfa2447d7a",
+      "fingerprint": "852a8c4fdeef34f8a41ac9e17da3e6a6e76564b45a7977bad6d0a39c801cc032",
       "snapshot": {
-        "packages/svelte-form/src/AppForm/helperFactories.lib.ts": "05d7a47a8e17dacd4b7647ab070ba5fbecba6059794ee8d15e52f1784aba15f1"
+        "packages/svelte-form/src/AppForm/helperFactories.lib.ts": null
       },
-      "head": "aa11869d5d1de70917df24dbfb9f0a2da69a9469",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "The merge keeps Svelte's reviewed form composition API and adds .js extensions to relative TypeScript imports and exports. The form-options skill already preserves adapter helpers and inferred types. No planning or skill guidance changes are needed.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/AppForm/helperFactories.lib.ts at aa11869d5d1de70917df24dbfb9f0a2da69a9469"
+        "packages/svelte-form/src/AppForm/helperFactories.lib.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/fieldComponentsType.lib.ts": {
@@ -7962,27 +7979,29 @@
       ]
     },
     "source:packages/svelte-form/src/utils.lib.ts": {
-      "fingerprint": "98f15330655869e4628ebcf96afdf4fa220f7456595fc35568de090d6d51cd40",
+      "fingerprint": "ddafc6de225ed2cd5847aeb3834e82c0c6c71bab72bf77e6f30f1f8b4a7a7d1d",
       "snapshot": {
-        "packages/svelte-form/src/utils.lib.ts": "ef5b281b5fbb05cc0cc3689b0443c5a5b15a4c662b161f8586491fff96032cc8"
+        "packages/svelte-form/src/utils.lib.ts": "3e2b7a4ea2159b12916fc9aea4bf2c0062a48c32afdd17e79077cacfa17b8120"
       },
-      "head": "08814cd3191d3eb198610b388e9e5f95e5124a83",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/utils.lib.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "packages/svelte-form/src/utils.lib.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/tests/adapter.test.ts": {
-      "fingerprint": "b3f4a97b90613bda0c8691351af946de115227cadbb829a69b403988f161a5a1",
+      "fingerprint": "16dff9f65164198680195d9b0f3c3dbfd799c725530f627f8989e12f4817019d",
       "snapshot": {
-        "packages/svelte-form/tests/adapter.test.ts": "48027f9282a48dfea40de09aba4e0db8c43ab4a4a8d53521339c21c174ca587c"
+        "packages/svelte-form/tests/adapter.test.ts": "6b776222a458dcd508a39c81b1a14ab8e3b94954d8a0c92007ab6b85c4de1977"
       },
-      "head": "a935015e985c99249bf0bac6282e5cb3b8c28296",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Ports React's form composition (#2489, #2532, #2494) to the Svelte adapter: fieldComponent/formComponent helpers, formContext as a typed getter and setter like Svelte's createContext, namespaced and optional components, subscribeToMeta on ArrayField, and SvelteForm<typeof appFormOptions>; the Svelte examples follow. No skill covers the Svelte adapter's composition. form-options already tells agents to keep adapter helpers such as appFormOptions and adapter form types, which this matches; the React skills and all three planning documents are unaffected.",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter.test.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "packages/svelte-form/tests/adapter.test.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
@@ -8059,15 +8078,16 @@
       ]
     },
     "source:packages/svelte-form/src/context-keys.ts": {
-      "fingerprint": "6598ab568b281fef04ef9742669abf98729445ddf8fd910ca32cbba98b20a6f9",
+      "fingerprint": "760df6053742a5a3fb212ba9c1d87a2f7969a847ffd5821b964cf955db128fe9",
       "snapshot": {
-        "packages/svelte-form/src/context-keys.ts": "16ac75446eed38142cdc6dc00d13a697bc0a36485323e355b95fc4694041d9f1"
+        "packages/svelte-form/src/context-keys.ts": null
       },
-      "head": "08814cd3191d3eb198610b388e9e5f95e5124a83",
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
       "outcome": "no-change",
-      "reason": "Follows review of the Svelte adapter's form composition: context pairs, forwarded bindings, exports and meta subscriptions, and stricter prop types for prepared components. No skill covers the Svelte adapter's composition; the React skills and all three planning documents are unaffected.",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
       "evidence": [
-        "Changed: packages/svelte-form/src/context-keys.ts in \"fix(svelte-form): implement CodeRabbit feedback\""
+        "packages/svelte-form/src/context-keys.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/tests/adapter/Composition.svelte": {
@@ -8093,6 +8113,383 @@
       "reason": "Follows review of the Svelte adapter's form composition: context pairs, forwarded bindings, exports and meta subscriptions, and stricter prop types for prepared components. No skill covers the Svelte adapter's composition; the React skills and all three planning documents are unaffected.",
       "evidence": [
         "Changed: packages/svelte-form/tests/adapter/Counter.svelte in \"fix(svelte-form): implement CodeRabbit feedback\""
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/SvelteAppFormApi.lib.ts": {
+      "fingerprint": "feb99c117b436e56fa8fd25f74ea20fa6f7d3fa48eb04cdd1f7450fcaec3a5d0",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/SvelteAppFormApi.lib.ts": "7d6789feb480e46925263d4fa9348162a23077d9a7a29be269f1eceb2ba1e35e"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/AppForm/SvelteAppFormApi.lib.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/helpers/fieldComponent.lib.ts": {
+      "fingerprint": "453c4e3aad7007944840afc695a327f7df91e699ec32cc5b6d27d15a7918a9db",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/helpers/fieldComponent.lib.ts": "0a9eb9650fab2bf923fcfd0741dfd4aafe7b75000bc30c88192107d0b0be6697"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/AppForm/helpers/fieldComponent.lib.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts": {
+      "fingerprint": "e33b8fba4c2508a090f0f568c3ba43f72e76c1325aa9d1a3d185105158ef143e",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts": "e8757277f3843426ff140dbce1deebddf95ecb2515ba8b766b3b7e6407150dcd"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/helpers/formComponent.public.ts": {
+      "fingerprint": "51d4db8ce0b367b664023e4cc9df6408d5f5be9a792c551a9912b00a0ac40355",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/helpers/formComponent.public.ts": "1657c53b900d67084704ce17cb14caf2a1c5febeb57cb0b47a9e4a4770e1f685"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/AppForm/helpers/formComponent.public.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/helpers/formContext.public.ts": {
+      "fingerprint": "d5c64204ae175591d3033b369ebd9db898b4ab30b5e8195e0f68d8e13ac18d35",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/helpers/formContext.public.ts": "c480826623baf4f11049d15031d1699bd8c738954c94e05223b8118a49ba2eb2"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/AppForm/helpers/formContext.public.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/helpers/getFormHookHelpers.public.ts": {
+      "fingerprint": "73d774e1e9c3698aa1e01af8d25ae9ddd40837928663867ae17fd270c8423b05",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/helpers/getFormHookHelpers.public.ts": "03ddd8f7e021cbe2b97b63f2ca8a9ba69191aee5de24a8ec6cb20f4cba4e72d3"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/AppForm/helpers/getFormHookHelpers.public.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/AppForm/helpers/helperFactories.lib.ts": {
+      "fingerprint": "9ffd0b4a8fda87208f2799fa039aca137d04cf5a90cb7173ecf6f8715a35ffd9",
+      "snapshot": {
+        "packages/svelte-form/src/AppForm/helpers/helperFactories.lib.ts": "e09060aef34e8ec3eb94d60af7b7b3ee3bff8d327249fd65362ce8baada8b640"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/AppForm/helpers/helperFactories.lib.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/SvelteForm/Components.public.ts": {
+      "fingerprint": "9acc84e8ad6ae4b77cb100bfc9f464c209bb1bc2533d24a95eca6449324d672f",
+      "snapshot": {
+        "packages/svelte-form/src/SvelteForm/Components.public.ts": "70cccd4119786b240235a718e0a6975a936d024c4c8c36a5bd6d8d5cd66ec72d"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/SvelteForm/Components.public.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/SvelteForm/Field.svelte": {
+      "fingerprint": "b60e3413a784c8096b356791a85bd8afe60204cd3b2c8b1c89fdf113c9b34abb",
+      "snapshot": {
+        "packages/svelte-form/src/SvelteForm/Field.svelte": "afeefb0653be92eeb86c80061cceaf225b49b86a8bdf2a27c783fd4c210c4f70"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/SvelteForm/Field.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/SvelteForm/FormGroup.svelte": {
+      "fingerprint": "b6f5c445c0480dcfab647042e70e3637e9f14218f3c6e8f93d018365fca71e06",
+      "snapshot": {
+        "packages/svelte-form/src/SvelteForm/FormGroup.svelte": "1deaa68bc280bda8504370ace5fafb700b6f86bd37046cff92aade6ad3ef4c81"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/SvelteForm/FormGroup.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": {
+      "fingerprint": "61d5476ad736fcd361e582a6db084e6f18675874f1ab8c4d9afb4a9f3bf871dd",
+      "snapshot": {
+        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": "f7e5fefc710ba9d4407c9aa05b4f6d5b04e1f89dba1ce6cf9d87c9cbdb0b828d"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": {
+      "fingerprint": "b5bc7a6e08df09cf999be3199dbde5b54830fcec635e1e3e4b341b323e4d7d5e",
+      "snapshot": {
+        "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": "f24eb62d91e313e9befccdacfe92acf76b43aad5202e2943808d29912d5691a9"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": {
+      "fingerprint": "fe25f561fdc8864acc7c2bdd2291f422d7ec34859ca4bda2ba011301d4861444",
+      "snapshot": {
+        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": "9d6c7ec22986fa269cfed77b48a3412563a4697b07d047559f05353d32aea3cf"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts": {
+      "fingerprint": "cf617a50867094ad66e40f9ac5db6ec5b159fe1e486334875f61c47195f0f16d",
+      "snapshot": {
+        "packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts": "e454651d279011d5f50fd41ec55e2b4a0bba78f4a6d85d0a37d4fb28b4ccd446"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/src/SvelteForm/formApiTypes.public.ts": {
+      "fingerprint": "fcf2475834d61c69b8ba8311a13482a6aa456df3e16fb2f24f20c24fca9ac833",
+      "snapshot": {
+        "packages/svelte-form/src/SvelteForm/formApiTypes.public.ts": "0b70c510630a65b1236dd2c6e77563974be8418c3e6bcefeeddf57dba1c9a628"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "evidence": [
+        "packages/svelte-form/src/SvelteForm/formApiTypes.public.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/BaseForm.svelte": {
+      "fingerprint": "2a54084fa437832a1400278920e5678c2987d5395e0a59b12f371c91d86dcaeb",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/BaseForm.svelte": "74c98031f9a7a836abf4e4641e358053dc5bb231fcf3c8848fe11b4c12bd8bf2"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/adapter/BaseForm.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/FormFieldComponents.svelte": {
+      "fingerprint": "bba37a8c1dad0480f27dae7a09ea631a4f65a2e8c0265c6f6fd3609be9cd5b7c",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/FormFieldComponents.svelte": "3c8fa78f4597f62f6e05b8f9f8290e9f4e48344842a14d08a13f6a3d535a03c1"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/adapter/FormFieldComponents.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/NumberField.svelte": {
+      "fingerprint": "29c648cfdcbf6968a19dc4f4cbb29602e30e7e7ea38cec3f39cf2b86f26d9ae7",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/NumberField.svelte": "fa9b3745d401808f8a52af2923fdefc50bce3e5dca96f85531d03ae379c24642"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/adapter/NumberField.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/adapter/form-field-components.ts": {
+      "fingerprint": "22984e3fd16619dfcb1065ad15c2b41679e9590347aeccbee63f2023f7e802d9",
+      "snapshot": {
+        "packages/svelte-form/tests/adapter/form-field-components.ts": "5ab942e8512a42d284f7bd9cda2cc166be6a6bca7690872caf944ab2806a3b69"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/adapter/form-field-components.ts",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/field-components/AddItem.svelte": {
+      "fingerprint": "f18cfe0af35d8e944227c52e4831b9d449add32dfea3a9195f6330a50e5084be",
+      "snapshot": {
+        "packages/svelte-form/tests/public/field-components/AddItem.svelte": "c914bc5956bae171ce16fe5995e1a7d3e4bbc586c365166431c7c6a0ceee2900"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/public/field-components/AddItem.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/field-components/Bio.svelte": {
+      "fingerprint": "3f955fdf79504d920d8c3663b09bbeb2a54ee279646406b0a4344e2730e79bfc",
+      "snapshot": {
+        "packages/svelte-form/tests/public/field-components/Bio.svelte": "d0d406a1b282406e52f9a33bd1793f8cf2a19b964e92907339ed7bdd266929c0"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/public/field-components/Bio.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/field-components/BookingForm.svelte": {
+      "fingerprint": "0f990e46a16949451579c1a5a3f0465289415e3cb33472930dd0352d4ff138ff",
+      "snapshot": {
+        "packages/svelte-form/tests/public/field-components/BookingForm.svelte": "dd76657e7435dc40a3ec94a8c4424b56c26e085d67e0682617e4c265588cbd22"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/public/field-components/BookingForm.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/field-components/DatePicker.svelte": {
+      "fingerprint": "7a9a36189d838b7a39de8e866ba76509baea991bb7a6c0a15c15e0571ef010c4",
+      "snapshot": {
+        "packages/svelte-form/tests/public/field-components/DatePicker.svelte": "f47e943a0550493c4a6737c926db4d90beebe1279998826f394f5f56a3f038bf"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/public/field-components/DatePicker.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/field-components/FieldSummary.svelte": {
+      "fingerprint": "ac4688d1737f1463b1234e8582512a127eeab24d32e22223521d4b2b23c318e7",
+      "snapshot": {
+        "packages/svelte-form/tests/public/field-components/FieldSummary.svelte": "bdfacf9729f42a16b4fc56abafe3c9f20bc62753380aac1c5a3e83bc87fc4b9f"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/public/field-components/FieldSummary.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/field-components/GroupedArray.svelte": {
+      "fingerprint": "030c224e8625e02b9f3cf08a89e19baea7a51ba4c8f8c3cf9aea551c4c008171",
+      "snapshot": {
+        "packages/svelte-form/tests/public/field-components/GroupedArray.svelte": "24325fcbea43c2d087c815c01e47fb3cf506bda97affb130427d9a94d647556a"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/public/field-components/GroupedArray.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/field-components/NameFields.svelte": {
+      "fingerprint": "be443f0e8111d00dee4c4a1fa5eb77266e56752abe0acc3208a855468f929551",
+      "snapshot": {
+        "packages/svelte-form/tests/public/field-components/NameFields.svelte": "2b5757fefd3dcf865b3eaa7784c95338afa20a65c2ca46b35dbf0ea5e48bc062"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/public/field-components/NameFields.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/field-components/ResetForm.svelte": {
+      "fingerprint": "140ae84619f268ec3d41593432cad09fc346e557607b13e76967235167a39975",
+      "snapshot": {
+        "packages/svelte-form/tests/public/field-components/ResetForm.svelte": "372a170499a539fc35da73c605e08bf5db4d8af71f9b9291f1b439777218a073"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/public/field-components/ResetForm.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/field-components/SiblingForms.svelte": {
+      "fingerprint": "e48c9a426c25e335109d50c1522f32e63fc9b6292eff2a95fb8f235d4f1ca31a",
+      "snapshot": {
+        "packages/svelte-form/tests/public/field-components/SiblingForms.svelte": "1e5831dd999df91a2e35458e920d7b141015cfa637969792bd918a741f99e198"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/public/field-components/SiblingForms.svelte",
+        "_artifacts/skill_spec.md"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/field-components/field-components.spec.ts": {
+      "fingerprint": "4192f2de2eca9d1cb1109204fa3be01fd753516cd72de224c021885d62b21f96",
+      "snapshot": {
+        "packages/svelte-form/tests/public/field-components/field-components.spec.ts": "979aa6d8bd3ba320b2c716c15f1c7153b3daf3029a6e6f4176f9102ff60f528f"
+      },
+      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "outcome": "no-change",
+      "reason": "These Svelte component cases cover adapter wiring. No published skill teaches Svelte composition.",
+      "evidence": [
+        "packages/svelte-form/tests/public/field-components/field-components.spec.ts",
+        "_artifacts/skill_spec.md"
       ]
     }
   }

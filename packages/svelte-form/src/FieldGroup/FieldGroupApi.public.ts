@@ -19,7 +19,7 @@ import type {
   SvelteFormFieldProps,
   SvelteFormSubscribeProps,
   WithoutFunction,
-} from '../Components.public.js'
+} from '../SvelteForm/Components.public.js'
 import type { SvelteComponentTree } from '../AppForm/componentMap.public.js'
 import type { ReadonlyAtom } from '@tanstack/svelte-store'
 import type { SvelteFieldComponentsType } from '../fieldComponentsType.lib.js'

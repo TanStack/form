@@ -123,6 +123,8 @@ The example compares normalized `HH:mm` strings; it is not a general time parser
 
 Inside `RangeFields`, `fields` is the scoped API. At the `RangeSection` call site, the same prop name accepts the virtual-to-concrete binding map. `bindComponent` also adds the `form` prop. Do not pass the definition's `fields` value as a live API yourself.
 
+Pass a single string literal such as `'fields'` as the second argument to `bindComponent`. A union of prop names can hide which prop callers must supply for the binding map.
+
 ## Choose field contracts and paths
 
 Use `strict<T>()` when destinations must have exactly that value type. Use `loose<T>()` when narrower assignable destination types are appropriate. Choose a contract that matches what the component can read and write; arbitrary string input should not write into a restricted string union.
