@@ -191,7 +191,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9748ba6a40cc63ed1a365a460a0aa4dab5eeff754f579e8c594cd7751cb284dd",
+      "fingerprint": "c8b7b5a9acd1c6ee8c32ca58acaa7b0cb16156bf6665fd48c3e3fe8f9cc0f297",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "_artifacts/domain_map.yaml": "960fc15c0d36ce6e7a07f26aff98506cee6efabb9d38e0439a2e6c47f354f82f",
@@ -290,10 +290,10 @@
         "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
         "packages/form-core/src/FormApi/initialFormState.lib.ts": "0d278508527cb29dc83db03635e8a60c4e59942030dabb4025aad7ccc261cc9f",
         "packages/form-core/src/FormApi/initializeForm.lib.ts": "1d827db31aacf306fd9670ab3d1d12c1b8f33c541b89b817f7598ac5c172b2a4",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "f4c25c86bd6e0e1b33ba4c8b4f590e6df6443db3b1404781688a8cbb54046d27",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "ee44c0cd9f35f4907bd9d86e86dac131d38c45c1d424a8840b02412c3159cdd7",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "d2cdf3214e6ce457359e2c92084a9b69fa94263f63a629b21be3bf522302095a",
         "packages/form-core/src/FormGroupApi/formGroupReset.lib.ts": "e985d4e47481153e3e686922971e895437f935cee7bc2cf62e764e1ea79b0466",
-        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "f39a37aeef6aa202c49bf78a14b33c6a9c8fe6185f42c38d593465b9e89b1f35",
+        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "b605d35d638c3d69bdec3c84a11ff848e24f8d4b331425c9dc46b87696935aff",
         "packages/form-core/src/deep-keys.public.ts": "4b79d2f21e72ca5810c72bd2e7a821cb8519395939c1d84e6e5ef74230fde05f",
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
         "packages/form-core/src/defaultOptions.public.ts": "ad7a82e0411d736655ed94375063ab0327c066be6e74b66fac91987ff3d48eec",
@@ -532,15 +532,15 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "200228540c7b7bd8751eea360d81583c11807774",
+      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
       "outcome": "no-change",
-      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
       "evidence": [
-        "Changed: examples/svelte/query-integration/src/QueryForm.svelte at 200228540c7b7bd8751eea360d81583c11807774"
+        "Changed: packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts, packages/form-core/src/FormGroupApi/formGroupState.lib.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "91eee8bcb0bf74fae00fd431ebe2f4e8b1dfacbf534a30d293a3996dca93649f",
+      "fingerprint": "4ea6216572f00fc575ceb41b18d033fb8dae2ff10e9590bc10961231e2a236ad",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
@@ -554,7 +554,7 @@
         "packages/form-core/src/FormApi/FormApi.public.ts": "58e330145d5786b4f8566d2fa99c9c13dcdcde17b276d9bc233f8d92679072ff",
         "packages/form-core/src/FormApi/formOptions.lib.ts": "c0f894844006067fd8131c55062041f663402a18f7bbe8a80cfacdd2d3882026",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "f4c25c86bd6e0e1b33ba4c8b4f590e6df6443db3b1404781688a8cbb54046d27",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "ee44c0cd9f35f4907bd9d86e86dac131d38c45c1d424a8840b02412c3159cdd7",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "d2cdf3214e6ce457359e2c92084a9b69fa94263f63a629b21be3bf522302095a",
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
         "packages/form-core/src/defaultOptions.public.ts": "ad7a82e0411d736655ed94375063ab0327c066be6e74b66fac91987ff3d48eec",
@@ -610,12 +610,11 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
-      "outcome": "updated",
-      "reason": "Documented the single literal requirement for replaceProperty and mapped its invariant. Moving the lazy getter leaves React usage unchanged.",
+      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
+      "outcome": "no-change",
+      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
       "evidence": [
-        "packages/react-form/skills/app-forms/SKILL.md",
-        "INVARIANTS.md"
+        "Changed: packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
@@ -746,7 +745,7 @@
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
-      "fingerprint": "ee54faa51bf28f1b711a174e6008083329271f95bbf5f17430285e3700230696",
+      "fingerprint": "e79462e44090b80830c8adc46255aaa26e949191b896d1a9a32003b1c7893a2a",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "examples/react/multi-step-wizard/src/features/wizard/page.tsx": "ffa1a5c4bbb2ce41cd9d9f24e11924b9bb5c7239c657bf708796493045f24773",
@@ -762,7 +761,7 @@
         "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
         "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "d2cdf3214e6ce457359e2c92084a9b69fa94263f63a629b21be3bf522302095a",
         "packages/form-core/src/FormGroupApi/formGroupReset.lib.ts": "e985d4e47481153e3e686922971e895437f935cee7bc2cf62e764e1ea79b0466",
-        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "f39a37aeef6aa202c49bf78a14b33c6a9c8fe6185f42c38d593465b9e89b1f35",
+        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "b605d35d638c3d69bdec3c84a11ff848e24f8d4b331425c9dc46b87696935aff",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "5e5362464b9ead4430f55e0aecbd65200ae59e2aa689b2f2a31ac164cde059a0",
         "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
         "packages/form-core/src/types.lib.ts": "d3cb3f7297320ba37e205fabf215050b94013fa16573f08426352ae167ac92d4",
@@ -796,12 +795,11 @@
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
       "outcome": "no-change",
-      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
+      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
       "evidence": [
-        "packages/react-form/skills/form-groups/SKILL.md",
-        "INVARIANTS.md"
+        "Changed: packages/form-core/src/FormGroupApi/formGroupState.lib.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
       ]
     },
     "source:packages/react-form/skills/choosing-form-options-modes/SKILL.md": {
@@ -7526,15 +7524,15 @@
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.lib.ts": {
-      "fingerprint": "d911792a179d0f2bd16669c29086bbea145874ec0567b5a8fa7da3c034af8ef2",
+      "fingerprint": "c335c96cda709ba148152f4bad6cd4b607df1cb951d92af1557469f9ff7eda04",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "ea00212a51620774d7b1289ad58a76d2a730ea73a7cdcd3e7260b3d1dc971fdd"
+        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "218003ab1ff6204cb0e16f075b2749f93326778279f6a0e35b8245157f550ce5"
       },
-      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
+      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
       "outcome": "no-change",
-      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/withFields.lib.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
+        "Changed: packages/svelte-form/src/FieldGroup/withFields.lib.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
       ]
     },
     "source:packages/angular-form/.attw.json": {
@@ -7980,15 +7978,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter.test.ts": {
-      "fingerprint": "533c33e90fb282d7d1e3bc3e8f6a3d430084013273de9bf516e422c3d3a98ef4",
+      "fingerprint": "a77b10b48f5a2b6eedd74f40788d3e8fab8b4e1a5c3f8d88a7db117b53b0de5f",
       "snapshot": {
-        "packages/svelte-form/tests/adapter.test.ts": "f09f5aa520c3ed7c6a401ea3bf2e0d1bc7e88d8ebaad18c3a07f466fd14cf16a"
+        "packages/svelte-form/tests/adapter.test.ts": "4088275c016950a5dcb17a4f3166bcdfa5265f025a645fe8bccbbfdc1dc75f98"
       },
-      "head": "435d8d71cbbc666c799cd30308aa3f3df6a902c8",
+      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
       "outcome": "no-change",
-      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter.test.ts at 435d8d71cbbc666c799cd30308aa3f3df6a902c8"
+        "Changed: packages/svelte-form/tests/adapter.test.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
       ]
     },
     "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
@@ -8232,15 +8230,15 @@
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": {
-      "fingerprint": "686ac227d579d9909149852be86bf51aa7b777b4b2b9d58fd778f8c9d3d540bc",
+      "fingerprint": "a040a76c75a2f40db17260a0ac27d440d6e79397a552478e1d4942d315f7c889",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": "9768d0be537f081aafd6c3e1158b4358af7a89d9c5e27073824672cf2bdbf769"
+        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": "abb9fbd0b63d0a2b8dff6c899a8cbf720fde6a60ca1693aa64edbbcaaee779cd"
       },
-      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
+      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
       "outcome": "no-change",
-      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
       "evidence": [
-        "Changed: packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
+        "Changed: packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": {
@@ -8257,15 +8255,15 @@
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": {
-      "fingerprint": "f720be80c70b302c4613cc1c457adc6df43887ff405fb8b69a49dfa82f3e3b65",
+      "fingerprint": "47f7446b50063022eb96b5f1483466ddd59f4aa52743e58a2c14c0fb2685f744",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": "b4a440bdf8705937bf9c327806ba3d2fde9a081791f51bd5a01966e6cd2d7e51"
+        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": "8f0fa4e7ebeb165ff8f4ce7e305b91bbcb1ceedefcd0d74c2365a56f3fea37ef"
       },
-      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
+      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
       "outcome": "no-change",
-      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
       "evidence": [
-        "Changed: packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
+        "Changed: packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts": {
@@ -8534,15 +8532,15 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter/ReactiveState.svelte": {
-      "fingerprint": "54c53aca549388a56a62d0a9eedca09552461821d445fdd0c2f1703cd9f15cf1",
+      "fingerprint": "a948806501906491605e1f7b79089028ae4153a1df7740a96106261e3a2f5101",
       "snapshot": {
-        "packages/svelte-form/tests/adapter/ReactiveState.svelte": "65a8e77d1089e4140a0225637ef39aed513546ee0adbfe3389df2afb83506cc1"
+        "packages/svelte-form/tests/adapter/ReactiveState.svelte": "27af26b8e5895586b5952b416c748e4a790add301fc50727e508d3ac0e0a00c4"
       },
-      "head": "435d8d71cbbc666c799cd30308aa3f3df6a902c8",
+      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
       "outcome": "no-change",
-      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter/ReactiveState.svelte at 435d8d71cbbc666c799cd30308aa3f3df6a902c8"
+        "Changed: packages/svelte-form/tests/adapter/ReactiveState.svelte at de1cdd87fc8b3ddc6f142129573d80c08a056786"
       ]
     },
     "source:packages/svelte-form/src/Subscribe.svelte": {
@@ -8558,15 +8556,15 @@
       ]
     },
     "source:packages/svelte-form/src/reactiveState.lib.ts": {
-      "fingerprint": "ee6b47810ffaef9e49571e8f370f51cf23352d749134d1690dfb9a5318ec3ae1",
+      "fingerprint": "54524f1b8b6eafbacef3985174bf6d1050a0e507da5edd9a30a76490b21512c0",
       "snapshot": {
-        "packages/svelte-form/src/reactiveState.lib.ts": "cd90d8b8d7d42686b0e03bc5b4e5747a291102ee8329a534f5b975a4aae35220"
+        "packages/svelte-form/src/reactiveState.lib.ts": "d16b7537bdfed830fbcf59bb977d90b531e10ccada26e2f587133cd3f6626486"
       },
-      "head": "435d8d71cbbc666c799cd30308aa3f3df6a902c8",
+      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
       "outcome": "no-change",
-      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
       "evidence": [
-        "Changed: packages/svelte-form/src/reactiveState.lib.ts at 435d8d71cbbc666c799cd30308aa3f3df6a902c8"
+        "Changed: packages/svelte-form/src/reactiveState.lib.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
       ]
     },
     "source:packages/svelte-form/tests/adapter/NameFieldsImpl.svelte": {
@@ -8579,6 +8577,30 @@
       "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
       "evidence": [
         "Changed: packages/svelte-form/tests/adapter/NameFieldsImpl.svelte at 63475c00f4d35f8308510620fe27fa899f57782e"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/form-group/ReactiveGroup.svelte": {
+      "fingerprint": "29fd9aaf7c995af541ce8425f51742587b05fb0fece5d9813e6dce6207c4688a",
+      "snapshot": {
+        "packages/svelte-form/tests/public/form-group/ReactiveGroup.svelte": "71fdadce591f34ad0d31ca7dc338ab503361e8761c946d2864d2a250e119c834"
+      },
+      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
+      "outcome": "no-change",
+      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/public/form-group/ReactiveGroup.svelte at de1cdd87fc8b3ddc6f142129573d80c08a056786"
+      ]
+    },
+    "source:packages/svelte-form/tests/public/form-group/reactive-group.spec.ts": {
+      "fingerprint": "ab947d945125186d7bbd96affa4ca3c67e5219b7f8ee82d3835fccae3c61c073",
+      "snapshot": {
+        "packages/svelte-form/tests/public/form-group/reactive-group.spec.ts": "a1e5541ac15239f7b81b34e4b7b069ee0101c16bf0800b6183914a2d8d420d49"
+      },
+      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
+      "outcome": "no-change",
+      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
+      "evidence": [
+        "Changed: packages/svelte-form/tests/public/form-group/reactive-group.spec.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
       ]
     }
   }
