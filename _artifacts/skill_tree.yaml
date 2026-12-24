@@ -23,6 +23,7 @@ review:
     - codecov.yml
     - nx.json
     - .nx/workflows/**
+    - pnpm-workspace.yaml
     - .gitattributes
     - .gitignore
 skills:
