@@ -28,7 +28,7 @@ export interface FormFieldComponentsOption<
   /**
    * Additional field components for forms created with these options.
    * Use distinct top-level names for components and groups here and in
-   * `createFormHook`. A group with the same name replaces the whole group.
+   * `createFormHook`.
    * Registrations stay fixed for the lifetime of the form.
    *
    * @example

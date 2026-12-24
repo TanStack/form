@@ -10,6 +10,7 @@
     FieldGroupFieldComponentsOf,
     SvelteForm,
   } from '../../../src/index.js'
+  import type { ComponentProps } from 'svelte'
   import type { StandardSchemaV1 } from '@tanstack/form-core'
 
   const NameSection = nameGroup.bindComponent(NameFields, 'fields')
@@ -31,14 +32,28 @@
   expectTypeOf(sharedOptions.fieldComponents.NumberField).toEqualTypeOf<
     typeof NumberField
   >()
+  const baseOptions = appForm.appFormOptions({
+    defaultValues: { age: 41 },
+    onSubmitMeta: { draft: false },
+    validators: [
+      { run: ({ value, createOutput }) => createOutput(String(value.age)) },
+    ],
+  })
+  const extended = appForm.appFormOptions({
+    ...baseOptions,
+    fieldComponents: { NumberField },
+  })
   const shared = appForm.createAppForm(() => ({
-    ...sharedOptions,
-    onSubmit: () => {},
+    ...extended,
+    onSubmit: ({ value, validatorOutputs, meta }) => {
+      expectTypeOf(value).toEqualTypeOf<{ age: number }>()
+      expectTypeOf(validatorOutputs).toEqualTypeOf<[string]>()
+      expectTypeOf(meta).toEqualTypeOf<{ draft: boolean }>()
+    },
   }))
-  type NumberForm = SvelteForm<typeof sharedOptions>
+  type NumberForm = SvelteForm<typeof extended>
   expectTypeOf(shared).toExtend<NumberForm>()
 
-  const baseOptions = appForm.appFormOptions({ defaultValues: { age: 41 } })
   expectTypeOf(baseOptions).not.toHaveProperty('fieldComponents')
   const base = appForm.createAppForm(() => baseOptions)
   expectTypeOf(base).not.toExtend<NumberForm>()
@@ -65,7 +80,10 @@
 
 <withNumber.Field name="age">
   {#snippet children(field)}
-    {expectTypeOf(field.numbers).toHaveProperty('NumberField')}
+    {expectTypeOf<
+      ComponentProps<typeof field.numbers.NumberField>
+    >().toEqualTypeOf<{ label: string }>()}
+    {expectTypeOf(field.inputs).not.toHaveProperty('TextField')}
   {/snippet}
 </withNumber.Field>
 <withNumber.Field name="name">
@@ -79,6 +97,11 @@
     {expectTypeOf(field).not.toHaveProperty('numbers')}
   {/snippet}
 </withoutNumber.Field>
+<base.Field name="age">
+  {#snippet children(field)}
+    {expectTypeOf(field).not.toHaveProperty('NumberField')}
+  {/snippet}
+</base.Field>
 <shared.Field name="age">
   {#snippet children(field)}
     {expectTypeOf(field).toHaveProperty('NumberField')}

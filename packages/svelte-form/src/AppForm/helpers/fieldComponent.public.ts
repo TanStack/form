@@ -4,7 +4,7 @@ import type {
   AcceptsFieldBrand,
   ExactFieldBrand,
 } from './fieldComponent.lib.js'
-import type { ComponentExports, NotUnion } from '../../utils.lib.js'
+import type { ComponentExports, OmitProps } from '../../utils.lib.js'
 
 type FieldComponentMode = 'strict' | 'loose'
 
@@ -19,12 +19,9 @@ type PropsOf<TComponent extends AnyFieldComponent> = ComponentProps<TComponent>
 
 type CheckForField<TValue, K> = unknown extends TValue
   ? never
-  : // Null-only props, such as `placeholder: null`, are not field props.
-    [NonNullable<TValue>] extends [never]
-    ? never
-    : NonNullable<TValue> extends SvelteFormField<any>
-      ? K
-      : never
+  : NonNullable<TValue> extends SvelteFormField<any>
+    ? K
+    : never
 
 type FilteredValueProps<TProps> = {
   [K in keyof TProps]-?: CheckForField<TProps[K], K>
@@ -64,8 +61,7 @@ type InjectableFieldPropKey<
   TValue,
 > = TFieldPropKey &
   CheckForField<TProps[TFieldPropKey], TFieldPropKey> &
-  FieldInjectionConstraint<TExplicit, TValue, TProps[TFieldPropKey]> &
-  NotUnion<TFieldPropKey>
+  FieldInjectionConstraint<TExplicit, TValue, TProps[TFieldPropKey]>
 
 type PreservedFieldComponent<
   TMode extends FieldComponentMode,
@@ -73,26 +69,13 @@ type PreservedFieldComponent<
   TValue,
 > = NoInfer<TComponent> & FieldBrand<TMode, TValue>
 
-// Keeps only the prop variants whose field prop accepts the injected field.
-type PropsWithoutField<
-  TProps,
-  TFieldPropKey extends PropertyKey,
-  TValue,
-> = TProps extends unknown
-  ? [SvelteFormField<TValue>] extends [
-      NonNullable<TProps[TFieldPropKey & keyof TProps]>,
-    ]
-    ? Omit<TProps, TFieldPropKey>
-    : never
-  : never
-
 type InjectedFieldComponent<
   TMode extends FieldComponentMode,
   TComponent extends AnyFieldComponent,
   TFieldPropKey extends keyof PropsOf<TComponent>,
   TValue,
 > = Component<
-  PropsWithoutField<PropsOf<TComponent>, TFieldPropKey, TValue>,
+  OmitProps<PropsOf<TComponent>, TFieldPropKey>,
   ComponentExports<TComponent>
 > &
   FieldBrand<TMode, TValue>
