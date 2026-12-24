@@ -7,7 +7,7 @@ title: FieldGroupFieldBindingsOf
 type FieldGroupFieldBindingsOf<TGroup, TData> = FieldGroupFieldsOf<TGroup> extends FieldGroupFields ? FieldGroupFieldBindings<FieldGroupFieldsOf<TGroup>, TData> : never;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:48](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L48)
+Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:45](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L45)
 
 ## Type Parameters
 

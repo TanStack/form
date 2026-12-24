@@ -7,7 +7,7 @@ title: SvelteFormField
 type SvelteFormField<TValue> = FieldApi<TValue, any, FormApi<any, any, any>>;
 ```
 
-Defined in: [packages/svelte-form/src/types.public.ts:93](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/types.public.ts#L93)
+Defined in: [packages/svelte-form/src/types.public.ts:107](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/types.public.ts#L107)
 
 A type helper for fields passed to reusable Svelte components.
 

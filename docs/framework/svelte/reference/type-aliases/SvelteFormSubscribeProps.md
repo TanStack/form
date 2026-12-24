@@ -7,7 +7,7 @@ title: SvelteFormSubscribeProps
 type SvelteFormSubscribeProps<TFormData, TFormError, TSelected> = SvelteSubscribeProps<FormState<TFormData, TFormError>, TSelected>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:93](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L93)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:97](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L97)
 
 ## Type Parameters
 

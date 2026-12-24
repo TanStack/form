@@ -7,7 +7,7 @@ title: FormContext
 type FormContext<TOptions> = [() => SvelteForm<TOptions>, (form) => SvelteForm<TOptions>];
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/formContext.public.ts:16](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formContext.public.ts#L16)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formContext.public.ts:16](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formContext.public.ts#L16)
 
 A getter and setter that share a form through the same Svelte context.
 

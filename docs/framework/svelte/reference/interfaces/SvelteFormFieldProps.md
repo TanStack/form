@@ -3,7 +3,7 @@ id: SvelteFormFieldProps
 title: SvelteFormFieldProps
 ---
 
-Defined in: [packages/svelte-form/src/Components.public.ts:110](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L110)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:114](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L114)
 
 ## Extends
 
@@ -61,4 +61,4 @@ children: Snippet<[TanStackFieldApi<TFieldValue, FallbackToValidationIssue<
 | ExtractValidatorSelfError<NoInfer<TFieldValidators>, FieldValidators<any, any, any, any>>>, FormApi<TFormData, TFormError, TSubmitMeta>, TFieldComponents>]>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:135](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L135)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:139](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L139)

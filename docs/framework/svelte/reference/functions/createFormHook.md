@@ -10,7 +10,7 @@ function createFormHook<TFormComponents, TFieldComponents>(createOptions): AppFo
 }>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHook.public.ts:48](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHook.public.ts#L48)
+Defined in: [packages/svelte-form/src/AppForm/createFormHook.public.ts:207](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHook.public.ts#L207)
 
 Creates a `createAppForm` function that shares component registrations and
 default options across forms.

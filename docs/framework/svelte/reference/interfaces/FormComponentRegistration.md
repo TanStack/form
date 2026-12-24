@@ -3,7 +3,7 @@ id: FormComponentRegistration
 title: FormComponentRegistration
 ---
 
-Defined in: [packages/svelte-form/src/AppForm/formComponent.public.ts:136](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formComponent.public.ts#L136)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formComponent.public.ts:121](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formComponent.public.ts#L121)
 
 A Svelte component that gets its form from context. When you render it,
 pass only the remaining props.
@@ -16,7 +16,7 @@ outside that context throws.
 
 ## Extends
 
-- `Component`\<`PropsWithoutForm`\<`ComponentProps`\<`TComponent`\>, `TPropKey`\>, `ComponentExports`\<`TComponent`\>\>.`FormComponentBrand`\<`NonNullable`\<`ComponentProps`\<`TComponent`\>\[`TPropKey`\]\>\>
+- `Component`\<`OmitProps`\<`ComponentProps`\<`TComponent`\>, `TPropKey`\>, `ComponentExports`\<`TComponent`\>\>.`FormComponentBrand`\<`NonNullable`\<`ComponentProps`\<`TComponent`\>\[`TPropKey`\]\>\>
 
 ## Type Parameters
 
@@ -39,7 +39,7 @@ FormComponentRegistration(
 props): object & ComponentExports<TComponent>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/formComponent.public.ts:136](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formComponent.public.ts#L136)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formComponent.public.ts:121](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formComponent.public.ts#L121)
 
 ## Parameters
 
@@ -53,7 +53,7 @@ Defined in: [packages/svelte-form/src/AppForm/formComponent.public.ts:136](https
 
 ### props
 
-`PropsWithoutForm`
+`OmitProps`
 
 The props passed to the component.
 
@@ -67,7 +67,7 @@ The props passed to the component.
 readonly [formComponentSymbol]: NonNullable;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/formComponent.public.ts:16](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formComponent.public.ts#L16)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formComponent.public.ts:16](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formComponent.public.ts#L16)
 
 #### Inherited from
 

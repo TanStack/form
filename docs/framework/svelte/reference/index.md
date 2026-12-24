@@ -11,6 +11,8 @@ title: "@tanstack/svelte-form"
 ## Interfaces
 
 - [AppFormHookResult](interfaces/AppFormHookResult.md)
+- [AppFormOptions](interfaces/AppFormOptions.md)
+- [AppFormOptionsApi](interfaces/AppFormOptionsApi.md)
 - [Atom](interfaces/Atom.md)
 - [AtomOptions](interfaces/AtomOptions.md)
 - [BaseAtom](interfaces/BaseAtom.md)
@@ -22,10 +24,12 @@ title: "@tanstack/svelte-form"
 - [FormComponentHelper](interfaces/FormComponentHelper.md)
 - [FormComponentRegistration](interfaces/FormComponentRegistration.md)
 - [FormContextHelper](interfaces/FormContextHelper.md)
+- [FormFieldComponentsOption](interfaces/FormFieldComponentsOption.md)
 - [FormHookHelpers](interfaces/FormHookHelpers.md)
 - [InternalBaseAtom](interfaces/InternalBaseAtom.md)
 - [InternalReadonlyAtom](interfaces/InternalReadonlyAtom.md)
 - [InteropSubscribable](interfaces/InteropSubscribable.md)
+- [LooseSchemaAppFormOptions](interfaces/LooseSchemaAppFormOptions.md)
 - [Readable](interfaces/Readable.md)
 - [ReadonlyAtom](interfaces/ReadonlyAtom.md)
 - [Subscribable](interfaces/Subscribable.md)
@@ -82,6 +86,7 @@ title: "@tanstack/svelte-form"
 - [SvelteFormSubscribeProps](type-aliases/SvelteFormSubscribeProps.md)
 - [TanStackFieldApi](type-aliases/TanStackFieldApi.md)
 - [TanStackFormApi](type-aliases/TanStackFormApi.md)
+- [WithFormFieldComponents](type-aliases/WithFormFieldComponents.md)
 - [WithoutFunction](type-aliases/WithoutFunction.md)
 
 ## Variables
@@ -94,9 +99,12 @@ title: "@tanstack/svelte-form"
 ## Functions
 
 - [\_useStore](functions/useStore.md)
+- [attachGroupComponents](functions/attachGroupComponents.md)
 - [batch](functions/batch.md)
 - [createAsyncAtom](functions/createAsyncAtom.md)
 - [createAtom](functions/createAtom.md)
+- [createField](functions/createField.md)
+- [createFormGroup](functions/createFormGroup.md)
 - [createFormHook](functions/createFormHook.md)
 - [createStore](functions/createStore.md)
 - [flush](functions/flush.md)

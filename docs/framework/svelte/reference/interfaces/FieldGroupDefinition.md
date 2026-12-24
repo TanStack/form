@@ -3,7 +3,7 @@ id: FieldGroupDefinition
 title: FieldGroupDefinition
 ---
 
-Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:80](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L80)
+Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:77](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L77)
 
 ## Type Parameters
 
@@ -23,7 +23,7 @@ Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:80](https:
 bindComponent: FieldGroupWithFieldsFn<SvelteFieldGroup<TFields, TComponents>>;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:87](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L87)
+Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:84](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L84)
 
 Binds a component's virtual field API to concrete paths in a form.
 
@@ -35,6 +35,6 @@ Binds a component's virtual field API to concrete paths in a form.
 fields: SvelteFieldGroup<TFields, TComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:85](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L85)
+Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:82](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L82)
 
 The virtual field-group API injected into the bound component.

@@ -7,7 +7,7 @@ title: CreateForm
 type CreateForm = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(options) => TanStackFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, DefaultSvelteFormComponentMap>;
 ```
 
-Defined in: [packages/svelte-form/src/createForm.public.ts:22](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/createForm.public.ts#L22)
+Defined in: [packages/svelte-form/src/SvelteForm/createForm.public.ts:25](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/createForm.public.ts#L25)
 
 The signature of `createForm`. The returned form infers error types from
 validators and `onSubmit`. Omitting `onSubmit` adds no submission errors

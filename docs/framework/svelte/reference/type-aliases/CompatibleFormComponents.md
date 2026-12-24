@@ -7,7 +7,7 @@ title: CompatibleFormComponents
 type CompatibleFormComponents<TComponents, TFormComponents, TFieldComponents> = { [K in keyof TComponents]: CompatibleFormComponent<TComponents[K], TFormComponents, TFieldComponents> };
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/formComponent.public.ts:63](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formComponent.public.ts#L63)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formComponent.public.ts:63](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formComponent.public.ts#L63)
 
 Checks whether the form that `createFormHook` provides meets the prop
 requirements of each component prepared with `formComponent.create()`.

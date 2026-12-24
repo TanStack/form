@@ -3,7 +3,7 @@ id: FormContextHelper
 title: FormContextHelper
 ---
 
-Defined in: [packages/svelte-form/src/AppForm/formContext.public.ts:29](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formContext.public.ts#L29)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formContext.public.ts:29](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formContext.public.ts#L29)
 
 Creates typed Svelte contexts so descendants can access a form without
 receiving it as a prop.
@@ -18,7 +18,7 @@ Use `getFormHookHelpers().formContext` to access this helper.
 create<TOptions>(options): FormContext<TOptions>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/formContext.public.ts:66](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formContext.public.ts#L66)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formContext.public.ts:66](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formContext.public.ts#L66)
 
 Creates a `[getForm, setForm]` pair for sharing a form with descendants.
 

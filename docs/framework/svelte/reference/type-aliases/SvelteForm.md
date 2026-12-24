@@ -4,10 +4,10 @@ title: SvelteForm
 ---
 
 ```ts
-type SvelteForm<TOptions> = unknown extends TOptions ? TanStackFormApi<FormApi<any, any, any>, any> : TOptions extends AnyFormOptions ? OptionsInferredForm<TOptions> : TOptions extends FormOptionsApi<infer TComponents> ? TanStackFormApi<FormApi<any, any, any>, ComponentOrDefault<TComponents>> : never;
+type SvelteForm<TOptions> = unknown extends TOptions ? TanStackFormApi<FormApi<any, any, any>, SharedFormComponentMap> : TOptions extends AnyFormOptions ? OptionsInferredForm<TOptions> : TOptions extends FormOptionsApi<infer TComponents> ? TanStackFormApi<FormApi<any, any, any>, SharedFormComponentMap<TComponents>> : never;
 ```
 
-Defined in: [packages/svelte-form/src/types.public.ts:59](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/types.public.ts#L59)
+Defined in: [packages/svelte-form/src/types.public.ts:70](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/types.public.ts#L70)
 
 A type helper for forms passed to reusable Svelte components.
 

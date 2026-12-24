@@ -11,12 +11,6 @@ Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:30](https:
 
 ## Type Declaration
 
-### \[fieldGroupFieldComponentsSymbol\]
-
-```ts
-readonly [fieldGroupFieldComponentsSymbol]: TFieldComponents;
-```
-
 ### \[fieldGroupFieldsSymbol\]
 
 ```ts

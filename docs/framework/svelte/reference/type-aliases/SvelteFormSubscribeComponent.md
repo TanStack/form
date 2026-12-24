@@ -7,7 +7,7 @@ title: SvelteFormSubscribeComponent
 type SvelteFormSubscribeComponent<TFormData, TFormError> = <TSelected>(options) => SvelteComponent & Component<any> & WithoutFunction<Component>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:99](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L99)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:103](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L103)
 
 ## Type Parameters
 

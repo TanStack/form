@@ -3,7 +3,7 @@ id: AppFormHookResult
 title: AppFormHookResult
 ---
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:110](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L110)
+Defined in: [packages/svelte-form/src/AppForm/createFormHook.public.ts:120](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHook.public.ts#L120)
 
 Helpers for creating forms, reusable options and field groups with the
 components registered in `createFormHook`.
@@ -21,10 +21,10 @@ Library-managed. Do not specify explicitly.
 ### appFormOptions
 
 ```ts
-appFormOptions: FormOptionsApi<TComponents>;
+appFormOptions: AppFormOptionsApi<TComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:132](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L132)
+Defined in: [packages/svelte-form/src/AppForm/createFormHook.public.ts:142](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHook.public.ts#L142)
 
 Defines reusable form options that preserve the types of this hook's
 registered components.
@@ -53,7 +53,7 @@ type ProfileForm = SvelteForm<typeof profileOptions>
 createAppForm: CreateAppForm<TComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:162](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L162)
+Defined in: [packages/svelte-form/src/AppForm/createFormHook.public.ts:172](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHook.public.ts#L172)
 
 Creates a form with this hook's default options and registered form
 and field components.
@@ -78,7 +78,7 @@ const form = createAppForm(() => ({
 defineAppFieldGroup: DefineFieldGroupFn<TComponents["fieldComponents"]>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:146](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L146)
+Defined in: [packages/svelte-form/src/AppForm/createFormHook.public.ts:156](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHook.public.ts#L156)
 
 Defines a reusable field group whose fields have access to this hook's
 registered field components. Use `bindComponent` on the result to map

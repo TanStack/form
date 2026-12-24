@@ -3,7 +3,7 @@ id: CreateFormHookOptions
 title: CreateFormHookOptions
 ---
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:25](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L25)
+Defined in: [packages/svelte-form/src/AppForm/createFormHook.public.ts:33](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHook.public.ts#L33)
 
 Components and default options shared by forms created with the same
 `createAppForm` function.
@@ -30,7 +30,7 @@ Library-managed. Do not specify explicitly.
 optional defaultOptions?: TanStackFormDefaultOptions;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:64](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L64)
+Defined in: [packages/svelte-form/src/AppForm/createFormHook.public.ts:72](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHook.public.ts#L72)
 
 Setup-time defaults for forms, rendered fields and array fields, and form
 groups. Field defaults also apply to group subfields rendered through
@@ -50,7 +50,7 @@ or `localFirst`. Bare defaults use `replaceDefault`.
 optional fieldComponents?: TFieldComponents;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:52](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L52)
+Defined in: [packages/svelte-form/src/AppForm/createFormHook.public.ts:60](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHook.public.ts#L60)
 
 Components available on fields. You can nest them in groups.
 Register `{ inputs: { TextField } }` to render `<field.inputs.TextField />`.
@@ -72,7 +72,7 @@ or restrict a component to specific field value types.
 optional formComponents?: TFormComponents & CompatibleFormComponents<NoInfer<TFormComponents>, TFormComponents, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/createFormHookTypes.public.ts:37](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHookTypes.public.ts#L37)
+Defined in: [packages/svelte-form/src/AppForm/createFormHook.public.ts:45](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/createFormHook.public.ts#L45)
 
 Components available on each form. Register `{ Summary }` to render
 `<form.Summary />`.

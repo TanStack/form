@@ -7,7 +7,7 @@ title: DefineFieldGroupFn
 type DefineFieldGroupFn<TComponents> = <TFields>(defineFn) => FieldGroupDefinition<TFields, TComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:91](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L91)
+Defined in: [packages/svelte-form/src/FieldGroup/withFields.public.ts:88](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/withFields.public.ts#L88)
 
 Signature shared by `defineFieldGroup` and app-form field-group definers.
 

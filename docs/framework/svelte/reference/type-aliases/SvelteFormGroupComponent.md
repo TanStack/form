@@ -7,7 +7,7 @@ title: SvelteFormGroupComponent
 type SvelteFormGroupComponent<TForm, TFieldComponents> = <TGroupName, TGroupValue, TGroupValidators, TSubmitReturn>(options) => SvelteComponent & Component<any> & WithoutFunction<Component>;
 ```
 
-Defined in: [packages/svelte-form/src/Components.public.ts:395](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/Components.public.ts#L395)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:399](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L399)
 
 ## Type Parameters
 

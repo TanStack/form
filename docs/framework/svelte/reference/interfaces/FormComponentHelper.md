@@ -3,7 +3,7 @@ id: FormComponentHelper
 title: FormComponentHelper
 ---
 
-Defined in: [packages/svelte-form/src/AppForm/formComponent.public.ts:174](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formComponent.public.ts#L174)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formComponent.public.ts:159](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formComponent.public.ts#L159)
 
 Prepares Svelte components to receive the current form as a prop.
 
@@ -17,7 +17,7 @@ Use `getFormHookHelpers().formComponent` to access this helper.
 create<TComponent, TPropKey>(options): FormComponentRegistration<TComponent, TPropKey>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/formComponent.public.ts:211](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formComponent.public.ts#L211)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formComponent.public.ts:196](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formComponent.public.ts#L196)
 
 Returns a component that passes the current form to the prop named by
 `replaceProperty`. You supply the remaining props when you render it.

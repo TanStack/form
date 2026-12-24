@@ -3,7 +3,7 @@ id: CreateFormComponentOptions
 title: CreateFormComponentOptions
 ---
 
-Defined in: [packages/svelte-form/src/AppForm/formComponent.public.ts:153](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formComponent.public.ts#L153)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formComponent.public.ts:138](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formComponent.public.ts#L138)
 
 Options for choosing which prop of a Svelte component receives the form.
 
@@ -29,7 +29,7 @@ Library-managed. Do not specify explicitly.
 component: TComponent;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/formComponent.public.ts:158](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formComponent.public.ts#L158)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formComponent.public.ts:143](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formComponent.public.ts#L143)
 
 The Svelte component that receives the form.
 
@@ -41,7 +41,7 @@ The Svelte component that receives the form.
 replaceProperty: InjectableFormPropKey<ComponentProps<TComponent>, TPropKey>;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/formComponent.public.ts:166](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/formComponent.public.ts#L166)
+Defined in: [packages/svelte-form/src/AppForm/helpers/formComponent.public.ts:151](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/formComponent.public.ts#L151)
 
 The name of the prop to fill with the current form. Omit this prop when
 you render the prepared component.

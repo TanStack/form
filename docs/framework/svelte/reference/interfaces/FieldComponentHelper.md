@@ -3,7 +3,7 @@ id: FieldComponentHelper
 title: FieldComponentHelper
 ---
 
-Defined in: [packages/svelte-form/src/AppForm/fieldComponent.public.ts:234](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/fieldComponent.public.ts#L234)
+Defined in: [packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts:217](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts#L217)
 
 Prepares field components for registration with `createFormHook`.
 
@@ -18,7 +18,7 @@ types. Pass the component options to the returned function.
 loose: FieldComponentFactory<"loose">;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/fieldComponent.public.ts:274](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/fieldComponent.public.ts#L274)
+Defined in: [packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts:257](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts#L257)
 
 Exposes the registered component on fields whose value type is assignable
 to the component's value type.
@@ -47,7 +47,7 @@ const FieldHint = fieldComponent.loose<unknown>()({ component: Hint })
 strict: FieldComponentFactory<"strict">;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/fieldComponent.public.ts:254](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/fieldComponent.public.ts#L254)
+Defined in: [packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts:237](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts#L237)
 
 Exposes the registered component on fields whose value type matches
 the component's value type exactly.

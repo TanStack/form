@@ -7,7 +7,7 @@ title: createForm
 const createForm: CreateForm;
 ```
 
-Defined in: [packages/svelte-form/src/createForm.public.ts:73](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/createForm.public.ts#L73)
+Defined in: [packages/svelte-form/src/SvelteForm/createForm.public.ts:76](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/createForm.public.ts#L76)
 
 Creates a Svelte form whose instance and lifecycle are owned by the current
 component.
