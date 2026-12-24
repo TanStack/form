@@ -1,7 +1,7 @@
 import { createContext } from 'svelte'
-import { withComponentProps } from '../utils.lib.js'
-import { useFieldContext, useFormComponentContext } from './contexts.lib.js'
-import FormComponent from './FormComponent.svelte'
+import { withComponentProps } from '../../utils.lib.js'
+import { useFieldContext, useFormComponentContext } from '../contexts.lib.js'
+import FormComponent from '../FormComponent.svelte'
 import type { Component } from 'svelte'
 
 type AnyComponent = Component<any>

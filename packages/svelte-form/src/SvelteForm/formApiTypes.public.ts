@@ -8,7 +8,7 @@ import type {
   AnySvelteFormComponentMap,
   DefaultSvelteFormComponentMap,
   SvelteComponentTree,
-} from './AppForm/componentMap.public.js'
+} from '../AppForm/componentMap.public.js'
 
 export interface SvelteFormSelectors<
   TFormData,

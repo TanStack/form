@@ -16,7 +16,7 @@ import type {
 import type {
   SvelteTanStackFormComponents,
   WithoutFunction,
-} from '../Components.public.js'
+} from '../SvelteForm/Components.public.js'
 import type { OmitProps } from '../utils.lib.js'
 import type { FieldGroupApi } from './FieldGroupApi.public.js'
 import type { SvelteComponentTree } from '../AppForm/componentMap.public.js'

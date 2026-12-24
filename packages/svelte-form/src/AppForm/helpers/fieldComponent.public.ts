@@ -1,10 +1,10 @@
 import type { Component, ComponentProps } from 'svelte'
-import type { SvelteFormField } from '../types.public.js'
+import type { SvelteFormField } from '../../types.public.js'
 import type {
   AcceptsFieldBrand,
   ExactFieldBrand,
 } from './fieldComponent.lib.js'
-import type { ComponentExports, NotUnion } from '../utils.lib.js'
+import type { ComponentExports, NotUnion } from '../../utils.lib.js'
 
 type FieldComponentMode = 'strict' | 'loose'
 

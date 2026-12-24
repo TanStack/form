@@ -89,7 +89,7 @@ skills:
           TanStack/form:packages/preact-form/src/types.public.ts,
           TanStack/form:packages/solid-form/src/createForm.public.ts,
           TanStack/form:packages/solid-form/src/types.public.ts,
-          TanStack/form:packages/svelte-form/src/createForm.public.ts,
+          TanStack/form:packages/svelte-form/src/SvelteForm/createForm.public.ts,
           TanStack/form:packages/svelte-form/src/types.public.ts,
           TanStack/form:packages/vue-form/src/VueForm/useForm.public.ts,
           TanStack/form:packages/vue-form/src/types.public.ts,

@@ -1,3 +1,5 @@
+import Field from './Field.svelte'
+import FormGroup from './FormGroup.svelte'
 import type {
   FormDataOf,
   FormErrorTypesOf,
@@ -27,12 +29,14 @@ import type {
   Snippet,
   SvelteComponent,
 } from 'svelte'
-import type { SvelteFieldComponentsType } from './fieldComponentsType.lib.js'
-import type { SvelteComponentTree } from './AppForm/componentMap.public.js'
+import type { SvelteFieldComponentsType } from '../fieldComponentsType.lib.js'
+import type { SvelteComponentTree } from '../AppForm/componentMap.public.js'
 import type {
   AcceptsFieldBrand,
   ExactFieldBrand,
-} from './AppForm/fieldComponent.lib.js'
+} from '../AppForm/helpers/fieldComponent.lib.js'
+
+export { Field, FormGroup }
 
 export type WithoutFunction<T> = {
   [K in keyof T as T[K] extends Function ? never : K]: T[K]

@@ -1,10 +1,10 @@
 import { InternalFormApi } from '@tanstack/form-core/internals'
 import { useSelector } from '@tanstack/svelte-store'
 import { onMount } from 'svelte'
+import Subscribe from '../Subscribe.svelte'
+import { withComponentProps } from '../utils.lib.js'
 import Field from './Field.svelte'
 import FormGroup from './FormGroup.svelte'
-import Subscribe from './Subscribe.svelte'
-import { withComponentProps } from './utils.lib.js'
 import type {
   AnyFormOptions,
   TanStackFormDefaultOptions,
