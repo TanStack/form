@@ -1,6 +1,5 @@
 import { InternalFormGroupApi } from '@tanstack/form-core/internals'
-import { useSelector } from '@tanstack/svelte-store'
-import Subscribe from '../Subscribe.svelte'
+import { createReactiveState } from '../reactiveState.lib.js'
 import { withComponentProps } from '../utils.lib.js'
 import type {
   FormApi,
@@ -11,6 +10,27 @@ import type {
   ToFormGroupErrorTypes,
 } from '@tanstack/form-core'
 import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
+
+class InternalSvelteFormGroupApi<
+  TGroupValue,
+  TGroupValidators extends FormGroupValidators<TGroupValue, any>,
+  TSubmitReturn,
+> extends InternalFormGroupApi<
+  any,
+  any,
+  TGroupValue,
+  TGroupValidators,
+  any,
+  TSubmitReturn,
+  any
+> {
+  private readonly reactiveState? = createReactiveState(this.atom)
+
+  override get state() {
+    // The base constructor can read state before subclass fields initialize.
+    return this.reactiveState ?? super.state
+  }
+}
 
 export function createFormGroup<
   TFormData,
@@ -38,27 +58,17 @@ export function createFormGroup<
   ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>,
   FormApi<TFormData, TFormError, TSubmitMeta>
 > {
-  const group = new InternalFormGroupApi(options() as never)
+  const group = new InternalSvelteFormGroupApi(options())
 
   $effect.pre(() => {
-    group.update(options() as never)
+    group.update(options())
   })
   $effect(() => {
     group.mount()
     return () => group._cleanup()
   })
 
-  const state = useSelector(group.atom)
-
-  return new Proxy({} as typeof group, {
-    get(target, property) {
-      if (Reflect.has(target, property)) return Reflect.get(target, property)
-      if (property === 'state') return state.current
-      if (property === 'value') return state.current.values
-      const value = Reflect.get(group, property, group)
-      return typeof value === 'function' ? value.bind(group) : value
-    },
-  }) as never
+  return group
 }
 
 export function attachGroupComponents(
@@ -72,7 +82,5 @@ export function attachGroupComponents(
       internals,
       group._getFormFieldOptions(props, withComponentProps),
     )
-  group.Subscribe = (internals: any, props: any) =>
-    Subscribe(internals, withComponentProps(props, { source: group.atom }))
   return group
 }

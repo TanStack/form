@@ -11,11 +11,9 @@
       guest: { name: 'Guest' },
     },
   }))
-
-  const isDirty = form.useSelector((state) => state.isDirty)
 </script>
 
-<output>{isDirty.current ? 'Edited' : 'Pristine'}</output>
+<output>{form.state.isDirty ? 'Edited' : 'Pristine'}</output>
 
 <form.Field
   name="name"
@@ -68,17 +66,9 @@
   Show
 </button>
 
-{#snippet expectTuple(_value: readonly [boolean, number])}{/snippet}
-
-<form.Subscribe
-  selector={(state) => [state.values.visible, state.submissionAttempts]}
-  when={([visible]) => visible}
->
-  {#snippet children(selected)}
-    {@render expectTuple(selected)}
-    <span data-testid="visible">Visible</span>
-  {/snippet}
-</form.Subscribe>
+{#if form.state.values.visible}
+  <span data-testid="visible">Visible</span>
+{/if}
 
 <form.FormGroup name="guest">
   {#snippet children(group)}
@@ -94,10 +84,6 @@
       {/snippet}
     </group.Field>
     <span data-testid="group-value">{group.state.values.name}</span>
-    <group.Subscribe selector={(state) => state.values.name}>
-      {#snippet children(name)}
-        <span data-testid="selected-guest">{name}</span>
-      {/snippet}
-    </group.Subscribe>
+    <span data-testid="selected-guest">{group.value.name}</span>
   {/snippet}
 </form.FormGroup>

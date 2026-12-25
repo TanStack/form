@@ -1,7 +1,6 @@
 import { InternalFormApi } from '@tanstack/form-core/internals'
-import { useSelector } from '@tanstack/svelte-store'
 import { onMount } from 'svelte'
-import Subscribe from '../Subscribe.svelte'
+import { createReactiveState } from '../reactiveState.lib.js'
 import { withComponentProps } from '../utils.lib.js'
 import Field from './Field.svelte'
 import FormGroup from './FormGroup.svelte'
@@ -9,7 +8,6 @@ import type {
   AnyFormOptions,
   TanStackFormDefaultOptions,
 } from '@tanstack/form-core'
-import type { SvelteFormSelectors } from './formApiTypes.public.js'
 import type { SvelteTanStackFormComponents } from './Components.public.js'
 
 export class InternalSvelteFormApi
@@ -18,10 +16,14 @@ export class InternalSvelteFormApi
 {
   Field: SvelteTanStackFormComponents<any, any>['Field']
   ArrayField: SvelteTanStackFormComponents<any, any>['ArrayField']
-  Subscribe: SvelteTanStackFormComponents<any, any>['Subscribe']
   FormGroup: SvelteTanStackFormComponents<any, any>['FormGroup']
-  useSelector: SvelteFormSelectors<any, any>['useSelector'] = (selector) =>
-    useSelector(this.atom, selector)
+
+  private readonly reactiveState? = createReactiveState(this.atom)
+
+  override get state() {
+    // The base constructor can read state before subclass fields initialize.
+    return this.reactiveState ?? super.state
+  }
 
   constructor(
     options: AnyFormOptions,
@@ -39,11 +41,6 @@ export class InternalSvelteFormApi
         internals,
         withComponentProps(props, { form: this, array: true }),
       )) as InternalSvelteFormApi['ArrayField']
-    this.Subscribe = ((internals, props) =>
-      Subscribe(
-        internals,
-        withComponentProps(props, { source: this.atom }),
-      )) as InternalSvelteFormApi['Subscribe']
     this.FormGroup = ((internals, props) =>
       FormGroup(
         internals,

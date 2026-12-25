@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { untrack } from 'svelte'
-  import { useSelector } from '@tanstack/svelte-form'
   import FieldError from '../FieldError.svelte'
   import type { SvelteFormField } from '@tanstack/svelte-form'
   import type { dateRangeFields } from './dateRange.js'
@@ -11,10 +9,6 @@
   }
 
   const { fields, label }: Props = $props()
-  const start = useSelector(
-    untrack(() => fields.atom),
-    (values) => values.start,
-  )
 
   function dateFieldProps(field: SvelteFormField<string>, fieldLabel: string) {
     return { field, label: fieldLabel }
@@ -51,12 +45,12 @@
         triggers: [
           {
             trigger: 'change',
-            when: ({ value }) => Boolean(value && start.current),
+            when: ({ value }) => Boolean(value && fields.value.start),
           },
         ],
         watchFields: ['start'],
         run: ({ value }) => {
-          if (value < start.current) {
+          if (value < fields.value.start) {
             return 'End date must be after the start date'
           }
         },

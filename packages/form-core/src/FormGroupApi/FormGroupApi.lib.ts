@@ -1,7 +1,7 @@
 import { batch, createAtom } from '@tanstack/store'
 import { ValidatorInstance } from '../pipeline/validation/ValidatorInstance.lib'
 import { ValidationRunTracker } from '../pipeline/runTracker.lib'
-import { concatenateFieldNames, getBy } from '../utils.lib'
+import { concatenateFieldNames } from '../utils.lib'
 import { resolveDefaultOptions } from '../defaultOptions.lib'
 import { startGroupValidation } from '../pipeline/validation/ownerValidation.lib'
 import { transformFieldOptionsFieldNames } from '../FieldApi/fieldOptions.lib'
@@ -136,7 +136,7 @@ export class InternalFormGroupApi<
   }
 
   get value(): TGroupValue {
-    return getBy(this.form.state.values, this.name) as TGroupValue
+    return this.state.values
   }
 
   constructor(

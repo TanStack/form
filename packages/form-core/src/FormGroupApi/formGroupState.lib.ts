@@ -1,6 +1,5 @@
 import { createAtom, shallow } from '@tanstack/store'
 import {
-  deriveFromBaseFieldMeta,
   getFieldTouchState,
   hasFieldMetaErrors,
 } from '../FieldApi/fieldState.lib'
@@ -10,10 +9,6 @@ import type {
   InternalFormGroupApi,
 } from './FormGroupApi.lib'
 import type { FormGroupState } from './FormGroupApi.public'
-import type {
-  DerivedMetaMarkers,
-  InternalFieldMeta,
-} from '../FieldApi/fieldState.lib'
 import type { FormStateOverrides } from '../FormApi/formState.lib'
 import type { DeepKeys, DeepValue } from '../deep-keys.public'
 import type { FormGroupValidators } from '../pipeline/validation/validation.public'
@@ -42,11 +37,6 @@ export function createFormGroupStateAtom<
     any
   >,
 ) {
-  const groupMetaMarkers: DerivedMetaMarkers = {
-    source: undefined,
-    canDisplayErrors: undefined,
-  }
-
   let cachedErrorMap: ValidationErrorStoreState | undefined
   let cachedGroupErrors: Array<ValidationIssue> = []
   return createAtom<
@@ -55,20 +45,11 @@ export function createFormGroupStateAtom<
       ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>
     >
   >(
-    (prev) => {
+    () => {
       void group._groupFieldVersion.get()
 
       const groupField = group._groupField
-      const groupBaseMeta = groupField._getBaseMeta()
-      const groupValue = group.value
-      const previousGroupMeta = prev?.meta as InternalFieldMeta | undefined
-      const groupMeta = deriveFromBaseFieldMeta(
-        groupBaseMeta,
-        previousGroupMeta,
-        groupField,
-        groupValue,
-        groupMetaMarkers,
-      )
+      const { value, meta } = groupField.atom.get()
       const errorMap = groupField._errorStore.atom.get()
       if (cachedErrorMap !== errorMap) {
         cachedErrorMap = errorMap
@@ -81,27 +62,22 @@ export function createFormGroupStateAtom<
       const groupErrors = cachedGroupErrors as Array<
         ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>['selfError']
       >
-      const isInvalid = hasFieldMetaErrors(
-        groupBaseMeta,
-        groupField._errorStore.hasErrors,
-      )
-      const isTouched = groupMeta.isTouched
-      const isDirty = groupMeta.isDirty
+      const { isInvalid } = meta.original
 
       return {
-        values: groupValue,
-        meta: groupMeta,
+        values: value,
+        meta,
         errors: groupErrors,
-        isTouched,
-        isDirty,
-        isPristine: !isDirty,
+        isTouched: meta.isTouched,
+        isDirty: meta.isDirty,
+        isPristine: meta.isPristine,
         isValid: !isInvalid,
         isInvalid,
         canSubmit: !group._isSubmitting.get() && !isInvalid,
         isSubmitting: group._isSubmitting.get(),
         isSubmitted: group._isSubmitted.get(),
         isSubmitSuccessful: group._isSubmitSuccessful.get(),
-        isValidating: groupMeta.isValidating,
+        isValidating: meta.isValidating,
         submissionAttempts: group._submissionAttempts.get(),
       }
     },
