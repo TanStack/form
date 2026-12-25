@@ -1,5 +1,47 @@
 # @tanstack/svelte-form
 
+## 2.0.0-alpha.5
+
+### Minor Changes
+
+- [#2544](https://github.com/TanStack/form/pull/2544) [`a85a44a`](https://github.com/TanStack/form/commit/a85a44a77ac3ba21b2584ca4c09dc9d1ead8ddfa) - Feat(svelte): `createAppForm` and `appFormOptions` now accept `fieldComponents` for a single form. Use top-level component and namespace names distinct from those registered with `createFormHook`. Registrations stay fixed for the lifetime of the form.
+
+- [#2547](https://github.com/TanStack/form/pull/2547) [`f2f31b3`](https://github.com/TanStack/form/commit/f2f31b3ad400883badde303c4338fec0848872ae) - Feat(svelte): `form.state` is reactive, like `field.value` and `group.state`, so markup and `$derived` read it without `form.Subscribe` or `.current`: `{form.state.isSubmitSuccessful}`. Each key updates on its own, so a read of `isSubmitting` does not rerun while the user types.
+
+- [#2543](https://github.com/TanStack/form/pull/2543) [`123ad31`](https://github.com/TanStack/form/commit/123ad3161e3715619c703e4e70d9af741dec7914) - Feat(svelte): port the form composition of React
+
+  - `getFormHookHelpers()` now returns `fieldComponent`, `formComponent` and `formContext`.
+  - `formContext.create(options)` returns a typed `[get, set]` pair from Svelte's `createContext`, so Svelte 5.40 or later is required.
+  - `fieldComponents` can be grouped in namespaces: `<field.inputs.TextField />`.
+  - `fieldComponents` and `formComponents` are now optional in `createFormHook`.
+  - `form.ArrayField` takes `subscribeToMeta` to update when the array field's meta changes.
+  - `SvelteForm<typeof appFormOptions>` types any form of one `createFormHook`, with its components.
+  - Omitted `field` or `form` props now respect union props.
+
+  BREAKING changes:
+
+  - `createFormHook` no longer returns `useAppForm`. Use `createAppForm` instead.
+  - `createFormHook` no longer returns `useFormContext`. Use `formComponent.create` or the getter of `formContext.create` instead.
+  - `form.AppForm` no longer exists: registered form components provide their form themselves.
+  - `SvelteAppFormApi` and `AppFormComponent` are removed. `createAppForm` returns a `TanStackFormApi`.
+
+  | Old implementation                                            | New implementation                                                             |
+  | ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+  | `const { useAppForm } = createFormHook(options)`              | `const { createAppForm } = createFormHook(options)`                            |
+  | `const { fieldComponent, fieldBrand } = getFormHookHelpers()` | `const { fieldComponent, formComponent } = getFormHookHelpers()`               |
+  | `fieldComponent.strict(TextInput, 'field')`                   | `fieldComponent.strict()({ component: TextInput, replaceProperty: 'field' })`  |
+  | `fieldComponent.loose(FieldErrors, 'field')`                  | `fieldComponent.loose()({ component: FieldErrors, replaceProperty: 'field' })` |
+  | `fieldBrand.strict<string>()(Adornment)`                      | `fieldComponent.strict<string>()({ component: Adornment })`                    |
+  | `fieldBrand.loose<unknown>()(Description)`                    | `fieldComponent.loose<unknown>()({ component: Description })`                  |
+  | `const form = useFormContext()` in a form component           | `formComponent.create({ component, replaceProperty: 'form' })`                 |
+
+- [#2547](https://github.com/TanStack/form/pull/2547) [`f2f31b3`](https://github.com/TanStack/form/commit/f2f31b3ad400883badde303c4338fec0848872ae) - BREAKING(svelte): `form.Subscribe`, `form.useSelector`, `group.Subscribe` and the field group's `Subscribe` are removed. Every object reads its state reactively instead: `form.state`, `group.state` and `group.value`, `field.value` and `field.meta`, and the new `fields.state` (the state of the field group's form) and `fields.value` (the values of the field group). An `ArrayField` updates when its items are added, removed or moved: set `subscribeToMeta` when its snippet also reads `field.meta`, such as `field.meta.isBlurred`.
+
+### Patch Changes
+
+- Updated dependencies [[`f11becb`](https://github.com/TanStack/form/commit/f11becb95eca7671de273f377877a7c97dfb531b), [`0dbbb6a`](https://github.com/TanStack/form/commit/0dbbb6a4485b57600e83fdbd3493cf0a96bb2f42), [`927b3b6`](https://github.com/TanStack/form/commit/927b3b6bec0d138c98ff79556b90e4a3a5cec907), [`927b3b6`](https://github.com/TanStack/form/commit/927b3b6bec0d138c98ff79556b90e4a3a5cec907)]:
+  - @tanstack/form-core@2.0.0-alpha.5
+
 ## 2.0.0-alpha.4
 
 ### Minor Changes

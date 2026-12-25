@@ -1,5 +1,21 @@
 # @tanstack/form-core
 
+## 2.0.0-alpha.5
+
+### Minor Changes
+
+- [#2555](https://github.com/TanStack/form/pull/2555) [`f11becb`](https://github.com/TanStack/form/commit/f11becb95eca7671de273f377877a7c97dfb531b) - Feat: Allow per-form `fieldComponents` options
+
+- [#2541](https://github.com/TanStack/form/pull/2541) [`0dbbb6a`](https://github.com/TanStack/form/commit/0dbbb6a4485b57600e83fdbd3493cf0a96bb2f42) - Feat: Add `createServerSubmit` building block for SSR adapters
+
+- [#2563](https://github.com/TanStack/form/pull/2563) [`927b3b6`](https://github.com/TanStack/form/commit/927b3b6bec0d138c98ff79556b90e4a3a5cec907) - Feat: Add `keepErrors` to `form.resetField()` and `field.reset()`. Enabling it retains any errors the field has.
+
+  BREAKING: The `field.reset` method now has an optional parameter. Direct assignments like `onClick={field.reset}` cause type errors.
+
+- [#2563](https://github.com/TanStack/form/pull/2563) [`927b3b6`](https://github.com/TanStack/form/commit/927b3b6bec0d138c98ff79556b90e4a3a5cec907) - Feat: Add a `reset` helper to form and form group `onSubmit` callbacks. Works like the `reset` method, but keeps submission state like `isSubmitted` by default.
+
+  BREAKING: `updateDefaultValues: false` was renamed to `keepDefaultValues: true`
+
 ## 2.0.0-alpha.4
 
 ### Minor Changes
