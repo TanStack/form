@@ -10,7 +10,7 @@ function createField<TFieldData, TFieldName, TFieldValue, TFieldValidators, TInh
 subscribeToMeta?): FieldApi<TFieldValue, ToFieldError<TFieldValidators, TInheritedFieldError>, FormApi<TFormData, TFormError, TSubmitMeta>>;
 ```
 
-Defined in: [packages/svelte-form/src/SvelteForm/createField.public.svelte.ts:35](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/createField.public.svelte.ts#L35)
+Defined in: [packages/svelte-form/src/SvelteForm/createField.public.svelte.ts:36](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/createField.public.svelte.ts#L36)
 
 Creates a reactive field API that tracks the field's value and meta.
 
