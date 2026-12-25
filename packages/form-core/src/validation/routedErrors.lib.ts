@@ -1,4 +1,3 @@
-import { InternalFieldApi } from '../FieldApi/FieldApi.lib'
 import { getOrCreateFieldApi } from '../FieldApi/fieldTraversal.lib'
 import { getBy, nameToFieldNodeSegments } from '../utils.lib'
 import { replaceSourceErrors } from './errorStorage.lib'
@@ -78,7 +77,7 @@ export function pruneErrorTargets(
   targets: Iterable<ValidationErrorTarget>,
 ): void {
   for (const target of targets) {
-    if (target instanceof InternalFieldApi) target._pruneIfUnused()
+    target._pruneIfUnused?.()
   }
 }
 
