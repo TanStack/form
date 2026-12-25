@@ -123,14 +123,15 @@
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "c299a74befce721280296eb96dd0499c96effeb356eef358d83b845546bce012",
+      "fingerprint": "3cee5d0028405619da5ac3145426684f25e3a98919638295ba978a50195f94d3",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/showing-errors.md": "e29ef3af10de27b726486cddab6c71a50772ea1ca4860cdf551af8775d426e3f",
         "docs/overview.md": "d0da1b9af7e03229c48c326c074911aed518726270203ec9d120a8a70cc1eb30",
         "examples/react/basic/src/index.tsx": "d465e5e0adfa91c78e309a28d6f838d0c09d491ae2ceb66619365ff675ffdae8",
-        "packages/form-core/skills/validation/SKILL.md": "f1007c2de3e0a1a20e6737d64d5f17093cca6c86be63edf4a7d25199a06b8f93",
+        "packages/form-core/skills/validation/SKILL.md": "3ce2ace6135f235c9d0629cf3da036e2147b8f7d8ab76da64518b1ec667f443a",
+        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "6404e5065d210b6b1b82d1d7721b0e1b81939e91f4877caeb51fb96de873e5fe",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "121ef4a334bc351399f48c0f6dc458040c123419a44cf3f7a0e4f2a7f45ecc74",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
         "packages/form-core/src/FormApi/errorVisibility.public.ts": "249f22d944b5e4611417a15e1b28d71436b0b225e7f071af844b9e875e840694",
@@ -180,23 +181,26 @@
         "packages/react-form/tests/public/validator-error-routing/FormErrorRouting.tsx": "be7bb88224948ab50b1ba22c53a0c5e31809bc8255f937c14258533ed5633678",
         "packages/react-form/tests/public/validator-error-routing/GroupErrorRouting.tsx": "9e6c0e27f9b32bca2d94a71a2e84273c7613b6b8813375de0cede5e4f596066d",
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
-        "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
+        "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead",
+        "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": "fdad1462e0c25c82ee0ca32ee780e1ec7bad76792fb4934534a36f065ab268ad"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
-      "outcome": "no-change",
-      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
+      "head": "d5aec94b5efd8ee8a558f9509a8682fdf0f8cd97",
+      "outcome": "updated",
+      "reason": "Mapped core and Svelte field registration because registration starts mount validation. The fix preserves the existing trigger timing and requires no change to validator configuration.",
       "evidence": [
         "packages/form-core/skills/validation/SKILL.md",
-        "INVARIANTS.md"
+        "packages/form-core/src/FieldApi/FieldApi.lib.ts",
+        "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts",
+        "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c8b7b5a9acd1c6ee8c32ca58acaa7b0cb16156bf6665fd48c3e3fe8f9cc0f297",
+      "fingerprint": "317cbc66cc8436f9f85ce8ab93bcf6e677d9606982aaba040f4eb9dd38f25384",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "_artifacts/domain_map.yaml": "960fc15c0d36ce6e7a07f26aff98506cee6efabb9d38e0439a2e6c47f354f82f",
         "_artifacts/skill_spec.md": "2627de9b3a91efc5ebbddce2ef2acd9242f2e165c0e5870811f14e8473666a5b",
-        "_artifacts/skill_tree.yaml": "67a6a407bb40afa1ab1cbc7bb77f9eed08a1efa1ec16d62c1fcb533aa13d25a9",
+        "_artifacts/skill_tree.yaml": "513f4dd0b5cc39c6367681cb0cc7ecf0b6ef36ee074e4488682abbb8423e0c12",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
@@ -261,10 +265,10 @@
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
         "packages/form-core/skills/custom-server-submission/SKILL.md": "4c1c8d0d6ecb17c6ccb9a0176cab4a582e5102e3d6a2a81d6c25dc010dc3bde6",
         "packages/form-core/skills/form-options/SKILL.md": "21bd6f5defeb1795211d63a1d005e605aee2181e7c0cd486fc0a04922dec58ca",
-        "packages/form-core/skills/listeners/SKILL.md": "975887e2504a6fa8ac0ca88b344ca56072c6249075130bde2408e01b5601418c",
+        "packages/form-core/skills/listeners/SKILL.md": "d39c19d8a54ecfb2e4d4ef3a0a872eec1185c49b4286701710ad705d9e92d63e",
         "packages/form-core/skills/schema-validation/SKILL.md": "d8c98e6a09c64cea3a246c19082f4f5979e0e694402df38e1bd817c4b36a3e29",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
-        "packages/form-core/skills/validation/SKILL.md": "f1007c2de3e0a1a20e6737d64d5f17093cca6c86be63edf4a7d25199a06b8f93",
+        "packages/form-core/skills/validation/SKILL.md": "3ce2ace6135f235c9d0629cf3da036e2147b8f7d8ab76da64518b1ec667f443a",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "6404e5065d210b6b1b82d1d7721b0e1b81939e91f4877caeb51fb96de873e5fe",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "121ef4a334bc351399f48c0f6dc458040c123419a44cf3f7a0e4f2a7f45ecc74",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
@@ -523,20 +527,27 @@
         "packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "1df4b94b7b1c7325e46a3f111ec562eca5d76c37c455d5f4ec730bd560f9adf3",
         "packages/svelte-form/src/AppForm/appFormOptions.public.ts": "79f3a15e8841ee4e429937c43427b468398a7772b14526ddf150bb6f5a08a2cb",
         "packages/svelte-form/src/AppForm/createFormHook.public.ts": "a229f270c7d1ed824903ec3515ba946d1b3f245900159cdb0308af65fbcb5860",
+        "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": "fdad1462e0c25c82ee0ca32ee780e1ec7bad76792fb4934534a36f065ab268ad",
         "packages/svelte-form/src/SvelteForm/createForm.public.ts": "f7c9b7e2cb234ea811d4516f41b0ad4e0e9ae68c98e8b143408988a52fb776f3",
         "packages/svelte-form/src/types.public.ts": "4bc44b0d79688d64062bba4f9626535e0729d31bfc7dd295187250d516422c92",
         "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": "cff8f430463319a4d00fabd7c70eb6ccea861e83f7308fd199d539d2dba499f6",
+        "packages/svelte-form/tests/public/field-registration/RegistrationForm.svelte": "8ac05f6bc5e7456676c0e97eacbc05ccce12c55215728298256330448f2f195a",
+        "packages/svelte-form/tests/public/field-registration/field-registration.spec.ts": "473ab3bc919341cd01e48e2d2e94de2e99c9abca24054ac8d9bcbfd61471696c",
         "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "a142ed56023276a06a728b66b7ee4d94cb9f728f770c9405f291645a635d42d0",
         "packages/vue-form/src/VueForm/fieldView.lib.ts": "6a768758659eb0951f725679e56cffda1b993e5e53b58ae77f6c5815398ba3e2",
         "packages/vue-form/src/VueForm/useForm.public.ts": "22d231508518c79b80669e15293d43f213873433fe6970fce943543ef1dc7db8",
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
-      "outcome": "no-change",
-      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
+      "head": "d5aec94b5efd8ee8a558f9509a8682fdf0f8cd97",
+      "outcome": "updated",
+      "reason": "Linked field registration to listeners and validation and the Svelte regression test to listeners. Existing tasks and prerequisites still fit. No published skill covers Svelte reactivity, so the shared guidance stays framework independent.",
       "evidence": [
-        "Changed: packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts, packages/form-core/src/FormGroupApi/formGroupState.lib.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
+        "_artifacts/skill_tree.yaml",
+        "_artifacts/domain_map.yaml",
+        "_artifacts/skill_spec.md",
+        "packages/form-core/skills/listeners/SKILL.md",
+        "packages/form-core/skills/validation/SKILL.md"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -5492,10 +5503,10 @@
       ]
     },
     "skill:packages/form-core/skills/listeners/SKILL.md": {
-      "fingerprint": "d80f73ca4bf13075c50114f42dca58269c08c0232f7e6e9635cf310932ea07e0",
+      "fingerprint": "1f0a1412b52fdb798ae474488e7f3127c64dad67fc66495444e5e4259ae38f7d",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
-        "packages/form-core/skills/listeners/SKILL.md": "975887e2504a6fa8ac0ca88b344ca56072c6249075130bde2408e01b5601418c",
+        "packages/form-core/skills/listeners/SKILL.md": "d39c19d8a54ecfb2e4d4ef3a0a872eec1185c49b4286701710ad705d9e92d63e",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "6404e5065d210b6b1b82d1d7721b0e1b81939e91f4877caeb51fb96de873e5fe",
         "packages/form-core/src/FieldApi/FieldApi.public.ts": "121ef4a334bc351399f48c0f6dc458040c123419a44cf3f7a0e4f2a7f45ecc74",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
@@ -5522,14 +5533,21 @@
         "packages/react-form/tests/public/submission-handling/SubmitListenerChanges.tsx": "2c0d4d73a851f6db8992616c4d900b7f3f227204e92c69402b79ec557843ca0f",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx": "fb1dc34054a87a1a04fd0cdbc2cb5ea5e3d0b4770d79f5a4cbdff4d5ffdc4309",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "691b48f61b6fa4ba0f959ae3b00dfc6273bbe71aaf60d379b4f4783d223ebde6",
-        "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx": "b3eba324c0782aa9743f0e9982bfa013f9bbe25ee2bb10250a53d224b38f2470"
+        "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx": "b3eba324c0782aa9743f0e9982bfa013f9bbe25ee2bb10250a53d224b38f2470",
+        "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": "fdad1462e0c25c82ee0ca32ee780e1ec7bad76792fb4934534a36f065ab268ad",
+        "packages/svelte-form/tests/public/field-registration/RegistrationForm.svelte": "8ac05f6bc5e7456676c0e97eacbc05ccce12c55215728298256330448f2f195a",
+        "packages/svelte-form/tests/public/field-registration/field-registration.spec.ts": "473ab3bc919341cd01e48e2d2e94de2e99c9abca24054ac8d9bcbfd61471696c"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
-      "outcome": "no-change",
-      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
+      "head": "d5aec94b5efd8ee8a558f9509a8682fdf0f8cd97",
+      "outcome": "updated",
+      "reason": "Clarified when to use field or form mount listeners as a control switches fields. Mapped the Svelte registration code and the passing public test for reactive updates, name changes and cleanup.",
       "evidence": [
         "packages/form-core/skills/listeners/SKILL.md",
-        "INVARIANTS.md"
+        "packages/form-core/src/FieldApi/FieldApi.lib.ts",
+        "packages/form-core/src/FormApi/FormApi.lib.ts",
+        "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts",
+        "packages/svelte-form/tests/public/field-registration/RegistrationForm.svelte",
+        "packages/svelte-form/tests/public/field-registration/field-registration.spec.ts"
       ]
     },
     "source:packages/angular-form/tests/tanstack-field.spec.ts": {
