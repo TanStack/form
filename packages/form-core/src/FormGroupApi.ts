@@ -2164,7 +2164,7 @@ export class FormGroupApi<
         fieldValidationPromises.push(
           // Remember, `validate` is either a sync operation or a promise
           Promise.resolve().then(() =>
-            fieldInstance.validate(cause, {
+            fieldInstance.validateMounted(cause, {
               skipFormValidation: true,
               skipGroupValidation: true,
             }),

@@ -705,6 +705,17 @@ export class FieldApi<
     listeners: Record<ListenerCause, ReturnType<typeof setTimeout> | null>
     formListeners: Record<ListenerCause, ReturnType<typeof setTimeout> | null>
   }
+  private debouncedValidations: Partial<
+    Record<
+      ValidationCause,
+      {
+        controller: AbortController
+        settle: () => void
+        replaced: Array<() => void>
+      }
+    >
+  > = {}
+  private validationGeneration = 0
 
   /**
    * Initializes a new `FieldApi` instance.
@@ -914,6 +925,13 @@ export class FieldApi<
           ] = null
         }
       }
+      const abandonedRuns = Object.values(this.debouncedValidations)
+      this.debouncedValidations = {}
+      for (const run of abandonedRuns) {
+        run.controller.abort()
+        run.replaced.forEach((settle) => settle())
+        run.settle()
+      }
       for (const [key, timeout] of Object.entries(this.timeoutIds.listeners)) {
         if (timeout) {
           clearTimeout(timeout)
@@ -934,11 +952,18 @@ export class FieldApi<
       }
 
       const fieldInfo = this.form.fieldInfo[this.name]
-      if (!fieldInfo) return
+      if (!fieldInfo) {
+        this.validationGeneration++
+        return
+      }
 
       // If a newer field instance has already been mounted for this name,
       // avoid touching its shared validation state during teardown.
       if (fieldInfo.instance !== this) return
+
+      // The pending count is reset below, so runs from before it must not
+      // decrement it again.
+      this.validationGeneration++
 
       for (const [key, validationMeta] of Object.entries(
         fieldInfo.validationMetaMap,
@@ -1425,7 +1450,8 @@ export class FieldApi<
       >
     >,
   ) => {
-    const validates = getAsyncValidatorArray(cause, {
+    const generation = this.validationGeneration
+    let validates = getAsyncValidatorArray(cause, {
       ...this.options,
       form: this.form,
       fieldName: this.name,
@@ -1435,6 +1461,9 @@ export class FieldApi<
 
     // Get the field-specific error messages that are coming from the form's validator
     const asyncFormValidationResults = await formValidationResultPromise
+
+    // Linked fields still validate: they may be mounted when this one is not
+    if (generation !== this.validationGeneration) validates = []
 
     const linkedFields = this.getLinkedFields(cause)
     const linkedFieldValidates = linkedFields.reduce(
@@ -1475,6 +1504,10 @@ export class FieldApi<
       ),
     )
 
+    const linkedGenerations = linkedFieldsWithAsyncValidators.map(
+      (linkedField) => linkedField.validationGeneration,
+    )
+
     batch(() => {
       if (hasAsyncValidators) {
         this.startValidation()
@@ -1508,27 +1541,48 @@ export class FieldApi<
             rawError = await new Promise((rawResolve, rawReject) => {
               if (field.timeoutIds.validations[validateObj.cause]) {
                 clearTimeout(field.timeoutIds.validations[validateObj.cause]!)
-                field.endValidation()
               }
 
+              // Replaced runs settle with the newest run, in order and not
+              // before it: `handleSubmit` may be awaiting one and would submit
+              // a value that has not been validated yet.
+              const previous = field.debouncedValidations[validateObj.cause]
+              const run: NonNullable<typeof previous> = {
+                controller,
+                settle: () => rawResolve(undefined),
+                replaced: previous?.replaced ?? [],
+              }
+              if (previous) run.replaced.push(previous.settle)
+
+              const settleReplaced = () => {
+                // A newer run or an unmount has taken over the replaced runs
+                if (field.debouncedValidations[validateObj.cause] !== run) {
+                  return false
+                }
+                delete field.debouncedValidations[validateObj.cause]
+                run.replaced.forEach((settle) => settle())
+                return true
+              }
+
+              field.debouncedValidations[validateObj.cause] = run
               field.timeoutIds.validations[validateObj.cause] = setTimeout(
                 async () => {
-                  if (controller.signal.aborted) return rawResolve(undefined)
                   try {
-                    rawResolve(
-                      await this.runValidator({
-                        validate: validateObj.validate,
-                        value: {
-                          value: field.store.state.value,
-                          fieldApi: field,
-                          signal: controller.signal,
-                          validationSource: 'field',
-                        },
-                        type: 'validateAsync',
-                      }),
-                    )
+                    const error = controller.signal.aborted
+                      ? undefined
+                      : await this.runValidator({
+                          validate: validateObj.validate,
+                          value: {
+                            value: field.store.state.value,
+                            fieldApi: field,
+                            signal: controller.signal,
+                            validationSource: 'field',
+                          },
+                          type: 'validateAsync',
+                        })
+                    if (settleReplaced()) rawResolve(error)
                   } catch (e) {
-                    rawReject(e)
+                    if (settleReplaced()) rawReject(e)
                   }
                 },
                 validateObj.debounceMs,
@@ -1597,16 +1651,41 @@ export class FieldApi<
 
     // Only reset isValidating if we set it to true earlier
     batch(() => {
-      if (hasAsyncValidators) {
+      if (hasAsyncValidators && generation === this.validationGeneration) {
         this.endValidation()
       }
 
-      for (const linkedField of linkedFieldsWithAsyncValidators) {
-        linkedField.endValidation()
-      }
+      linkedFieldsWithAsyncValidators.forEach((linkedField, i) => {
+        if (linkedGenerations[i] === linkedField.validationGeneration) {
+          linkedField.endValidation()
+        }
+      })
     })
 
     return results.filter(Boolean)
+  }
+
+  /**
+   * Unmounting settles a pending validation without a result, so a field that
+   * was remounted meanwhile has to validate again before a submit can go on.
+   * @private
+   */
+  validateMounted = async (
+    cause: ValidationCause,
+    opts?: { skipFormValidation?: boolean; skipGroupValidation?: boolean },
+  ): Promise<ValidationError[]> => {
+    const generation = this.validationGeneration
+    const errors = await this.validate(cause, opts)
+
+    const mounted = this.form.fieldInfo[this.name]
+      ?.instance as AnyFieldApi | null
+    if (
+      !mounted ||
+      (mounted === this && generation === this.validationGeneration)
+    ) {
+      return errors
+    }
+    return mounted.validateMounted(cause, opts)
   }
 
   /**

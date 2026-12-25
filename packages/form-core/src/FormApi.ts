@@ -1860,13 +1860,13 @@ export class FormApi<
       void (Object.values(this.fieldInfo) as FieldInfo<any>[]).forEach(
         (field) => {
           if (!field.instance) return
-          const fieldInstance = field.instance
+          const fieldInstance = field.instance as AnyFieldApi
 
           // Validate the field
           fieldValidationPromises.push(
             // Remember, `validate` is either a sync operation or a promise
             Promise.resolve().then(() =>
-              fieldInstance.validate(cause, {
+              fieldInstance.validateMounted(cause, {
                 skipFormValidation: true,
                 skipGroupValidation: true,
               }),
