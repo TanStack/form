@@ -1450,7 +1450,8 @@ export class FieldApi<
       >
     >,
   ) => {
-    const validates = getAsyncValidatorArray(cause, {
+    const generation = this.validationGeneration
+    let validates = getAsyncValidatorArray(cause, {
       ...this.options,
       form: this.form,
       fieldName: this.name,
@@ -1460,6 +1461,9 @@ export class FieldApi<
 
     // Get the field-specific error messages that are coming from the form's validator
     const asyncFormValidationResults = await formValidationResultPromise
+
+    // Linked fields still validate: they may be mounted when this one is not
+    if (generation !== this.validationGeneration) validates = []
 
     const linkedFields = this.getLinkedFields(cause)
     const linkedFieldValidates = linkedFields.reduce(
@@ -1500,7 +1504,6 @@ export class FieldApi<
       ),
     )
 
-    const generation = this.validationGeneration
     const linkedGenerations = linkedFieldsWithAsyncValidators.map(
       (linkedField) => linkedField.validationGeneration,
     )
@@ -1660,6 +1663,29 @@ export class FieldApi<
     })
 
     return results.filter(Boolean)
+  }
+
+  /**
+   * Unmounting settles a pending validation without a result, so a field that
+   * was remounted meanwhile has to validate again before a submit can go on.
+   * @private
+   */
+  validateMounted = async (
+    cause: ValidationCause,
+    opts?: { skipFormValidation?: boolean; skipGroupValidation?: boolean },
+  ): Promise<ValidationError[]> => {
+    const generation = this.validationGeneration
+    const errors = await this.validate(cause, opts)
+
+    const mounted = this.form.fieldInfo[this.name]
+      ?.instance as AnyFieldApi | null
+    if (
+      !mounted ||
+      (mounted === this && generation === this.validationGeneration)
+    ) {
+      return errors
+    }
+    return mounted.validateMounted(cause, opts)
   }
 
   /**

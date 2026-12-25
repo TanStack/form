@@ -502,6 +502,54 @@ describe('form group api', () => {
     }
   })
 
+  it('should not submit the group before a remounted field has validated', async () => {
+    vi.useFakeTimers()
+
+    try {
+      const onGroupSubmit = vi.fn()
+      const onGroupSubmitInvalid = vi.fn()
+      const form = new FormApi({
+        defaultValues: {
+          step1: { name: 'test' },
+        },
+      })
+      const step1Group = new FormGroupApi({
+        name: 'step1',
+        form,
+        onGroupSubmit,
+        onGroupSubmitInvalid,
+      })
+      const field = new FieldApi({
+        form,
+        name: 'step1.name',
+        validators: {
+          onChangeAsync: async () => {
+            await new Promise((resolve) => setTimeout(resolve, 100))
+            return 'Name is invalid'
+          },
+        },
+      })
+
+      form.mount()
+      step1Group.mount()
+      const unmount = field.mount()
+
+      const submitted = step1Group.handleSubmit()
+      await vi.advanceTimersByTimeAsync(50)
+      unmount()
+      field.mount()
+
+      await vi.runAllTimersAsync()
+      await submitted
+
+      expect(onGroupSubmit).not.toHaveBeenCalled()
+      expect(onGroupSubmitInvalid).toHaveBeenCalledTimes(1)
+      expect(field.getMeta().errors).toStrictEqual(['Name is invalid'])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('Should propagate onMount field errors from group validators to child fields', () => {
     const form = new FormApi({
       defaultValues: {
