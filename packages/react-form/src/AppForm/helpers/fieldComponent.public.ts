@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 import type { AcceptsFieldBrand, ExactFieldBrand } from './fieldComponent.lib'
 import type { OmitProps } from '../../utils.lib'
 
+export type { AcceptsFieldBrand, ExactFieldBrand } from './fieldComponent.lib'
+
 type FieldComponentMode = 'strict' | 'loose'
 
 type FieldBrand<
