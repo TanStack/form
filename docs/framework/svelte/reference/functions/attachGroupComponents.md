@@ -7,7 +7,7 @@ title: attachGroupComponents
 function attachGroupComponents(group, form): any;
 ```
 
-Defined in: [packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts:64](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts#L64)
+Defined in: [packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts:74](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts#L74)
 
 ## Parameters
 

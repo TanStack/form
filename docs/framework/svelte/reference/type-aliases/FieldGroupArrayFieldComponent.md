@@ -7,7 +7,7 @@ title: FieldGroupArrayFieldComponent
 type FieldGroupArrayFieldComponent<TFieldData, TFieldComponents> = <TFieldName>(options) => SvelteComponent & Component<any> & WithoutFunction<Component>;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:53](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L53)
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:52](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L52)
 
 ## Type Parameters
 

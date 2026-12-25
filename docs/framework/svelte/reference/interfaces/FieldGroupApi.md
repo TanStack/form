@@ -3,7 +3,7 @@ id: FieldGroupApi
 title: FieldGroupApi
 ---
 
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:89](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L89)
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:80](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L80)
 
 ## Extends
 
@@ -43,7 +43,7 @@ SvelteFieldComponentsType.[fieldComponentsSymbol]
 ArrayField: FieldGroupArrayFieldComponent<TFieldData, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:99](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L99)
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:101](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L101)
 
 ***
 
@@ -53,7 +53,7 @@ Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:99](htt
 atom: ReadonlyAtom<TFieldData>;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:97](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L97)
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:88](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L88)
 
 ***
 
@@ -63,14 +63,31 @@ Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:97](htt
 Field: FieldGroupFieldComponent<TFieldData, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:98](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L98)
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:100](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L100)
 
 ***
 
-### Subscribe
+### state
 
 ```ts
-Subscribe: FieldGroupSubscribeComponent;
+readonly state: FieldGroupFormState;
 ```
 
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:100](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L100)
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:99](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L99)
+
+The state of the form the field group is in, reactive per key like
+`form.state`. A field group fits several forms, so its `values` are
+`unknown`: read the group's own with `value`.
+
+***
+
+### value
+
+```ts
+readonly value: TFieldData;
+```
+
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:93](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L93)
+
+The values of the field group, reactive per key like `form.state`:
+`{fields.value.start}`.

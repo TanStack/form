@@ -7,7 +7,7 @@ title: createFormGroup
 function createFormGroup<TFormData, TGroupName, TGroupValue, TGroupValidators, TFormError, TSubmitReturn, TSubmitMeta>(options): FormGroupApi<TGroupValue, ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>, FormApi<TFormData, TFormError, TSubmitMeta>>;
 ```
 
-Defined in: [packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts:15](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts#L15)
+Defined in: [packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts:35](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts#L35)
 
 ## Type Parameters
 
