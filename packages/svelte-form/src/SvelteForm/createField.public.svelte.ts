@@ -1,4 +1,5 @@
 import { useSelector } from '@tanstack/svelte-store'
+import { untrack } from 'svelte'
 import { useFieldSubscription } from './fieldSubscriptions.lib.svelte.js'
 import type {
   FieldApi,
@@ -84,7 +85,11 @@ export function createField<
     fieldApi._update(options(), 'field')
   })
 
-  $effect(() => fieldApi._register())
+  $effect(() => {
+    const field = fieldApi
+    // Mount listeners and validators can read reactive state
+    return untrack(() => field._register())
+  })
 
   return useFieldSubscription(() => fieldApi, array, subscribeToMeta) as never
 }

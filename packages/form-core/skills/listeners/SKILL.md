@@ -7,7 +7,7 @@ metadata:
   purpose: Configure form and field side effects through shared listener triggers, watched fields, and cancellation.
   type: core
   library: '@tanstack/form-core'
-  library_version: '2.0.0-alpha.3'
+  library_version: '2.0.0-alpha.4'
 sources:
   - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
@@ -32,6 +32,8 @@ sources:
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitListenerChanges.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx
+  - TanStack/form:packages/svelte-form/src/SvelteForm/createField.public.svelte.ts
+  - TanStack/form:packages/svelte-form/tests/public/field-registration/*
 ---
 
 Use listeners for side effects caused by form or field events, such as clearing a dependent selection or saving a draft. Use [validation](../validation/SKILL.md) to return errors and control validity. Use the adapter's state subscriptions for rendered output.
@@ -60,7 +62,7 @@ export const addressOptions = formOptions({
 
 The country change clears the city. A city change does not clear itself because the callback checks the triggering field. Keep dependent updates synchronous; asynchronous listeners do not hold validation open. Compare the intended value before writing it, and avoid cycles where listeners continually update one another.
 
-Use an ordered `listeners` array of objects with `triggers` and `run`. This is the v2.0.0-alpha.3 API. Keep the array length constant; use trigger conditions to enable or disable behavior.
+Use an ordered `listeners` array of objects with `triggers` and `run`. This is the v2.0.0-alpha.4 API. Keep the array length constant. Use trigger conditions to enable or disable behavior.
 
 ## Choose scope and events
 
@@ -70,6 +72,8 @@ Use an ordered `listeners` array of objects with `triggers` and `run`. This is t
 | Field | `value` and `fieldApi` belong to the listening field. Change and blur events also walk up from subfields. `watchFields` adds matching events from other fields. |
 
 Form listeners support `change`, `blur`, `submit`, `mount`, and `reset`. Field listeners also support `unmount`. Connect input changes and blurs to the adapter's field handlers so those events reach the form.
+
+Use field `mount` and `unmount` listeners for setup and cleanup tied to a specific field. Switching a control from `firstName` to `lastName` can unmount one field and mount the other. A form `mount` listener won't run again just because the field name changes.
 
 Automatic change and blur notifications stop at the owning form group; they do not reach the parent form's listeners. Explicit field watches can receive events across groups. Group submission also leaves parent form listeners out. For fields inside a form group, choose field listeners and watched dependencies instead of relying on a parent form listener.
 
