@@ -24,22 +24,29 @@ type StringProps<TComponent extends FunctionComponent<any>> = StringKeys<
   GetProps<TComponent>
 >
 
-// Small example for why the double symbol guard is needed: Record<symbol, unknown>
-type HasFormComponentProps<TProps> = symbol extends keyof TProps
-  ? false
+// A symbol index signature alone doesn't mean the component was prepared.
+type InjectedForm<TProps> = symbol extends keyof TProps
+  ? unknown
   : typeof formComponentSymbol extends keyof TProps
-    ? unknown extends TProps[typeof formComponentSymbol]
-      ? false
-      : true
-    : false
+    ? TProps[typeof formComponentSymbol]
+    : unknown
+
+// Only symbol keys can match our marker. Avoid checking every native HTML prop.
+type BoundFormPropKeys<TProps> =
+  | (keyof TProps & (string | number))
+  | Exclude<keyof TProps & symbol, typeof formComponentSymbol>
+
+type BoundFormProps<TProps> = TProps extends unknown
+  ? Pick<TProps, BoundFormPropKeys<TProps>>
+  : never
 
 type BoundFormComponent<TComponent> =
   TComponent extends FunctionComponent<infer TProps>
-    ? HasFormComponentProps<TProps> extends true
-      ? (props: OmitProps<TProps, typeof formComponentSymbol>) => ReactNode
-      : TComponent extends ExoticComponent<any>
+    ? unknown extends InjectedForm<TProps>
+      ? TComponent extends ExoticComponent<any>
         ? (props: TProps) => ReactNode
         : TComponent
+      : (props: BoundFormProps<TProps>) => ReactNode
     : never
 
 export type BoundFormComponents<TComponents extends ReactFormComponents> = {
@@ -67,15 +74,15 @@ type CompatibleFormComponent<
   TFieldComponents extends ReactComponentTree,
 > =
   TComponent extends FunctionComponent<infer TProps>
-    ? HasFormComponentProps<TProps> extends true
-      ? AcceptsRegisteredForm<
-          TProps[typeof formComponentSymbol & keyof TProps],
-          TFormComponents,
-          TFieldComponents
-        > extends true
+    ? unknown extends InjectedForm<TProps>
+      ? TComponent
+      : AcceptsRegisteredForm<
+            InjectedForm<TProps>,
+            TFormComponents,
+            TFieldComponents
+          > extends true
         ? TComponent
         : never
-      : TComponent
     : never
 
 export type CompatibleFormComponents<
