@@ -2465,63 +2465,63 @@ export class FormApi<
       this.baseStore.setState((prev) => ({ ...prev, isSubmitting: false }))
     }
 
-    await this.validateAllFields('submit')
-
-    if (!this.state.isFieldsValid) {
-      done()
-
-      this.options.onSubmitInvalid?.({
-        value: this.state.values,
-        formApi: this,
-        meta: submitMetaArg,
-      })
-
-      formEventClient.emit('form-submission', {
-        id: this._formId,
-        submissionAttempt: this.state.submissionAttempts,
-        successful: false,
-        stage: 'validateAllFields',
-        errors: (Object.values(this.state.fieldMeta) as AnyFieldLikeMeta[])
-          .map((meta) => meta.errors)
-          .flat(),
-      })
-      return
-    }
-
-    await this.validate('submit')
-
-    // Fields are invalid, do not submit
-    if (!this.state.isValid) {
-      done()
-
-      this.options.onSubmitInvalid?.({
-        value: this.state.values,
-        formApi: this,
-        meta: submitMetaArg,
-      })
-
-      formEventClient.emit('form-submission', {
-        id: this._formId,
-        submissionAttempt: this.state.submissionAttempts,
-        successful: false,
-        stage: 'validate',
-        errors: this.state.errors,
-      })
-
-      return
-    }
-
-    batch(() => {
-      void (Object.values(this.fieldInfo) as FieldInfo<TFormData>[]).forEach(
-        (field) => {
-          field.instance?.triggerOnSubmitListener()
-        },
-      )
-    })
-
-    this.options.listeners?.onSubmit?.({ formApi: this, meta: submitMetaArg })
-
     try {
+      await this.validateAllFields('submit')
+
+      if (!this.state.isFieldsValid) {
+        done()
+
+        this.options.onSubmitInvalid?.({
+          value: this.state.values,
+          formApi: this,
+          meta: submitMetaArg,
+        })
+
+        formEventClient.emit('form-submission', {
+          id: this._formId,
+          submissionAttempt: this.state.submissionAttempts,
+          successful: false,
+          stage: 'validateAllFields',
+          errors: (Object.values(this.state.fieldMeta) as AnyFieldLikeMeta[])
+            .map((meta) => meta.errors)
+            .flat(),
+        })
+        return
+      }
+
+      await this.validate('submit')
+
+      // Fields are invalid, do not submit
+      if (!this.state.isValid) {
+        done()
+
+        this.options.onSubmitInvalid?.({
+          value: this.state.values,
+          formApi: this,
+          meta: submitMetaArg,
+        })
+
+        formEventClient.emit('form-submission', {
+          id: this._formId,
+          submissionAttempt: this.state.submissionAttempts,
+          successful: false,
+          stage: 'validate',
+          errors: this.state.errors,
+        })
+
+        return
+      }
+
+      batch(() => {
+        void (Object.values(this.fieldInfo) as FieldInfo<TFormData>[]).forEach(
+          (field) => {
+            field.instance?.triggerOnSubmitListener()
+          },
+        )
+      })
+
+      this.options.listeners?.onSubmit?.({ formApi: this, meta: submitMetaArg })
+
       // Run the submit code
       await this.options.onSubmit?.({
         value: this.state.values,
