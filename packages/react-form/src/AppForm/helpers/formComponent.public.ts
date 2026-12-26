@@ -92,11 +92,9 @@ export type CompatibleFormComponents<
 
 type AcceptsAnyForm<T> = unknown extends T
   ? false
-  : [NonNullable<T>] extends [FormApi<infer TFormData, infer TFormError, any>]
-    ? unknown extends TFormData
-      ? ScopedErrorTypes extends TFormError
-        ? true
-        : false
+  : [NonNullable<T>] extends [FormApi<unknown, infer TFormError, any>]
+    ? ScopedErrorTypes extends TFormError
+      ? true
       : false
     : false
 
