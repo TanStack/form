@@ -1,5 +1,4 @@
 import type { ReactFormField } from '../../types.public'
-import type { OmitProps } from '../../utils.lib'
 import type {
   FieldComponentNamespace,
   ReactComponentTree,
@@ -71,11 +70,16 @@ type PreparedFieldProps<
 > = WithRequiredFieldProp<TProps, TKey> &
   Partial<FieldComponentBrand<'strict', TValue, TKey>>
 
+// Keep the keys so TypeScript can map props lazily.
+type PropsWithUnknownField<TProps, TKey extends keyof TProps> = {
+  [K in keyof TProps]: K extends TKey ? unknown : TProps[K]
+}
+
 type LooseFieldProps<
   TProps,
   TKey extends keyof TProps,
   TFieldValue,
-> = OmitProps<TProps, TKey> &
+> = PropsWithUnknownField<TProps, TKey> &
   Record<
     TKey,
     ReactFormField<TFieldValue> | Extract<TProps[TKey], null | undefined>
