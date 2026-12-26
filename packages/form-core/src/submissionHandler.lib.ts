@@ -123,10 +123,7 @@ interface SubmissionHandlerAdapter<
    * errors for `null`.
    * Called only while the attempt can still apply validation results.
    */
-  applySubmitError: (
-    error: FormValidationResult<TValue>,
-    submission: SubmissionAttempt<FormattedValidationError<TValue>>,
-  ) => void
+  applySubmitError: (error: FormValidationResult<TValue>) => void
 }
 
 interface SubmissionValidation<TValue> {
@@ -406,7 +403,7 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
         ? result[submitErrorSymbol]
         : null
       if (submission.canApplyValidationResults()) {
-        this.adapter.applySubmitError(submitError, submission)
+        this.adapter.applySubmitError(submitError)
       }
     } catch (error) {
       return { reason: 'exception', source: 'onSubmit', error }
@@ -535,12 +532,11 @@ export function createFormSubmissionHandler<TFormData>(
         form._options.onSubmitInvalid?.({ ...context, formApi: form }),
       applyServerSubmission: (response, submission) =>
         applyServerSubmission(form, response, submission),
-      applySubmitError: (error, submission) =>
+      applySubmitError: (error) =>
         form._applyValidationResult({
           sourceOrIndex: form._onSubmitSource,
           result: error,
           sourceEvent: 'submit',
-          submission,
         }),
     },
     initialSubmissionAttempts,
@@ -602,12 +598,11 @@ export function createGroupSubmissionHandler<
         formApi: group.form,
         groupApi: group as never,
       }),
-    applySubmitError: (error, submission) =>
+    applySubmitError: (error) =>
       group._applyValidationResult({
         source: group._onSubmitSource,
         result: error,
         sourceEvent: 'submit',
-        submission,
       }),
   })
 }

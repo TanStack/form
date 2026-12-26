@@ -1762,6 +1762,23 @@ describe('InternalFormApi - _clearEventErrors', () => {
     expect(form.state.isValid).toBe(false)
   })
 
+  it('keeps onSubmit field errors when onSubmit changes the field value', async () => {
+    const form = new InternalFormApi({
+      defaultValues: { code: '' },
+      onSubmit: ({ formApi, createErrorMap }) => {
+        formApi.setFieldValue('code', '')
+        return createErrorMap({ fields: { code: 'Wrong code' } })
+      },
+    })
+    const codeField = form._getOrCreateFieldApi({ name: 'code' })
+    codeField._register()
+    codeField.handleChange('000000')
+
+    await form.handleSubmit()
+
+    expect(codeField.errors).toEqual([{ message: 'Wrong code' }])
+  })
+
   it('preserves onSubmit field errors on blur', async () => {
     const form = new InternalFormApi({
       defaultValues: { name: '', email: '' },
