@@ -2430,59 +2430,59 @@ export class FormGroupApi<
       this.setFormGroupState((prev) => ({ ...prev, isSubmitting: false }))
     }
 
-    await this.validateAllFields('submit')
+    try {
+      await this.validateAllFields('submit')
 
-    // Fields are invalid, do not submit
-    if (!this.areRelatedFieldsValid()) {
-      done()
+      // Fields are invalid, do not submit
+      if (!this.areRelatedFieldsValid()) {
+        done()
 
-      this.options.onGroupSubmitInvalid?.({
-        value: this.state.value,
-        groupApi: this,
-        meta: submitMetaArg,
+        this.options.onGroupSubmitInvalid?.({
+          value: this.state.value,
+          groupApi: this,
+          meta: submitMetaArg,
+        })
+
+        return
+      }
+
+      await this.validate('submit', {
+        // This has already happened in the previous step
+        skipRelatedFieldValidation: true,
       })
 
-      return
-    }
+      // Group (or related fields) is invalid, do not submit. Mirrors
+      // `FormApi._handleSubmit`'s check against the derived `state.isValid`,
+      // which includes both the group's own validators and any form-level
+      // errors propagated onto related fields by `validate('submit')` above
+      // (e.g. `onDynamic` errors via `revalidateLogic`).
 
-    await this.validate('submit', {
-      // This has already happened in the previous step
-      skipRelatedFieldValidation: true,
-    })
+      if (!this.areRelatedFieldsValid() || !this.state.meta.isValid) {
+        done()
 
-    // Group (or related fields) is invalid, do not submit. Mirrors
-    // `FormApi._handleSubmit`'s check against the derived `state.isValid`,
-    // which includes both the group's own validators and any form-level
-    // errors propagated onto related fields by `validate('submit')` above
-    // (e.g. `onDynamic` errors via `revalidateLogic`).
+        this.options.onGroupSubmitInvalid?.({
+          value: this.state.value,
+          groupApi: this,
+          meta: submitMetaArg,
+        })
 
-    if (!this.areRelatedFieldsValid() || !this.state.meta.isValid) {
-      done()
+        return
+      }
 
-      this.options.onGroupSubmitInvalid?.({
-        value: this.state.value,
-        groupApi: this,
-        meta: submitMetaArg,
-      })
-
-      return
-    }
-
-    batch(() => {
-      void Object.values(this.getRelatedFields()).forEach((field) => {
-        field.options.listeners?.onGroupSubmit?.({
-          value: field.state.value,
-          fieldApi: field,
+      batch(() => {
+        void Object.values(this.getRelatedFields()).forEach((field) => {
+          field.options.listeners?.onGroupSubmit?.({
+            value: field.state.value,
+            fieldApi: field,
+          })
         })
       })
-    })
 
-    this.options.listeners?.onSubmit?.({
-      groupApi: this,
-      value: this.state.value,
-    })
+      this.options.listeners?.onSubmit?.({
+        groupApi: this,
+        value: this.state.value,
+      })
 
-    try {
       // Run the submit code
       await this.options.onGroupSubmit?.({
         value: this.state.value,
