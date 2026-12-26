@@ -56,6 +56,15 @@ const ExplicitLooseText = fieldComponent.loose<string>()({
   component: TextInput,
   replaceProperty: 'field',
 })
+const LooseLabel = fieldComponent.loose()({
+  component: TextInput,
+  replaceProperty: 'field',
+})
+
+function ColorPreset({ field }: { field: ReactFormField<'red' | 'blue'> }) {
+  return <LooseLabel field={field} label="Color" />
+}
+
 const InferredSummary = fieldComponent.loose()({ component: Summary })
 const StrictSummary = fieldComponent.strict()({ component: Summary })
 const InferredChoices = fieldComponent.loose()({ component: Choices })
@@ -67,7 +76,8 @@ const StrictDefaultSummary = fieldComponent.strict()({
   component: DefaultSummary,
 })
 
-expectTypeOf<Parameters<typeof InjectedText>[0]>().toEqualTypeOf<{
+expectTypeOf<Parameters<typeof InjectedText>[0]>().toMatchTypeOf<{
+  field: ReactFormField<string>
   label: string
 }>()
 expectTypeOf<Parameters<typeof BrandedText>[0]>().toEqualTypeOf<{
@@ -81,6 +91,10 @@ fieldComponent.loose()({ component: Summary, replaceProperty: 'label' })
 
 const { useAppForm } = createFormHook({
   fieldComponents: {
+    ColorPreset: fieldComponent.strict()({
+      component: ColorPreset,
+      replaceProperty: 'field',
+    }),
     InjectedText,
     InjectedSummary,
     BrandedText,
@@ -121,6 +135,9 @@ function FieldComponentTypes() {
         {(field) => (
           <>
             <field.InjectedText label="Name" />
+            <InjectedText field={field} label="Name" />
+            {/* @ts-expect-error a direct call requires the selected prop */}
+            <InjectedText label="Name" />
             <field.InjectedSummary label="Summary" />
             <field.BrandedText field={field} label="Name" />
             <field.BrandedSummary source={field} label="Summary" />
@@ -203,6 +220,12 @@ function FieldComponentTypes() {
               }}
             />
             <field.ExplicitLooseText label="Color" />
+            <field.ColorPreset />
+            <ExplicitLooseText field={field} label="Color" />
+            {/* @ts-expect-error a loose component still requires its label */}
+            <LooseLabel field={field} />
+            {/* @ts-expect-error strict components require the exact field value type */}
+            <InjectedText field={field} label="Color" />
             <field.InferredChoices
               field={field}
               // @ts-expect-error inferred branding preserves generic relationships
@@ -247,6 +270,8 @@ function FieldComponentTypes() {
               />
               {/* @ts-expect-error string injection excludes number fields */}
               <field.InjectedText label="Count" />
+              {/* @ts-expect-error a number field does not narrow string */}
+              <LooseLabel field={field} label="Count" />
               {/* @ts-expect-error string branding excludes number fields */}
               <field.BrandedText field={field} label="Count" />
               {/* @ts-expect-error loose string branding excludes number fields */}

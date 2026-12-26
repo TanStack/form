@@ -106,11 +106,11 @@ describe('createFormHook', () => {
     })
     const { useAppForm } = createFormHook({
       fieldComponents: {
-        display: {
-          values: {
+        display: fieldComponent.namespace({
+          values: fieldComponent.namespace({
             FieldValue: FieldValueWithContext,
-          },
-        },
+          }),
+        }),
       },
       formComponents: {
         FormHeading,

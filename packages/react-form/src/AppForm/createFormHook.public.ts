@@ -34,14 +34,13 @@ import type {
  *
  * @example
  * ```tsx
+ * const { fieldComponent } = getFormHookHelpers()
  * const { useAppForm } = createFormHook({
  *   formComponents: {
  *     SubmitButton,
  *   },
  *   fieldComponents: {
- *     inputs: {
- *       TextField,
- *     },
+ *     inputs: fieldComponent.namespace({ TextField }),
  *   },
  *   defaultOptions: {
  *     forms: {

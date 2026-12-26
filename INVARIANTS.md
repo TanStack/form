@@ -85,3 +85,9 @@ A form can submit natively before hydration and use `form.handleSubmit()` afterw
 **We assume each submission follows a single path, either native or hydrated.** On the hydrated path, the submit handler calls `event.preventDefault()` before `form.handleSubmit()` to prevent a native submission.
 
 While a hydrated submission is pending, the form can keep receiving a previously applied `serverState` result. **We assume no new `serverState` result arrives during that time.** That way, we don't have to decide which of two competing results takes precedence.
+
+# Framework Adapter invariants
+
+## React field components
+
+**We assume a component accessed through a field renders below the React field that supplied it.** For example, you can render `<parent.TextInput />` inside a child field. It still edits the parent. If you import `TextInput` and pass the field explicitly, you can render it anywhere.

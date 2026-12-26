@@ -33,7 +33,9 @@ sources:
   - TanStack/form:packages/react-form/src/utils.lib.ts
   - TanStack/form:packages/react-form/src/AppForm/initializeAppForm.lib.ts
   - TanStack/form:packages/react-form/src/AppForm/ReactAppFormApi.lib.ts
-  - TanStack/form:packages/react-form/src/AppForm/Components.lib.tsx
+  - TanStack/form:packages/react-form/src/AppForm/fieldComponentBindings.lib.tsx
+  - TanStack/form:packages/react-form/src/AppForm/Field.lib.tsx
+  - TanStack/form:packages/react-form/src/AppForm/FormGroup.lib.tsx
   - TanStack/form:packages/react-form/src/AppForm/helpers/fieldComponent.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/formComponent.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx
@@ -155,13 +157,13 @@ export function ProfileEditor() {
 }
 ```
 
-`replaceProperty` supplies the current API and removes that prop from the prepared component's call site. The original `TextInput` still accepts an explicit field when used directly.
+With `replaceProperty: 'field'`, render `<field.TextInput label="Name" />` through the field. If you import the prepared component directly, pass the field yourself with `<TextInput field={field} label="Name" />`.
 
 Use a single string literal for `replaceProperty` on field and form components. With a union such as `'first' | 'second'`, TypeScript can let callers omit both props even though the helper supplies only one.
 
-Field components render through `field.Component` inside a field render callback, which provides context for injected field props. Rendering an injected field component without that context throws. Form components render through `form.Component`, which provides the owning form to prepared components below it. A prepared form component rendered directly needs an owning form provider; using the registered `form.Component` is the usual path.
+Render `field.Component` below the field that supplied it. A nested child field can render `<parent.TextInput />` and still edit the parent. When composing a preset from imported field controls, pass the preset's field to each prepared control.
 
-Compose presets from prepared controls without passing the injected API props to each child. Nested field controls read the current field context; nested form controls read the nearest owning form. The prepared descendants do not need separate registration when the preset imports and renders them directly.
+Form components render through `form.Component`, which provides the owning form to prepared form components below it. A prepared form component rendered directly needs an owning form provider.
 
 Both field and form components support `React.memo` and `React.lazy`. Apply these wrappers before or after preparing the component with `fieldComponent` or `formComponent.create`. Use a `React.Suspense` boundary when rendering lazy controls.
 
@@ -185,7 +187,7 @@ If a reusable section only needs shared form components such as `form.SubmitButt
 
 Loose matching does not make an unsafe writer safe. For example, a text input that writes arbitrary strings cannot safely edit a field restricted to `'draft' | 'published'`. Design the control's props and allowed values for that field type.
 
-Field component maps may contain namespaces, such as `inputs.TextInput`. Form component maps are flat. Register ordinary prop-only components directly when no API injection or value restriction is needed.
+Use `fieldComponent.namespace()` at each nested level, as in `fieldComponents: { inputs: fieldComponent.namespace({ TextInput }) }`. Form component maps are flat. Register ordinary prop-only components directly when no API injection or value restriction is needed.
 
 ## Share defaults and typed options
 

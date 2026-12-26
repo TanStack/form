@@ -33,7 +33,7 @@ export function useFieldContext(): AnyInternalFieldApi {
   const field = useContext(FieldContext)
   if (field === null) {
     throw new Error(
-      'TanStack Form: Field components must be used within a `form.Field` component.',
+      'TanStack Form: Pass the field prop directly or render the registered component through its field.',
     )
   }
 

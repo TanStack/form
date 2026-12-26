@@ -11,12 +11,20 @@ interface TanStackFormTextFieldProps {
   field: ReactFormField<string>
 }
 
-function FormTextField(props: TanStackFormTextFieldProps) {
+function FormTextField({
+  field,
+  label,
+  placeholder,
+}: TanStackFormTextFieldProps) {
   return (
-    <TanStackFormField>
-      {props.label && <TanStackFormLabel>{props.label}</TanStackFormLabel>}
-      <TanStackFormTextInput type="text" placeholder={props.placeholder} />
-      <TanStackFormError />
+    <TanStackFormField field={field}>
+      {label && <TanStackFormLabel field={field}>{label}</TanStackFormLabel>}
+      <TanStackFormTextInput
+        field={field}
+        type="text"
+        placeholder={placeholder}
+      />
+      <TanStackFormError field={field} />
     </TanStackFormField>
   )
 }

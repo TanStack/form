@@ -1,4 +1,5 @@
 import React from 'react'
+import { useValueFieldSubscription } from '../../ReactForm/fieldSubscriptions.lib'
 import {
   FormContext,
   useFieldContext,
@@ -21,12 +22,17 @@ function wrapField(
   Component: AnyFieldComponent,
   fieldPropKey: string,
 ): AnyFieldComponent {
-  const Wrapper = function TanStackFormFieldWrapper(props: any) {
-    const field = useFieldContext()
-
+  function Injected(props: any) {
+    const field = useValueFieldSubscription(useFieldContext())
     const newProps = { ...props, [fieldPropKey]: field }
-
     return <Component {...newProps} />
+  }
+
+  const Wrapper = function TanStackFormFieldWrapper(props: any) {
+    if (Object.prototype.hasOwnProperty.call(props, fieldPropKey)) {
+      return <Component {...props} />
+    }
+    return <Injected {...props} />
   }
 
   Wrapper.displayName = 'TanStackForm.FieldComponent'

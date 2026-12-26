@@ -1,3 +1,4 @@
+import { fieldNamespaceSymbol } from './fieldComponent.lib'
 import {
   createFormContext,
   fieldComponentFactory,
@@ -29,6 +30,7 @@ export function getFormHookHelpers(): FormHookHelpers {
     fieldComponent: {
       loose: fieldComponentFactory,
       strict: fieldComponentFactory,
+      namespace: (tree) => ({ [fieldNamespaceSymbol]: tree }),
     } as FieldComponentHelper,
   }
 }

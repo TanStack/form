@@ -35,19 +35,15 @@ const MemoTextField = React.memo(TextField)
 const LazyTextField = React.lazy(() => Promise.resolve({ default: TextField }))
 
 const reusableFields = {
-  inputs: {
-    text: {
+  inputs: fieldComponent.namespace({
+    text: fieldComponent.namespace({
       TextField,
       MemoTextField,
       LazyTextField,
-    },
-    numbers: {
-      NumberField,
-    },
-  },
-  feedback: {
-    FieldInfo,
-  },
+    }),
+    numbers: fieldComponent.namespace({ NumberField }),
+  }),
+  feedback: fieldComponent.namespace({ FieldInfo }),
 } satisfies ReactComponentTree
 
 function SubmitButton() {
@@ -80,6 +76,7 @@ function NestedFieldComponentTrees() {
       name: '',
       age: 0,
       tags: [''],
+      unknown: undefined as unknown,
     },
   })
 
@@ -120,6 +117,9 @@ function NestedFieldComponentTrees() {
           return <field.feedback.FieldInfo />
         }}
       </form.ArrayField>
+      <form.Field name="unknown">
+        {(field) => <field.inputs.text.TextField label="Unknown" />}
+      </form.Field>
       <nestedAppFieldGroup.fields.Field name="name">
         {(field) => (
           <>
@@ -137,12 +137,17 @@ void NestedFieldComponentTrees
 
 createFormHook({
   fieldComponents: {
-    invalid: {
-      // @ts-expect-error component-tree leaves must be React components
-      value: 'not a component',
-    },
+    // @ts-expect-error nested registrations need a namespace
+    inputs: { TextField },
   },
   formComponents: {},
+})
+
+fieldComponent.namespace({
+  // @ts-expect-error each deeper level also needs a namespace
+  text: { TextField },
+  // @ts-expect-error component-tree leaves must be React components
+  value: 'not a component',
 })
 
 createFormHook({

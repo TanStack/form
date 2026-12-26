@@ -1,5 +1,6 @@
 import { createFormHook } from '@tanstack/react-form'
 import { lazy } from 'react'
+import { fieldComponent } from './helpers'
 
 // React lazy importing loses generics, so fix the type.
 const Select = lazy(
@@ -38,9 +39,9 @@ export const { appFormOptions, useAppForm } = createFormHook({
     IntegerSlider,
     DateRangePicker,
 
-    preset: {
+    preset: fieldComponent.namespace({
       TextInput: TextInputField,
-    },
+    }),
   },
   formComponents: {
     SubmitButton,

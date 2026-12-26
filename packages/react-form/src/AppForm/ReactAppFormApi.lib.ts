@@ -1,13 +1,9 @@
-import {
-  InternalFieldApi,
-  defineLazyInstanceProp,
-} from '@tanstack/form-core/internals'
+import { defineLazyInstanceProp } from '@tanstack/form-core/internals'
 import { useArrayFieldSubscription } from '../ReactForm/fieldSubscriptions.lib'
 import { InternalReactFormApi } from '../ReactForm/ReactFormApi.lib'
-import {
-  createFieldWithContext,
-  createFormGroupWithContext,
-} from './Components.lib'
+import { createFieldWithContext } from './Field.lib'
+import { createFormGroupWithContext } from './FormGroup.lib'
+import { createFieldComponentFactories } from './fieldComponentBindings.lib'
 import { bindFormComponent } from './helpers/helperFactories.lib'
 import type {
   AnyFormOptions,
@@ -18,65 +14,47 @@ import type {
   ReactComponentTree,
 } from './componentMap.public'
 
+type AppFormOptions = AnyFormOptions & { fieldComponents?: ReactComponentTree }
+
 type AppFormFn = (
-  options: AnyFormOptions & { fieldComponents?: ReactComponentTree },
+  options: AppFormOptions,
   defaultOptions?: TanStackFormDefaultOptions,
 ) => InternalReactFormApi
 
-// Each inherited scope adds something:
-//
-// InternalFormApi
-//   ↑
-// InternalReactFormApi       InternalFieldApi
-//   ↑                          ↑
-// InternalReactAppFormApi    InternalReactAppFieldApi   per createFormHook call
-//   ↑                          ↑
-// LocalFormApi               LocalFieldApi              per form with fieldComponents
-//
-// LocalFieldApi keeps options.fieldComponents specific to one form.
-// LocalFormApi overrides _FieldApi so mount validation can use LocalFieldApi
-// even while the core form constructor is running.
 export function createAppFormFactory({
   formComponents = {},
-  fieldComponents = {},
+  fieldComponents,
 }: Partial<AnyReactFormComponentMap>): AppFormFn {
-  const InternalReactAppFieldApi = extendFieldApi(
-    InternalFieldApi,
-    fieldComponents,
-  )
+  const sharedFactories = createFieldComponentFactories(fieldComponents)
 
   class BaseAppForm extends InternalReactFormApi {
-    override get _FieldApi() {
-      return InternalReactAppFieldApi
-    }
-
     constructor(
-      options: AnyFormOptions,
+      options: AppFormOptions,
       defaultOptions?: TanStackFormDefaultOptions,
     ) {
       super(options, defaultOptions)
 
-      const field = createFieldWithContext(this, 'field')
+      const factories = createFieldComponentFactories(
+        options.fieldComponents,
+        sharedFactories,
+      )
+
+      if (factories.size === 0) return
+
+      const field = createFieldWithContext(this, factories)
       const arrayField = createFieldWithContext(
         this,
-        'field',
-        useArrayFieldSubscription,
-      )
-      const groupField = createFieldWithContext(this, 'field')
-      const groupArrayField = createFieldWithContext(
-        this,
-        'field',
+        factories,
         useArrayFieldSubscription,
       )
       arrayField.displayName = 'TanStackForm.ArrayField'
-      groupArrayField.displayName = 'TanStackForm.ArrayField'
 
       this.Field = field as BaseAppForm['Field']
       this.ArrayField = arrayField as BaseAppForm['ArrayField']
       this.FormGroup = createFormGroupWithContext(
         this,
-        groupField,
-        groupArrayField,
+        field,
+        arrayField,
       ) as BaseAppForm['FormGroup']
     }
   }
@@ -87,33 +65,5 @@ export function createAppFormFactory({
     )
   }
 
-  return (options, defaultOptions) => {
-    if (options.fieldComponents === undefined) {
-      return new BaseAppForm(options, defaultOptions)
-    }
-
-    const LocalFieldApi = extendFieldApi(
-      InternalReactAppFieldApi,
-      options.fieldComponents,
-    )
-
-    class LocalFormApi extends BaseAppForm {
-      override get _FieldApi() {
-        return LocalFieldApi
-      }
-    }
-
-    return new LocalFormApi(options, defaultOptions)
-  }
-}
-
-function extendFieldApi(
-  BaseFieldApi: typeof InternalFieldApi,
-  fieldComponents: ReactComponentTree,
-): typeof InternalFieldApi {
-  class InternalReactAppFieldApi extends BaseFieldApi<any, any, any> {}
-
-  Object.assign(InternalReactAppFieldApi.prototype, fieldComponents)
-
-  return InternalReactAppFieldApi as typeof InternalFieldApi
+  return (options, defaultOptions) => new BaseAppForm(options, defaultOptions)
 }

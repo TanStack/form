@@ -1,14 +1,14 @@
 import type { ReactFormField } from '../../types.public'
-import type { ReactNode } from 'react'
-import type { AcceptsFieldBrand, ExactFieldBrand } from './fieldComponent.lib'
 import type { OmitProps } from '../../utils.lib'
-
-type FieldComponentMode = 'strict' | 'loose'
-
-type FieldBrand<
-  TMode extends FieldComponentMode,
-  TValue,
-> = TMode extends 'strict' ? ExactFieldBrand<TValue> : AcceptsFieldBrand<TValue>
+import type {
+  FieldComponentNamespace,
+  ReactComponentTree,
+} from '../componentMap.public'
+import type { ReactNode } from 'react'
+import type {
+  FieldComponentBrand,
+  FieldComponentMode,
+} from './fieldComponent.lib'
 
 type AnyFieldComponent = (props: any) => ReactNode
 
@@ -44,13 +44,11 @@ type FieldComponentPropValue<TExplicit, TValue, TProp> = FieldComponentValue<
   FieldValueFromProp<TProp>
 >
 
-// Users might explicitly specify T, or we infer. So
-// we intersect with unknown or never to make sure that
-// T agrees with the field being specified.
+// The prop must be a field and accept the explicit or inferred value type.
 type FieldInjectionConstraint<TExplicit, TValue, TProp> = [
   ReactFormField<FieldComponentPropValue<TExplicit, TValue, TProp>>,
 ] extends [NonNullable<TProp>]
-  ? unknown
+  ? CheckForField<TProp, unknown>
   : never
 
 type InjectableFieldPropKey<
@@ -59,22 +57,53 @@ type InjectableFieldPropKey<
   TExplicit,
   TValue,
 > = TFieldPropKey &
-  CheckForField<TProps[TFieldPropKey], TFieldPropKey> &
   FieldInjectionConstraint<TExplicit, TValue, TProps[TFieldPropKey]>
 
-type PreservedFieldComponent<
+// Omission triggers injection. Required<Pick<...>> would also reject explicit undefined.
+type WithRequiredFieldProp<TProps, TKey extends keyof TProps> = TProps &
+  Record<TKey, TProps[TKey]>
+
+// React.memo can preserve only the props, so carry the brand there too.
+type PreparedFieldProps<
+  TProps,
+  TKey extends keyof TProps,
+  TValue,
+> = WithRequiredFieldProp<TProps, TKey> &
+  Partial<FieldComponentBrand<'strict', TValue, TKey>>
+
+type LooseFieldProps<
+  TProps,
+  TKey extends keyof TProps,
+  TFieldValue,
+> = OmitProps<TProps, TKey> &
+  Record<
+    TKey,
+    ReactFormField<TFieldValue> | Extract<TProps[TKey], null | undefined>
+  >
+
+// Infer the narrower value from the explicit field while keeping the
+// registered value type for matching components on a field.
+type LooseFieldComponent<TProps, TKey extends keyof TProps, TValue> = <
+  TFieldValue extends TValue,
+>(
+  props: LooseFieldProps<TProps, TKey, TFieldValue> &
+    Partial<FieldComponentBrand<'loose', TValue, TKey>>,
+) => ReactNode
+
+/** A reusable field component prepared by `fieldComponent.strict()` or `fieldComponent.loose()`. */
+export type FieldComponentRegistration<
   TMode extends FieldComponentMode,
   TComponent extends AnyFieldComponent,
   TValue,
-> = NoInfer<TComponent> & FieldBrand<TMode, TValue>
-
-type InjectedFieldComponent<
-  TMode extends FieldComponentMode,
-  TProps,
-  TFieldPropKey extends keyof TProps,
-  TValue,
-> = ((props: OmitProps<TProps, TFieldPropKey>) => ReactNode) &
-  FieldBrand<TMode, TValue>
+  TKey extends keyof PropsOf<TComponent> = never,
+> = FieldComponentBrand<TMode, TValue, TKey> &
+  ([TKey] extends [never]
+    ? NoInfer<TComponent>
+    : TMode extends 'loose'
+      ? LooseFieldComponent<PropsOf<TComponent>, TKey, TValue>
+      : (
+          props: PreparedFieldProps<PropsOf<TComponent>, TKey, TValue>,
+        ) => ReactNode)
 
 interface FieldComponentWithoutPropOptions<
   TComponent extends AnyFieldComponent,
@@ -104,7 +133,10 @@ interface FieldComponentPreparer<
   TExplicit extends boolean = false,
 > {
   <
-    TComponent extends AnyFieldComponent,
+    // Give inline memo and lazy calls a field prop while inferring the component.
+    TComponent extends AnyFieldComponent = (
+      props: Record<string, ReactFormField<any>>,
+    ) => ReactNode,
     // The default lets IDEs suggest autocompletes. Once the user picked a value,
     // it'll only evaluate that one. Lets us save lots of type instantiations.
     TFieldPropKey extends keyof PropsOf<TComponent> = FieldValuePropKeys<
@@ -117,20 +149,20 @@ interface FieldComponentPreparer<
       TValue,
       TExplicit
     >,
-  ): InjectedFieldComponent<
+  ): FieldComponentRegistration<
     TMode,
-    PropsOf<TComponent>,
-    TFieldPropKey,
+    TComponent,
     FieldComponentPropValue<
       TExplicit,
       TValue,
       PropsOf<TComponent>[TFieldPropKey]
-    >
+    >,
+    TFieldPropKey
   >
 
   <TComponent extends AnyFieldComponent>(
     options: FieldComponentWithoutPropOptions<TComponent>,
-  ): PreservedFieldComponent<
+  ): FieldComponentRegistration<
     TMode,
     TComponent,
     FieldComponentValue<
@@ -150,9 +182,15 @@ interface FieldComponentFactory<TMode extends FieldComponentMode> {
  * Prepares field components for registration with `createFormHook`.
  *
  * The helpers control which field value types expose each registered component
- * in TypeScript. They can also inject the current field API into a component prop.
+ * in TypeScript. With `replaceProperty`, pass the selected prop when rendering
+ * the prepared component directly. When rendering it through a field, the field
+ * supplies that prop.
  */
 export interface FieldComponentHelper {
   strict: FieldComponentFactory<'strict'>
   loose: FieldComponentFactory<'loose'>
+  /** Group field components under a name. Use this at each nested level. */
+  namespace<const TTree extends ReactComponentTree>(
+    tree: TTree,
+  ): FieldComponentNamespace<TTree>
 }

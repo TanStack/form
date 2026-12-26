@@ -71,6 +71,39 @@ const { useAppForm } = createFormHook({
   },
 })
 
+export function AvailableControls() {
+  const form = useAppForm({
+    defaultValues: { name: '' },
+    fieldComponents: {
+      labels: fieldComponent.namespace({
+        Short: Description,
+        Long: Description,
+      }),
+    },
+  })
+
+  return (
+    <form.Field name="name">
+      {(field) => {
+        const controls = []
+        for (const key in field) {
+          if (key === 'TextInput' || key === 'labels') controls.push(key)
+        }
+        return (
+          <>
+            <output aria-label="Controls">{controls.join(', ')}</output>
+            <output aria-label="Labels">
+              {Object.keys(field.labels).join(', ')}
+            </output>
+            {'TextInput' in field && <field.TextInput label="Name" />}
+            <field.labels.Short label={field.value} />
+          </>
+        )
+      }}
+    </form.Field>
+  )
+}
+
 export function FieldComponents() {
   const form = useAppForm({
     defaultValues: { name: '', color: 'red' as 'red' | 'blue' },

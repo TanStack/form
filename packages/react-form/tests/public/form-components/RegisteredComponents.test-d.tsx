@@ -18,7 +18,8 @@ function IncompatibleComponent(_props: { count: number }) {
   return null
 }
 
-const { formComponent } = getFormHookHelpers()
+const { formComponent, fieldComponent } = getFormHookHelpers()
+const inputs = fieldComponent.namespace({ TextField })
 const SaveRegistration = formComponent.create({
   component: Save,
   replaceProperty: 'form',
@@ -33,7 +34,7 @@ createFormHook({
 })
 
 const { appFormOptions: requiredOptions } = createFormHook({
-  fieldComponents: { inputs: { TextField } },
+  fieldComponents: { inputs },
   formComponents: { Save: SaveRegistration, Notice },
 })
 
@@ -63,7 +64,7 @@ const LazyMemoConsumer = React.lazy(() =>
   Promise.resolve({ default: MemoConsumer }),
 )
 const { appFormOptions, useAppForm } = createFormHook({
-  fieldComponents: { inputs: { TextField } },
+  fieldComponents: { inputs },
   formComponents: {
     Save: SaveRegistration,
     Notice,
@@ -76,7 +77,7 @@ const { appFormOptions, useAppForm } = createFormHook({
 })
 
 createFormHook({
-  fieldComponents: { inputs: { TextField } },
+  fieldComponents: { inputs },
   formComponents: {
     // @ts-expect-error the required Save and Notice components are absent
     Consumer,
@@ -92,7 +93,7 @@ createFormHook({
 })
 
 createFormHook({
-  fieldComponents: { inputs: { TextField } },
+  fieldComponents: { inputs },
   formComponents: {
     Save: IncompatibleComponent,
     Notice,

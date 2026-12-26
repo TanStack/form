@@ -1,4 +1,10 @@
 import type { FunctionComponent } from 'react'
+import type { fieldNamespaceSymbol } from './helpers/fieldComponent.lib'
+
+/** A nested set of field components created by `fieldComponent.namespace()`. */
+export interface FieldComponentNamespace<out TTree extends ReactComponentTree> {
+  readonly [fieldNamespaceSymbol]: TTree
+}
 
 /**
  * A recursively nested collection of field components registered with
@@ -10,15 +16,15 @@ import type { FunctionComponent } from 'react'
  *
  * @example
  * ```tsx
+ * const { fieldComponent } = getFormHookHelpers()
  * const fields = {
- *   inputs: {
- *     TextField,
- *   },
+ *   inputs: fieldComponent.namespace({ TextField }),
  * } satisfies ReactComponentTree
  * ```
  */
 export type ReactComponentTree = {
-  readonly [name: string]: FunctionComponent<any> | ReactComponentTree
+  readonly [name: string]:
+    FunctionComponent<any> | FieldComponentNamespace<ReactComponentTree>
 }
 
 /** A flat collection of renderable form components. */

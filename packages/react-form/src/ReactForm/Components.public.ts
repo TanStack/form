@@ -27,32 +27,48 @@ import type {
   MemoExoticComponent,
   ReactNode,
 } from 'react'
-import type { ReactComponentTree } from '../AppForm/componentMap.public'
 import type {
-  AcceptsFieldBrand,
-  ExactFieldBrand,
+  FieldComponentNamespace,
+  ReactComponentTree,
+} from '../AppForm/componentMap.public'
+import type {
+  BoundFieldProps,
+  FieldComponentMetadataOf,
 } from '../AppForm/helpers/fieldComponent.lib'
 
-type CompatibleFieldKey<TKey, TComponent, TTargetValue> = [TComponent] extends [
-  ExactFieldBrand<infer TExact>,
-]
-  ? [TExact] extends [TTargetValue]
-    ? [TTargetValue] extends [TExact]
-      ? TKey
-      : never
-    : never
-  : [TComponent] extends [AcceptsFieldBrand<infer TLoose>]
-    ? [TTargetValue] extends [TLoose]
-      ? TKey
-      : never
-    : TKey
+type CompatibleFieldKey<TKey, TBrand, TTargetValue> =
+  unknown extends TTargetValue
+    ? TKey
+    : [TBrand] extends [{ mode: 'strict'; value: infer TExact }]
+      ? [TExact] extends [TTargetValue]
+        ? [TTargetValue] extends [TExact]
+          ? TKey
+          : never
+        : never
+      : [TBrand] extends [{ mode: 'loose'; value: infer TLoose }]
+        ? [TTargetValue] extends [TLoose]
+          ? TKey
+          : never
+        : TKey
 
-type UnwrapComponent<TComponent> =
-  TComponent extends LazyExoticComponent<infer TInner>
-    ? UnwrapComponent<TInner>
-    : TComponent extends MemoExoticComponent<infer TInner>
-      ? UnwrapComponent<TInner>
+type FieldBrandOf<TComponent> =
+  unknown extends FieldComponentMetadataOf<TComponent>
+    ? TComponent extends
+        LazyExoticComponent<infer TInner> | MemoExoticComponent<infer TInner>
+      ? FieldBrandOf<TInner>
+      : TComponent extends FunctionComponent<infer TProps>
+        ? FieldComponentMetadataOf<TProps>
+        : unknown
+    : FieldComponentMetadataOf<TComponent>
+
+type BoundFieldComponent<TComponent> =
+  TComponent extends FunctionComponent<infer TProps>
+    ? FieldComponentMetadataOf<TProps> extends {
+        key: infer TKey extends PropertyKey
+      }
+      ? (props: BoundFieldProps<TProps, TKey>) => ReactNode
       : TComponent
+    : never
 
 type FilteredFieldComponents<
   in out TFieldComponents extends ReactComponentTree,
@@ -60,27 +76,19 @@ type FilteredFieldComponents<
 > = {
   [
     K in keyof TFieldComponents as TFieldComponents[K] extends FunctionComponent<any>
-      ? CompatibleFieldKey<
-          K,
-          UnwrapComponent<TFieldComponents[K]>,
-          TTargetValue
-        >
+      ? CompatibleFieldKey<K, FieldBrandOf<TFieldComponents[K]>, TTargetValue>
       : K
-  ]: TFieldComponents[K] extends infer TComp extends FunctionComponent<any>
-    ? TComp
-    : TFieldComponents[K] extends ReactComponentTree
-      ? FieldComponentsMatchingType<TFieldComponents[K], TTargetValue>
-      : never
+  ]: TFieldComponents[K] extends FieldComponentNamespace<infer TTree>
+    ? FieldComponentsMatchingType<TTree, TTargetValue>
+    : BoundFieldComponent<TFieldComponents[K]>
 }
 
 type FieldComponentsMatchingType<
   TFieldComponents extends ReactComponentTree,
   TTargetValue,
-> = unknown extends TTargetValue
+> = string extends keyof TFieldComponents
   ? TFieldComponents
-  : string extends keyof TFieldComponents
-    ? TFieldComponents
-    : FilteredFieldComponents<TFieldComponents, TTargetValue>
+  : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
 export type TanStackFieldApi<
   TFieldValue,
