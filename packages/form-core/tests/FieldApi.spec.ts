@@ -3616,4 +3616,57 @@ describe('edge cases and error handling', () => {
     field.handleChange(undefined)
     expect(field.state.value).toBeUndefined()
   })
+
+  it.each([0, 100])(
+    'keeps isValidating true when a newer async validation starts after the previous timer fired (debounce=%sms)',
+    async (debounceMs) => {
+      vi.useFakeTimers()
+      try {
+        const resolvers: Array<() => void> = []
+        const form = new FormApi({ defaultValues: { name: '' } })
+        form.mount()
+
+        const field = new FieldApi({
+          form,
+          name: 'name',
+          validators: {
+            onChangeAsyncDebounceMs: debounceMs,
+            onChangeAsync: async () => {
+              await new Promise<void>((resolve) => {
+                resolvers.push(resolve)
+              })
+              return undefined
+            },
+          },
+        })
+        field.mount()
+
+        // First validation starts and its timer fires (validator is now in flight)
+        const first = field.validateAsync('change', Promise.resolve({}))
+        await Promise.resolve()
+        vi.advanceTimersByTime(debounceMs)
+        expect(resolvers).toHaveLength(1)
+        expect(field.state.meta.isValidating).toBe(true)
+
+        // Second validation starts while the first is still running
+        const second = field.validateAsync('change', Promise.resolve({}))
+        await Promise.resolve()
+        vi.advanceTimersByTime(debounceMs)
+        expect(resolvers).toHaveLength(2)
+
+        // First validator settles (ignoring abort signal) while second is still pending
+        resolvers[0]!()
+        await first
+
+        expect(field.state.meta.isValidating).toBe(true)
+
+        resolvers[1]!()
+        await second
+
+        expect(field.state.meta.isValidating).toBe(false)
+      } finally {
+        vi.useRealTimers()
+      }
+    },
+  )
 })
