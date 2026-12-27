@@ -1062,6 +1062,7 @@ export class FormApi<
    * @private
    */
   _formId: string
+  private _isHandlingSubmit = false
   /**
    * @private
    */
@@ -2410,8 +2411,14 @@ export class FormApi<
   // Needs to edgecase in the React adapter specifically to avoid type errors
   handleSubmit(): Promise<void>
   handleSubmit(submitMeta: TSubmitMeta): Promise<void>
-  handleSubmit(submitMeta?: TSubmitMeta): Promise<void> {
-    return this._handleSubmit(submitMeta)
+  async handleSubmit(submitMeta?: TSubmitMeta): Promise<void> {
+    if (this._isHandlingSubmit) return
+    this._isHandlingSubmit = true
+    try {
+      await this._handleSubmit(submitMeta)
+    } finally {
+      this._isHandlingSubmit = false
+    }
   }
 
   /**

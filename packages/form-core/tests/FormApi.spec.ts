@@ -4459,6 +4459,29 @@ describe('form api event client', () => {
   })
 })
 
+  it('ignores concurrent handleSubmit calls', async () => {
+    vi.useRealTimers()
+    let resolveValidation: (value: undefined) => void = () => {}
+    const onSubmit = vi.fn()
+    const form = new FormApi({
+      defaultValues: { name: "" },
+      asyncDebounceMs: 1,
+      validators: {
+        onSubmitAsync: () => new Promise<undefined>((resolve) => { resolveValidation = resolve }),
+      },
+      onSubmit,
+    })
+    form.mount()
+    const first = form.handleSubmit()
+    await form.handleSubmit()
+    expect(form.state.submissionAttempts).toBe(1)
+    await sleep(10)
+    resolveValidation(undefined)
+    await first
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+    expect(form.state.isSubmitting).toBe(false)
+  })
+
 describe('form transform', () => {
   it('should transform state values on first load', async () => {
     const form = new FormApi({
