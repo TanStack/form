@@ -4473,6 +4473,7 @@ describe('form api event client', () => {
     })
     form.mount()
     const first = form.handleSubmit()
+    await form._handleSubmit()
     await form.handleSubmit()
     expect(form.state.submissionAttempts).toBe(1)
     await sleep(10)

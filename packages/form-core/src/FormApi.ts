@@ -2412,19 +2412,22 @@ export class FormApi<
   handleSubmit(): Promise<void>
   handleSubmit(submitMeta: TSubmitMeta): Promise<void>
   async handleSubmit(submitMeta?: TSubmitMeta): Promise<void> {
-    if (this._isHandlingSubmit) return
-    this._isHandlingSubmit = true
-    try {
-      await this._handleSubmit(submitMeta)
-    } finally {
-      this._isHandlingSubmit = false
-    }
-  }
+  return this._handleSubmit(submitMeta)
+}
 
-  /**
-   * Handles the form submission, performs validation, and calls the appropriate onSubmit or onSubmitInvalid callbacks.
-   */
-  _handleSubmit = async (submitMeta?: TSubmitMeta): Promise<void> => {
+_handleSubmit = async (submitMeta?: TSubmitMeta): Promise<void> => {
+  if (this._isHandlingSubmit) return
+  this._isHandlingSubmit = true
+  try {
+    await this._handleSubmitUnchecked(submitMeta)
+  } finally {
+    this._isHandlingSubmit = false
+  }
+}
+
+_handleSubmitUnchecked = async (
+  submitMeta?: TSubmitMeta,
+): Promise<void> => {
     this.baseStore.setState((old) => ({
       ...old,
       // Submission attempts mark the form as not submitted
