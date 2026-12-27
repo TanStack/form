@@ -134,3 +134,5 @@ ReactDOM.createRoot(rootElement).render(<PeoplePage />)
 ```
 
 All properties from `useForm` can be used in `useAppForm` and all properties from `form.Field` can be used in `form.AppField`.
+
+See [form-level and field-level validation](./guides/validation.md#validation-at-field-level-vs-at-form-level) for guidance on where to define your validation rules.
