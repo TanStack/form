@@ -176,7 +176,9 @@ It's worth mentioning that our `errors` array and the `errorMap` match the types
 
 ## Validation at field-level vs at form-level
 
-As shown above, each `<Field>` accepts its own validation rules via the callbacks such as `onChange` and `onBlur`. It is also possible to define validation rules at the form-level (as opposed to field-by-field) by passing similar callbacks to the `useForm()` hook.
+We recommend starting with a **form-first** approach. Put the rules for the form in the `validators` option of `useForm` or `useAppForm`, typically using a [Standard Schema](#standard-schema-libraries). This keeps the rules together and lets them read multiple values, which is useful for checks like confirming that two passwords match. A form-level validator can still [show errors on individual fields](#setting-field-level-errors-from-the-forms-validators).
+
+In a **field-first** approach, add rules to each `<form.Field>` or `<form.AppField>` through its `validators` prop. This keeps a rule next to the input that uses it and works well for small forms or one-off checks. For example, you can keep shared validation in a form-level schema and add an `onBlurAsync` username availability check to the username field.
 
 Example:
 
