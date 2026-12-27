@@ -2511,6 +2511,7 @@ export class FormApi<
       return
     }
 
+    try {
     batch(() => {
       void (Object.values(this.fieldInfo) as FieldInfo<TFormData>[]).forEach(
         (field) => {
@@ -2521,7 +2522,6 @@ export class FormApi<
 
     this.options.listeners?.onSubmit?.({ formApi: this, meta: submitMetaArg })
 
-    try {
       // Run the submit code
       await this.options.onSubmit?.({
         value: this.state.values,

@@ -4459,6 +4459,18 @@ describe('form api event client', () => {
   })
 })
 
+  it('resets isSubmitting when onSubmit listener throws', async () => {
+    vi.useRealTimers()
+    const form = new FormApi({
+      defaultValues: { name: "" },
+      listeners: { onSubmit: () => { throw new Error("listener failed") } },
+      onSubmit: vi.fn(),
+    })
+    form.mount()
+    await expect(form.handleSubmit()).rejects.toThrow("listener failed")
+    expect(form.state.isSubmitting).toBe(false)
+  })
+
 describe('form transform', () => {
   it('should transform state values on first load', async () => {
     const form = new FormApi({
