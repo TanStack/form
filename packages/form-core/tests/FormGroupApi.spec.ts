@@ -940,6 +940,129 @@ describe('form group api', () => {
     )
     expect(onSubmit).not.toHaveBeenCalled()
   })
+
+  it('should clear isSubmitting when a group submit listener throws', async () => {
+    const error = new Error('Group submit listener failed')
+    const listener = vi.fn().mockImplementationOnce(() => {
+      throw error
+    })
+    const onGroupSubmit = vi.fn()
+    const form = new FormApi({
+      defaultValues: { step1: { name: 'Ada' } },
+    })
+    const step1Group = new FormGroupApi({
+      name: 'step1',
+      form,
+      listeners: { onSubmit: listener },
+      onGroupSubmit,
+    })
+    form.mount()
+    step1Group.mount()
+
+    await expect(step1Group.handleSubmit()).rejects.toThrow(error)
+    expect(step1Group.state.meta.isSubmitting).toBe(false)
+    expect(step1Group.state.meta.isSubmitSuccessful).toBe(false)
+    expect(onGroupSubmit).not.toHaveBeenCalled()
+
+    await step1Group.handleSubmit()
+    expect(onGroupSubmit).toHaveBeenCalledTimes(1)
+    expect(step1Group.state.meta.isSubmitSuccessful).toBe(true)
+  })
+
+  it('should clear isSubmitting when a field group submit listener throws', async () => {
+    const error = new Error('Field group submit listener failed')
+    const listener = vi.fn().mockImplementationOnce(() => {
+      throw error
+    })
+    const onGroupSubmit = vi.fn()
+    const form = new FormApi({
+      defaultValues: { step1: { name: 'Ada' } },
+    })
+    const step1Group = new FormGroupApi({
+      name: 'step1',
+      form,
+      onGroupSubmit,
+    })
+    const step1NameField = new FieldApi({
+      name: 'step1.name',
+      form,
+      listeners: { onGroupSubmit: listener },
+    })
+    form.mount()
+    step1Group.mount()
+    step1NameField.mount()
+
+    await expect(step1Group.handleSubmit()).rejects.toThrow(error)
+    expect(step1Group.state.meta.isSubmitting).toBe(false)
+    expect(step1Group.state.meta.isSubmitSuccessful).toBe(false)
+    expect(onGroupSubmit).not.toHaveBeenCalled()
+
+    await step1Group.handleSubmit()
+    expect(onGroupSubmit).toHaveBeenCalledTimes(1)
+    expect(step1Group.state.meta.isSubmitSuccessful).toBe(true)
+  })
+
+  it('should clear isSubmitting when a group submit validator throws', async () => {
+    const error = new Error('Group submit validator failed')
+    const validator = vi.fn().mockImplementationOnce(() => {
+      throw error
+    })
+    const onGroupSubmit = vi.fn()
+    const form = new FormApi({
+      defaultValues: { step1: { name: 'Ada' } },
+    })
+    const step1Group = new FormGroupApi({
+      name: 'step1',
+      form,
+      validators: { onSubmit: validator },
+      onGroupSubmit,
+    })
+    form.mount()
+    step1Group.mount()
+
+    await expect(step1Group.handleSubmit()).rejects.toThrow(error)
+    expect(step1Group.state.meta.isSubmitting).toBe(false)
+    expect(step1Group.state.meta.isSubmitSuccessful).toBe(false)
+    expect(onGroupSubmit).not.toHaveBeenCalled()
+
+    await step1Group.handleSubmit()
+    expect(onGroupSubmit).toHaveBeenCalledTimes(1)
+    expect(step1Group.state.meta.isSubmitSuccessful).toBe(true)
+  })
+
+  it('should clear isSubmitting when a field submit validator throws during a group submit', async () => {
+    const error = new Error('Field submit validator failed')
+    const validator = vi.fn().mockImplementationOnce(() => {
+      throw error
+    })
+    const onGroupSubmit = vi.fn()
+    const form = new FormApi({
+      defaultValues: { step1: { name: 'Ada' } },
+    })
+    const step1Group = new FormGroupApi({
+      name: 'step1',
+      form,
+      onGroupSubmit,
+    })
+    const step1NameField = new FieldApi({
+      name: 'step1.name',
+      form,
+      validators: { onSubmit: validator },
+    })
+    form.mount()
+    step1Group.mount()
+    step1NameField.mount()
+
+    await expect(step1Group.handleSubmit()).rejects.toThrow(error)
+    expect(step1Group.state.meta.isSubmitting).toBe(false)
+    expect(step1Group.state.meta.isSubmitSuccessful).toBe(false)
+    expect(onGroupSubmit).not.toHaveBeenCalled()
+
+    await step1Group.handleSubmit()
+    expect(onGroupSubmit).toHaveBeenCalledTimes(1)
+    expect(step1Group.state.meta.isSubmitSuccessful).toBe(true)
+  })
+
   it.todo('Should handle onXListenTo from fields')
   it.todo('Should handle onXListenTo from other groups')
 
