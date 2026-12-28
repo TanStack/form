@@ -3930,18 +3930,15 @@
       ]
     },
     "source:packages/angular-form/src/tanstack-field.ts": {
-      "fingerprint": "5d66353fb9d4c6bb295256d64ad23b8c40e9da4dbb669f7b7f8326da92c45588",
+      "fingerprint": "bf0b1a23b713ff37d058b6a6d004286806f7884965bf3f781e4dfaae45877e58",
       "snapshot": {
-        "packages/angular-form/src/tanstack-field.ts": "9f124a95f7d73accd173dc629d83014d9ac84853957e8883feea091fd67635d0"
+        "packages/angular-form/src/tanstack-field.ts": "f5b2d512a88fc92263bebfde45a10e54e2cd91384e15fcb7c09968b3f548ca47"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "a7401cc88e4aef7da421a09568cd9f83c8f68e64",
       "outcome": "no-change",
-      "reason": "The angular-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The Angular field and form group effects now call registration and mount outside signal tracking. The listeners and validation skills describe mount as an event of the field or group and do not cover Angular signals, so their guidance stays accurate. The new tests cover only this adapter behavior.",
       "evidence": [
-        "packages/angular-form/src/tanstack-field.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/angular-form/src/tanstack-field.ts at a7401cc88e4aef7da421a09568cd9f83c8f68e64"
       ]
     },
     "source:packages/angular-form/src/types.public.ts": {
@@ -5053,18 +5050,15 @@
       ]
     },
     "source:packages/angular-form/src/form-group.ts": {
-      "fingerprint": "42a749f7dc9002f5275aacb78bd082c949bc4805f68b3409c244d0fc62b473f2",
+      "fingerprint": "d6b07db7b5ce3b3c1921c6bf7ea4617c27d99e6ff8c0f03183e8da5b32529d48",
       "snapshot": {
-        "packages/angular-form/src/form-group.ts": "eb4fc2409ddbabf2466cf3b0417a1c267a6dfab4b8f79708a85f0d46e4c99bf4"
+        "packages/angular-form/src/form-group.ts": "53ac078b6832efa9c5f75ff191b405914b2981178802f8396d68a3443062334a"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "a7401cc88e4aef7da421a09568cd9f83c8f68e64",
       "outcome": "no-change",
-      "reason": "The angular-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The Angular field and form group effects now call registration and mount outside signal tracking. The listeners and validation skills describe mount as an event of the field or group and do not cover Angular signals, so their guidance stays accurate. The new tests cover only this adapter behavior.",
       "evidence": [
-        "packages/angular-form/src/form-group.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/angular-form/src/form-group.ts at a7401cc88e4aef7da421a09568cd9f83c8f68e64"
       ]
     },
     "source:packages/angular-form/src/inject-selector.ts": {
@@ -5551,18 +5545,15 @@
       ]
     },
     "source:packages/angular-form/tests/tanstack-field.spec.ts": {
-      "fingerprint": "1c1bda7c781fa22c7481a27b5fae79c1e7ac949fad3498b3fd50cea57a807d20",
+      "fingerprint": "6e0ba2a4e5b8353bc8e0f7e55184e2b7472d7be11c8a9636121d2e2d5db0b6fe",
       "snapshot": {
-        "packages/angular-form/tests/tanstack-field.spec.ts": "7e740afd024647be4a2f07b8005ef6f2f98d232e17f231c911ddb16cfce50a5e"
+        "packages/angular-form/tests/tanstack-field.spec.ts": "59d0a6d1f76cbf837ebc6ecbee16643ba229744742f6a682324c41227796bf6c"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "a7401cc88e4aef7da421a09568cd9f83c8f68e64",
       "outcome": "no-change",
-      "reason": "The angular-form test updates explicit generic arguments or string-name expectations for the shared field/group type refactor. Published core guidance already relies on inference and the supported annotation utilities; React-specific skills do not prescribe this adapter's test or component signatures. This does not introduce a new task requiring a skill or supply new evidence for the existing React workflows.",
+      "reason": "The Angular field and form group effects now call registration and mount outside signal tracking. The listeners and validation skills describe mount as an event of the field or group and do not cover Angular signals, so their guidance stays accurate. The new tests cover only this adapter behavior.",
       "evidence": [
-        "packages/angular-form/tests/tanstack-field.spec.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "Changed: packages/angular-form/tests/tanstack-field.spec.ts at a7401cc88e4aef7da421a09568cd9f83c8f68e64"
       ]
     },
     "source:packages/form-core/tests/serverValidate.test-d.ts": {
@@ -8619,6 +8610,18 @@
       "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
       "evidence": [
         "Changed: packages/svelte-form/tests/public/form-group/reactive-group.spec.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
+      ]
+    },
+    "source:packages/angular-form/tests/form-group.spec.ts": {
+      "fingerprint": "f9579f672085cbd44f49f0c4a9375f81e55e4e21cb77b34f619ece3266faab67",
+      "snapshot": {
+        "packages/angular-form/tests/form-group.spec.ts": "d7d3c11646172ded86d1d5c23280a6c570150992d3500b4be35bf2ec9d5c7977"
+      },
+      "head": "a7401cc88e4aef7da421a09568cd9f83c8f68e64",
+      "outcome": "no-change",
+      "reason": "The Angular field and form group effects now call registration and mount outside signal tracking. The listeners and validation skills describe mount as an event of the field or group and do not cover Angular signals, so their guidance stays accurate. The new tests cover only this adapter behavior.",
+      "evidence": [
+        "Changed: packages/angular-form/tests/form-group.spec.ts at a7401cc88e4aef7da421a09568cd9f83c8f68e64"
       ]
     }
   }

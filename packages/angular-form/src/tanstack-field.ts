@@ -5,6 +5,7 @@ import {
   inject,
   input,
   signal,
+  untracked,
 } from '@angular/core'
 import { InternalFormGroupApi } from '@tanstack/form-core/internals'
 import type {
@@ -219,7 +220,8 @@ abstract class TanStackFieldBase<
 
     effect((onCleanup) => {
       const api = this.getFieldApi()
-      const unregister = api._register()
+      // Mount listeners and validators can read signals
+      const unregister = untracked(() => api._register())
       onCleanup(unregister)
     })
 
