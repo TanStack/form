@@ -32,7 +32,7 @@ Here is an example:
       type="number"
       onchange={(e) => field.handleChange(e.target.valueAsNumber)}
     />
-    {#if field.state.meta.errors}
+    {#if !field.state.meta.isValid}
       <em role="alert">{field.state.meta.errors.join(', ')}</em>
     {/if}
   {/snippet}
@@ -59,7 +59,7 @@ In the example above, the validation is done at each keystroke (`onchange`). If,
       onblur={field.handleBlur}
       onchange={(e) => field.handleChange(e.target.valueAsNumber)}
     />
-    {#if field.state.meta.errors}
+    {#if !field.state.meta.isValid}
       <em role="alert">{field.state.meta.errors.join(', ')}</em>
     {/if}
   {/snippet}
@@ -87,7 +87,7 @@ So you can control when the validation is done by implementing the desired callb
       onblur={field.handleBlur}
       onchange={(e) => field.handleChange(e.target.valueAsNumber)}
     />
-    {#if field.state.meta.errors}
+    {#if !field.state.meta.isValid}
       <em role="alert">{field.state.meta.errors.join(', ')}</em>
     {/if}
   {/snippet}
@@ -110,7 +110,7 @@ Once you have your validation in place, you can map the errors from an array to 
 >
   {#snippet children(field)}
     <!-- ... -->
-    {#if field.state.meta.errors}
+    {#if !field.state.meta.isValid}
       <em role="alert">{field.state.meta.errors.join(', ')}</em>
     {/if}
   {/snippet}
@@ -225,7 +225,7 @@ To do this, we have dedicated `onChangeAsync`, `onBlurAsync`, and other methods 
       type="number"
       onchange={(e) => field.handleChange(e.target.valueAsNumber)}
     />
-    {#if field.state.meta.errors}
+    {#if !field.state.meta.isValid}
       <em role="alert">{field.state.meta.errors.join(', ')}</em>
     {/if}
   {/snippet}
@@ -255,7 +255,7 @@ Synchronous and Asynchronous validations can coexist. For example, it is possibl
       onblur={field.handleBlur}
       onchange={(e) => field.handleChange(e.target.valueAsNumber)}
     />
-    {#if field.state.meta.errors}
+    {#if !field.state.meta.isValid}
       <em role="alert">{field.state.meta.errors.join(', ')}</em>
     {/if}
   {/snippet}
