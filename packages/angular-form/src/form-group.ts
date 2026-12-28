@@ -4,6 +4,7 @@ import {
   effect,
   inject,
   input,
+  untracked,
 } from '@angular/core'
 import { InternalFormGroupApi } from '@tanstack/form-core/internals'
 import type {
@@ -93,7 +94,8 @@ export class TanStackFormGroup<
 
     effect((onCleanup) => {
       const group = this.api
-      group.mount()
+      // Mount validators can read signals
+      untracked(() => group.mount())
       onCleanup(() => group._cleanup())
     })
 

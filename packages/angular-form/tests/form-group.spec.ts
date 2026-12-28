@@ -130,4 +130,45 @@ describe('TanStackFormGroup', () => {
       expect(screen.getByTestId('step')).toHaveTextContent('1')
     })
   })
+
+  it('keeps its submission count when a signal read by its mount validator changes', async () => {
+    @Component({
+      standalone: true,
+      imports: [TanStackFormGroup],
+      template: `
+        <ng-container
+          [tanstackFormGroup]="form"
+          name="step1"
+          [validators]="groupValidators"
+          #group="formGroup"
+        >
+          <button type="button" (click)="group.api.handleSubmit()">Next</button>
+          <output>{{ group.api.state.submissionAttempts }}</output>
+        </ng-container>
+        <button type="button" (click)="minLength.set(3)">
+          Require 3 characters
+        </button>
+      `,
+    })
+    class TestComponent {
+      minLength = signal(2)
+      groupValidators = [
+        {
+          triggers: ['mount'],
+          run: ({ value }) =>
+            value.name.length < this.minLength() ? 'Too short' : undefined,
+        },
+      ] satisfies FormGroupValidators<{ name: string }>
+      form = injectForm({ defaultValues: { step1: { name: '' } } })
+    }
+
+    const screen = await render(TestComponent)
+    const attempts = screen.getByRole('status')
+    await screen.getByRole('button', { name: 'Next' }).click()
+    await expect.element(attempts).toHaveTextContent('1')
+
+    await screen.getByRole('button', { name: 'Require 3 characters' }).click()
+    await screen.fixture.whenStable()
+    expect(attempts).toHaveTextContent('1')
+  })
 })

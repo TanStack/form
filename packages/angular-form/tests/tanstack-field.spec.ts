@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core'
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
 import { render } from 'vitest-browser-angular'
 import { userEvent } from 'vitest/browser'
 import { describe, expect, it, vi } from 'vitest'
@@ -189,6 +189,59 @@ describe('TanStackField', () => {
     const screen = await render(TestComponent)
     await userEvent.type(screen.getByLabelText('Name'), 'A')
     expect(listener).toHaveBeenCalled()
+  })
+
+  it('registers once per field name when a mount listener updates a signal it reads', async () => {
+    const unmounted: Array<string> = []
+
+    @Component({
+      standalone: true,
+      changeDetection: ChangeDetectionStrategy.OnPush,
+      imports: [TanStackField],
+      template: `
+        <ng-container
+          [tanstackField]="form"
+          [name]="name()"
+          [listeners]="listeners"
+        />
+        <output>{{ mounts() }}</output>
+        <button type="button" (click)="name.set('lastName')">
+          Edit last name
+        </button>
+      `,
+    })
+    class TestComponent {
+      form = injectForm({ defaultValues: { firstName: '', lastName: '' } })
+      name = signal<'firstName' | 'lastName'>('firstName')
+      mounts = signal(0)
+      listeners = [
+        {
+          triggers: ['mount'] as const,
+          run: () => {
+            // Stop the loop so that a failure reports a count
+            if (this.mounts() < 10) this.mounts.set(this.mounts() + 1)
+          },
+        },
+        {
+          triggers: ['unmount'] as const,
+          run: ({ fieldApi }: { fieldApi: { name: string } }) => {
+            unmounted.push(fieldApi.name)
+          },
+        },
+      ]
+    }
+
+    const screen = await render(TestComponent)
+    const mounts = screen.getByRole('status')
+    await expect.element(mounts).toHaveTextContent('1')
+    expect(unmounted).toEqual([])
+
+    await screen.getByRole('button', { name: 'Edit last name' }).click()
+    await expect.element(mounts).toHaveTextContent('2')
+    expect(unmounted).toEqual(['firstName'])
+
+    screen.fixture.destroy()
+    expect(unmounted).toEqual(['firstName', 'lastName'])
   })
 })
 
