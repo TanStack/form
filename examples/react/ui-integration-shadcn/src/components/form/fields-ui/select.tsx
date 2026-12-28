@@ -24,8 +24,15 @@ function FormSelect<TValue extends string>({
   options,
   placeholder,
 }: TanStackFormSelectProps<TValue>) {
+  function handleChange(value: string) {
+    const option = options.find((item) => item.value === value)
+    if (option) {
+      field.handleChange(option.value)
+    }
+  }
+
   return (
-    <Select value={field.value} onValueChange={field.handleChange as never}>
+    <Select value={field.value} onValueChange={handleChange}>
       <SelectTrigger
         id={field.name}
         onBlur={field.handleBlur}
@@ -44,8 +51,15 @@ function FormSelect<TValue extends string>({
   )
 }
 
-export default fieldComponent.loose()({
+const AbstractSelectField = fieldComponent.generic({
   component: FormSelect,
-  // We'd like to keep the generic, so don't replace properties
-  // replaceProperty: 'field'
+  replaceProperty: 'field',
 })
+
+// It's important to export this if you emit declaration files. This example
+// doesn't, but keep it in mind.
+export class SelectFieldDefinition extends AbstractSelectField {
+  render: typeof this.component<this['value']> = this.component
+}
+
+export default SelectFieldDefinition.createComponent()

@@ -18,7 +18,7 @@ import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
 
 type AnyFieldComponent = (props: any) => React.ReactNode
 
-function wrapField(
+export function wrapField(
   Component: AnyFieldComponent,
   fieldPropKey: string,
 ): AnyFieldComponent {

@@ -4,6 +4,7 @@ import {
   fieldComponentFactory,
   prepareFormComponent,
 } from './helperFactories.lib'
+import { FieldComponentSpecialization } from './fieldComponent.public'
 import type { FieldComponentHelper } from './fieldComponent.public'
 import type { FormComponentHelper } from './formComponent.public'
 import type { FormContextHelper } from './formContext.public'
@@ -28,6 +29,7 @@ export function getFormHookHelpers(): FormHookHelpers {
     formComponent: { create: prepareFormComponent },
     formContext: { create: createFormContext },
     fieldComponent: {
+      generic: FieldComponentSpecialization.generic,
       loose: fieldComponentFactory,
       strict: fieldComponentFactory,
       namespace: (tree) => ({ [fieldNamespaceSymbol]: tree }),

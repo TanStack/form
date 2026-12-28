@@ -1,3 +1,4 @@
+import { wrapField } from './helperFactories.lib'
 import type { ReactFormField } from '../../types.public'
 import type {
   FieldComponentNamespace,
@@ -7,6 +8,10 @@ import type { ReactNode } from 'react'
 import type {
   FieldComponentBrand,
   FieldComponentMode,
+  GenericFieldComponentMetadata,
+  LooseFieldBrand,
+  StrictFieldBrand,
+  ValueFieldBrand,
 } from './fieldComponent.lib'
 
 type AnyFieldComponent = (props: any) => ReactNode
@@ -68,7 +73,7 @@ type PreparedFieldProps<
   TKey extends keyof TProps,
   TValue,
 > = WithRequiredFieldProp<TProps, TKey> &
-  Partial<FieldComponentBrand<'strict', TValue, TKey>>
+  Partial<StrictFieldBrand<TValue, TKey>>
 
 // Keep the keys so TypeScript can map props lazily.
 type PropsWithUnknownField<TProps, TKey extends keyof TProps> = {
@@ -91,8 +96,21 @@ type LooseFieldComponent<TProps, TKey extends keyof TProps, TValue> = <
   TFieldValue extends TValue,
 >(
   props: LooseFieldProps<TProps, TKey, TFieldValue> &
-    Partial<FieldComponentBrand<'loose', TValue, TKey>>,
+    Partial<LooseFieldBrand<TValue, TKey>>,
 ) => ReactNode
+
+type PreparedFieldComponent<
+  TMode extends FieldComponentMode,
+  TComponent extends AnyFieldComponent,
+  TValue,
+  TKey extends keyof PropsOf<TComponent>,
+> = [TKey] extends [never]
+  ? NoInfer<TComponent>
+  : TMode extends 'loose'
+    ? LooseFieldComponent<PropsOf<TComponent>, TKey, TValue>
+    : (
+        props: PreparedFieldProps<PropsOf<TComponent>, TKey, TValue>,
+      ) => ReactNode
 
 /** A reusable field component prepared by `fieldComponent.strict()` or `fieldComponent.loose()`. */
 export type FieldComponentRegistration<
@@ -100,14 +118,8 @@ export type FieldComponentRegistration<
   TComponent extends AnyFieldComponent,
   TValue,
   TKey extends keyof PropsOf<TComponent> = never,
-> = FieldComponentBrand<TMode, TValue, TKey> &
-  ([TKey] extends [never]
-    ? NoInfer<TComponent>
-    : TMode extends 'loose'
-      ? LooseFieldComponent<PropsOf<TComponent>, TKey, TValue>
-      : (
-          props: PreparedFieldProps<PropsOf<TComponent>, TKey, TValue>,
-        ) => ReactNode)
+> = ValueFieldBrand<TMode, TValue, TKey> &
+  PreparedFieldComponent<TMode, TComponent, TValue, TKey>
 
 interface FieldComponentWithoutPropOptions<
   TComponent extends AnyFieldComponent,
@@ -182,6 +194,79 @@ interface FieldComponentFactory<TMode extends FieldComponentMode> {
   <TValue>(): FieldComponentPreparer<TMode, TValue, true>
 }
 
+type RequiredFieldKey<TProps> = {
+  [K in keyof TProps]-?: TProps[K] extends ReactFormField<any>
+    ? CheckForField<TProps[K], K>
+    : never
+}[keyof TProps] &
+  string
+
+type FieldBindingOptions<TComponent, TKey> = {
+  readonly component: TComponent
+  readonly replaceProperty: TKey
+}
+
+export type GenericFieldComponentRegistration<
+  TComponent extends AnyFieldComponent,
+  TBinding,
+  TKey extends PropertyKey,
+> = TComponent &
+  FieldComponentBrand<GenericFieldComponentMetadata<TBinding, TKey>>
+
+/** Describes how a generic component specializes to a field's value type. */
+export abstract class FieldComponentSpecialization<
+  TValue,
+  TComponent extends AnyFieldComponent = AnyFieldComponent,
+> {
+  constructor(protected readonly component: TComponent) {}
+  declare readonly value: TValue
+
+  /** Implement with `render: typeof this.component<this['value']> = this.component`. */
+  abstract render: (props: never) => ReactNode
+
+  static generic<
+    TComponent extends AnyFieldComponent,
+    TKey extends RequiredFieldKey<PropsOf<TComponent>>,
+  >({
+    component,
+    replaceProperty,
+  }: FieldBindingOptions<TComponent, TKey>): GenericFieldComponentBase<
+    TComponent,
+    TKey
+  > {
+    abstract class Base extends FieldComponentSpecialization<
+      FieldValueFromProp<PropsOf<TComponent>[TKey]>,
+      TComponent
+    > {
+      constructor() {
+        super(component)
+      }
+
+      static createComponent<
+        TBinding extends FieldComponentSpecialization<unknown>,
+      >(this: new () => TBinding) {
+        return wrapField(
+          component,
+          replaceProperty,
+        ) as GenericFieldComponentRegistration<TComponent, TBinding, TKey>
+      }
+    }
+    return Base
+  }
+}
+
+export type GenericFieldComponentBase<
+  TComponent extends AnyFieldComponent,
+  TKey extends keyof PropsOf<TComponent>,
+> = (abstract new () => FieldComponentSpecialization<
+  FieldValueFromProp<PropsOf<TComponent>[TKey]>,
+  TComponent
+>) & {
+  createComponent<TBinding extends FieldComponentSpecialization<unknown>>(
+    this: new () => TBinding,
+  ): GenericFieldComponentRegistration<TComponent, TBinding, TKey>
+}
+
 /**
  * Prepares field components for registration with `createFormHook`.
  *
@@ -191,6 +276,22 @@ interface FieldComponentFactory<TMode extends FieldComponentMode> {
  * supplies that prop.
  */
 export interface FieldComponentHelper {
+  /**
+   * @example
+   * ```tsx
+   * const AbstractSelectField = fieldComponent.generic({
+   *   component: Select,
+   *   replaceProperty: 'field',
+   * })
+   *
+   * export class SelectFieldDefinition extends AbstractSelectField {
+   *   render: typeof this.component<this['value']> = this.component
+   * }
+   *
+   * export const SelectField = SelectFieldDefinition.createComponent()
+   * ```
+   */
+  generic: typeof FieldComponentSpecialization.generic
   strict: FieldComponentFactory<'strict'>
   loose: FieldComponentFactory<'loose'>
   /** Group field components under a name. Use this at each nested level. */

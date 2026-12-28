@@ -34,7 +34,9 @@ import type {
 import type {
   BoundFieldProps,
   FieldComponentMetadataOf,
+  GenericFieldComponentMetadata,
 } from '../AppForm/helpers/fieldComponent.lib'
+import type { FieldComponentSpecialization } from '../AppForm/helpers/fieldComponent.public'
 
 type CompatibleFieldKey<TKey, TBrand, TTargetValue> =
   unknown extends TTargetValue
@@ -70,25 +72,72 @@ type BoundFieldComponent<TComponent> =
       : TComponent
     : never
 
+type GenericBinding = GenericFieldComponentMetadata<
+  FieldComponentSpecialization<unknown>,
+  string
+>
+
+type ComponentAt<
+  TBinding extends GenericBinding,
+  TValue,
+> = (TBinding['binding'] & { readonly value: TValue })['render']
+
+type FieldPropAt<TBinding extends GenericBinding, TValue> = Parameters<
+  ComponentAt<TBinding, TValue>
+>[0][TBinding['key']]
+
+type GenericFieldComponentKey<
+  TKey,
+  TBinding extends GenericBinding,
+  TField extends FieldApi<any, any, any>,
+  TValue = TField['value'],
+> = [TValue] extends [TBinding['binding']['value']]
+  ? TField extends FieldPropAt<TBinding, TValue>
+    ? TKey
+    : never
+  : never
+
+type FieldComponentKey<
+  TKey,
+  TBrand,
+  TField extends FieldApi<any, any, any>,
+> = TBrand extends GenericBinding
+  ? GenericFieldComponentKey<TKey, TBrand, TField>
+  : CompatibleFieldKey<TKey, TBrand, TField['value']>
+
+type BoundComponentAt<
+  TBinding extends GenericBinding,
+  TValue,
+  TComponent extends (props: never) => ReactNode = ComponentAt<
+    TBinding,
+    TValue
+  >,
+> = (
+  props: BoundFieldProps<Parameters<TComponent>[0], TBinding['key']>,
+) => ReturnType<TComponent>
+
 type FilteredFieldComponents<
   in out TFieldComponents extends ReactComponentTree,
-  in out TTargetValue,
+  in out TField extends FieldApi<any, any, any>,
 > = {
   [
     K in keyof TFieldComponents as TFieldComponents[K] extends FunctionComponent<any>
-      ? CompatibleFieldKey<K, FieldBrandOf<TFieldComponents[K]>, TTargetValue>
+      ? FieldComponentKey<K, FieldBrandOf<TFieldComponents[K]>, TField>
       : K
   ]: TFieldComponents[K] extends FieldComponentNamespace<infer TTree>
-    ? FieldComponentsMatchingType<TTree, TTargetValue>
-    : BoundFieldComponent<TFieldComponents[K]>
+    ? FieldComponentsMatchingType<TTree, TField>
+    : FieldBrandOf<TFieldComponents[K]> extends infer TBrand extends
+          GenericBinding
+      ? BoundComponentAt<TBrand, TField['value']>
+      : BoundFieldComponent<TFieldComponents[K]>
 }
 
 type FieldComponentsMatchingType<
   TFieldComponents extends ReactComponentTree,
-  TTargetValue,
+  TField extends FieldApi<any, any, any>,
 > = string extends keyof TFieldComponents
   ? TFieldComponents
-  : FilteredFieldComponents<TFieldComponents, TTargetValue>
+  : FilteredFieldComponents<TFieldComponents, TField>
 
 export type TanStackFieldApi<
   TFieldValue,
@@ -96,7 +145,10 @@ export type TanStackFieldApi<
   TForm,
   TFieldComponents extends ReactComponentTree,
 > = FieldApi<TFieldValue, TFieldError, TForm> &
-  FieldComponentsMatchingType<TFieldComponents, TFieldValue>
+  FieldComponentsMatchingType<
+    TFieldComponents,
+    FieldApi<TFieldValue, TFieldError, TForm>
+  >
 
 /**
  * Subscribe to `form.store` (full form state). The selector receives the full

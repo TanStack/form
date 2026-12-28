@@ -30,7 +30,6 @@ function BudgetCard({ form, onGroupSubmit }: BudgetCardProps) {
               <field.Field>
                 <field.Label>Currency</field.Label>
                 <field.Select
-                  field={field}
                   options={[
                     { value: 'USD', label: 'USD' },
                     { value: 'EUR', label: 'EUR' },
