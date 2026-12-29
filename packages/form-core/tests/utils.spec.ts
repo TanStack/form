@@ -664,6 +664,12 @@ describe('isSameError', () => {
   it('should not treat an array and an array-like object as equal', () => {
     expect(isSameError(['bad'], { 0: 'bad', length: 1 })).toBe(false)
   })
+
+  it('should not compare Array subclasses by value', () => {
+    class Errors extends Array<string> {}
+
+    expect(isSameError(Errors.of('bad'), Errors.of('bad'))).toBe(false)
+  })
 })
 
 describe('evaluate', () => {

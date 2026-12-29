@@ -574,9 +574,12 @@ export function isSameError(a: unknown, b: unknown, depth = 0): boolean {
 
 function isPlain(value: unknown): value is Record<PropertyKey, unknown> {
   if (typeof value !== 'object' || value === null) return false
-  if (Array.isArray(value)) return true
   const prototype = Object.getPrototypeOf(value)
-  return prototype === Object.prototype || prototype === null
+  return (
+    prototype === Object.prototype ||
+    prototype === Array.prototype ||
+    prototype === null
+  )
 }
 
 /**
