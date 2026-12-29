@@ -4441,6 +4441,98 @@ it('should generate a formId if not provided', () => {
   expect(form.formId.length).toBeGreaterThan(1)
 })
 
+describe('form-level schema errors that did not change', () => {
+  const schema = z.object({
+    firstName: z.string().min(3),
+    lastName: z.string().min(3),
+  })
+
+  const setup = (validators: {
+    onChange?: typeof schema
+    onChangeAsync?: typeof schema
+  }) => {
+    const form = new FormApi({
+      defaultValues: { firstName: '', lastName: '' },
+      validators,
+    })
+    form.mount()
+    new FieldApi({ form, name: 'firstName' }).mount()
+    new FieldApi({ form, name: 'lastName' }).mount()
+    return form
+  }
+
+  it('should keep the other field meta and the form errors', () => {
+    const form = setup({ onChange: schema })
+
+    form.setFieldValue('firstName', 'a')
+    const lastNameMeta = form.getFieldMeta('lastName')
+    const formErrors = form.state.errorMap.onChange
+
+    form.setFieldValue('firstName', 'ab')
+
+    expect(formErrors).toBeDefined()
+    expect(form.getFieldMeta('lastName')).toBe(lastNameMeta)
+    expect(form.state.errorMap.onChange).toBe(formErrors)
+  })
+
+  it('should keep them for an async validator', async () => {
+    vi.useFakeTimers()
+    const form = setup({ onChangeAsync: schema })
+
+    form.setFieldValue('firstName', 'a')
+    await vi.runAllTimersAsync()
+    const lastNameMeta = form.getFieldMeta('lastName')
+    const formErrors = form.state.errorMap.onChange
+
+    form.setFieldValue('firstName', 'ab')
+    await vi.runAllTimersAsync()
+
+    expect(formErrors).toBeDefined()
+    expect(form.getFieldMeta('lastName')).toBe(lastNameMeta)
+    expect(form.state.errorMap.onChange).toBe(formErrors)
+    vi.useRealTimers()
+  })
+
+  it('should still update errors that did change', () => {
+    const form = setup({ onChange: schema })
+
+    form.setFieldValue('firstName', 'a')
+    form.setFieldValue('firstName', 'abc')
+
+    expect(form.getFieldMeta('firstName')?.errorMap.onChange).toBeUndefined()
+    expect(form.state.errorMap.onChange).not.toHaveProperty('firstName')
+    expect(form.getFieldMeta('lastName')?.errorMap.onChange).toHaveLength(1)
+  })
+
+  it('should still clear an equal field error the form takes over', () => {
+    const form = new FormApi({
+      defaultValues: { a: '', b: '' },
+      validators: {
+        onChange: ({ value }) =>
+          value.a === 'bad' ? { fields: { b: ['Too short'] } } : undefined,
+      },
+    })
+    form.mount()
+    const a = new FieldApi({ form, name: 'a' })
+    const b = new FieldApi({
+      form,
+      name: 'b',
+      validators: { onChange: () => ['Too short'] },
+    })
+    a.mount()
+    b.mount()
+
+    b.setValue('x')
+    expect(b.getMeta().errorSourceMap.onChange).toBe('field')
+
+    a.setValue('bad')
+    expect(b.getMeta().errorSourceMap.onChange).toBe('form')
+
+    a.setValue('good')
+    expect(b.getMeta().errorMap.onChange).toBeUndefined()
+  })
+})
+
 describe('form api event client', () => {
   it('should have debug disabled', () => {
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
