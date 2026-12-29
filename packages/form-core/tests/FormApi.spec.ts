@@ -4504,6 +4504,56 @@ describe('form-level schema errors that did not change', () => {
     expect(form.getFieldMeta('lastName')?.errorMap.onChange).toHaveLength(1)
   })
 
+  it.each([
+    [
+      'an Error whose message changes',
+      (value: string) =>
+        Object.assign(new Error(`no: ${value}`), { code: 'x' }),
+    ],
+    [
+      'a class instance with a hidden value',
+      (value: string) => {
+        const error = { code: 'x' }
+        Object.defineProperty(error, 'message', { value })
+        return error
+      },
+    ],
+  ])('should write %s', (_, makeError) => {
+    const form = new FormApi({
+      defaultValues: { a: '' },
+      validators: {
+        onChange: ({ value }) => ({ fields: { a: makeError(value.a) } }),
+      },
+    })
+    form.mount()
+    new FieldApi({ form, name: 'a' }).mount()
+
+    form.setFieldValue('a', 'one')
+    form.setFieldValue('a', 'two')
+
+    const error = form.getFieldMeta('a')?.errorMap.onChange as Error
+    expect(error.message).toContain('two')
+  })
+
+  it('should not overflow on an error that refers to itself', () => {
+    const form = new FormApi({
+      defaultValues: { a: '' },
+      validators: {
+        onChange: () => {
+          const error: Record<string, unknown> = { message: 'no' }
+          error.self = error
+          return { fields: { a: error } }
+        },
+      },
+    })
+    form.mount()
+    new FieldApi({ form, name: 'a' }).mount()
+
+    form.setFieldValue('a', 'one')
+
+    expect(() => form.setFieldValue('a', 'two')).not.toThrow()
+  })
+
   it('should still clear an equal field error the form takes over', () => {
     const form = new FormApi({
       defaultValues: { a: '', b: '' },

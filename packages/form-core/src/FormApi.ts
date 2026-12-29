@@ -10,6 +10,7 @@ import {
   isFieldInGroup,
   isGlobalFormValidationError,
   isNonEmptyArray,
+  isSameError,
   mergeOpts,
   setBy,
   throttleFormState,
@@ -2069,7 +2070,7 @@ export class FormApi<
           // to take ownership of an equal field error so it can clear it.
           if (
             // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-            !evaluate(currentErrorMap?.[errorMapKey], newErrorValue) ||
+            !isSameError(currentErrorMap?.[errorMapKey], newErrorValue) ||
             (newSource === 'form' &&
               // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
               currentErrorMapSource?.[errorMapKey] !== 'form')
@@ -2090,7 +2091,7 @@ export class FormApi<
 
         if (!validateOpts?.dontUpdateFormErrorMap) {
           // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-          if (!evaluate(this.state.errorMap?.[errorMapKey], formError)) {
+          if (!isSameError(this.state.errorMap?.[errorMapKey], formError)) {
             this.baseStore.setState((prev) => ({
               ...prev,
               errorMap: {
@@ -2290,7 +2291,7 @@ export class FormApi<
 
             if (
               // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-              !evaluate(currentErrorMap?.[errorMapKey], newErrorValue) ||
+              !isSameError(currentErrorMap?.[errorMapKey], newErrorValue) ||
               (newSource === 'form' &&
                 // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
                 currentErrorMapSource?.[errorMapKey] !== 'form')
@@ -2312,7 +2313,7 @@ export class FormApi<
           if (
             !validateOpts?.dontUpdateFormErrorMap &&
             // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-            !evaluate(this.state.errorMap?.[errorMapKey], formError)
+            !isSameError(this.state.errorMap?.[errorMapKey], formError)
           ) {
             this.baseStore.setState((prev) => ({
               ...prev,

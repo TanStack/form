@@ -550,6 +550,35 @@ export function evaluate<T>(objA: T, objB: T) {
 }
 
 /**
+ * Whether a validator returned the same error again. Only plain objects and
+ * arrays are compared by value. A class instance such as `Error` can keep state
+ * that its keys do not show, so it counts as new unless it is the same object.
+ * "Different" is the safe answer: it only means the error is written again.
+ * @private
+ */
+export function isSameError(a: unknown, b: unknown, depth = 0): boolean {
+  if (Object.is(a, b)) return true
+  // The depth limit also ends errors that refer to themselves.
+  if (depth > 9 || !isPlain(a) || !isPlain(b)) return false
+  const keys = Reflect.ownKeys(a)
+  return (
+    keys.length === Reflect.ownKeys(b).length &&
+    keys.every(
+      (key) =>
+        Object.prototype.hasOwnProperty.call(b, key) &&
+        isSameError(a[key], b[key], depth + 1),
+    )
+  )
+}
+
+function isPlain(value: unknown): value is Record<PropertyKey, unknown> {
+  if (typeof value !== 'object' || value === null) return false
+  if (Array.isArray(value)) return true
+  const prototype = Object.getPrototypeOf(value)
+  return prototype === Object.prototype || prototype === null
+}
+
+/**
  * Determines the logic for determining the error source and value to set on the field meta within the form level sync/async validation.
  * @private
  */
