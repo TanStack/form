@@ -677,6 +677,17 @@ describe('isSameError', () => {
 
     expect(isSameError(foreign(), foreign())).toBe(true)
   })
+
+  it('should compare instances of a class that extends null by reference', () => {
+    class Silent extends null {
+      constructor() {
+        return Object.create(new.target.prototype)
+      }
+    }
+
+    expect(isSameError(new Silent(), new Silent())).toBe(false)
+    expect(isSameError(Object.create(null), Object.create(null))).toBe(true)
+  })
 })
 
 describe('evaluate', () => {
