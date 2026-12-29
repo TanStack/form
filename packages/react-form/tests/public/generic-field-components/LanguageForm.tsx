@@ -16,13 +16,11 @@ function Choice<T extends string>({
   )
 }
 
-const AbstractLanguageChoice = fieldComponent.generic({
+class LanguageChoiceDefinition extends fieldComponent.generic({
   component: Choice,
   replaceProperty: 'source',
-})
-
-class LanguageChoiceDefinition extends AbstractLanguageChoice {
-  render: typeof this.component<this['value']> = this.component
+}) {
+  declare component: typeof this.input<this['value']>
 }
 
 const LanguageChoice = LanguageChoiceDefinition.createComponent()

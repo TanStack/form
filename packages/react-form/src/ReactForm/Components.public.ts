@@ -80,7 +80,7 @@ type GenericBinding = GenericFieldComponentMetadata<
 type ComponentAt<
   TBinding extends GenericBinding,
   TValue,
-> = (TBinding['binding'] & { readonly value: TValue })['render']
+> = (TBinding['binding'] & { readonly value: TValue })['component']
 
 type FieldPropAt<TBinding extends GenericBinding, TValue> = Parameters<
   ComponentAt<TBinding, TValue>

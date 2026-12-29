@@ -51,15 +51,14 @@ function FormSelect<TValue extends string>({
   )
 }
 
-const AbstractSelectField = fieldComponent.generic({
+class SelectFieldDefinition extends fieldComponent.generic({
   component: FormSelect,
   replaceProperty: 'field',
-})
-
-// It's important to export this if you emit declaration files. This example
-// doesn't, but keep it in mind.
-export class SelectFieldDefinition extends AbstractSelectField {
-  render: typeof this.component<this['value']> = this.component
+}) {
+  declare component: typeof this.input<this['value']>
 }
 
 export default SelectFieldDefinition.createComponent()
+// It's important to export this if you emit declaration files. This example
+// doesn't, but keep it in mind.
+export type { SelectFieldDefinition }

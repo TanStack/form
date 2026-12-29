@@ -19,7 +19,7 @@ const AbstractSelect = fieldComponent.generic({
   replaceProperty: 'source',
 })
 
-// @ts-expect-error the subclass must implement render
+// @ts-expect-error the subclass must implement component
 class Incomplete extends AbstractSelect {}
 
 createFormHook({

@@ -112,7 +112,19 @@ type PreparedFieldComponent<
         props: PreparedFieldProps<PropsOf<TComponent>, TKey, TValue>,
       ) => ReactNode
 
-/** A reusable field component prepared by `fieldComponent.strict()` or `fieldComponent.loose()`. */
+/**
+ * A component prepared by `fieldComponent.strict()` or `fieldComponent.loose()`.
+ *
+ * Register it in `fieldComponents` with `createFormHook`. If you set
+ * `replaceProperty`, the field supplies that prop when you render the
+ * component through the field. Pass the prop yourself when rendering
+ * the component directly.
+ *
+ * @typeParam TMode - Library-managed. Do not specify explicitly.
+ * @typeParam TComponent - Library-managed. Do not specify explicitly.
+ * @typeParam TValue - Library-managed. Do not specify explicitly.
+ * @typeParam TKey - Library-managed. Do not specify explicitly.
+ */
 export type FieldComponentRegistration<
   TMode extends FieldComponentMode,
   TComponent extends AnyFieldComponent,
@@ -124,6 +136,7 @@ export type FieldComponentRegistration<
 interface FieldComponentWithoutPropOptions<
   TComponent extends AnyFieldComponent,
 > {
+  /** The React component to register. */
   component: TComponent
   replaceProperty?: never
 }
@@ -134,7 +147,19 @@ interface FieldComponentWithPropOptions<
   TValue,
   TExplicit extends boolean,
 > {
+  /** The React component to register. */
   component: TComponent
+
+  /**
+   * The name of the prop that the field supplies.
+   * Omit this option to pass the field yourself and preserve the component's
+   * original signature.
+   *
+   * @remarks
+   * **Important:** Use a single literal name, such as `'source'`. When rendering
+   * the prepared component directly, you must pass this prop even if it was
+   * optional. An explicit `undefined` counts as a supplied prop.
+   */
   replaceProperty: InjectableFieldPropKey<
     PropsOf<TComponent>,
     TFieldPropKey,
@@ -148,6 +173,12 @@ interface FieldComponentPreparer<
   TValue = never,
   TExplicit extends boolean = false,
 > {
+  /**
+   * Prepares a component so the field supplies the prop named by `replaceProperty`.
+   *
+   * @typeParam TComponent - Library-managed. Do not specify explicitly.
+   * @typeParam TFieldPropKey - Library-managed. Do not specify explicitly.
+   */
   <
     // Give inline memo and lazy calls a field prop while inferring the component.
     TComponent extends AnyFieldComponent = (
@@ -176,6 +207,11 @@ interface FieldComponentPreparer<
     TFieldPropKey
   >
 
+  /**
+   * Preserves the component's original props and generic type parameters.
+   *
+   * @typeParam TComponent - Library-managed. Do not specify explicitly.
+   */
   <TComponent extends AnyFieldComponent>(
     options: FieldComponentWithoutPropOptions<TComponent>,
   ): FieldComponentRegistration<
@@ -190,7 +226,16 @@ interface FieldComponentPreparer<
 }
 
 interface FieldComponentFactory<TMode extends FieldComponentMode> {
+  /**
+   * Infers the value type from the component's field prop. Defaults to
+   * `unknown` if the component has no field prop.
+   */
   (): FieldComponentPreparer<TMode>
+  /**
+   * Uses the value type you specify to match the component to fields.
+   *
+   * @typeParam TValue - The field value type to match.
+   */
   <TValue>(): FieldComponentPreparer<TMode, TValue, true>
 }
 
@@ -202,10 +247,28 @@ type RequiredFieldKey<TProps> = {
   string
 
 type FieldBindingOptions<TComponent, TKey> = {
+  /**
+   * The generic React component to register.
+   */
   readonly component: TComponent
+
+  /**
+   * The name of the required prop that receives the field.
+   */
   readonly replaceProperty: TKey
 }
 
+/**
+ * A generic component returned by `createComponent()`.
+ *
+ * Register it in `fieldComponents` with `createFormHook` so each field's
+ * value type determines the types of the remaining props. When rendering
+ * the component directly, pass the field prop yourself.
+ *
+ * @typeParam TComponent - Library-managed. Do not specify explicitly.
+ * @typeParam TBinding - Library-managed. Do not specify explicitly.
+ * @typeParam TKey - Library-managed. Do not specify explicitly.
+ */
 export type GenericFieldComponentRegistration<
   TComponent extends AnyFieldComponent,
   TBinding,
@@ -213,17 +276,37 @@ export type GenericFieldComponentRegistration<
 > = TComponent &
   FieldComponentBrand<GenericFieldComponentMetadata<TBinding, TKey>>
 
-/** Describes how a generic component specializes to a field's value type. */
+/**
+ * Describes how a generic component's props depend on the field value type.
+ *
+ * Extend the class returned by `fieldComponent.generic()` and declare
+ * `component` using `this['value']` as the component's type argument.
+ *
+ * @typeParam TValue - Library-managed. Do not specify explicitly.
+ * @typeParam TComponent - Library-managed. Do not specify explicitly.
+ */
 export abstract class FieldComponentSpecialization<
   TValue,
   TComponent extends AnyFieldComponent = AnyFieldComponent,
 > {
-  constructor(protected readonly component: TComponent) {}
+  constructor(protected readonly input: TComponent) {}
+
+  /**
+   * Use `this['value']` to refer to the field's value type in the subclass.
+   */
   declare readonly value: TValue
 
-  /** Implement with `render: typeof this.component<this['value']> = this.component`. */
-  abstract render: (props: never) => ReactNode
+  /** The component type for this field, such as `typeof this.input<this['value']>`. */
+  abstract component: (props: never) => ReactNode
 
+  /**
+   * Creates a base class for a generic component whose required field
+   * prop is named by `replaceProperty`. See {@link FieldComponentHelper.generic}
+   * for an example.
+   *
+   * @typeParam TComponent - Library-managed. Do not specify explicitly.
+   * @typeParam TKey - Library-managed. Do not specify explicitly.
+   */
   static generic<
     TComponent extends AnyFieldComponent,
     TKey extends RequiredFieldKey<PropsOf<TComponent>>,
@@ -255,6 +338,15 @@ export abstract class FieldComponentSpecialization<
   }
 }
 
+/**
+ * The base class returned by `fieldComponent.generic()`.
+ *
+ * Declare `component` in a subclass, then call `createComponent()` on
+ * that subclass to prepare the component for registration.
+ *
+ * @typeParam TComponent - Library-managed. Do not specify explicitly.
+ * @typeParam TKey - Library-managed. Do not specify explicitly.
+ */
 export type GenericFieldComponentBase<
   TComponent extends AnyFieldComponent,
   TKey extends keyof PropsOf<TComponent>,
@@ -262,39 +354,179 @@ export type GenericFieldComponentBase<
   FieldValueFromProp<PropsOf<TComponent>[TKey]>,
   TComponent
 >) & {
+  /**
+   * Creates the component to register in `createFormHook`'s `fieldComponents`.
+   *
+   * @typeParam TBinding - Library-managed. Do not specify explicitly.
+   */
   createComponent<TBinding extends FieldComponentSpecialization<unknown>>(
     this: new () => TBinding,
   ): GenericFieldComponentRegistration<TComponent, TBinding, TKey>
 }
 
 /**
- * Prepares field components for registration with `createFormHook`.
+ * Helpers for preparing components to register in `createFormHook`'s
+ * `fieldComponents`. Get them from `getFormHookHelpers().fieldComponent`.
  *
- * The helpers control which field value types expose each registered component
- * in TypeScript. With `replaceProperty`, pass the selected prop when rendering
- * the prepared component directly. When rendering it through a field, the field
- * supplies that prop.
+ * - `strict()` matches the registered value type in both directions.
+ * - `loose()` also accepts fields with narrower value types.
+ * - `generic()` uses the field's value type to type the other props.
+ *
+ * Fields with a value type of `unknown` or `any` expose all components
+ * registered with `strict()` or `loose()`.
+ *
+ * @remarks
+ * **Important:** Render a component accessed through a field below the
+ * React field that supplied it. To render it elsewhere, use the prepared
+ * component directly and pass the field prop yourself.
  */
 export interface FieldComponentHelper {
   /**
+   * Use this when a component's other props depend on the field's value type.
+   * In the example below, a field of type `'en' | 'fr'` limits the button's
+   * `value` prop to those two strings.
+   *
+   * Set `replaceProperty` to the name of the required field prop.
+   * You can reuse the class body from the example unchanged.
+   *
+   * @typeParam TComponent - Library-managed. Do not specify explicitly.
+   * @typeParam TKey - Library-managed. Do not specify explicitly.
+   *
    * @example
    * ```tsx
-   * const AbstractSelectField = fieldComponent.generic({
-   *   component: Select,
-   *   replaceProperty: 'field',
-   * })
-   *
-   * export class SelectFieldDefinition extends AbstractSelectField {
-   *   render: typeof this.component<this['value']> = this.component
+   * // Tie the button's value to the field's value type.
+   * function Choice<T extends string>(props: {
+   *   source: ReactFormField<T>
+   *   value: T
+   * }) {
+   *   return (
+   *     <button type="button" onClick={() => props.source.handleChange(props.value)}>
+   *       {props.value}
+   *     </button>
+   *   )
    * }
    *
-   * export const SelectField = SelectFieldDefinition.createComponent()
+   * // Register the component with the form.
+   * const { fieldComponent } = getFormHookHelpers()
+   * class ChoiceDefinition extends fieldComponent.generic({
+   *   component: Choice,
+   *   replaceProperty: 'source',
+   * }) {
+   *   declare component: typeof this.input<this['value']>
+   * }
+   *
+   * const { useAppForm } = createFormHook({
+   *   fieldComponents: { Choice: ChoiceDefinition.createComponent() },
+   * })
    * ```
    */
   generic: typeof FieldComponentSpecialization.generic
+
+  /**
+   * Prepares a component for fields whose value type matches the registered
+   * type. Each type must be assignable to the other.
+   *
+   * For a component registered for `string`, these rules apply.
+   *
+   * - `string` is **allowed**.
+   * - Narrower types like `'en' | 'fr'` are **rejected**.
+   * - Broader types like `string | null` are **rejected**.
+   *
+   * TypeScript infers the value type from the component's field prop.
+   * If the component has no field prop, the type defaults to `unknown`.
+   * Use `strict<TValue>()` to specify the value type yourself.
+   *
+   * Set `replaceProperty` to have the field supply that prop. Omit it if
+   * you prefer to pass the field yourself or need to preserve a generic
+   * component's type parameters.
+   *
+   * @example
+   * ```tsx
+   * // Prepare a component for string fields.
+   * function Current({ source }: { source: ReactFormField<string> }) {
+   *   return <output>{source.value}</output>
+   * }
+   *
+   * const { fieldComponent } = getFormHookHelpers()
+   * const Text = fieldComponent.strict()({
+   *   component: Current,
+   *   replaceProperty: 'source',
+   * })
+   * const { useAppForm } = createFormHook({ fieldComponents: { Text } })
+   *
+   * // Render through the field or pass the field directly.
+   * const name = (
+   *   <form.Field name="name">
+   *     {(field) => (
+   *       <>
+   *         <field.Text />
+   *         <Text source={field} />
+   *       </>
+   *     )}
+   *   </form.Field>
+   * )
+   * ```
+   */
   strict: FieldComponentFactory<'strict'>
+
+  /**
+   * Prepares a component for fields whose values are assignable to the
+   * registered type.
+   *
+   * For a component registered for `string`, these rules apply.
+   *
+   * - `string` is **allowed**.
+   * - Narrower types like `'en' | 'fr'` are **allowed**.
+   * - Broader types like `string | null` are **rejected**.
+   *
+   * TypeScript infers the value type from the component's field prop.
+   * If the component has no field prop, the type defaults to `unknown`.
+   * Use `loose<TValue>()` to specify the value type yourself.
+   *
+   * Set `replaceProperty` to have the field supply that prop. Omit it if
+   * you prefer to pass the field yourself or need to preserve a generic
+   * component's type parameters.
+   *
+   * @remarks
+   * **Important:** A component that writes any `string` could set a value
+   * outside `'en' | 'fr'`. Use `strict()` to exclude narrower fields or
+   * `generic()` to constrain other props to the field's value type.
+   *
+   * @example
+   * ```tsx
+   * function Length({ field }: { field: ReactFormField<string> }) {
+   *   return <output>{field.value.length}</output>
+   * }
+   *
+   * const { fieldComponent } = getFormHookHelpers()
+   * const TextLength = fieldComponent.loose()({
+   *   component: Length,
+   *   replaceProperty: 'field',
+   * })
+   * ```
+   */
   loose: FieldComponentFactory<'loose'>
-  /** Group field components under a name. Use this at each nested level. */
+
+  /**
+   * Groups components under a shared name on the field. Call `namespace`
+   * at each level of a nested group.
+   *
+   * @typeParam TTree - Library-managed. Do not specify explicitly.
+   *
+   * @example
+   * ```tsx
+   * const { fieldComponent } = getFormHookHelpers()
+   * const { useAppForm } = createFormHook({
+   *   fieldComponents: {
+   *     text: fieldComponent.namespace({
+   *       Hint: ({ message }: { message: string }) => <small>{message}</small>,
+   *     }),
+   *   },
+   * })
+   *
+   * // Render <field.text.Hint message="Required" /> inside the field.
+   * ```
+   */
   namespace<const TTree extends ReactComponentTree>(
     tree: TTree,
   ): FieldComponentNamespace<TTree>

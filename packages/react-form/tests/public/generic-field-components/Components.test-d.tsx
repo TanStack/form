@@ -20,13 +20,11 @@ export function SelectInput<T extends string>(props: {
   return <span>{props.source.value}</span>
 }
 
-const AbstractSelect = fieldComponent.generic({
+class SelectDefinition extends fieldComponent.generic({
   component: SelectInput,
   replaceProperty: 'source',
-})
-
-class SelectDefinition extends AbstractSelect {
-  render: typeof this.component<this['value']> = this.component
+}) {
+  declare component: typeof this.input<this['value']>
 }
 
 export const Select = SelectDefinition.createComponent()
@@ -38,13 +36,11 @@ function Picker<T extends string>(props: {
   return <button onClick={() => props.onPick(props.field.value)} />
 }
 
-const AbstractPick = fieldComponent.generic({
+class PickDefinition extends fieldComponent.generic({
   component: Picker,
   replaceProperty: 'field',
-})
-
-class PickDefinition extends AbstractPick {
-  render: typeof this.component<this['value']> = this.component
+}) {
+  declare component: typeof Picker<this['value']>
 }
 
 export const Pick = PickDefinition.createComponent()
