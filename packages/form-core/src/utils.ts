@@ -575,11 +575,11 @@ export function isSameError(a: unknown, b: unknown, depth = 0): boolean {
 function isPlain(value: unknown): value is Record<PropertyKey, unknown> {
   if (typeof value !== 'object' || value === null) return false
   const prototype = Object.getPrototypeOf(value)
-  return (
-    prototype === Object.prototype ||
-    prototype === Array.prototype ||
-    prototype === null
-  )
+  // Tested without `===` so that values from another realm, such as an iframe,
+  // still count. `Array.prototype` is itself an array and a subclass prototype
+  // is not. Only `Object.prototype` has no prototype of its own.
+  if (Array.isArray(value)) return Array.isArray(prototype)
+  return prototype === null || Object.getPrototypeOf(prototype) === null
 }
 
 /**

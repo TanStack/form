@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm'
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import {
   concatenatePaths,
@@ -669,6 +670,12 @@ describe('isSameError', () => {
     class Errors extends Array<string> {}
 
     expect(isSameError(Errors.of('bad'), Errors.of('bad'))).toBe(false)
+  })
+
+  it('should compare arrays and plain objects from another realm by value', () => {
+    const foreign = () => runInNewContext('[{ message: "bad" }]')
+
+    expect(isSameError(foreign(), foreign())).toBe(true)
   })
 })
 
