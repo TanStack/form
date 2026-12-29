@@ -665,6 +665,10 @@ export class InternalFieldApi<
     return this.state.value
   }
 
+  set value(next: TFieldValue) {
+    this.handleChange(() => next)
+  }
+
   get meta(): InternalFieldMeta {
     return this.state.meta
   }
@@ -751,7 +755,7 @@ export class InternalFieldApi<
     predicate: (
       value: TryGetArrayElementType<TFieldValue>,
       index: number,
-      array: TFieldValue,
+      array: Extract<TFieldValue, ReadonlyArray<unknown>>,
     ) => boolean,
     options?: FieldUpdateOptions & { thisArg?: any },
   ) => {
