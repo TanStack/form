@@ -7,6 +7,7 @@ import {
   determineFormLevelErrorSourceAndValue,
   evaluate,
   getBy,
+  isSameError,
   makePathArray,
   mergeOpts,
   setBy,
@@ -656,6 +657,12 @@ describe('determineFieldLevelErrorSourceAndValue', () => {
         newSource: 'field',
       })
     })
+  })
+})
+
+describe('isSameError', () => {
+  it('should not treat an array and an array-like object as equal', () => {
+    expect(isSameError(['bad'], { 0: 'bad', length: 1 })).toBe(false)
   })
 })
 

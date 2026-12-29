@@ -560,6 +560,7 @@ export function isSameError(a: unknown, b: unknown, depth = 0): boolean {
   if (Object.is(a, b)) return true
   // The depth limit also ends errors that refer to themselves.
   if (depth > 9 || !isPlain(a) || !isPlain(b)) return false
+  if (Array.isArray(a) !== Array.isArray(b)) return false
   const keys = Reflect.ownKeys(a)
   return (
     keys.length === Reflect.ownKeys(b).length &&
