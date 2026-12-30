@@ -20,7 +20,7 @@ class LanguageChoiceDefinition extends fieldComponent.generic({
   component: Choice,
   replaceProperty: 'source',
 }) {
-  declare component: typeof this.input<this['value']>
+  component = this.define(this.input<this['value']>)
 }
 
 const LanguageChoice = LanguageChoiceDefinition.createComponent()

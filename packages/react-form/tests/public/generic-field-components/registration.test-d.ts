@@ -51,7 +51,7 @@ class MistypedDefinition extends fieldComponent.generic({
   component: MistypedSelect,
   replaceProperty: 'field',
 }) {
-  declare component: typeof this.input<this['value']>
+  component = this.define(this.input<this['value']>)
 }
 
 // @ts-expect-error options specialize to the field value but field stays string

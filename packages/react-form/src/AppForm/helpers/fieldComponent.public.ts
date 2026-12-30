@@ -297,6 +297,18 @@ export abstract class FieldComponentSpecialization<
   declare readonly value: TValue
 
   /**
+   * Use `component = this.define(this.input<this['value']>)` when the
+   * field value is the component's only type parameter.
+   */
+  protected define<TProps, TResult>(
+    component: (props: TProps) => TResult,
+  ): (props: TProps) => TResult {
+    // Infer props and return type separately so TypeScript 7 narrows named props.
+    // https://github.com/microsoft/TypeScript/issues/66122
+    return component
+  }
+
+  /**
    * Declare the specialized component including its field prop, or the
    * signature callers use after the field has been supplied.
    */
@@ -444,7 +456,7 @@ export interface FieldComponentHelper {
    * ```
    *
    * @remarks
-   * For a component with only a field value parameter, specialize the original function.
+   * For a component with only a field value parameter, use `this.define`.
    * You can reuse the class body from the example unchanged.
    *
    * @typeParam TComponent - Library-managed. Do not specify explicitly.
@@ -470,7 +482,7 @@ export interface FieldComponentHelper {
    *   component: Choice,
    *   replaceProperty: 'source',
    * }) {
-   *   declare component: typeof this.input<this['value']>
+   *   component = this.define(this.input<this['value']>)
    * }
    *
    * const { useAppForm } = createFormHook({

@@ -13,10 +13,12 @@ export const Text = fieldComponent.strict()({
   replaceProperty: 'field',
 })
 
-export function SelectInput<T extends string>(props: {
+interface SelectProps<T extends string> {
   source: ReactFormField<T>
   choices: Array<NoInfer<T>>
-}) {
+}
+
+export function SelectInput<T extends string>(props: SelectProps<T>) {
   return <span>{props.source.value}</span>
 }
 
@@ -24,15 +26,17 @@ class SelectDefinition extends fieldComponent.generic({
   component: SelectInput,
   replaceProperty: 'source',
 }) {
-  declare component: typeof this.input<this['value']>
+  component = this.define(this.input<this['value']>)
 }
 
 export const Select = SelectDefinition.createComponent()
 
-function Picker<T extends string>(props: {
+type PickerProps<T extends string> = {
   field: ReactFormField<T>
   onPick: (value: T) => void
-}) {
+}
+
+function Picker<T extends string>(props: PickerProps<T>) {
   return <button onClick={() => props.onPick(props.field.value)} />
 }
 
@@ -40,7 +44,7 @@ class PickDefinition extends fieldComponent.generic({
   component: Picker,
   replaceProperty: 'field',
 }) {
-  declare component: typeof Picker<this['value']>
+  component = this.define(this.input<this['value']>)
 }
 
 export const Pick = PickDefinition.createComponent()

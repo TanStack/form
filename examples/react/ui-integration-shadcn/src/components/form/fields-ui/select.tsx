@@ -55,7 +55,7 @@ class SelectFieldDefinition extends fieldComponent.generic({
   component: FormSelect,
   replaceProperty: 'field',
 }) {
-  declare component: typeof this.input<this['value']>
+  component = this.define(this.input<this['value']>)
 }
 
 export default SelectFieldDefinition.createComponent()
