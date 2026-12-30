@@ -2,6 +2,7 @@ import { describe, expectTypeOf, it } from 'vitest'
 import { z } from 'zod'
 import { formOptions } from '../../src'
 import type {
+  BaseFormApi,
   CreateSubmitErrorMapFn,
   CreatedSubmitErrorMap,
   FormApi,
@@ -9,7 +10,6 @@ import type {
   FormattedValidationError,
   GetFormErrorTypes,
   ParseWithSchema,
-  ReadonlyFormApi,
   ScopedErrorTypes,
   ValidationFailureItem,
   ValidationIssue,
@@ -21,13 +21,13 @@ type Errors = ScopedErrorTypes<{ message: string; code: number }>
 type Meta = { draft: boolean }
 declare const concrete: FormApi<FormData, Errors, Meta>
 
-function asReadonly<TData, TError extends ScopedErrorTypes, TMeta>(
+function asBaseForm<TData, TError extends ScopedErrorTypes, TMeta>(
   owner: FormApi<TData, TError, TMeta>,
-): ReadonlyFormApi {
+): BaseFormApi {
   return owner
 }
 
-const form = asReadonly(concrete)
+const form = asBaseForm(concrete)
 
 describe('FormState', () => {
   it('allows wider reads while keeping the form invariant', () => {
@@ -48,9 +48,9 @@ describe('FormState', () => {
   })
 })
 
-describe('ReadonlyFormApi', () => {
+describe('BaseFormApi', () => {
   it('accepts forms with custom errors and metadata without widening their types', () => {
-    expectTypeOf(concrete).toExtend<ReadonlyFormApi>()
+    expectTypeOf(concrete).toExtend<BaseFormApi>()
     expectTypeOf(concrete.state.values).toEqualTypeOf<FormData>()
     expectTypeOf(concrete.defaultValues).toEqualTypeOf<FormData>()
     expectTypeOf(concrete.state.errors).toEqualTypeOf<

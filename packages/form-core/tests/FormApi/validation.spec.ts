@@ -145,11 +145,13 @@ describe('form - validation', () => {
       const validatePromise = form.validate('change')
 
       expect(form.state.isValidating).toBe(true)
+      expect(form.state.canSubmit).toBe(false)
 
       await vi.runAllTimersAsync()
       await validatePromise
 
       expect(form.state.isValidating).toBe(false)
+      expect(form.state.canSubmit).toBe(true)
       vi.useRealTimers()
     })
 

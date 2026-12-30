@@ -2,7 +2,10 @@ import type { FormState } from './FormApi.public'
 import type { AnyInternalFormApi, InternalFormApi } from './FormApi.lib'
 import type { Mutable } from '../types.lib'
 
-type OverridableFormState = Omit<FormState<any, any>, 'values' | 'errors'>
+type OverridableFormState = Omit<
+  FormState<any, any>,
+  'values' | 'errors' | 'canSubmit'
+>
 
 export type FormStateOverrides = {
   [TKey in keyof OverridableFormState]?: () => OverridableFormState[TKey]
@@ -79,10 +82,9 @@ function getFormStateValue<
         (form._fieldRootNode._errorStore.errors.length > 0 ||
           form._atoms.meta.errorFields.get().size > 0)) as never
     case 'canSubmit':
-      return (overrides.canSubmit?.() ??
-        (!form._atoms.meta.isSubmitting.get() &&
-          form._fieldRootNode._errorStore.errors.length === 0 &&
-          form._atoms.meta.errorFields.get().size === 0)) as never
+      return (!getFormStateValue(form, 'isSubmitting', overrides) &&
+        !getFormStateValue(form, 'isValidating', overrides) &&
+        getFormStateValue(form, 'isValid', overrides)) as never
     case 'isSubmitting':
       return (overrides.isSubmitting?.() ??
         form._atoms.meta.isSubmitting.get()) as never

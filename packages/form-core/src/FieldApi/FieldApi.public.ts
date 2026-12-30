@@ -289,7 +289,7 @@ type FieldFilterValuesFn<out TRead> = (
  * @typeParam TFieldError - Library-managed. Do not specify explicitly.
  * @typeParam TForm - Library-managed. Do not specify explicitly.
  */
-export interface ReadonlyFieldApi<out TRead, in out TFieldError, out TForm> {
+export interface BaseFieldApi<out TRead, in out TFieldError, out TForm> {
   /** The form that owns this field. */
   readonly form: TForm
 
@@ -362,7 +362,7 @@ export interface MutableFieldApi<
   TWrite extends TRead,
   in out TFieldError,
   out TForm,
-> extends ReadonlyFieldApi<TRead, TFieldError, TForm> {
+> extends BaseFieldApi<TRead, TFieldError, TForm> {
   /** The current value at this field's path. */
   get value(): TRead
 
