@@ -118,44 +118,59 @@ const { useAppForm } = createFormHook({
 
 export function Preparation() {
   const form = useAppForm({
-    defaultValues: { name: '' },
+    defaultValues: { name: '', count: 0 },
     fieldComponents: { Local: Start },
   })
   return (
-    <form.Field name="name">
-      {(field) => {
-        expectTypeOf<
-          React.ComponentProps<typeof field.PropsOnly>
-        >().toEqualTypeOf<{
-          end?: ReadonlyFormField<string> | null
-          label: string
-        }>()
-        return (
-          <>
-            <Start start={field} label="Range" />
-            <End start={field} label="Range" />
-            <End start={field} end={null} label="Range" />
-            <End start={field} end={undefined} label="Range" />
-            {/* @ts-expect-error direct rendering still requires start */}
-            <Start label="Range" />
-            <field.Range start={field} label="Plain" />
-            {/* @ts-expect-error plain components keep all props */}
-            <field.Range label="Plain" />
-            <field.Start end={field} label="Start" />
-            <field.End start={field} label="End" />
-            {/* @ts-expect-error the other field is still required */}
-            <field.End label="End" />
-            <field.nested.Lazy label="Lazy" />
-            <field.nested.Memo label="Memo" />
-            <field.Local label="Local" />
-            <field.InlineMemo label="Memo" />
-            <field.InlineLazy label="Lazy" />
-            {/* @ts-expect-error the registered field supplies start */}
-            <field.nested.Lazy start={field} label="Lazy" />
-          </>
-        )
-      }}
-    </form.Field>
+    <>
+      <form.Field name="count">
+        {(field) => {
+          expectTypeOf(field.Range).toEqualTypeOf<typeof Range>()
+          expectTypeOf(field).not.toHaveProperty('End')
+          expectTypeOf(field).not.toHaveProperty('Local')
+          expectTypeOf(field).not.toHaveProperty('PropsOnly')
+          expectTypeOf(field.nested).not.toHaveProperty('Lazy')
+          expectTypeOf(field.nested).not.toHaveProperty('Memo')
+          expectTypeOf(field).not.toHaveProperty('InlineMemo')
+          expectTypeOf(field).not.toHaveProperty('InlineLazy')
+          return null
+        }}
+      </form.Field>
+      <form.Field name="name">
+        {(field) => {
+          expectTypeOf<
+            React.ComponentProps<typeof field.PropsOnly>
+          >().toEqualTypeOf<{
+            end?: ReadonlyFormField<string> | null
+            label: string
+          }>()
+          return (
+            <>
+              <Start start={field} label="Range" />
+              <End start={field} label="Range" />
+              <End start={field} end={null} label="Range" />
+              <End start={field} end={undefined} label="Range" />
+              {/* @ts-expect-error direct rendering still requires start */}
+              <Start label="Range" />
+              <field.Range start={field} label="Plain" />
+              {/* @ts-expect-error plain components keep all props */}
+              <field.Range label="Plain" />
+              <field.Start end={field} label="Start" />
+              <field.End start={field} label="End" />
+              {/* @ts-expect-error the other field is still required */}
+              <field.End label="End" />
+              <field.nested.Lazy label="Lazy" />
+              <field.nested.Memo label="Memo" />
+              <field.Local label="Local" />
+              <field.InlineMemo label="Memo" />
+              <field.InlineLazy label="Lazy" />
+              {/* @ts-expect-error the registered field supplies start */}
+              <field.nested.Lazy start={field} label="Lazy" />
+            </>
+          )
+        }}
+      </form.Field>
+    </>
   )
 }
 

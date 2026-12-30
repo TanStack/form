@@ -9,6 +9,9 @@ type Values = {
   count: number
   nested: { language: 'en' | 'fr' }
   mixed: 'en' | number
+  unknown: unknown
+  unchecked: any
+  nullable: string | null
 }
 
 const defaultValues: Values = {
@@ -18,6 +21,9 @@ const defaultValues: Values = {
   count: 2,
   nested: { language: 'en' },
   mixed: 1,
+  unknown: '',
+  unchecked: '',
+  nullable: null,
 }
 
 export function Consumer() {
@@ -79,15 +85,9 @@ export function Consumer() {
               }
             />
           )
-          void (
-            <Options
-              source={field}
-              // @ts-expect-error direct usage still checks the field's union
-              options={[{ value: 'de', label: 42 }]}
-              meta="language"
-              renderLabel={(label, meta) => meta + label}
-            />
-          )
+          // prettier-ignore
+          // @ts-expect-error direct usage still checks the field's union
+          void (<Options source={field} options={[{ value: 'de', label: 42 }]} meta="language" renderLabel={() => ''} />)
           void (<Select source={field} choices={['fr']} />)
           // @ts-expect-error direct usage requires source
           void (<Select choices={['fr']} />)
@@ -129,6 +129,23 @@ export function Consumer() {
           void field.Options
           // @ts-expect-error Select only supports strings
           return <field.Select choices={[]} />
+        }}
+      </form.Field>
+      <form.Field name="unknown">
+        {(field) => {
+          // @ts-expect-error unknown does not satisfy the string constraint
+          void field.Select
+          return null
+        }}
+      </form.Field>
+      <form.Field name="unchecked">
+        {(field) => <field.Select choices={['en']} />}
+      </form.Field>
+      <form.Field name="nullable">
+        {(field) => {
+          // @ts-expect-error the string constraint excludes null
+          void field.Select
+          return null
         }}
       </form.Field>
       <form.Field name="mixed">

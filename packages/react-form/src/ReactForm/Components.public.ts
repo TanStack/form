@@ -33,19 +33,22 @@ import type {
 } from '../AppForm/helpers/fieldComponent.lib'
 import type { FieldComponentSpecialization } from '../AppForm/helpers/fieldComponent.public'
 
-type FieldBrandOf<TComponent> =
-  TComponent extends FunctionComponent<infer TProps>
-    ? FieldComponentMetadataOf<TProps>
-    : unknown
-
-type BoundFieldComponent<TComponent> =
-  TComponent extends FunctionComponent<infer TProps>
-    ? FieldComponentMetadataOf<TProps> extends {
-        key: infer TKey extends PropertyKey
-      }
-      ? (props: BoundFieldProps<TProps, TKey>) => ReactNode
-      : TComponent
+// Match each props branch against the whole field before omitting the injected prop.
+type MatchingProps<
+  TProps,
+  TKey extends PropertyKey,
+  TField,
+> = TProps extends unknown
+  ? TKey extends keyof TProps
+    ? [TField] extends [NonNullable<TProps[TKey]>]
+      ? BoundFieldProps<TProps, TKey>
+      : never
     : never
+  : never
+
+type BoundComponent<TProps, TResult = ReactNode> = [TProps] extends [never]
+  ? never
+  : (props: TProps) => TResult
 
 type GenericBinding = GenericFieldComponentMetadata<
   FieldComponentSpecialization<unknown>,
@@ -57,66 +60,70 @@ type ComponentAt<
   TValue,
 > = (TBinding['binding'] & { readonly value: TValue })['component']
 
-type KeyForFieldProp<TKey, TField, TFieldProp> = TField extends TFieldProp
-  ? TKey
-  : never
-
-// Base props leave out the field. Check the original component with it added back.
-type KeyForBaseProps<TKey, TBinding extends GenericBinding, TField, TProps> =
-  TBinding['binding'] extends FieldComponentSpecialization<
-    unknown,
-    (props: TProps & Record<TBinding['key'], TField>) => ReactNode
-  >
-    ? TKey
-    : never
-
-type GenericFieldComponentKey<
-  TKey,
-  TBinding extends GenericBinding,
-  TField extends FieldApi<any, any, any>,
-  TValue = TField['value'],
-  TProps = Parameters<ComponentAt<TBinding, TValue>>[0],
-> = [TValue] extends [TBinding['binding']['value']]
-  ? TBinding['key'] extends keyof TProps
-    ? KeyForFieldProp<TKey, TField, TProps[TBinding['key']]>
-    : KeyForBaseProps<TKey, TBinding, TField, TProps>
-  : never
-
-type FieldComponentKey<
-  TKey,
-  TBrand,
-  TField extends FieldApi<any, any, any>,
-> = TBrand extends GenericBinding
-  ? GenericFieldComponentKey<TKey, TBrand, TField>
-  : TKey
-
 type BoundComponentAt<
   TBinding extends GenericBinding,
-  TValue,
+  TField extends FieldApi<any, any, any>,
   TComponent extends (props: never) => ReactNode = ComponentAt<
     TBinding,
-    TValue
+    TField['value']
   >,
   TProps = Parameters<TComponent>[0],
 > = TBinding['key'] extends keyof TProps
-  ? (props: BoundFieldProps<TProps, TBinding['key']>) => ReturnType<TComponent>
-  : // Base props without field were used, so probably multi-generics. Keep the signature
-    TComponent
+  ? BoundComponent<
+      MatchingProps<TProps, TBinding['key'], TField>,
+      ReturnType<TComponent>
+    >
+  : // Base props leave out the field. Check the original input with it added
+    // back, then keep the signature so JSX can infer the remaining generics.
+    TBinding['binding'] extends FieldComponentSpecialization<
+        unknown,
+        (props: TProps & Record<TBinding['key'], TField>) => ReactNode
+      >
+    ? TComponent
+    : never
+
+type BoundPreparedComponent<
+  TProps,
+  TMetadata extends { key: PropertyKey },
+  TField extends FieldApi<any, any, any>,
+> = TMetadata extends GenericBinding
+  ? [TField['value']] extends [TMetadata['binding']['value']]
+    ? BoundComponentAt<TMetadata, TField>
+    : never
+  : BoundComponent<MatchingProps<TProps, TMetadata['key'], TField>>
+
+type BoundFieldComponent<TComponent, TField extends FieldApi<any, any, any>> =
+  TComponent extends FunctionComponent<infer TProps>
+    ? FieldComponentMetadataOf<TProps> extends infer TMetadata extends {
+        key: PropertyKey
+      }
+      ? BoundPreparedComponent<TProps, TMetadata, TField>
+      : TComponent
+    : never
+
+type FieldComponentKey<
+  TKey,
+  TComponent,
+  TField extends FieldApi<any, any, any>,
+> = [TComponent] extends [FunctionComponent<any>]
+  ? [BoundFieldComponent<TComponent, TField>] extends [never]
+    ? never
+    : TKey
+  : TKey
 
 type FilteredFieldComponents<
   in out TFieldComponents extends ReactComponentTree,
   in out TField extends FieldApi<any, any, any>,
 > = {
   [
-    K in keyof TFieldComponents as TFieldComponents[K] extends FunctionComponent<any>
-      ? FieldComponentKey<K, FieldBrandOf<TFieldComponents[K]>, TField>
-      : K
+    K in keyof TFieldComponents as FieldComponentKey<
+      K,
+      TFieldComponents[K],
+      TField
+    >
   ]: TFieldComponents[K] extends FieldComponentNamespace<infer TTree>
     ? FieldComponentsMatchingType<TTree, TField>
-    : FieldBrandOf<TFieldComponents[K]> extends infer TBrand extends
-          GenericBinding
-      ? BoundComponentAt<TBrand, TField['value']>
-      : BoundFieldComponent<TFieldComponents[K]>
+    : BoundFieldComponent<TFieldComponents[K], TField>
 }
 
 type FieldComponentsMatchingType<

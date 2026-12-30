@@ -1,25 +1,33 @@
 import React from 'react'
 import { getFormHookHelpers } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type { FormField, ReadonlyFormField } from '../../../src'
 
 const { fieldComponent } = getFormHookHelpers()
 
-function TextInput(props: { field: ReactFormField<string>; label: string }) {
+function TextInput(props: { field: FormField<string>; label: string }) {
   return <label>{props.label}</label>
 }
 
-export const Text = fieldComponent.strict()({
+export const Text = fieldComponent.create({
   component: TextInput,
   replaceProperty: 'field',
 })
 
 interface SelectProps<T extends string> {
-  source: ReactFormField<T>
+  source: FormField<T>
   choices: Array<NoInfer<T>>
 }
 
 export function SelectInput<T extends string>(props: SelectProps<T>) {
-  return <span>{props.source.value}</span>
+  return (
+    <button
+      onClick={() =>
+        props.source.handleChange(props.choices[0] ?? props.source.value)
+      }
+    >
+      {props.source.value}
+    </button>
+  )
 }
 
 class SelectDefinition extends fieldComponent.generic({
@@ -32,7 +40,7 @@ class SelectDefinition extends fieldComponent.generic({
 export const Select = SelectDefinition.createComponent()
 
 type PickerProps<T extends string> = {
-  field: ReactFormField<T>
+  field: ReadonlyFormField<T>
   onPick: (value: T) => void
 }
 
@@ -61,7 +69,7 @@ export interface OptionsInputProps<TValue, Label, Meta> extends OptionProps<
   Label,
   Meta
 > {
-  source: ReactFormField<TValue>
+  source: FormField<TValue>
 }
 
 function OptionsInput<TValue extends string, Label, Meta>(

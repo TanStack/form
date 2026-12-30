@@ -1,61 +1,69 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type { FormField } from '../../../src'
 
 type InputProps =
-  | { field: ReactFormField<string>; variant: 'label'; label: string }
-  | { field: ReactFormField<string>; variant: 'icon'; icon: string }
+  | { field: FormField<string>; variant: 'label'; label: string }
+  | { field: FormField<string>; variant: 'icon'; icon: string }
+  | { field: FormField<number>; variant: 'number'; step: number }
 
 function Input(props: InputProps) {
+  if (props.variant === 'number') return props.step
   return props.variant === 'label' ? props.label : props.icon
 }
 
 const { fieldComponent } = getFormHookHelpers()
 const { useAppForm } = createFormHook({
   fieldComponents: {
-    StrictInput: fieldComponent.strict()({
-      component: Input,
-      replaceProperty: 'field',
-    }),
-    LooseInput: fieldComponent.loose()({
+    Input: fieldComponent.create({
       component: Input,
       replaceProperty: 'field',
     }),
   },
-  formComponents: {},
 })
 
-function DiscriminatedFieldProps() {
-  const form = useAppForm({ defaultValues: { name: '' } })
-
+export function DiscriminatedFieldProps({
+  defaultValues,
+}: {
+  defaultValues: { name: string; count: number; mixed: string | number }
+}) {
+  const form = useAppForm({ defaultValues })
   return (
-    <form.Field name="name">
-      {(field) => (
-        <>
-          <field.StrictInput variant="label" label="Name" />
-          <field.StrictInput variant="icon" icon="person" />
-          <field.LooseInput variant="label" label="Name" />
-          <field.LooseInput variant="icon" icon="person" />
-          {/* @ts-expect-error the label variant requires its label */}
-          <field.StrictInput variant="label" />
-          {/* @ts-expect-error the icon variant requires its icon */}
-          <field.StrictInput variant="icon" />
-          {/* @ts-expect-error loose preparation preserves the required label */}
-          <field.LooseInput variant="label" />
-          {/* @ts-expect-error loose preparation preserves the required icon */}
-          <field.LooseInput variant="icon" />
-          {/* @ts-expect-error the label variant does not accept icon props */}
-          <field.StrictInput variant="label" icon="person" />
-          {/* @ts-expect-error the icon variant does not accept label props */}
-          <field.LooseInput variant="icon" label="Name" />
-          {/* @ts-expect-error the injected field prop is removed */}
-          <field.StrictInput variant="label" label="Name" field={field} />
-          {/* @ts-expect-error loose preparation also removes the injected prop */}
-          <field.LooseInput variant="icon" icon="person" field={field} />
-        </>
-      )}
-    </form.Field>
+    <>
+      <form.Field name="name">
+        {(field) => (
+          <>
+            <field.Input variant="label" label="Name" />
+            <field.Input variant="icon" icon="person" />
+            {/* @ts-expect-error the label variant requires its label */}
+            <field.Input variant="label" />
+            {/* @ts-expect-error the icon variant requires its icon */}
+            <field.Input variant="icon" />
+            {/* @ts-expect-error the label variant does not accept icon props */}
+            <field.Input variant="label" icon="person" />
+            {/* @ts-expect-error the injected field prop is removed */}
+            <field.Input variant="label" label="Name" field={field} />
+            {/* @ts-expect-error a string field excludes the number branch */}
+            <field.Input variant="number" step={1} />
+          </>
+        )}
+      </form.Field>
+      <form.Field name="count">
+        {(field) => (
+          <>
+            <field.Input variant="number" step={1} />
+            {/* @ts-expect-error a number field excludes the string branches */}
+            <field.Input variant="label" label="Count" />
+          </>
+        )}
+      </form.Field>
+      <form.Field name="mixed">
+        {(field) => {
+          // @ts-expect-error no branch accepts the entire union
+          void field.Input
+          return null
+        }}
+      </form.Field>
+    </>
   )
 }
-
-void DiscriminatedFieldProps

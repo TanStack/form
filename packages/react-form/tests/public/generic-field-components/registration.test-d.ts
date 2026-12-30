@@ -1,6 +1,6 @@
 import { createFormHook, getFormHookHelpers } from '../../../src'
 import { SelectInput } from './Components.test-d'
-import type { ReactFormField } from '../../../src'
+import type { FormField } from '../../../src'
 
 const { fieldComponent } = getFormHookHelpers()
 
@@ -31,7 +31,7 @@ createFormHook({
 // @ts-expect-error createComponent requires a concrete class
 AbstractSelect.createComponent()
 
-declare function Input<T>(props: { field: ReactFormField<T> }): null
+declare function Input<T>(props: { field: FormField<T> }): null
 
 // @ts-expect-error even a prop named field requires explicit configuration
 fieldComponent.generic(Input)
@@ -39,7 +39,7 @@ fieldComponent.generic(Input)
 fieldComponent.generic({ component: Input })
 
 interface MistypedProps<TValue extends string> {
-  field: ReactFormField<string>
+  field: FormField<string>
   options: ReadonlyArray<NoInfer<TValue>>
 }
 
@@ -66,7 +66,7 @@ interface MistypedOptionsProps<TValue, Label> extends BaseProps<
   NoInfer<TValue>,
   Label
 > {
-  source: ReactFormField<string>
+  source: FormField<string>
 }
 
 declare function MistypedOptions<TValue extends string, Label>(
