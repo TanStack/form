@@ -56,7 +56,7 @@ export function ProfileEditor() {
         {([canSubmit, isSubmitting]) => (
           <button
             type="button"
-            disabled={!canSubmit || isSubmitting}
+            disabled={!canSubmit}
             onClick={() => {
               form.handleSubmit().catch(console.error)
             }}

@@ -1,10 +1,10 @@
 import { describe, expectTypeOf, it } from 'vitest'
 import type {
+  BaseFieldApi,
+  BaseFormApi,
   FieldApi,
   FormApi,
   MutableFieldApi,
-  ReadonlyFieldApi,
-  ReadonlyFormApi,
   ScopedErrorTypes,
 } from '../../src'
 
@@ -13,38 +13,36 @@ type Language = 'en' | 'fr'
 type Issue = { message: string }
 type Owner = { id: number }
 
-declare const readonlyField: ReadonlyFieldApi<string[], Issue, ReadonlyFormApi>
+declare const baseField: BaseFieldApi<string[], Issue, BaseFormApi>
 declare const concrete: FieldApi<string, Issue, Owner>
 declare const input: TextInput
 declare function acceptAnyField<T extends FieldApi<any, any, any>>(
   field: T,
 ): void
 
-describe('ReadonlyFieldApi', () => {
+describe('BaseFieldApi', () => {
   it('keeps shallow reads, blur and reset', () => {
-    expectTypeOf(readonlyField.value).toEqualTypeOf<string[]>()
-    expectTypeOf(readonlyField.store.get().value).toEqualTypeOf<string[]>()
-    readonlyField.handleBlur()
-    readonlyField.reset({ keepErrors: true })
+    expectTypeOf(baseField.value).toEqualTypeOf<string[]>()
+    expectTypeOf(baseField.store.get().value).toEqualTypeOf<string[]>()
+    baseField.handleBlur()
+    baseField.reset({ keepErrors: true })
     // @ts-expect-error Cannot supply a replacement value
-    readonlyField.value = []
+    baseField.value = []
     // @ts-expect-error No change handler
-    readonlyField.handleChange([])
+    baseField.handleChange([])
     // @ts-expect-error No array mutations
-    readonlyField.clearValues()
-    expectTypeOf(readonlyField.form).toEqualTypeOf<ReadonlyFormApi>()
+    baseField.clearValues()
+    expectTypeOf(baseField.form).toEqualTypeOf<BaseFormApi>()
     // @ts-expect-error Cannot replace the owning form
-    readonlyField.form = profileName.form
+    baseField.form = profileName.form
   })
 
   it('allows wider reads and keeps errors invariant', () => {
-    type Field = ReadonlyFieldApi<Language, { message: Language }, Owner>
+    type Field = BaseFieldApi<Language, { message: Language }, Owner>
     expectTypeOf<Field>().toExtend<
-      ReadonlyFieldApi<string, { message: Language }, Owner>
+      BaseFieldApi<string, { message: Language }, Owner>
     >()
-    expectTypeOf<Field>().not.toExtend<
-      ReadonlyFieldApi<Language, Issue, Owner>
-    >()
+    expectTypeOf<Field>().not.toExtend<BaseFieldApi<Language, Issue, Owner>>()
   })
 })
 
@@ -53,13 +51,13 @@ declare const profileName: FieldApi<string, Issue, ProfileForm>
 
 describe('FieldApi', () => {
   it('lets reusable fields observe the owning form', () => {
-    const label: ReadonlyFieldApi<string, Issue, ReadonlyFormApi> = profileName
-    const editor: MutableFieldApi<string, string, Issue, ReadonlyFormApi> =
+    const label: BaseFieldApi<string, Issue, BaseFormApi> = profileName
+    const editor: MutableFieldApi<string, string, Issue, BaseFormApi> =
       profileName
 
     expectTypeOf(profileName.form).toEqualTypeOf<ProfileForm>()
     expectTypeOf(label.form.store.get().isSubmitting).toBeBoolean()
-    expectTypeOf(editor.form).toEqualTypeOf<ReadonlyFormApi>()
+    expectTypeOf(editor.form).toEqualTypeOf<BaseFormApi>()
     editor.handleChange('Ada')
     // @ts-expect-error Cannot replace the owning form
     editor.form = profileName.form
@@ -83,9 +81,7 @@ describe('FieldApi', () => {
 
   it('accepts only consumers whose reads and writes fit', () => {
     acceptAnyField(concrete)
-    expectTypeOf(concrete).toExtend<
-      ReadonlyFieldApi<string | null, Issue, Owner>
-    >()
+    expectTypeOf(concrete).toExtend<BaseFieldApi<string | null, Issue, Owner>>()
     expectTypeOf(concrete).toExtend<TextInput>()
     expectTypeOf<FieldApi<string | null, Issue, Owner>>().toExtend<TextInput>()
     expectTypeOf<FieldApi<Language, Issue, Owner>>().not.toExtend<TextInput>()

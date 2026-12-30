@@ -91,16 +91,14 @@ export interface FormState<
    */
   readonly isInvalid: boolean
   /**
-   * Whether the form is valid and no form submission is in progress.
+   * Whether the form is valid with no pending validation or form submission.
    *
-   * Use this to enable a submit button. A pristine form or one with pending
-   * validation can still have `canSubmit` set to `true`. Also check `isDirty`
-   * if you require edits, or `isValidating` if you want to wait for validation.
+   * Use this to enable a submit button. Also check `isDirty` if you require edits.
    *
-   * Equivalent to `isValid && !isSubmitting`.
+   * Equivalent to `isValid && !isValidating && !isSubmitting`.
    *
    * @remarks
-   * **Important:** `handleSubmit()` starts a new attempt even when this is `false`.
+   * **Important:** Calling `handleSubmit()` starts a new attempt even when this is `false`.
    */
   readonly canSubmit: boolean
   /**
@@ -136,8 +134,6 @@ export interface FormState<
   readonly isSubmitSuccessful: boolean
   /**
    * Whether validation is pending for the form, a group, or a field.
-   *
-   * Pending validation alone does not make `canSubmit` false.
    */
   readonly isValidating: boolean
   /**
@@ -300,14 +296,14 @@ export type ResetFn<in out TFormData> = (
 ) => void
 
 /**
- * A type helper for code that works with any form, regardless of its
- * values, errors, or submission metadata.
+ * The operations shared by all forms, regardless of their values,
+ * errors, or submission metadata.
  *
  * You can read and subscribe to state, restore defaults, validate, and
  * submit. You cannot supply replacement values or override submission
  * metadata through this type.
  */
-export interface ReadonlyFormApi {
+export interface BaseFormApi {
   /** The form's current values, validation results, and submission status. */
   readonly state: FormState<unknown, ScopedErrorTypes>
   /**
@@ -382,8 +378,8 @@ export interface ReadonlyFormApi {
  * The API for reading form state, updating fields and arrays, validating,
  * resetting, and submitting a form.
  *
- * Use {@link ReadonlyFormApi} for code that works with any form without
- * knowing its value or submission metadata types.
+ * This extends {@link BaseFormApi} with methods for working with specific
+ * field paths and values.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TFormError - Library-managed. Do not specify explicitly.
@@ -396,7 +392,7 @@ export interface FormApi<
   TSubmitMeta = undefined,
 >
   extends
-    ReadonlyFormApi,
+    BaseFormApi,
     FormApiFieldMethods<TFormData>,
     FormApiArrayMethods<TFormData> {
   /**

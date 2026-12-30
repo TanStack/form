@@ -92,12 +92,16 @@ describe('FormGroupApi', () => {
 
     expect(group.state.isValidating).toBe(true)
     expect(form.state.isValidating).toBe(true)
+    expect(group.state.canSubmit).toBe(false)
+    expect(form.state.canSubmit).toBe(false)
 
     resolvers[1]!(null)
     await secondValidation
 
     expect(group.state.isValidating).toBe(false)
     expect(form.state.isValidating).toBe(false)
+    expect(group.state.canSubmit).toBe(true)
+    expect(form.state.canSubmit).toBe(true)
   })
 
   it('does not let validation canceled by group reset clear a newer run', async () => {

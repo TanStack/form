@@ -73,7 +73,8 @@ export function createFormGroupStateAtom<
         isPristine: meta.isPristine,
         isValid: !isInvalid,
         isInvalid,
-        canSubmit: !group._isSubmitting.get() && !isInvalid,
+        canSubmit:
+          !group._isSubmitting.get() && !meta.isValidating && !isInvalid,
         isSubmitting: group._isSubmitting.get(),
         isSubmitted: group._isSubmitted.get(),
         isSubmitSuccessful: group._isSubmitSuccessful.get(),
@@ -115,15 +116,6 @@ export function getFormGroupStateOverrides(
       return hasFieldMetaErrors(
         group._groupField._getBaseMeta(),
         group._groupField._errorStore.hasErrors,
-      )
-    },
-    canSubmit: () => {
-      return (
-        !group._isSubmitting.get() &&
-        !hasFieldMetaErrors(
-          group._groupField._getBaseMeta(),
-          group._groupField._errorStore.hasErrors,
-        )
       )
     },
     isSubmitting: () => group._isSubmitting.get(),
