@@ -6,11 +6,11 @@ title: Field Components
 Most forms reuse the same components. The [Splitting Forms guide](./splitting-forms) covers the basics of extracting boilerplate into separate components. For example, we can extract an `input` element that uses the field's value and methods:
 
 ```tsx file="TextInput.tsx" fixture=react
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 
 interface TextInputProps extends ComponentProps<'input'> {
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 export function TextInput(props: TextInputProps) {
@@ -57,11 +57,11 @@ function Example() {
 ```
 
 ```tsx file="TextInput.tsx" fixture=react
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 
 interface TextInputProps extends ComponentProps<'input'> {
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 export function TextInput(props: TextInputProps) {
@@ -108,24 +108,24 @@ The three functions returned by `createFormHook` replace the following:
 
 Form hooks can also help with [form components](./form-components) and [default options](./default-options), but this guide focuses on field components.
 
-Field components remove the need to pass the `field` prop and filter which components are available for each field type. They support two matching modes:
+Use `fieldComponent.create` to tell TanStack Form which prop to supply when you render a component through a field. Set `replaceProperty` to the name of that prop. The prop's type determines which fields can use the component.
 
-### Strict field components
+### Components that edit a field
 
-We want `TextInput` to accept only `string` fields. Strict matching rejects:
+`TextInput` reads a string and can write any string. Its `FormField<string>` prop rules out two kinds of fields.
 
 - Broader types like `string | null`, because our text input cannot handle `null`.
 - Narrower types like `'a' | 'b'`. Our text input accepts any string, so it isn't suitable for dropdown fields limited to these values.
 
-To pass the field to `TextInput` automatically, we'll use the `fieldComponent` helper.
+Here the prop is named `field`, so we set `replaceProperty` to `'field'`.
 
 ```tsx file="TextInput.tsx" fixture=react
 import { getFormHookHelpers } from '@tanstack/react-form'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 
 interface TextInputProps extends ComponentProps<'input'> {
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 function TextInputComponent(props: TextInputProps) {
@@ -138,9 +138,7 @@ function TextInputComponent(props: TextInputProps) {
 
 const { fieldComponent } = getFormHookHelpers()
 
-// The field will be supplied through the `field` prop.
-// Call `.strict()` first, then pass the component options to the returned function.
-export const TextInput = fieldComponent.strict()({
+export const TextInput = fieldComponent.create({
   component: TextInputComponent,
   replaceProperty: 'field',
 })
@@ -199,11 +197,11 @@ function Example() {
 
 ```tsx file="TextInput.tsx" fixture=react
 import { getFormHookHelpers } from '@tanstack/react-form'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 
 interface TextInputProps extends ComponentProps<'input'> {
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 function TextInputComponent(props: TextInputProps) {
@@ -224,9 +222,7 @@ function TextInputComponent(props: TextInputProps) {
 
 const { fieldComponent } = getFormHookHelpers()
 
-// The field will be supplied through the `field` prop.
-// Call `.strict()` first, then pass the component options to the returned function.
-export const TextInput = fieldComponent.strict()({
+export const TextInput = fieldComponent.create({
   component: TextInputComponent,
   replaceProperty: 'field',
 })
@@ -234,27 +230,21 @@ export const TextInput = fieldComponent.strict()({
 
 <!-- ::end:tabs -->
 
-And we're done! At the bottom of the page, you can see a larger snippet with some example components.
+> [!IMPORTANT] Rendering a field component
+> Render `<field.TextInput />` inside the `form.Field` that supplied it. If you import `TextInput` directly, pass the field yourself with `<TextInput field={field} />`.
 
-> [!IMPORTANT] Field components usage
-> Components created with `fieldComponent` access the field through React context provided by `createFormHook`. Rendering them outside that context throws an error.
+### Components that read a field
 
-### Loose field components
+`FieldInfo` displays errors for any field. It only needs to read the field's metadata, so give it a `ReadonlyFormField` prop. This type doesn't expose `handleChange`.
 
-Let's say we have a `FieldInfo` component that renders any field's errors.
-We want `FieldInfo` to accept `any` field, but it doesn't use the field's value. Loose mode is ideal for this because:
-
-- Broader types would be rejected. In this case, there is no broader type than `any`.
-- Narrower types like `string` are allowed.
-
-To pass the field to `FieldInfo` automatically, we'll use the `fieldComponent` helper.
+If your component reads a specific value type, use `ReadonlyFormField<T>`. For example, a character counter that reads `field.value.length` can accept `ReadonlyFormField<string>`. It also works with a field whose value is `'a' | 'b'` because both values are strings.
 
 ```tsx file="FieldInfo.tsx" fixture=react
 import { getFormHookHelpers } from '@tanstack/react-form'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
 interface FieldInfoProps {
-  field: ReactFormField
+  field: ReadonlyFormField
 }
 
 function FieldInfoComponent(props: FieldInfoProps) {
@@ -271,9 +261,7 @@ function FieldInfoComponent(props: FieldInfoProps) {
 
 const { fieldComponent } = getFormHookHelpers()
 
-// The field will be supplied through the `field` prop.
-// Call `.loose()` first, then pass the component options to the returned function.
-export const FieldInfo = fieldComponent.loose()({
+export const FieldInfo = fieldComponent.create({
   component: FieldInfoComponent,
   replaceProperty: 'field',
 })
@@ -319,10 +307,10 @@ function Example() {
 
 ```tsx file="FieldInfo.tsx" fixture=react
 import { getFormHookHelpers } from '@tanstack/react-form'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
 interface FieldInfoProps {
-  field: ReactFormField
+  field: ReadonlyFormField
 }
 
 function FieldInfoComponent(props: FieldInfoProps) {
@@ -339,9 +327,7 @@ function FieldInfoComponent(props: FieldInfoProps) {
 
 const { fieldComponent } = getFormHookHelpers()
 
-// The field will be supplied through the `field` prop.
-// Call `.loose()` first, then pass the component options to the returned function.
-export const FieldInfo = fieldComponent.loose()({
+export const FieldInfo = fieldComponent.create({
   component: FieldInfoComponent,
   replaceProperty: 'field',
 })
@@ -349,12 +335,7 @@ export const FieldInfo = fieldComponent.loose()({
 
 <!-- ::end:tabs -->
 
-And we're done! At the bottom of the page, you can see a larger snippet with some example components.
-
-> [!NOTE] Are loose fields dangerous?
-> Strict mode is type safe because a component that accepts a string field can both **read** any string from `field.value` and **send** any string to `field.handleChange`.
->
-> Loose mode makes reading safe, but **calling `field.handleChange` is dangerous**. Use loose mode sparingly.
+You can now render `<field.Info />` for both `firstName` and `age`.
 
 ## Additional features
 
@@ -383,43 +364,50 @@ export const { useAppForm } = createFormHook({
 
 ### Nest components
 
-Let's say we've created `TextInput`, `Label`, and `FieldInfo` field components. While having granular control is great, we'll often use the same pattern for text fields. We can group them into a preset `TextField` component.
+We often render a label, a text input, and an error message together. Let's combine them into a `TextField` component.
 
-The field context is also available to nested components. All three components can access it directly, so `TextField` doesn't need its own `field` prop:
+Give `TextField` a `FormField<string>` prop and pass it to the imported `TextInput` and `FieldInfo` components. When you render `<field.TextField label="First name" />`, TanStack Form supplies the field and you supply the label.
 
 <!-- ::start:tabs variant="files" -->
 
-```tsx file="TextField.tsx" fixture=reactFormHookHelpers
+```tsx file="TextField.tsx" fixture=react
+import { getFormHookHelpers } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import { TextInput } from './TextInput'
 import { FieldInfo, FieldLabel } from './FieldParts'
 
 interface TextFieldProps {
+  field: FormField<string>
   label: string
 }
 
 function TextFieldComponent(props: TextFieldProps) {
   return (
     <div>
-      <FieldLabel>{props.label}</FieldLabel>
-      <TextInput />
-      <FieldInfo />
+      <FieldLabel>
+        {props.label}
+        <TextInput field={props.field} />
+      </FieldLabel>
+      <FieldInfo field={props.field} />
     </div>
   )
 }
 
-// Specify `string` explicitly because there's no `field` prop
-// to infer the expected type from.
-export const TextField = fieldComponent.strict<string>()({
+const { fieldComponent } = getFormHookHelpers()
+
+export const TextField = fieldComponent.create({
   component: TextFieldComponent,
+  replaceProperty: 'field',
 })
 ```
 
-```tsx file="TextInput.tsx" fixture=reactFormHookHelpers
-import type { ReactFormField } from '@tanstack/react-form'
+```tsx file="TextInput.tsx" fixture=react
+import { getFormHookHelpers } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 
 interface TextInputProps extends ComponentProps<'input'> {
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 function TextInputComponent(props: TextInputProps) {
@@ -438,14 +426,17 @@ function TextInputComponent(props: TextInputProps) {
   )
 }
 
-export const TextInput = fieldComponent.strict()({
+const { fieldComponent } = getFormHookHelpers()
+
+export const TextInput = fieldComponent.create({
   component: TextInputComponent,
   replaceProperty: 'field',
 })
 ```
 
-```tsx file="FieldParts.tsx" fixture=reactFormHookHelpers
-import type { ReactFormField } from '@tanstack/react-form'
+```tsx file="FieldParts.tsx" fixture=react
+import { getFormHookHelpers } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 
 export function FieldLabel(props: ComponentProps<'label'>) {
@@ -453,7 +444,7 @@ export function FieldLabel(props: ComponentProps<'label'>) {
 }
 
 interface FieldInfoProps {
-  field: ReactFormField
+  field: ReadonlyFormField
 }
 
 function FieldInfoComponent(props: FieldInfoProps) {
@@ -468,7 +459,9 @@ function FieldInfoComponent(props: FieldInfoProps) {
   )
 }
 
-export const FieldInfo = fieldComponent.loose()({
+const { fieldComponent } = getFormHookHelpers()
+
+export const FieldInfo = fieldComponent.create({
   component: FieldInfoComponent,
   replaceProperty: 'field',
 })
@@ -478,30 +471,30 @@ export const FieldInfo = fieldComponent.loose()({
 
 ### Namespaced components
 
-Let's assume we've created many components and presets. It's now hard to distinguish presets from individual components (`TextField` vs. `TextInput`).
-
-To make them easier to organize and use, you can create nested objects within `fieldComponents`. Let's put `TextField` into a preset namespace:
+Use `fieldComponent.namespace` to group related components. For example, we can put `TextField` under `field.presets.Text`. The same field type checks apply inside a namespace.
 
 ```ts
-import { createFormHook } from '@tanstack/react-form'
+import { createFormHook, getFormHookHelpers } from '@tanstack/react-form'
 import { TextInput } from './TextInput'
 import { TextField } from './TextField'
+
+const { fieldComponent } = getFormHookHelpers()
 
 const { useAppForm } = createFormHook({
   fieldComponents: {
     TextInput, // <field.TextInput />
 
-    presets: {
+    presets: fieldComponent.namespace({
       // Filtering still applies to nested components.
       Text: TextField, // <field.presets.Text />
-    },
+    }),
   },
 })
 ```
 
 ### Memoization and lazy loading
 
-Field components support both `React.memo` and `React.lazy`. You can use `fieldComponent` before or after either wrapper:
+Field components support both `React.memo` and `React.lazy`. You can call `fieldComponent.create` before or after wrapping the component. Here we prepare `TextInput` before loading it with `lazy`.
 
 <!-- ::start:tabs variant="files" -->
 
@@ -520,11 +513,11 @@ export const { useAppForm } = createFormHook({
 
 ```tsx file="TextInput.tsx" fixture=react
 import { getFormHookHelpers } from '@tanstack/react-form'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 
 interface TextInputProps extends ComponentProps<'input'> {
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 function TextInputComponent(props: TextInputProps) {
@@ -545,7 +538,7 @@ function TextInputComponent(props: TextInputProps) {
 
 const { fieldComponent } = getFormHookHelpers()
 
-const TextInput = fieldComponent.strict()({
+const TextInput = fieldComponent.create({
   component: TextInputComponent,
   replaceProperty: 'field',
 })
@@ -557,11 +550,13 @@ export default TextInput
 
 ## Preserve generic props
 
-Replacing the `field` prop can cause components to lose their generic behavior. For example, let's say you have a select menu whose `options` property depends on the field's type:
+A select menu should only offer values the field accepts. For a field of type `'en' | 'de' | 'fr'`, TypeScript should reject an option with the ID `'es'`.
+
+Use `fieldComponent.generic` when other props depend on the field's value type. Inside the class, `this['value']` is the value type of the field you're rendering. Pass it to the generic component with `this.input` and use `this.define` to keep that type for the remaining props.
 
 ```ts
 import { getFormHookHelpers } from '@tanstack/react-form'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 interface Option<T extends string> {
   id: T
@@ -569,31 +564,29 @@ interface Option<T extends string> {
 }
 
 interface SelectMenuProps<T extends string> {
-  // If the field has the type 'a' | 'b', only those options are available.
-  field: ReactFormField<T>
+  field: FormField<T>
+  // Infer T from the field alone, then check each option against it.
   options: NoInfer<Option<T>>[]
 }
 
-function SelectMenu<T extends string>(props: SelectMenuProps<T>) {
+function SelectMenuComponent<T extends string>(props: SelectMenuProps<T>) {
   // ...
   return null
 }
 
 const { fieldComponent } = getFormHookHelpers()
 
-// The field value type is now always `string`.
-const Failed = fieldComponent.loose()({
-  component: SelectMenu,
-  // A TypeScript limitation prevents preserving the generic type
-  // when replacing this property.
+class SelectMenuDefinition extends fieldComponent.generic({
+  component: SelectMenuComponent,
   replaceProperty: 'field',
-})
+}) {
+  component = this.define(this.input<this['value']>)
+}
 
-// Either import the component directly or keep the `field` property:
-const Okay = fieldComponent.loose()({
-  component: SelectMenu,
-})
+export const SelectMenu = SelectMenuDefinition.createComponent()
 ```
+
+Register `SelectMenu` in `fieldComponents`. When you render `<field.SelectMenu options={options} />`, TypeScript checks the option IDs against the field's value type. See the [full example](#full-example) for a select menu inside a namespace.
 
 ## Optimize bundle size
 
@@ -632,20 +625,22 @@ function Example() {
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="Example.tsx" fixture=react
-import { createFormHook } from '@tanstack/react-form'
+import { createFormHook, getFormHookHelpers } from '@tanstack/react-form'
 import { TextInput } from './TextInput'
 import { FieldInfo, FieldLabel } from './FieldParts'
 import { TextField, SelectMenu } from './Presets'
+
+const { fieldComponent } = getFormHookHelpers()
 
 export const { useAppForm } = createFormHook({
   fieldComponents: {
     TextInput,
     Label: FieldLabel,
     Info: FieldInfo,
-    presets: {
+    presets: fieldComponent.namespace({
       Select: SelectMenu,
       Text: TextField,
-    },
+    }),
   },
 })
 
@@ -665,8 +660,10 @@ function Example() {
       <form.Field name="firstName">
         {(field) => (
           <div>
-            <field.Label>First name</field.Label>
-            <field.TextInput />
+            <field.Label>
+              First name
+              <field.TextInput />
+            </field.Label>
             <field.Info />
           </div>
         )}
@@ -676,14 +673,16 @@ function Example() {
       </form.Field>
       <form.Field name="language">
         {(field) => (
-          <field.presets.Select
-            field={field}
-            options={[
-              { id: 'en', label: 'English' },
-              { id: 'de', label: 'Deutsch' },
-              { id: 'fr', label: 'Français' },
-            ]}
-          />
+          <label>
+            Language
+            <field.presets.Select
+              options={[
+                { id: 'en', label: 'English' },
+                { id: 'de', label: 'Deutsch' },
+                { id: 'fr', label: 'Français' },
+              ]}
+            />
+          </label>
         )}
       </form.Field>
     </>
@@ -691,12 +690,13 @@ function Example() {
 }
 ```
 
-```tsx file="TextInput.tsx" fixture=reactFormHookHelpers
-import type { ReactFormField } from '@tanstack/react-form'
+```tsx file="TextInput.tsx" fixture=react
+import { getFormHookHelpers } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 
 interface TextInputProps extends ComponentProps<'input'> {
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 function TextInputComponent(props: TextInputProps) {
@@ -715,14 +715,17 @@ function TextInputComponent(props: TextInputProps) {
   )
 }
 
-export const TextInput = fieldComponent.strict()({
+const { fieldComponent } = getFormHookHelpers()
+
+export const TextInput = fieldComponent.create({
   component: TextInputComponent,
   replaceProperty: 'field',
 })
 ```
 
-```tsx file="FieldParts.tsx" fixture=reactFormHookHelpers
-import type { ReactFormField } from '@tanstack/react-form'
+```tsx file="FieldParts.tsx" fixture=react
+import { getFormHookHelpers } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 
 export function FieldLabel(props: ComponentProps<'label'>) {
@@ -730,7 +733,7 @@ export function FieldLabel(props: ComponentProps<'label'>) {
 }
 
 interface FieldInfoProps {
-  field: ReactFormField
+  field: ReadonlyFormField
 }
 
 function FieldInfoComponent(props: FieldInfoProps) {
@@ -745,34 +748,43 @@ function FieldInfoComponent(props: FieldInfoProps) {
   )
 }
 
-export const FieldInfo = fieldComponent.loose()({
+const { fieldComponent } = getFormHookHelpers()
+
+export const FieldInfo = fieldComponent.create({
   component: FieldInfoComponent,
   replaceProperty: 'field',
 })
 ```
 
-```tsx file="Presets.tsx" fixture=reactFormHookHelpers
-import type { ReactFormField } from '@tanstack/react-form'
+```tsx file="Presets.tsx" fixture=react
+import { getFormHookHelpers } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import type { ChangeEvent } from 'react'
 import { TextInput } from './TextInput'
 import { FieldInfo, FieldLabel } from './FieldParts'
 
 interface TextFieldProps {
+  field: FormField<string>
   label: string
 }
 
 function TextFieldComponent(props: TextFieldProps) {
   return (
     <div>
-      <FieldLabel>{props.label}</FieldLabel>
-      <TextInput />
-      <FieldInfo />
+      <FieldLabel>
+        {props.label}
+        <TextInput field={props.field} />
+      </FieldLabel>
+      <FieldInfo field={props.field} />
     </div>
   )
 }
 
-export const TextField = fieldComponent.strict<string>()({
+const { fieldComponent } = getFormHookHelpers()
+
+export const TextField = fieldComponent.create({
   component: TextFieldComponent,
+  replaceProperty: 'field',
 })
 
 interface Option<T extends string> {
@@ -781,7 +793,7 @@ interface Option<T extends string> {
 }
 
 interface SelectMenuProps<T extends string> {
-  field: ReactFormField<T>
+  field: FormField<T>
   options: NoInfer<Option<T>>[]
 }
 
@@ -812,10 +824,14 @@ function SelectMenuComponent<T extends string>(props: SelectMenuProps<T>) {
   )
 }
 
-// Keep the field prop to preserve the component's generic type.
-export const SelectMenu = fieldComponent.loose()({
+class SelectMenuDefinition extends fieldComponent.generic({
   component: SelectMenuComponent,
-})
+  replaceProperty: 'field',
+}) {
+  component = this.define(this.input<this['value']>)
+}
+
+export const SelectMenu = SelectMenuDefinition.createComponent()
 ```
 
 <!-- ::end:tabs -->

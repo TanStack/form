@@ -558,8 +558,8 @@ for values such as strings, numbers, or dates. These controls don't need to
 know the form's complete data shape or the path of a particular field. They
 only need the type of the value they read and update.
 
-Each adapter provides a field helper type, such as `ReactFormField<T>`,
-for the value type a reusable component handles. This preserves type checking
+In React, use `FormField<T>` for a component that reads and updates a value
+of type `T`. This preserves type checking
 when the component reads or updates the value without tying it to a particular
 field path or form shape. The field's `name` remains a `string`.
 
@@ -567,16 +567,16 @@ field path or form shape. The field's `name` remains a `string`.
 
 # React
 
-Type the React component's field prop as `ReactFormField<string>`, then pass it
+Type the React component's field prop as `FormField<string>`, then pass it
 the field from the `form.Field` render prop.
 
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="TextField.tsx"
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 interface TextFieldProps {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }
 
@@ -907,7 +907,7 @@ only need form state and methods. Giving these controls the concrete
 `ProfileForm` type would couple them to details they don't use.
 
 Omit the generic type when a control doesn't depend on specific values or
-field paths. For example, `ReactFormField` accepts any field value and
+field paths. For example, `ReadonlyFormField` accepts any field and
 `ReactForm` accepts any React form. Use a concrete field value type or derive a
 form type from shared options when a component needs that information.
 
@@ -921,9 +921,9 @@ React provides `ReactForm` for form-level components. Pass the field from
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="FieldErrors.tsx"
-import type { ReactFormField } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
-export function FieldErrors({ field }: { field: ReactFormField }) {
+export function FieldErrors({ field }: { field: ReadonlyFormField }) {
   return (
     <small role="alert" aria-live="polite">
       {field.errors.map((error) => error.message).join(', ')}

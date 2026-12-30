@@ -116,9 +116,9 @@ export default function App() {
 ```
 
 ```tsx fixture=react file="TextInput.tsx"
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
-export function TextInput({ field }: { field: ReactFormField<string> }) {
+export function TextInput({ field }: { field: FormField<string> }) {
   return (
     <input
       id={field.name}
@@ -132,9 +132,9 @@ export function TextInput({ field }: { field: ReactFormField<string> }) {
 ```
 
 ```tsx fixture=react file="FieldInfo.tsx"
-import type { ReactFormField } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
-export function FieldInfo({ field }: { field: ReactFormField }) {
+export function FieldInfo({ field }: { field: ReadonlyFormField }) {
   if (field.meta.isValid) return null
 
   return (

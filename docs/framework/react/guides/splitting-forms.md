@@ -47,13 +47,13 @@ function Example() {
 
 Repeating this UI for every field is cumbersome, and we risk forgetting a few props.
 
-The error display doesn't depend on the field's value, so we can reuse it with any form field. Use `ReactFormField` to type its `field` prop:
+The error display doesn't depend on the field's value, so we can reuse it with any form field. Use `ReadonlyFormField` to type its `field` prop:
 
 ```tsx title="FieldInfo.tsx" fixture=react
-import type { ReactFormField } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
 interface FieldInfoProps {
-  field: ReactFormField
+  field: ReadonlyFormField
 }
 
 export function FieldInfo(props: FieldInfoProps) {
@@ -65,14 +65,14 @@ export function FieldInfo(props: FieldInfoProps) {
 }
 ```
 
-The text `input` element is specific to string fields. Use the `ReactFormField` helper type to make sure the component only accepts string fields:
+The text input reads and writes strings, so use `FormField<string>` for its `field` prop.
 
 ```tsx title="TextInput.tsx" fixture=react
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 interface TextInputProps {
   label: string
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 export function TextInput(props: TextInputProps) {
@@ -126,11 +126,11 @@ function Example() {
 ```
 
 ```tsx file="TextInput.tsx" fixture=react
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 interface TextInputProps {
   label: string
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 export function TextInput(props: TextInputProps) {
@@ -152,10 +152,10 @@ export function TextInput(props: TextInputProps) {
 ```
 
 ```tsx file="FieldInfo.tsx" fixture=react
-import type { ReactFormField } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
 interface FieldInfoProps {
-  field: ReactFormField
+  field: ReadonlyFormField
 }
 
 export function FieldInfo(props: FieldInfoProps) {
