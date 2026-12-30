@@ -3,12 +3,12 @@ import TanStackFormLabel from '../fields-ui/label'
 import TanStackFormTextInput from '../fields-ui/text-input'
 import TanStackFormError from '../fields-ui/error'
 import { fieldComponent } from '../helpers'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 interface TanStackFormTextFieldProps {
   label?: string
   placeholder?: string
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 function FormTextField({
@@ -29,7 +29,7 @@ function FormTextField({
   )
 }
 
-export default fieldComponent.strict()({
+export default fieldComponent.create({
   component: FormTextField,
   replaceProperty: 'field',
 })

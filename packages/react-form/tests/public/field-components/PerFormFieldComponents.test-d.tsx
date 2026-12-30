@@ -2,7 +2,7 @@ import React from 'react'
 import { expectTypeOf } from 'vitest'
 import z from 'zod'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactForm } from '../../../src'
+import type { ReadonlyFormField, ReactForm } from '../../../src'
 
 function TextInput({ label }: { label: string }) {
   return <input aria-label={label} />
@@ -127,19 +127,31 @@ export function SharedFormWithSubmit() {
   return <SplitSection form={form} />
 }
 
+function TextValue({ field }: { field: ReadonlyFormField<string> }) {
+  return field.value
+}
+
+function DateValue({ field }: { field: ReadonlyFormField<Date> }) {
+  return field.value.toISOString()
+}
+
 const { fieldComponent } = getFormHookHelpers()
-const { useAppForm: useStrictForm } = createFormHook({
+const { useAppForm: useValueForm } = createFormHook({
   fieldComponents: {
-    TextInput: fieldComponent.strict<string>()({ component: TextInput }),
+    TextValue: fieldComponent.create({
+      component: TextValue,
+      replaceProperty: 'field',
+    }),
   },
 })
 
-export function StrictFieldComponents() {
-  const form = useStrictForm({
+export function FilteredFieldComponents() {
+  const form = useValueForm({
     defaultValues: { name: '', startDate: new Date('2026-01-01') },
     fieldComponents: {
-      DatePickerInput: fieldComponent.strict<Date>()({
-        component: DatePickerInput,
+      DateValue: fieldComponent.create({
+        component: DateValue,
+        replaceProperty: 'field',
       }),
     },
   })
@@ -148,14 +160,14 @@ export function StrictFieldComponents() {
     <>
       <form.Field name="name">
         {(field) => {
-          expectTypeOf(field).not.toHaveProperty('DatePickerInput')
-          return <field.TextInput label="Name" />
+          expectTypeOf(field).not.toHaveProperty('DateValue')
+          return <field.TextValue />
         }}
       </form.Field>
       <form.Field name="startDate">
         {(field) => {
-          expectTypeOf(field).not.toHaveProperty('TextInput')
-          return <field.DatePickerInput min="2026-01-01" />
+          expectTypeOf(field).not.toHaveProperty('TextValue')
+          return <field.DateValue />
         }}
       </form.Field>
     </>

@@ -4,10 +4,9 @@ import { createRoot } from 'react-dom/client'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { formDevtoolsPlugin } from '@tanstack/react-form-devtools'
 import { useForm } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
-import type { ReactFormField } from '@tanstack/react-form'
-
-function FieldInfo({ field }: { field: ReactFormField }) {
+function FieldInfo({ field }: { field: ReadonlyFormField }) {
   return (
     <>
       {field.meta.isTouched && field.meta.isInvalid ? (

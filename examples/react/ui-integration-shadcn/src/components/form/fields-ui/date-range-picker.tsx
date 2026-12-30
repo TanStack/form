@@ -6,7 +6,7 @@ import type {
   PropsRange,
   PropsRangeRequired,
 } from 'react-day-picker'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import {
   Popover,
   PopoverContent,
@@ -31,7 +31,7 @@ type TanStackFormDateRangePickerProps = Omit<
   PropsRange | PropsRangeRequired,
   'mode'
 > & {
-  field: ReactFormField<DateRange>
+  field: FormField<DateRange>
 }
 
 function FormDateRangePicker(props: TanStackFormDateRangePickerProps) {
@@ -70,7 +70,7 @@ function FormDateRangePicker(props: TanStackFormDateRangePickerProps) {
   )
 }
 
-export default fieldComponent.strict()({
+export default fieldComponent.create({
   component: FormDateRangePicker,
   replaceProperty: 'field',
 })

@@ -1,13 +1,8 @@
 import { createFormHook, getFormHookHelpers } from '@tanstack/react-form'
-import { TextField } from '../components/text-fields.tsx'
+import TextField from '../components/text-fields'
 import type { ReactForm } from '@tanstack/react-form'
 
-const { fieldComponent, formComponent } = getFormHookHelpers()
-
-const AppTextField = fieldComponent.strict()({
-  component: TextField,
-  replaceProperty: 'field',
-})
+const { formComponent } = getFormHookHelpers()
 
 function SubscribeButtonComponent({
   form,
@@ -34,7 +29,7 @@ const SubscribeButton = formComponent.create({
 
 const { appFormOptions, useAppForm } = createFormHook({
   fieldComponents: {
-    TextField: AppTextField,
+    TextField,
   },
   formComponents: {
     SubscribeButton,

@@ -3,6 +3,7 @@ import { useForm } from '../src'
 import type {
   AnyFieldApi,
   AnyFormApi,
+  FormField,
   ReactForm,
   ReadonlyFormField,
   ValidationIssue,
@@ -101,6 +102,7 @@ const fieldValidator = {
 declare function acceptAnyFormApi(form: AnyFormApi): void
 declare function acceptAnyFieldApi(field: AnyFieldApi): void
 declare function acceptReactForm(form: ReactForm): void
+declare function acceptStringField(field: FormField<string>): void
 declare function acceptReadonlyFormField(field: ReadonlyFormField): void
 
 function AnyApiAssignabilityMatrix() {
@@ -147,6 +149,7 @@ function AnyApiAssignabilityMatrix() {
               {(field) => {
                 acceptAnyFieldApi(field)
                 acceptReadonlyFormField(field)
+                acceptStringField(field)
                 return null
               }}
             </group.Field>
@@ -155,6 +158,7 @@ function AnyApiAssignabilityMatrix() {
               {(field) => {
                 acceptAnyFieldApi(field)
                 acceptReadonlyFormField(field)
+                acceptStringField(field)
                 return null
               }}
             </group.Field>
@@ -170,6 +174,7 @@ function AnyApiAssignabilityMatrix() {
               {(field) => {
                 acceptAnyFieldApi(field)
                 acceptReadonlyFormField(field)
+                acceptStringField(field)
                 return null
               }}
             </group.Field>
@@ -178,6 +183,7 @@ function AnyApiAssignabilityMatrix() {
               {(field) => {
                 acceptAnyFieldApi(field)
                 acceptReadonlyFormField(field)
+                acceptStringField(field)
                 return null
               }}
             </group.Field>
@@ -193,6 +199,7 @@ function AnyApiAssignabilityMatrix() {
               {(field) => {
                 acceptAnyFieldApi(field)
                 acceptReadonlyFormField(field)
+                acceptStringField(field)
                 return null
               }}
             </group.Field>
@@ -201,6 +208,7 @@ function AnyApiAssignabilityMatrix() {
               {(field) => {
                 acceptAnyFieldApi(field)
                 acceptReadonlyFormField(field)
+                acceptStringField(field)
                 return null
               }}
             </group.Field>
@@ -216,6 +224,7 @@ function AnyApiAssignabilityMatrix() {
               {(field) => {
                 acceptAnyFieldApi(field)
                 acceptReadonlyFormField(field)
+                acceptStringField(field)
                 return null
               }}
             </group.Field>
@@ -224,6 +233,7 @@ function AnyApiAssignabilityMatrix() {
               {(field) => {
                 acceptAnyFieldApi(field)
                 acceptReadonlyFormField(field)
+                acceptStringField(field)
                 return null
               }}
             </group.Field>

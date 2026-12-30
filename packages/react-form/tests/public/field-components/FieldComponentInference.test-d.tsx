@@ -84,7 +84,13 @@ export function FieldComponentInference({
           >()
           // @ts-expect-error the component can write anything
           void field.Unrestricted
-          return <field.Profile />
+          return (
+            <>
+              <NullableText field={field} />
+              <components.NullableText field={field} />
+              <field.Profile />
+            </>
+          )
         }}
       </form.Field>
       <form.Field name="nickname">
@@ -92,19 +98,47 @@ export function FieldComponentInference({
           expectTypeOf<MatchingKeys<typeof field>>().toEqualTypeOf<
             'NullableText' | 'WriteText'
           >()
-          return <field.NullableText />
+          return (
+            <>
+              {/* @ts-expect-error Length cannot read null */}
+              <Length field={field} />
+              {/* @ts-expect-error Length cannot read null */}
+              <components.Length field={field} />
+              <NullableText field={field} />
+              <components.NullableText field={field} />
+              <field.NullableText />
+            </>
+          )
         }}
       </form.Field>
       <form.Field name="language">
         {(field) => {
           expectTypeOf<MatchingKeys<typeof field>>().toEqualTypeOf<'Length'>()
-          return <field.Length />
+          return (
+            <>
+              {/* @ts-expect-error the editor can write any string */}
+              <Text field={field} />
+              {/* @ts-expect-error the editor can write any string */}
+              <components.Text field={field} />
+              <Length field={field} />
+              <components.Length field={field} />
+              <field.Length />
+            </>
+          )
         }}
       </form.Field>
       <form.Field name="nullableLanguage">
         {(field) => {
           expectTypeOf<MatchingKeys<typeof field>>().toBeNever()
-          return <field.Summary />
+          return (
+            <>
+              {/* @ts-expect-error the editor can write any string */}
+              <NullableText field={field} />
+              {/* @ts-expect-error the editor can write any string */}
+              <components.NullableText field={field} />
+              <field.Summary />
+            </>
+          )
         }}
       </form.Field>
       <form.Field name="optional">
@@ -112,7 +146,17 @@ export function FieldComponentInference({
           expectTypeOf<
             MatchingKeys<typeof field>
           >().toEqualTypeOf<'WriteText'>()
-          return <field.WriteText />
+          return (
+            <>
+              {/* @ts-expect-error the editor cannot read undefined */}
+              <NullableText field={field} />
+              {/* @ts-expect-error the editor cannot read undefined */}
+              <components.NullableText field={field} />
+              <WriteText field={field} />
+              <components.WriteText field={field} />
+              <field.WriteText />
+            </>
+          )
         }}
       </form.Field>
       <form.Field name="unknown">
@@ -121,7 +165,17 @@ export function FieldComponentInference({
             MatchingKeys<typeof field>
           >().toEqualTypeOf<'WriteText'>()
           expectTypeOf(field.Plain).toEqualTypeOf<typeof Text>()
-          return <field.Unrestricted />
+          return (
+            <>
+              {/* @ts-expect-error Length cannot read an unknown value */}
+              <Length field={field} />
+              {/* @ts-expect-error Length cannot read an unknown value */}
+              <components.Length field={field} />
+              <WriteText field={field} />
+              <components.WriteText field={field} />
+              <field.Unrestricted />
+            </>
+          )
         }}
       </form.Field>
       <form.Field name="unchecked">
@@ -129,7 +183,13 @@ export function FieldComponentInference({
           expectTypeOf<MatchingKeys<typeof field>>().toEqualTypeOf<
             keyof typeof components
           >()
-          return <field.Text />
+          return (
+            <>
+              <Text field={field} />
+              <components.Text field={field} />
+              <field.Text />
+            </>
+          )
         }}
       </form.Field>
     </>

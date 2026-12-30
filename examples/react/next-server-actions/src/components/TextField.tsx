@@ -1,12 +1,12 @@
 import { FieldErrors } from './FieldErrors'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 export function TextField({
   field,
   label,
   autoComplete,
 }: {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
   autoComplete?: string
 }) {

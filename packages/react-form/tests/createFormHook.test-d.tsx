@@ -1,33 +1,38 @@
 import React from 'react'
 import { expectTypeOf } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../src'
-import type { ReactComponentTree, ReactFormField } from '../src'
+import type { FormField, ReactComponentTree, ReadonlyFormField } from '../src'
 
 function TextFieldComponent(props: {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }) {
-  return props.label
+  return (
+    <input
+      aria-label={props.label}
+      onChange={(event) => props.field.handleChange(event.target.value)}
+    />
+  )
 }
 
-function NumberFieldComponent(props: { field: ReactFormField<number> }) {
+function NumberFieldComponent(props: { field: ReadonlyFormField<number> }) {
   return String(props.field.value)
 }
 
-function FieldInfoComponent(props: { field: ReactFormField<unknown> }) {
+function FieldInfoComponent(props: { field: ReadonlyFormField }) {
   return String(props.field.value)
 }
 
 const { fieldComponent } = getFormHookHelpers()
-const TextField = fieldComponent.strict()({
+const TextField = fieldComponent.create({
   component: TextFieldComponent,
   replaceProperty: 'field',
 })
-const NumberField = fieldComponent.strict()({
+const NumberField = fieldComponent.create({
   component: NumberFieldComponent,
   replaceProperty: 'field',
 })
-const FieldInfo = fieldComponent.loose()({
+const FieldInfo = fieldComponent.create({
   component: FieldInfoComponent,
   replaceProperty: 'field',
 })
@@ -118,7 +123,10 @@ function NestedFieldComponentTrees() {
         }}
       </form.ArrayField>
       <form.Field name="unknown">
-        {(field) => <field.inputs.text.TextField label="Unknown" />}
+        {(field) => {
+          expectTypeOf<keyof typeof field.inputs.text>().toBeNever()
+          return <field.feedback.FieldInfo />
+        }}
       </form.Field>
       <nestedAppFieldGroup.fields.Field name="name">
         {(field) => (

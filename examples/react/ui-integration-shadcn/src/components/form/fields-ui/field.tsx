@@ -1,10 +1,10 @@
 import { fieldComponent } from '../helpers'
 import type { ComponentProps } from 'react'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 import { Field } from '@/components/ui/field'
 
 interface TanStackFormFieldProps extends ComponentProps<typeof Field> {
-  field: ReactFormField
+  field: ReadonlyFormField
 }
 
 function FormField(props: TanStackFormFieldProps) {
@@ -13,7 +13,7 @@ function FormField(props: TanStackFormFieldProps) {
   return <Field data-invalid={field.meta.isInvalid} {...fieldProps} />
 }
 
-export default fieldComponent.loose()({
+export default fieldComponent.create({
   component: FormField,
   replaceProperty: 'field',
 })

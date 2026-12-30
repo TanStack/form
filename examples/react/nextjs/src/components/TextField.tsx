@@ -1,9 +1,9 @@
 import type { ComponentProps } from 'react'
 import { FieldErrors } from './FieldErrors'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 interface TextFieldProps extends ComponentProps<'input'> {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }
 

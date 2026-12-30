@@ -7,10 +7,9 @@ import * as v from 'valibot'
 import { z } from 'zod'
 
 import { useForm } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
-import type { ReactFormField } from '@tanstack/react-form'
-
-function FieldInfo({ field }: { field: ReactFormField }) {
+function FieldInfo({ field }: { field: ReadonlyFormField }) {
   return (
     <View>
       {field.meta.isTouched && field.meta.isInvalid ? (

@@ -1,17 +1,19 @@
 import React, { lazy, memo } from 'react'
 import { expectTypeOf } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type { FormField } from '../../../src'
 
-function Input(props: {
-  source?: ReactFormField<string> | null
-  label: string
-}) {
-  return props.label
+function Input(props: { source?: FormField<string> | null; label: string }) {
+  return (
+    <input
+      aria-label={props.label}
+      onChange={(event) => props.source?.handleChange(event.target.value)}
+    />
+  )
 }
 
 const { fieldComponent } = getFormHookHelpers()
-const prepare = fieldComponent.strict()
+const prepare = fieldComponent.create
 const MemoInput = memo(Input)
 const LazyInput = lazy(async () => ({ default: Input }))
 const Prepared = prepare({ component: Input, replaceProperty: 'source' })
@@ -31,14 +33,6 @@ const PreparedLazy = prepare({
   replaceProperty: 'source',
 })
 
-// @ts-expect-error the selected key must still be a field prop
-prepare({ component: memo(Input), replaceProperty: 'label' })
-fieldComponent.strict<number>()({
-  component: lazy(async () => ({ default: Input })),
-  // @ts-expect-error an explicit number cannot be injected into a string field prop
-  replaceProperty: 'source',
-})
-
 const { useAppForm } = createFormHook({
   fieldComponents: {
     PropsOnly,
@@ -53,16 +47,8 @@ const { useAppForm } = createFormHook({
       component: lazy(async () => ({ default: Input })),
       replaceProperty: 'source',
     }),
-    BrandedMemo: prepare({ component: MemoInput }),
-    BrandedLazy: prepare({ component: LazyInput }),
-    MemoBranded: memo(prepare({ component: Input })),
-    LazyBranded: lazy(async () => ({ default: prepare({ component: Input }) })),
-    LooseMemo: memo(
-      fieldComponent.loose()({
-        component: Input,
-        replaceProperty: 'source',
-      }),
-    ),
+    MemoInput,
+    LazyInput,
   },
 })
 
@@ -82,9 +68,7 @@ function WrappedFields() {
             <LazyMemo source={field} label="Name" />
             <PreparedMemo source={field} label="Name" />
             <PreparedLazy source={field} label="Name" />
-            {/* @ts-expect-error direct calls require even an originally optional prop */}
             <Prepared label="Missing" />
-            {/* @ts-expect-error memo preserves the required prop */}
             <MemoPrepared label="Missing" />
             <field.MemoPrepared label="Name" />
             <field.PropsOnly label="Name" />
@@ -95,8 +79,8 @@ function WrappedFields() {
             <field.PreparedLazy label="Name" />
             <field.InlineMemo label="Name" />
             <field.InlineLazy label="Name" />
-            <field.BrandedMemo source={field} label="Name" />
-            <field.BrandedLazy source={field} label="Name" />
+            <field.MemoInput source={field} label="Name" />
+            <field.LazyInput source={field} label="Name" />
             {/* @ts-expect-error the registered component supplies source */}
             <field.MemoLazy source={field} label="Name" />
             {/* @ts-expect-error other props are still required */}
@@ -115,19 +99,15 @@ function WrappedFields() {
           expectTypeOf(field).not.toHaveProperty('PreparedLazy')
           expectTypeOf(field).not.toHaveProperty('InlineMemo')
           expectTypeOf(field).not.toHaveProperty('InlineLazy')
-          expectTypeOf(field).not.toHaveProperty('BrandedMemo')
-          expectTypeOf(field).not.toHaveProperty('BrandedLazy')
-          expectTypeOf(field).not.toHaveProperty('MemoBranded')
-          expectTypeOf(field).not.toHaveProperty('LazyBranded')
-          expectTypeOf(field).not.toHaveProperty('LooseMemo')
-          return null
+          return <field.MemoInput label="Plain" />
         }}
       </form.Field>
       <form.Field name="color">
         {(field) => (
           <>
-            <field.LooseMemo label="Color" />
-            {/* @ts-expect-error strict matching excludes a narrower field */}
+            {/* @ts-expect-error a plain component still checks the supplied field */}
+            <field.LazyInput source={field} label="Color" />
+            {/* @ts-expect-error the editor can write arbitrary strings */}
             <field.MemoPrepared label="Color" />
           </>
         )}
