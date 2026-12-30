@@ -189,6 +189,8 @@ export function notifyFieldListener(
     })
   }
 
+  if (trigger === 'arrayChange' && watchedFieldName !== undefined) return
+
   // Listener callbacks can dispose this field after the initial check.
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (!field._isKilled) {

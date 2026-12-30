@@ -3149,6 +3149,22 @@ describe('InternalFieldApi - _notifyListener', () => {
       expect(onArrayChange).not.toHaveBeenCalled()
     })
 
+    it('ignores array copies with the same items in the same order', () => {
+      const listener = vi.fn()
+      const form = new InternalFormApi({ defaultValues })
+      const people = form._getOrCreateFieldApi({
+        name: 'people',
+        listeners: [{ triggers: ['arrayChange'], run: listener }],
+      })
+
+      people.replaceValue(0, defaultValues.people[0]!)
+      expect(listener).not.toHaveBeenCalled()
+
+      people.clearValues()
+      people.clearValues()
+      expect(listener).toHaveBeenCalledOnce()
+    })
+
     it('runs array change listeners when an optional array is set or unset', () => {
       const listener = vi.fn()
       const form = new InternalFormApi({
@@ -3193,6 +3209,31 @@ describe('InternalFieldApi - _notifyListener', () => {
       expect(listener).toHaveBeenCalledWith(
         expect.objectContaining({ value: '', fieldApi: summary }),
       )
+    })
+
+    it('does not forward array changes through an unchanged watched field', () => {
+      const listener = vi.fn()
+      const form = new InternalFormApi({
+        defaultValues: { ...defaultValues, rooms: ['A'], summary: '' },
+      })
+      const rooms = form._getOrCreateFieldApi({
+        name: 'rooms',
+        listeners: [
+          { triggers: ['blur'], watchFields: ['people'], run: vi.fn() },
+        ],
+      })
+      form._getOrCreateFieldApi({
+        name: 'summary',
+        listeners: [
+          { triggers: ['arrayChange'], watchFields: ['rooms'], run: listener },
+        ],
+      })
+
+      form.pushFieldValue('people', { name: 'Carol', tags: [] })
+      expect(listener).not.toHaveBeenCalled()
+
+      rooms.pushValue('B')
+      expect(listener).toHaveBeenCalledOnce()
     })
 
     it('debounces array change listeners', async () => {

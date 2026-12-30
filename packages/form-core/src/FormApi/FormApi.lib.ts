@@ -1,4 +1,4 @@
-import { batch, compareDeep } from '@tanstack/store'
+import { batch, compareDeep, shallow } from '@tanstack/store'
 import {
   callUpdater,
   getBy,
@@ -336,7 +336,8 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
 
       const arrayChanged =
         previousValue !== nextValue &&
-        (Array.isArray(previousValue) || Array.isArray(nextValue))
+        (Array.isArray(previousValue) || Array.isArray(nextValue)) &&
+        (!replacedSameLengthArray || !shallow(previousValue, nextValue))
 
       this._atoms.values.set((prev) => setBy(prev, fieldName, () => nextValue))
       // Same-value writes shouldn't cancel validation
