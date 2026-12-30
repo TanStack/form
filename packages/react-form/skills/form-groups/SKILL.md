@@ -42,6 +42,8 @@ sources:
   - TanStack/form:packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.tsx
   - TanStack/form:packages/react-form/tests/public/validation-execution/group-field-validator-owners.spec.tsx
+  - TanStack/form:packages/react-form/tests/public/validation-execution/PendingFieldValidation.tsx
+  - TanStack/form:packages/react-form/tests/public/validation-execution/can-submit.spec.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataForm.tsx
@@ -162,6 +164,8 @@ export function CheckoutWizard() {
   )
 }
 ```
+
+This example subscribes to `isSubmitting` so users can retry after a failed submission. If editing a field revalidates the step, you can disable Next during validation and while the step has errors. To do so, select `state.canSubmit` in `group.Subscribe` and use `disabled={!canSubmit}` on Next. Keep Back available while the step has errors.
 
 The two address steps have the same value shape, so they share one rendered group and schema. Use distinct group components and schemas when steps have different fields. Keep a stable React key per step when switching group names at the same render position.
 

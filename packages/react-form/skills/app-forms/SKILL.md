@@ -95,9 +95,9 @@ function TextInput({
 
 function SubmitButton({ form, label }: { form: ReactForm; label: string }) {
   return (
-    <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
-      {([canSubmit, isSubmitting]) => (
-        <button type="submit" disabled={!canSubmit || isSubmitting}>
+    <form.Subscribe selector={(state) => state.canSubmit}>
+      {(canSubmit) => (
+        <button type="submit" disabled={!canSubmit}>
           {label}
         </button>
       )}

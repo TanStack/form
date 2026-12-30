@@ -30,6 +30,9 @@ sources:
   - TanStack/form:examples/solid/query-integration/src/App.tsx
   - TanStack/form:examples/svelte/query-integration/src/QueryForm.svelte
   - TanStack/form:packages/form-core/src/FormApi/formState.lib.ts
+  - TanStack/form:packages/form-core/src/FormGroupApi/formGroupState.lib.ts
+  - TanStack/form:packages/form-core/tests/FormApi/validation.spec.ts
+  - TanStack/form:packages/form-core/tests/FormGroupApi/FormGroupApi.spec.ts
   - TanStack/form:packages/form-core/src/utils.lib.ts
   - TanStack/form:packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/submission-cleanup.spec.tsx
@@ -139,9 +142,17 @@ The `onSubmitMeta` option determines the metadata type for callbacks and `handle
 
 Each attempt captures its metadata before listeners and validation start. Updating the default while async validation is pending affects later attempts. The captured metadata reaches that attempt's validators, submit listeners, `onSubmit`, and `onSubmitInvalid`. Other events receive `undefined`; read [validation](../validation/SKILL.md) for event narrowing and metadata-dependent checks.
 
+## Enable a submit button
+
+Use `form.state.canSubmit` to enable a submit button when the form is valid and neither validation nor submission is pending. Also check `form.state.isDirty` if saving requires edits.
+
+For a button that submits one group, use `group.state.canSubmit`. While a shipping field is validating, the shipping group and the form both report `false`. An unrelated billing group can still report `true`.
+
+Calling `handleSubmit()` starts an attempt even when `canSubmit` is false. If users need to submit to reveal hidden errors or rerun submit-only validators, disable the button only while `isSubmitting` is true.
+
 ## Reset one field
 
-Use `field.reset()` or `form.resetField('password')` to restore the default value and clear errors. In React, wrap the call in `onClick={() => field.reset()}` so the click event isn't passed as reset options.
+Use `field.reset()` or `form.resetField('password')` to restore the default value and clear errors. Wrap the call in `() => field.reset()` so an event handler doesn't pass the event as reset options.
 
 To clear a rejected password with an empty default and keep the submission error visible, call `formApi.resetField('password', { keepErrors: true })` in `onSubmitInvalid`. From the field itself, use `field.reset({ keepErrors: true })`. Only that field keeps its errors. Reset still clears subfield errors, resets dirty state, and cancels pending validation.
 
@@ -201,12 +212,12 @@ When adding schema validation or using transformed output, read [schema validati
 
 Do not supply explicit generic arguments to form creation APIs or the `formOptions` helpers. These APIs infer connected value, validator, and callback types. Their generic parameters are library-managed.
 
-| Avoid                                                                          | Why                                                                                                                                                | Use instead                                                                     |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `formOptions<Profile>(...)` or an adapter call such as `useForm<Profile>(...)` | Supplying only a value type does not match the APIs' connected generic parameters. Filling the remaining arguments manually can discard inference. | Type `defaultValues`, or use `strictSchema` or `looseSchema`.                   |
-| `const options: AnyFormOptions = ...`                                          | The annotation erases value, validator, and submission types.                                                                                      | Declare shared options through `formOptions`.                                   |
-| Callback parameters or option objects cast to `any`                            | The cast bypasses checks that should reveal a configuration mismatch.                                                                              | Keep callbacks inside the typed helper call and correct the defaults or schema. |
-| `satisfies Profile` as the only way to widen defaults                          | `satisfies` checks compatibility but does not widen empty arrays or single literals into the intended value type.                                  | Give the defaults an application type.                                          |
+| Avoid                                                 | Why                                                                                                                                                | Use instead                                                                     |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `formOptions<Profile>(...)`                           | Supplying only a value type does not match the APIs' connected generic parameters. Filling the remaining arguments manually can discard inference. | Type `defaultValues`, or use `strictSchema` or `looseSchema`.                   |
+| `const options: AnyFormOptions = ...`                 | The annotation erases value, validator, and submission types.                                                                                      | Declare shared options through `formOptions`.                                   |
+| Callback parameters or option objects cast to `any`   | The cast bypasses checks that should reveal a configuration mismatch.                                                                              | Keep callbacks inside the typed helper call and correct the defaults or schema. |
+| `satisfies Profile` as the only way to widen defaults | `satisfies` checks compatibility but does not widen empty arrays or single literals into the intended value type.                                  | Give the defaults an application type.                                          |
 
 For a value type without a schema, type the defaults:
 
@@ -228,7 +239,7 @@ export const profileOptions = formOptions({
 })
 ```
 
-Application data types and supported utility types can still take explicit type arguments. For example, an adapter utility such as `ReactForm<typeof options>` describes an inferred form. It does not replace inference at the form creation call.
+Application data types and supported utility types can still take explicit type arguments. Let the adapter infer the form type when you create the form.
 
 ## Type recursive values
 
