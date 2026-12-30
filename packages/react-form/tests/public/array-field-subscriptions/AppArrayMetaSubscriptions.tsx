@@ -1,13 +1,13 @@
 import React, { memo } from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
 import { BoundArrayFields } from './GroupArrayMetaSubscriptions'
-import type { ReactFormField } from '../../../src'
+import type { ReadonlyFormField } from '../../../src'
 
 const ArrayMeta = memo(function ArrayMetaComponent({
   field,
   label,
 }: {
-  field: ReactFormField<Array<string>>
+  field: ReadonlyFormField<Array<string>>
   label: string
 }) {
   return (
@@ -20,7 +20,7 @@ const ArrayMeta = memo(function ArrayMetaComponent({
 const { fieldComponent } = getFormHookHelpers()
 const { useAppForm } = createFormHook({
   fieldComponents: {
-    ArrayMeta: fieldComponent.strict()({
+    ArrayMeta: fieldComponent.create({
       component: ArrayMeta,
       replaceProperty: 'field',
     }),

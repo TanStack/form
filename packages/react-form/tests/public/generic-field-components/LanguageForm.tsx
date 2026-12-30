@@ -1,6 +1,6 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers, useForm } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type { FormField, ReadonlyFormField } from '../../../src'
 
 const { fieldComponent } = getFormHookHelpers()
 
@@ -8,7 +8,7 @@ function Choice<T extends string>({
   source,
   value,
 }: {
-  source: ReactFormField<T>
+  source: FormField<T>
   value: T
 }) {
   return (
@@ -35,7 +35,7 @@ interface LabeledChoiceInputProps<TValue, Label> extends LabeledChoiceProps<
   TValue,
   Label
 > {
-  field: ReactFormField<TValue>
+  field: FormField<TValue>
 }
 
 function LabeledChoiceInput<TValue extends string, Label>(
@@ -75,15 +75,15 @@ export function StandaloneChoice() {
   )
 }
 
-function Current({ field }: { field: ReactFormField<'en' | 'fr'> }) {
+function Current({ field }: { field: ReadonlyFormField<'en' | 'fr'> }) {
   return <output>{field.value}</output>
 }
 
 const { useAppForm } = createFormHook({
   fieldComponents: {
-    LanguageChoice,
+    LanguageChoice: React.memo(LanguageChoice),
     LabeledChoice,
-    Current: fieldComponent.strict()({
+    Current: fieldComponent.create({
       component: Current,
       replaceProperty: 'field',
     }),

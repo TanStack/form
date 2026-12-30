@@ -1,13 +1,13 @@
 import React, { Suspense, lazy, memo } from 'react'
 import { createFormHook, getFormHookHelpers, useForm } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type { FormField, ReadonlyFormField } from '../../../src'
 
 function Input({
   source,
   label,
   children,
 }: {
-  source: ReactFormField<string>
+  source: FormField<string>
   label: string
   children?: React.ReactNode
 }) {
@@ -24,7 +24,7 @@ function Input({
 }
 
 const { fieldComponent } = getFormHookHelpers()
-const StringField = fieldComponent.strict()({
+const StringField = fieldComponent.create({
   component: Input,
   replaceProperty: 'source',
 })
@@ -61,31 +61,26 @@ export function DirectField() {
   )
 }
 
-function OptionalValue({ source }: { source?: ReactFormField<string> | null }) {
+function OptionalValue(props: { source?: ReadonlyFormField<string> | null }) {
+  if (!('source' in props)) return <output>omitted</output>
+  const { source } = props
   return <output>{source ? source.value : String(source)}</output>
 }
 
-const OptionalField = fieldComponent.strict()({
+export const OptionalField = fieldComponent.create({
   component: OptionalValue,
   replaceProperty: 'source',
 })
 
 export function ExplicitProps() {
-  const form = useAppForm({ defaultValues: { first: 'Ada', last: 'Lovelace' } })
+  const form = useAppForm({ defaultValues: { first: 'Ada' } })
   return (
     <form.Field name="first">
       {(first) => (
         <first.StringField label="First">
+          <OptionalField />
           <OptionalField source={null} />
           <OptionalField source={undefined} />
-          <form.Field name="last">
-            {(last) => {
-              // A caller can forward a prop that its static type doesn't list.
-              const props = { source: last, label: 'Last' }
-              const forwarded: { label: string } = props
-              return <first.StringField {...forwarded} />
-            }}
-          </form.Field>
         </first.StringField>
       )}
     </form.Field>
@@ -106,7 +101,7 @@ export function createLazyFields(ready: Promise<void>) {
           await ready
           return { default: MemoField }
         }),
-        PreparedLazy: fieldComponent.strict()({
+        PreparedLazy: fieldComponent.create({
           component: lazy(async () => {
             await ready
             return { default: Input }

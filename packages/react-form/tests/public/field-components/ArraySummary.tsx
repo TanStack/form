@@ -1,12 +1,12 @@
 import React, { memo } from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type { ReadonlyFormField } from '../../../src'
 
 function Summary({
   field,
   label,
 }: {
-  field: ReactFormField<Array<string>>
+  field: ReadonlyFormField<Array<string>>
   label: string
 }) {
   return (
@@ -17,7 +17,7 @@ function Summary({
 }
 
 const { fieldComponent } = getFormHookHelpers()
-const prepare = fieldComponent.strict()
+const prepare = fieldComponent.create
 const { useAppForm } = createFormHook({
   fieldComponents: {
     MemoInput: prepare({ component: memo(Summary), replaceProperty: 'field' }),

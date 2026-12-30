@@ -2,6 +2,7 @@ import React from 'react'
 import { expect, it } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
+import { RangeForm } from './Range'
 import { ArraySummary } from './ArraySummary'
 import { StatefulField } from './StatefulField'
 import { AvailableControls, FieldComponents } from './FieldComponents'
@@ -11,6 +12,7 @@ import { SiblingForms } from './SiblingForms'
 import {
   DirectField,
   ExplicitProps,
+  OptionalField,
   NestedFields,
   createLazyFields,
 } from './NestedFields'
@@ -48,13 +50,30 @@ it('accepts an explicit field without an app form provider', async () => {
   await expect.element(name).toHaveValue('Grace')
 })
 
-it('honors explicit props inside a bound control, including a forwarded override', async () => {
+it('allows an omitted field outside a form', async () => {
+  const screen = await render(<OptionalField />)
+  await expect.element(screen.getByText('omitted')).toBeVisible()
+})
+
+it('keeps preparations independent and leaves plain registrations alone', async () => {
+  const screen = await render(<RangeForm />)
+  await expect
+    .element(screen.getByLabelText('Start'))
+    .toHaveTextContent('A to B')
+  await expect.element(screen.getByLabelText('End')).toHaveTextContent('A to B')
+  await expect
+    .element(screen.getByLabelText('Plain'))
+    .toHaveTextContent('B to A')
+  await expect.element(screen.getByText('A', { exact: true })).toBeVisible()
+})
+
+it('inherits the field only when the optional prop is omitted', async () => {
   const screen = await render(<ExplicitProps />)
+  await expect.element(screen.getByText('Ada')).toBeVisible()
+  await screen.getByLabelText('First').fill('Grace')
+  await expect.element(screen.getByText('Grace')).toBeVisible()
   await expect.element(screen.getByText('null')).toBeVisible()
   await expect.element(screen.getByText('undefined')).toBeVisible()
-  await expect.element(screen.getByLabelText('Last')).toHaveValue('Lovelace')
-  await screen.getByLabelText('Last').fill('King')
-  await expect.element(screen.getByLabelText('First')).toHaveValue('Ada')
 })
 
 it('uses the latest outer field when nested lazy controls finish loading', async () => {
@@ -156,7 +175,7 @@ it('lists shared and local controls before first use and after edits', async () 
   await expect.element(labels).toHaveTextContent('Short, Long')
 })
 
-it('injects selected field props and preserves props on branded components', async () => {
+it('injects selected field props and preserves props on plain components', async () => {
   const screen = await render(<FieldComponents />)
 
   await expect.element(screen.getByText('Choose a name')).toBeVisible()

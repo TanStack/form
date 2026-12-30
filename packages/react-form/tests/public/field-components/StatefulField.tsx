@@ -1,12 +1,12 @@
 import React, { memo, useState } from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type { FormField } from '../../../src'
 
 function Editor({
   field,
   reset,
 }: {
-  field: ReactFormField<string>
+  field: FormField<string>
   reset: () => void
 }) {
   const [edits, setEdits] = useState(0)
@@ -33,7 +33,7 @@ const { useAppForm } = createFormHook({
   fieldComponents: {
     inputs: fieldComponent.namespace({
       Editor: memo(
-        fieldComponent.strict()({
+        fieldComponent.create({
           component: Editor,
           replaceProperty: 'field',
         }),

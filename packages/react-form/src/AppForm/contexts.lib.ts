@@ -28,14 +28,3 @@ export function useFormContext() {
 
   return form
 }
-
-export function useFieldContext(): AnyInternalFieldApi {
-  const field = useContext(FieldContext)
-  if (field === null) {
-    throw new Error(
-      'TanStack Form: Pass the field prop directly or render the registered component through its field.',
-    )
-  }
-
-  return field
-}

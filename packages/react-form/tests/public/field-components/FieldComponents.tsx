@@ -1,12 +1,12 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type { FormField, ReadonlyFormField } from '../../../src'
 
 function TextInput({
   field,
   label,
 }: {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }) {
   return (
@@ -20,7 +20,7 @@ function TextInput({
   )
 }
 
-function Summary({ source }: { source: ReactFormField<unknown> }) {
+function Summary({ source }: { source: ReadonlyFormField }) {
   return <output aria-label="Name summary">{String(source.value)}</output>
 }
 
@@ -32,7 +32,7 @@ function Choices<TValue extends string>({
   field,
   options,
 }: {
-  field: ReactFormField<TValue>
+  field: FormField<TValue>
   options: ReadonlyArray<NoInfer<TValue>>
 }) {
   return (
@@ -58,16 +58,16 @@ function Choices<TValue extends string>({
 const { fieldComponent } = getFormHookHelpers()
 const { useAppForm } = createFormHook({
   fieldComponents: {
-    TextInput: fieldComponent.strict()({
+    TextInput: fieldComponent.create({
       component: TextInput,
       replaceProperty: 'field',
     }),
-    Summary: fieldComponent.loose()({
+    Summary: fieldComponent.create({
       component: Summary,
       replaceProperty: 'source',
     }),
-    Description: fieldComponent.strict<string>()({ component: Description }),
-    Choices: fieldComponent.loose<string>()({ component: Choices }),
+    Description,
+    Choices,
   },
 })
 

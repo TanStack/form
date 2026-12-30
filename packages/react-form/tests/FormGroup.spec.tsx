@@ -4,16 +4,13 @@ import { userEvent } from 'vitest/browser'
 import React, { useState } from 'react'
 import { z } from 'zod'
 import { createFormHook, getFormHookHelpers, useForm } from '../src'
-import type { ReactFormField } from '../src'
+import type { FormField, ReadonlyFormField } from '../src'
 
-function FieldNameComp(props: { field: ReactFormField<string> }) {
+function FieldNameComp(props: { field: ReadonlyFormField<string> }) {
   return <span data-testid="app-field-name">{props.field.name}</span>
 }
 
-function TextFieldComp(props: {
-  field: ReactFormField<string>
-  label: string
-}) {
+function TextFieldComp(props: { field: FormField<string>; label: string }) {
   return (
     <label>
       {props.label}
@@ -31,11 +28,11 @@ function TextFieldComp(props: {
 
 const { fieldComponent } = getFormHookHelpers()
 
-const FieldName = fieldComponent.loose()({
+const FieldName = fieldComponent.create({
   component: FieldNameComp,
   replaceProperty: 'field',
 })
-const TextField = fieldComponent.strict()({
+const TextField = fieldComponent.create({
   component: TextFieldComp,
   replaceProperty: 'field',
 })

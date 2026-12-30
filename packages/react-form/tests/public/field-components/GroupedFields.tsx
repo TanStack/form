@@ -1,8 +1,8 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type { ReadonlyFormField } from '../../../src'
 
-function FieldName({ field }: { field: ReactFormField }) {
+function FieldName({ field }: { field: ReadonlyFormField }) {
   return <output>{field.name}</output>
 }
 
@@ -11,7 +11,7 @@ function Replacement() {
 }
 
 const { fieldComponent } = getFormHookHelpers()
-const Name = fieldComponent.loose()({
+const Name = fieldComponent.create({
   component: FieldName,
   replaceProperty: 'field',
 })

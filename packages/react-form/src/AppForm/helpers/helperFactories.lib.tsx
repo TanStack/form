@@ -1,8 +1,8 @@
 import React from 'react'
 import { useValueFieldSubscription } from '../../ReactForm/fieldSubscriptions.lib'
 import {
+  FieldContext,
   FormContext,
-  useFieldContext,
   useFormComponentContext,
   useFormContext,
 } from '../contexts.lib'
@@ -14,7 +14,10 @@ import type {
 import type { FunctionComponent, ReactNode } from 'react'
 import type { ReactForm } from '../../types.public'
 import type { FormContextData } from './formContext.public'
-import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
+import type {
+  AnyInternalFieldApi,
+  AnyInternalFormApi,
+} from '@tanstack/form-core/internals'
 
 type AnyFieldComponent = (props: any) => React.ReactNode
 
@@ -22,17 +25,23 @@ export function wrapField(
   Component: AnyFieldComponent,
   fieldPropKey: string,
 ): AnyFieldComponent {
-  function Injected(props: any) {
-    const field = useValueFieldSubscription(useFieldContext())
-    const newProps = { ...props, [fieldPropKey]: field }
-    return <Component {...newProps} />
+  function Injected({
+    fieldApi,
+    props,
+  }: {
+    fieldApi: AnyInternalFieldApi
+    props: any
+  }) {
+    const field = useValueFieldSubscription(fieldApi)
+    return React.createElement(Component, { ...props, [fieldPropKey]: field })
   }
 
   const Wrapper = function TanStackFormFieldWrapper(props: any) {
-    if (Object.prototype.hasOwnProperty.call(props, fieldPropKey)) {
+    const field = React.useContext(FieldContext)
+    if (field === null || Object.hasOwn(props, fieldPropKey)) {
       return <Component {...props} />
     }
-    return <Injected {...props} />
+    return <Injected fieldApi={field} props={props} />
   }
 
   Wrapper.displayName = 'TanStackForm.FieldComponent'
