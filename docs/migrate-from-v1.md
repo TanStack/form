@@ -1002,7 +1002,7 @@ Replace listener objects keyed by events with arrays of objects containing
 A trigger can be a string or `{ trigger, when }`, and `triggerDebounceMs` can
 be a number or a callback.
 Form listeners support `change`, `blur`, `submit`, `mount`, and `reset`; field
-listeners additionally support `unmount`.
+listeners additionally support `unmount` and `arrayChange`.
 
 ```tsx
 // v2

@@ -508,6 +508,7 @@ skills:
       - dependent value updates and change loops
       - asynchronous work, promises, and AbortSignal
       - explicit field unmount triggers and application-owned form exit policy
+      - array change triggers that ignore edits to item fields
       - automatic event boundaries at form groups
       - onSubmitMeta and event narrowing
     failure_modes:

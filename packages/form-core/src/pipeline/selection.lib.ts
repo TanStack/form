@@ -43,7 +43,8 @@ export function resolveDebounceMs<TContext>(
   event: string,
   createPredicateContext: () => TContext,
 ): number {
-  if (event !== 'change' && event !== 'blur') return 0
+  if (event !== 'change' && event !== 'arrayChange' && event !== 'blur')
+    return 0
   if (definition.triggerDebounceMs === undefined) return 0
 
   if (typeof definition.triggerDebounceMs === 'function') {

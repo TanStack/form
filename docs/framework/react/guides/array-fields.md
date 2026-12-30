@@ -296,3 +296,30 @@ Most uses of `form.ArrayField` focus on individual items. To avoid unnecessary r
   }}
 </form.ArrayField>
 ```
+
+## Listening to array changes
+
+A `'change'` listener on an array field also runs when any of its items' fields change. To only react to changes of the array itself, such as adding, removing, or moving items, use the `'arrayChange'` trigger:
+
+```tsx fixture=guestArrayField
+// ...
+<form.ArrayField
+  name="guests"
+  listeners={[
+    {
+      triggers: ['arrayChange'],
+      run: ({ value }) => {
+        // Runs when a guest is added, but not when a guest's name changes
+        console.log(`The list has ${value.length} guests`)
+      },
+    },
+  ]}
+>
+  {(field) => {
+    /* ... */
+    return null
+  }}
+</form.ArrayField>
+```
+
+This trigger is only available for field listeners. To listen from a different field, add the array's name to `watchFields`.

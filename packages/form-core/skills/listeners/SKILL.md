@@ -71,7 +71,9 @@ Use an ordered `listeners` array of objects with `triggers` and `run`. This is t
 | Form  | `value` contains the form values. `triggerFieldApi` identifies the field for field-originated events and is absent for form-level mount, reset, and submit.     |
 | Field | `value` and `fieldApi` belong to the listening field. Change and blur events also walk up from subfields. `watchFields` adds matching events from other fields. |
 
-Form listeners support `change`, `blur`, `submit`, `mount`, and `reset`. Field listeners also support `unmount`. Connect input changes and blurs to the adapter's field handlers so those events reach the form.
+Form listeners support `change`, `blur`, `submit`, `mount`, and `reset`. Field listeners also support `unmount` and `arrayChange`. Connect input changes and blurs to the adapter's field handlers so those events reach the form.
+
+Use `arrayChange` on an array field to react to added, removed, replaced, or reordered items without also handling edits to each item's fields. It runs only for writes to the array field itself, does not walk up to parent fields, and works through `watchFields`. The same write also causes `change`, so list only one of them. Resetting a field causes `reset`, not `arrayChange`.
 
 Use field `mount` and `unmount` listeners for setup and cleanup tied to a specific field. Switching a control from `firstName` to `lastName` can unmount one field and mount the other. A form `mount` listener won't run again just because the field name changes.
 
@@ -122,7 +124,7 @@ export function draftOptions(
 }
 ```
 
-`triggerDebounceMs` delays change and blur events. A callback can choose the delay from the current scope, for example `({ value }) => value.title ? 300 : 0` on these form options. Repeated matching events restart the delay. Mount, reset, submit, and unmount events run immediately. The `run` callback receives current values when execution begins, rather than a value snapshot from the event that started the delay.
+`triggerDebounceMs` delays change, array change, and blur events. A callback can choose the delay from the current scope, for example `({ value }) => value.title ? 300 : 0` on these form options. Repeated matching events restart the delay. Mount, reset, submit, and unmount events run immediately. The `run` callback receives current values when execution begins, rather than a value snapshot from the event that started the delay.
 
 Return asynchronous work's promise, as the `async` callback does above, so it remains attached to that invocation's lifetime. A newer execution can cancel the previous one, and reset cancels pending work. Forward `signal` to cancellable operations such as `fetch`, and check `signal.aborted` after an `await` before applying a result. Cancellation cannot undo an external write that already completed. Use abort signals for early exits.
 

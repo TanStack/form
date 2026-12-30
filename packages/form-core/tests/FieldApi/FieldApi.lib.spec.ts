@@ -4,6 +4,7 @@ import { InternalFormApi } from '../../src/FormApi/FormApi.lib'
 import { formOptions } from '../../src'
 import { sleep } from '../../src/pipeline/utils.lib'
 import { promiseWithResolvers } from '../test-utils'
+import type { AnyInternalFieldApi } from '../../src/FieldApi/FieldApi.lib'
 
 describe('getOrCreateFieldApi', () => {
   it('applies validators to a field whose value was set before registration', async () => {
@@ -3054,6 +3055,170 @@ describe('InternalFieldApi - _notifyListener', () => {
     )
     expect(unrelatedListener).not.toHaveBeenCalled()
     await vi.runOnlyPendingTimersAsync()
+  })
+
+  describe('when an array changes', () => {
+    const defaultValues = {
+      people: [
+        { name: 'Alice', tags: ['a'] },
+        { name: 'Bob', tags: ['b'] },
+      ],
+    }
+
+    it.each<[string, (field: AnyInternalFieldApi) => void]>([
+      ['pushValue', (field) => field.pushValue({ name: 'Carol', tags: [] })],
+      [
+        'insertValue',
+        (field) => field.insertValue(0, { name: 'Carol', tags: [] }),
+      ],
+      [
+        'replaceValue',
+        (field) => field.replaceValue(0, { name: 'Carol', tags: [] }),
+      ],
+      ['removeValue', (field) => field.removeValue(0)],
+      ['swapValues', (field) => field.swapValues(0, 1)],
+      ['moveValue', (field) => field.moveValue(0, 1)],
+      ['clearValues', (field) => field.clearValues()],
+      [
+        'filterValues',
+        (field) => field.filterValues((person: any) => person.name === 'Bob'),
+      ],
+      [
+        'handleChange',
+        (field) =>
+          field.handleChange((prev: Array<any>) => [...prev].reverse()),
+      ],
+    ])('runs an array change listener once for %s', (_method, changeArray) => {
+      const listener = vi.fn()
+      const form = new InternalFormApi({ defaultValues })
+      const people = form._getOrCreateFieldApi({
+        name: 'people',
+        listeners: [{ triggers: ['arrayChange'], run: listener }],
+      })
+
+      changeArray(people)
+
+      expect(listener).toHaveBeenCalledOnce()
+      expect(listener).toHaveBeenCalledWith(
+        expect.objectContaining({
+          event: 'arrayChange',
+          value: form.getFieldValue('people'),
+          fieldApi: people,
+        }),
+      )
+    })
+
+    it('does not run an array change listener for changes to its items', () => {
+      const onArrayChange = vi.fn()
+      const onChange = vi.fn()
+      const form = new InternalFormApi({ defaultValues })
+      form._getOrCreateFieldApi({
+        name: 'people',
+        listeners: [
+          { triggers: ['arrayChange'], run: onArrayChange },
+          { triggers: ['change'], run: onChange },
+        ],
+      })
+      const name = form._getOrCreateFieldApi({ name: 'people[0].name' })
+      const tags = form._getOrCreateFieldApi({ name: 'people[0].tags' })
+
+      name.handleChange('Carol')
+      tags.pushValue('c')
+      form.setFieldValue('people[1]', { name: 'Dave', tags: [] })
+
+      expect(onChange).toHaveBeenCalledTimes(3)
+      expect(onArrayChange).not.toHaveBeenCalled()
+    })
+
+    it('does not run an array change listener when the array stays the same', () => {
+      const onArrayChange = vi.fn()
+      const onChange = vi.fn()
+      const form = new InternalFormApi({ defaultValues })
+      const people = form._getOrCreateFieldApi({
+        name: 'people',
+        listeners: [
+          { triggers: ['arrayChange'], run: onArrayChange },
+          { triggers: ['change'], run: onChange },
+        ],
+      })
+
+      people.filterValues(() => true)
+      people.handleChange((prev: Array<any>) => prev)
+
+      expect(onChange).toHaveBeenCalledTimes(2)
+      expect(onArrayChange).not.toHaveBeenCalled()
+    })
+
+    it('runs array change listeners when an optional array is set or unset', () => {
+      const listener = vi.fn()
+      const form = new InternalFormApi({
+        defaultValues: { tags: undefined as Array<string> | undefined },
+      })
+      const tags = form._getOrCreateFieldApi({
+        name: 'tags',
+        listeners: [
+          { triggers: ['arrayChange'], run: ({ value }) => listener(value) },
+        ],
+      })
+
+      tags.handleChange(['a'])
+      tags.handleChange(undefined)
+
+      expect(listener.mock.calls).toEqual([[['a']], [undefined]])
+    })
+
+    it('runs array change listeners that watch the array', () => {
+      const listener = vi.fn()
+      const form = new InternalFormApi({
+        defaultValues: { ...defaultValues, summary: '' },
+      })
+      const summary = form._getOrCreateFieldApi({
+        name: 'summary',
+        listeners: [
+          {
+            triggers: ['arrayChange'],
+            watchFields: ['people'],
+            run: listener,
+          },
+        ],
+      })
+      const name = form._getOrCreateFieldApi({ name: 'people[0].name' })
+
+      name.handleChange('Carol')
+      expect(listener).not.toHaveBeenCalled()
+
+      form.swapFieldValues('people', 0, 1)
+
+      expect(listener).toHaveBeenCalledOnce()
+      expect(listener).toHaveBeenCalledWith(
+        expect.objectContaining({ value: '', fieldApi: summary }),
+      )
+    })
+
+    it('debounces array change listeners', async () => {
+      vi.useFakeTimers()
+      const listener = vi.fn()
+      const form = new InternalFormApi({ defaultValues })
+      const people = form._getOrCreateFieldApi({
+        name: 'people',
+        listeners: [
+          {
+            triggers: ['arrayChange'],
+            triggerDebounceMs: 100,
+            run: ({ value }) => listener(value.length),
+          },
+        ],
+      })
+
+      people.removeValue(0)
+      people.removeValue(0)
+      await vi.advanceTimersByTimeAsync(99)
+      expect(listener).not.toHaveBeenCalled()
+
+      await vi.advanceTimersByTimeAsync(1)
+
+      expect(listener.mock.calls).toEqual([[0]])
+    })
   })
 })
 
