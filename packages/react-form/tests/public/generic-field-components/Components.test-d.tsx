@@ -45,3 +45,50 @@ class PickDefinition extends fieldComponent.generic({
 
 export const Pick = PickDefinition.createComponent()
 export type { SelectDefinition, PickDefinition }
+
+interface OptionProps<TValue, Label, Meta> {
+  options: ReadonlyArray<{ value: NoInfer<TValue>; label: Label }>
+  meta: Meta
+  renderLabel: (label: Label, meta: Meta) => string
+}
+
+export interface OptionsInputProps<TValue, Label, Meta> extends OptionProps<
+  TValue,
+  Label,
+  Meta
+> {
+  source: ReactFormField<TValue>
+}
+
+function OptionsInput<TValue extends string, Label, Meta>(
+  props: OptionsInputProps<TValue, Label, Meta>,
+) {
+  return (
+    <>
+      {props.options.map(({ value, label }) => (
+        <button key={value} onClick={() => props.source.handleChange(value)}>
+          {props.renderLabel(label, props.meta)}
+        </button>
+      ))}
+    </>
+  )
+}
+
+export class OptionsDefinition extends fieldComponent.generic({
+  component: OptionsInput,
+  replaceProperty: 'source',
+}) {
+  declare component: <Label, Meta>(
+    props: OptionProps<this['value'], Label, Meta>,
+  ) => React.ReactNode
+}
+
+export const Options = OptionsDefinition.createComponent()
+
+export class StringInputDefinition extends fieldComponent.generic({
+  component: TextInput,
+  replaceProperty: 'field',
+}) {
+  declare component: (props: { label: string }) => React.ReactNode
+}
+export const StringInput = StringInputDefinition.createComponent()

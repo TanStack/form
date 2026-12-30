@@ -1,5 +1,5 @@
 import React from 'react'
-import { Select } from './Components.test-d'
+import { Options, Select } from './Components.test-d'
 import { useAppForm } from './form.test-d'
 
 type Values = {
@@ -26,6 +26,7 @@ export function Consumer() {
     <>
       <form.Field name="firstName">
         {(field) => {
+          void (<field.StringInput label="First name" />)
           // @ts-expect-error label is required
           void (<field.Text />)
           // @ts-expect-error label must be a string
@@ -35,12 +36,66 @@ export function Consumer() {
       </form.Field>
       <form.Field name="language">
         {(field) => {
+          void (
+            <field.Options
+              options={[{ value: 'fr', label: { text: 'French' } }]}
+              meta={{ count: 2 }}
+              renderLabel={(label, meta) => {
+                // @ts-expect-error metadata is inferred separately from the label
+                void meta.text
+                meta.count.toFixed()
+                // @ts-expect-error the inferred label has no flag
+                void label.flag
+                return label.text
+              }}
+            />
+          )
+          void (
+            <field.Options
+              // @ts-expect-error the field only accepts en and fr
+              options={[{ value: 'de', label: 42 }]}
+              meta="currency"
+              renderLabel={(label, meta) =>
+                meta.toUpperCase() + label.toFixed()
+              }
+            />
+          )
+          void (
+            <field.Options
+              // @ts-expect-error the wrapper supplies only the configured source prop
+              source={field}
+              options={[{ value: 'fr', label: 42 }]}
+              meta="language"
+              renderLabel={(label, meta) => meta + label}
+            />
+          )
+          void (
+            <Options
+              source={field}
+              options={[{ value: 'fr', label: 42 }]}
+              meta="language"
+              renderLabel={(label, meta) =>
+                meta.toUpperCase() + label.toFixed()
+              }
+            />
+          )
+          void (
+            <Options
+              source={field}
+              // @ts-expect-error direct usage still checks the field's union
+              options={[{ value: 'de', label: 42 }]}
+              meta="language"
+              renderLabel={(label, meta) => meta + label}
+            />
+          )
           void (<Select source={field} choices={['fr']} />)
           // @ts-expect-error direct usage requires source
           void (<Select choices={['fr']} />)
           // @ts-expect-error source limits the available choices
           void (<Select source={field} choices={['de']} />)
           const value: 'en' | 'fr' = field.value
+          // @ts-expect-error the original input can write any string
+          void field.StringInput
           // @ts-expect-error Text can write any string
           void field.Text
           // @ts-expect-error 'de' belongs to the other field
@@ -70,12 +125,16 @@ export function Consumer() {
       </form.Field>
       <form.Field name="count">
         {(field) => {
+          // @ts-expect-error Options only supports strings
+          void field.Options
           // @ts-expect-error Select only supports strings
           return <field.Select choices={[]} />
         }}
       </form.Field>
       <form.Field name="mixed">
         {(field) => {
+          // @ts-expect-error the renderer cannot accept the numeric part of the union
+          void field.Options
           // @ts-expect-error the entire union must be supported
           return <field.Select choices={[]} />
         }}

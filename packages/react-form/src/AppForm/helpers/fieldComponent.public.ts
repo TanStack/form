@@ -280,7 +280,7 @@ export type GenericFieldComponentRegistration<
  * Describes how a generic component's props depend on the field value type.
  *
  * Extend the class returned by `fieldComponent.generic()` and declare
- * `component` using `this['value']` as the component's type argument.
+ * `component` using `this['value']` for the field's value type.
  *
  * @typeParam TValue - Library-managed. Do not specify explicitly.
  * @typeParam TComponent - Library-managed. Do not specify explicitly.
@@ -296,7 +296,10 @@ export abstract class FieldComponentSpecialization<
    */
   declare readonly value: TValue
 
-  /** The component type for this field, such as `typeof this.input<this['value']>`. */
+  /**
+   * Declare the specialized component including its field prop, or the
+   * signature callers use after the field has been supplied.
+   */
   abstract component: (props: never) => ReactNode
 
   /**
@@ -338,6 +341,25 @@ export abstract class FieldComponentSpecialization<
   }
 }
 
+// A definition with fixed props can intentionally target just one field type.
+// If specializing changes the signature, the input must accept the same
+// specialization of the injected field. Ignore the other props for this check.
+type CheckFieldSpecialization<
+  TInput extends AnyFieldComponent,
+  TKey extends PropertyKey,
+  TBinding extends FieldComponentSpecialization<unknown>,
+  TNarrow = (TBinding & { readonly value: never })['component'],
+> =
+  TInput extends <TValue extends TBinding['value']>(props: {
+    [K in keyof PropsOf<TInput>]: K extends TKey
+      ? ReactFormField<TValue>
+      : never
+  }) => ReactNode
+    ? unknown
+    : [TBinding['component'], TNarrow] extends [TNarrow, TBinding['component']]
+      ? unknown
+      : `The ${TKey & string} prop must use the same value type parameter as the other props`
+
 /**
  * The base class returned by `fieldComponent.generic()`.
  *
@@ -360,7 +382,8 @@ export type GenericFieldComponentBase<
    * @typeParam TBinding - Library-managed. Do not specify explicitly.
    */
   createComponent<TBinding extends FieldComponentSpecialization<unknown>>(
-    this: new () => TBinding,
+    this: (new () => TBinding) &
+      CheckFieldSpecialization<TComponent, TKey, TBinding>,
   ): GenericFieldComponentRegistration<TComponent, TBinding, TKey>
 }
 
@@ -387,6 +410,41 @@ export interface FieldComponentHelper {
    * `value` prop to those two strings.
    *
    * Set `replaceProperty` to the name of the required field prop.
+   *
+   * For multiple type parameters, declare the props callers pass on a field
+   * in a base interface. Extend it with the field prop for the standalone
+   * component. Use the base interface in the definition so each JSX call
+   * infers the remaining type parameters.
+   *
+   * @example
+   * ```tsx
+   * interface SelectProps<TValue, Label> {
+   *   options: ReadonlyArray<{ value: NoInfer<TValue>; label: Label }>
+   *   renderLabel: (label: Label) => ReactNode
+   * }
+   *
+   * interface FormSelectProps<TValue, Label> extends SelectProps<TValue, Label> {
+   *   field: ReactFormField<TValue>
+   * }
+   *
+   * function FormSelect<TValue extends string, Label>(props: FormSelectProps<TValue, Label>) {
+   *   const selected = props.options.find(option => option.value === props.field.value)
+   *   return selected ? props.renderLabel(selected.label) : null
+   * }
+   *
+   * class SelectDefinition extends fieldComponent.generic({
+   *   component: FormSelect,
+   *   replaceProperty: 'field',
+   * }) {
+   *   declare component: <Label>(
+   *     props: SelectProps<this['value'], Label>,
+   *   ) => ReactNode
+   * }
+   * const Select = SelectDefinition.createComponent()
+   * ```
+   *
+   * @remarks
+   * For a component with only a field value parameter, specialize the original function.
    * You can reuse the class body from the example unchanged.
    *
    * @typeParam TComponent - Library-managed. Do not specify explicitly.

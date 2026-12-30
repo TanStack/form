@@ -1,6 +1,6 @@
 import { createFormHook } from '../../../src'
-import { Pick, Select, Text } from './Components.test-d'
+import { Options, Pick, Select, StringInput, Text } from './Components.test-d'
 
 export const { useAppForm } = createFormHook({
-  fieldComponents: { Text, Select, Pick },
+  fieldComponents: { Text, Select, Pick, Options, StringInput },
 })

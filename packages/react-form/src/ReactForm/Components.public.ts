@@ -82,19 +82,29 @@ type ComponentAt<
   TValue,
 > = (TBinding['binding'] & { readonly value: TValue })['component']
 
-type FieldPropAt<TBinding extends GenericBinding, TValue> = Parameters<
-  ComponentAt<TBinding, TValue>
->[0][TBinding['key']]
+type KeyForFieldProp<TKey, TField, TFieldProp> = TField extends TFieldProp
+  ? TKey
+  : never
+
+// Base props leave out the field. Check the original component with it added back.
+type KeyForBaseProps<TKey, TBinding extends GenericBinding, TField, TProps> =
+  TBinding['binding'] extends FieldComponentSpecialization<
+    unknown,
+    (props: TProps & Record<TBinding['key'], TField>) => ReactNode
+  >
+    ? TKey
+    : never
 
 type GenericFieldComponentKey<
   TKey,
   TBinding extends GenericBinding,
   TField extends FieldApi<any, any, any>,
   TValue = TField['value'],
+  TProps = Parameters<ComponentAt<TBinding, TValue>>[0],
 > = [TValue] extends [TBinding['binding']['value']]
-  ? TField extends FieldPropAt<TBinding, TValue>
-    ? TKey
-    : never
+  ? TBinding['key'] extends keyof TProps
+    ? KeyForFieldProp<TKey, TField, TProps[TBinding['key']]>
+    : KeyForBaseProps<TKey, TBinding, TField, TProps>
   : never
 
 type FieldComponentKey<
@@ -112,9 +122,11 @@ type BoundComponentAt<
     TBinding,
     TValue
   >,
-> = (
-  props: BoundFieldProps<Parameters<TComponent>[0], TBinding['key']>,
-) => ReturnType<TComponent>
+  TProps = Parameters<TComponent>[0],
+> = TBinding['key'] extends keyof TProps
+  ? (props: BoundFieldProps<TProps, TBinding['key']>) => ReturnType<TComponent>
+  : // Base props without field were used, so probably multi-generics. Keep the signature
+    TComponent
 
 type FilteredFieldComponents<
   in out TFieldComponents extends ReactComponentTree,

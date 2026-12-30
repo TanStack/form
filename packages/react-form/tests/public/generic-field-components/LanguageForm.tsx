@@ -1,5 +1,5 @@
 import React from 'react'
-import { createFormHook, getFormHookHelpers } from '../../../src'
+import { createFormHook, getFormHookHelpers, useForm } from '../../../src'
 import type { ReactFormField } from '../../../src'
 
 const { fieldComponent } = getFormHookHelpers()
@@ -25,6 +25,56 @@ class LanguageChoiceDefinition extends fieldComponent.generic({
 
 const LanguageChoice = LanguageChoiceDefinition.createComponent()
 
+interface LabeledChoiceProps<TValue, Label> {
+  value: TValue
+  label: Label
+  renderLabel: (label: Label) => string
+}
+
+interface LabeledChoiceInputProps<TValue, Label> extends LabeledChoiceProps<
+  TValue,
+  Label
+> {
+  field: ReactFormField<TValue>
+}
+
+function LabeledChoiceInput<TValue extends string, Label>(
+  props: LabeledChoiceInputProps<TValue, Label>,
+) {
+  return (
+    <button onClick={() => props.field.handleChange(props.value)}>
+      {props.renderLabel(props.label)} ({props.field.value})
+    </button>
+  )
+}
+
+class LabeledChoiceDefinition extends fieldComponent.generic({
+  component: LabeledChoiceInput,
+  replaceProperty: 'field',
+}) {
+  declare component: <Label>(
+    props: LabeledChoiceProps<this['value'], Label>,
+  ) => React.ReactNode
+}
+
+const LabeledChoice = LabeledChoiceDefinition.createComponent()
+
+export function StandaloneChoice() {
+  const form = useForm({ defaultValues: { language: 'fr' } })
+  return (
+    <form.Field name="language">
+      {(field) => (
+        <LabeledChoice
+          field={field}
+          value="en"
+          label="English"
+          renderLabel={(label) => label.toUpperCase()}
+        />
+      )}
+    </form.Field>
+  )
+}
+
 function Current({ field }: { field: ReactFormField<'en' | 'fr'> }) {
   return <output>{field.value}</output>
 }
@@ -32,6 +82,7 @@ function Current({ field }: { field: ReactFormField<'en' | 'fr'> }) {
 const { useAppForm } = createFormHook({
   fieldComponents: {
     LanguageChoice,
+    LabeledChoice,
     Current: fieldComponent.strict()({
       component: Current,
       replaceProperty: 'field',
@@ -48,6 +99,11 @@ export function LanguageForm() {
         <>
           <field.LanguageChoice value="fr" />
           <LanguageChoice source={field} value="en" />
+          <field.LabeledChoice
+            value="fr"
+            label={{ text: 'French' }}
+            renderLabel={(label) => label.text}
+          />
           <field.Current />
         </>
       )}
