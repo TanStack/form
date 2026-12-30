@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm'
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import {
   concatenatePaths,
@@ -7,6 +8,7 @@ import {
   determineFormLevelErrorSourceAndValue,
   evaluate,
   getBy,
+  isSameError,
   makePathArray,
   mergeOpts,
   setBy,
@@ -656,6 +658,47 @@ describe('determineFieldLevelErrorSourceAndValue', () => {
         newSource: 'field',
       })
     })
+  })
+})
+
+describe('isSameError', () => {
+  it('should not treat an array and an array-like object as equal', () => {
+    expect(isSameError(['bad'], { 0: 'bad', length: 1 })).toBe(false)
+  })
+
+  it('should not compare Array subclasses by value', () => {
+    class Errors extends Array<string> {}
+
+    expect(isSameError(Errors.of('bad'), Errors.of('bad'))).toBe(false)
+  })
+
+  it('should compare arrays and plain objects from another realm by value', () => {
+    const foreign = () => runInNewContext('[{ message: "bad" }]')
+
+    expect(isSameError(foreign(), foreign())).toBe(true)
+  })
+
+  it('should compare instances of a class that extends null by reference', () => {
+    class Silent extends null {
+      constructor() {
+        return Object.create(new.target.prototype)
+      }
+    }
+
+    expect(isSameError(new Silent(), new Silent())).toBe(false)
+    expect(isSameError(Object.create(null), Object.create(null))).toBe(true)
+
+    class Disguised extends null {
+      constructor() {
+        return Object.create(new.target.prototype)
+      }
+
+      hasOwnProperty() {
+        return false
+      }
+    }
+
+    expect(isSameError(new Disguised(), new Disguised())).toBe(false)
   })
 })
 

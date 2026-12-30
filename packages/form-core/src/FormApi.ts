@@ -10,6 +10,7 @@ import {
   isFieldInGroup,
   isGlobalFormValidationError,
   isNonEmptyArray,
+  isSameError,
   mergeOpts,
   setBy,
   throttleFormState,
@@ -2065,9 +2066,15 @@ export class FormApi<
             }
           }
 
-          // This conditional check is required, otherwise we get runtime errors.
-          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-          if (currentErrorMap?.[errorMapKey] !== newErrorValue) {
+          // Schemas return new error objects on every run. The form still has
+          // to take ownership of an equal field error so it can clear it.
+          if (
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+            !isSameError(currentErrorMap?.[errorMapKey], newErrorValue) ||
+            (newSource === 'form' &&
+              // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+              currentErrorMapSource?.[errorMapKey] !== 'form')
+          ) {
             this.setFieldMeta(field, (prev = defaultFieldMeta) => ({
               ...prev,
               errorMap: {
@@ -2084,7 +2091,7 @@ export class FormApi<
 
         if (!validateOpts?.dontUpdateFormErrorMap) {
           // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-          if (this.state.errorMap?.[errorMapKey] !== formError) {
+          if (!isSameError(this.state.errorMap?.[errorMapKey], formError)) {
             this.baseStore.setState((prev) => ({
               ...prev,
               errorMap: {
@@ -2282,8 +2289,13 @@ export class FormApi<
                 previousErrorValue: currentErrorMap?.[errorMapKey],
               })
 
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-            if (currentErrorMap?.[errorMapKey] !== newErrorValue) {
+            if (
+              // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+              !isSameError(currentErrorMap?.[errorMapKey], newErrorValue) ||
+              (newSource === 'form' &&
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+                currentErrorMapSource?.[errorMapKey] !== 'form')
+            ) {
               this.setFieldMeta(field, (prev = defaultFieldMeta) => ({
                 ...prev,
                 errorMap: {
@@ -2298,7 +2310,11 @@ export class FormApi<
             }
           }
 
-          if (!validateOpts?.dontUpdateFormErrorMap) {
+          if (
+            !validateOpts?.dontUpdateFormErrorMap &&
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+            !isSameError(this.state.errorMap?.[errorMapKey], formError)
+          ) {
             this.baseStore.setState((prev) => ({
               ...prev,
               errorMap: {
