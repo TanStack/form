@@ -40,14 +40,14 @@ export function wrapField(
   return Wrapper
 }
 
-export function fieldComponentFactory(): (options: {
+export function prepareFieldComponent({
+  component,
+  replaceProperty,
+}: {
   component: AnyFieldComponent
-  replaceProperty?: string
-}) => AnyFieldComponent {
-  return ({ component, replaceProperty }) =>
-    replaceProperty === undefined
-      ? component
-      : wrapField(component, replaceProperty)
+  replaceProperty: string
+}) {
+  return wrapField(component, replaceProperty)
 }
 
 export function prepareFormComponent({

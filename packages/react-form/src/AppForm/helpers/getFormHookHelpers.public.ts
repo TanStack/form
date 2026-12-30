@@ -1,7 +1,7 @@
 import { fieldNamespaceSymbol } from './fieldComponent.lib'
 import {
   createFormContext,
-  fieldComponentFactory,
+  prepareFieldComponent,
   prepareFormComponent,
 } from './helperFactories.lib'
 import { FieldComponentSpecialization } from './fieldComponent.public'
@@ -16,8 +16,7 @@ import type { FormContextHelper } from './formContext.public'
  */
 export interface FormHookHelpers {
   /**
-   * Prepares field components with value-type matching and optional field API
-   * injection. Register the results in `createFormHook`'s `fieldComponents`.
+   * Prepares components to receive a field prop through `fieldComponents`.
    */
   fieldComponent: FieldComponentHelper
   formComponent: FormComponentHelper
@@ -30,8 +29,7 @@ export function getFormHookHelpers(): FormHookHelpers {
     formContext: { create: createFormContext },
     fieldComponent: {
       generic: FieldComponentSpecialization.generic,
-      loose: fieldComponentFactory,
-      strict: fieldComponentFactory,
+      create: prepareFieldComponent,
       namespace: (tree) => ({ [fieldNamespaceSymbol]: tree }),
     } as FieldComponentHelper,
   }

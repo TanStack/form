@@ -4,6 +4,8 @@ import type { AnyReactFormComponentMap } from './AppForm/componentMap.public'
 export const useIsomorphicLayoutEffect =
   typeof window === 'undefined' ? useEffect : useLayoutEffect
 
+export type StringKeys<T> = keyof T & string
+
 /**
  * Similar to `Omit`, but preserves union props.
  */

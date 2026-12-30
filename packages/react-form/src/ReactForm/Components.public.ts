@@ -21,12 +21,7 @@ import type {
   ToFieldError,
   ToFormGroupErrorTypes,
 } from '@tanstack/form-core'
-import type {
-  FunctionComponent,
-  LazyExoticComponent,
-  MemoExoticComponent,
-  ReactNode,
-} from 'react'
+import type { FunctionComponent, ReactNode } from 'react'
 import type {
   FieldComponentNamespace,
   ReactComponentTree,
@@ -38,30 +33,10 @@ import type {
 } from '../AppForm/helpers/fieldComponent.lib'
 import type { FieldComponentSpecialization } from '../AppForm/helpers/fieldComponent.public'
 
-type CompatibleFieldKey<TKey, TBrand, TTargetValue> =
-  unknown extends TTargetValue
-    ? TKey
-    : [TBrand] extends [{ mode: 'strict'; value: infer TExact }]
-      ? [TExact] extends [TTargetValue]
-        ? [TTargetValue] extends [TExact]
-          ? TKey
-          : never
-        : never
-      : [TBrand] extends [{ mode: 'loose'; value: infer TLoose }]
-        ? [TTargetValue] extends [TLoose]
-          ? TKey
-          : never
-        : TKey
-
 type FieldBrandOf<TComponent> =
-  unknown extends FieldComponentMetadataOf<TComponent>
-    ? TComponent extends
-        LazyExoticComponent<infer TInner> | MemoExoticComponent<infer TInner>
-      ? FieldBrandOf<TInner>
-      : TComponent extends FunctionComponent<infer TProps>
-        ? FieldComponentMetadataOf<TProps>
-        : unknown
-    : FieldComponentMetadataOf<TComponent>
+  TComponent extends FunctionComponent<infer TProps>
+    ? FieldComponentMetadataOf<TProps>
+    : unknown
 
 type BoundFieldComponent<TComponent> =
   TComponent extends FunctionComponent<infer TProps>
@@ -113,7 +88,7 @@ type FieldComponentKey<
   TField extends FieldApi<any, any, any>,
 > = TBrand extends GenericBinding
   ? GenericFieldComponentKey<TKey, TBrand, TField>
-  : CompatibleFieldKey<TKey, TBrand, TField['value']>
+  : TKey
 
 type BoundComponentAt<
   TBinding extends GenericBinding,

@@ -28,7 +28,7 @@ When you prepare a component, choose which prop the library will supply for all 
 
 This assumption applies to the following settings:
 
-- `replaceProperty` in `fieldComponent.strict()` and `fieldComponent.loose()`.
+- `replaceProperty` in `fieldComponent.create()`.
 - `replaceProperty` in `formComponent.create()`.
 - `fieldsPropName` in a field group's `bindComponent()`.
 

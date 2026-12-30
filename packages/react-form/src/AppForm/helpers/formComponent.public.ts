@@ -6,7 +6,7 @@ import type {
   ReactFormComponents,
 } from '../componentMap.public'
 import type { TanStackFormApi } from '../../ReactForm/formApiTypes.public'
-import type { OmitProps } from '../../utils.lib'
+import type { OmitProps, StringKeys } from '../../utils.lib'
 
 declare const formComponentSymbol: unique symbol
 
@@ -17,8 +17,6 @@ export type FormComponentProps<TForm> = {
 
 type GetProps<TComponent extends FunctionComponent<any>> =
   TComponent extends FunctionComponent<infer TProps> ? TProps : never
-
-type StringKeys<T> = keyof T & string
 
 type StringProps<TComponent extends FunctionComponent<any>> = StringKeys<
   GetProps<TComponent>

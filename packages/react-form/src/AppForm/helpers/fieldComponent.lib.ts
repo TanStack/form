@@ -4,41 +4,37 @@ declare const fieldComponentSymbol: unique symbol
 
 export const fieldNamespaceSymbol = Symbol('TanStackForm.FieldNamespace')
 
-export type FieldComponentMode = 'strict' | 'loose'
-
 export interface GenericFieldComponentMetadata<
   TBinding,
   TKey extends PropertyKey,
 > {
-  mode: 'generic'
   binding: TBinding
   key: TKey
 }
 
-type FieldComponentMetadata =
-  | { mode: FieldComponentMode; value: unknown; key: PropertyKey }
-  | GenericFieldComponentMetadata<unknown, PropertyKey>
+type PreparedFieldProps<TProps, TMetadata, TMarker> =
+  TMarker extends typeof fieldComponentSymbol
+    ? TProps & { readonly [fieldComponentSymbol]?: TMetadata }
+    : never
 
-export interface FieldComponentBrand<TMetadata extends FieldComponentMetadata> {
-  readonly [fieldComponentSymbol]: TMetadata
-}
+// Things like React.memo drop the component but keep the props.
+// the default of `never` makes sure direct calls doesn't change the props
+// shape.
+type FieldPropsForInference<TProps, TMetadata, TResult> = <
+  TMarker extends typeof fieldComponentSymbol = never,
+>(
+  props: PreparedFieldProps<TProps, TMetadata, TMarker>,
+) => TResult
 
-export type ValueFieldBrand<
-  TMode extends FieldComponentMode,
-  TValue,
-  TKey extends PropertyKey,
-> = FieldComponentBrand<{ mode: TMode; value: TValue; key: TKey }>
-
-export type StrictFieldBrand<
-  TValue,
-  TKey extends PropertyKey,
-> = ValueFieldBrand<'strict', TValue, TKey>
-
-export type LooseFieldBrand<TValue, TKey extends PropertyKey> = ValueFieldBrand<
-  'loose',
-  TValue,
-  TKey
->
+export type PreparedFieldComponent<
+  TComponent extends (props: never) => unknown,
+  TMetadata extends { key: PropertyKey },
+> = TComponent &
+  FieldPropsForInference<
+    Parameters<TComponent>[0],
+    TMetadata,
+    ReturnType<TComponent>
+  >
 
 export type FieldComponentMetadataOf<T> = symbol extends keyof T
   ? unknown
