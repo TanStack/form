@@ -98,7 +98,7 @@ export class TanStackFormGroup<
     })
 
     effect((onCleanup) => {
-      const subscription = this.api.atom.subscribe(() => {
+      const subscription = this.api.store.subscribe(() => {
         this.changeDetector.markForCheck()
       })
       onCleanup(() => subscription.unsubscribe())

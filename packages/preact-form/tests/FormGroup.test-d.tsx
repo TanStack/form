@@ -67,7 +67,7 @@ function FormGroupTypes() {
       ]}
     >
       {(group) => {
-        expectTypeOf(group.atom.get().values.name).toEqualTypeOf<string>()
+        expectTypeOf(group.store.get().values.name).toEqualTypeOf<string>()
         group.state.values.name
         expectTypeOf(group.state.isTouched).toEqualTypeOf<boolean>()
         expectTypeOf(group.state.isDirty).toEqualTypeOf<boolean>()
@@ -85,7 +85,7 @@ function FormGroupTypes() {
           <>
             <group.Field name="name">
               {(field) => {
-                expectTypeOf(field.atom.get().value).toEqualTypeOf<string>()
+                expectTypeOf(field.store.get().value).toEqualTypeOf<string>()
                 expectTypeOf(
                   field.form.state.values.budget,
                 ).toEqualTypeOf<number>()
@@ -95,8 +95,8 @@ function FormGroupTypes() {
                 expectTypeOf<
                   FieldErrorOf<typeof field>
                 >().toEqualTypeOf<GroupValidationError>()
-                // @ts-expect-error public field APIs expose atom, not store
-                field.store
+                // @ts-expect-error public field APIs expose store, not atom
+                field.atom
                 return null
               }}
             </group.Field>
@@ -372,9 +372,11 @@ function RootFieldTypes() {
     },
   })
 
-  expectTypeOf(form.atom.get().values.guestDetails.name).toEqualTypeOf<string>()
-  // @ts-expect-error public form APIs expose atom, not store
-  form.store
+  expectTypeOf(
+    form.store.get().values.guestDetails.name,
+  ).toEqualTypeOf<string>()
+  // @ts-expect-error public form APIs expose store, not atom
+  form.atom
 
   return (
     <form.Field

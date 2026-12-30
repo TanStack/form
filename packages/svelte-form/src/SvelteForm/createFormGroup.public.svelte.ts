@@ -24,7 +24,7 @@ class InternalSvelteFormGroupApi<
   TSubmitReturn,
   any
 > {
-  private readonly reactiveState? = createReactiveState(this.atom)
+  private readonly reactiveState? = createReactiveState(this.store)
 
   override get state() {
     // The base constructor can read state before subclass fields initialize.

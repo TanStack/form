@@ -20,7 +20,7 @@ function createFieldSelection<TSelected>(
     (field, _previous, onCleanup) => {
       meta.value = field.meta
       selected.value = selector(field)
-      const subscription = field.atom.subscribe(() => {
+      const subscription = field.store.subscribe(() => {
         meta.value = field.meta
         const next = selector(field)
         if (!shallow(toRaw(selected.value), next)) selected.value = next

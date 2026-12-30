@@ -133,8 +133,8 @@ function Example() {
     defaultValues: { firstName: '', lastName: '' },
   })
 
-  const firstName = useSelector(form.atom, (state) => state.values.firstName)
-  const lastName = useSelector(form.atom, (state) => state.values.lastName)
+  const firstName = useSelector(form.store, (state) => state.values.firstName)
+  const lastName = useSelector(form.store, (state) => state.values.lastName)
 
   // You can now create derived variables or use it in JSX
   const fullName = React.useMemo(
@@ -158,7 +158,7 @@ function Example() {
 
   // A shallow comparison will compare each element in the given array
   const bothNames = useSelector(
-    form.atom,
+    form.store,
     (state) => [state.values.firstName, state.values.lastName],
     { compare: shallow },
   )

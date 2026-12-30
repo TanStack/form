@@ -22,7 +22,7 @@ describe('InternalFieldGroupApi', () => {
     })
 
     expect(group.getFieldValue('name')).toBe('Tony')
-    expect(group.atom.get()).toEqual({ name: 'Tony' })
+    expect(group.store.get()).toEqual({ name: 'Tony' })
 
     group.setFieldValue('name', 'Rodney')
     expect(form.getFieldValue('name')).toBe('Rodney')
@@ -43,11 +43,11 @@ describe('InternalFieldGroupApi', () => {
     })
 
     expect(group.getFieldValue('profile.name')).toBe('Tony')
-    expect(group.atom.get()).toEqual({ 'profile.name': 'Tony' })
+    expect(group.store.get()).toEqual({ 'profile.name': 'Tony' })
 
     group.setFieldValue('profile.name', 'Updated')
     expect(form.getFieldValue('first.name')).toBe('Updated')
-    expect(group.atom.get()).toEqual({ 'profile.name': 'Updated' })
+    expect(group.store.get()).toEqual({ 'profile.name': 'Updated' })
 
     group.resetField('profile.name')
     expect(group.getFieldValue('profile.name')).toBe('Tony')

@@ -3,7 +3,7 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "0bb02a6cae7dfa1a223f5dfa4fb00c1d5ee50dae40f124df9ce8b83544766e26",
+      "fingerprint": "de2ccdcef6ac1ea4ade5692751d6b86d289a7bd15794f8ac98f9b62a2acaae23",
       "snapshot": {
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
         "examples/lit/query-integration/src/index.ts": "a4542f6acaf0697658181caf49ab0f9e746d9a947eeb1940247bc5058a46c970",
@@ -12,15 +12,15 @@
         "examples/react/query-integration/src/app.tsx": "941fe25bd41a8acab93dedbba8ca501943db5f29c0ed112ca2e28a7b07b5751f",
         "examples/solid/query-integration/src/App.tsx": "5d609f2135f4bd07a9399026e7a4075b4f9c9089501ff471f2c10a097d4bda43",
         "examples/svelte/query-integration/src/QueryForm.svelte": "f081be81f9c76505bd442a6310711a6127ec183a26400675c51eeb4fe22b000b",
-        "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
+        "packages/angular-form/src/inject-form.ts": "184825bce85711de2d900af0e35dc69aeb147c51af94c4536274eddd0f4b8849",
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
         "packages/form-core/skills/form-options/SKILL.md": "21bd6f5defeb1795211d63a1d005e605aee2181e7c0cd486fc0a04922dec58ca",
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "7289c0e1054a802845b5f8cb81749aca369a85dbef783c611e2adb22b184fcc5",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "7642b1f005b3dccb1b90252e5d39cc289c047e94cded724f46862b0dd7f8b0ba",
-        "packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts": "c8a4659c6b374429137c0ed9088d2a526eb07262418f8ded4b52e98374f9834d",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "b4f1461350482fda9a5f35634747fe3935669d0b35c8f1f8c5b352ec0f0ae4e4",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "8399a014fea87bd9a720b2279b9233f7e0886eec5934166cf3fb95a18e9afc3e",
+        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "395897b327d948ab1998a42a3c95fd690702bf55949bf6c1fd1ad9d32e164670",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "1ae1a3226801c128f63560f8bed927ebce4da1d7fad87be6d3a633e30169f4a5",
+        "packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts": "6055cc61972c02282de0863bded72f94fd603d1b8997d93ebc1df5f5abf71723",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "ec28e3d6fe55445d45e09909a29a49460519948bf0e927ae773a62a71560068b",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "6c17e31ae96016a2d4fdef91f3f8c6e6a5a80861bdc9f767dbd84668e1bf6258",
         "packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts": "04041507e9a60d47f181492944a81fb77b153c8474ff6f921d17c37dd2a0d9fa",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
         "packages/form-core/src/FormApi/formOptionsTypes.lib.ts": "6d09fae45523c8e2acbbf8c716b9607ee6d4fd2787fd75c13d29352ccbf74d19",
@@ -33,13 +33,13 @@
         "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
         "packages/form-core/src/utils.lib.ts": "70d42d5041714565dffb51c59127d2a609081c7ab603dc11a20b8a13c57979cf",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
-        "packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts": "5383ef30dc9571af6c9a9829b85534dc5194ed89c7affdbae169dc50a1a4a66b",
+        "packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts": "fff4214f10232b15faac728dfddf84d370f2d88ab42c21ddb6b0502623029366",
         "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "05606b604b033ea6bcb79c5c220f7dadf68160272794fdcfaacc2ff7915429da",
         "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "3094bf08e1f18699e4705ad46aa275610d002880f398768fdb121237d6e80a5e",
         "packages/form-core/tests/FormApi/submission-handling.spec.ts": "189977af5a9a6bb4afebbf1bae8eacc2cc2217421f0e44288d2478e2071a7d8a",
         "packages/form-core/tests/deep-keys.test-d.ts": "a85725c53ed6c377c8f92b1023f56e317ee93757cc501837c0400bb07a7b8ecd",
         "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
-        "packages/lit-form/src/tanstack-form-controller.ts": "b5f497d0fc8cfcc709039b8352f41493fced5177f8f70ed35d86c5ec01d1b9a7",
+        "packages/lit-form/src/tanstack-form-controller.ts": "aa20d737828004c0ccb72567a7ead037a4b2e1aa8096dcdd4b66821e2ce15459",
         "packages/lit-form/src/types.public.ts": "d2e7f243030bdd48c6c183467d8ecdc6210dc152e070fe684291bf2f0e5ae0cf",
         "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "f9459970f7d55d4d38f6a0839923ecbf18fa5804d189d2a36e261eb4d1a06350",
         "packages/preact-form/src/PreactForm/useForm.public.ts": "e951a546f7382eb4bea39540ea02db3a22dbf142beb31da9dcea6b4a43638b1e",
@@ -68,16 +68,17 @@
         "packages/svelte-form/src/types.public.ts": "4bc44b0d79688d64062bba4f9626535e0729d31bfc7dd295187250d516422c92",
         "packages/svelte-form/tests/public/field-components/FormFieldComponents.test-d.svelte": "cff8f430463319a4d00fabd7c70eb6ccea861e83f7308fd199d539d2dba499f6",
         "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "a142ed56023276a06a728b66b7ee4d94cb9f728f770c9405f291645a635d42d0",
-        "packages/vue-form/src/VueForm/fieldView.lib.ts": "6a768758659eb0951f725679e56cffda1b993e5e53b58ae77f6c5815398ba3e2",
+        "packages/vue-form/src/VueForm/fieldView.lib.ts": "7d84041d165744f227c44a8b729e779fe504b45aed93d4fcd3d19752e2344832",
         "packages/vue-form/src/VueForm/useForm.public.ts": "22d231508518c79b80669e15293d43f213873433fe6970fce943543ef1dc7db8",
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "bbec79dd26fb9ede47953b7fba7666615a245338",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/form-core/src/FieldApi/FieldApi.lib.ts, packages/form-core/src/FieldApi/FieldApi.public.ts, packages/form-core/src/FormApi/FormApi.public.ts, packages/form-core/src/FormApi/formState.lib.ts, packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts at bbec79dd26fb9ede47953b7fba7666615a245338"
+        "packages/form-core/skills/form-options/SKILL.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
@@ -123,7 +124,7 @@
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "cb8d6842c320cff9ab9166628be189cfae589f84123662286733d47bfa935865",
+      "fingerprint": "3049056687cfb8230d930787790734712e1ee94d9066c75f3f317a01f9faa8e5",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
@@ -131,8 +132,8 @@
         "docs/overview.md": "d0da1b9af7e03229c48c326c074911aed518726270203ec9d120a8a70cc1eb30",
         "examples/react/basic/src/index.tsx": "d465e5e0adfa91c78e309a28d6f838d0c09d491ae2ceb66619365ff675ffdae8",
         "packages/form-core/skills/validation/SKILL.md": "3ce2ace6135f235c9d0629cf3da036e2147b8f7d8ab76da64518b1ec667f443a",
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "7289c0e1054a802845b5f8cb81749aca369a85dbef783c611e2adb22b184fcc5",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "7642b1f005b3dccb1b90252e5d39cc289c047e94cded724f46862b0dd7f8b0ba",
+        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "395897b327d948ab1998a42a3c95fd690702bf55949bf6c1fd1ad9d32e164670",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "1ae1a3226801c128f63560f8bed927ebce4da1d7fad87be6d3a633e30169f4a5",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
         "packages/form-core/src/FormApi/errorVisibility.public.ts": "249f22d944b5e4611417a15e1b28d71436b0b225e7f071af844b9e875e840694",
         "packages/form-core/src/pipeline/eventContext.lib.ts": "c9f3f88d5af94dd43059661aa3cb6af2f9fa9e78bb852fb804d91969787c53dd",
@@ -156,7 +157,7 @@
         "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
         "packages/form-core/tests/validation/submitMetadata.test-d.ts": "693966f28e9c74657814785e7bcc3243707c549e56b17367bdc24ff841c11698",
         "packages/form-core/tests/validator-error-routing.test-d.ts": "dd4b0c77b74c07ba0f7970da5b6f90eeee9a0e03e4557d34222eaf03e8311782",
-        "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
+        "packages/react-form/src/ReactForm/Components.public.ts": "06e05ff105011e32e01245741f8cf36e21789f187df6f3181d93e7c0ad6105d8",
         "packages/react-form/tests/public/error-visibility/SubmissionVisibility.tsx": "cf3663bcce0fa4edd188edc1be5644e661cc5f71bc09e56e904168f0d07fca4e",
         "packages/react-form/tests/public/error-visibility/error-visibility.spec.tsx": "580d723ada4dde3eb3ba1f1b42c498cc3a65cdde8a3e24ad086a1def02ccd22a",
         "packages/react-form/tests/public/submission-handling/SubmitListenerChanges.tsx": "2c0d4d73a851f6db8992616c4d900b7f3f227204e92c69402b79ec557843ca0f",
@@ -184,34 +185,35 @@
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead",
         "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": "fdad1462e0c25c82ee0ca32ee780e1ec7bad76792fb4934534a36f065ab268ad"
       },
-      "head": "bbec79dd26fb9ede47953b7fba7666615a245338",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/form-core/src/FieldApi/FieldApi.lib.ts, packages/form-core/src/FieldApi/FieldApi.public.ts at bbec79dd26fb9ede47953b7fba7666615a245338"
+        "packages/form-core/skills/validation/SKILL.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8eff92fb92f0953d8d205f7a0871a32a9ab81507975f1829c5299c6379c1c5ff",
+      "fingerprint": "649ec735eca2a791651ff0321b45e9ffc450502108fc38da0cb2a6db768b1564",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
-        "_artifacts/domain_map.yaml": "960fc15c0d36ce6e7a07f26aff98506cee6efabb9d38e0439a2e6c47f354f82f",
-        "_artifacts/skill_spec.md": "2627de9b3a91efc5ebbddce2ef2acd9242f2e165c0e5870811f14e8473666a5b",
-        "_artifacts/skill_tree.yaml": "513f4dd0b5cc39c6367681cb0cc7ecf0b6ef36ee074e4488682abbb8423e0c12",
+        "_artifacts/domain_map.yaml": "1e8666b6c1ee4e5664fae0d19c448cf809889d1b03acdd1cef9990e24422c33c",
+        "_artifacts/skill_spec.md": "13874f079d516360eaaf7163e5674cea42a3d3237ae2e90e4576084793b65b4f",
+        "_artifacts/skill_tree.yaml": "9f3cd5b33a431a0ee160d4769bf0ebc99da3e3c004ec22c91b950ae20eaa0c12",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "513c3f432c8d4b91bd0cd0b5e4754540780a906425afdd583f31662ac8c586c9",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
         "docs/framework/react/guides/field-components.md": "9e91f8ab850a00c23820ac4e74b3da31011d158b0571747338e4c5e236f83925",
-        "docs/framework/react/guides/field-groups.md": "0e664dc02c343b134c11436eb77e5c2e21b9b329f7242ad382a080aa2d7541d0",
+        "docs/framework/react/guides/field-groups.md": "3443a8bdec7c4c49768bbdab0ad0bea81642fb73f9028d5c249be39e81fbf27e",
         "docs/framework/react/guides/form-components.md": "8b0173e50610787cb276db97c70600f502f5d056b3df545e571890444bfc14dd",
-        "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
+        "docs/framework/react/guides/form-state.md": "c44d401a7772f9f77587f47156f2d6e479cecd8ecf91a82a20d54eec8c1b26a6",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/initial-values-and-resetting.md": "799ac5af3a5ced9e8881049763abe15c438074098c1d4aa51725691454bd51e0",
         "docs/framework/react/guides/showing-errors.md": "e29ef3af10de27b726486cddab6c71a50772ea1ca4860cdf551af8775d426e3f",
         "docs/framework/react/guides/splitting-forms.md": "aa9dd754733c21d4e2265defb67798ab6f1b12549faceda1bc3dd03aa15356c2",
         "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
-        "docs/migrate-from-v1.md": "bc49040929750d121125d4b98783b23a3993f148ea1d8eb5ee30098b9691aa56",
+        "docs/migrate-from-v1.md": "94f0ad172daabf29cce23e31180e376397ccd0ef8777814cbe7f4a5737824b5f",
         "docs/overview.md": "d0da1b9af7e03229c48c326c074911aed518726270203ec9d120a8a70cc1eb30",
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
         "examples/lit/query-integration/src/index.ts": "a4542f6acaf0697658181caf49ab0f9e746d9a947eeb1940247bc5058a46c970",
@@ -224,7 +226,7 @@
         "examples/react/basic-splitting-form/src/index.tsx": "b5ee6259ffec9586b05acadc020cdff45764109af6646a6427f9724e268d8177",
         "examples/react/basic-splitting-form/src/sharedForm.ts": "38b1c538d02c1f2238e3c85f82d56b6528d2034ccbf07cc8df596cacb17a71c9",
         "examples/react/basic/src/index.tsx": "d465e5e0adfa91c78e309a28d6f838d0c09d491ae2ceb66619365ff675ffdae8",
-        "examples/react/field-groups/src/fieldGroups/dateRange.tsx": "bcc8e36ded3b37dafa7ea5999c9e1916ad7c79f27e02fff53a3cbdec09dee635",
+        "examples/react/field-groups/src/fieldGroups/dateRange.tsx": "4a616a23f0e62dd4217aac8e44994100733b6d87a7a9ebf3877005b8cd944ee9",
         "examples/react/field-groups/src/fieldGroups/fieldBounds.tsx": "6afc5b4a591858e8f0112be748e9fa808527050e0a037a55e12ae3a79eb6455c",
         "examples/react/field-groups/src/fieldGroups/numberRange.tsx": "fd05d6caf09cf3f1e73450766881719250af5783ed8f3348dc0e99eed7f7d860",
         "examples/react/large-form/src/features/people/emergency-contact.tsx": "d1711ff4981c9d914f40515f7c16e1ab9d0821427770a568c0fee24e0a5468e3",
@@ -257,7 +259,7 @@
         "examples/react/tanstack-start/src/routes/index.tsx": "97dab4dddc0b93a8dae4d5da6fd5af039985770642fb14f08185553f78845d0c",
         "examples/solid/query-integration/src/App.tsx": "5d609f2135f4bd07a9399026e7a4075b4f9c9089501ff471f2c10a097d4bda43",
         "examples/svelte/query-integration/src/QueryForm.svelte": "f081be81f9c76505bd442a6310711a6127ec183a26400675c51eeb4fe22b000b",
-        "packages/angular-form/src/inject-form.ts": "48e55093e1a63260361117af14e0ea5b722edb8321568ff8e7860a416afd7e5a",
+        "packages/angular-form/src/inject-form.ts": "184825bce85711de2d900af0e35dc69aeb147c51af94c4536274eddd0f4b8849",
         "packages/angular-form/src/types.public.ts": "b2b1f9b0a11980eaea22e86c0981c102b9c88ac5f66445f9c58120ab89f128f5",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ec6b0e6905baee584310f50200e56a575d894a2f6afe585719b312d77e625aca",
         "packages/form-core/skills/custom-server-submission/SKILL.md": "4c1c8d0d6ecb17c6ccb9a0176cab4a582e5102e3d6a2a81d6c25dc010dc3bde6",
@@ -266,17 +268,17 @@
         "packages/form-core/skills/schema-validation/SKILL.md": "d8c98e6a09c64cea3a246c19082f4f5979e0e694402df38e1bd817c4b36a3e29",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
         "packages/form-core/skills/validation/SKILL.md": "3ce2ace6135f235c9d0629cf3da036e2147b8f7d8ab76da64518b1ec667f443a",
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "7289c0e1054a802845b5f8cb81749aca369a85dbef783c611e2adb22b184fcc5",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "7642b1f005b3dccb1b90252e5d39cc289c047e94cded724f46862b0dd7f8b0ba",
+        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "395897b327d948ab1998a42a3c95fd690702bf55949bf6c1fd1ad9d32e164670",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "1ae1a3226801c128f63560f8bed927ebce4da1d7fad87be6d3a633e30169f4a5",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
         "packages/form-core/src/FieldApi/fieldState.lib.ts": "c93a94fc2b61e4e781cf6c5f88a484a02f221e68e6572060239d688fe35923e2",
         "packages/form-core/src/FieldApi/fieldTraversal.lib.ts": "dc6ccbd4643ae0b0ad3633f165ec8c57c6912cabcaeb3cd4455d3d6a44e0681c",
         "packages/form-core/src/FieldApi/fieldTree.lib.ts": "de0a90c0ad77f3bc4bee0c5c8075ba010461338cc69271fa4067c2e242f1936e",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
-        "packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts": "c8a4659c6b374429137c0ed9088d2a526eb07262418f8ded4b52e98374f9834d",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "b4f1461350482fda9a5f35634747fe3935669d0b35c8f1f8c5b352ec0f0ae4e4",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "8399a014fea87bd9a720b2279b9233f7e0886eec5934166cf3fb95a18e9afc3e",
+        "packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts": "6055cc61972c02282de0863bded72f94fd603d1b8997d93ebc1df5f5abf71723",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "ec28e3d6fe55445d45e09909a29a49460519948bf0e927ae773a62a71560068b",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "6c17e31ae96016a2d4fdef91f3f8c6e6a5a80861bdc9f767dbd84668e1bf6258",
         "packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts": "6baaa6fd6e9932779d40b176bc3dd38772ed8b68c8fafdb3622f0f7a64ec000d",
         "packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts": "04041507e9a60d47f181492944a81fb77b153c8474ff6f921d17c37dd2a0d9fa",
         "packages/form-core/src/FormApi/array-methods.lib.ts": "64fd1f3c401f1781009a3b672048d02049d5ee3769120d228061c39ec1f82631",
@@ -291,10 +293,10 @@
         "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
         "packages/form-core/src/FormApi/initialFormState.lib.ts": "0d278508527cb29dc83db03635e8a60c4e59942030dabb4025aad7ccc261cc9f",
         "packages/form-core/src/FormApi/initializeForm.lib.ts": "1d827db31aacf306fd9670ab3d1d12c1b8f33c541b89b817f7598ac5c172b2a4",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "ee44c0cd9f35f4907bd9d86e86dac131d38c45c1d424a8840b02412c3159cdd7",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "d2cdf3214e6ce457359e2c92084a9b69fa94263f63a629b21be3bf522302095a",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "b559991e03b074cc419752c393425ccfbd9e1ed09e6dd7a64387cfbd23c0e659",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "b568819bb0a4069faf754415e2f79830ef65315c809fc78d44da69f341cdbadb",
         "packages/form-core/src/FormGroupApi/formGroupReset.lib.ts": "e985d4e47481153e3e686922971e895437f935cee7bc2cf62e764e1ea79b0466",
-        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "b605d35d638c3d69bdec3c84a11ff848e24f8d4b331425c9dc46b87696935aff",
+        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "9b683acf1a127bad9d36bd53091f1fe9aae62bf716b7c693a1a6a92c8813f3e9",
         "packages/form-core/src/deep-keys.public.ts": "4b79d2f21e72ca5810c72bd2e7a821cb8519395939c1d84e6e5ef74230fde05f",
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
         "packages/form-core/src/defaultOptions.public.ts": "ad7a82e0411d736655ed94375063ab0327c066be6e74b66fac91987ff3d48eec",
@@ -328,7 +330,7 @@
         "packages/form-core/src/validation/results/standardSchema.public.ts": "e809cd525d005ba3c4d92bc3edb5c752ce29f63235c44513390b51f6e3ca9117",
         "packages/form-core/src/validation/routedErrors.lib.ts": "089595d848feb81593f70b02afeb88a37cf6b3c02aadd543d509526fb7119682",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
-        "packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts": "5383ef30dc9571af6c9a9829b85534dc5194ed89c7affdbae169dc50a1a4a66b",
+        "packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts": "fff4214f10232b15faac728dfddf84d370f2d88ab42c21ddb6b0502623029366",
         "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "05606b604b033ea6bcb79c5c220f7dadf68160272794fdcfaacc2ff7915429da",
         "packages/form-core/tests/FormApi/array-methods.lib.spec.ts": "0fd303e069876e7477f8f57a76b93f7aeb3d87c320ce1143dba88dee159bc2a5",
         "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "3094bf08e1f18699e4705ad46aa275610d002880f398768fdb121237d6e80a5e",
@@ -343,7 +345,7 @@
         "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
         "packages/form-core/tests/validation/submitMetadata.test-d.ts": "693966f28e9c74657814785e7bcc3243707c549e56b17367bdc24ff841c11698",
         "packages/form-core/tests/validator-error-routing.test-d.ts": "dd4b0c77b74c07ba0f7970da5b6f90eeee9a0e03e4557d34222eaf03e8311782",
-        "packages/lit-form/src/tanstack-form-controller.ts": "b5f497d0fc8cfcc709039b8352f41493fced5177f8f70ed35d86c5ec01d1b9a7",
+        "packages/lit-form/src/tanstack-form-controller.ts": "aa20d737828004c0ccb72567a7ead037a4b2e1aa8096dcdd4b66821e2ce15459",
         "packages/lit-form/src/types.public.ts": "d2e7f243030bdd48c6c183467d8ecdc6210dc152e070fe684291bf2f0e5ae0cf",
         "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "f9459970f7d55d4d38f6a0839923ecbf18fa5804d189d2a36e261eb4d1a06350",
         "packages/preact-form/src/PreactForm/useForm.public.ts": "e951a546f7382eb4bea39540ea02db3a22dbf142beb31da9dcea6b4a43638b1e",
@@ -378,12 +380,12 @@
         "packages/react-form/skills/app-forms/SKILL.md": "a9cc7b03788d0d5a881ffb758ac7f9b9604f545a6c0e0116e5123953bee6d587",
         "packages/react-form/skills/arrays/SKILL.md": "336f02e83dd3edb2c39d7bbe77e4b20044b671471ea2b4cc8deace8410f58094",
         "packages/react-form/skills/async-initial-values/SKILL.md": "8d6ea94f28e62b0c01a9c99adf01050b6af67d012c86e56cb7b50d0e736226c6",
-        "packages/react-form/skills/field-groups/SKILL.md": "e63e9fe13aeee9281598ba5a80490eb49ece2731b3ab9806cc2869639b722a69",
-        "packages/react-form/skills/form-context/SKILL.md": "da54fe8a28a6db801bc596b9e5c70cb8e30830cea1fcbb112c8a7c4e0b0198b1",
-        "packages/react-form/skills/form-groups/SKILL.md": "144df19d4664263a9497eff359d57023018e2bc0eee14ff591881c9736297c1f",
+        "packages/react-form/skills/field-groups/SKILL.md": "8afced0d9aa493b0917896b1769016b4f256579db0d1f9090248c3d6fffc5ec9",
+        "packages/react-form/skills/form-context/SKILL.md": "626a450fb7deda39ea4153636ddbf8843ba7ee769a60a1237c9533140ed6df05",
+        "packages/react-form/skills/form-groups/SKILL.md": "564d367ebd7915eb78301c49be2068f991d2e544629d31727ca3008b512a9bf5",
         "packages/react-form/skills/splitting-forms/SKILL.md": "546513af9767d38baf71c82a34f3fdeb37dd8d83ed9f3a398cf38c32bd008f22",
-        "packages/react-form/skills/subscriptions/SKILL.md": "f85f16d2d8b464ae1db68c84774b837fc37734284de28ad15c2c795a9dda32df",
-        "packages/react-form/src/AppForm/Components.lib.tsx": "a05a69f26f60e5d3c6380dcc941504bde81e27ab02d5a5e65631b73257e4983c",
+        "packages/react-form/skills/subscriptions/SKILL.md": "75ed6a9b71e24b1b29abb476ecf992ca5c59e52777b011edc02b142596cef243",
+        "packages/react-form/src/AppForm/Components.lib.tsx": "4788059be52f7c7a5836ce1d65688d55a5e999cb0a112c4bf029a26926940585",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "2ecb9181736cc142d94120c15fdaac9698f2f1fb6e533944cf43abe1a0a1d60d",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "9cfc68efbb9a923794ddce7ee7db529412f25382702ccfa538b8c26badf144f7",
         "packages/react-form/src/AppForm/contexts.lib.ts": "aa8d88d55a65dfe09ce3a9dc1ecbe031c6ac6258a1e544746a3ea32fd8854822",
@@ -394,24 +396,24 @@
         "packages/react-form/src/AppForm/helpers/getFormHookHelpers.public.ts": "a4f7146f886ec062cc0f25c9198437367fe1aaf9a2bc1f8f887e9d20cf20df28",
         "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "d35540b4e8a46076aeb576fbe83c32b977473da080a3f8bf07d9dc26ee196edf",
         "packages/react-form/src/AppForm/initializeAppForm.lib.ts": "757474d037f9550aef8d75f9d0591f40f83f0a1c2945388f72d8e88cdbda8457",
-        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "e4daaaf6cb3af4b9c9dfa5ceac0ddc5b8f83b6a4025f663065380c0c271f4e24",
+        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "f7482b5c80da00e1f4a5b3ee9f6fe043b5e22766bd8767cbaa5093ddafb1435f",
         "packages/react-form/src/FieldGroup/withFields.public.ts": "653f3a368ebe6eac29715bcc2ec1a1e7b6b0f9e2233dd2977e9e2fc4ef308587",
-        "packages/react-form/src/ReactForm/Components.lib.tsx": "cba848dc0bd38c972ac73bca02e83e3cd07aaf3dd5af6885dd479f6a6fe7f081",
-        "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
+        "packages/react-form/src/ReactForm/Components.lib.tsx": "fed8001ef77620e2f0c5fc4ab5c8f01ffbcb0637bf0aec28f9659b79ec952503",
+        "packages/react-form/src/ReactForm/Components.public.ts": "06e05ff105011e32e01245741f8cf36e21789f187df6f3181d93e7c0ad6105d8",
         "packages/react-form/src/ReactForm/ReactFormApi.lib.tsx": "85f61689e64099bbae1d33c8008d9359af4ec5c1badc880a9338cce38c1d169f",
         "packages/react-form/src/ReactForm/formApiTypes.public.ts": "2e00db590a40b6bf34fae3f9b68990133853205a0a610aa643ef453ebfaa0e7d",
         "packages/react-form/src/ReactForm/useForm.public.ts": "5d847bd5b1cb9471e1eec2747db9cfad7cda9759a49b4cea38a87cd8ca39a530",
-        "packages/react-form/src/Subscribe.public.tsx": "0950e879f9d69e6168f8ce62d7bfcacfe3c60ed2daff4b1d3ded7f68dd374263",
+        "packages/react-form/src/Subscribe.public.tsx": "8a645a0fb49187eb70451b575d60019a81ffc26fbb76f703f89bffc0f93b307f",
         "packages/react-form/src/index.ts": "98fded3044295566347c132d074f37aee2fbf37ecf713f06c9090c375b6d1a94",
         "packages/react-form/src/types.public.ts": "481cbd14d19d0aa77070ecd93522b048949aac859bfcec940062eb68f7bd8883",
         "packages/react-form/src/utils.lib.ts": "7b16d5cb6a957d3fb5caed993e70f9c86156056f0fdc43973a9aa2fada66a38a",
-        "packages/react-form/tests/FieldGroupApi.test-d.tsx": "5634e78c656959e45e36374c384eea362d72676ae21cb0cb93956b08ebc2064f",
-        "packages/react-form/tests/FormGroup.test-d.tsx": "b667c3e988b17160641013948693071347908270eb03ce4135076bbef23946c8",
+        "packages/react-form/tests/FieldGroupApi.test-d.tsx": "059ebc512b76f13f96c43850dc414e7ca1258d813bab49790f2fbc0d2ae567d8",
+        "packages/react-form/tests/FormGroup.test-d.tsx": "ab11c0a7a8ff7f82fe4c6ee5b96a879d19f3fe208428a6b84a92e678b8e63446",
         "packages/react-form/tests/any-api-assignability.test-d.tsx": "c4767222768373731a371aa6a44e2dfefecad843132b001462b690874fef2a95",
         "packages/react-form/tests/createFormHook.test-d.tsx": "454c620865c2fd3a9c57252711bfd140fe115598cd902c80d7a8fd6d35657aaa",
         "packages/react-form/tests/public/array-field-subscriptions/AppArrayMetaSubscriptions.tsx": "da3ba4a6a7b65c364eba06c7ce03c0e51d2e20181365ece9b07732d5ceacf7c5",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "9674452d276fb34ac3191780628ec1f13efa52692794e8698af9364fef8d10c3",
-        "packages/react-form/tests/public/array-field-subscriptions/ArrayMetaSubscription.tsx": "9a88b9d63ef90fa9da640ef7bf3242735e9e19ca31c40a21b6a8f47f5166d330",
+        "packages/react-form/tests/public/array-field-subscriptions/ArrayMetaSubscription.tsx": "c99c6da6429bb0e2bf8bf91d8bc7f6685b0e4349caddf7c455570153df0fca61",
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440",
         "packages/react-form/tests/public/error-visibility/SubmissionVisibility.tsx": "cf3663bcce0fa4edd188edc1be5644e661cc5f71bc09e56e904168f0d07fca4e",
@@ -451,7 +453,7 @@
         "packages/react-form/tests/public/form-hook-options/EmptyOptions.tsx": "a5a35d2b45b39e937e7cb164df35d5295102abbc5c6014208298099c2fdc8f69",
         "packages/react-form/tests/public/form-hook-options/OptionalComponents.test-d.tsx": "9895aa2f25f2f62c394ae4a83b5bf19599df5c37533f333bfe52fa67c3ba6de5",
         "packages/react-form/tests/public/form-hook-options/form-hook-options.spec.tsx": "f2b5ae481acb05b0573e357434ed6f71a47e29014e825ddab653cebd52d4d51d",
-        "packages/react-form/tests/public/form-options/DefaultFieldBoundaries.tsx": "f9d8fd4f8128452dac77f741b77b0e9620de300ce6774d64808e75f700f3c842",
+        "packages/react-form/tests/public/form-options/DefaultFieldBoundaries.tsx": "8860752e85df85323eef49e906b788ba2d5659401a8bc693a7273d7213a55cc2",
         "packages/react-form/tests/public/form-options/DefaultFormVisibility.tsx": "497c0b759ac18c729c5441e538defe618c7652b8311c08733dba0820582bd483",
         "packages/react-form/tests/public/form-options/FieldVisibilityDefaults.tsx": "ea2ad1fc621fc38ceb1edace8bf6be05910773681baeb5edab6d769717ebba5e",
         "packages/react-form/tests/public/form-options/InvalidSubmitDefaults.tsx": "50ed72a5fd21cbb1d37ff165b9be4c09c12c32b484d203f4f1294890c4686511",
@@ -533,41 +535,42 @@
         "packages/svelte-form/tests/public/field-registration/RegistrationForm.svelte": "8ac05f6bc5e7456676c0e97eacbc05ccce12c55215728298256330448f2f195a",
         "packages/svelte-form/tests/public/field-registration/field-registration.spec.ts": "473ab3bc919341cd01e48e2d2e94de2e99c9abca24054ac8d9bcbfd61471696c",
         "packages/svelte-form/tests/public/submission-handling/SubmitMetadata.test-d.svelte": "a142ed56023276a06a728b66b7ee4d94cb9f728f770c9405f291645a635d42d0",
-        "packages/vue-form/src/VueForm/fieldView.lib.ts": "6a768758659eb0951f725679e56cffda1b993e5e53b58ae77f6c5815398ba3e2",
+        "packages/vue-form/src/VueForm/fieldView.lib.ts": "7d84041d165744f227c44a8b729e779fe504b45aed93d4fcd3d19752e2344832",
         "packages/vue-form/src/VueForm/useForm.public.ts": "22d231508518c79b80669e15293d43f213873433fe6970fce943543ef1dc7db8",
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "bbec79dd26fb9ede47953b7fba7666615a245338",
-      "outcome": "no-change",
-      "reason": "Trivial changes",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "updated",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Changed: packages/form-core/src/FieldApi/FieldApi.lib.ts, packages/form-core/src/FieldApi/FieldApi.public.ts, packages/form-core/src/FormApi/FormApi.public.ts, packages/form-core/src/FormApi/formState.lib.ts, packages/form-core/src/types.lib.ts, packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts at bbec79dd26fb9ede47953b7fba7666615a245338"
+        "_artifacts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "b336cbd668c79524d17fbe31e6fcf1a8055f4920356c87a9499e1cb8505ded32",
+      "fingerprint": "d6c50b096af200c107ce2c2ce5991f6b6235dfc439e53193481228d3c2dd955d",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
         "docs/framework/react/guides/field-components.md": "9e91f8ab850a00c23820ac4e74b3da31011d158b0571747338e4c5e236f83925",
         "docs/framework/react/guides/form-components.md": "8b0173e50610787cb276db97c70600f502f5d056b3df545e571890444bfc14dd",
         "examples/react/large-form/src/hooks/form.tsx": "21dd65b4578aaa11e1125e1b6d4c377b70de2ad2552862b8ff4843c277968195",
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "7289c0e1054a802845b5f8cb81749aca369a85dbef783c611e2adb22b184fcc5",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "7642b1f005b3dccb1b90252e5d39cc289c047e94cded724f46862b0dd7f8b0ba",
+        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "395897b327d948ab1998a42a3c95fd690702bf55949bf6c1fd1ad9d32e164670",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "1ae1a3226801c128f63560f8bed927ebce4da1d7fad87be6d3a633e30169f4a5",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "b4f1461350482fda9a5f35634747fe3935669d0b35c8f1f8c5b352ec0f0ae4e4",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "8399a014fea87bd9a720b2279b9233f7e0886eec5934166cf3fb95a18e9afc3e",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "ec28e3d6fe55445d45e09909a29a49460519948bf0e927ae773a62a71560068b",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "6c17e31ae96016a2d4fdef91f3f8c6e6a5a80861bdc9f767dbd84668e1bf6258",
         "packages/form-core/src/FormApi/formOptions.lib.ts": "c0f894844006067fd8131c55062041f663402a18f7bbe8a80cfacdd2d3882026",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "ee44c0cd9f35f4907bd9d86e86dac131d38c45c1d424a8840b02412c3159cdd7",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "d2cdf3214e6ce457359e2c92084a9b69fa94263f63a629b21be3bf522302095a",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "b559991e03b074cc419752c393425ccfbd9e1ed09e6dd7a64387cfbd23c0e659",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "b568819bb0a4069faf754415e2f79830ef65315c809fc78d44da69f341cdbadb",
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
         "packages/form-core/src/defaultOptions.public.ts": "ad7a82e0411d736655ed94375063ab0327c066be6e74b66fac91987ff3d48eec",
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
         "packages/react-form/skills/app-forms/SKILL.md": "a9cc7b03788d0d5a881ffb758ac7f9b9604f545a6c0e0116e5123953bee6d587",
-        "packages/react-form/src/AppForm/Components.lib.tsx": "a05a69f26f60e5d3c6380dcc941504bde81e27ab02d5a5e65631b73257e4983c",
+        "packages/react-form/src/AppForm/Components.lib.tsx": "4788059be52f7c7a5836ce1d65688d55a5e999cb0a112c4bf029a26926940585",
         "packages/react-form/src/AppForm/ReactAppFormApi.lib.ts": "2ecb9181736cc142d94120c15fdaac9698f2f1fb6e533944cf43abe1a0a1d60d",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "9cfc68efbb9a923794ddce7ee7db529412f25382702ccfa538b8c26badf144f7",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "a7a98803760e7274898426ea13230b7e9a86004d07a7a1c98243e8b05277041e",
@@ -603,7 +606,7 @@
         "packages/react-form/tests/public/form-hook-options/EmptyOptions.tsx": "a5a35d2b45b39e937e7cb164df35d5295102abbc5c6014208298099c2fdc8f69",
         "packages/react-form/tests/public/form-hook-options/OptionalComponents.test-d.tsx": "9895aa2f25f2f62c394ae4a83b5bf19599df5c37533f333bfe52fa67c3ba6de5",
         "packages/react-form/tests/public/form-hook-options/form-hook-options.spec.tsx": "f2b5ae481acb05b0573e357434ed6f71a47e29014e825ddab653cebd52d4d51d",
-        "packages/react-form/tests/public/form-options/DefaultFieldBoundaries.tsx": "f9d8fd4f8128452dac77f741b77b0e9620de300ce6774d64808e75f700f3c842",
+        "packages/react-form/tests/public/form-options/DefaultFieldBoundaries.tsx": "8860752e85df85323eef49e906b788ba2d5659401a8bc693a7273d7213a55cc2",
         "packages/react-form/tests/public/form-options/DefaultFormVisibility.tsx": "497c0b759ac18c729c5441e538defe618c7652b8311c08733dba0820582bd483",
         "packages/react-form/tests/public/form-options/FieldVisibilityDefaults.tsx": "ea2ad1fc621fc38ceb1edace8bf6be05910773681baeb5edab6d769717ebba5e",
         "packages/react-form/tests/public/form-options/InvalidSubmitDefaults.tsx": "50ed72a5fd21cbb1d37ff165b9be4c09c12c32b484d203f4f1294890c4686511",
@@ -616,15 +619,16 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1"
       },
-      "head": "bbec79dd26fb9ede47953b7fba7666615a245338",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/form-core/src/FieldApi/FieldApi.lib.ts, packages/form-core/src/FieldApi/FieldApi.public.ts, packages/form-core/src/FormApi/FormApi.public.ts at bbec79dd26fb9ede47953b7fba7666615a245338"
+        "packages/react-form/skills/app-forms/SKILL.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
-      "fingerprint": "21ba32be96be3650aaaadcb2b7ce6f556fddef5e59bbbe31ff04233fe359856d",
+      "fingerprint": "fe7b28f4b181f171e513e813d75902703d5e0d6e7d7daa276a176360b8b1f6dd",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
@@ -635,19 +639,19 @@
         "packages/form-core/tests/FormApi/array-methods.lib.spec.ts": "0fd303e069876e7477f8f57a76b93f7aeb3d87c320ce1143dba88dee159bc2a5",
         "packages/form-core/tests/deep-keys.test-d.ts": "a85725c53ed6c377c8f92b1023f56e317ee93757cc501837c0400bb07a7b8ecd",
         "packages/react-form/skills/arrays/SKILL.md": "336f02e83dd3edb2c39d7bbe77e4b20044b671471ea2b4cc8deace8410f58094",
-        "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
+        "packages/react-form/src/ReactForm/Components.public.ts": "06e05ff105011e32e01245741f8cf36e21789f187df6f3181d93e7c0ad6105d8",
         "packages/react-form/tests/public/array-field-subscriptions/AppArrayMetaSubscriptions.tsx": "da3ba4a6a7b65c364eba06c7ce03c0e51d2e20181365ece9b07732d5ceacf7c5",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "9674452d276fb34ac3191780628ec1f13efa52692794e8698af9364fef8d10c3",
-        "packages/react-form/tests/public/array-field-subscriptions/ArrayMetaSubscription.tsx": "9a88b9d63ef90fa9da640ef7bf3242735e9e19ca31c40a21b6a8f47f5166d330",
+        "packages/react-form/tests/public/array-field-subscriptions/ArrayMetaSubscription.tsx": "c99c6da6429bb0e2bf8bf91d8bc7f6685b0e4349caddf7c455570153df0fca61",
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
         "packages/react-form/skills/arrays/SKILL.md",
-        "INVARIANTS.md"
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "skill:packages/react-form/skills/async-initial-values/SKILL.md": {
@@ -673,38 +677,38 @@
       ]
     },
     "skill:packages/react-form/skills/field-groups/SKILL.md": {
-      "fingerprint": "7364c52d9c3d936e9becea2e20ae9a7b8df6e598d5879f05d0fc2729bf7f4fb8",
+      "fingerprint": "ba5e7704239b91909e5b66744c51ae385e75add924d633b2ccedbeebd6c6d7b3",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
-        "docs/framework/react/guides/field-groups.md": "0e664dc02c343b134c11436eb77e5c2e21b9b329f7242ad382a080aa2d7541d0",
-        "examples/react/field-groups/src/fieldGroups/dateRange.tsx": "bcc8e36ded3b37dafa7ea5999c9e1916ad7c79f27e02fff53a3cbdec09dee635",
+        "docs/framework/react/guides/field-groups.md": "3443a8bdec7c4c49768bbdab0ad0bea81642fb73f9028d5c249be39e81fbf27e",
+        "examples/react/field-groups/src/fieldGroups/dateRange.tsx": "4a616a23f0e62dd4217aac8e44994100733b6d87a7a9ebf3877005b8cd944ee9",
         "examples/react/field-groups/src/fieldGroups/fieldBounds.tsx": "6afc5b4a591858e8f0112be748e9fa808527050e0a037a55e12ae3a79eb6455c",
         "examples/react/field-groups/src/fieldGroups/numberRange.tsx": "fd05d6caf09cf3f1e73450766881719250af5783ed8f3348dc0e99eed7f7d860",
         "examples/react/large-form/src/features/people/emergency-contact.tsx": "d1711ff4981c9d914f40515f7c16e1ab9d0821427770a568c0fee24e0a5468e3",
-        "packages/react-form/skills/field-groups/SKILL.md": "e63e9fe13aeee9281598ba5a80490eb49ece2731b3ab9806cc2869639b722a69",
+        "packages/react-form/skills/field-groups/SKILL.md": "8afced0d9aa493b0917896b1769016b4f256579db0d1f9090248c3d6fffc5ec9",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "a7a98803760e7274898426ea13230b7e9a86004d07a7a1c98243e8b05277041e",
-        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "e4daaaf6cb3af4b9c9dfa5ceac0ddc5b8f83b6a4025f663065380c0c271f4e24",
+        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "f7482b5c80da00e1f4a5b3ee9f6fe043b5e22766bd8767cbaa5093ddafb1435f",
         "packages/react-form/src/FieldGroup/withFields.public.ts": "653f3a368ebe6eac29715bcc2ec1a1e7b6b0f9e2233dd2977e9e2fc4ef308587",
-        "packages/react-form/tests/FieldGroupApi.test-d.tsx": "5634e78c656959e45e36374c384eea362d72676ae21cb0cb93956b08ebc2064f",
+        "packages/react-form/tests/FieldGroupApi.test-d.tsx": "059ebc512b76f13f96c43850dc414e7ca1258d813bab49790f2fbc0d2ae567d8",
         "packages/react-form/tests/public/field-groups/BoundFieldMeta.tsx": "c911b650ae443f5fa1b7accf9e5c0917b45b57b937764bf4932691701f674094",
         "packages/react-form/tests/public/field-groups/DiscriminatedFieldGroupProps.test-d.tsx": "c733ab3dd7b8f7016e44b1f2e68a65630035e2634e485602fb7dbc3613012ee6",
         "packages/react-form/tests/public/field-groups/MemoizedFieldGroup.tsx": "c92a51ac28a42f337a0dce51867eb3d07773cca0ff79a39994278c087fa848dc",
         "packages/react-form/tests/public/field-groups/field-groups.spec.tsx": "332aa8911d3e912bc5f888d1c53ac7251f2b4f9ee367eb44465de36a865bd413"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "updated",
-      "reason": "Clarified that bindComponent takes a single literal name for the binding prop.",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
         "packages/react-form/skills/field-groups/SKILL.md",
-        "INVARIANTS.md"
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "skill:packages/react-form/skills/form-context/SKILL.md": {
-      "fingerprint": "46615fb18ddd99f1d20a3a6748bbd4f76097370a75320a230393e2fac7b46e4f",
+      "fingerprint": "cb2973b3a12ea068bec379fea57c642b998aa80c6f4ca4bc96b5d591ce0a5870",
       "snapshot": {
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
-        "packages/react-form/skills/form-context/SKILL.md": "da54fe8a28a6db801bc596b9e5c70cb8e30830cea1fcbb112c8a7c4e0b0198b1",
+        "packages/react-form/skills/form-context/SKILL.md": "626a450fb7deda39ea4153636ddbf8843ba7ee769a60a1237c9533140ed6df05",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "9cfc68efbb9a923794ddce7ee7db529412f25382702ccfa538b8c26badf144f7",
         "packages/react-form/src/AppForm/contexts.lib.ts": "aa8d88d55a65dfe09ce3a9dc1ecbe031c6ac6258a1e544746a3ea32fd8854822",
         "packages/react-form/src/AppForm/helpers/formContext.public.ts": "f0ab10aa017ef72c164c03707719a5c24de7c5aa7d78d6eeeab1aa963b257db8",
@@ -716,42 +720,42 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "38810b1c2f345ab0ab09c3436d214e917426e6d1d28f841dafe23a79fa0953e2",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6"
       },
-      "head": "97aeb468848644cd04af40b7ffea3db517543b76",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "updated",
-      "reason": "Share options containing local controls with the context and parent form.",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "packages/react-form/src/AppForm/appFormOptions.public.ts",
-        "packages/react-form/src/AppForm/helpers/formContext.public.ts"
+        "packages/react-form/skills/form-context/SKILL.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "1071f979eebfdc89cba438326089b2b39e4f538609f135527f9216c46183c088",
+      "fingerprint": "2ab6590c13f134a45d38210e81d942f62ef94694370f7b398af384b25c49db00",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
-        "docs/framework/react/guides/form-state.md": "9789971edb9d9746ae01db9f094b8de279c57b2ceec7f05063db6bfe7ebbb524",
-        "docs/migrate-from-v1.md": "bc49040929750d121125d4b98783b23a3993f148ea1d8eb5ee30098b9691aa56",
-        "packages/react-form/skills/subscriptions/SKILL.md": "f85f16d2d8b464ae1db68c84774b837fc37734284de28ad15c2c795a9dda32df",
-        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "e4daaaf6cb3af4b9c9dfa5ceac0ddc5b8f83b6a4025f663065380c0c271f4e24",
-        "packages/react-form/src/ReactForm/Components.lib.tsx": "cba848dc0bd38c972ac73bca02e83e3cd07aaf3dd5af6885dd479f6a6fe7f081",
-        "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
-        "packages/react-form/src/Subscribe.public.tsx": "0950e879f9d69e6168f8ce62d7bfcacfe3c60ed2daff4b1d3ded7f68dd374263",
+        "docs/framework/react/guides/form-state.md": "c44d401a7772f9f77587f47156f2d6e479cecd8ecf91a82a20d54eec8c1b26a6",
+        "docs/migrate-from-v1.md": "94f0ad172daabf29cce23e31180e376397ccd0ef8777814cbe7f4a5737824b5f",
+        "packages/react-form/skills/subscriptions/SKILL.md": "75ed6a9b71e24b1b29abb476ecf992ca5c59e52777b011edc02b142596cef243",
+        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "f7482b5c80da00e1f4a5b3ee9f6fe043b5e22766bd8767cbaa5093ddafb1435f",
+        "packages/react-form/src/ReactForm/Components.lib.tsx": "fed8001ef77620e2f0c5fc4ab5c8f01ffbcb0637bf0aec28f9659b79ec952503",
+        "packages/react-form/src/ReactForm/Components.public.ts": "06e05ff105011e32e01245741f8cf36e21789f187df6f3181d93e7c0ad6105d8",
+        "packages/react-form/src/Subscribe.public.tsx": "8a645a0fb49187eb70451b575d60019a81ffc26fbb76f703f89bffc0f93b307f",
         "packages/react-form/src/types.public.ts": "481cbd14d19d0aa77070ecd93522b048949aac859bfcec940062eb68f7bd8883",
         "packages/react-form/tests/public/array-field-subscriptions/AppArrayMetaSubscriptions.tsx": "da3ba4a6a7b65c364eba06c7ce03c0e51d2e20181365ece9b07732d5ceacf7c5",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "9674452d276fb34ac3191780628ec1f13efa52692794e8698af9364fef8d10c3",
-        "packages/react-form/tests/public/array-field-subscriptions/ArrayMetaSubscription.tsx": "9a88b9d63ef90fa9da640ef7bf3242735e9e19ca31c40a21b6a8f47f5166d330",
+        "packages/react-form/tests/public/array-field-subscriptions/ArrayMetaSubscription.tsx": "c99c6da6429bb0e2bf8bf91d8bc7f6685b0e4349caddf7c455570153df0fca61",
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
-      "outcome": "no-change",
-      "reason": "The new invariant concerns prop names in component preparation and binding. This task does not configure those names.",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "updated",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
         "packages/react-form/skills/subscriptions/SKILL.md",
-        "INVARIANTS.md"
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
-      "fingerprint": "1822d3ceb6f9ee73c4a68fee998aedce3333f4337b7674ba54db6cca77be1165",
+      "fingerprint": "cfff604ee03446dbabbef01e748cc57d6fcf99ae6df1666fdcb76a0529ff3657",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "examples/react/multi-step-wizard/src/features/wizard/page.tsx": "ffa1a5c4bbb2ce41cd9d9f24e11924b9bb5c7239c657bf708796493045f24773",
@@ -762,20 +766,20 @@
         "packages/form-core/src/FieldApi/fieldState.lib.ts": "c93a94fc2b61e4e781cf6c5f88a484a02f221e68e6572060239d688fe35923e2",
         "packages/form-core/src/FieldApi/fieldTraversal.lib.ts": "dc6ccbd4643ae0b0ad3633f165ec8c57c6912cabcaeb3cd4455d3d6a44e0681c",
         "packages/form-core/src/FieldApi/fieldTree.lib.ts": "de0a90c0ad77f3bc4bee0c5c8075ba010461338cc69271fa4067c2e242f1936e",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "8399a014fea87bd9a720b2279b9233f7e0886eec5934166cf3fb95a18e9afc3e",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "6c17e31ae96016a2d4fdef91f3f8c6e6a5a80861bdc9f767dbd84668e1bf6258",
         "packages/form-core/src/FormApi/formReset.lib.ts": "86c84314033eb68a35a2ce2ea41b6b4068ebf6a5222f53b42722c0019264000d",
         "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "d2cdf3214e6ce457359e2c92084a9b69fa94263f63a629b21be3bf522302095a",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "b568819bb0a4069faf754415e2f79830ef65315c809fc78d44da69f341cdbadb",
         "packages/form-core/src/FormGroupApi/formGroupReset.lib.ts": "e985d4e47481153e3e686922971e895437f935cee7bc2cf62e764e1ea79b0466",
-        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "b605d35d638c3d69bdec3c84a11ff848e24f8d4b331425c9dc46b87696935aff",
+        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "9b683acf1a127bad9d36bd53091f1fe9aae62bf716b7c693a1a6a92c8813f3e9",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "5e5362464b9ead4430f55e0aecbd65200ae59e2aa689b2f2a31ac164cde059a0",
         "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
         "packages/form-core/src/types.lib.ts": "9636a6003ef30ee546bc544a2d7b5077a23671ae4fe5294962f94f5488abbbc6",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
-        "packages/react-form/skills/form-groups/SKILL.md": "144df19d4664263a9497eff359d57023018e2bc0eee14ff591881c9736297c1f",
-        "packages/react-form/src/ReactForm/Components.lib.tsx": "cba848dc0bd38c972ac73bca02e83e3cd07aaf3dd5af6885dd479f6a6fe7f081",
-        "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
-        "packages/react-form/tests/FormGroup.test-d.tsx": "b667c3e988b17160641013948693071347908270eb03ce4135076bbef23946c8",
+        "packages/react-form/skills/form-groups/SKILL.md": "564d367ebd7915eb78301c49be2068f991d2e544629d31727ca3008b512a9bf5",
+        "packages/react-form/src/ReactForm/Components.lib.tsx": "fed8001ef77620e2f0c5fc4ab5c8f01ffbcb0637bf0aec28f9659b79ec952503",
+        "packages/react-form/src/ReactForm/Components.public.ts": "06e05ff105011e32e01245741f8cf36e21789f187df6f3181d93e7c0ad6105d8",
+        "packages/react-form/tests/FormGroup.test-d.tsx": "ab11c0a7a8ff7f82fe4c6ee5b96a879d19f3fe208428a6b84a92e678b8e63446",
         "packages/react-form/tests/public/field-state/FieldOwners.test-d.tsx": "b2161cd12789ed66afc4f2b66dd7d9848b68a73ec8c484610e97651c2f61e08b",
         "packages/react-form/tests/public/group-events/FullPathGroupField.tsx": "ef5882921e8b6d63e6151c16fad0008075864e057a38ae4c4411af51f19ef2a2",
         "packages/react-form/tests/public/submission-handling/GroupSubmissionErrors.tsx": "3a8c7cd3e46f06db3a70bcaf0280db57dd99e07a643649876159cb7dbaea3cec",
@@ -801,11 +805,12 @@
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "bbec79dd26fb9ede47953b7fba7666615a245338",
-      "outcome": "no-change",
-      "reason": "Trivial changes",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "updated",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Changed: packages/form-core/src/FormApi/FormApi.public.ts, packages/form-core/src/types.lib.ts at bbec79dd26fb9ede47953b7fba7666615a245338"
+        "packages/react-form/skills/form-groups/SKILL.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/react-form/skills/choosing-form-options-modes/SKILL.md": {
@@ -1146,17 +1151,16 @@
       ]
     },
     "source:packages/form-core/tests/FieldGroup/FieldGroupApi.spec.ts": {
-      "fingerprint": "7e2da6614441e2f82edc70721d7fe62f2a18d912391ef0e82ef7fff51902ae58",
+      "fingerprint": "cac92dc38f5e5a2794b35461d089d5b86ca539a80df385c850346c6822ec5300",
       "snapshot": {
-        "packages/form-core/tests/FieldGroup/FieldGroupApi.spec.ts": "669613dc2f44e409c304ce811e2422eb2c265279607e10868f699562b8216733"
+        "packages/form-core/tests/FieldGroup/FieldGroupApi.spec.ts": "5fb96eb13e49e9ca312af3f9b1ee567ac4269881c34852a01dd4dc5ffd23f973"
       },
-      "head": "da61b04f34cebba9eb4687f47a53fef67818e1c6",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Removed an internal helper-identity/null-return assertion. Public field bindings, reuse across form shapes, and mapped read/write behavior remain unchanged, so field-groups guidance needs no edit or additional source mapping.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Read the removed identity-only case and the field-groups skill; no production field-group source changed in the branch.",
-        "Passed pnpm --dir packages/form-core test:types --pretty false and pnpm --dir packages/react-form test:types --pretty false, including the new public CustomFormErrors.test-d.tsx cases and submit-return assertions.",
-        "Passed 124 public React browser checks across normal and Strict Mode for form options, shared forms, validation errors, submission handling, error visibility, and array subscriptions; passed 317 checks in the nine affected core runtime suites with coverage disabled."
+        "packages/form-core/tests/FieldGroup/FieldGroupApi.spec.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/form-core/tests/FormApi/FormApi.lib.spec.ts": {
@@ -1175,18 +1179,16 @@
       ]
     },
     "source:packages/form-core/tests/FormApi/validation.spec.ts": {
-      "fingerprint": "4418d624a058cb31f510313f1d07fb87de6fb76d90647fe018ff187bc5d2eb5e",
+      "fingerprint": "70afca72602b7e0ecca036b3284cfca47ce76ed996031d3ff16ed832c92f6ea4",
       "snapshot": {
-        "packages/form-core/tests/FormApi/validation.spec.ts": "76569dafbc1e38775f405f1637ae1803daf8fa0db66ce8cd7d9c933d3bc2ab57"
+        "packages/form-core/tests/FormApi/validation.spec.ts": "09423081996333400ac2346d7287087ebdddabbdfaba54abcf65c060c5db631c"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The existing core test migrates removed parsing helpers or their result-type expectations to the current parsing/error-map API. The updated schema-validation guidance covers general mutable-map error types and returned errors, while the mapped public parsing/routing cases provide behavioral evidence. This test edit adds no separate task, source dependency, or skill ownership requirement.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Inspected the branch diff for packages/form-core/tests/FormApi/validation.spec.ts; no production change is hidden in the test migration.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "Core internal runtime suites were not rerun; runtime conclusions use the public React cases."
+        "packages/form-core/tests/FormApi/validation.spec.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/form-core/tests/FormGroupApi/FormGroupApi.spec.ts": {
@@ -1297,7 +1299,7 @@
       ]
     },
     "skill:packages/react-form/skills/splitting-forms/SKILL.md": {
-      "fingerprint": "6bc858259be634c4d371c199b8cc0c49b19edad525b6103fd0d6f717bf416875",
+      "fingerprint": "098d3f0f373ea1406d8333824180b919e39a16e59cf199e3833259567b8c06db",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "docs/framework/react/guides/form-components.md": "8b0173e50610787cb276db97c70600f502f5d056b3df545e571890444bfc14dd",
@@ -1311,14 +1313,14 @@
         "examples/react/basic-splitting-form/src/index.css": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "examples/react/basic-splitting-form/src/index.tsx": "b5ee6259ffec9586b05acadc020cdff45764109af6646a6427f9724e268d8177",
         "examples/react/basic-splitting-form/src/sharedForm.ts": "38b1c538d02c1f2238e3c85f82d56b6528d2034ccbf07cc8df596cacb17a71c9",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "7642b1f005b3dccb1b90252e5d39cc289c047e94cded724f46862b0dd7f8b0ba",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "d2cdf3214e6ce457359e2c92084a9b69fa94263f63a629b21be3bf522302095a",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "1ae1a3226801c128f63560f8bed927ebce4da1d7fad87be6d3a633e30169f4a5",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "b568819bb0a4069faf754415e2f79830ef65315c809fc78d44da69f341cdbadb",
         "packages/form-core/src/types.lib.ts": "9636a6003ef30ee546bc544a2d7b5077a23671ae4fe5294962f94f5488abbbc6",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
         "packages/react-form/skills/splitting-forms/SKILL.md": "546513af9767d38baf71c82a34f3fdeb37dd8d83ed9f3a398cf38c32bd008f22",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "9cfc68efbb9a923794ddce7ee7db529412f25382702ccfa538b8c26badf144f7",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "a7a98803760e7274898426ea13230b7e9a86004d07a7a1c98243e8b05277041e",
-        "packages/react-form/src/ReactForm/Components.public.ts": "2a341f76216bf99c732ad64cfe33cc5edaa2b2bb47589876ee0119baeb2a547c",
+        "packages/react-form/src/ReactForm/Components.public.ts": "06e05ff105011e32e01245741f8cf36e21789f187df6f3181d93e7c0ad6105d8",
         "packages/react-form/src/ReactForm/formApiTypes.public.ts": "2e00db590a40b6bf34fae3f9b68990133853205a0a610aa643ef453ebfaa0e7d",
         "packages/react-form/src/index.ts": "98fded3044295566347c132d074f37aee2fbf37ecf713f06c9090c375b6d1a94",
         "packages/react-form/src/types.public.ts": "481cbd14d19d0aa77070ecd93522b048949aac859bfcec940062eb68f7bd8883",
@@ -1331,11 +1333,12 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "38810b1c2f345ab0ab09c3436d214e917426e6d1d28f841dafe23a79fa0953e2",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6"
       },
-      "head": "bbec79dd26fb9ede47953b7fba7666615a245338",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/form-core/src/FieldApi/FieldApi.public.ts, packages/form-core/src/types.lib.ts at bbec79dd26fb9ede47953b7fba7666615a245338"
+        "packages/react-form/skills/splitting-forms/SKILL.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/preact-form/src/AppForm/createFormHookTypes.public.ts": {
@@ -1670,18 +1673,16 @@
       ]
     },
     "source:packages/preact-form/tests/FormGroup.test-d.tsx": {
-      "fingerprint": "cbb330365000ce12997336dd727c8f70f9e81eb095bbdf500d73fde50a29fcfb",
+      "fingerprint": "c746aff57eedcaa608091b93dde2b61ed86cc0cc33bcb4a0e621b7bdfb9ed210",
       "snapshot": {
-        "packages/preact-form/tests/FormGroup.test-d.tsx": "7cc73421d4b39a2e742ccf5564a71a4d2280e377bc08b0aae145128f3be85dfb"
+        "packages/preact-form/tests/FormGroup.test-d.tsx": "a27a08068e3535e9874a02bb4f1e962e1421fffb0cda42b716bc32a1496e67db"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The preact-form test updates explicit generic arguments or string-name expectations for the shared field/group type refactor. Published core guidance already relies on inference and the supported annotation utilities; React-specific skills do not prescribe this adapter's test or component signatures. This does not introduce a new task requiring a skill or supply new evidence for the existing React workflows.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/preact-form/tests/FormGroup.test-d.tsx: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/preact-form/tests/FormGroup.test-d.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:docs/config.json": {
@@ -1736,19 +1737,16 @@
       ]
     },
     "source:docs/framework/angular/guides/validation.md": {
-      "fingerprint": "156015394cbbc2672d84833720870c1502ed03d763e2b5fa36d763c1464c8ce4",
+      "fingerprint": "e10e97e1467a771096bc5678d8ae00aa5824ead544e809ef0a95667002e97868",
       "snapshot": {
-        "docs/framework/angular/guides/validation.md": "2951fc156d7bc763dc5e6f28387dfb134f28f4e8f87fbf08666b23e0e41c13a9"
+        "docs/framework/angular/guides/validation.md": "50cd41bd2cb6a8656e6c9c5e1828c243a6aae7c9aa146255ab68aa4cd2c10e18"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "updated",
-      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Inspected the docs/framework/angular/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "docs/framework/angular/guides/validation.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:docs/framework/angular/quick-start.md": {
@@ -1804,19 +1802,16 @@
       ]
     },
     "source:docs/framework/lit/guides/validation.md": {
-      "fingerprint": "c928a8952785e10087a12cbd387e75c6306daf2f143b1bea10285d6964e280b6",
+      "fingerprint": "f71630b7d7d6833e57ece0c69b584370cc7fd0943b276a1aac7d4b04354ee25a",
       "snapshot": {
-        "docs/framework/lit/guides/validation.md": "a34edcad2b0bb38710db433e0c26f30fd40fdfdb79546a411ccb5ab6ecca27c3"
+        "docs/framework/lit/guides/validation.md": "b8eaef4dd5e82c569d12ad2c5931eb85e9cea9ebcd9cfc9ea772d685bf4c6ee8"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "updated",
-      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Inspected the docs/framework/lit/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "docs/framework/lit/guides/validation.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:docs/framework/lit/quick-start.md": {
@@ -1872,19 +1867,16 @@
       ]
     },
     "source:docs/framework/preact/guides/validation.md": {
-      "fingerprint": "08877f1093388ad9e874d5676dce06a0d680b73d961f5576652fa87d479db030",
+      "fingerprint": "3f88352d6e55ec9f4250f013f8377821bd2b6f97d2a13b78d762c1cf39302e7f",
       "snapshot": {
-        "docs/framework/preact/guides/validation.md": "d9184b7f7184583f208fd7ca295dd707577273574421c49076125c3e7ea1bf2e"
+        "docs/framework/preact/guides/validation.md": "d4d7017d894b2464de02805e6eff0badbf059bfacc3e83ebdc441a78ae6776be"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "updated",
-      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Inspected the docs/framework/preact/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "docs/framework/preact/guides/validation.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:docs/framework/preact/quick-start.md": {
@@ -1954,19 +1946,16 @@
       ]
     },
     "source:docs/framework/react/guides/validation.md": {
-      "fingerprint": "224a52e367f1cc9c4aee6a2b60005949dfba3feb6b5912ad5f9db1fd6855d290",
+      "fingerprint": "50fa9f6c2e1b86583b137725bd715a89da3f0f9e82bd7008661d219913771d65",
       "snapshot": {
-        "docs/framework/react/guides/validation.md": "41bf3fffc554cbcadda9e8ca4aef1c7e57b15c0a72c7aa1aafe22ddcc02d62f3"
+        "docs/framework/react/guides/validation.md": "9d008bd1a9f46a6546dcb2edf783a85166eb8a622c1638faabe434afcaaa44d9"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "updated",
-      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Inspected the docs/framework/react/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "docs/framework/react/guides/validation.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:docs/framework/react/quick-start.md": {
@@ -2022,19 +2011,16 @@
       ]
     },
     "source:docs/framework/solid/guides/validation.md": {
-      "fingerprint": "db3160171af309272d693d7e100d6ab64ec0eb59e1832c76206735c2cd7c3e66",
+      "fingerprint": "e6ac2e8c480eaad38d2f15539c11edd68c7817364cca143de593fab3ee8b7199",
       "snapshot": {
-        "docs/framework/solid/guides/validation.md": "7692e65325e71c94883d8c3283bf5720c6c5baa8e64df45442df558fd4d62a9f"
+        "docs/framework/solid/guides/validation.md": "c19bcf9fd80fd95c54b813fbebe3bcbdd1bec3b086537e74a677df2ba77d5d73"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "updated",
-      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Inspected the docs/framework/solid/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "docs/framework/solid/guides/validation.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:docs/framework/solid/quick-start.md": {
@@ -2090,15 +2076,16 @@
       ]
     },
     "source:docs/framework/svelte/guides/validation.md": {
-      "fingerprint": "9e1d7bf4ff18e508c51ff638b541a2f3316f54884588bdf3c3dc9fc95d215bd6",
+      "fingerprint": "8b5e42ca8d4876e022c23931529ebb20b2975ed2e0af6b1a273c1224c67bba88",
       "snapshot": {
-        "docs/framework/svelte/guides/validation.md": "72ec7ff90e5a94a92a07a99bb3bd3e3c7a87f819359724ff68b1376022fc044b"
+        "docs/framework/svelte/guides/validation.md": "6b5ef025138538d689402f3376ec0150257b0f8bc28da61472b1e4289cb16be1"
       },
-      "head": "200228540c7b7bd8751eea360d81583c11807774",
-      "outcome": "no-change",
-      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "updated",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Changed: docs/framework/svelte/guides/validation.md at 200228540c7b7bd8751eea360d81583c11807774"
+        "docs/framework/svelte/guides/validation.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:docs/framework/svelte/quick-start.md": {
@@ -2153,19 +2140,16 @@
       ]
     },
     "source:docs/framework/vue/guides/validation.md": {
-      "fingerprint": "4a246f48f46f6d1c37d03b0d35b7954bbae22bddb00ccbcbf3c69a8706441db1",
+      "fingerprint": "d43dbbce6c883bb6013ae1eba84cbbddc1c4d8fbe1de6dbe1e8a8e1264a169b2",
       "snapshot": {
-        "docs/framework/vue/guides/validation.md": "f1cac2bc4279c4751c276021456e024ad5c667a8d329025d499d818e3dab3860"
+        "docs/framework/vue/guides/validation.md": "c3a3cbbaeb03abf0c6dc4ff052e513e79fdb3f40490fab480732b95409ccbe83"
       },
-      "head": "b2ea30070d8662732ff2b0648f417304f317a21d",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "updated",
-      "reason": "This guide replaces the removed parseIssues recommendation with the shared schema parsing helpers and returned failure errors. The core schema-validation guidance and its linked validation routing guidance now explain that shared behavior, including the distinction between field and form/group failures. No adapter-specific skill or ownership change is needed.",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Inspected the docs/framework/vue/guides/validation.md branch diff; it only replaces the custom parsing paragraph.",
-        "The existing public React schema-parsing and validator-error-routing suites passed all 216 browser tests across normal and Strict Mode. These cover field/form/group parsing, returned and inspected errors, edited error maps, routing targets and ordering, captured and replacement inputs, synchronous and asynchronous results, local outputs, and submission markers.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both passed, including schema parsing, routing, mutable error-map, output, shared-error, and metadata type cases.",
-        "All seven complete TypeScript fences from the schema-validation and validation skills compiled against the public form-core source entry point under the repository compiler defaults (types: []); files and tsconfig are in /tmp/tanstack-intent-examples-ilkgaR/.",
-        "Runtime verification used the public React adapter. Other adapter suites, server execution, and fresh consumer discovery were not rerun. Core server context and result types were checked by the core type suite."
+        "docs/framework/vue/guides/validation.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:docs/framework/vue/quick-start.md": {
@@ -2718,16 +2702,16 @@
       ]
     },
     "source:examples/preact/field-groups/src/fieldGroups/dateRange.tsx": {
-      "fingerprint": "29e57e494923b823fa41c45854f0ebd6e12a7e2a0c7534fe6d15345823055708",
+      "fingerprint": "cd397da815d8a4991763640b10eb4b4b96b7bb0f10073592b49deff45cca1cc8",
       "snapshot": {
-        "examples/preact/field-groups/src/fieldGroups/dateRange.tsx": "064a5e7fb53c36c3ac6685739c3c5d63f903da6d7fa442a2c3e915bec3433e5c"
+        "examples/preact/field-groups/src/fieldGroups/dateRange.tsx": "b0e467c3f5cabcd1f0af106806c003899c7ea9dd360262bd22adc402f2497122"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
-      "outcome": "no-change",
-      "reason": "This preact example migrates its annotation helpers/shared aliases; the Lit query example additionally types controller updates through shared options. It does not change the shared options or validation task covered by the core skills. Adapter rendering workflows remain an explicit planning gap, so no new skill or redundant source mapping is justified.",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "updated",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Inspected the branch diff for examples/preact/field-groups/src/fieldGroups/dateRange.tsx against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Compared the example/doc diff with its adapter-owned annotation definitions; reviewed Solid accessor and Lit controller/update semantics where applicable. No runtime check of this adapter example was run."
+        "examples/preact/field-groups/src/fieldGroups/dateRange.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:examples/preact/large-form/src/components/text-fields.tsx": {
@@ -3051,17 +3035,16 @@
       ]
     },
     "source:examples/react/ui-integration-dnd-kit/src/twoLists/index.tsx": {
-      "fingerprint": "c164fd002aa4240fb1f6b7d49f61a906456271601b890146ef6a3a3245bf7ccf",
+      "fingerprint": "a566ed0afca72558d185921da228c1513ad80091c0657a32fdc37d695cc785ab",
       "snapshot": {
-        "examples/react/ui-integration-dnd-kit/src/twoLists/index.tsx": "be40acc281f2088fb32b345d7bd55e4d976969637cd77aadb1fb26a8a4f577aa"
+        "examples/react/ui-integration-dnd-kit/src/twoLists/index.tsx": "e745433f1fb77b4caf53824d318a3b3d443b1187137ec1617ba90bc69e8f2e1a"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
-      "outcome": "no-change",
-      "reason": "This example migrates reusable fields/status controls to ReactFormField/ReactForm or exports the shared options-derived form alias. The updated splitting-forms and app-forms skills already cover those annotations and typed component props; schema/options/subscription guidance still matches. Existing mapped examples and public type cases provide the same evidence, so another mapping adds no distinct claim.",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "updated",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Inspected the branch diff for examples/react/ui-integration-dnd-kit/src/twoLists/index.tsx against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both pass, including public shared-form, submission-error, registered-component, and assignability cases.",
-        "All 26 exact TypeScript/TSX examples from the 11 published skills and schema-provider reference compile with pnpm exec tsc --project /tmp/form-intent-type-examples/tsconfig.json against public source entry points and installed schema providers. The disposable application config inherits repository defaults, disables declaration emission, and does not enable exactOptionalPropertyTypes."
+        "examples/react/ui-integration-dnd-kit/src/twoLists/index.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:examples/react/ui-integration-shadcn/src/app/booking/shared-form.tsx": {
@@ -3233,17 +3216,16 @@
       ]
     },
     "source:examples/react/ui-integration-shadcn/src/components/form/form-ui/submit-button.tsx": {
-      "fingerprint": "9dc8dbda42269ba21418567956be4b555e0165fb753ff37bd517febad233e86e",
+      "fingerprint": "42dbb4fa03cef032c2cfb49c418d327c25c1b5e1b5855dd2d8d77dfa5b5940aa",
       "snapshot": {
-        "examples/react/ui-integration-shadcn/src/components/form/form-ui/submit-button.tsx": "ded6c72b095803d1db9d0a17493eb2107c32ba978e16e9e2dfb6638f5c5051da"
+        "examples/react/ui-integration-shadcn/src/components/form/form-ui/submit-button.tsx": "380f64e0ab884b4f332c19dee7562e00e2654195d3ad5cf27ada8caa632c3492"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
-      "outcome": "no-change",
-      "reason": "This example migrates reusable fields/status controls to ReactFormField/ReactForm or exports the shared options-derived form alias. The updated splitting-forms and app-forms skills already cover those annotations and typed component props; schema/options/subscription guidance still matches. Existing mapped examples and public type cases provide the same evidence, so another mapping adds no distinct claim.",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "updated",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Inspected the branch diff for examples/react/ui-integration-shadcn/src/components/form/form-ui/submit-button.tsx against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "pnpm --dir packages/form-core test:types and pnpm --dir packages/react-form test:types both pass, including public shared-form, submission-error, registered-component, and assignability cases.",
-        "All 26 exact TypeScript/TSX examples from the 11 published skills and schema-provider reference compile with pnpm exec tsc --project /tmp/form-intent-type-examples/tsconfig.json against public source entry points and installed schema providers. The disposable application config inherits repository defaults, disables declaration emission, and does not enable exactOptionalPropertyTypes."
+        "examples/react/ui-integration-shadcn/src/components/form/form-ui/submit-button.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:examples/react/ui-integration-shadcn/src/components/form/wrappers/text-field.tsx": {
@@ -3365,16 +3347,16 @@
       ]
     },
     "source:examples/solid/field-groups/src/fieldGroups/dateRange.tsx": {
-      "fingerprint": "95d1ac8ff3924d22652d1621c82d2c1f4f9213a6a6c4d4fa8491381b91570179",
+      "fingerprint": "2360e08a3817d6e09e81a079bedfcab1434e2e415af71541acebd500c4306afb",
       "snapshot": {
-        "examples/solid/field-groups/src/fieldGroups/dateRange.tsx": "543c1c7970a0d7ffbfbfd60bca8ca4372ea2dc4ee7a6e6d055a36e79bda9c603"
+        "examples/solid/field-groups/src/fieldGroups/dateRange.tsx": "10adbd7a474a018b47a82f48335301c36792064b7a50bab69141fa842a749ce3"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
-      "outcome": "no-change",
-      "reason": "This solid example migrates its annotation helpers/shared aliases; the Lit query example additionally types controller updates through shared options. It does not change the shared options or validation task covered by the core skills. Adapter rendering workflows remain an explicit planning gap, so no new skill or redundant source mapping is justified.",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "updated",
+      "reason": "Updated subscription guidance to use .store.",
       "evidence": [
-        "Inspected the branch diff for examples/solid/field-groups/src/fieldGroups/dateRange.tsx against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Compared the example/doc diff with its adapter-owned annotation definitions; reviewed Solid accessor and Lit controller/update semantics where applicable. No runtime check of this adapter example was run."
+        "examples/solid/field-groups/src/fieldGroups/dateRange.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:examples/solid/large-form/src/components/text-fields.tsx": {
@@ -3924,18 +3906,16 @@
       ]
     },
     "source:packages/angular-form/src/tanstack-field.ts": {
-      "fingerprint": "5d66353fb9d4c6bb295256d64ad23b8c40e9da4dbb669f7b7f8326da92c45588",
+      "fingerprint": "02dfe4b4c222af6ceba5fb640201706166c0a0c63003cbbd8caf5ed8d723dc5d",
       "snapshot": {
-        "packages/angular-form/src/tanstack-field.ts": "9f124a95f7d73accd173dc629d83014d9ac84853957e8883feea091fd67635d0"
+        "packages/angular-form/src/tanstack-field.ts": "47e627e04e213a3e3ea0962acf93ebf32e8ce0ee548174ac5942b934c6f17753"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The angular-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/angular-form/src/tanstack-field.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/angular-form/src/tanstack-field.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/angular-form/src/types.public.ts": {
@@ -4159,15 +4139,16 @@
       ]
     },
     "source:packages/lit-form/src/with-fields.ts": {
-      "fingerprint": "7abd22f4a7623a3c310bafbf94d75f1ac132e44df4cecd8cf46ffd8645cebf6a",
+      "fingerprint": "40ebbfc9e8aff8711ee9ce8ff75ba41c35d9b0d8b3a5023d722c9d630accdca7",
       "snapshot": {
-        "packages/lit-form/src/with-fields.ts": "b53accce7cd866a5b00db6f576ed15b62f0fb979ea97063dc9a6cca0d1017447"
+        "packages/lit-form/src/with-fields.ts": "851f413aa5ef9da137674c80c44c50a4b800bc598e4094a64b64fc5a32e7633c"
       },
-      "head": "b44377d466140654ebc41907624a10d0b55c6f19",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/lit-form/src/with-fields.ts at b44377d466140654ebc41907624a10d0b55c6f19"
+        "packages/lit-form/src/with-fields.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/lit-form/tests/form-controller.spec.ts": {
@@ -4313,18 +4294,16 @@
       ]
     },
     "source:packages/preact-form/src/PreactForm/Components.public.ts": {
-      "fingerprint": "40f155bc9badd461c564d8b275162b982c054307c11464775b48ffe7bd7bb91d",
+      "fingerprint": "7a4eeadfea19d44de61e368fd375e6bb93a5878c90de47a7717b22f3118fa5f2",
       "snapshot": {
-        "packages/preact-form/src/PreactForm/Components.public.ts": "1639229fa811c2fe53a46af48a8ddbac5ff6206f2f011015e1b8a8f52ca2145b"
+        "packages/preact-form/src/PreactForm/Components.public.ts": "2b670963af71b92de975830d58e3f1bfb9f1dc7968b4702952d56fb56e2394f3"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The preact-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/preact-form/src/PreactForm/Components.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/preact-form/src/PreactForm/Components.public.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/preact-form/src/PreactForm/formApiTypes.public.ts": {
@@ -4399,32 +4378,29 @@
       ]
     },
     "source:packages/preact-form/tests/FieldGroupApi.test-d.tsx": {
-      "fingerprint": "17e16b39ebfd668bc799f01574c27693a3d7e0448dd1962ccb6121fbc1038bc5",
+      "fingerprint": "cd6cb5b547c6dd2bf432019c028d91bc219638d1a0667050a738f86a28b04f71",
       "snapshot": {
-        "packages/preact-form/tests/FieldGroupApi.test-d.tsx": "6f4a3a9b765eeae780dfccf95e2c029e1b67af51acdc8e299c50b0b9e588d602"
+        "packages/preact-form/tests/FieldGroupApi.test-d.tsx": "2325e7356003f235ba9955c6b7066da57a16a6c97759c7bd5d08ef4ca208b643"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The preact-form test updates explicit generic arguments or string-name expectations for the shared field/group type refactor. Published core guidance already relies on inference and the supported annotation utilities; React-specific skills do not prescribe this adapter's test or component signatures. This does not introduce a new task requiring a skill or supply new evidence for the existing React workflows.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/preact-form/tests/FieldGroupApi.test-d.tsx: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/preact-form/tests/FieldGroupApi.test-d.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/preact-form/tests/FormGroup.spec.tsx": {
-      "fingerprint": "8095336dde2c6375e45873e3997ec3974faf8d4e605afe9545a5fdeb0680ecf9",
+      "fingerprint": "34f97c53a9fd9fa9ef559b760c3952c535b269e0160104f02e01165c2ad988e5",
       "snapshot": {
-        "packages/preact-form/tests/FormGroup.spec.tsx": "b7ef387ff0b53d54562ca3e0464fc164e8739d17713bf922dcac34efefc82f7e"
+        "packages/preact-form/tests/FormGroup.spec.tsx": "6de78c7fe219dea8202b1c3cdc7a14b52a26a1c4b88a6f8ec178711899cd5d96"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The preact-form change implements, exports, uses, or tests adapter-owned form/field annotations and renamed inference types. Current published framework workflows are React-owned; shared core configuration/validation guidance uses inferred callbacks and no removed annotation helpers. The existing planning gap for other adapter workflows remains appropriate, so this file requires no additional guidance or source mapping.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Inspected the branch diff for packages/preact-form/tests/FormGroup.spec.tsx against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Inspected adapter annotation definitions and integration diffs, including the Solid field accessor and Lit controller/core-API distinction. No adapter-specific runtime or type-check result is claimed.",
-        "_artifacts/domain_map.yaml and _artifacts/skill_spec.md retain the explicit gap for other adapter workflows."
+        "packages/preact-form/tests/FormGroup.spec.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/preact-form/tests/any-api-assignability.test-d.tsx": {
@@ -4542,18 +4518,16 @@
       ]
     },
     "source:packages/solid-form/src/createField.lib.ts": {
-      "fingerprint": "12766f5679ff35e5db2af08b689e1dc185512985211ce639af9fec9b982bcb12",
+      "fingerprint": "59cbdda93d7e129228f96d66e4c63e96d096d0ba824f76f7677996f480571f14",
       "snapshot": {
-        "packages/solid-form/src/createField.lib.ts": "b1c529a3d4a45ac27430520c92dd3be31f4c2f710d98b1eafa676526aa9f5586"
+        "packages/solid-form/src/createField.lib.ts": "aca5a93dac628f276327229dd643415bd616884eab973573872f1d26cc2db2be"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The solid-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/solid-form/src/createField.lib.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/solid-form/src/createField.lib.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/solid-form/src/createForm.public.ts": {
@@ -4628,17 +4602,16 @@
       ]
     },
     "source:packages/solid-form/tests/adapter.spec.tsx": {
-      "fingerprint": "3ef121b7713b85e0515bd844330da7d2a16adcedcd01e8d47f2b9d4990fb4937",
+      "fingerprint": "d385eb088050e9be4ddc46d4060fa8333afc21d06ce1706ae60c5b49ca522b6d",
       "snapshot": {
-        "packages/solid-form/tests/adapter.spec.tsx": "ccd952d8a04e6fb786ab5120d458c2035c228d8524c692e81f9ddc084a82838b"
+        "packages/solid-form/tests/adapter.spec.tsx": "03a75e9393eae6714d8d2f4752aa2c964955870c09ca480206d2c12b238a0e82"
       },
-      "head": "7aa152b30af7a43dd4d35df3a5e999c596d132ae",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The solid-form change implements, exports, uses, or tests adapter-owned form/field annotations and renamed inference types. Current published framework workflows are React-owned; shared core configuration/validation guidance uses inferred callbacks and no removed annotation helpers. The existing planning gap for other adapter workflows remains appropriate, so this file requires no additional guidance or source mapping.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Inspected the branch diff for packages/solid-form/tests/adapter.spec.tsx against 03199fa08aa8c21eb6947d7189e7125d24707d8d and compared it with current published guidance and the planning inventory.",
-        "Inspected adapter annotation definitions and integration diffs, including the Solid field accessor and Lit controller/core-API distinction. No adapter-specific runtime or type-check result is claimed.",
-        "_artifacts/domain_map.yaml and _artifacts/skill_spec.md retain the explicit gap for other adapter workflows."
+        "packages/solid-form/tests/adapter.spec.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/solid-form/tests/adapter.test-d.tsx": {
@@ -4843,33 +4816,29 @@
       ]
     },
     "source:packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "9bfd96c2c8451978e8d806f36a5163ab61131d77457eda2933266f14f982adb3",
+      "fingerprint": "f96586371a182391c9f6030280e3efb80271f7fcd87d107bd694d99b03ffb0e6",
       "snapshot": {
-        "packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts": "2a6bcacb912e9fd1258866ff1ccc78a892bebf8550b950f335dbe8434a3e1e45"
+        "packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts": "0eca20c243b31fc9b8e4f45e017cf85634b1bf0445bc05088a3a5351edf78113"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The vue-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/vue-form/src/VueForm/Components.lib.ts": {
-      "fingerprint": "95075041adeb99bfa66ae9ff9e7cf1a97871bc530beec55626090bb8976f0282",
+      "fingerprint": "0cc7523b6204c5392548fbf15198a7bc98eed90520c6511025d58ce2e0b3d374",
       "snapshot": {
-        "packages/vue-form/src/VueForm/Components.lib.ts": "26cd58aa6469dcfe69273b5bb72c0df314f2ffcfa31e1470269ada12b52bc2fa"
+        "packages/vue-form/src/VueForm/Components.lib.ts": "b717fe2c2dfa7add4b0d69e787a66e4032d98031caaf63fb7e04b879cbaa742c"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The vue-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/vue-form/src/VueForm/Components.lib.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/vue-form/src/VueForm/Components.lib.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/vue-form/src/VueForm/Components.public.ts": {
@@ -5045,35 +5014,29 @@
       ]
     },
     "source:packages/angular-form/src/form-group.ts": {
-      "fingerprint": "42a749f7dc9002f5275aacb78bd082c949bc4805f68b3409c244d0fc62b473f2",
+      "fingerprint": "cb274c907ff347c4e6d6c1a2ad7de58df98decb20f71accddbd5ec306357817f",
       "snapshot": {
-        "packages/angular-form/src/form-group.ts": "eb4fc2409ddbabf2466cf3b0417a1c267a6dfab4b8f79708a85f0d46e4c99bf4"
+        "packages/angular-form/src/form-group.ts": "184b1c23e73fb7ca7c9bb2c3c5e07c9b2421e3e6936f3f285fbcaed7cf59488f"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The angular-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/angular-form/src/form-group.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/angular-form/src/form-group.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/angular-form/src/inject-selector.ts": {
-      "fingerprint": "07d82e1f950411a6c0021cc8cc4cada1eb5e03a9bf2e3581352f72e1a177a375",
+      "fingerprint": "a053d213b882c172e5314ac55bc20d987358c7e0d99d84531365fb4655d84563",
       "snapshot": {
-        "packages/angular-form/src/inject-selector.ts": "8d9853b942adb570cbc3ba9db7901ab703f8cf82968da1fbe582017454b652be"
+        "packages/angular-form/src/inject-selector.ts": "e7bcb639aee8ed3f4b106bffe82a44264b75889757c867ed0eae27e2b828a5fe"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Adapter declarations forward or extract the form metadata type through existing field/group/app-form components and contexts. The mapped public creation/annotation sources and metadata cases support the updated shared-core guidance. This type forwarding requires no additional adapter-specific skill; the planning gap for those workflows remains explicit.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
         "packages/angular-form/src/inject-selector.ts",
-        "Reviewed against 657360f95390fd2d3c9d9bf741ac6fb24622d04e with the current published guidance and all three planning records.",
-        "Inspected adapter metadata declaration patterns and public metadata cases. Existing adapter TypeScript emits unchanged JavaScript; the new Angular helper is type-only, and the Svelte component diffs are type-only. Type/runtime suites for this adapter were not run.",
-        "packages/form-core/skills/form-options/SKILL.md",
-        "packages/form-core/skills/validation/SKILL.md",
-        "_artifacts/skill_spec.md"
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/angular-form/src/injectable.ts": {
@@ -5155,33 +5118,29 @@
       ]
     },
     "source:packages/preact-form/src/AppForm/Components.lib.tsx": {
-      "fingerprint": "3e62ea12b49e91a1a1fb004b609c153ea3d2ea886339c072ce0036afd456f03a",
+      "fingerprint": "0d49237cbdbe646a63d16f73baa7503f4e0b4505a77a5598a6c961380e891f82",
       "snapshot": {
-        "packages/preact-form/src/AppForm/Components.lib.tsx": "900c169d3b1c30b4f3e0cb9512bd3709508822ebe9f13bf7bffff008712787c0"
+        "packages/preact-form/src/AppForm/Components.lib.tsx": "b9d76b2e181c86a39b2f9c6151c1a1eae363e5e97c0fd4f576f0ed04a8048d4e"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The preact-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/preact-form/src/AppForm/Components.lib.tsx: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/preact-form/src/AppForm/Components.lib.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "23be2a519efa9c919d3f03587833531c2fbd31101ff920db91e472effac63535",
+      "fingerprint": "3502bb2f0dd2b64fcc0ae1a601d01f8106e07d9539f53acdbcbbc4f4b0b5598e",
       "snapshot": {
-        "packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts": "80886b7611cf9e1ebaa24cfc04b11d403df688b89c2bcf821b2cbff7f4edff32"
+        "packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts": "cf5a196374dcebe040ac1af039668e614b0e4d7e5740f3cbf52afb5cb14e67b9"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The preact-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/preact-form/src/FieldGroup/withFields.public.ts": {
@@ -5200,20 +5159,16 @@
       ]
     },
     "source:packages/preact-form/src/PreactForm/Components.lib.tsx": {
-      "fingerprint": "fd094b936d8cdeb5517bf0642f7a19a693d38601e88145c25127134e5fe21d21",
+      "fingerprint": "5107bdbb16179753c7fd2976b1ec347793a0715841ca60ca4836a48884ca0419",
       "snapshot": {
-        "packages/preact-form/src/PreactForm/Components.lib.tsx": "79944fd9ca9da37b19c3ff98dbcb83605d16e3aa106d0ed965f1a834e74b3355"
+        "packages/preact-form/src/PreactForm/Components.lib.tsx": "bcbf4cb7355aaaa2bdae358ba11aede0277fe3accbb9f5474bb0085eea3c01d4"
       },
-      "head": "85013513db2a5c11819936e59fcae85ceaf4bfa9",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Adapter declarations forward or extract the form metadata type through existing field/group/app-form components and contexts. The mapped public creation/annotation sources and metadata cases support the updated shared-core guidance. This type forwarding requires no additional adapter-specific skill; the planning gap for those workflows remains explicit.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
         "packages/preact-form/src/PreactForm/Components.lib.tsx",
-        "Reviewed against 657360f95390fd2d3c9d9bf741ac6fb24622d04e with the current published guidance and all three planning records.",
-        "Inspected adapter metadata declaration patterns and public metadata cases. Existing adapter TypeScript emits unchanged JavaScript; the new Angular helper is type-only, and the Svelte component diffs are type-only. Type/runtime suites for this adapter were not run.",
-        "packages/form-core/skills/form-options/SKILL.md",
-        "packages/form-core/skills/validation/SKILL.md",
-        "_artifacts/skill_spec.md"
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/preact-form/src/PreactForm/PreactFormApi.lib.tsx": {
@@ -5328,18 +5283,16 @@
       ]
     },
     "source:packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "308c4f099e4b47a6677f2859025f1cecd3f965f704e28df5a758e536dfca1519",
+      "fingerprint": "828992055af2b43180796883fc22de032efe8ce2541da31123fb57653c89d0a0",
       "snapshot": {
-        "packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts": "f3e3c71fd4ba6a4d14794a3a5313e37434489e6adf25f1788fece8dc48031af0"
+        "packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts": "abe7076592fc8fdb0e9e889198f5d85cd06362a969f829124c3ceace8ff530bc"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The solid-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/solid-form/src/FieldGroup/withFields.public.ts": {
@@ -5358,18 +5311,16 @@
       ]
     },
     "source:packages/solid-form/src/SolidFormApi.lib.ts": {
-      "fingerprint": "ffc734352832265bdfc9c33a5270c6bd46a52edfc4cc6cc1d085e35080317c90",
+      "fingerprint": "189d6ad10d9feef3aa072357db32f84fd94232b191d7cea688556ec3a1cbc031",
       "snapshot": {
-        "packages/solid-form/src/SolidFormApi.lib.ts": "31dd86eda653738bfc6498a1fd93dd90677b8b5ab7f3ad1aef6f3921e8cd1aed"
+        "packages/solid-form/src/SolidFormApi.lib.ts": "32edcad07674419a9e3483222aee17e9a023790a3f25a655e23433581b60b510"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "The solid-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/solid-form/src/SolidFormApi.lib.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/solid-form/src/SolidFormApi.lib.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/svelte-form/src/AppForm/Components.lib.ts": {
@@ -5399,15 +5350,16 @@
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "6ae8bb5a977e5879884df04f4c41629271083e0800b2c5595324420ffbd9693e",
+      "fingerprint": "4996d0c7c83d838e5a290a05a27fb2b0a8ac7fa6bdfa67a91ec475a119931fb7",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "f66a0cd366281cb50e6f5e693509140c4c0f8624f3a102674a51b62ca1fcc2c0"
+        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "d845386aeda43fb504ea370572163c87a252d675ac5beaf102ab106c9016b469"
       },
-      "head": "63475c00f4d35f8308510620fe27fa899f57782e",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Svelte forms and field groups read reactive state directly. The query example keeps the same form options and the shared skills and planning records need no changes.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts at 63475c00f4d35f8308510620fe27fa899f57782e"
+        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.public.ts": {
@@ -5495,15 +5447,15 @@
       ]
     },
     "skill:packages/form-core/skills/listeners/SKILL.md": {
-      "fingerprint": "4ee561601ff7e152a4082ccf94657d3f8f0691e6948a863a7335f40db7c69808",
+      "fingerprint": "1a682d105dbdf79d0edc7c383339c8512398d92f04147f532ec76a6f34fc7f5a",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "packages/form-core/skills/listeners/SKILL.md": "d39c19d8a54ecfb2e4d4ef3a0a872eec1185c49b4286701710ad705d9e92d63e",
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "7289c0e1054a802845b5f8cb81749aca369a85dbef783c611e2adb22b184fcc5",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "7642b1f005b3dccb1b90252e5d39cc289c047e94cded724f46862b0dd7f8b0ba",
+        "packages/form-core/src/FieldApi/FieldApi.lib.ts": "395897b327d948ab1998a42a3c95fd690702bf55949bf6c1fd1ad9d32e164670",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "1ae1a3226801c128f63560f8bed927ebce4da1d7fad87be6d3a633e30169f4a5",
         "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "b4f1461350482fda9a5f35634747fe3935669d0b35c8f1f8c5b352ec0f0ae4e4",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "ec28e3d6fe55445d45e09909a29a49460519948bf0e927ae773a62a71560068b",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
         "packages/form-core/src/pipeline/eventContext.lib.ts": "c9f3f88d5af94dd43059661aa3cb6af2f9fa9e78bb852fb804d91969787c53dd",
         "packages/form-core/src/pipeline/events.public.ts": "99167242f6638b79e3a7863666e77f51aebdb5d1f173a7fa5650ee3135af3e4f",
@@ -5530,11 +5482,12 @@
         "packages/svelte-form/tests/public/field-registration/RegistrationForm.svelte": "8ac05f6bc5e7456676c0e97eacbc05ccce12c55215728298256330448f2f195a",
         "packages/svelte-form/tests/public/field-registration/field-registration.spec.ts": "473ab3bc919341cd01e48e2d2e94de2e99c9abca24054ac8d9bcbfd61471696c"
       },
-      "head": "bbec79dd26fb9ede47953b7fba7666615a245338",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/form-core/src/FieldApi/FieldApi.lib.ts, packages/form-core/src/FieldApi/FieldApi.public.ts at bbec79dd26fb9ede47953b7fba7666615a245338"
+        "packages/form-core/skills/listeners/SKILL.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/angular-form/tests/tanstack-field.spec.ts": {
@@ -5567,15 +5520,16 @@
       ]
     },
     "source:packages/form-core/tests/FormApi/FormApi.public.test-d.ts": {
-      "fingerprint": "7df829cd8f791840a0394bbed756c2d9c49d29cc8a23bb6eb866c1133494cf92",
+      "fingerprint": "eff39619e508b0c02d6590a85fe623193eae86f5220d9f18261c8dd871d5d70d",
       "snapshot": {
-        "packages/form-core/tests/FormApi/FormApi.public.test-d.ts": "45ef855652b25ea4d33ca5f1d83b993aa009cbc06fc07ad3ac0edac247839025"
+        "packages/form-core/tests/FormApi/FormApi.public.test-d.ts": "1c3c5cba3041f805b738652aaf6438479abc901eea89902b53e8a5bbb7fa1a5b"
       },
-      "head": "bbec79dd26fb9ede47953b7fba7666615a245338",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/form-core/tests/FormApi/FormApi.public.test-d.ts at bbec79dd26fb9ede47953b7fba7666615a245338"
+        "packages/form-core/tests/FormApi/FormApi.public.test-d.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/form-core/tests/FormApi/submission-handling.spec.ts": {
@@ -5952,11 +5906,11 @@
       ]
     },
     "skill:packages/form-core/skills/custom-server-submission/SKILL.md": {
-      "fingerprint": "c572ea1118e3b14a484b9451dad2a321dd99519c278f6f6fd23ace4b65094c7e",
+      "fingerprint": "5ba576cfdbff8ea565dc99df286cd6185108d935680e0577ba65a6161d232b70",
       "snapshot": {
         "INVARIANTS.md": "a4435b5282dc90e1e522c2b2c237a9693132ee443669379cae10734a7b62096d",
         "packages/form-core/skills/custom-server-submission/SKILL.md": "4c1c8d0d6ecb17c6ccb9a0176cab4a582e5102e3d6a2a81d6c25dc010dc3bde6",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "8399a014fea87bd9a720b2279b9233f7e0886eec5934166cf3fb95a18e9afc3e",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "6c17e31ae96016a2d4fdef91f3f8c6e6a5a80861bdc9f767dbd84668e1bf6258",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
         "packages/form-core/src/FormApi/formReset.lib.ts": "86c84314033eb68a35a2ce2ea41b6b4068ebf6a5222f53b42722c0019264000d",
         "packages/form-core/src/FormApi/formServerState.lib.ts": "5cdeaa6e6b179bdb6c1bf954ce34b50d8ef8b8c1de34c023965d6eb9b762e0ed",
@@ -5981,11 +5935,12 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "bbec79dd26fb9ede47953b7fba7666615a245338",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/form-core/src/FormApi/FormApi.public.ts at bbec79dd26fb9ede47953b7fba7666615a245338"
+        "packages/form-core/skills/custom-server-submission/SKILL.md",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:examples/angular/array/vite.config.ts": {
@@ -7525,15 +7480,16 @@
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.lib.ts": {
-      "fingerprint": "c335c96cda709ba148152f4bad6cd4b607df1cb951d92af1557469f9ff7eda04",
+      "fingerprint": "abf1a32a30a6f0ed8407a4f2aebe7494475c40b48614255542149d1b24566aa7",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "218003ab1ff6204cb0e16f075b2749f93326778279f6a0e35b8245157f550ce5"
+        "packages/svelte-form/src/FieldGroup/withFields.lib.ts": "321696a7f09624cdea6b4660d807f77d91f7a256fea709cf57f4c5336e0c0af6"
       },
-      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/svelte-form/src/FieldGroup/withFields.lib.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
+        "packages/svelte-form/src/FieldGroup/withFields.lib.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/angular-form/.attw.json": {
@@ -7729,15 +7685,16 @@
       ]
     },
     "source:packages/form-devtools/src/bridge/fields/detailSnapshot.ts": {
-      "fingerprint": "d6e1de7d52a31057199e70eab8ee7ff7aa784c9d4db9bd07508caeacc3c4c27d",
+      "fingerprint": "d05c7c38cb65c84916de28e544ec30f097e4e716317e7439e04a4558eda9a25e",
       "snapshot": {
-        "packages/form-devtools/src/bridge/fields/detailSnapshot.ts": "9593d9e0f9ccb9039fb5b455c13eb60adc6ba40b47ca837ff8620962a7143d66"
+        "packages/form-devtools/src/bridge/fields/detailSnapshot.ts": "8bcdc7c916220a6f233039c2f043ffe618b4792efaa965fbfa6edf7cfd76718b"
       },
-      "head": "3357364d7e03a5a9124b84d46508a0ecb56dbfd2",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Devtools uses the extracted group lookup internally without changing application APIs.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "packages/form-devtools/src/bridge/fields/detailSnapshot.ts"
+        "packages/form-devtools/src/bridge/fields/detailSnapshot.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/form-devtools/src/bridge/fields/fieldDebug/validatorsWithoutTriggers.ts": {
@@ -7979,15 +7936,16 @@
       ]
     },
     "source:packages/svelte-form/tests/adapter.test.ts": {
-      "fingerprint": "a77b10b48f5a2b6eedd74f40788d3e8fab8b4e1a5c3f8d88a7db117b53b0de5f",
+      "fingerprint": "10fa052dc2b6d045ea088ff7529a868f0b45cc0ab4980afbdd4c9d409b75cf51",
       "snapshot": {
-        "packages/svelte-form/tests/adapter.test.ts": "4088275c016950a5dcb17a4f3166bcdfa5265f025a645fe8bccbbfdc1dc75f98"
+        "packages/svelte-form/tests/adapter.test.ts": "7aa7fd1959692227f2c03e5204a7486fa6c7c1244e444f54fccf8d7939232740"
       },
-      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/svelte-form/tests/adapter.test.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
+        "packages/svelte-form/tests/adapter.test.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/svelte-form/tests/adapter/AppForm.svelte": {
@@ -8231,15 +8189,16 @@
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": {
-      "fingerprint": "a040a76c75a2f40db17260a0ac27d440d6e79397a552478e1d4942d315f7c889",
+      "fingerprint": "7e687b4cb418375e3cd13aa4dda185348903f5c3804399d16012d2fcff814c2b",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": "abb9fbd0b63d0a2b8dff6c899a8cbf720fde6a60ca1693aa64edbbcaaee779cd"
+        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts": "1ddd2cf43cba6a3fe3a502c9c4b1fd136e7b04c0c5c035bc362777cf84c79e64"
       },
-      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
+        "packages/svelte-form/src/SvelteForm/SvelteFormApi.lib.svelte.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": {
@@ -8256,28 +8215,29 @@
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": {
-      "fingerprint": "47f7446b50063022eb96b5f1483466ddd59f4aa52743e58a2c14c0fb2685f744",
+      "fingerprint": "bda5393a4f68f765345bb91eea31606b2e191acdeabdc9180b2de1843bd39774",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": "8f0fa4e7ebeb165ff8f4ce7e305b91bbcb1ceedefcd0d74c2365a56f3fea37ef"
+        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": "73d799094036f9e8a064dd2af05715cb268fd9e996ac3e6b498eb80cdae698ed"
       },
-      "head": "de1cdd87fc8b3ddc6f142129573d80c08a056786",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Per-property state reads replace Svelte subscriptions. Core group values and metadata retain their public meaning, and React subscription guidance still applies. No published skill covers Svelte rendering, so existing tasks and source mappings remain accurate.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts at de1cdd87fc8b3ddc6f142129573d80c08a056786"
+        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts": {
-      "fingerprint": "cf617a50867094ad66e40f9ac5db6ec5b159fe1e486334875f61c47195f0f16d",
+      "fingerprint": "287191e322799cb88c0db5f7daf045a86f042d6bd9fa2d9d22d4edb454c2ab7f",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts": "e454651d279011d5f50fd41ec55e2b4a0bba78f4a6d85d0a37d4fb28b4ccd446"
+        "packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts": "ece66fb0e61ac6417c44903bb3539bdad96c4753c612c39a4b070d2f13747a1d"
       },
-      "head": "4a8056c7b3d80cbd23825d41851c235526aebac3",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Svelte component registration and lifecycle wiring have no matching adapter skill. Shared options inference is covered separately.",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
         "packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts",
-        "_artifacts/skill_spec.md"
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/formApiTypes.public.ts": {
@@ -8605,15 +8565,159 @@
       ]
     },
     "source:packages/form-core/tests/FieldApi/FieldApi.public.test-d.ts": {
-      "fingerprint": "f07cbf1e1a856e202238e18116d63215179355f06e7108d5e59287d2b133ba61",
+      "fingerprint": "d33757bda5f724c38ac05cb1f56f6f7fb438ae6ab52d36748b80452ebd588d89",
       "snapshot": {
-        "packages/form-core/tests/FieldApi/FieldApi.public.test-d.ts": "67f72534254f5957e9fbeda850cd95f5d419575a078662e376f99ceb7f28c8c1"
+        "packages/form-core/tests/FieldApi/FieldApi.public.test-d.ts": "85a698aaac3692d82a07cb20969b2d93905bcdb8adcf3d9ec6866756bc821980"
       },
-      "head": "bbec79dd26fb9ede47953b7fba7666615a245338",
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
       "evidence": [
-        "Changed: packages/form-core/tests/FieldApi/FieldApi.public.test-d.ts at bbec79dd26fb9ede47953b7fba7666615a245338"
+        "packages/form-core/tests/FieldApi/FieldApi.public.test-d.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
+      ]
+    },
+    "source:examples/vue/field-groups/src/fieldGroups/DateRangeField.vue": {
+      "fingerprint": "2a7b9e68837b183f4d20e586ce29cb580c4565f0e675443ec864a072bff33c53",
+      "snapshot": {
+        "examples/vue/field-groups/src/fieldGroups/DateRangeField.vue": "42c26080558ad1e8cf4f599b747b90e8f3572f22698e8aee99e01c430ad1b518"
+      },
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "updated",
+      "reason": "Updated subscription guidance to use .store.",
+      "evidence": [
+        "examples/vue/field-groups/src/fieldGroups/DateRangeField.vue",
+        "packages/react-form/skills/subscriptions/SKILL.md"
+      ]
+    },
+    "source:packages/form-core/src/FieldGroup/FieldGroupApi.public.ts": {
+      "fingerprint": "99a371bf940f4199a0e6db634d4911fb6159d7c2e4928b6a0da63ef558f6ea87",
+      "snapshot": {
+        "packages/form-core/src/FieldGroup/FieldGroupApi.public.ts": "a407aef99aec055c906883252fa058d8597b650a0aaffaedb567ed4740ae9838"
+      },
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "no-change",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "evidence": [
+        "packages/form-core/src/FieldGroup/FieldGroupApi.public.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
+      ]
+    },
+    "source:packages/form-devtools/src/bridge/fields/details.ts": {
+      "fingerprint": "e5f0a0a29ffbc320340f29f28e9902aa86bd82969b99af41f171904416b65d51",
+      "snapshot": {
+        "packages/form-devtools/src/bridge/fields/details.ts": "91f17587994233bfdd7b9483aaacb17976da4f74d87e7091140676a93d6e6dd2"
+      },
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "no-change",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "evidence": [
+        "packages/form-devtools/src/bridge/fields/details.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
+      ]
+    },
+    "source:packages/form-devtools/tests/fieldDetailsBridge.test.ts": {
+      "fingerprint": "8e0f56ae5de7691d127b0c79a009dc22aac80a5ad737ff0f2fe68598205de868",
+      "snapshot": {
+        "packages/form-devtools/tests/fieldDetailsBridge.test.ts": "1ed9326399fac837ab94caea5c48c5b2aff90779e9c33a7b3110854bec235534"
+      },
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "no-change",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "evidence": [
+        "packages/form-devtools/tests/fieldDetailsBridge.test.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
+      ]
+    },
+    "source:packages/preact-form/src/PreactForm/fieldSubscriptions.lib.ts": {
+      "fingerprint": "ad1127b7c6455a62f26c67f804c28f586fec564a8f4d8db4dccf2f853940c6d1",
+      "snapshot": {
+        "packages/preact-form/src/PreactForm/fieldSubscriptions.lib.ts": "23ea9a93808cc1c08d0178390538aac6bf2b499b7d44b8ebe9c36bdaa33fa37c"
+      },
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "no-change",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "evidence": [
+        "packages/preact-form/src/PreactForm/fieldSubscriptions.lib.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
+      ]
+    },
+    "source:packages/preact-form/src/Subscribe.public.tsx": {
+      "fingerprint": "fbb779a58d44cdd272ae1014ee150308d4203f9d5451cef8759e1c4da7837b22",
+      "snapshot": {
+        "packages/preact-form/src/Subscribe.public.tsx": "4c7f4cc09484837ae67a4650b53882d679b51c4733ea4eaeb5677031cd914aea"
+      },
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "no-change",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "evidence": [
+        "packages/preact-form/src/Subscribe.public.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
+      ]
+    },
+    "source:packages/preact-form/tests/FieldGroup.spec.tsx": {
+      "fingerprint": "3de5c54205082805e75c6e6262ecfe37d686b7cd0d08e6ff3ef44f9e75ba2bab",
+      "snapshot": {
+        "packages/preact-form/tests/FieldGroup.spec.tsx": "e6bf059f6a9d73edce87755a48be5685d7e4b27182e57343286e103d29e27018"
+      },
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "no-change",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "evidence": [
+        "packages/preact-form/tests/FieldGroup.spec.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
+      ]
+    },
+    "source:packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts": {
+      "fingerprint": "581acd5bff24caf9c42fb5e7dd2d69ab7816f3ded53881682f1d113cb1559d52",
+      "snapshot": {
+        "packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts": "ca93e4751e0975049709b0516a0c9d765927256390253ccd55146d4b10e30b4f"
+      },
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "no-change",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "evidence": [
+        "packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
+      ]
+    },
+    "source:packages/react-form/tests/FieldGroup.spec.tsx": {
+      "fingerprint": "c043cff5d220832212ea645ece636e326ed1c338343a923cdfb915d416ffb652",
+      "snapshot": {
+        "packages/react-form/tests/FieldGroup.spec.tsx": "fb853c92584b48a3cb8549567b877164f634844123838e496f6258761b18efa1"
+      },
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "no-change",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "evidence": [
+        "packages/react-form/tests/FieldGroup.spec.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
+      ]
+    },
+    "source:packages/react-form/tests/public/submission-handling/GroupSubmissionStages.tsx": {
+      "fingerprint": "a912d5989cded08275176cb989fc14652dd45c795cbdc12372ae97210ba3ac01",
+      "snapshot": {
+        "packages/react-form/tests/public/submission-handling/GroupSubmissionStages.tsx": "477758f672ff87e582d4377cf42f031606609518cf82fb0253e6b97b64eaeb26"
+      },
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "no-change",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "evidence": [
+        "packages/react-form/tests/public/submission-handling/GroupSubmissionStages.tsx",
+        "packages/react-form/skills/subscriptions/SKILL.md"
+      ]
+    },
+    "source:packages/vue-form/src/VueForm/fieldSubscriptions.lib.ts": {
+      "fingerprint": "c29138a2713d51d668a1aafd14e3f175428eb14983dad67b724c4488081dcdeb",
+      "snapshot": {
+        "packages/vue-form/src/VueForm/fieldSubscriptions.lib.ts": "14acce2d0631ea1e8f752c876914c16ed6dab264321a252041c746ab69d06cb2"
+      },
+      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "outcome": "no-change",
+      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "evidence": [
+        "packages/vue-form/src/VueForm/fieldSubscriptions.lib.ts",
+        "packages/react-form/skills/subscriptions/SKILL.md"
       ]
     }
   }

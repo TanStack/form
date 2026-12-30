@@ -668,7 +668,7 @@ describe('field detail bridge', () => {
     }
   })
 
-  it('streams directly from the field atom and keeps errored unmounted fields subscribed', async () => {
+  it('streams directly from the field store and keeps errored unmounted fields subscribed', async () => {
     const disconnectEventBus = connectTestEventBus()
     const mountedForms = createMountedFormsController()
     const fields = createFieldsController(mountedForms)
@@ -716,7 +716,7 @@ describe('field detail bridge', () => {
     }
   })
 
-  it('debounces transformation and emission to the latest atom state', async () => {
+  it('debounces transformation and emission to the latest store state', async () => {
     const disconnectEventBus = connectTestEventBus()
     const mountedForms = createMountedFormsController()
     const fields = createFieldsController(mountedForms)

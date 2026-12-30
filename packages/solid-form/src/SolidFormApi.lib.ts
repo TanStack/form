@@ -61,7 +61,7 @@ export function attachSolidFormComponents(
   ) {
     return createComponent(
       Subscribe as Component<any>,
-      mergeProps(props, { source: solidFormApi.atom }),
+      mergeProps(props, { source: solidFormApi.store }),
     )
   }
 
@@ -77,7 +77,7 @@ export function attachSolidFormComponents(
     group.mount()
     onCleanup(() => group._cleanup())
 
-    const state = useSelector(group.atom, (value) => value, {
+    const state = useSelector(group.store, (value) => value, {
       compare: shallow,
     })
     const groupAccessor = createMemo(
@@ -137,7 +137,7 @@ function attachSolidFormGroupComponents(
   resultGroup.Subscribe = function GroupSubscribe(props) {
     return createComponent(
       Subscribe as Component<any>,
-      mergeProps(props, { source: group.atom }),
+      mergeProps(props, { source: group.store }),
     )
   }
 

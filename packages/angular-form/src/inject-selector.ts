@@ -16,5 +16,5 @@ export function injectSelector<
   ) => state as never,
   options?: InjectSelectorOptions<TSelected>,
 ): Signal<TSelected> {
-  return injectAngularSelector(form.atom, selector, options)
+  return injectAngularSelector(form.store, selector, options)
 }

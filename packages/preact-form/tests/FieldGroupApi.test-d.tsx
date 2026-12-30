@@ -200,10 +200,10 @@ type LooseNullableNumberBindings = FieldGroupFieldBindings<
 >
 
 function FieldGroupApiTypes() {
-  const values = useSelector(fields.atom)
+  const values = useSelector(fields.store)
 
   expectTypeOf(values).toEqualTypeOf<BookingFields>()
-  expectTypeOf(fields.atom.get()).toEqualTypeOf<BookingFields>()
+  expectTypeOf(fields.store.get()).toEqualTypeOf<BookingFields>()
   expectTypeOf(fields.getFieldValue('guest.name')).toEqualTypeOf<string>()
   expectTypeOf(fields.getFieldValue('guest.age')).toEqualTypeOf<number>()
   expectTypeOf(fields.getFieldValue('emails')).toEqualTypeOf<
@@ -428,7 +428,7 @@ function DefineFieldGroupTypes() {
 
   expectTypeOf(definedFields.getFieldValue('name')).toEqualTypeOf<string>()
   expectTypeOf(definedFields.getFieldValue('age')).toEqualTypeOf<number>()
-  expectTypeOf(definedFields.atom.get()).toEqualTypeOf<{
+  expectTypeOf(definedFields.store.get()).toEqualTypeOf<{
     readonly name: string
     readonly age: number
     readonly emails: Array<{ value: string }>

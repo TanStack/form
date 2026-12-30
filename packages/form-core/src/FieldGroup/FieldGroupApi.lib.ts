@@ -31,7 +31,7 @@ function getRootSegmentEnd(name: string): number {
 }
 
 export class InternalFieldGroupApi implements FieldGroupApi<any> {
-  readonly atom: ReadonlyAtom<Record<string, unknown>>
+  readonly store: ReadonlyAtom<Record<string, unknown>>
   readonly form: AnyInternalFormApi
   readonly fieldNames: ReadonlyArray<string>
   private readonly parent?: InternalFieldGroupApi
@@ -47,7 +47,7 @@ export class InternalFieldGroupApi implements FieldGroupApi<any> {
     }
     this.fieldNames = options.fieldNames
     this.getBindings = options.getBindings
-    this.atom = createAtom(
+    this.store = createAtom(
       () => {
         const nextValues: Record<string, unknown> = {}
         const formValues = this.form._atoms.values.get()

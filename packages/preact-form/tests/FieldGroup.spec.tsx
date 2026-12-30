@@ -143,7 +143,7 @@ interface RangeValuesFieldsProps {
 }
 
 function RangeValuesFieldsImpl({ fields }: RangeValuesFieldsProps) {
-  const values = useSelector(fields.atom)
+  const values = useSelector(fields.store)
 
   return (
     <>
@@ -230,7 +230,7 @@ const { fields: arrayFields, bindComponent: bindArrayFields } =
 
 const ArrayFields = bindArrayFields(
   ({ fields }: { fields: typeof arrayFields }) => {
-    const values = useSelector(fields.atom)
+    const values = useSelector(fields.store)
     return (
       <>
         <span data-testid="array-values">{values.items.join(',')}</span>
@@ -418,7 +418,7 @@ describe('FieldGroup', () => {
     expect(onRender.upper).toHaveBeenCalledTimes(initialUpperRenderCount)
   })
 
-  it('exposes bound field values through a group-level atom', async () => {
+  it('exposes bound field values through a group-level store', async () => {
     function Component() {
       const form = useForm({
         defaultValues: {

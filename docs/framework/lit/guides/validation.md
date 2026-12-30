@@ -113,7 +113,7 @@ private form = new TanStackFormController(this, {
 
 Use `form.subscribe(...)` to reactively select form-level issues from
 `form.api.state.errors`. Lower-level integrations can subscribe to
-`form.api.atom`.
+`form.api.store`.
 Field-routed issues appear in the corresponding `field.errors`.
 
 ```ts

@@ -97,7 +97,7 @@ export class InternalFormGroupApi<
   >
   /** Stable runtime instances correlated with `_options.validators` by slot. */
   _validatorInstances: ValidatorInstances<'group'> = null
-  atom: ReadonlyAtom<
+  store: ReadonlyAtom<
     FormGroupState<
       TGroupValue,
       ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>
@@ -128,7 +128,7 @@ export class InternalFormGroupApi<
   _groupFieldVersion = createAtom(0)
 
   get state() {
-    return this.atom.get()
+    return this.store.get()
   }
 
   get name(): TGroupName {
@@ -165,7 +165,7 @@ export class InternalFormGroupApi<
     setFormGroup(this._groupField, this)
     this._updateInstances()
 
-    this.atom = createFormGroupStateAtom(this)
+    this.store = createFormGroupStateAtom(this)
   }
 
   /** Attaches this group to the field at the given path. */

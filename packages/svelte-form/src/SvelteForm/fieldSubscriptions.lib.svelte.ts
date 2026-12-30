@@ -37,7 +37,7 @@ export function useFieldSubscription(
       if (!shallow(selected, next)) selected = next
     }
     untrack(update)
-    const subscription = field.atom.subscribe(update)
+    const subscription = field.store.subscribe(update)
     return () => subscription.unsubscribe()
   })
 

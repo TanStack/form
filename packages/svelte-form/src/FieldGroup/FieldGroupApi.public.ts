@@ -85,7 +85,7 @@ export interface FieldGroupApi<
     FormApiFieldMethods<TFieldData>,
     FormApiArrayMethods<TFieldData>,
     SvelteFieldComponentsType<TFieldComponents> {
-  atom: ReadonlyAtom<TFieldData>
+  store: ReadonlyAtom<TFieldData>
   /**
    * The values of the field group, reactive per key like `form.state`:
    * `{fields.value.start}`.

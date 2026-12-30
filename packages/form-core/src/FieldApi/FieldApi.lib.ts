@@ -258,7 +258,7 @@ export class InternalFieldApi<
     return required
   }
 
-  get atom(): ReadonlyAtom<InternalFieldState> {
+  get store(): ReadonlyAtom<InternalFieldState> {
     return this._getOrCreateAtoms().store
   }
 
@@ -652,10 +652,10 @@ export class InternalFieldApi<
   }
 
   get state(): InternalFieldState {
-    // Accessing `atom` mounts the field, which we don't necessarily want.
+    // Accessing `store` mounts the field, which we don't necessarily want.
     // Parent or child nodes may simply want some info about a field's state.
     if (this._isMounted) {
-      return this.atom.get()
+      return this.store.get()
     } else {
       return getFieldSnapshot(this)
     }

@@ -366,14 +366,14 @@ skills:
         status: active
       - mistake: Read virtual values from fields.Subscribe
         mechanism: That selector receives parent form state with unknown values.
-        correct_pattern: Use fields.atom with useSelector for typed virtual values.
+        correct_pattern: Use fields.store with useSelector for typed virtual values.
         source: packages/react-form/src/FieldGroup/FieldGroupApi.public.ts
         priority: HIGH
         status: active
   - name: subscriptions
     slug: subscriptions
     domain: react-rendering
-    description: Render reactive React form state through focused subscriptions and the correct atom shape.
+    description: Render reactive React form state through focused subscriptions and the correct store shape.
     packages:
       - '@tanstack/react-form'
     tasks:
@@ -381,15 +381,15 @@ skills:
     covers:
       - Subscribe
       - useSelector
-      - form.atom
-      - field.atom
-      - field-group atom
+      - form.store
+      - field.store
+      - field-group store
       - selector scope
     type: framework
     failure_modes:
       - mistake: Render an imperative state snapshot
         mechanism: React does not subscribe when code reads form.state or receives form context.
-        correct_pattern: Subscribe at the output with Subscribe or useSelector and the correct atom.
+        correct_pattern: Subscribe at the output with Subscribe or useSelector and the correct store.
         source: docs/migrate-from-v1.md
         priority: HIGH
         status: active

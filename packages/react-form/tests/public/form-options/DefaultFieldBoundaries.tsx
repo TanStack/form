@@ -44,7 +44,7 @@ export function DefaultFieldBoundaries() {
       <form.ArrayField name="directArray" errorBoundary>
         {(field) => (
           <Subscribe
-            source={field.atom}
+            source={field.store}
             selector={(state) => state.meta.errors}
           >
             {(errors) => (
@@ -83,7 +83,7 @@ export function DefaultFieldBoundaries() {
             <group.ArrayField name="array" errorBoundary>
               {(field) => (
                 <Subscribe
-                  source={field.atom}
+                  source={field.store}
                   selector={(state) => state.meta.errors}
                 >
                   {(errors) => (

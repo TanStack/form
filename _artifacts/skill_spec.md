@@ -16,7 +16,7 @@ The first batch covers shared form configuration and validation in `@tanstack/fo
 | React composition  | `form-context`             | framework | Typed providers and hooks, shared error types, nearest owner, explicit subscriptions.                       |
 | React fields       | `arrays`                   | framework | Array controls, element inference, structural methods, stable keys, meta subscriptions.                     |
 | React composition  | `field-groups`             | framework | Virtual field contracts, bindings, watched paths, composition, registered controls.                         |
-| React rendering    | `subscriptions`            | framework | Subscribe and useSelector, atom shapes, snapshot reads, component scope.                                    |
+| React rendering    | `subscriptions`            | framework | Subscribe and useSelector, store shapes, snapshot reads, component scope.                                   |
 | React composition  | `form-groups`              | framework | Step navigation, scoped submission and reset, relative paths, final validation after step unmount.          |
 | Server submission  | `custom-server-submission` | core      | Custom transport, server validation, native snapshots, result handling and resets.                          |
 | Server submission  | `nextjs-server-actions`    | framework | Next.js Server Actions, typed submission, FormData decoding and safe native restoration.                    |
@@ -171,7 +171,7 @@ Keep task success and observed skill loading as separate results. These prompts 
 - Register v2 controls through `getFormHookHelpers`, `fieldComponent`, and `formComponent`. Use the existing app hook, retain component inference, and use its `appFormOptions` and `defineAppFieldGroup` when those types matter.
 - Typed context helpers share one runtime form context. The nearest compatible owner supplies the form; a typed context is not a separate runtime channel and does not subscribe snapshot reads.
 - Use regular fields for whole-array controls and `ArrayField` for item fields. Keep stable item keys and indexed field paths. Structural methods retain item field state; array metadata requires its own subscription.
-- Field-group atoms contain typed virtual values directly. Their `Subscribe` selectors receive parent form state with unknown values. Watches and field methods use virtual paths inside the section.
+- Field-group stores contain typed virtual values directly. Their `Subscribe` selectors receive parent form state with unknown values. Watches and field methods use virtual paths inside the section.
 - Preserve the existing package-only distribution. The React package allowlist now includes the six skill directories. No documentation generation, dependency installation, publication, staging, or commits are part of this batch.
 - Verification: Intent structural validation passed all six skills; all eight TypeScript/TSX examples compiled against the packed public React API; React type checks passed; 64 relevant public browser tests passed across normal and Strict Mode. The local archive includes all six skills and their relative links resolve in the installed layout.
 - Consumer task checks reuse the repository's Vitest Browser Mode setup in disposable projects, following the first batch's evaluation approach instead of adding library regression tests for guidance-only changes.

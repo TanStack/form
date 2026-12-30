@@ -118,7 +118,7 @@ with `createErrorMap`:
 ```
 
 Read form-level issues from `form.state.errors`, which is reactive. Lower-level
-integrations can subscribe to `form.atom`.
+integrations can subscribe to `form.store`.
 Field-routed issues appear in the corresponding `field.errors`.
 
 ## Asynchronous validation and debouncing

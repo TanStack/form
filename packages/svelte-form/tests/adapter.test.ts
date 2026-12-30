@@ -104,7 +104,7 @@ describe('Svelte Form v2 adapter', () => {
     expect(summaries[1]).toHaveTextContent(JSON.stringify({ age: 41 }))
   })
 
-  it('maps reusable logical fields and forwards methods and atoms', async () => {
+  it('maps reusable logical fields and forwards methods and stores', async () => {
     const { getByRole, getByTestId } = await render(FieldGroup)
     expect(getByTestId('logical-field')).toHaveTextContent(
       'profile.name:Initial',

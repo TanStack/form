@@ -87,7 +87,7 @@ interface RangeValuesFieldsProps {
 }
 
 function RangeValuesFieldsImpl({ fields }: RangeValuesFieldsProps) {
-  const values = useSelector(fields.atom)
+  const values = useSelector(fields.store)
 
   return (
     <>
@@ -226,7 +226,7 @@ describe('FieldGroup', () => {
     expect(listener).toHaveBeenCalledOnce()
   })
 
-  it('exposes bound field values through a group-level atom', async () => {
+  it('exposes bound field values through a group-level store', async () => {
     function Component() {
       const form = useForm({
         defaultValues: {

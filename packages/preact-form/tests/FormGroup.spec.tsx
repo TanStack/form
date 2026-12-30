@@ -127,7 +127,7 @@ describe('FormGroup', () => {
   it('uses the AppForm field provider subscription for field context', async () => {
     const subscribe = vi.fn()
     const unsubscribe = vi.fn()
-    const instrumentedAtoms = new WeakSet<object>()
+    const instrumentedStores = new WeakSet<object>()
 
     function Component() {
       const form = useAppForm({
@@ -140,13 +140,13 @@ describe('FormGroup', () => {
             {(group) => (
               <group.Field name="name">
                 {(field) => {
-                  const atom = field.atom
-                  if (!instrumentedAtoms.has(atom)) {
-                    instrumentedAtoms.add(atom)
-                    const originalSubscribe = atom.subscribe as (
+                  const store = field.store
+                  if (!instrumentedStores.has(store)) {
+                    instrumentedStores.add(store)
+                    const originalSubscribe = store.subscribe as (
                       ...args: Array<any>
-                    ) => ReturnType<typeof atom.subscribe>
-                    atom.subscribe = (...args) => {
+                    ) => ReturnType<typeof store.subscribe>
+                    store.subscribe = (...args) => {
                       subscribe()
                       const subscription = originalSubscribe(...args)
                       let isActive = true

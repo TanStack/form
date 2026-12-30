@@ -84,7 +84,7 @@ function createSubscribeComponent(form: AnyInternalFormApi) {
     (_props, context) => () =>
       h(
         Subscribe as never,
-        { ...context.attrs, source: form.atom } as never,
+        { ...context.attrs, source: form.store } as never,
         context.slots,
       ),
     {
@@ -114,7 +114,7 @@ function createFormGroupComponent(form: InternalVueFormApi) {
         if (mounted) group._cleanup()
       })
 
-      const state = useSelector(group.atom, (value) => value, {
+      const state = useSelector(group.store, (value) => value, {
         compare: shallow,
       })
 
@@ -174,7 +174,7 @@ function attachVueFormGroupComponents(
     (_props, context) => () =>
       h(
         Subscribe as never,
-        { ...context.attrs, source: group.atom } as never,
+        { ...context.attrs, source: group.store } as never,
         context.slots as Slots,
       ),
     { name: 'TanStackForm.FormGroup.Subscribe', inheritAttrs: false },

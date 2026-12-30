@@ -4,8 +4,8 @@ import StringField from '../StringField.vue'
 import type { dateRange } from './definitions'
 
 const props = defineProps<{ fields: typeof dateRange.fields; label: string }>()
-// This atom exposes only the values declared by the date-range group.
-const dates = useSelector(props.fields.atom)
+// This store exposes only the values declared by the date-range group.
+const dates = useSelector(props.fields.store)
 </script>
 
 <template>

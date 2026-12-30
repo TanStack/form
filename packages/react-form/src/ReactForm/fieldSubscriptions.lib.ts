@@ -5,7 +5,7 @@ import type { AnyInternalFieldApi } from '@tanstack/form-core/internals'
 export function useValueFieldSubscription(
   fieldApi: AnyInternalFieldApi,
 ): AnyInternalFieldApi {
-  const state = useSelector(fieldApi.atom, (s) => s)
+  const state = useSelector(fieldApi.store, (s) => s)
 
   return useMemo(() => {
     void state
@@ -17,8 +17,8 @@ export function useArrayFieldSubscription(
   fieldApi: AnyInternalFieldApi,
   subscribeToMeta = false,
 ): AnyInternalFieldApi {
-  const length = useSelector(fieldApi.atom, (s) => s.value.length)
-  const metaOrArrayVersion = useSelector(fieldApi.atom, (s) => {
+  const length = useSelector(fieldApi.store, (s) => s.value.length)
+  const metaOrArrayVersion = useSelector(fieldApi.store, (s) => {
     if (subscribeToMeta) {
       return s.meta
     } else {

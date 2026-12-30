@@ -62,12 +62,12 @@ export function injectForm<
   const form = new InternalFormApi<TFormData>(options)
   const destroyRef = inject(DestroyRef)
   const changeDetector = inject(ChangeDetectorRef, { optional: true })
-  const state = injectSelector(form.atom)
+  const state = injectSelector(form.store)
 
   const unmount = form.mount()
   destroyRef.onDestroy(unmount)
 
-  // Form state is exposed as plain getters by form-core. Bridge its atom to
+  // Form state is exposed as plain getters by form-core. Bridge its store to
   // Angular change detection so reads such as `form.state.canSubmit` update in
   // OnPush templates without requiring a separate selector.
   effect(() => {

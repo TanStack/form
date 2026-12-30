@@ -4,5 +4,5 @@ import type { ReadonlyAtom } from '@tanstack/store'
 
 export interface FieldGroupApi<in out TFieldData>
   extends FormApiFieldMethods<TFieldData>, FormApiArrayMethods<TFieldData> {
-  atom: ReadonlyAtom<TFieldData>
+  store: ReadonlyAtom<TFieldData>
 }

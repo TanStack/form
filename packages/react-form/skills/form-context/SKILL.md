@@ -88,7 +88,7 @@ When descendants read custom error properties, follow the [shared options contra
 
 ## Keep subscriptions explicit
 
-The hook returns the current form API. Reading `form.state.values.name` inside rendered JSX is an imperative snapshot and does not subscribe that component. Use `form.Field`, `form.Subscribe`, or `useSelector(form.atom, selector)` for reactive reads. Read [subscriptions](../subscriptions/SKILL.md) when choosing where those reads belong.
+The hook returns the current form API. Reading `form.state.values.name` inside rendered JSX is an imperative snapshot and does not subscribe that component. Use `form.Field`, `form.Subscribe`, or `useSelector(form.store, selector)` for reactive reads. Read [subscriptions](../subscriptions/SKILL.md) when choosing where those reads belong.
 
 When a section should work across different form shapes, read [field groups](../field-groups/SKILL.md). When building a reusable registered control library, read [app forms](../app-forms/SKILL.md).
 

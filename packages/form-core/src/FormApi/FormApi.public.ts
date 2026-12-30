@@ -20,7 +20,7 @@ type FormError<TFormError extends ScopedErrorTypes> = FallbackToValidationIssue<
 /**
  * The form's current values, validation results, and submission status.
  *
- * Read `form.state` for the current state or subscribe to `form.atom` for
+ * Read `form.state` for the current state or subscribe to `form.store` for
  * updates. Treat the state as read-only. Use form or field methods to
  * change values.
  *
@@ -312,11 +312,11 @@ export interface ReadonlyFormApi {
   readonly state: FormState<unknown, ScopedErrorTypes>
   /**
    * A read-only {@link https://tanstack.com/store/latest/docs/overview | TanStack Store}
-   * atom containing the form's current state.
+   * containing the form's current state.
    *
-   * Use this atom to subscribe to changes in the form's state.
+   * Use this store to subscribe to changes in the form's state.
    */
-  readonly atom: ReadonlyAtom<FormState<unknown, ScopedErrorTypes>>
+  readonly store: ReadonlyAtom<FormState<unknown, ScopedErrorTypes>>
   /** The values that `reset()` restores and `isDefaultValue` compares against. */
   readonly defaultValues: unknown
   /**
@@ -401,15 +401,15 @@ export interface FormApi<
     FormApiArrayMethods<TFormData> {
   /**
    * A read-only {@link https://tanstack.com/store/latest/docs/overview | TanStack Store}
-   * atom containing the form's current state.
+   * containing the form's current state.
    *
-   * Use this atom to subscribe to changes in the form's state.
+   * Use this store to subscribe to changes in the form's state.
    */
-  atom: ReadonlyAtom<FormState<TFormData, TFormError>>
+  store: ReadonlyAtom<FormState<TFormData, TFormError>>
   /**
    * The form's current values, validation results, and submission status.
    *
-   * Use form or field methods to update values. Subscribe to `form.atom`
+   * Use form or field methods to update values. Subscribe to `form.store`
    * to observe changes.
    */
   readonly state: FormState<TFormData, TFormError>

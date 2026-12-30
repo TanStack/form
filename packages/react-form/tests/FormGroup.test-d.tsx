@@ -87,7 +87,7 @@ function FormGroupTypes() {
         group.reset({ name: '', emails: [] }, { keepDefaultValues: true })
         // @ts-expect-error Options belong in the second argument
         group.reset({ keepSubmission: true })
-        expectTypeOf(group.atom.get().values.name).toEqualTypeOf<string>()
+        expectTypeOf(group.store.get().values.name).toEqualTypeOf<string>()
         group.state.values.name
         expectTypeOf(group.state.isTouched).toEqualTypeOf<boolean>()
         expectTypeOf(group.state.isDirty).toEqualTypeOf<boolean>()
@@ -105,7 +105,7 @@ function FormGroupTypes() {
           <>
             <group.Field name="name">
               {(field) => {
-                expectTypeOf(field.atom.get().value).toEqualTypeOf<string>()
+                expectTypeOf(field.store.get().value).toEqualTypeOf<string>()
                 expectTypeOf(
                   field.form.state.values.budget,
                 ).toEqualTypeOf<number>()
@@ -397,7 +397,9 @@ function RootFieldTypes() {
     },
   })
 
-  expectTypeOf(form.atom.get().values.guestDetails.name).toEqualTypeOf<string>()
+  expectTypeOf(
+    form.store.get().values.guestDetails.name,
+  ).toEqualTypeOf<string>()
 
   return (
     <form.Field

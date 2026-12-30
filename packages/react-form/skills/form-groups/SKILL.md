@@ -195,7 +195,7 @@ Parent form submission does not execute group validators, even for mounted group
 
 The example reports a failed final submission and provides Back navigation. For a longer wizard, route users to the failing step or provide an error summary. Keep the parent form mounted during that navigation.
 
-Render step status with `group.Subscribe` or `useSelector(group.atom, selector)`. Its state has group-relative `values`, `errors`, `submissionAttempts`, and submission flags. `form.Subscribe` reports parent state. Imperative reads of `group.state` do not subscribe React. Read [subscriptions](../subscriptions/SKILL.md) when choosing a reactive read.
+Render step status with `group.Subscribe` or `useSelector(group.store, selector)`. Its state has group-relative `values`, `errors`, `submissionAttempts`, and submission flags. `form.Subscribe` reports parent state. Imperative reads of `group.state` do not subscribe React. Read [subscriptions](../subscriptions/SKILL.md) when choosing a reactive read.
 
 In the group's `onSubmit` or `onSubmitInvalid`, call `reset()` to restore this step's defaults and keep its submission outcome. Pass the complete group value to `reset(savedGroupValues)` to replace just this step's defaults. Use `reset(draft, { keepDefaultValues: true })` for temporary values.
 

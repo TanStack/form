@@ -161,7 +161,7 @@ export type FieldGroupSubscribeProps<TSelected> = ReactFormSubscribeProps<
  * Because a field group can be used with different forms, `state.values`
  * cannot be safely typed here and is provided as `unknown`.
  *
- * To read values from this field group, use its `atom` with `useSelector`
+ * To read values from this field group, use its `store` with `useSelector`
  * instead.
  *
  * @example
@@ -182,7 +182,7 @@ export interface FieldGroupApi<
   in out TFieldComponents extends ReactComponentTree,
 >
   extends FormApiFieldMethods<TFieldData>, FormApiArrayMethods<TFieldData> {
-  atom: ReadonlyAtom<TFieldData>
+  store: ReadonlyAtom<TFieldData>
   Field: FieldGroupFieldComponent<TFieldData, TFieldComponents>
   ArrayField: FieldGroupArrayFieldComponent<TFieldData, TFieldComponents>
   Subscribe: FieldGroupSubscribeComponent
