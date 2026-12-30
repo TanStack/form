@@ -7,7 +7,7 @@ title: ValidateFn
 type ValidateFn<TFormData> = (signal) => Promise<FormattedValidationError<TFormData>[]>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:253](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L253)
+Defined in: [FormApi/FormApi.public.ts:249](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L249)
 
 Runs the form validators enabled for `'change'` or `'blur'` and updates
 errors on the form and fields. Field validators do not run.

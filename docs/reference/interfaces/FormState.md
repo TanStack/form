@@ -7,7 +7,7 @@ Defined in: [FormApi/FormApi.public.ts:30](https://github.com/TanStack/form/blob
 
 The form's current values, validation results, and submission status.
 
-Read `form.state` for the current state or subscribe to `form.atom` for
+Read `form.state` for the current state or subscribe to `form.store` for
 updates. Treat the state as read-only. Use form or field methods to
 change values.
 
@@ -33,19 +33,17 @@ Library-managed. Do not specify explicitly.
 readonly canSubmit: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:105](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L105)
+Defined in: [FormApi/FormApi.public.ts:103](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L103)
 
-Whether the form is valid and no form submission is in progress.
+Whether the form is valid with no pending validation or form submission.
 
-Use this to enable a submit button. A pristine form or one with pending
-validation can still have `canSubmit` set to `true`. Also check `isDirty`
-if you require edits, or `isValidating` if you want to wait for validation.
+Use this to enable a submit button. Also check `isDirty` if you require edits.
 
-Equivalent to `isValid && !isSubmitting`.
+Equivalent to `isValid && !isValidating && !isSubmitting`.
 
 #### Remarks
 
-**Important:** `handleSubmit()` starts a new attempt even when this is `false`.
+**Important:** Calling `handleSubmit()` starts a new attempt even when this is `false`.
 
 ***
 
@@ -137,7 +135,7 @@ Opposite of `isDirty`.
 readonly isSubmitSuccessful: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:136](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L136)
+Defined in: [FormApi/FormApi.public.ts:134](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L134)
 
 Whether the last completed form submission succeeded.
 
@@ -155,7 +153,7 @@ The initial outcome can come from `serverState`.
 readonly isSubmitted: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:126](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L126)
+Defined in: [FormApi/FormApi.public.ts:124](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L124)
 
 Whether a form submission has completed, successfully or otherwise.
 
@@ -171,7 +169,7 @@ completed submission.
 readonly isSubmitting: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:118](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L118)
+Defined in: [FormApi/FormApi.public.ts:116](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L116)
 
 Whether a form submission is in progress.
 
@@ -223,11 +221,9 @@ Opposite of `isInvalid`.
 readonly isValidating: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:142](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L142)
+Defined in: [FormApi/FormApi.public.ts:138](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L138)
 
 Whether validation is pending for the form, a group, or a field.
-
-Pending validation alone does not make `canSubmit` false.
 
 ***
 
@@ -237,7 +233,7 @@ Pending validation alone does not make `canSubmit` false.
 readonly submissionAttempts: number;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:150](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L150)
+Defined in: [FormApi/FormApi.public.ts:146](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L146)
 
 The number of form submission attempts, including failed and canceled
 attempts. Group submissions have their own counts.

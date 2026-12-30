@@ -47,16 +47,6 @@ Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:101](ht
 
 ***
 
-### atom
-
-```ts
-atom: ReadonlyAtom<TFieldData>;
-```
-
-Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:88](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L88)
-
-***
-
 ### Field
 
 ```ts
@@ -78,6 +68,16 @@ Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:99](htt
 The state of the form the field group is in, reactive per key like
 `form.state`. A field group fits several forms, so its `values` are
 `unknown`: read the group's own with `value`.
+
+***
+
+### store
+
+```ts
+store: ReadonlyAtom<TFieldData>;
+```
+
+Defined in: [packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts:88](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts#L88)
 
 ***
 

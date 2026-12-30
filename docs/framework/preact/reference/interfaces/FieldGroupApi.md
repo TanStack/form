@@ -31,16 +31,6 @@ Defined in: [packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts:89](htt
 
 ***
 
-### atom
-
-```ts
-atom: ReadonlyAtom<TFieldData>;
-```
-
-Defined in: [packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts:87](https://github.com/TanStack/form/blob/main/packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts#L87)
-
-***
-
 ### Field
 
 ```ts
@@ -48,6 +38,16 @@ Field: FieldGroupFieldComponent<TFieldData, TFieldComponents>;
 ```
 
 Defined in: [packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts:88](https://github.com/TanStack/form/blob/main/packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts#L88)
+
+***
+
+### store
+
+```ts
+store: ReadonlyAtom<TFieldData>;
+```
+
+Defined in: [packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts:87](https://github.com/TanStack/form/blob/main/packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts#L87)
 
 ***
 

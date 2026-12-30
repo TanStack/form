@@ -11,7 +11,7 @@ The field may accept a narrower range of values than it can return.
 
 ## Extends
 
-- [`ReadonlyFieldApi`](ReadonlyFieldApi.md)\<`TRead`, `TFieldError`, `TForm`\>
+- [`BaseFieldApi`](BaseFieldApi.md)\<`TRead`, `TFieldError`, `TForm`\>
 
 ## Extended by
 
@@ -45,25 +45,6 @@ Library-managed. Do not specify explicitly.
 
 ## Properties
 
-### atom
-
-```ts
-readonly atom: ReadonlyAtom<FieldState<TRead, TFieldError>>;
-```
-
-Defined in: [FieldApi/FieldApi.public.ts:314](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L314)
-
-A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
-atom containing the field's current value and metadata.
-
-Use this atom to subscribe to changes in the field's state.
-
-#### Inherited from
-
-[`ReadonlyFieldApi`](ReadonlyFieldApi.md).[`atom`](ReadonlyFieldApi.md#atom)
-
-***
-
 ### clearValues
 
 ```ts
@@ -91,7 +72,7 @@ Use `meta.original.errors` to read the field's errors regardless of `errorVisibi
 
 #### Inherited from
 
-[`ReadonlyFieldApi`](ReadonlyFieldApi.md).[`errors`](ReadonlyFieldApi.md#errors)
+[`BaseFieldApi`](BaseFieldApi.md).[`errors`](BaseFieldApi.md#errors)
 
 ***
 
@@ -128,7 +109,7 @@ The form that owns this field.
 
 #### Inherited from
 
-[`ReadonlyFieldApi`](ReadonlyFieldApi.md).[`form`](ReadonlyFieldApi.md#form)
+[`BaseFieldApi`](BaseFieldApi.md).[`form`](BaseFieldApi.md#form)
 
 ***
 
@@ -149,7 +130,7 @@ Runs listeners and validators configured for blur.
 
 #### Inherited from
 
-[`ReadonlyFieldApi`](ReadonlyFieldApi.md).[`handleBlur`](ReadonlyFieldApi.md#handleblur)
+[`BaseFieldApi`](BaseFieldApi.md).[`handleBlur`](BaseFieldApi.md#handleblur)
 
 ***
 
@@ -236,7 +217,7 @@ Interaction state and validation results for this field and its subfields.
 
 #### Inherited from
 
-[`ReadonlyFieldApi`](ReadonlyFieldApi.md).[`meta`](ReadonlyFieldApi.md#meta)
+[`BaseFieldApi`](BaseFieldApi.md).[`meta`](BaseFieldApi.md#meta)
 
 ***
 
@@ -278,7 +259,7 @@ The full path to this field in the form, such as `users[0].name`.
 
 #### Inherited from
 
-[`ReadonlyFieldApi`](ReadonlyFieldApi.md).[`name`](ReadonlyFieldApi.md#name)
+[`BaseFieldApi`](BaseFieldApi.md).[`name`](BaseFieldApi.md#name)
 
 ***
 
@@ -352,7 +333,26 @@ clears `isSelfTouched`.
 
 #### Inherited from
 
-[`ReadonlyFieldApi`](ReadonlyFieldApi.md).[`reset`](ReadonlyFieldApi.md#reset)
+[`BaseFieldApi`](BaseFieldApi.md).[`reset`](BaseFieldApi.md#reset)
+
+***
+
+### store
+
+```ts
+readonly store: ReadonlyAtom<FieldState<TRead, TFieldError>>;
+```
+
+Defined in: [FieldApi/FieldApi.public.ts:314](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L314)
+
+A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
+containing the field's current value and metadata.
+
+Use this store to subscribe to changes in the field's state.
+
+#### Inherited from
+
+[`BaseFieldApi`](BaseFieldApi.md).[`store`](BaseFieldApi.md#store)
 
 ***
 
@@ -417,4 +417,4 @@ The current value at this field's path.
 
 #### Overrides
 
-[`ReadonlyFieldApi`](ReadonlyFieldApi.md).[`value`](ReadonlyFieldApi.md#value)
+[`BaseFieldApi`](BaseFieldApi.md).[`value`](BaseFieldApi.md#value)

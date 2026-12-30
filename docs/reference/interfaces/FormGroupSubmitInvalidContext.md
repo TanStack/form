@@ -3,22 +3,13 @@ id: FormGroupSubmitInvalidContext
 title: FormGroupSubmitInvalidContext
 ---
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:121](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L121)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:113](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L113)
 
-Context passed to a form group's `onSubmitInvalid` when submission fails.
+The submitted values and failure details available in the group's
+`onSubmitInvalid` callback.
 
-## Example
-
-```ts
-{
-  // ...
-  onSubmitInvalid: ({ groupApi }) => {
-    document
-      .querySelector<HTMLElement>('[aria-invalid="true"]')
-      ?.focus()
-  },
-}
-```
+Use `source` to distinguish validator failures from `onSubmit` failures.
+When `reason` is `'exception'`, `error` contains the thrown value.
 
 ## Extends
 
@@ -30,21 +21,31 @@ Context passed to a form group's `onSubmitInvalid` when submission fails.
 
 `TFormData`
 
+Library-managed. Do not specify explicitly.
+
 ### TGroupValue
 
 `TGroupValue`
+
+Library-managed. Do not specify explicitly.
 
 ### TGroupError
 
 `TGroupError` *extends* [`ScopedErrorTypes`](ScopedErrorTypes.md)
 
+Library-managed. Do not specify explicitly.
+
 ### TFormError
 
 `TFormError` *extends* [`ScopedErrorTypes`](ScopedErrorTypes.md)
 
+Library-managed. Do not specify explicitly.
+
 ### TSubmitMeta
 
 `TSubmitMeta` = `undefined`
+
+Library-managed. Do not specify explicitly.
 
 ## Properties
 
@@ -73,9 +74,9 @@ An exception can also be `undefined`; check `reason` to distinguish the cases.
 formApi: FormApi<TFormData, TFormError, TSubmitMeta>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:133](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L133)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:138](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L138)
 
-The parent form API handling the failed submission.
+The form that contains the group.
 
 ***
 
@@ -85,9 +86,10 @@ The parent form API handling the failed submission.
 groupApi: FormGroupApi<TGroupValue, TGroupError, FormApi<TFormData, TFormError, TSubmitMeta>>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:135](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L135)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:143](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L143)
 
-The group API handling the failed submission.
+The group whose submission failed. Its current `value` can include
+edits made after submission started.
 
 ***
 
@@ -162,9 +164,18 @@ How submission failed:
 reset: SubmitResetFn<TGroupValue>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:129](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L129)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:131](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L131)
 
-Reset this group while allowing submission to finish.
+Resets the group and lets this attempt record its failure by default.
+
+Pass new values to replace the group's defaults. Set
+`keepSubmissionAttempts: true` to keep the attempt count and leave
+the group's fields touched.
+
+#### Remarks
+
+**Important:** Setting `discardSubmission: true` clears the outcome,
+aborts the callback's signal, and disables further calls to this helper.
 
 ***
 
@@ -213,6 +224,7 @@ Where submission failed:
 value: TGroupValue;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:131](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L131)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:136](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L136)
 
-The group values for the failed submission.
+The group values captured at the start of the failed attempt.
+Later edits do not change these values.

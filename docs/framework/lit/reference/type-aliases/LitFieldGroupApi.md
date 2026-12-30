@@ -11,10 +11,10 @@ Defined in: [with-fields.ts:35](https://github.com/TanStack/form/blob/main/packa
 
 ## Type Declaration
 
-### atom
+### store
 
 ```ts
-atom: ReadonlyAtom<TFieldData>;
+store: ReadonlyAtom<TFieldData>;
 ```
 
 ## Type Parameters

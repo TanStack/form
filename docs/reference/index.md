@@ -6,7 +6,9 @@ title: "@tanstack/form-core"
 ## Interfaces
 
 - [AnyFormOptions](interfaces/AnyFormOptions.md)
+- [BaseFieldApi](interfaces/BaseFieldApi.md)
 - [BaseFieldMeta](interfaces/BaseFieldMeta.md)
+- [BaseFormApi](interfaces/BaseFormApi.md)
 - [BaseFormSubmitContext](interfaces/BaseFormSubmitContext.md)
 - [BaseSubmitContext](interfaces/BaseSubmitContext.md)
 - [BaseValidator](interfaces/BaseValidator.md)
@@ -56,8 +58,6 @@ title: "@tanstack/form-core"
 - [OriginalFieldMeta](interfaces/OriginalFieldMeta.md)
 - [ParseResultFailure](interfaces/ParseResultFailure.md)
 - [ParseResultSuccess](interfaces/ParseResultSuccess.md)
-- [ReadonlyFieldApi](interfaces/ReadonlyFieldApi.md)
-- [ReadonlyFormApi](interfaces/ReadonlyFormApi.md)
 - [ResetFieldOptions](interfaces/ResetFieldOptions.md)
 - [ReusableErrorVisibilityContext](interfaces/ReusableErrorVisibilityContext.md)
 - [SchemaParsingContext](interfaces/SchemaParsingContext.md)

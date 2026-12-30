@@ -3,13 +3,13 @@ id: FormGroupSubmitContext
 title: FormGroupSubmitContext
 ---
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:40](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L40)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:41](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L41)
 
-Gives the group's `onSubmit` callback its submitted values, validator outputs,
-form and group APIs, and error helpers after group submission validation succeeds.
+The submitted group values, validator outputs, and helpers available
+in the group's `onSubmit` callback.
 
-- Error helpers target this group.
-- Field paths in error maps and Standard Schema issues are relative to the group.
+The error helpers report errors on the group and its fields. Field paths
+in error maps and Standard Schema issues are relative to the group.
 
 ## Extends
 
@@ -50,6 +50,8 @@ Library-managed. Do not specify explicitly.
 ### TSubmitMeta
 
 `TSubmitMeta` = `undefined`
+
+Library-managed. Do not specify explicitly.
 
 ## Properties
 
@@ -143,14 +145,10 @@ formOptions({
 formApi: FormApi<TFormData, TFormError, TSubmitMeta>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:63](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L63)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:61](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L61)
 
-The form containing this group.
-
-#### Remarks
-
-**Important:** A user may edit fields during submission. `value` may differ
-from the group values in `formApi.state.values`.
+The form that contains the group. Its current values can include
+edits made after submission started.
 
 ***
 
@@ -160,14 +158,10 @@ from the group values in `formApi.state.values`.
 groupApi: FormGroupApi<TGroupValue, TGroupError, FormApi<TFormData, TFormError, TSubmitMeta>>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:71](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L71)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:66](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L66)
 
-The group handling this submission.
-
-#### Remarks
-
-**Important:** A user may edit fields during submission. `value` and `groupApi.value` may not
-be equal.
+The group handling this submission. Use `groupApi.value` for the
+current values and `value` for the submitted values.
 
 ***
 
@@ -302,31 +296,30 @@ for running callbacks and handles their exceptions as usual.
 validatorOutputs: TOutputs;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:103](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L103)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:97](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L97)
 
-Outputs from this submission's group validators, in validators array order.
+The outputs from this submission's group validators, in the same
+order as `validators`.
 
-- Standard Schemas provide their parsed output data automatically.
-- Callback validators provide the payload returned with `createOutput`.
-- Skipped validators contribute `undefined`.
-- Outputs from earlier change, blur, or mount validation are not reused.
+- A Standard Schema supplies its parsed data.
+- A validator function supplies the value it returns through `createOutput`.
+- A validator that skips submission or returns no output contributes
+  `undefined`, even if it produced an output on an earlier event.
 
 #### Example
 
 ```ts
 {
-  // ...
   validators: [
     {
       triggers: [],
-      run: ({ createOutput, value }) =>
-        createOutput({ displayName: value.name.trim() }),
+      run: ({ createOutput, value }) => createOutput(value.name.trim()),
     },
     { triggers: [], run: mySchema },
   ],
   onSubmit: async ({ validatorOutputs }) => {
-    const [customData, schemaOutput] = validatorOutputs
-    await saveProfile(customData.displayName, schemaOutput)
+    const [trimmedName, parsedProfile] = validatorOutputs
+    await saveProfile(trimmedName, parsedProfile)
   },
 }
 ```
@@ -339,10 +332,10 @@ Outputs from this submission's group validators, in validators array order.
 value: TGroupValue;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:55](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L55)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:56](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L56)
 
-The group values captured when this submission started, without schema
-transformations applied.
+The group values captured when submission started, before any schema
+transformations.
 
-Field edits made while submission is pending do not replace these values.
-Read transformed group validator results from `validatorOutputs`.
+Later edits do not change these values. Use `validatorOutputs` for
+the parsed values from group validators.

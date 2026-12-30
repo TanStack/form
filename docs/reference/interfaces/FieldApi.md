@@ -34,25 +34,6 @@ Library-managed. Do not specify explicitly.
 
 ## Properties
 
-### atom
-
-```ts
-readonly atom: ReadonlyAtom<FieldState<TFieldValue, TFieldError>>;
-```
-
-Defined in: [FieldApi/FieldApi.public.ts:314](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L314)
-
-A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
-atom containing the field's current value and metadata.
-
-Use this atom to subscribe to changes in the field's state.
-
-#### Inherited from
-
-[`MutableFieldApi`](MutableFieldApi.md).[`atom`](MutableFieldApi.md#atom)
-
-***
-
 ### clearValues
 
 ```ts
@@ -374,6 +355,25 @@ clears `isSelfTouched`.
 #### Inherited from
 
 [`MutableFieldApi`](MutableFieldApi.md).[`reset`](MutableFieldApi.md#reset)
+
+***
+
+### store
+
+```ts
+readonly store: ReadonlyAtom<FieldState<TFieldValue, TFieldError>>;
+```
+
+Defined in: [FieldApi/FieldApi.public.ts:314](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L314)
+
+A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
+containing the field's current value and metadata.
+
+Use this store to subscribe to changes in the field's state.
+
+#### Inherited from
+
+[`MutableFieldApi`](MutableFieldApi.md).[`store`](MutableFieldApi.md#store)
 
 ***
 

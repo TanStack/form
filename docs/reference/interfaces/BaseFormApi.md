@@ -1,12 +1,12 @@
 ---
-id: ReadonlyFormApi
-title: ReadonlyFormApi
+id: BaseFormApi
+title: BaseFormApi
 ---
 
-Defined in: [FormApi/FormApi.public.ts:310](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L310)
+Defined in: [FormApi/FormApi.public.ts:306](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L306)
 
-A type helper for code that works with any form, regardless of its
-values, errors, or submission metadata.
+The operations shared by all forms, regardless of their values,
+errors, or submission metadata.
 
 You can read and subscribe to state, restore defaults, validate, and
 submit. You cannot supply replacement values or override submission
@@ -18,28 +18,13 @@ metadata through this type.
 
 ## Properties
 
-### atom
-
-```ts
-readonly atom: ReadonlyAtom<FormState<unknown, ScopedErrorTypes<ValidationIssue, ValidationIssue>>>;
-```
-
-Defined in: [FormApi/FormApi.public.ts:319](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L319)
-
-A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
-atom containing the form's current state.
-
-Use this atom to subscribe to changes in the form's state.
-
-***
-
 ### defaultValues
 
 ```ts
 readonly defaultValues: unknown;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:321](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L321)
+Defined in: [FormApi/FormApi.public.ts:317](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L317)
 
 The values that `reset()` restores and `isDefaultValue` compares against.
 
@@ -51,7 +36,7 @@ The values that `reset()` restores and `isDefaultValue` compares against.
 readonly formId: string;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:325](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L325)
+Defined in: [FormApi/FormApi.public.ts:321](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L321)
 
 The identifier supplied through `formId` or generated when the form was created.
 
@@ -63,7 +48,7 @@ The identifier supplied through `formId` or generated when the form was created.
 handleSubmit: HandleSubmitFn<unknown, never>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:378](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L378)
+Defined in: [FormApi/FormApi.public.ts:374](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L374)
 
 Validates the current values and calls `onSubmit` if validation passes.
 
@@ -95,7 +80,7 @@ The issues and error maps from validation and `onSubmit`.
 reset: (values?, opts?) => void;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:343](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L343)
+Defined in: [FormApi/FormApi.public.ts:339](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L339)
 
 Restores the form's defaults, clears errors and field metadata, and
 cancels pending validation.
@@ -135,9 +120,24 @@ form.reset(undefined, { keepSubmission: true })
 readonly state: FormState<unknown, ScopedErrorTypes<ValidationIssue, ValidationIssue>>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:312](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L312)
+Defined in: [FormApi/FormApi.public.ts:308](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L308)
 
 The form's current values, validation results, and submission status.
+
+***
+
+### store
+
+```ts
+readonly store: ReadonlyAtom<FormState<unknown, ScopedErrorTypes<ValidationIssue, ValidationIssue>>>;
+```
+
+Defined in: [FormApi/FormApi.public.ts:315](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L315)
+
+A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
+containing the form's current state.
+
+Use this store to subscribe to changes in the form's state.
 
 ***
 
@@ -147,7 +147,7 @@ The form's current values, validation results, and submission status.
 validate: ValidateFn<unknown>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:356](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L356)
+Defined in: [FormApi/FormApi.public.ts:352](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L352)
 
 Runs the form validators enabled for `'change'` or `'blur'`.
 

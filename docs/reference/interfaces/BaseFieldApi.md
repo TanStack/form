@@ -1,6 +1,6 @@
 ---
-id: ReadonlyFieldApi
-title: ReadonlyFieldApi
+id: BaseFieldApi
+title: BaseFieldApi
 ---
 
 Defined in: [FieldApi/FieldApi.public.ts:292](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L292)
@@ -34,21 +34,6 @@ Library-managed. Do not specify explicitly.
 Library-managed. Do not specify explicitly.
 
 ## Properties
-
-### atom
-
-```ts
-readonly atom: ReadonlyAtom<FieldState<TRead, TFieldError>>;
-```
-
-Defined in: [FieldApi/FieldApi.public.ts:314](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L314)
-
-A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
-atom containing the field's current value and metadata.
-
-Use this atom to subscribe to changes in the field's state.
-
-***
 
 ### errors
 
@@ -152,6 +137,21 @@ always clear.
 **Important:** Resetting a field preserves the form's dirty history.
 After a submission attempt, `isTouched` stays true even when the reset
 clears `isSelfTouched`.
+
+***
+
+### store
+
+```ts
+readonly store: ReadonlyAtom<FieldState<TRead, TFieldError>>;
+```
+
+Defined in: [FieldApi/FieldApi.public.ts:314](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L314)
+
+A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
+containing the field's current value and metadata.
+
+Use this store to subscribe to changes in the field's state.
 
 ***
 

@@ -5,7 +5,7 @@ title: FieldState
 
 Defined in: [FieldApi/FieldApi.public.ts:199](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L199)
 
-The value and metadata you can read or subscribe to through `field.atom`.
+The value and metadata you can read or subscribe to through `field.store`.
 
 ## Type Parameters
 

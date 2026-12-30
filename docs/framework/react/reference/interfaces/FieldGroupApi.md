@@ -31,16 +31,6 @@ Defined in: [packages/react-form/src/FieldGroup/FieldGroupApi.public.ts:187](htt
 
 ***
 
-### atom
-
-```ts
-atom: ReadonlyAtom<TFieldData>;
-```
-
-Defined in: [packages/react-form/src/FieldGroup/FieldGroupApi.public.ts:185](https://github.com/TanStack/form/blob/main/packages/react-form/src/FieldGroup/FieldGroupApi.public.ts#L185)
-
-***
-
 ### Field
 
 ```ts
@@ -48,6 +38,16 @@ Field: FieldGroupFieldComponent<TFieldData, TFieldComponents>;
 ```
 
 Defined in: [packages/react-form/src/FieldGroup/FieldGroupApi.public.ts:186](https://github.com/TanStack/form/blob/main/packages/react-form/src/FieldGroup/FieldGroupApi.public.ts#L186)
+
+***
+
+### store
+
+```ts
+store: ReadonlyAtom<TFieldData>;
+```
+
+Defined in: [packages/react-form/src/FieldGroup/FieldGroupApi.public.ts:185](https://github.com/TanStack/form/blob/main/packages/react-form/src/FieldGroup/FieldGroupApi.public.ts#L185)
 
 ***
 

@@ -7,14 +7,12 @@ title: FormGroupOnSubmitInvalidFn
 type FormGroupOnSubmitInvalidFn<TFormData, TGroupValue, TGroupError, TFormError, TSubmitMeta> = (context) => Awaitable<void>;
 ```
 
-Defined in: [FormGroupApi/FormGroupApi.public.ts:193](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L193)
+Defined in: [FormGroupApi/FormGroupApi.public.ts:202](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormGroupApi/FormGroupApi.public.ts#L202)
 
-Handles validation failures and exceptions during a form group submission.
+Handles validation errors and exceptions from field validators,
+group validators, or the group's `onSubmit` callback.
 
-Runs for errors reported by field or form group validators, validation errors
-returned from `onSubmit` using its error helpers, and exceptions thrown or
-rejected during either stage. A returned promise is awaited before
-`handleSubmit()` settles.
+`group.handleSubmit()` waits for this callback to finish.
 
 ## Type Parameters
 
@@ -46,6 +44,8 @@ Library-managed. Do not specify explicitly.
 
 `TSubmitMeta` = `undefined`
 
+Library-managed. Do not specify explicitly.
+
 ## Parameters
 
 ### context
@@ -58,19 +58,6 @@ Library-managed. Do not specify explicitly.
 
 ## Remarks
 
-**Important:** Setting this callback does not suppress exceptions.
-Call `preventThrow()` to prevent the submission's exception from rejecting
-`handleSubmit()`. Exceptions caused in this callback are not caught.
-
-## Example
-
-```ts
-{
-  // ...
-  onSubmitInvalid: ({ preventThrow }) => {
-    preventThrow()
-    // Focus the first element marked as invalid.
-    document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
-  },
-}
-```
+**Important:** Call `preventThrow()` to keep the original exception from
+rejecting `group.handleSubmit()`. Exceptions from this callback still
+reject the promise.

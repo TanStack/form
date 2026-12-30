@@ -7,7 +7,7 @@ title: SubmitResetFn
 type SubmitResetFn<TValue> = (values?, options?) => void;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:241](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L241)
+Defined in: [FormApi/FormApi.public.ts:237](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L237)
 
 Resets the submitting form or group and lets the submission record
 its outcome by default.

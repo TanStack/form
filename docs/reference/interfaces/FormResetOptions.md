@@ -3,7 +3,7 @@ id: FormResetOptions
 title: FormResetOptions
 ---
 
-Defined in: [FormApi/FormApi.public.ts:159](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L159)
+Defined in: [FormApi/FormApi.public.ts:155](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L155)
 
 What to keep when calling `form.reset()` or `group.reset()`.
 
@@ -18,7 +18,7 @@ outcome and attempt count.
 optional keepDefaultValues?: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:166](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L166)
+Defined in: [FormApi/FormApi.public.ts:162](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L162)
 
 Whether to keep the existing defaults when you supply new values.
 If `true`, the next `reset()` restores those defaults.
@@ -37,7 +37,7 @@ false
 optional keepSubmission?: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:176](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L176)
+Defined in: [FormApi/FormApi.public.ts:172](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L172)
 
 Whether to keep the last submission outcome and allow a running
 submission callback to update it.
@@ -59,7 +59,7 @@ false
 optional keepSubmissionAttempts?: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:183](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L183)
+Defined in: [FormApi/FormApi.public.ts:179](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L179)
 
 Whether to keep the submission attempt count, independently of
 `keepSubmission`. A nonzero count keeps all affected fields touched.

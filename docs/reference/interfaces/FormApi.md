@@ -3,17 +3,17 @@ id: FormApi
 title: FormApi
 ---
 
-Defined in: [FormApi/FormApi.public.ts:392](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L392)
+Defined in: [FormApi/FormApi.public.ts:388](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L388)
 
 The API for reading form state, updating fields and arrays, validating,
 resetting, and submitting a form.
 
-Use [ReadonlyFormApi](ReadonlyFormApi.md) for code that works with any form without
-knowing its value or submission metadata types.
+This extends [BaseFormApi](BaseFormApi.md) with methods for working with specific
+field paths and values.
 
 ## Extends
 
-- [`ReadonlyFormApi`](ReadonlyFormApi.md).[`FormApiFieldMethods`](FormApiFieldMethods.md)\<`TFormData`\>.[`FormApiArrayMethods`](FormApiArrayMethods.md)\<`TFormData`\>
+- [`BaseFormApi`](BaseFormApi.md).[`FormApiFieldMethods`](FormApiFieldMethods.md)\<`TFormData`\>.[`FormApiArrayMethods`](FormApiArrayMethods.md)\<`TFormData`\>
 
 ## Type Parameters
 
@@ -36,25 +36,6 @@ Library-managed. Do not specify explicitly.
 Library-managed. Do not specify explicitly.
 
 ## Properties
-
-### atom
-
-```ts
-atom: ReadonlyAtom<FormState<TFormData, TFormError>>;
-```
-
-Defined in: [FormApi/FormApi.public.ts:408](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L408)
-
-A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
-atom containing the form's current state.
-
-Use this atom to subscribe to changes in the form's state.
-
-#### Overrides
-
-[`ReadonlyFormApi`](ReadonlyFormApi.md).[`atom`](ReadonlyFormApi.md#atom)
-
-***
 
 ### clearFieldValues
 
@@ -90,7 +71,7 @@ formApi.clearFieldValues('items')
 readonly defaultValues: TFormData;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:422](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L422)
+Defined in: [FormApi/FormApi.public.ts:418](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L418)
 
 The values that `reset()` restores and `isDefaultValue` compares against.
 
@@ -99,7 +80,7 @@ Calling `reset(values)` replaces these defaults unless you set
 
 #### Overrides
 
-[`ReadonlyFormApi`](ReadonlyFormApi.md).[`defaultValues`](ReadonlyFormApi.md#defaultvalues)
+[`BaseFormApi`](BaseFormApi.md).[`defaultValues`](BaseFormApi.md#defaultvalues)
 
 ***
 
@@ -138,14 +119,14 @@ formApi.filterFieldValues('items', (item) => item % 2 === 0)
 readonly formId: string;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:427](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L427)
+Defined in: [FormApi/FormApi.public.ts:423](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L423)
 
 The form's identifier. If you omit `formId`, the form generates one
 when created. It keeps that identifier until you supply a new one.
 
 #### Overrides
 
-[`ReadonlyFormApi`](ReadonlyFormApi.md).[`formId`](ReadonlyFormApi.md#formid)
+[`BaseFormApi`](BaseFormApi.md).[`formId`](BaseFormApi.md#formid)
 
 ***
 
@@ -184,7 +165,7 @@ be resolved at runtime.
 handleSubmit: HandleSubmitFn<TFormData, TSubmitMeta>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:491](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L491)
+Defined in: [FormApi/FormApi.public.ts:487](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L487)
 
 Validates the current values and calls `onSubmit` if validation passes.
 
@@ -244,7 +225,7 @@ await form.handleSubmit({ intent: 'publish' })
 
 #### Overrides
 
-[`ReadonlyFormApi`](ReadonlyFormApi.md).[`handleSubmit`](ReadonlyFormApi.md#handlesubmit)
+[`BaseFormApi`](BaseFormApi.md).[`handleSubmit`](BaseFormApi.md#handlesubmit)
 
 ***
 
@@ -406,7 +387,7 @@ formApi.replaceFieldValue('items', 1, 'new item')
 reset: ResetFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:526](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L526)
+Defined in: [FormApi/FormApi.public.ts:522](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L522)
 
 Restores the current defaults or replaces the form's values. Clears
 field metadata and errors, cancels pending validation, and marks the
@@ -445,7 +426,7 @@ form.reset(undefined, { keepSubmission: true })
 
 #### Overrides
 
-[`ReadonlyFormApi`](ReadonlyFormApi.md).[`reset`](ReadonlyFormApi.md#reset)
+[`BaseFormApi`](BaseFormApi.md).[`reset`](BaseFormApi.md#reset)
 
 ***
 
@@ -509,16 +490,35 @@ formApi.setFieldValue('visitCount', (count) => count + 1)
 readonly state: FormState<TFormData, TFormError>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:415](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L415)
+Defined in: [FormApi/FormApi.public.ts:411](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L411)
 
 The form's current values, validation results, and submission status.
 
-Use form or field methods to update values. Subscribe to `form.atom`
+Use form or field methods to update values. Subscribe to `form.store`
 to observe changes.
 
 #### Overrides
 
-[`ReadonlyFormApi`](ReadonlyFormApi.md).[`state`](ReadonlyFormApi.md#state)
+[`BaseFormApi`](BaseFormApi.md).[`state`](BaseFormApi.md#state)
+
+***
+
+### store
+
+```ts
+store: ReadonlyAtom<FormState<TFormData, TFormError>>;
+```
+
+Defined in: [FormApi/FormApi.public.ts:404](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L404)
+
+A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
+containing the form's current state.
+
+Use this store to subscribe to changes in the form's state.
+
+#### Overrides
+
+[`BaseFormApi`](BaseFormApi.md).[`store`](BaseFormApi.md#store)
 
 ***
 
@@ -559,7 +559,7 @@ formApi.swapFieldValues('items', 0, 2)
 validate: ValidateFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:441](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L441)
+Defined in: [FormApi/FormApi.public.ts:437](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L437)
 
 Runs the form validators enabled for `'change'` or `'blur'`.
 
@@ -581,4 +581,4 @@ their field paths.
 
 #### Overrides
 
-[`ReadonlyFormApi`](ReadonlyFormApi.md).[`validate`](ReadonlyFormApi.md#validate)
+[`BaseFormApi`](BaseFormApi.md).[`validate`](BaseFormApi.md#validate)

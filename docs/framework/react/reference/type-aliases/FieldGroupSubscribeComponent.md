@@ -14,7 +14,7 @@ Reads form state from inside a field-group component.
 Because a field group can be used with different forms, `state.values`
 cannot be safely typed here and is provided as `unknown`.
 
-To read values from this field group, use its `atom` with `useSelector`
+To read values from this field group, use its `store` with `useSelector`
 instead.
 
 ## Type Parameters
