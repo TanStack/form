@@ -3,14 +3,17 @@ id: FormApi
 title: FormApi
 ---
 
-Defined in: [FormApi/FormApi.public.ts:286](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L286)
+Defined in: [FormApi/FormApi.public.ts:392](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L392)
 
-Type-safe methods for reading, updating, and resetting individual field
-values.
+The API for reading form state, updating fields and arrays, validating,
+resetting, and submitting a form.
+
+Use [ReadonlyFormApi](ReadonlyFormApi.md) for code that works with any form without
+knowing its value or submission metadata types.
 
 ## Extends
 
-- [`FormApiFieldMethods`](FormApiFieldMethods.md)\<`TFormData`\>.[`FormApiArrayMethods`](FormApiArrayMethods.md)\<`TFormData`\>
+- [`ReadonlyFormApi`](ReadonlyFormApi.md).[`FormApiFieldMethods`](FormApiFieldMethods.md)\<`TFormData`\>.[`FormApiArrayMethods`](FormApiArrayMethods.md)\<`TFormData`\>
 
 ## Type Parameters
 
@@ -24,9 +27,13 @@ Library-managed. Do not specify explicitly.
 
 `TFormError` *extends* [`ScopedErrorTypes`](ScopedErrorTypes.md)
 
+Library-managed. Do not specify explicitly.
+
 ### TSubmitMeta
 
 `TSubmitMeta` = `undefined`
+
+Library-managed. Do not specify explicitly.
 
 ## Properties
 
@@ -36,12 +43,16 @@ Library-managed. Do not specify explicitly.
 atom: ReadonlyAtom<FormState<TFormData, TFormError>>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:299](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L299)
+Defined in: [FormApi/FormApi.public.ts:408](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L408)
 
-Read-only atom containing reactive `FormState` snapshots.
+A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
+atom containing the form's current state.
 
-Subscribe to this atom to observe state changes. For an imperative read,
-use `state`.
+Use this atom to subscribe to changes in the form's state.
+
+#### Overrides
+
+[`ReadonlyFormApi`](ReadonlyFormApi.md).[`atom`](ReadonlyFormApi.md#atom)
 
 ***
 
@@ -79,9 +90,16 @@ formApi.clearFieldValues('items')
 readonly defaultValues: TFormData;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:303](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L303)
+Defined in: [FormApi/FormApi.public.ts:422](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L422)
 
-The current baseline values used by `reset()` and `isDefaultValue`.
+The values that `reset()` restores and `isDefaultValue` compares against.
+
+Calling `reset(values)` replaces these defaults unless you set
+`keepDefaultValues: true`.
+
+#### Overrides
+
+[`ReadonlyFormApi`](ReadonlyFormApi.md).[`defaultValues`](ReadonlyFormApi.md#defaultvalues)
 
 ***
 
@@ -120,12 +138,14 @@ formApi.filterFieldValues('items', (item) => item % 2 === 0)
 readonly formId: string;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:310](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L310)
+Defined in: [FormApi/FormApi.public.ts:427](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L427)
 
-Stable identifier supplied by `FormOptions.formId` or generated at
-creation.
+The form's identifier. If you omit `formId`, the form generates one
+when created. It keeps that identifier until you supply a new one.
 
-It is preserved across option updates until a new `formId` is supplied.
+#### Overrides
+
+[`ReadonlyFormApi`](ReadonlyFormApi.md).[`formId`](ReadonlyFormApi.md#formid)
 
 ***
 
@@ -164,36 +184,67 @@ be resolved at runtime.
 handleSubmit: HandleSubmitFn<TFormData, TSubmitMeta>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:362](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L362)
+Defined in: [FormApi/FormApi.public.ts:491](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L491)
 
-Runs submission validation and submits current values when validation
-succeeds.
+Validates the current values and calls `onSubmit` if validation passes.
 
-A submission attempt touches all fields.
+Each call starts a new attempt, cancels any pending form submission,
+and marks all fields as touched. Later edits do not cancel the attempt
+or change its captured values. Group submissions run independently.
 
-Field validators run before form validators, and `onSubmit` is awaited only
-when validation succeeds.
-Validation error results and errors returned by `onSubmit` through
-`createValidationError` or `createErrorMap` are stored as error state.
-`onSubmitInvalid` is awaited after a failed attempt.
-Exceptions reject after submission state is cleaned up, unless
-`onSubmitInvalid` calls `preventThrow()`.
+Field validators run before form validators. Validators run on submit
+by default, regardless of their `triggers`. Use `skipOnSubmit` to opt out.
 
-Each call starts a fresh attempt with its own promise and captured values,
-superseding the form's pending attempt. Later edits do not cancel it or
-replace its captured values. Group submissions remain independent.
+The form waits for `onSubmit` and stores errors it returns through
+`createValidationError` or `createErrorMap`. If validation or `onSubmit`
+fails, the form waits for `onSubmitInvalid`. Exceptions reject the
+promise unless `onSubmitInvalid` calls `preventThrow()`.
 
-A newer submission or unmount aborts the attempt. Reset does too unless
-callbacks have started and you pass `keepSubmission: true`.
-Cancellation before callbacks start
-resolves with `[]`. Callbacks already started are still awaited with normal
-error handling, while their results cannot update form state. Submission
-state tracks only the current attempt.
+#### Remarks
 
-The returned promise resolves to a flat array of issues and error maps
-from field and form validation, plus errors returned by `onSubmit` through
-its validation helpers. Strings become issue objects. The array is empty
-if no errors are produced.
+**Important:** An empty array does not guarantee success. Cancellation
+during validation resolves the promise with `[]`. Once callbacks start,
+cancellation aborts their signal and prevents their results from
+updating form state. The promise still waits for them.
+
+Unmounting or resetting the form also cancels the attempt. To keep a
+running callback's outcome when resetting, pass `keepSubmission: true`.
+
+#### Param
+
+**meta**
+
+Metadata for this attempt. Omitting it or passing
+`undefined` uses the form's current `onSubmitMeta`.
+
+#### Returns
+
+A flat array of issues and error maps from field and form
+validation and `onSubmit`. String errors become issue objects.
+
+#### Example
+
+```ts
+// Configure the default submission intent.
+type Meta = { intent: 'save' | 'publish' }
+formOptions({
+  defaultValues: { title: '' },
+  onSubmitMeta: { intent: 'save' } as Meta,
+  onSubmit: async ({ value, meta }) => {
+    await saveArticle(value, meta.intent)
+  },
+})
+
+// Save a draft using the default intent.
+await form.handleSubmit()
+
+// Override the intent for this submission only.
+await form.handleSubmit({ intent: 'publish' })
+```
+
+#### Overrides
+
+[`ReadonlyFormApi`](ReadonlyFormApi.md).[`handleSubmit`](ReadonlyFormApi.md#handlesubmit)
 
 ***
 
@@ -355,18 +406,19 @@ formApi.replaceFieldValue('items', 1, 'new item')
 reset: ResetFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:396](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L396)
+Defined in: [FormApi/FormApi.public.ts:526](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L526)
 
-Resets the form to its current defaults or to the values you provide.
-Clears field metadata and errors, cancels pending validation, and
-marks the form as pristine.
+Restores the current defaults or replaces the form's values. Clears
+field metadata and errors, cancels pending validation, and marks the
+form pristine.
 
-Values you pass become the new `defaultValues` unless you set
+Values you supply become the new defaults unless you set
 `keepDefaultValues: true`.
 
-Reset clears the submission outcome and sets `submissionAttempts` to
-zero. Use `keepSubmission` to keep the outcome and `keepSubmissionAttempts`
-to keep the count. Neither option preserves group submissions.
+By default, reset clears the submission outcome and sets
+`submissionAttempts` to zero. Set `keepSubmission` to keep the outcome
+and `keepSubmissionAttempts` to keep the count. A form reset always
+clears both for every group.
 
 #### Remarks
 
@@ -390,6 +442,10 @@ form.reset(draft, { keepDefaultValues: true })
 // Restore defaults and keep the submission outcome.
 form.reset(undefined, { keepSubmission: true })
 ```
+
+#### Overrides
+
+[`ReadonlyFormApi`](ReadonlyFormApi.md).[`reset`](ReadonlyFormApi.md#reset)
 
 ***
 
@@ -453,9 +509,16 @@ formApi.setFieldValue('visitCount', (count) => count + 1)
 readonly state: FormState<TFormData, TFormError>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:301](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L301)
+Defined in: [FormApi/FormApi.public.ts:415](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L415)
 
-Current values, validation status, and submission metadata.
+The form's current values, validation results, and submission status.
+
+Use form or field methods to update values. Subscribe to `form.atom`
+to observe changes.
+
+#### Overrides
+
+[`ReadonlyFormApi`](ReadonlyFormApi.md).[`state`](ReadonlyFormApi.md#state)
 
 ***
 
@@ -493,33 +556,29 @@ formApi.swapFieldValues('items', 0, 2)
 ### validate
 
 ```ts
-validate: (signal) => Promise<FormattedValidationError<TFormData>[]>;
+validate: ValidateFn<TFormData>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:328](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L328)
+Defined in: [FormApi/FormApi.public.ts:441](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L441)
 
-Runs form-level validators enabled for the specified `'change'` or
-`'blur'` trigger.
+Runs the form validators enabled for `'change'` or `'blur'`.
 
-Prefer configured validator triggers for change and blur validation, and
-use `handleSubmit()` for submission validation. Calling this method
-directly is rarely necessary.
+Form validators can update both form and field errors. This method
+skips field validators. Use `handleSubmit()` to run both field and
+form validation for submission.
 
-Results update form-level errors and any errors routed to fields.
-Field-level validators are not run by this method.
+#### Param
 
-#### Parameters
+**signal**
 
-##### signal
-
-[`DynamicValidatorTriggers`](../type-aliases/DynamicValidatorTriggers.md)
-
-The trigger used to select validators.
+The event to use when selecting validators.
 
 #### Returns
 
-`Promise`\<[`FormattedValidationError`](../type-aliases/FormattedValidationError.md)\<`TFormData`\>[]\>
-
-A promise resolving to a flat array of issues and error maps from
-the validators that ran. Strings become issue objects; error maps retain
+A flat array of issues and error maps from the validators
+that ran. String errors become issue objects. Error maps retain
 their field paths.
+
+#### Overrides
+
+[`ReadonlyFormApi`](ReadonlyFormApi.md).[`validate`](ReadonlyFormApi.md#validate)

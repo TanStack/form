@@ -3,7 +3,14 @@ id: FieldApi
 title: FieldApi
 ---
 
-Defined in: [FieldApi/FieldApi.public.ts:117](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L117)
+Defined in: [FieldApi/FieldApi.public.ts:495](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L495)
+
+A field with access to its owning form. You can read and write the same
+value type.
+
+## Extends
+
+- [`MutableFieldApi`](MutableFieldApi.md)\<`TFieldValue`, `TFieldValue`, `TFieldError`, `TForm`\>
 
 ## Type Parameters
 
@@ -11,77 +18,98 @@ Defined in: [FieldApi/FieldApi.public.ts:117](https://github.com/TanStack/form/b
 
 `TFieldValue`
 
+Library-managed. Do not specify explicitly.
+
 ### TFieldError
 
 `TFieldError`
 
+Library-managed. Do not specify explicitly.
+
 ### TForm
 
 `TForm`
+
+Library-managed. Do not specify explicitly.
 
 ## Properties
 
 ### atom
 
 ```ts
-atom: ReadonlyAtom<FieldState<TFieldValue, TFieldError>>;
+readonly atom: ReadonlyAtom<FieldState<TFieldValue, TFieldError>>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:198](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L198)
+Defined in: [FieldApi/FieldApi.public.ts:314](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L314)
+
+A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
+atom containing the field's current value and metadata.
+
+Use this atom to subscribe to changes in the field's state.
+
+#### Inherited from
+
+[`MutableFieldApi`](MutableFieldApi.md).[`atom`](MutableFieldApi.md#atom)
 
 ***
 
 ### clearValues
 
 ```ts
-clearValues: FieldClearValuesFn;
+clearValues: FieldArrayMethod<TFieldValue, FieldClearValuesFn>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:171](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L171)
+Defined in: [FieldApi/FieldApi.public.ts:457](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L457)
 
-Clear all values from this field's array.
-If this field is not an array, this method will be ignored.
+Removes all elements and their fields, leaving an empty array.
 
-#### Param
+#### Inherited from
 
-**options**
-
-Optional update options
+[`MutableFieldApi`](MutableFieldApi.md).[`clearValues`](MutableFieldApi.md#clearvalues)
 
 ***
 
 ### errors
 
 ```ts
-errors: FieldErrors<TFieldError>;
+readonly errors: FieldErrors<TFieldError>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:204](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L204)
+Defined in: [FieldApi/FieldApi.public.ts:327](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L327)
+
+All errors on this field, or an empty array when `errorVisibility`
+hides them. This is the same as `meta.errors`.
+
+Use `meta.original.errors` to read the field's errors regardless of `errorVisibility`.
+
+#### Inherited from
+
+[`MutableFieldApi`](MutableFieldApi.md).[`errors`](MutableFieldApi.md#errors)
 
 ***
 
 ### filterValues
 
 ```ts
-filterValues: FieldFilterValuesFn<TFieldValue>;
+filterValues: FieldArrayMethod<TFieldValue, FieldFilterValuesFn<TFieldValue>>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:196](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L196)
+Defined in: [FieldApi/FieldApi.public.ts:484](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L484)
 
-Filter the values in this field's array using a predicate function.
-If this field is not an array, this method will be ignored.
+Filters the field's array using the same predicate as
+[Array.prototype.filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter).
 
-#### Param
+Updates the field's value with the filtered array.
 
-**predicate**
+#### Example
 
-The predicate function to filter values. Returns true to keep the value, false to remove it.
+```ts
+field.filterValues((guest) => guest.isAttending)
+```
 
-#### Param
+#### Inherited from
 
-**options**
-
-Optional update options including a custom `thisArg` for the predicate
+[`MutableFieldApi`](MutableFieldApi.md).[`filterValues`](MutableFieldApi.md#filtervalues)
 
 ***
 
@@ -91,182 +119,225 @@ Optional update options including a custom `thisArg` for the predicate
 form: TForm;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:125](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L125)
+Defined in: [FieldApi/FieldApi.public.ts:501](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L501)
 
 The form that owns this field.
+
+#### Overrides
+
+[`MutableFieldApi`](MutableFieldApi.md).[`form`](MutableFieldApi.md#form)
 
 ***
 
 ### handleBlur
 
 ```ts
-handleBlur: FieldVoidFn;
+handleBlur: () => void;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:208](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L208)
+Defined in: [FieldApi/FieldApi.public.ts:333](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L333)
+
+Marks the field as touched and blurred.
+Runs listeners and validators configured for blur.
+
+#### Returns
+
+`void`
+
+#### Inherited from
+
+[`MutableFieldApi`](MutableFieldApi.md).[`handleBlur`](MutableFieldApi.md#handleblur)
 
 ***
 
 ### handleChange
 
 ```ts
-handleChange: FieldHandleChangeFn<TFieldValue>;
+handleChange: (value, options?) => void;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:206](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L206)
+Defined in: [FieldApi/FieldApi.public.ts:397](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L397)
+
+Updates the field with a new value or a function of its previous value.
+
+By default, a change
+- marks the field as touched
+- marks the field as dirty
+- runs change listeners
+- runs change validators
+
+This also applies when the value stays the same.
+
+Use `options` to control how the field is updated.
+
+#### Parameters
+
+##### value
+
+[`Updater`](../type-aliases/Updater.md)\<`TFieldValue`, `TFieldValue`\>
+
+##### options?
+
+[`FieldUpdateOptions`](FieldUpdateOptions.md)
+
+#### Returns
+
+`void`
+
+#### Example
+
+```ts
+// Supply a new name.
+field.handleChange('John')
+
+// Trim the current name.
+field.handleChange((previousValue) => previousValue.trim())
+```
+
+#### Inherited from
+
+[`MutableFieldApi`](MutableFieldApi.md).[`handleChange`](MutableFieldApi.md#handlechange)
 
 ***
 
 ### insertValue
 
 ```ts
-insertValue: FieldInsertValueFn<TFieldValue>;
+insertValue: FieldArrayMethod<TFieldValue, FieldInsertValueFn<TryGetArrayElementType<TFieldValue>>>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:164](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L164)
+Defined in: [FieldApi/FieldApi.public.ts:451](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L451)
 
-Insert a new value into this field's array at the specified index.
-If this field is not an array, this method will be ignored.
+Inserts a value at `index`, shifting elements at and after it to the right.
+Use the array length as the index to append the value.
 
-#### Param
+#### Example
 
-**index**
+```ts
+// Insert 'x' before 'b' in ['a', 'b', 'c'].
+field.insertValue(1, 'x')
+// field.value is now ['a', 'x', 'b', 'c']
 
-The index at which to insert the value
+// Append 'd' after the last element.
+field.insertValue(field.value.length, 'd')
+// field.value is now ['a', 'x', 'b', 'c', 'd']
+```
 
-#### Param
+#### Inherited from
 
-**value**
-
-The value to insert
-
-#### Param
-
-**options**
-
-Optional update options
+[`MutableFieldApi`](MutableFieldApi.md).[`insertValue`](MutableFieldApi.md#insertvalue)
 
 ***
 
 ### meta
 
 ```ts
-meta: FieldMeta<TFieldError>;
+readonly meta: FieldMeta<TFieldError>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:202](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L202)
+Defined in: [FieldApi/FieldApi.public.ts:319](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L319)
+
+Interaction state and validation results for this field and its subfields.
+
+#### Inherited from
+
+[`MutableFieldApi`](MutableFieldApi.md).[`meta`](MutableFieldApi.md#meta)
 
 ***
 
 ### moveValue
 
 ```ts
-moveValue: FieldMoveValueFn;
+moveValue: FieldArrayMethod<TFieldValue, FieldMoveValueFn>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:147](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L147)
+Defined in: [FieldApi/FieldApi.public.ts:425](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L425)
 
-Move an element in this field's array from one index to another.
-If this field is not an array, this method will be ignored.
+Moves an array element from `fromIndex` to `toIndex`, shifting the
+elements in between. Both indexes must exist.
 
-#### Param
+#### Example
 
-**fromIndex**
+```ts
+// Starting with ['a', 'b', 'c']
+field.moveValue(0, 2)
+// field.value is now ['b', 'c', 'a']
+```
 
-The current index of the element to move
+#### Inherited from
 
-#### Param
+[`MutableFieldApi`](MutableFieldApi.md).[`moveValue`](MutableFieldApi.md#movevalue)
 
-**toIndex**
+***
 
-The index to move the element to
+### name
 
-#### Param
+```ts
+readonly name: string;
+```
 
-**options**
+Defined in: [FieldApi/FieldApi.public.ts:303](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L303)
 
-Optional update options
+The full path to this field in the form, such as `users[0].name`.
+
+#### Remarks
+
+**Important:** The path includes the form group prefix. A field named
+`name` in the `guestDetails` group has the path `guestDetails.name`.
+
+#### Inherited from
+
+[`MutableFieldApi`](MutableFieldApi.md).[`name`](MutableFieldApi.md#name)
 
 ***
 
 ### pushValue
 
 ```ts
-pushValue: FieldPushValueFn<TFieldValue>;
+pushValue: FieldArrayMethod<TFieldValue, FieldPushValueFn<TryGetArrayElementType<TFieldValue>>>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:155](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L155)
+Defined in: [FieldApi/FieldApi.public.ts:431](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L431)
 
-Push a new value into this field's array.
-If this field is not an array, this method will be ignored.
+Appends a value to the array. If the field is `null` or `undefined`,
+set it to an array first.
 
-#### Param
+#### Inherited from
 
-**value**
-
-The value to push into the array
-
-#### Param
-
-**options**
-
-Optional update options
+[`MutableFieldApi`](MutableFieldApi.md).[`pushValue`](MutableFieldApi.md#pushvalue)
 
 ***
 
 ### removeValue
 
 ```ts
-removeValue: FieldRemoveValueFn;
+removeValue: FieldArrayMethod<TFieldValue, FieldRemoveValueFn>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:188](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L188)
+Defined in: [FieldApi/FieldApi.public.ts:471](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L471)
 
-Remove a value from this field's array at the specified index.
-If this field is not an array, this method will be ignored.
+Removes the element at an existing index and shifts later elements to the left.
 
-#### Param
+#### Inherited from
 
-**index**
-
-The index of the value to remove
-
-#### Param
-
-**options**
-
-Optional update options
+[`MutableFieldApi`](MutableFieldApi.md).[`removeValue`](MutableFieldApi.md#removevalue)
 
 ***
 
 ### replaceValue
 
 ```ts
-replaceValue: FieldReplaceValueFn<TFieldValue>;
+replaceValue: FieldArrayMethod<TFieldValue, FieldReplaceValueFn<TryGetArrayElementType<TFieldValue>>>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:180](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L180)
+Defined in: [FieldApi/FieldApi.public.ts:463](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L463)
 
-Replace the value at the specified index in this field's array.
-If this field is not an array, this method will be ignored.
+Replaces the element at an existing index and keeps its field in place.
+By default, change validation also runs for that element and its subfields.
 
-#### Param
+#### Inherited from
 
-**index**
-
-The index of the value to replace
-
-#### Param
-
-**value**
-
-The new value
-
-#### Param
-
-**options**
-
-Optional update options
+[`MutableFieldApi`](MutableFieldApi.md).[`replaceValue`](MutableFieldApi.md#replacevalue)
 
 ***
 
@@ -276,9 +347,13 @@ Optional update options
 reset: (options?) => void;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:211](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L211)
+Defined in: [FieldApi/FieldApi.public.ts:347](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L347)
 
-Restore the default value and optionally keep errors on this field only.
+Restores the default value and resets interaction state for this field
+and its subfields. Cancels pending validation and notifies reset listeners.
+
+Pass `{ keepErrors: true }` to keep errors on this field. Subfield errors
+always clear.
 
 #### Parameters
 
@@ -290,61 +365,81 @@ Restore the default value and optionally keep errors on this field only.
 
 `void`
 
+#### Remarks
+
+**Important:** Resetting a field preserves the form's dirty history.
+After a submission attempt, `isTouched` stays true even when the reset
+clears `isSelfTouched`.
+
+#### Inherited from
+
+[`MutableFieldApi`](MutableFieldApi.md).[`reset`](MutableFieldApi.md#reset)
+
 ***
 
 ### swapValues
 
 ```ts
-swapValues: (indexA, indexB) => void;
+swapValues: FieldArrayMethod<TFieldValue, FieldSwapValuesFn>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:138](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L138)
+Defined in: [FieldApi/FieldApi.public.ts:412](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L412)
 
-Swap two elements in this field's array.
-If this field is not an array, this method will be ignored.
+Swaps two array elements and moves their fields with them. Both indexes must exist.
 
-#### Parameters
-
-##### indexA
-
-`number`
-
-The index of the first element to swap
-
-##### indexB
-
-`number`
-
-The index of the second element to swap
-
-#### Returns
-
-`void`
-
-***
-
-### value
+#### Example
 
 ```ts
-value: TFieldValue;
+// Starting with ['a', 'b', 'c']
+field.swapValues(0, 2)
+// field.value is now ['c', 'b', 'a']
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:200](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L200)
+#### Inherited from
+
+[`MutableFieldApi`](MutableFieldApi.md).[`swapValues`](MutableFieldApi.md#swapvalues)
 
 ## Accessors
 
-### name
+### value
 
 #### Get Signature
 
 ```ts
-get name(): string;
+get value(): TRead;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:130](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L130)
+Defined in: [FieldApi/FieldApi.public.ts:367](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L367)
 
-The name of the field.
+The current value at this field's path.
 
 ##### Returns
 
-`string`
+`TRead`
+
+#### Set Signature
+
+```ts
+set value(next): void;
+```
+
+Defined in: [FieldApi/FieldApi.public.ts:373](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L373)
+
+Sets the field's value and triggers a change with the default options.
+Use `handleChange` to pass an updater function or custom options.
+
+##### Parameters
+
+###### next
+
+`TWrite`
+
+##### Returns
+
+`void`
+
+The current value at this field's path.
+
+#### Inherited from
+
+[`MutableFieldApi`](MutableFieldApi.md).[`value`](MutableFieldApi.md#value)

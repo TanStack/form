@@ -3,12 +3,12 @@ id: SubmitResetOptions
 title: SubmitResetOptions
 ---
 
-Defined in: [FormApi/FormApi.public.ts:180](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L180)
+Defined in: [FormApi/FormApi.public.ts:192](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L192)
 
-Options for the `reset` helper in submission callbacks.
+Options for the `reset` helper passed to submission callbacks.
 
-By default, the helper keeps the submission outcome and resets the
-attempt count to zero.
+By default, the helper lets the submission record its outcome and
+resets the attempt count to zero.
 
 ## Properties
 
@@ -18,16 +18,16 @@ attempt count to zero.
 optional discardSubmission?: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:199](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L199)
+Defined in: [FormApi/FormApi.public.ts:211](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L211)
 
 Whether to clear the submission outcome and prevent this attempt
-from updating it again.
+from recording a new one.
 
 #### Remarks
 
-**Important:** When `true`, further calls to this attempt's `reset`
-helper have no effect. On the client, the reset also aborts the
-running submission callback's signal.
+**Important:** Setting this to `true` disables further calls to this
+attempt's `reset` helper. On the client, it also aborts the signal
+of the running submission callback.
 
 #### Default
 
@@ -43,10 +43,10 @@ false
 optional keepDefaultValues?: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:187](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L187)
+Defined in: [FormApi/FormApi.public.ts:199](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L199)
 
-Whether to keep the current `defaultValues` when you pass new values.
-If you keep the defaults, the next `reset()` restores them.
+Whether to keep the existing defaults when you supply new values.
+If `true`, the next `reset()` restores those defaults.
 
 #### Default
 
@@ -62,10 +62,10 @@ false
 optional keepSubmissionAttempts?: boolean;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:206](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L206)
+Defined in: [FormApi/FormApi.public.ts:218](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L218)
 
-Whether to keep `submissionAttempts` even if you discard the submission.
-If the count is greater than zero, fields remain touched.
+Whether to keep the submission attempt count, even if you discard
+the outcome. A nonzero count keeps all affected fields touched.
 
 #### Default
 

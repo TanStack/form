@@ -7,9 +7,9 @@ title: UnknownFieldApi
 type UnknownFieldApi<TFormData, TFormError, TSubmitMeta> = FieldApi<unknown, any, FormApi<TFormData, TFormError, TSubmitMeta>>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:64](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L64)
+Defined in: [FieldApi/FieldApi.public.ts:216](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L216)
 
-A field that could come from anywhere.
+A field whose value type is unknown.
 
 ## Type Parameters
 
@@ -28,3 +28,5 @@ Library-managed. Do not specify explicitly.
 ### TSubmitMeta
 
 `TSubmitMeta` = `undefined`
+
+Library-managed. Do not specify explicitly.

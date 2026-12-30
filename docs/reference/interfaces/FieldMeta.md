@@ -3,7 +3,9 @@ id: FieldMeta
 title: FieldMeta
 ---
 
-Defined in: [FieldApi/FieldApi.public.ts:39](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L39)
+Defined in: [FieldApi/FieldApi.public.ts:122](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L122)
+
+Interaction state, validation results, and default value status for a field.
 
 ## Extends
 
@@ -15,6 +17,8 @@ Defined in: [FieldApi/FieldApi.public.ts:39](https://github.com/TanStack/form/bl
 
 `TFieldError`
 
+Library-managed. Do not specify explicitly.
+
 ## Properties
 
 ### errors
@@ -23,7 +27,10 @@ Defined in: [FieldApi/FieldApi.public.ts:39](https://github.com/TanStack/form/bl
 errors: FieldErrors<TFieldError>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:49](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L49)
+Defined in: [FieldApi/FieldApi.public.ts:185](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L185)
+
+All errors on this field, or an empty array when `errorVisibility`
+hides them. Use `original.errors` to read them at any time.
 
 ***
 
@@ -33,7 +40,11 @@ Defined in: [FieldApi/FieldApi.public.ts:49](https://github.com/TanStack/form/bl
 isBlurred: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:18](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L18)
+Defined in: [FieldApi/FieldApi.public.ts:42](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L42)
+
+Whether this field has been marked as blurred.
+
+Blurring a subfield also marks its parent fields as blurred.
 
 #### Inherited from
 
@@ -47,7 +58,12 @@ Defined in: [FieldApi/FieldApi.public.ts:18](https://github.com/TanStack/form/bl
 isDefaultValue: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:41](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L41)
+Defined in: [FieldApi/FieldApi.public.ts:136](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L136)
+
+Whether the current value matches the default at this field's path.
+
+Objects and arrays are compared by value. A dirty field can still
+match its default.
 
 ***
 
@@ -57,7 +73,15 @@ Defined in: [FieldApi/FieldApi.public.ts:41](https://github.com/TanStack/form/bl
 isDirty: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:17](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L17)
+Defined in: [FieldApi/FieldApi.public.ts:35](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L35)
+
+Whether this field or any of its subfields has been marked dirty.
+
+Changing a value marks the field dirty by default. Returning to the
+default value does not clear this flag. Use `isDefaultValue` to check
+whether the current value matches the default.
+
+Opposite of `isPristine`.
 
 #### Inherited from
 
@@ -71,7 +95,12 @@ Defined in: [FieldApi/FieldApi.public.ts:17](https://github.com/TanStack/form/bl
 isInvalid: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:44](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L44)
+Defined in: [FieldApi/FieldApi.public.ts:157](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L157)
+
+Whether this field shows errors or any subfield has errors.
+Subfield errors count even when the subfield hides them.
+
+Opposite of `isValid`.
 
 ***
 
@@ -81,7 +110,11 @@ Defined in: [FieldApi/FieldApi.public.ts:44](https://github.com/TanStack/form/bl
 isPristine: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:40](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L40)
+Defined in: [FieldApi/FieldApi.public.ts:128](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L128)
+
+Whether this field and all its subfields are still pristine.
+
+Opposite of `isDirty`.
 
 ***
 
@@ -91,7 +124,9 @@ Defined in: [FieldApi/FieldApi.public.ts:40](https://github.com/TanStack/form/bl
 isSelfDirty: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:43](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L43)
+Defined in: [FieldApi/FieldApi.public.ts:149](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L149)
+
+Whether this field itself has been marked dirty, regardless of its subfields.
 
 ***
 
@@ -101,7 +136,12 @@ Defined in: [FieldApi/FieldApi.public.ts:43](https://github.com/TanStack/form/bl
 isSelfTouched: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:42](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L42)
+Defined in: [FieldApi/FieldApi.public.ts:144](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L144)
+
+Whether this field has been touched directly.
+
+Touching a subfield or attempting to submit the form or group can
+make `isTouched` true while this flag stays false.
 
 ***
 
@@ -111,7 +151,10 @@ Defined in: [FieldApi/FieldApi.public.ts:42](https://github.com/TanStack/form/bl
 isSelfValid: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:45](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L45)
+Defined in: [FieldApi/FieldApi.public.ts:163](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L163)
+
+Whether this field's `errors` array is empty, regardless of its subfields.
+This is also true when `errorVisibility` hides the field's errors.
 
 ***
 
@@ -121,7 +164,9 @@ Defined in: [FieldApi/FieldApi.public.ts:45](https://github.com/TanStack/form/bl
 isSelfValidating: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:46](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L46)
+Defined in: [FieldApi/FieldApi.public.ts:166](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L166)
+
+Whether validation is in progress for this field itself.
 
 ***
 
@@ -131,7 +176,13 @@ Defined in: [FieldApi/FieldApi.public.ts:46](https://github.com/TanStack/form/bl
 isTouched: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:16](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L16)
+Defined in: [FieldApi/FieldApi.public.ts:24](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L24)
+
+Whether this field or any of its subfields has been touched.
+
+A submission attempt touches all fields. For a form group submission,
+this applies to all fields in the group. Changing or blurring a field
+also touches it by default.
 
 #### Inherited from
 
@@ -145,7 +196,14 @@ Defined in: [FieldApi/FieldApi.public.ts:16](https://github.com/TanStack/form/bl
 isValid: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:47](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L47)
+Defined in: [FieldApi/FieldApi.public.ts:176](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L176)
+
+Whether this field's `errors` array is empty and all subfields are free of errors.
+
+Only this field's `errorVisibility` affects this flag. Use `original.isValid`
+to check validity regardless of error visibility.
+
+Opposite of `isInvalid`.
 
 ***
 
@@ -155,7 +213,9 @@ Defined in: [FieldApi/FieldApi.public.ts:47](https://github.com/TanStack/form/bl
 isValidating: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:19](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L19)
+Defined in: [FieldApi/FieldApi.public.ts:47](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L47)
+
+Whether validation is in progress for this field or any of its subfields.
 
 #### Inherited from
 
@@ -169,7 +229,9 @@ Defined in: [FieldApi/FieldApi.public.ts:19](https://github.com/TanStack/form/bl
 original: OriginalFieldMeta<TFieldError>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:50](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L50)
+Defined in: [FieldApi/FieldApi.public.ts:190](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L190)
+
+Errors and validity before applying this field's `errorVisibility` policy.
 
 ***
 
@@ -179,4 +241,6 @@ Defined in: [FieldApi/FieldApi.public.ts:50](https://github.com/TanStack/form/bl
 subfields: SubfieldsMeta;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:48](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L48)
+Defined in: [FieldApi/FieldApi.public.ts:179](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L179)
+
+Interaction and validation flags for all fields below this one.

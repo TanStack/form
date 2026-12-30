@@ -7,7 +7,7 @@ title: ReadonlyOneOrMany
 type ReadonlyOneOrMany<TValue> = TValue | ReadonlyArray<TValue>;
 ```
 
-Defined in: [types.public.ts:32](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L32)
+Defined in: [types.public.ts:36](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L36)
 
 ## Type Parameters
 

@@ -4,13 +4,17 @@ title: Updater
 ---
 
 ```ts
-type Updater<TValue> = TValue | UpdateFn<TValue>;
+type Updater<TRead, TWrite> = TWrite | UpdateFn<TRead, TWrite>;
 ```
 
-Defined in: [types.public.ts:2](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L2)
+Defined in: [types.public.ts:5](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L5)
 
 ## Type Parameters
 
-### TValue
+### TRead
 
-`TValue`
+`TRead`
+
+### TWrite
+
+`TWrite` *extends* `TRead` = `TRead`

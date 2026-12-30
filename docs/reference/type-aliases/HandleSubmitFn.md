@@ -7,17 +7,15 @@ title: HandleSubmitFn
 type HandleSubmitFn<TFormData, TSubmitMeta> = (meta?) => Promise<FormattedValidationError<TFormData>[]>;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:261](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L261)
+Defined in: [FormApi/FormApi.public.ts:278](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L278)
 
-Validates the form and calls `onSubmit` when validation succeeds.
+Validates the captured form values and calls `onSubmit` if validation passes.
 
-- A submission attempt touches all fields.
-- Runs field validators before form validators.
-- Awaits `onSubmit` or, after a failed attempt, `onSubmitInvalid`.
-- Each call starts a separate attempt and supersedes the form's pending attempt.
-  Later edits do not cancel the attempt or replace its captured values.
-- Exceptions from validation or `onSubmit` reject the promise unless
-  `onSubmitInvalid` calls `preventThrow()`.
+Field validators run before form validators. The form waits for `onSubmit`
+and, on failure, `onSubmitInvalid`.
+
+Exceptions from validation or `onSubmit`
+reject the promise unless `onSubmitInvalid` calls `preventThrow()`.
 
 ## Type Parameters
 
@@ -31,28 +29,26 @@ Library-managed. Do not specify explicitly.
 
 `TSubmitMeta` = `undefined`
 
+Library-managed. Do not specify explicitly.
+
 ## Parameters
 
 ### meta?
 
 `TSubmitMeta`
 
-Metadata for this attempt. Omission or `undefined` uses
-the current form option's default.
+Metadata for this attempt. Omitting it or passing `undefined`
+uses the form's current `onSubmitMeta`.
 
 ## Returns
 
 `Promise`\<[`FormattedValidationError`](FormattedValidationError.md)\<`TFormData`\>[]\>
 
-A promise resolving to a flat array of issues and error maps from
-field and form validation, plus validation errors returned by `onSubmit`.
-Strings become issue objects. The array is empty if no errors are produced.
+A flat array of issues and error maps from validation and `onSubmit`.
 
 ## Remarks
 
-**Important:** An empty error array does not guarantee a successful submission.
-A newer submission or unmount aborts the attempt. Reset does too unless
-callbacks have started and you pass `keepSubmission: true`.
-Cancellation before callbacks start resolves
-with `[]`. Callbacks that already started are still awaited, but their results
-cannot update form state after cancellation.
+**Important:** An empty array does not guarantee success. A new attempt,
+unmount, or reset during validation cancels the attempt and resolves its
+promise with `[]`. Once callbacks start, the promise waits for them even
+if the attempt is canceled.

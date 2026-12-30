@@ -3,7 +3,9 @@ id: FieldState
 title: FieldState
 ---
 
-Defined in: [FieldApi/FieldApi.public.ts:53](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L53)
+Defined in: [FieldApi/FieldApi.public.ts:199](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L199)
+
+The value and metadata you can read or subscribe to through `field.atom`.
 
 ## Type Parameters
 
@@ -11,9 +13,13 @@ Defined in: [FieldApi/FieldApi.public.ts:53](https://github.com/TanStack/form/bl
 
 `TFieldValue`
 
+Library-managed. Do not specify explicitly.
+
 ### TFieldError
 
 `TFieldError`
+
+Library-managed. Do not specify explicitly.
 
 ## Properties
 
@@ -23,7 +29,9 @@ Defined in: [FieldApi/FieldApi.public.ts:53](https://github.com/TanStack/form/bl
 meta: FieldMeta<TFieldError>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:55](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L55)
+Defined in: [FieldApi/FieldApi.public.ts:206](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L206)
+
+Interaction state and validation results for this field and its subfields.
 
 ***
 
@@ -33,4 +41,6 @@ Defined in: [FieldApi/FieldApi.public.ts:55](https://github.com/TanStack/form/bl
 value: TFieldValue;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:54](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L54)
+Defined in: [FieldApi/FieldApi.public.ts:201](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L201)
+
+The current value at this field's path.

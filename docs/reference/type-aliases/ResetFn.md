@@ -7,14 +7,14 @@ title: ResetFn
 type ResetFn<TFormData> = (values?, opts?) => void;
 ```
 
-Defined in: [FormApi/FormApi.public.ts:281](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L281)
+Defined in: [FormApi/FormApi.public.ts:297](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/FormApi.public.ts#L297)
 
-Resets form values, field metadata, validation errors, and submission state.
+Restores the form's defaults or replaces its values. Clears errors and
+field metadata, marks the form pristine, and cancels pending validation.
 
-- Omitting `values` restores the current `defaultValues`.
-- Supplying `values` also replaces `defaultValues` unless
-  `opts.keepDefaultValues` is `true`.
-- Reset cancels pending validation, even with `keepSubmission`.
+Replacement values become the new defaults unless you set
+`keepDefaultValues: true`. By default, reset also clears the submission
+outcome and attempt count.
 
 ## Type Parameters
 
@@ -30,8 +30,6 @@ Library-managed. Do not specify explicitly.
 
 `TFormData`
 
-Replacement values for the entire form.
-
 ### opts?
 
 [`FormResetOptions`](../interfaces/FormResetOptions.md)
@@ -42,6 +40,6 @@ Replacement values for the entire form.
 
 ## Remarks
 
-**Important:** Reset aborts a running callback's signal unless you pass
-`keepSubmission: true`. Either way, reset returns immediately and the
-submission promise still settles with the callback's result or exception.
+**Important:** Reset aborts a running submission callback's signal unless
+you set `keepSubmission: true`. Reset returns immediately, but
+`handleSubmit()` still waits for the callback.

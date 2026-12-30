@@ -3,7 +3,7 @@ id: FieldUpdateOptions
 title: FieldUpdateOptions
 ---
 
-Defined in: [types.public.ts:4](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L4)
+Defined in: [types.public.ts:8](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L8)
 
 ## Properties
 
@@ -13,7 +13,7 @@ Defined in: [types.public.ts:4](https://github.com/TanStack/form/blob/main/packa
 optional causeValidation?: boolean;
 ```
 
-Defined in: [types.public.ts:28](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L28)
+Defined in: [types.public.ts:32](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L32)
 
 Whether to cause a validation run from the update.
 
@@ -31,7 +31,7 @@ true
 optional markAsBlurred?: boolean;
 ```
 
-Defined in: [types.public.ts:22](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L22)
+Defined in: [types.public.ts:26](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L26)
 
 Whether to mark the field as blurred from the update.
 
@@ -45,7 +45,7 @@ Whether to mark the field as blurred from the update.
 optional markAsDirty?: boolean;
 ```
 
-Defined in: [types.public.ts:16](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L16)
+Defined in: [types.public.ts:20](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L20)
 
 Whether to mark the field as dirty from the update.
 
@@ -63,7 +63,7 @@ true
 optional markAsTouched?: boolean;
 ```
 
-Defined in: [types.public.ts:10](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L10)
+Defined in: [types.public.ts:14](https://github.com/TanStack/form/blob/main/packages/form-core/src/types.public.ts#L14)
 
 Whether to mark the field as touched from the update.
 
