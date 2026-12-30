@@ -1,5 +1,6 @@
 import type { FormState } from './FormApi.public'
 import type { AnyInternalFormApi, InternalFormApi } from './FormApi.lib'
+import type { Mutable } from '../types.lib'
 
 type OverridableFormState = Omit<FormState<any, any>, 'values' | 'errors'>
 
@@ -105,7 +106,7 @@ export function getFormStateSnapshot<TFormData>(
   form: InternalFormApi<TFormData>,
   overrides: FormStateOverrides = {},
 ): FormState<TFormData, any> {
-  const result = {} as FormState<TFormData, any>
+  const result = {} as Mutable<FormState<TFormData, any>>
   for (const key of formStateKeys) {
     if (key === 'isDefaultValue') {
       Object.defineProperty(result, key, {

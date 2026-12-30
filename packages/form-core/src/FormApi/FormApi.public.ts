@@ -18,153 +18,165 @@ type FormError<TFormError extends ScopedErrorTypes> = FallbackToValidationIssue<
 >
 
 /**
- * Current form values, validation status, and submission metadata.
+ * The form's current values, validation results, and submission status.
  *
- * Read the state through `formApi.state`, or subscribe to `formApi.atom` to
- * observe changes.
+ * Read `form.state` for the current state or subscribe to `form.atom` for
+ * updates. Treat the state as read-only. Use form or field methods to
+ * change values.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TFormError - Library-managed. Do not specify explicitly.
  */
 export interface FormState<
-  in out TFormData,
+  out TFormData,
   out TFormError extends ScopedErrorTypes,
 > {
+  /** The current values of all fields. */
+  readonly values: TFormData
   /**
-   * The current values of the form.
-   */
-  values: TFormData
-  /**
-   * Whether at least one field is touched.
+   * Whether any field is touched.
    *
-   * - Field changes and blurs mark fields touched by default.
-   * - Attempting to submit the form touches all fields.
-   * - Resetting the form clears touched state
+   * Changing or blurring a field touches it by default. A form submission
+   * attempt touches all fields.
    */
-  isTouched: boolean
+  readonly isTouched: boolean
   /**
-   * Whether a value update has marked the form dirty.
+   * Whether a change has marked the form dirty.
    *
-   * - Field changes mark the form dirty by default.
-   * - Returning values to their defaults leaves this `true`.
-   * - Resetting the form clears this flag.
-   * - Use `isDefaultValue` to compare current values with their defaults.
+   * Field changes mark the form dirty by default. Changing values back to
+   * their defaults leaves the form dirty. Resetting the form clears this flag.
+   *
+   * Use `isDefaultValue` to check whether the values match their defaults.
+   *
+   * Opposite of `isPristine`.
    */
-  isDirty: boolean
+  readonly isDirty: boolean
   /**
-   * Whether the form has not been marked dirty. Equivalent to `!isDirty`.
+   * Whether the form has not been marked dirty.
    *
-   * Use `isDefaultValue` to compare current values with their defaults.
+   * A reset marks the form pristine even if you supply values that differ
+   * from the defaults. Use `isDefaultValue` to check for that difference.
+   *
+   * Opposite of `isDirty`.
    */
-  isPristine: boolean
+  readonly isPristine: boolean
   /**
-   * Whether current values deeply equal `formApi.defaultValues`.
+   * Whether the current values deeply equal `form.defaultValues`.
    *
-   * Returning values to their defaults makes this `true` even when `isDirty`
-   * remains `true`.
+   * Changing values back to their defaults makes this `true` even if
+   * `isDirty` is still `true`.
    */
-  isDefaultValue: boolean
+  readonly isDefaultValue: boolean
   /**
-   * Form-level validation issues from form validators and `onSubmit`.
+   * Validation issues reported on the form by validators and `onSubmit`.
    *
-   * - Issues are flattened in validator order, with `onSubmit` issues last.
-   * - Field and form group errors are exposed through their APIs and excluded
-   *   from this array.
+   * Errors reported only on fields or groups can make `isInvalid` true
+   * even when this array is empty.
    */
-  errors: Array<FormError<TFormError>>
+  readonly errors: Array<FormError<TFormError>>
   /**
-   * Whether the form, its fields, and its form groups have no stored validation
-   * errors. Equivalent to `!isInvalid`.
+   * Whether the form, its fields, and its groups have no known validation errors.
    *
-   * - Validation does not need to have run for this to be `true`.
-   * - Field `errorVisibility` does not affect this flag.
+   * Errors hidden by `errorVisibility` still count.
+   *
+   * Opposite of `isInvalid`.
    */
-  isValid: boolean
+  readonly isValid: boolean
   /**
-   * Whether the form, a field, or a form group has a stored validation error.
-   * Equivalent to `!isValid`.
+   * Whether the form, any field, or any group has a validation error.
    *
-   * Field `errorVisibility` does not affect this flag.
+   * Errors hidden by `errorVisibility` still count.
+   *
+   * Opposite of `isValid`.
    */
-  isInvalid: boolean
+  readonly isInvalid: boolean
   /**
-   * Whether the form has no stored validation errors and no submission is in
-   * progress. Equivalent to `isValid && !isSubmitting`.
+   * Whether the form is valid and no form submission is in progress.
    *
-   * - Defaults to `true`, even when no values have changed. Check `isPristine` separately if submission requires edited values.
-   * - Pending validation alone does not make this `false`. Use `isValidating` for that instead.
+   * Use this to enable a submit button. A pristine form or one with pending
+   * validation can still have `canSubmit` set to `true`. Also check `isDirty`
+   * if you require edits, or `isValidating` if you want to wait for validation.
+   *
+   * Equivalent to `isValid && !isSubmitting`.
    *
    * @remarks
-   * **Important:** `formApi.handleSubmit()` remains callable when this is `false`.
-   * Submission runs all field and form validators by default unless they set `skipOnSubmit`.
+   * **Important:** `handleSubmit()` starts a new attempt even when this is `false`.
    */
-  canSubmit: boolean
+  readonly canSubmit: boolean
   /**
    * Whether a form submission is in progress.
    *
-   * This includes validation and waiting for `onSubmit` or `onSubmitInvalid`
-   * to finish.
+   * This stays `true` throughout the following steps.
+   *
+   * 1. The form validates its fields.
+   * 2. The form runs its own validators.
+   * 3. If validation succeeds, the form waits for `onSubmit` to finish.
+   * 4. If validation or `onSubmit` fails, the form waits for `onSubmitInvalid` to finish.
+   *
+   * This flag tracks only the current submission attempt.
    */
-  isSubmitting: boolean
+  readonly isSubmitting: boolean
   /**
-   * Whether a submission has completed, including a failed submission.
-   * Canceled attempts leave the previous outcome unchanged. Reset clears
-   * both outcome flags unless you pass `keepSubmission: true`.
+   * Whether a form submission has completed, successfully or otherwise.
+   *
+   * This stays `true` during subsequent submission attempts.
+   * Use `isSubmitSuccessful` to check the outcome of the last
+   * completed submission.
    */
-  isSubmitted: boolean
+  readonly isSubmitted: boolean
   /**
    * Whether the last completed form submission succeeded.
    *
-   * Success requires validation to pass and `onSubmit` to finish without
-   * validation errors or exceptions.
+   * Validation must pass and `onSubmit`, if provided, must finish without
+   * reporting errors or throwing. A new attempt leaves the previous outcome
+   * in place until it finishes. A canceled attempt cannot record an outcome.
    *
-   * - The previous result remains while a new attempt runs.
-   * - Superseded or canceled attempts cannot update this flag.
-   * - A restored server submission sets the initial outcome.
+   * The initial outcome can come from `serverState`.
    */
-  isSubmitSuccessful: boolean
+  readonly isSubmitSuccessful: boolean
   /**
-   * Whether any form, form group, or field validation is pending.
+   * Whether validation is pending for the form, a group, or a field.
    *
-   * This remains `true` until all pending validation finishes or is canceled.
-   * Pending validation alone does not make `canSubmit` `false`.
+   * Pending validation alone does not make `canSubmit` false.
    */
-  isValidating: boolean
+  readonly isValidating: boolean
   /**
-   * Number of form submission attempts recorded, including failed or canceled
-   * attempts.
+   * The number of form submission attempts, including failed and canceled
+   * attempts. Group submissions have their own counts.
    *
-   * - Each `handleSubmit()` call increments the count before validation.
-   * - `formApi.reset()` sets the count to `0` unless you keep submission attempts.
-   * - Form group submissions do not increment this count.
+   * Each `handleSubmit()` call increments the count before validation.
+   * A reset sets it to zero unless you set `keepSubmissionAttempts: true`.
    */
-  submissionAttempts: number
+  readonly submissionAttempts: number
 }
 
 /**
- * What to keep when resetting a form or form group.
+ * What to keep when calling `form.reset()` or `group.reset()`.
  *
- * Resetting the whole form always clears each group's submission outcome
- * and attempt count.
+ * Resetting the entire form always clears each group's submission
+ * outcome and attempt count.
  */
 export interface FormResetOptions {
   /**
-   * Whether to keep the current `defaultValues` when you pass new values.
-   * If you keep the defaults, the next `reset()` restores them.
+   * Whether to keep the existing defaults when you supply new values.
+   * If `true`, the next `reset()` restores those defaults.
    *
    * @default false
    */
   keepDefaultValues?: boolean
   /**
-   * Whether to keep the last submission outcome and let running submission
-   * callbacks update it. Reset still cancels pending validation.
+   * Whether to keep the last submission outcome and allow a running
+   * submission callback to update it.
+   *
+   * A reset still cancels an attempt that is validating. To keep the
+   * attempt count too, set `keepSubmissionAttempts: true`.
    *
    * @default false
    */
   keepSubmission?: boolean
   /**
-   * Whether to keep `submissionAttempts` independently of `keepSubmission`.
-   * If the count is greater than zero, fields remain touched.
+   * Whether to keep the submission attempt count, independently of
+   * `keepSubmission`. A nonzero count keeps all affected fields touched.
    *
    * @default false
    */
@@ -172,34 +184,34 @@ export interface FormResetOptions {
 }
 
 /**
- * Options for the `reset` helper in submission callbacks.
+ * Options for the `reset` helper passed to submission callbacks.
  *
- * By default, the helper keeps the submission outcome and resets the
- * attempt count to zero.
+ * By default, the helper lets the submission record its outcome and
+ * resets the attempt count to zero.
  */
 export interface SubmitResetOptions {
   /**
-   * Whether to keep the current `defaultValues` when you pass new values.
-   * If you keep the defaults, the next `reset()` restores them.
+   * Whether to keep the existing defaults when you supply new values.
+   * If `true`, the next `reset()` restores those defaults.
    *
    * @default false
    */
   keepDefaultValues?: boolean
   /**
    * Whether to clear the submission outcome and prevent this attempt
-   * from updating it again.
+   * from recording a new one.
    *
    * @remarks
-   * **Important:** When `true`, further calls to this attempt's `reset`
-   * helper have no effect. On the client, the reset also aborts the
-   * running submission callback's signal.
+   * **Important:** Setting this to `true` disables further calls to this
+   * attempt's `reset` helper. On the client, it also aborts the signal
+   * of the running submission callback.
    *
    * @default false
    */
   discardSubmission?: boolean
   /**
-   * Whether to keep `submissionAttempts` even if you discard the submission.
-   * If the count is greater than zero, fields remain touched.
+   * Whether to keep the submission attempt count, even if you discard
+   * the outcome. A nonzero count keeps all affected fields touched.
    *
    * @default false
    */
@@ -207,23 +219,22 @@ export interface SubmitResetOptions {
 }
 
 /**
- * Resets the submitting form or group and keeps the submission outcome
- * by default. A server callback requests a reset that takes effect when
- * the form applies the submission result.
+ * Resets the submitting form or group and lets the submission record
+ * its outcome by default.
  *
- * Call `reset()` to restore the current defaults. Pass values to replace
- * both the current values and the defaults, or set `keepDefaultValues: true`
- * to change only the current values. The attempt count returns to zero
- * unless you set `keepSubmissionAttempts: true`.
+ * Call `reset()` to restore the current defaults. Values you pass become
+ * the new defaults unless you set `keepDefaultValues: true`. The attempt
+ * count returns to zero unless you set `keepSubmissionAttempts: true`.
  *
- * On the client, you can call this helper after the submission finishes.
- * Calls have no effect once a new attempt starts, the form or group
- * unmounts, or a reset discards the submission.
+ * On the client, you can still use this helper after submission finishes.
+ * It stops working when another attempt starts, the form or group unmounts,
+ * or a reset discards the submission. On the server, the reset takes effect
+ * when the form applies the result.
  *
  * @remarks
- * **Important:** Set `discardSubmission: true` to clear the outcome.
- * This disables further calls to the helper. On the client, it also aborts
- * the signal of this submission’s running callback.
+ * **Important:** Setting `discardSubmission: true` clears the outcome and
+ * disables further calls to this helper. On the client, it also aborts
+ * the running callback's signal.
  *
  * @typeParam TValue - Library-managed. Do not specify explicitly.
  */
@@ -233,49 +244,54 @@ export type SubmitResetFn<in out TValue> = (
 ) => void
 
 /**
- * Validates the form and calls `onSubmit` when validation succeeds.
+ * Runs the form validators enabled for `'change'` or `'blur'` and updates
+ * errors on the form and fields. Field validators do not run.
  *
- * - A submission attempt touches all fields.
- * - Runs field validators before form validators.
- * - Awaits `onSubmit` or, after a failed attempt, `onSubmitInvalid`.
- * - Each call starts a separate attempt and supersedes the form's pending attempt.
- *   Later edits do not cancel the attempt or replace its captured values.
- * - Exceptions from validation or `onSubmit` reject the promise unless
- *   `onSubmitInvalid` calls `preventThrow()`.
- *
- * @remarks
- * **Important:** An empty error array does not guarantee a successful submission.
- * A newer submission or unmount aborts the attempt. Reset does too unless
- * callbacks have started and you pass `keepSubmission: true`.
- * Cancellation before callbacks start resolves
- * with `[]`. Callbacks that already started are still awaited, but their results
- * cannot update form state after cancellation.
- *
- * @param meta - Metadata for this attempt. Omission or `undefined` uses
- * the current form option's default.
- * @returns A promise resolving to a flat array of issues and error maps from
- * field and form validation, plus validation errors returned by `onSubmit`.
- * Strings become issue objects. The array is empty if no errors are produced.
+ * @returns The issues and field error maps from the validators that ran.
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
-export type HandleSubmitFn<in out TFormData, TSubmitMeta = undefined> = (
+export type ValidateFn<TFormData> = (
+  signal: DynamicValidatorTriggers,
+) => Promise<Array<FormattedValidationError<TFormData>>>
+
+/**
+ * Validates the captured form values and calls `onSubmit` if validation passes.
+ *
+ * Field validators run before form validators. The form waits for `onSubmit`
+ * and, on failure, `onSubmitInvalid`.
+ *
+ * Exceptions from validation or `onSubmit`
+ * reject the promise unless `onSubmitInvalid` calls `preventThrow()`.
+ *
+ * @remarks
+ * **Important:** An empty array does not guarantee success. A new attempt,
+ * unmount, or reset during validation cancels the attempt and resolves its
+ * promise with `[]`. Once callbacks start, the promise waits for them even
+ * if the attempt is canceled.
+ *
+ * @param meta - Metadata for this attempt. Omitting it or passing `undefined`
+ * uses the form's current `onSubmitMeta`.
+ * @returns A flat array of issues and error maps from validation and `onSubmit`.
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ * @typeParam TSubmitMeta - Library-managed. Do not specify explicitly.
+ */
+export type HandleSubmitFn<out TFormData, in TSubmitMeta = undefined> = (
   meta?: TSubmitMeta,
 ) => Promise<Array<FormattedValidationError<TFormData>>>
 
 /**
- * Resets form values, field metadata, validation errors, and submission state.
+ * Restores the form's defaults or replaces its values. Clears errors and
+ * field metadata, marks the form pristine, and cancels pending validation.
  *
- * - Omitting `values` restores the current `defaultValues`.
- * - Supplying `values` also replaces `defaultValues` unless
- *   `opts.keepDefaultValues` is `true`.
- * - Reset cancels pending validation, even with `keepSubmission`.
+ * Replacement values become the new defaults unless you set
+ * `keepDefaultValues: true`. By default, reset also clears the submission
+ * outcome and attempt count.
  *
  * @remarks
- * **Important:** Reset aborts a running callback's signal unless you pass
- * `keepSubmission: true`. Either way, reset returns immediately and the
- * submission promise still settles with the callback's result or exception.
+ * **Important:** Reset aborts a running submission callback's signal unless
+ * you set `keepSubmission: true`. Reset returns immediately, but
+ * `handleSubmit()` still waits for the callback.
  *
- * @param values - Replacement values for the entire form.
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
 export type ResetFn<in out TFormData> = (
@@ -283,94 +299,208 @@ export type ResetFn<in out TFormData> = (
   opts?: FormResetOptions,
 ) => void
 
+/**
+ * A type helper for code that works with any form, regardless of its
+ * values, errors, or submission metadata.
+ *
+ * You can read and subscribe to state, restore defaults, validate, and
+ * submit. You cannot supply replacement values or override submission
+ * metadata through this type.
+ */
+export interface ReadonlyFormApi {
+  /** The form's current values, validation results, and submission status. */
+  readonly state: FormState<unknown, ScopedErrorTypes>
+  /**
+   * A read-only {@link https://tanstack.com/store/latest/docs/overview | TanStack Store}
+   * atom containing the form's current state.
+   *
+   * Use this atom to subscribe to changes in the form's state.
+   */
+  readonly atom: ReadonlyAtom<FormState<unknown, ScopedErrorTypes>>
+  /** The values that `reset()` restores and `isDefaultValue` compares against. */
+  readonly defaultValues: unknown
+  /**
+   * The identifier supplied through `formId` or generated when the form was created.
+   */
+  readonly formId: string
+
+  /**
+   * Restores the form's defaults, clears errors and field metadata, and
+   * cancels pending validation.
+   *
+   * By default, reset clears the submission outcome and attempt count.
+   * Pass `undefined` as the first argument to supply reset options.
+   *
+   * @example
+   * ```ts
+   * // Restore defaults and clear the submission outcome.
+   * form.reset()
+   *
+   * // Restore defaults and keep the submission outcome.
+   * form.reset(undefined, { keepSubmission: true })
+   * ```
+   */
+  reset: (values?: undefined, opts?: FormResetOptions) => void
+
+  /**
+   * Runs the form validators enabled for `'change'` or `'blur'`.
+   *
+   * Form validators can update both form and field errors. This method
+   * skips field validators. Use `handleSubmit()` to run both field and
+   * form validation for submission.
+   *
+   * @returns A flat array of issues and error maps from the validators
+   * that ran. String errors become issue objects. Error maps retain
+   * their field paths.
+   */
+  validate: ValidateFn<unknown>
+
+  /**
+   * Validates the current values and calls `onSubmit` if validation passes.
+   *
+   * Each call captures the current values and the form's `onSubmitMeta`,
+   * touches all fields, and cancels any previous form submission still
+   * in progress. Later edits do not change the captured values.
+   *
+   * Field validators run before form validators. The form waits for
+   * `onSubmit` and, on failure, `onSubmitInvalid`. Exceptions from validation
+   * or `onSubmit` reject the promise unless `onSubmitInvalid` calls
+   * `preventThrow()`.
+   *
+   * @remarks
+   * **Important:** An empty array does not guarantee success. Cancellation
+   * during validation resolves the promise with `[]`. Once callbacks start,
+   * cancellation aborts their signal and prevents their results from
+   * updating form state. The promise still waits for them.
+   *
+   * @returns The issues and error maps from validation and `onSubmit`.
+   */
+  handleSubmit: HandleSubmitFn<unknown, never>
+}
+
+/**
+ * The API for reading form state, updating fields and arrays, validating,
+ * resetting, and submitting a form.
+ *
+ * Use {@link ReadonlyFormApi} for code that works with any form without
+ * knowing its value or submission metadata types.
+ *
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ * @typeParam TFormError - Library-managed. Do not specify explicitly.
+ * @typeParam TSubmitMeta - Library-managed. Do not specify explicitly.
+ */
 export interface FormApi<
   in out TFormData,
   // TODO in out?
   TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
 >
-  extends FormApiFieldMethods<TFormData>, FormApiArrayMethods<TFormData> {
+  extends
+    ReadonlyFormApi,
+    FormApiFieldMethods<TFormData>,
+    FormApiArrayMethods<TFormData> {
   /**
-   * Read-only atom containing reactive `FormState` snapshots.
+   * A read-only {@link https://tanstack.com/store/latest/docs/overview | TanStack Store}
+   * atom containing the form's current state.
    *
-   * Subscribe to this atom to observe state changes. For an imperative read,
-   * use `state`.
+   * Use this atom to subscribe to changes in the form's state.
    */
   atom: ReadonlyAtom<FormState<TFormData, TFormError>>
-  /** Current values, validation status, and submission metadata. */
+  /**
+   * The form's current values, validation results, and submission status.
+   *
+   * Use form or field methods to update values. Subscribe to `form.atom`
+   * to observe changes.
+   */
   readonly state: FormState<TFormData, TFormError>
-  /** The current baseline values used by `reset()` and `isDefaultValue`. */
+  /**
+   * The values that `reset()` restores and `isDefaultValue` compares against.
+   *
+   * Calling `reset(values)` replaces these defaults unless you set
+   * `keepDefaultValues: true`.
+   */
   readonly defaultValues: TFormData
   /**
-   * Stable identifier supplied by `FormOptions.formId` or generated at
-   * creation.
-   *
-   * It is preserved across option updates until a new `formId` is supplied.
+   * The form's identifier. If you omit `formId`, the form generates one
+   * when created. It keeps that identifier until you supply a new one.
    */
   readonly formId: string
 
   /**
-   * Runs form-level validators enabled for the specified `'change'` or
-   * `'blur'` trigger.
+   * Runs the form validators enabled for `'change'` or `'blur'`.
    *
-   * Prefer configured validator triggers for change and blur validation, and
-   * use `handleSubmit()` for submission validation. Calling this method
-   * directly is rarely necessary.
+   * Form validators can update both form and field errors. This method
+   * skips field validators. Use `handleSubmit()` to run both field and
+   * form validation for submission.
    *
-   * Results update form-level errors and any errors routed to fields.
-   * Field-level validators are not run by this method.
-   *
-   * @param signal - The trigger used to select validators.
-   * @returns A promise resolving to a flat array of issues and error maps from
-   * the validators that ran. Strings become issue objects; error maps retain
+   * @param signal - The event to use when selecting validators.
+   * @returns A flat array of issues and error maps from the validators
+   * that ran. String errors become issue objects. Error maps retain
    * their field paths.
    */
-  validate: (
-    signal: DynamicValidatorTriggers,
-  ) => Promise<Array<FormattedValidationError<TFormData>>>
+  validate: ValidateFn<TFormData>
 
   /**
-   * Runs submission validation and submits current values when validation
-   * succeeds.
+   * Validates the current values and calls `onSubmit` if validation passes.
    *
-   * A submission attempt touches all fields.
+   * Each call starts a new attempt, cancels any pending form submission,
+   * and marks all fields as touched. Later edits do not cancel the attempt
+   * or change its captured values. Group submissions run independently.
    *
-   * Field validators run before form validators, and `onSubmit` is awaited only
-   * when validation succeeds.
-   * Validation error results and errors returned by `onSubmit` through
-   * `createValidationError` or `createErrorMap` are stored as error state.
-   * `onSubmitInvalid` is awaited after a failed attempt.
-   * Exceptions reject after submission state is cleaned up, unless
-   * `onSubmitInvalid` calls `preventThrow()`.
+   * Field validators run before form validators. Validators run on submit
+   * by default, regardless of their `triggers`. Use `skipOnSubmit` to opt out.
    *
-   * Each call starts a fresh attempt with its own promise and captured values,
-   * superseding the form's pending attempt. Later edits do not cancel it or
-   * replace its captured values. Group submissions remain independent.
+   * The form waits for `onSubmit` and stores errors it returns through
+   * `createValidationError` or `createErrorMap`. If validation or `onSubmit`
+   * fails, the form waits for `onSubmitInvalid`. Exceptions reject the
+   * promise unless `onSubmitInvalid` calls `preventThrow()`.
    *
-   * A newer submission or unmount aborts the attempt. Reset does too unless
-   * callbacks have started and you pass `keepSubmission: true`.
-   * Cancellation before callbacks start
-   * resolves with `[]`. Callbacks already started are still awaited with normal
-   * error handling, while their results cannot update form state. Submission
-   * state tracks only the current attempt.
+   * @remarks
+   * **Important:** An empty array does not guarantee success. Cancellation
+   * during validation resolves the promise with `[]`. Once callbacks start,
+   * cancellation aborts their signal and prevents their results from
+   * updating form state. The promise still waits for them.
    *
-   * The returned promise resolves to a flat array of issues and error maps
-   * from field and form validation, plus errors returned by `onSubmit` through
-   * its validation helpers. Strings become issue objects. The array is empty
-   * if no errors are produced.
+   * Unmounting or resetting the form also cancels the attempt. To keep a
+   * running callback's outcome when resetting, pass `keepSubmission: true`.
+   *
+   * @param meta - Metadata for this attempt. Omitting it or passing
+   * `undefined` uses the form's current `onSubmitMeta`.
+   * @returns A flat array of issues and error maps from field and form
+   * validation and `onSubmit`. String errors become issue objects.
+   *
+   * @example
+   * ```ts
+   * // Configure the default submission intent.
+   * type Meta = { intent: 'save' | 'publish' }
+   * formOptions({
+   *   defaultValues: { title: '' },
+   *   onSubmitMeta: { intent: 'save' } as Meta,
+   *   onSubmit: async ({ value, meta }) => {
+   *     await saveArticle(value, meta.intent)
+   *   },
+   * })
+   *
+   * // Save a draft using the default intent.
+   * await form.handleSubmit()
+   *
+   * // Override the intent for this submission only.
+   * await form.handleSubmit({ intent: 'publish' })
+   * ```
    */
   handleSubmit: HandleSubmitFn<TFormData, TSubmitMeta>
   /**
-   * Resets the form to its current defaults or to the values you provide.
-   * Clears field metadata and errors, cancels pending validation, and
-   * marks the form as pristine.
+   * Restores the current defaults or replaces the form's values. Clears
+   * field metadata and errors, cancels pending validation, and marks the
+   * form pristine.
    *
-   * Values you pass become the new `defaultValues` unless you set
+   * Values you supply become the new defaults unless you set
    * `keepDefaultValues: true`.
    *
-   * Reset clears the submission outcome and sets `submissionAttempts` to
-   * zero. Use `keepSubmission` to keep the outcome and `keepSubmissionAttempts`
-   * to keep the count. Neither option preserves group submissions.
+   * By default, reset clears the submission outcome and sets
+   * `submissionAttempts` to zero. Set `keepSubmission` to keep the outcome
+   * and `keepSubmissionAttempts` to keep the count. A form reset always
+   * clears both for every group.
    *
    * @remarks
    * **Important:** Reset aborts a running submission callback's signal and

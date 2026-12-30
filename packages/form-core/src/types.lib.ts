@@ -2,6 +2,8 @@ import type { AnyInternalFieldApi } from './FieldApi/FieldApi.lib'
 import type { FormApi } from './FormApi/FormApi.public'
 import type { FieldUpdateOptions } from './types.public'
 
+export type Mutable<T> = { -readonly [K in keyof T]: T[K] }
+
 export type FormDataOf<TForm> = unknown extends TForm
   ? any
   : TForm extends FormApi<infer TFormData, any, any>

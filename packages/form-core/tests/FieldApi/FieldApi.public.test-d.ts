@@ -1,12 +1,19 @@
 import { describe, expectTypeOf, it } from 'vitest'
-import type { FieldApi, MutableFieldApi, ReadonlyFieldApi } from '../../src'
+import type {
+  FieldApi,
+  FormApi,
+  MutableFieldApi,
+  ReadonlyFieldApi,
+  ReadonlyFormApi,
+  ScopedErrorTypes,
+} from '../../src'
 
-type TextInput = MutableFieldApi<string | null, string, any>
+type TextInput = MutableFieldApi<string | null, string, any, Owner>
 type Language = 'en' | 'fr'
 type Issue = { message: string }
 type Owner = { id: number }
 
-declare const readonlyField: ReadonlyFieldApi<string[], Issue>
+declare const readonlyField: ReadonlyFieldApi<string[], Issue, ReadonlyFormApi>
 declare const concrete: FieldApi<string, Issue, Owner>
 declare const input: TextInput
 declare function acceptAnyField<T extends FieldApi<any, any, any>>(
@@ -25,20 +32,41 @@ describe('ReadonlyFieldApi', () => {
     readonlyField.handleChange([])
     // @ts-expect-error No array mutations
     readonlyField.clearValues()
-    // @ts-expect-error No owning form
-    readonlyField.form
+    expectTypeOf(readonlyField.form).toEqualTypeOf<ReadonlyFormApi>()
+    // @ts-expect-error Cannot replace the owning form
+    readonlyField.form = profileName.form
   })
 
   it('allows wider reads and keeps errors invariant', () => {
-    type Field = ReadonlyFieldApi<Language, { message: Language }>
+    type Field = ReadonlyFieldApi<Language, { message: Language }, Owner>
     expectTypeOf<Field>().toExtend<
-      ReadonlyFieldApi<string, { message: Language }>
+      ReadonlyFieldApi<string, { message: Language }, Owner>
     >()
-    expectTypeOf<Field>().not.toExtend<ReadonlyFieldApi<Language, Issue>>()
+    expectTypeOf<Field>().not.toExtend<
+      ReadonlyFieldApi<Language, Issue, Owner>
+    >()
   })
 })
 
+type ProfileForm = FormApi<{ name: string }, ScopedErrorTypes>
+declare const profileName: FieldApi<string, Issue, ProfileForm>
+
 describe('FieldApi', () => {
+  it('lets reusable fields observe the owning form', () => {
+    const label: ReadonlyFieldApi<string, Issue, ReadonlyFormApi> = profileName
+    const editor: MutableFieldApi<string, string, Issue, ReadonlyFormApi> =
+      profileName
+
+    expectTypeOf(profileName.form).toEqualTypeOf<ProfileForm>()
+    expectTypeOf(label.form.atom.get().isSubmitting).toBeBoolean()
+    expectTypeOf(editor.form).toEqualTypeOf<ReadonlyFormApi>()
+    editor.handleChange('Ada')
+    // @ts-expect-error Cannot replace the owning form
+    editor.form = profileName.form
+    // @ts-expect-error Only the concrete owner accepts replacement values
+    editor.form.reset({ name: 'Ada' })
+  })
+
   it('retains the owning form and getter-only properties', () => {
     expectTypeOf(concrete.form).toEqualTypeOf<Owner>()
     concrete.value = 'Ada'
@@ -55,7 +83,9 @@ describe('FieldApi', () => {
 
   it('accepts only consumers whose reads and writes fit', () => {
     acceptAnyField(concrete)
-    expectTypeOf(concrete).toExtend<ReadonlyFieldApi<string | null, Issue>>()
+    expectTypeOf(concrete).toExtend<
+      ReadonlyFieldApi<string | null, Issue, Owner>
+    >()
     expectTypeOf(concrete).toExtend<TextInput>()
     expectTypeOf<FieldApi<string | null, Issue, Owner>>().toExtend<TextInput>()
     expectTypeOf<FieldApi<Language, Issue, Owner>>().not.toExtend<TextInput>()
@@ -63,7 +93,7 @@ describe('FieldApi', () => {
       FieldApi<string | undefined, Issue, Owner>
     >().not.toExtend<TextInput>()
     expectTypeOf(concrete).not.toExtend<
-      MutableFieldApi<unknown, unknown, any>
+      MutableFieldApi<unknown, unknown, any, Owner>
     >()
   })
 })
@@ -84,24 +114,27 @@ describe('MutableFieldApi', () => {
 declare const items: MutableFieldApi<
   Array<string | number> | string | null,
   string[],
-  any
+  any,
+  Owner
 >
-declare const unknownField: MutableFieldApi<unknown, unknown, any>
+declare const unknownField: MutableFieldApi<unknown, unknown, any, Owner>
 declare const anyField: FieldApi<any, any, any>
 
 describe('MutableFieldApi array methods', () => {
   it('accepts consumers that read wider arrays or write narrower arrays', () => {
     type Strings = FieldApi<string[], Issue, Owner>
     type Nullable = FieldApi<string[] | null, Issue, Owner>
-    type TextList = MutableFieldApi<string[] | null, string[], Issue>
+    type TextList = MutableFieldApi<string[] | null, string[], Issue, Owner>
     type Mixed = Array<string | number>
 
     expectTypeOf<Strings>().toExtend<TextList>()
     expectTypeOf<Nullable>().toExtend<TextList>()
     expectTypeOf<FieldApi<Mixed, Issue, Owner>>().toExtend<
-      MutableFieldApi<Mixed, string[], Issue>
+      MutableFieldApi<Mixed, string[], Issue, Owner>
     >()
-    expectTypeOf<Strings>().not.toExtend<MutableFieldApi<Mixed, Mixed, Issue>>()
+    expectTypeOf<Strings>().not.toExtend<
+      MutableFieldApi<Mixed, Mixed, Issue, Owner>
+    >()
   })
 
   it('writes strings and filters the array portion of reads', () => {

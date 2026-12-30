@@ -287,8 +287,12 @@ type FieldFilterValuesFn<out TRead> = (
  *
  * @typeParam TRead - Library-managed. Do not specify explicitly.
  * @typeParam TFieldError - Library-managed. Do not specify explicitly.
+ * @typeParam TForm - Library-managed. Do not specify explicitly.
  */
-export interface ReadonlyFieldApi<out TRead, in out TFieldError> {
+export interface ReadonlyFieldApi<out TRead, in out TFieldError, out TForm> {
+  /** The form that owns this field. */
+  readonly form: TForm
+
   /**
    * The full path to this field in the form, such as `users[0].name`.
    *
@@ -351,12 +355,14 @@ export interface ReadonlyFieldApi<out TRead, in out TFieldError> {
  * @typeParam TRead - Library-managed. Do not specify explicitly.
  * @typeParam TWrite - Library-managed. Do not specify explicitly.
  * @typeParam TFieldError - Library-managed. Do not specify explicitly.
+ * @typeParam TForm - Library-managed. Do not specify explicitly.
  */
 export interface MutableFieldApi<
   out TRead,
   TWrite extends TRead,
   in out TFieldError,
-> extends ReadonlyFieldApi<TRead, TFieldError> {
+  out TForm,
+> extends ReadonlyFieldApi<TRead, TFieldError, TForm> {
   /** The current value at this field's path. */
   get value(): TRead
 
@@ -490,7 +496,7 @@ export interface FieldApi<
   in out TFieldValue,
   in out TFieldError,
   in out TForm,
-> extends MutableFieldApi<TFieldValue, TFieldValue, TFieldError> {
+> extends MutableFieldApi<TFieldValue, TFieldValue, TFieldError, TForm> {
   /** The form that owns this field. */
   form: TForm
 }
