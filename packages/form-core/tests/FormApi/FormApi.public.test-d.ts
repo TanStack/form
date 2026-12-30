@@ -4,13 +4,123 @@ import { formOptions } from '../../src'
 import type {
   CreateSubmitErrorMapFn,
   CreatedSubmitErrorMap,
+  FormApi,
+  FormState,
+  FormattedValidationError,
   GetFormErrorTypes,
   ParseWithSchema,
+  ReadonlyFormApi,
+  ScopedErrorTypes,
   ValidationFailureItem,
   ValidationIssue,
 } from '../../src'
 
 type FormData = { name: string; user: { age: number } }
+
+type Errors = ScopedErrorTypes<{ message: string; code: number }>
+type Meta = { draft: boolean }
+declare const concrete: FormApi<FormData, Errors, Meta>
+
+function asReadonly<TData, TError extends ScopedErrorTypes, TMeta>(
+  owner: FormApi<TData, TError, TMeta>,
+): ReadonlyFormApi {
+  return owner
+}
+
+const form = asReadonly(concrete)
+
+describe('FormState', () => {
+  it('allows wider reads while keeping the form invariant', () => {
+    expectTypeOf(concrete.state).toExtend<FormState<unknown, Errors>>()
+    expectTypeOf<FormState<unknown, Errors>>().not.toExtend<
+      typeof concrete.state
+    >()
+    expectTypeOf(concrete).not.toExtend<FormApi<unknown, Errors, Meta>>()
+  })
+
+  it('prevents direct writes to concrete form snapshots', () => {
+    // @ts-expect-error Use form methods to replace values
+    concrete.state.values = concrete.defaultValues
+    // @ts-expect-error Cannot replace the error array
+    concrete.state.errors = []
+    // @ts-expect-error Atom snapshots are readonly too
+    concrete.atom.get().isSubmitting = true
+  })
+})
+
+describe('ReadonlyFormApi', () => {
+  it('accepts forms with custom errors and metadata without widening their types', () => {
+    expectTypeOf(concrete).toExtend<ReadonlyFormApi>()
+    expectTypeOf(concrete.state.values).toEqualTypeOf<FormData>()
+    expectTypeOf(concrete.defaultValues).toEqualTypeOf<FormData>()
+    expectTypeOf(concrete.state.errors).toEqualTypeOf<
+      Array<Errors['selfError']>
+    >()
+    concrete.reset(concrete.defaultValues)
+    expectTypeOf(concrete.handleSubmit({ draft: true })).toEqualTypeOf<
+      Promise<Array<FormattedValidationError<FormData>>>
+    >()
+    // @ts-expect-error Metadata must match the configured type
+    concrete.handleSubmit({ draft: 1 })
+  })
+
+  it('exposes shallow readonly state directly and through the atom', () => {
+    expectTypeOf(form.state).toEqualTypeOf<
+      FormState<unknown, ScopedErrorTypes>
+    >()
+    expectTypeOf(form.atom.get()).toEqualTypeOf<
+      FormState<unknown, ScopedErrorTypes>
+    >()
+    expectTypeOf(form.state.canSubmit).toBeBoolean()
+    expectTypeOf(form.state.values).toBeUnknown()
+    expectTypeOf(form.defaultValues).toBeUnknown()
+    expectTypeOf(form.formId).toBeString()
+    expectTypeOf(form.state.errors).toEqualTypeOf<Array<ValidationIssue>>()
+    expectTypeOf(form.state.errors[0]?.message).toEqualTypeOf<
+      string | undefined
+    >()
+    // @ts-expect-error Cannot replace state
+    form.state = concrete.state
+    // @ts-expect-error Cannot replace the atom
+    form.atom = concrete.atom
+    // @ts-expect-error Cannot replace defaults
+    form.defaultValues = {}
+    // @ts-expect-error Cannot change the identifier
+    form.formId = 'other'
+    // @ts-expect-error Cannot replace values
+    form.state.values = {}
+    // @ts-expect-error Atom snapshots are readonly
+    form.atom.get().isSubmitting = true
+  })
+
+  it('restores defaults and submits with configured metadata', () => {
+    form.reset()
+    form.reset(undefined, { keepSubmission: true })
+    // @ts-expect-error Cannot supply replacement values
+    form.reset(concrete.defaultValues)
+    // @ts-expect-error Cannot override submission metadata
+    form.handleSubmit({ draft: true })
+
+    type Result = Promise<Array<FormattedValidationError<unknown>>>
+    expectTypeOf(form.handleSubmit()).toEqualTypeOf<Result>()
+    form.handleSubmit(undefined)
+    expectTypeOf(form.validate('change')).toEqualTypeOf<Result>()
+    form.validate('blur')
+    // @ts-expect-error Submission validation runs through handleSubmit
+    form.validate('submit')
+  })
+
+  it('omits field and array operations', () => {
+    // @ts-expect-error Cannot read by path
+    form.getFieldValue('name')
+    // @ts-expect-error Cannot write by path
+    form.setFieldValue('name', 'Ada')
+    // @ts-expect-error Cannot reset by path
+    form.resetField('name')
+    // @ts-expect-error Cannot update arrays
+    form.pushFieldValue('items', 'Ada')
+  })
+})
 
 describe('FormSubmitContext', () => {
   it('infers mutable submission error maps and restricts their field paths', () => {

@@ -1,5 +1,9 @@
-export type UpdateFn<in out TValue> = (previousValue: TValue) => TValue
-export type Updater<TValue> = TValue | UpdateFn<TValue>
+export type UpdateFn<in TRead, out TWrite extends TRead = TRead> = (
+  previousValue: TRead,
+) => TWrite
+
+export type Updater<TRead, TWrite extends TRead = TRead> =
+  TWrite | UpdateFn<TRead, TWrite>
 
 export interface FieldUpdateOptions {
   /**

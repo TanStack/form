@@ -2018,6 +2018,52 @@ describe('InternalFieldApi - validator results', () => {
 })
 
 describe('InternalFieldApi - handleChange', () => {
+  it.each(['assignment', 'handleChange'])(
+    '%s updates the value, validates and notifies without blurring',
+    (action) => {
+      const onChange = vi.fn()
+      const form = new InternalFormApi({ defaultValues: { name: '' } })
+      const field = form._getOrCreateFieldApi({
+        name: 'name',
+        listeners: [{ triggers: ['change'], run: onChange }],
+        validators: [
+          {
+            triggers: ['change'],
+            run: ({ value }) => (value === 'A' ? 'Too short' : undefined),
+          },
+        ],
+      })
+
+      if (action === 'assignment') {
+        field.value = 'A'
+      } else {
+        field.handleChange('A')
+      }
+
+      expect(field.value).toBe('A')
+      expect(field.errors).toEqual([{ message: 'Too short' }])
+      expect(field.meta).toMatchObject({
+        isDirty: true,
+        isTouched: true,
+        isBlurred: false,
+      })
+      expect(onChange).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ value: 'A' }),
+      )
+    },
+  )
+
+  it('stores an assigned function without running it as an updater', () => {
+    const form = new InternalFormApi({ defaultValues: { callback: () => {} } })
+    const field = form._getOrCreateFieldApi({ name: 'callback' })
+    const next = vi.fn()
+
+    field.value = next
+
+    expect(field.value).toBe(next)
+    expect(next).not.toHaveBeenCalled()
+  })
+
   it('updates the value without running validators when causeValidation is false', () => {
     const formValidator = vi.fn(() => 'Form error')
     const parentValidator = vi.fn(() => 'Parent error')
