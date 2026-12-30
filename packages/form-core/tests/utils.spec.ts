@@ -687,6 +687,18 @@ describe('isSameError', () => {
 
     expect(isSameError(new Silent(), new Silent())).toBe(false)
     expect(isSameError(Object.create(null), Object.create(null))).toBe(true)
+
+    class Disguised extends null {
+      constructor() {
+        return Object.create(new.target.prototype)
+      }
+
+      hasOwnProperty() {
+        return false
+      }
+    }
+
+    expect(isSameError(new Disguised(), new Disguised())).toBe(false)
   })
 })
 

@@ -577,13 +577,17 @@ function isPlain(value: unknown): value is Record<PropertyKey, unknown> {
   const prototype = Object.getPrototypeOf(value)
   // Tested without `===` so that values from another realm, such as an iframe,
   // still count. `Array.prototype` is itself an array and a subclass prototype
-  // is not. Every realm's `Object.prototype` ends the chain and has its own
-  // `hasOwnProperty`, which the prototype of a `class extends null` does not.
+  // is not.
   if (Array.isArray(value)) return Array.isArray(prototype)
   if (prototype === null) return true
+  // Every realm's `Object.prototype` ends the chain and belongs to a function
+  // that reads like `Object`. The prototype of a `class extends null` ends the
+  // chain too, but its constructor reads like the class.
+  if (Object.getPrototypeOf(prototype) !== null) return false
+  const { toString } = Function.prototype
   return (
-    Object.getPrototypeOf(prototype) === null &&
-    Object.prototype.hasOwnProperty.call(prototype, 'hasOwnProperty')
+    typeof prototype.constructor === 'function' &&
+    toString.call(prototype.constructor) === toString.call(Object)
   )
 }
 
