@@ -139,7 +139,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   get _FieldApi(): typeof InternalFieldApi {
     return InternalFieldApi
   }
-  atom: ReadonlyAtom<FormState<TFormData, ScopedErrorTypes<any, any>>>
+  store: ReadonlyAtom<FormState<TFormData, ScopedErrorTypes<any, any>>>
   _atoms: FormAtoms<TFormData>
   _fieldRootNode: InternalRootFieldApi
   _defaultValueCache: DefaultValueCacheEntry | null = null
@@ -163,7 +163,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   _submissionHandler: FormSubmissionHandler<TFormData>
 
   get state(): FormState<TFormData, any> {
-    return this.atom.get()
+    return this.store.get()
   }
 
   get defaultValues(): TFormData {
@@ -232,7 +232,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
     this._submissionHandler = initial.submissionHandler
     this._fieldRootNode = initial.fieldRootNode
     this._onSubmitSource = initial.onSubmitSource
-    this.atom = initial.atom
+    this.store = initial.atom
     initial.complete()
   }
 

@@ -115,7 +115,7 @@ const form = useForm({
 ```
 
 Use `form.Subscribe` to reactively select form-level issues from
-`form.state.errors`. Lower-level integrations can subscribe to `form.atom` with
+`form.state.errors`. Lower-level integrations can subscribe to `form.store` with
 `useSelector`. Field-routed issues appear in the corresponding `field.errors`.
 
 ## Asynchronous validation and debouncing

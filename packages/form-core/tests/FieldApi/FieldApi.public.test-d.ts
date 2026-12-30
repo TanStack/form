@@ -23,7 +23,7 @@ declare function acceptAnyField<T extends FieldApi<any, any, any>>(
 describe('ReadonlyFieldApi', () => {
   it('keeps shallow reads, blur and reset', () => {
     expectTypeOf(readonlyField.value).toEqualTypeOf<string[]>()
-    expectTypeOf(readonlyField.atom.get().value).toEqualTypeOf<string[]>()
+    expectTypeOf(readonlyField.store.get().value).toEqualTypeOf<string[]>()
     readonlyField.handleBlur()
     readonlyField.reset({ keepErrors: true })
     // @ts-expect-error Cannot supply a replacement value
@@ -58,7 +58,7 @@ describe('FieldApi', () => {
       profileName
 
     expectTypeOf(profileName.form).toEqualTypeOf<ProfileForm>()
-    expectTypeOf(label.form.atom.get().isSubmitting).toBeBoolean()
+    expectTypeOf(label.form.store.get().isSubmitting).toBeBoolean()
     expectTypeOf(editor.form).toEqualTypeOf<ReadonlyFormApi>()
     editor.handleChange('Ada')
     // @ts-expect-error Cannot replace the owning form
@@ -70,11 +70,11 @@ describe('FieldApi', () => {
   it('retains the owning form and getter-only properties', () => {
     expectTypeOf(concrete.form).toEqualTypeOf<Owner>()
     concrete.value = 'Ada'
-    const { atom, meta, errors } = concrete
+    const { store, meta, errors } = concrete
     // @ts-expect-error Getter only
     concrete.name = 'other'
     // @ts-expect-error Getter only
-    concrete.atom = atom
+    concrete.store = store
     // @ts-expect-error Getter only
     concrete.meta = meta
     // @ts-expect-error Getter only

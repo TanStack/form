@@ -132,7 +132,7 @@ function attachAppFormGroupComponents(
   resultGroup.ArrayField.displayName = 'TanStackForm.FormGroup.ArrayField'
 
   resultGroup.Subscribe = (props) => {
-    return <Subscribe source={group.atom} {...props} />
+    return <Subscribe source={group.store} {...props} />
   }
   resultGroup.Subscribe.displayName = 'TanStackForm.FormGroup.Subscribe'
 

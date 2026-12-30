@@ -19,8 +19,8 @@ export function createFieldView(
     get name() {
       return fieldApi.value.name
     },
-    get atom() {
-      return fieldApi.value.atom
+    get store() {
+      return fieldApi.value.store
     },
     get value() {
       void selection.value

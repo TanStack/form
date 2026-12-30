@@ -59,7 +59,7 @@ export function GroupSubmissionStages({
   })
 
   useEffect(() => {
-    const subscription = form.atom.subscribe(() => {
+    const subscription = form.store.subscribe(() => {
       onFieldErrors?.(
         Array.from(fields.values(), (read) =>
           read().map((error) => error.message),

@@ -41,7 +41,7 @@ function createFieldSelector<TSelected>(
     const field = fieldApi()
     setSelected(() => selector(field))
 
-    const subscription = field.atom.subscribe(() => {
+    const subscription = field.store.subscribe(() => {
       setSelected(() => selector(field))
     })
 

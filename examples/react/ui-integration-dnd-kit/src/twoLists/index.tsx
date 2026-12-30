@@ -88,7 +88,7 @@ export function TwoListsExample() {
     },
   })
 
-  const itemOrder = useSelector(form.atom, (state) => state.values.itemOrder)
+  const itemOrder = useSelector(form.store, (state) => state.values.itemOrder)
 
   function handleCreate(group: ItemGroup) {
     const item = createItem()

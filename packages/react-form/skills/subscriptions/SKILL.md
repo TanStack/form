@@ -4,7 +4,7 @@ description: Use when React TanStack Form values or status do not rerender,
   selecting reactive form state, or limiting rerenders with Subscribe,
   useSelector, and ArrayField.
 metadata:
-  purpose: Render reactive React form state through focused subscriptions and the correct atom shape.
+  purpose: Render reactive React form state through focused subscriptions and the correct store shape.
   type: framework
   framework: React
   library: '@tanstack/react-form'
@@ -84,7 +84,7 @@ const profileOptions = formOptions({ defaultValues: { name: '' } })
 type ProfileForm = ReactForm<typeof profileOptions>
 
 function NameLength({ form }: { form: ProfileForm }) {
-  const length = useSelector(form.atom, (state) => state.values.name.length)
+  const length = useSelector(form.store, (state) => state.values.name.length)
   return <output aria-label="Name length">{length}</output>
 }
 
@@ -109,21 +109,21 @@ export function ProfileEditor() {
 
 `useSelector` rerenders the component that calls it. Extract that component when the rest of the editor should not subscribe. Call hooks at component top level; do not call `useSelector` inside a field's render callback.
 
-This is v2.0.0-alpha.3: use `useSelector` and `.atom`, rather than v1's `useStore` and `.store`.
+In v2, pass the store to `useSelector` instead of `useStore`.
 
 ## Match the source shape
 
-| Source                                         | Selector receives                                                    |
-| ---------------------------------------------- | -------------------------------------------------------------------- |
-| `form.atom` or `form.Subscribe`                | Full form state, including `values`, `canSubmit`, and `isSubmitting` |
-| `field.atom`                                   | Field state, including `value` and `meta`                            |
-| Form group's `group.atom` or `group.Subscribe` | Scoped group state                                                   |
-| Field group's `fields.atom`                    | Typed virtual values directly                                        |
-| Field group's `fields.Subscribe`               | Parent form state; `state.values` is `unknown`                       |
+| Source                                          | Selector receives                                                    |
+| ----------------------------------------------- | -------------------------------------------------------------------- |
+| `form.store` or `form.Subscribe`                | Full form state, including `values`, `canSubmit`, and `isSubmitting` |
+| `field.store`                                   | Field state, including `value` and `meta`                            |
+| Form group's `group.store` or `group.Subscribe` | Scoped group state                                                   |
+| Field group's `fields.store`                    | Typed virtual values directly                                        |
+| Field group's `fields.Subscribe`                | Parent form state; `state.values` is `unknown`                       |
 
-For example, a virtual field read uses `useSelector(fields.atom, (values) => values.start)`, not `state.values.start`. Read [field groups](../field-groups/SKILL.md) when defining that contract.
+For example, a virtual field read uses `useSelector(fields.store, (values) => values.start)`, not `state.values.start`. Read [field groups](../field-groups/SKILL.md) when defining that contract.
 
-For a generic source or a field atom inside a render callback, render the public `Subscribe` component with `source={field.atom}` and a selector. That avoids calling a hook from the callback.
+For a generic source or a field store inside a render callback, render the public `Subscribe` component with `source={field.store}` and a selector. That avoids calling a hook from the callback.
 
 The optional `when` prop on `Subscribe` controls whether selected output renders. Returning false renders `null`; it does not configure validation or stop the underlying subscription.
 

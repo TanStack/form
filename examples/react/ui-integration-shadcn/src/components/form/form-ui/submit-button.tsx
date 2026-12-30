@@ -9,7 +9,7 @@ function TanStackFormSubmitButtonComponent({
   formApi,
   ...props
 }: ComponentProps<'button'> & { formApi: ReactForm }) {
-  const isSubmitting = useSelector(formApi.atom, (state) => state.isSubmitting)
+  const isSubmitting = useSelector(formApi.store, (state) => state.isSubmitting)
   return (
     <Button
       type="submit"

@@ -142,7 +142,7 @@ export function createFieldDetailsController({
     const debouncer = new LiteDebouncer(() => emitDetail(subscription), {
       wait: Math.max(0, descriptor.settings.debounceMs),
     })
-    const initialState = field.atom.get()
+    const initialState = field.store.get()
     const subscription: ActiveFieldDetailSubscription = {
       descriptor,
       field,
@@ -150,7 +150,7 @@ export function createFieldDetailsController({
       debouncer,
       lastObservedMeta: initialState.meta,
     }
-    subscription.atomSubscription = field.atom.subscribe((state) => {
+    subscription.atomSubscription = field.store.subscribe((state) => {
       if (
         !descriptor.settings.includeValues &&
         state.meta === subscription.lastObservedMeta

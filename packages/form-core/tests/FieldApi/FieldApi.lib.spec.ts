@@ -412,12 +412,12 @@ describe('InternalFieldApi - _update', () => {
   })
 })
 
-describe('InternalFieldApi - atom', () => {
+describe('InternalFieldApi - store', () => {
   it('exposes the default value with untouched, valid state', () => {
     const form = new InternalFormApi({ defaultValues: { name: 'Alice' } })
     const field = form._getOrCreateFieldApi({ name: 'name' })
 
-    const state = field.atom.get()
+    const state = field.store.get()
 
     expect(state).toMatchObject({
       value: 'Alice',

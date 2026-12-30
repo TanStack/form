@@ -13,7 +13,7 @@ interface DateRangeFieldProps {
 }
 
 function DateRangeFieldComponent(props: DateRangeFieldProps) {
-  const start = useSelector(props.fields.atom, (values) => values.start)
+  const start = useSelector(props.fields.store, (values) => values.start)
 
   return (
     <fieldset>

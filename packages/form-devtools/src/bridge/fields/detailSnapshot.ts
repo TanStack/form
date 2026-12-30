@@ -341,7 +341,7 @@ export function getDevtoolsFieldDetail(
   descriptor: FieldDetailSubscriptionDescriptor,
   identity: Pick<FieldIdentityController, 'getFieldId'>,
 ): DevtoolsFieldDetail {
-  const state = field.atom.get()
+  const state = field.store.get()
 
   return {
     ...descriptor,

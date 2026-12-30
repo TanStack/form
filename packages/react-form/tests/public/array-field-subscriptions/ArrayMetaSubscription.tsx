@@ -24,7 +24,7 @@ export function ArrayMetaSubscription(props: { subscribeToMeta?: boolean }) {
             {field.value.map((item) => item.label).join(', ')}
           </output>
           <Subscribe
-            source={field.atom}
+            source={field.store}
             selector={(state) => state.meta.isBlurred}
           >
             {(isBlurred) => (
@@ -34,7 +34,7 @@ export function ArrayMetaSubscription(props: { subscribeToMeta?: boolean }) {
             )}
           </Subscribe>
           <Subscribe
-            source={field.atom}
+            source={field.store}
             selector={(state) => state.value[0]?.label}
           >
             {(label) => (

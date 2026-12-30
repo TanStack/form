@@ -44,7 +44,7 @@ describe('FormState', () => {
     // @ts-expect-error Cannot replace the error array
     concrete.state.errors = []
     // @ts-expect-error Atom snapshots are readonly too
-    concrete.atom.get().isSubmitting = true
+    concrete.store.get().isSubmitting = true
   })
 })
 
@@ -64,11 +64,11 @@ describe('ReadonlyFormApi', () => {
     concrete.handleSubmit({ draft: 1 })
   })
 
-  it('exposes shallow readonly state directly and through the atom', () => {
+  it('exposes shallow readonly state directly and through the store', () => {
     expectTypeOf(form.state).toEqualTypeOf<
       FormState<unknown, ScopedErrorTypes>
     >()
-    expectTypeOf(form.atom.get()).toEqualTypeOf<
+    expectTypeOf(form.store.get()).toEqualTypeOf<
       FormState<unknown, ScopedErrorTypes>
     >()
     expectTypeOf(form.state.canSubmit).toBeBoolean()
@@ -81,8 +81,8 @@ describe('ReadonlyFormApi', () => {
     >()
     // @ts-expect-error Cannot replace state
     form.state = concrete.state
-    // @ts-expect-error Cannot replace the atom
-    form.atom = concrete.atom
+    // @ts-expect-error Cannot replace the store
+    form.store = concrete.store
     // @ts-expect-error Cannot replace defaults
     form.defaultValues = {}
     // @ts-expect-error Cannot change the identifier
@@ -90,7 +90,7 @@ describe('ReadonlyFormApi', () => {
     // @ts-expect-error Cannot replace values
     form.state.values = {}
     // @ts-expect-error Atom snapshots are readonly
-    form.atom.get().isSubmitting = true
+    form.store.get().isSubmitting = true
   })
 
   it('restores defaults and submits with configured metadata', () => {

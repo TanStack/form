@@ -384,7 +384,7 @@ The range validator reads the current start time with
 `fields.getFieldValue('start')`. That is a good fit for a value needed only
 while an event is running.
 
-When rendered output should react to several group values, pass `fields.atom`
+When rendered output should react to several group values, pass `fields.store`
 to `useSelector`. The selector stays typed to the virtual fields and does not
 subscribe the component to unrelated form values.
 
@@ -398,8 +398,8 @@ interface TimeRangeSummaryProps {
 }
 
 function TimeRangeSummary({ fields }: TimeRangeSummaryProps) {
-  const start = useSelector(fields.atom, (state) => state.start)
-  const end = useSelector(fields.atom, (state) => state.end)
+  const start = useSelector(fields.store, (state) => state.start)
+  const end = useSelector(fields.store, (state) => state.end)
 
   return (
     <output>

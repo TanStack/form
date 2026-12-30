@@ -403,7 +403,7 @@ const nameFieldGroup = defineFieldGroup(({ strict }) => ({
 }))
 
 function NameFieldsImpl(props: { fields: typeof nameFieldGroup.fields }) {
-  const values = useSelector(props.fields.atom)
+  const values = useSelector(props.fields.store)
   return (
     <>
       <props.fields.Field name="name">
@@ -448,7 +448,7 @@ describe('Solid reusable field groups', () => {
     dispose()
   })
 
-  it('maps logical names and forwards methods and atoms', () => {
+  it('maps logical names and forwards methods and stores', () => {
     function Component() {
       const form = createForm(() => ({
         defaultValues: { profile: { name: 'Initial' } },

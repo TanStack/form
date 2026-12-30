@@ -381,7 +381,7 @@ export class TanStackFormController<
     render: RenderCallback<NoInfer<TSelected>>,
     when?: (selected: NoInfer<TSelected>) => boolean,
   ): unknown {
-    return subscribeDirective(this.#form.atom, selector, render, when)
+    return subscribeDirective(this.#form.store, selector, render, when)
   }
 
   formGroup<
@@ -478,7 +478,7 @@ class FieldDirective extends AsyncDirective {
       this.#selection = this.#select(field)
     }
     if (!this.#unsubscribe) {
-      this.#unsubscribe = field.atom.subscribe(() => {
+      this.#unsubscribe = field.store.subscribe(() => {
         const next = this.#select(field)
         if (
           this.#selection?.[0] === next[0] &&
@@ -695,7 +695,7 @@ class FormGroupDirective extends AsyncDirective {
       this.#mounted = true
     }
     if (!this.#unsubscribe) {
-      this.#unsubscribe = this.#group.atom.subscribe(() => {
+      this.#unsubscribe = this.#group.store.subscribe(() => {
         this.setValue(this.#renderValue())
       }).unsubscribe
     }
@@ -753,7 +753,7 @@ function attachGroupMethods(
       true,
     )
   result.subscribe = (selector, render, when) =>
-    subscribeDirective(group.atom, selector, render, when)
+    subscribeDirective(group.store, selector, render, when)
   return result
 }
 

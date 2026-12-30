@@ -66,7 +66,7 @@ export function createSubscribeComponent(
   form: InternalReactFormApi,
 ): AnySubscribeComponent {
   const TanStackFormSubscribe: AnySubscribeComponent = (props) => {
-    return <Subscribe source={form.atom} {...props} />
+    return <Subscribe source={form.store} {...props} />
   }
 
   TanStackFormSubscribe.displayName = 'TanStackForm.Subscribe'
@@ -162,7 +162,7 @@ function attachReactFormGroupComponents(
   resultGroup.ArrayField.displayName = 'TanStackForm.FormGroup.ArrayField'
 
   resultGroup.Subscribe = (props) => {
-    return <Subscribe source={group.atom} {...props} />
+    return <Subscribe source={group.store} {...props} />
   }
   resultGroup.Subscribe.displayName = 'TanStackForm.FormGroup.Subscribe'
 

@@ -34,8 +34,6 @@ composition when migrating React apps from TanStack Form v1 to v2.
   `createValidationError(...)`, or return a schema parsing result's `errors`,
   when a submit handler needs to report server validation errors.
 - Replace the deprecated `useStore` hook with `useSelector`.
-- Subscribe to `form.atom` and `field.atom` instead of `form.store` and
-  `field.store`.
 - `AnyFormApi` is deprecated. Use `ReactForm` instead.
 - `AnyFieldApi` is deprecated. Use `ReactFormField` instead.
 - Replace `withForm` components with plain components that accept a `form` prop
@@ -499,10 +497,10 @@ its `preventThrow()` to suppress the submission exception. The attempt remains
 unsuccessful, and the exception does not become a validation error. Exceptions
 from `onSubmitInvalid` itself still reject `handleSubmit()`.
 
-## Selectors and atoms
+## Selectors and stores
 
 v1 re-exported `useStore` from `@tanstack/react-store`, but that usage was
-deprecated before v2. In v2, use `useSelector` and subscribe to atoms:
+deprecated before v2. In v2, pass the same store to `useSelector`.
 
 ```tsx
 // v1
@@ -516,14 +514,14 @@ const fieldErrors = useStore(field.store, (state) => state.meta.errors)
 // v2
 import { useSelector } from '@tanstack/react-form'
 
-const errors = useSelector(form.atom, (state) => state.errors)
-const fieldErrors = useSelector(field.atom, (state) => state.meta.errors)
+const errors = useSelector(form.store, (state) => state.errors)
+const fieldErrors = useSelector(field.store, (state) => state.meta.errors)
 ```
 
-Use `useSelector` with field-group atoms as well:
+For a field group, the selector receives the mapped values directly.
 
 ```tsx
-const values = useSelector(fields.atom, (values) => values)
+const values = useSelector(fields.store, (values) => values)
 ```
 
 ## Arrays
@@ -657,7 +655,7 @@ showing errors. To show errors without marking fields as touched, configure
 `errorVisibility`.
 
 Read metadata through `field.meta` in a render prop or
-`useSelector(field.atom, (state) => state.meta)`. The form API does not look up
+`useSelector(field.store, (state) => state.meta)`. The form API does not look up
 metadata by path.
 
 Use `form.resetField(name)` or `field.reset()` to reset one field's value and
@@ -1109,7 +1107,7 @@ On the client, read values from `field.value` and errors from `field.errors`:
    remove `defaultMeta`.
 3. Update field render props from `field.state.*` to `field.value`, `field.meta`,
    and `field.errors`.
-4. Replace `useStore(...store...)` with `useSelector(...atom...)`.
+4. Replace `useStore` with `useSelector` and keep passing the same store.
 5. Convert validators and listeners to arrays and check which validators should
    run on submission.
 6. Replace `mode="array"` fields with `form.ArrayField`.

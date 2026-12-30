@@ -1160,7 +1160,7 @@ describe('form - validation', () => {
         ],
       })
       const field = form._getOrCreateFieldApi({ name: 'name' })
-      void field.atom
+      void field.store
       await form.validate('change')
       expect(field.errors).toEqual([{ message: 'Name is required' }])
     })
@@ -1220,7 +1220,7 @@ describe('form - validation', () => {
         ],
       })
       const field = form._getOrCreateFieldApi({ name: 'name' })
-      void field.atom
+      void field.store
       await form.validate('change')
       expect(field.errors).toEqual([{ message: 'Name is required' }])
     })
@@ -1242,8 +1242,8 @@ describe('form - validation', () => {
       })
       const nameField = form._getOrCreateFieldApi({ name: 'name' })
       const ageField = form._getOrCreateFieldApi({ name: 'age' })
-      void nameField.atom
-      void ageField.atom
+      void nameField.store
+      void ageField.store
       await form.validate('change')
       expect(nameField.errors).toEqual([{ message: 'Name is required' }])
       expect(ageField.errors).toEqual([{ message: 'Age is required' }])
@@ -1266,8 +1266,8 @@ describe('form - validation', () => {
       })
       const nameField = form._getOrCreateFieldApi({ name: 'name' })
       const lastNameField = form._getOrCreateFieldApi({ name: 'lastName' })
-      void nameField.atom
-      void lastNameField.atom
+      void nameField.store
+      void lastNameField.store
 
       await form.validate('change')
       expect(nameField.errors).toEqual([
@@ -1298,7 +1298,7 @@ describe('form - validation', () => {
         ],
       })
       const field = form._getOrCreateFieldApi({ name: 'name' })
-      void field.atom
+      void field.store
 
       await form.validate('change')
       expect(field.errors).toEqual([{ message: 'Error' }])
@@ -1331,7 +1331,7 @@ describe('form - validation', () => {
         ],
       })
       const field = form._getOrCreateFieldApi({ name: 'name' })
-      void field.atom
+      void field.store
       await form.validate('change')
       expect(field.errors).toEqual([
         { message: 'Error from validator 1' },
@@ -1355,7 +1355,7 @@ describe('form - validation', () => {
         ],
       })
       const field = form._getOrCreateFieldApi({ name: 'name' })
-      void field.atom
+      void field.store
       await form.validate('change')
       expect(form.state.errors).toEqual([{ message: 'Form-wide error' }])
       expect(field.errors).toEqual([{ message: 'Field-specific error' }])
@@ -1665,7 +1665,7 @@ it('publishes reset values and cleared source errors in one reactive update', as
   await form.handleSubmit()
   const snapshots: Array<{ value: string; errors: unknown; isValid: boolean }> =
     []
-  const subscription = form.atom.subscribe((state) =>
+  const subscription = form.store.subscribe((state) =>
     snapshots.push({
       value: state.values.name,
       errors: state.errors,

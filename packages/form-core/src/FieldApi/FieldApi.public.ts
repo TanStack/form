@@ -191,7 +191,7 @@ export interface FieldMeta<in out TFieldError> extends BaseFieldMeta {
 }
 
 /**
- * The value and metadata you can read or subscribe to through `field.atom`.
+ * The value and metadata you can read or subscribe to through `field.store`.
  *
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  * @typeParam TFieldError - Library-managed. Do not specify explicitly.
@@ -307,11 +307,11 @@ export interface ReadonlyFieldApi<out TRead, in out TFieldError, out TForm> {
 
   /**
    * A read-only {@link https://tanstack.com/store/latest/docs/overview | TanStack Store}
-   * atom containing the field's current value and metadata.
+   * containing the field's current value and metadata.
    *
-   * Use this atom to subscribe to changes in the field's state.
+   * Use this store to subscribe to changes in the field's state.
    */
-  readonly atom: ReadonlyAtom<FieldState<TRead, TFieldError>>
+  readonly store: ReadonlyAtom<FieldState<TRead, TFieldError>>
 
   /**
    * Interaction state and validation results for this field and its subfields.

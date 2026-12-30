@@ -316,7 +316,7 @@ export interface FormGroupApi<
   readonly form: TForm
   readonly name: string
 
-  atom: ReadonlyAtom<FormGroupState<TGroupValue, TGroupError>>
+  store: ReadonlyAtom<FormGroupState<TGroupValue, TGroupError>>
   readonly state: FormGroupState<TGroupValue, TGroupError>
   readonly value: TGroupValue
   /** Returns a flat array of issues and error maps with group-relative field paths. */

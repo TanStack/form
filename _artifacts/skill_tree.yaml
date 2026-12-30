@@ -406,7 +406,7 @@ skills:
       requires: [],
       purpose:
         Render reactive React form state through focused subscriptions and the
-        correct atom shape.,
+        correct store shape.,
     },
     {
       name: form-groups,

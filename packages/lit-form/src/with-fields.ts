@@ -42,7 +42,7 @@ export type LitFieldGroupApi<TFieldData> = LitFieldMethods<
   LitSubscribeMethod<TFieldData> &
   FormApiFieldMethods<TFieldData> &
   FormApiArrayMethods<TFieldData> & {
-    atom: ReadonlyAtom<TFieldData>
+    store: ReadonlyAtom<TFieldData>
   }
 
 export type FieldGroupFieldsOf<TFieldGroup> = TFieldGroup extends {
@@ -132,7 +132,7 @@ function attachLitFieldGroupMethods(
       selector: (value: any) => any,
       render: (value: any) => unknown,
       when?: (value: any) => boolean,
-    ) => form.subscribe(() => selector(group.atom.get()), render, when),
+    ) => form.subscribe(() => selector(group.store.get()), render, when),
   }) as never
 }
 

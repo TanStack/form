@@ -84,7 +84,7 @@ export interface FieldGroupApi<
     Record<never, never>,
 >
   extends FormApiFieldMethods<TFieldData>, FormApiArrayMethods<TFieldData> {
-  atom: ReadonlyAtom<TFieldData>
+  store: ReadonlyAtom<TFieldData>
   Field: FieldGroupFieldComponent<TFieldData, TFieldComponents>
   ArrayField: FieldGroupArrayFieldComponent<TFieldData, TFieldComponents>
   Subscribe: FieldGroupSubscribeComponent

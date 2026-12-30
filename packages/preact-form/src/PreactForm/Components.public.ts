@@ -91,7 +91,7 @@ export type TanStackFieldApi<
   FieldComponentsMatchingType<TFieldComponents, TFieldValue>
 
 /**
- * Subscribe to `form.atom` (full form state). The selector receives the full
+ * Subscribe to `form.store` (full form state). The selector receives the full
  * {@link FormState}.
  */
 interface PreactSubscribeProps<in out TSourceData, in out TSelected> {

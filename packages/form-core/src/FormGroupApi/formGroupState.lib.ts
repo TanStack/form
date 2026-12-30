@@ -49,7 +49,7 @@ export function createFormGroupStateAtom<
       void group._groupFieldVersion.get()
 
       const groupField = group._groupField
-      const { value, meta } = groupField.atom.get()
+      const { value, meta } = groupField.store.get()
       const errorMap = groupField._errorStore.atom.get()
       if (cachedErrorMap !== errorMap) {
         cachedErrorMap = errorMap

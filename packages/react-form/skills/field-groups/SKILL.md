@@ -43,7 +43,7 @@ function RangeFields({
   fields: typeof rangeGroup.fields
   label: string
 }) {
-  const start = useSelector(fields.atom, (values) => values.start)
+  const start = useSelector(fields.store, (values) => values.start)
   return (
     <fieldset>
       <legend>{label}</legend>
@@ -135,7 +135,7 @@ Use virtual names for field components, `getFieldValue`, `setFieldValue`, valida
 
 ## Read the correct subscription source
 
-`useSelector(fields.atom, (values) => values.start)` reads typed virtual values. The atom contains those values directly; it is not a form-state object with a `values` property.
+`useSelector(fields.store, (values) => values.start)` reads typed virtual values. The selector receives those values directly.
 
 `fields.Subscribe` selects parent form state, such as `submissionAttempts`. Its `state.values` is `unknown` because the section can belong to different form shapes. Do not cast it to a particular parent's values. Read [subscriptions](../subscriptions/SKILL.md) when choosing a reactive read.
 

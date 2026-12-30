@@ -119,7 +119,7 @@ formErrors = injectSelector(this.form, (state) => state.errors)
 ```
 
 `injectSelector` exposes form-level issues as an Angular signal. Lower-level
-integrations can subscribe to `form.atom` directly. Field-routed issues appear
+integrations can subscribe to `form.store` directly. Field-routed issues appear
 in the corresponding `field.api.errors`.
 
 ## Asynchronous validation and debouncing

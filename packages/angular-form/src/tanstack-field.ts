@@ -228,7 +228,7 @@ abstract class TanStackFieldBase<
       let previous = this.selectRenderState(api)
       this.changeDetector.markForCheck()
 
-      const subscription = api.atom.subscribe(() => {
+      const subscription = api.store.subscribe(() => {
         const next = this.selectRenderState(api)
         if (previous[0] === next[0] && previous[1] === next[1]) return
         previous = next

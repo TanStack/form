@@ -11,7 +11,7 @@ export type SubscribeSource<TValue> =
   Atom<TValue> | ReadonlyAtom<TValue> | Store<TValue> | ReadonlyStore<TValue>
 
 /**
- * Subscribe to `form.atom` (full form state). The selector receives the full
+ * Subscribe to `form.store` (full form state). The selector receives the full
  * {@link FormState}.
  */
 export interface SubscribeProps<in out TSourceData, in out TSelected> {
