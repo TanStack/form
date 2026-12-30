@@ -101,26 +101,20 @@ type BoundFieldComponent<TComponent, TField extends FieldApi<any, any, any>> =
       : TComponent
     : never
 
-type FieldComponentKey<
-  TKey,
-  TComponent,
-  TField extends FieldApi<any, any, any>,
-> = [TComponent] extends [FunctionComponent<any>]
-  ? [BoundFieldComponent<TComponent, TField>] extends [never]
-    ? never
-    : TKey
-  : TKey
-
 type FilteredFieldComponents<
   in out TFieldComponents extends ReactComponentTree,
   in out TField extends FieldApi<any, any, any>,
 > = {
+  // It's more performant to keep the check inline. No clue why.
+  // only couple K instantiations, so not too big a deal.
   [
-    K in keyof TFieldComponents as FieldComponentKey<
-      K,
-      TFieldComponents[K],
-      TField
-    >
+    K in keyof TFieldComponents as [
+      BoundFieldComponent<TFieldComponents[K], TField>,
+    ] extends [never]
+      ? [TFieldComponents[K]] extends [FunctionComponent<any>]
+        ? never
+        : K
+      : K
   ]: TFieldComponents[K] extends FieldComponentNamespace<infer TTree>
     ? FieldComponentsMatchingType<TTree, TField>
     : BoundFieldComponent<TFieldComponents[K], TField>
