@@ -2260,6 +2260,33 @@ describe('form api', () => {
     expect(form.state.errorMap.onServer).toBeUndefined()
   })
 
+  it('should run custom server cause validators from validation logic', () => {
+    const form = new FormApi({
+      defaultValues: {
+        firstName: '',
+      },
+      validationLogic: (props) => {
+        if (props.event.type === 'server') {
+          return props.runValidation({
+            validators: [
+              {
+                fn: () => 'blocked' as never,
+                cause: 'server',
+              },
+            ],
+            form: props.form,
+          })
+        }
+        return props.runValidation({ validators: [], form: props.form })
+      },
+    })
+    form.mount()
+
+    form.validateField('firstName', 'server')
+
+    expect(form.state.errorMap.onServer).toBe('blocked')
+  })
+
   it('should validate all fields consistently - field level onChange validators', async () => {
     const form = new FormApi({
       defaultValues: {

@@ -16,6 +16,7 @@ import {
   uuid,
 } from './utils'
 import { defaultValidationLogic } from './ValidationLogic'
+import { serverErrorCleanupValidator } from './validationLogicInternal'
 import {
   isStandardSchemaValidator,
   standardSchemaValidators,
@@ -2008,10 +2009,12 @@ export class FormApi<
 
         // Form-level onServer errors should only be cleared by a valid value
         // change. The default validation logic includes a no-op server
-        // validator on blur/submit/change to clear those errors, so skip it
-        // unless this is a clean change validation.
+        // validator on blur/submit/change to clear those errors, so skip only
+        // that built-in cleanup validator unless this is a clean change
+        // validation. Custom server-cause validators still run.
         if (
           validateObj.cause === 'server' &&
+          validateObj.validate === serverErrorCleanupValidator &&
           (cause !== 'change' || hasErrored)
         ) {
           continue
