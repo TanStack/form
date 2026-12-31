@@ -1,3 +1,4 @@
+import { serverErrorCleanupValidator } from './validationLogicInternal'
 import type { AnyFormApi, FormValidators } from './FormApi'
 import type { AnyFormGroupApi } from './FormGroupApi'
 
@@ -164,7 +165,7 @@ export const defaultValidationLogic: ValidationLogicFn = (props) => {
   // Allows us to clear onServer errors
   const onServerValidator = isAsync
     ? undefined
-    : ({ fn: () => undefined, cause: 'server' } as const)
+    : ({ fn: serverErrorCleanupValidator, cause: 'server' } as const)
 
   switch (props.event.type) {
     case 'mount': {

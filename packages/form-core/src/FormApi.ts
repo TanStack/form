@@ -16,6 +16,7 @@ import {
   uuid,
 } from './utils'
 import { defaultValidationLogic } from './ValidationLogic'
+import { serverErrorCleanupValidator } from './validationLogicInternal'
 import {
   isStandardSchemaValidator,
   standardSchemaValidators,
@@ -2006,6 +2007,19 @@ export class FormApi<
       for (const validateObj of validates) {
         if (!validateObj.validate) continue
 
+        // Form-level onServer errors should only be cleared by a valid value
+        // change. The default validation logic includes a no-op server
+        // validator on blur/submit/change to clear those errors, so skip only
+        // that built-in cleanup validator unless this is a clean change
+        // validation. Custom server-cause validators still run.
+        if (
+          validateObj.cause === 'server' &&
+          validateObj.validate === serverErrorCleanupValidator &&
+          (cause !== 'change' || hasErrored)
+        ) {
+          continue
+        }
+
         const rawError = this.runValidator({
           validate: validateObj.validate,
           value: {
@@ -2112,7 +2126,7 @@ export class FormApi<
       if (
         // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
         this.state.errorMap?.[submitErrKey] &&
-        cause !== 'submit' &&
+        cause === 'change' &&
         !hasErrored
       ) {
         this.baseStore.setState((prev) => ({
@@ -2132,7 +2146,7 @@ export class FormApi<
       if (
         // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
         this.state.errorMap?.[serverErrKey] &&
-        cause !== 'server' &&
+        cause === 'change' &&
         !hasErrored
       ) {
         this.baseStore.setState((prev) => ({

@@ -2172,6 +2172,121 @@ describe('form api', () => {
     ).toBeUndefined()
   })
 
+  it('should not clear form onSubmit errors on blur validation', async () => {
+    const form = new FormApi({
+      defaultValues: {
+        firstName: '',
+      },
+      validators: {
+        onSubmit: ({ value }) =>
+          value.firstName.length > 0 ? undefined : 'something went wrong',
+      },
+    })
+    form.mount()
+    const field = new FieldApi({
+      form,
+      name: 'firstName',
+    })
+    field.mount()
+
+    await form.handleSubmit()
+    expect(form.state.errorMap.onSubmit).toBe('something went wrong')
+
+    field.handleBlur()
+    expect(form.state.errorMap.onSubmit).toBe('something went wrong')
+
+    field.handleChange('Alice')
+    expect(form.state.errorMap.onSubmit).toBeUndefined()
+  })
+
+  it('should not clear form onServer errors on blur validation', () => {
+    const form = new FormApi({
+      defaultValues: {
+        firstName: '',
+      },
+    })
+    form.mount()
+    const field = new FieldApi({
+      form,
+      name: 'firstName',
+    })
+    field.mount()
+
+    form.setErrorMap({
+      onServer: 'something went wrong on the server',
+    } as never)
+    expect(form.state.errorMap.onServer).toBe(
+      'something went wrong on the server',
+    )
+
+    field.handleBlur()
+    expect(form.state.errorMap.onServer).toBe(
+      'something went wrong on the server',
+    )
+
+    field.handleChange('Alice')
+    expect(form.state.errorMap.onServer).toBeUndefined()
+  })
+
+  it('should not clear form onServer errors on blur validation when validators are configured', () => {
+    const form = new FormApi({
+      defaultValues: {
+        firstName: '',
+      },
+      validators: {
+        onBlur: () => undefined,
+      },
+    })
+    form.mount()
+    const field = new FieldApi({
+      form,
+      name: 'firstName',
+    })
+    field.mount()
+
+    form.setErrorMap({
+      onServer: 'something went wrong on the server',
+    } as never)
+    expect(form.state.errorMap.onServer).toBe(
+      'something went wrong on the server',
+    )
+
+    field.handleBlur()
+    expect(form.state.errorMap.onServer).toBe(
+      'something went wrong on the server',
+    )
+
+    field.handleChange('Alice')
+    expect(form.state.errorMap.onServer).toBeUndefined()
+  })
+
+  it('should run custom server cause validators from validation logic', () => {
+    const form = new FormApi({
+      defaultValues: {
+        firstName: '',
+      },
+      validationLogic: (props) => {
+        if (props.event.type === 'server') {
+          return props.runValidation({
+            validators: [
+              {
+                fn: () => 'blocked' as never,
+                cause: 'server',
+              },
+            ],
+            form: props.form,
+          })
+        }
+        return props.runValidation({ validators: [], form: props.form })
+      },
+    })
+    form.mount()
+
+    form.validateField('firstName', 'server')
+
+    expect(form.state.errorMap.onServer).toBe('blocked')
+  })
+
   it('should validate all fields consistently - field level onChange validators', async () => {
     const form = new FormApi({
       defaultValues: {
