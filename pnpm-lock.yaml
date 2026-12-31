@@ -2078,8 +2078,8 @@ importers:
         specifier: workspace:*
         version: link:../form-core
       '@tanstack/svelte-store':
-        specifier: ^0.12.0
-        version: 0.12.0(svelte@5.55.9(@typescript-eslint/types@8.59.4))
+        specifier: ^0.12.4
+        version: 0.12.4(svelte@5.55.9(@typescript-eslint/types@8.59.4))
     devDependencies:
       '@sveltejs/package':
         specifier: ^2.5.3
@@ -7308,11 +7308,14 @@ packages:
   '@tanstack/store@0.11.2':
     resolution: {integrity: sha512-sJ4mjol8uQsHV0gOJzzjwXfh2Fwm+Sz0+8deqiTm4jGbMdjzNSW+xZCFm0kUa870uhd8yi+DpKnZb5Kc4apa0Q==}
 
+  '@tanstack/store@0.11.3':
+    resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
+
   '@tanstack/store@0.9.3':
     resolution: {integrity: sha512-8reSzl/qGWGGVKhBoxXPMWzATSbZLZFWhwBAFO9NAyp0TxzfBP0mIrGb8CP8KrQTmvzXlR/vFPPUrHTLBGyFyw==}
 
-  '@tanstack/svelte-store@0.12.0':
-    resolution: {integrity: sha512-XhXlU3jIO/WxikfeVczRdsAvRWzsLBh8Ic6sC7nzfzvMbPut7ZSdCbE7/usfm0bMjVGMmZmyzZy2xRu73QYWAA==}
+  '@tanstack/svelte-store@0.12.4':
+    resolution: {integrity: sha512-WVEI3u8452msPICA6FNzs2hhcTG0XTZDdh9HvxCoIecR1aNMiYNIVKnb4SiGJWhRSK6Fv2kSn08/x1tBCuHa2w==}
     peerDependencies:
       svelte: ^5.0.0
 
@@ -21402,11 +21405,13 @@ snapshots:
 
   '@tanstack/store@0.11.2': {}
 
+  '@tanstack/store@0.11.3': {}
+
   '@tanstack/store@0.9.3': {}
 
-  '@tanstack/svelte-store@0.12.0(svelte@5.55.9(@typescript-eslint/types@8.59.4))':
+  '@tanstack/svelte-store@0.12.4(svelte@5.55.9(@typescript-eslint/types@8.59.4))':
     dependencies:
-      '@tanstack/store': 0.11.0
+      '@tanstack/store': 0.11.3
       svelte: 5.55.9(@typescript-eslint/types@8.59.4)
 
   '@tanstack/typedoc-config@0.3.1(typescript@5.9.3)':
