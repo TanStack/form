@@ -392,8 +392,8 @@
           "label": "lit",
           "children": [
             {
-              "label": "LitForm<TOptions>",
-              "to": "framework/lit/reference/type-aliases/LitForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/lit/reference/type-aliases/TanStackForm"
             },
             {
               "label": "LitFormField<TValue>",

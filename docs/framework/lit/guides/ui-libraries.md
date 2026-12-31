@@ -104,7 +104,7 @@ function textField(field: LitFormField<string>, label: string) {
 }
 ```
 
-Use `LitForm<typeof sharedOptions>` when a split component or render helper
+Use `TanStackForm<typeof sharedOptions>` when a split component or render helper
 needs the type of one concrete form. Use
 `getFieldGroupHelpers().withFields(...)` when a reusable bundle should accept
 typed virtual names that callers map to different concrete paths.

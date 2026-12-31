@@ -4,8 +4,8 @@ import { TanStackFormController } from '../../../src/index.js'
 import type {
   AnyFieldApi,
   AnyFormApi,
-  LitForm,
   LitFormField,
+  TanStackForm,
 } from '../../../src/index.js'
 
 const sectionValues = {
@@ -22,7 +22,7 @@ function renderField(field: LitFormField<boolean>, anyField: AnyFieldApi) {
   return html`${erased.value}`
 }
 
-function acceptForm(form: LitForm, anyForm: AnyFormApi) {
+function acceptForm(form: TanStackForm, anyForm: AnyFormApi) {
   expectTypeOf(form.api).toEqualTypeOf<AnyFormApi>()
   expectTypeOf(anyForm.state.values).toBeAny()
 }
@@ -240,8 +240,8 @@ export class AssignabilityMatrix extends LitElement {
 }
 
 test('accepts inferred controllers and core APIs with and without form errors', () => {
-  expectTypeOf<AssignabilityMatrix['withErrors']>().toExtend<LitForm>()
-  expectTypeOf<AssignabilityMatrix['withoutErrors']>().toExtend<LitForm>()
+  expectTypeOf<AssignabilityMatrix['withErrors']>().toExtend<TanStackForm>()
+  expectTypeOf<AssignabilityMatrix['withoutErrors']>().toExtend<TanStackForm>()
   expectTypeOf<
     AssignabilityMatrix['withErrors']['api']
   >().toExtend<AnyFormApi>()

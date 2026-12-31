@@ -4,8 +4,8 @@ import type {
   AnyFormApi,
   FieldApi,
   FormApi,
-  LitForm,
   LitFormField,
+  TanStackForm,
   TanStackFormController,
   ValidationIssue,
 } from '../../../src/index.js'
@@ -14,14 +14,14 @@ declare const booleanField: LitFormField<boolean>
 declare const unknownField: LitFormField<unknown>
 declare const neverField: LitFormField<never>
 declare const coreForm: AnyFormApi
-declare const controller: LitForm
+declare const controller: TanStackForm
 
 test('erases controller values and errors while preserving core-object shims', () => {
-  expectTypeOf<LitForm>().toEqualTypeOf<
+  expectTypeOf<TanStackForm>().toEqualTypeOf<
     TanStackFormController<any, any, any, any, any, any>
   >()
-  expectTypeOf<LitForm<any>>().toEqualTypeOf<LitForm>()
-  expectTypeOf<LitForm['api']>().toEqualTypeOf<FormApi<any, any, any>>()
+  expectTypeOf<TanStackForm<any>>().toEqualTypeOf<TanStackForm>()
+  expectTypeOf<TanStackForm['api']>().toEqualTypeOf<FormApi<any, any, any>>()
   expectTypeOf<AnyFormApi>().toEqualTypeOf<FormApi<any, any, any>>()
   expectTypeOf<AnyFieldApi>().toEqualTypeOf<
     FieldApi<any, any, FormApi<any, any, any>>
@@ -30,7 +30,7 @@ test('erases controller values and errors while preserving core-object shims', (
 
   const api: AnyFormApi = controller.api
   // @ts-expect-error A core form object is not a Lit controller.
-  const form: LitForm = coreForm
+  const form: TanStackForm = coreForm
   // @ts-expect-error The compatibility shim accepts the controller's core API.
   const shim: AnyFormApi = controller
   void api

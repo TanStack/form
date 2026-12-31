@@ -8,7 +8,7 @@ import {
 } from '@tanstack/query-core'
 import { TanStackFormController, formOptions } from '@tanstack/lit-form'
 import { db, sleep } from './mock-db'
-import type { LitForm, LitFormField } from '@tanstack/lit-form'
+import type { LitFormField, TanStackForm } from '@tanstack/lit-form'
 import type { QueryObserverResult } from '@tanstack/query-core'
 import type { StoredUser } from './mock-db'
 
@@ -22,7 +22,7 @@ const userFormOptions = formOptions({
   errorVisibility: ({ fieldState }) => fieldState.meta.isTouched,
 })
 
-type UserForm = LitForm<typeof userFormOptions>
+type UserForm = TanStackForm<typeof userFormOptions>
 type UserFormOptions = Parameters<UserForm['update']>[0]
 
 function fieldInfo(field: LitFormField) {

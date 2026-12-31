@@ -1,7 +1,7 @@
 import { html } from 'lit'
-import type { LitForm } from '@tanstack/lit-form'
+import type { TanStackForm } from '@tanstack/lit-form'
 
-export function formSubmitButton(form: LitForm) {
+export function formSubmitButton(form: TanStackForm) {
   return form.subscribe(
     (state) => [state.canSubmit, state.isSubmitting] as const,
     ([canSubmit, isSubmitting]) => html`

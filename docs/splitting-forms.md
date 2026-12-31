@@ -403,7 +403,7 @@ export function ProfileForm() {
 
 # Lit
 
-Lit’s `LitForm` derives a controller type from the shared options. The
+Lit’s `TanStackForm` derives a controller type from the shared options. The
 result keeps the field names and values available to the controller's `field`
 method in the extracted render function.
 
@@ -411,7 +411,7 @@ method in the extracted render function.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/lit-form'
-import type { LitForm } from '@tanstack/lit-form'
+import type { TanStackForm } from '@tanstack/lit-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -423,7 +423,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = LitForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```ts file="address-fields.ts"
@@ -1127,7 +1127,7 @@ export function SubmitButton(props: { form: TanStackForm }) {
 
 # Lit
 
-Use `LitFormField` for a field render helper and `LitForm` for a helper that
+Use `LitFormField` for a field render helper and `TanStackForm` for a helper that
 accepts any Lit form controller. Pass the controller itself to `resetButton`;
 the helper calls `form.api.reset()` on its core form API.
 
@@ -1148,9 +1148,9 @@ export function fieldErrors(field: LitFormField) {
 
 ```ts file="reset-button.ts"
 import { html } from 'lit'
-import type { LitForm } from '@tanstack/lit-form'
+import type { TanStackForm } from '@tanstack/lit-form'
 
-export function resetButton(form: LitForm) {
+export function resetButton(form: TanStackForm) {
   return html`
     <button type="button" @click=${() => form.api.reset()}>Reset</button>
   `

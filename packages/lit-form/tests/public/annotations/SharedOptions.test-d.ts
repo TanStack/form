@@ -2,8 +2,8 @@ import { LitElement, html } from 'lit'
 import { expectTypeOf, test } from 'vitest'
 import { TanStackFormController, formOptions } from '../../../src/index.js'
 import type {
-  LitForm,
   LitFormField,
+  TanStackForm,
   ValidationIssue,
 } from '../../../src/index.js'
 
@@ -35,7 +35,7 @@ const errorOptions = formOptions({
 })
 
 class ChildForm extends LitElement {
-  declare form: LitForm<typeof sharedOptions>
+  declare form: TanStackForm<typeof sharedOptions>
   declare field: LitFormField<boolean>
 }
 
@@ -62,7 +62,7 @@ export class SharedOptions extends LitElement {
       field.handleChange('yes')
       return html`${field.value}`
     })
-    const annotated: LitForm<typeof errorOptions> = this.withErrors
+    const annotated: TanStackForm<typeof errorOptions> = this.withErrors
     const errors = annotated.subscribe(
       (state) => state.errors,
       (selected) => {
@@ -81,19 +81,19 @@ export class SharedOptions extends LitElement {
 
 test('retains reusable option values and handlers supplied when creating controllers', () => {
   expectTypeOf<SharedOptions['form']>().toExtend<
-    LitForm<typeof sharedOptions>
+    TanStackForm<typeof sharedOptions>
   >()
   expectTypeOf<
-    LitForm<typeof sharedOptions>['api']['state']['values']
+    TanStackForm<typeof sharedOptions>['api']['state']['values']
   >().toEqualTypeOf<{ enabled: boolean }>()
   expectTypeOf<
-    LitForm<typeof sharedOptions>['api']['state']['errors']
+    TanStackForm<typeof sharedOptions>['api']['state']['errors']
   >().toEqualTypeOf<Array<ValidationIssue>>()
   expectTypeOf<SharedOptions['form']['api']['state']['errors']>().toEqualTypeOf<
     Array<{ message: string; source: 'late' }>
   >()
   // @ts-expect-error Lit annotations accept options objects, not factories.
-  type FactoryForm = LitForm<() => typeof sharedOptions>
+  type FactoryForm = TanStackForm<() => typeof sharedOptions>
 })
 
 test('retains shared errors and subscription selection inference', () => {
@@ -101,15 +101,15 @@ test('retains shared errors and subscription selection inference', () => {
     | { message: string; source: 'validation' }
     | { message: string; source: 'submit' }
   expectTypeOf<SharedOptions['withErrors']>().toExtend<
-    LitForm<typeof errorOptions>
+    TanStackForm<typeof errorOptions>
   >()
   expectTypeOf<
-    LitForm<typeof errorOptions>['api']['state']['errors']
+    TanStackForm<typeof errorOptions>['api']['state']['errors']
   >().toEqualTypeOf<Array<Issue>>()
 })
 
 export class UpdatedOptions extends LitElement {
-  form: LitForm<typeof sharedOptions> = new TanStackFormController(
+  form: TanStackForm<typeof sharedOptions> = new TanStackFormController(
     this,
     sharedOptions,
   )
@@ -148,6 +148,6 @@ export class UpdatedOptions extends LitElement {
 
 test('allows synchronous and asynchronous submit handlers in controller updates', () => {
   expectTypeOf<UpdatedOptions['form']>().toEqualTypeOf<
-    LitForm<typeof sharedOptions>
+    TanStackForm<typeof sharedOptions>
   >()
 })

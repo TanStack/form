@@ -8,38 +8,30 @@ import type {
 import type { TanStackFormController } from './tanstack-form-controller'
 
 /**
- * A type helper for forms passed to reusable Lit components.
+ * A type helper for form controllers passed to Lit components or utility functions.
  *
- * Use `LitForm<typeof options>` to retain the value type from reusable form
- * options. Use `LitForm` to accept any form from `TanStackFormController`.
+ * Use `TanStackForm` without a type argument to accept any
+ * `TanStackFormController`.
  *
- * @typeParam TOptions - The type of reusable form options.
- *
- * @example
- * ```ts
- * // Accepts any Lit form controller.
- * class SharedForm extends LitElement {
- *   static properties = { form: { attribute: false } }
- *   declare form: LitForm
- * }
- * ```
+ * @typeParam TOptions - The type of the form options. Pass `typeof options`
+ * to infer field names and value types from the options returned by
+ * `formOptions`.
  *
  * @example
  * ```ts
- * // Keeps the value type from reusable form options.
- * const profileOptions = formOptions({
- *   defaultValues: { name: '' },
- * })
+ * const options = formOptions({ defaultValues: { name: '' } })
  *
- * type ProfileForm = LitForm<typeof profileOptions>
+ * type MyForm = TanStackForm<typeof options>
  *
- * class ProfileFormElement extends LitElement {
- *   static properties = { form: { attribute: false } }
- *   declare form: ProfileForm
+ * function greeting(form: MyForm) {
+ *   return form.subscribe(
+ *     (state) => state.values.name,
+ *     (name) => html`<p>Hello, ${name.trim() || 'guest'}!</p>`,
+ *   )
  * }
  * ```
  */
-export type LitForm<TOptions extends AnyFormOptions = any> =
+export type TanStackForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
     ? TanStackFormController<any, any, any, any, any, any>
     : TOptions extends FormOptions<
@@ -97,7 +89,7 @@ export type LitFormField<TValue = any> = FieldApi<
 /**
  * The core form API exposed by a Lit form controller's `api` property.
  *
- * @deprecated Use {@link LitForm} for Lit form controller annotations.
+ * @deprecated Use {@link TanStackForm} for Lit form controller annotations.
  */
 export type AnyFormApi = FormApi<any, any, any>
 
