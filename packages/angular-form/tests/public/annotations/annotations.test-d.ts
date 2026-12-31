@@ -1,19 +1,20 @@
 import { expectTypeOf, test } from 'vitest'
 import type {
-  AngularFormField,
   AnyFieldApi,
   AnyFormApi,
   FieldApi,
   FormApi,
+  FormField,
   InferredFieldApi,
+  ReadonlyFormField,
   ScopedErrorTypes,
   TanStackForm,
   ValidationIssue,
 } from '../../../src/index'
 
-declare const booleanField: AngularFormField<boolean>
-declare const unknownField: AngularFormField<unknown>
-declare const neverField: AngularFormField<never>
+declare const booleanField: FormField<boolean>
+declare const unknownField: FormField<unknown>
+declare const neverField: FormField<never>
 
 test('erases form values and errors while preserving the core-object shims', () => {
   expectTypeOf<TanStackForm>().toEqualTypeOf<FormApi<any, any, any>>()
@@ -25,17 +26,19 @@ test('erases form values and errors while preserving the core-object shims', () 
   expectTypeOf<AnyFieldApi['name']>().toEqualTypeOf<string>()
 })
 
-test('keeps canonical field names as strings when the value is erased', () => {
-  expectTypeOf<AngularFormField>().toEqualTypeOf<
-    FieldApi<any, any, FormApi<any, any, any>>
-  >()
-  expectTypeOf<AngularFormField<any>>().toEqualTypeOf<AngularFormField>()
-  expectTypeOf<AngularFormField['name']>().toEqualTypeOf<string>()
-  expectTypeOf<AngularFormField['value']>().toBeAny()
-  expectTypeOf<AngularFormField['form']>().toEqualTypeOf<
-    FormApi<any, any, any>
-  >()
-  expectTypeOf<AngularFormField['errors']>().toEqualTypeOf<
+test('accepts a literal field for reading but rejects wider writes', () => {
+  type StatusField = InferredFieldApi<
+    { status: 'draft' },
+    'status',
+    'draft',
+    [],
+    ScopedErrorTypes<never, never>
+  >
+  expectTypeOf<StatusField>().toExtend<ReadonlyFormField<string>>()
+  expectTypeOf<StatusField>().not.toExtend<FormField<string>>()
+  expectTypeOf<ReadonlyFormField['name']>().toEqualTypeOf<string>()
+  expectTypeOf<ReadonlyFormField['value']>().toBeUnknown()
+  expectTypeOf<ReadonlyFormField['errors']>().toEqualTypeOf<
     Array<ValidationIssue>
   >()
 })
@@ -53,7 +56,7 @@ test('checks concrete field updates and preserves unknown and never', () => {
   // @ts-expect-error An updater must return a boolean.
   booleanField.handleChange(() => 'yes')
   // @ts-expect-error The field value remains invariant.
-  const stringField: AngularFormField<string> = booleanField
+  const stringField: FormField<string> = booleanField
   void stringField
 
   expectTypeOf(unknownField.name).toEqualTypeOf<string>()

@@ -7,13 +7,14 @@ import {
   injectSelector,
 } from '../../../src/index'
 import type {
-  AngularFormField,
+  FormField,
+  ReadonlyFormField,
   TanStackForm,
   ValidationIssue,
 } from '../../../src/index'
 
 const sharedOptions = formOptions({
-  defaultValues: { enabled: false },
+  defaultValues: { enabled: false, status: 'draft' as const },
 })
 
 const errorOptions = formOptions({
@@ -40,18 +41,26 @@ const errorOptions = formOptions({
 
 @Component({
   selector: 'app-shared-annotations',
-  template: `<button (click)="field().handleChange(true)">Enable</button>`,
+  template: `<span>{{ status().value.toUpperCase() }}</span>
+    <button (click)="field().handleChange(true)">Enable</button>`,
 })
 export class SharedAnnotations {
   form = input.required<TanStackForm<typeof sharedOptions>>()
-  field = input.required<AngularFormField<boolean>>()
+  status = input.required<ReadonlyFormField<string>>()
+  field = input.required<FormField<boolean>>()
 }
 
 @Component({
   imports: [TanStackField, SharedAnnotations],
   template: `
     <ng-container [tanstackField]="form" name="enabled" #field="field">
-      <app-shared-annotations [form]="form" [field]="field.api" />
+      <ng-container [tanstackField]="form" name="status" #status="field">
+        <app-shared-annotations
+          [form]="form"
+          [field]="field.api"
+          [status]="status.api"
+        />
+      </ng-container>
       <button (click)="field.api.handleChange(true)">Enable</button>
     </ng-container>
   `,
@@ -76,7 +85,7 @@ test('retains reusable option values and accepts submission handlers supplied la
   >()
   expectTypeOf<
     TanStackForm<typeof sharedOptions>['state']['values']
-  >().toEqualTypeOf<{ enabled: boolean }>()
+  >().toEqualTypeOf<{ enabled: boolean; status: 'draft' }>()
   expectTypeOf<
     TanStackForm<typeof sharedOptions>['state']['errors']
   >().toEqualTypeOf<Array<ValidationIssue>>()

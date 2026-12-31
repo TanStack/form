@@ -478,7 +478,7 @@ export class AppComponent {
 
 ```ts ignore file="TextInput.ts"
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
-import type { AngularFormField } from '@tanstack/angular-form'
+import type { FormField } from '@tanstack/angular-form'
 
 // This file provides the UI. Use any UI library you prefer.
 @Component({
@@ -497,13 +497,13 @@ import type { AngularFormField } from '@tanstack/angular-form'
   `,
 })
 export class TextInputComponent {
-  field = input.required<AngularFormField<string>>()
+  field = input.required<FormField<string>>()
 }
 ```
 
 ```ts ignore file="FieldInfo.ts"
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
-import type { AngularFormField } from '@tanstack/angular-form'
+import type { ReadonlyFormField } from '@tanstack/angular-form'
 
 // This file provides the UI. Use any UI library you prefer.
 @Component({
@@ -517,7 +517,7 @@ import type { AngularFormField } from '@tanstack/angular-form'
   `,
 })
 export class FieldInfoComponent {
-  field = input.required<AngularFormField>()
+  field = input.required<ReadonlyFormField>()
 
   get errorMessages() {
     return this.field()

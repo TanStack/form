@@ -6,10 +6,10 @@ import {
   injectForm,
 } from '../../../src/index'
 import type {
-  AngularFormField,
   AnyFieldApi,
   AnyFormApi,
   FieldValidators,
+  FormField,
   FormGroupValidators,
   TanStackForm,
 } from '../../../src/index'
@@ -23,7 +23,7 @@ const sectionValues = {
 
 @Component({ selector: 'app-field-annotations', template: '' })
 export class FieldAnnotations {
-  field = input.required<AngularFormField<boolean>>()
+  field = input.required<FormField<boolean>>()
   anyField = input.required<AnyFieldApi>()
   form = input.required<TanStackForm>()
   anyForm = input.required<AnyFormApi>()

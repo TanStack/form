@@ -378,8 +378,12 @@
               "to": "framework/angular/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "AngularFormField<TValue>",
-              "to": "framework/angular/reference/type-aliases/AngularFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         },
