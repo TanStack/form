@@ -1,39 +1,34 @@
 import type { FunctionComponent } from 'react'
-import type { fieldNamespaceSymbol } from './helpers/fieldComponent.lib'
+import type { namespaceSymbol } from './helpers/fieldComponent.lib'
 
-/** A nested set of field components created by `fieldComponent.namespace()`. */
-export interface FieldComponentNamespace<out TTree extends ReactComponentTree> {
-  readonly [fieldNamespaceSymbol]: TTree
+/** A group of components created by `formHook.namespace()`. */
+export type ComponentNamespace<TTree extends ReactComponentTree> = TTree & {
+  readonly [namespaceSymbol]: true
 }
 
 /**
- * A recursively nested collection of field components registered with
+ * A recursively nested collection of field or form components registered with
  * `createFormHook`.
  *
- * Component trees are inferred from `fieldComponents` in normal usage.
+ * Component trees are inferred from `fieldComponents` and `formComponents` in normal usage.
  * This type is primarily useful when building wrappers around
  * `createFormHook` or declaring reusable component registries.
  *
  * @example
  * ```tsx
- * const { fieldComponent } = getFormHookHelpers()
+ * const { formHook } = getFormHookHelpers()
  * const fields = {
- *   inputs: fieldComponent.namespace({ TextField }),
+ *   inputs: formHook.namespace({ TextField }),
  * } satisfies ReactComponentTree
  * ```
  */
 export type ReactComponentTree = {
   readonly [name: string]:
-    FunctionComponent<any> | FieldComponentNamespace<ReactComponentTree>
-}
-
-/** A flat collection of renderable form components. */
-export type ReactFormComponents = {
-  readonly [name: string]: FunctionComponent<any>
+    FunctionComponent<any> | ComponentNamespace<ReactComponentTree>
 }
 
 export interface ReactFormComponentMap<
-  out TFormComponents extends ReactFormComponents,
+  out TFormComponents extends ReactComponentTree,
   out TFieldComponents extends ReactComponentTree,
 > {
   /** Components exposed on each App Form API. */
@@ -43,7 +38,7 @@ export interface ReactFormComponentMap<
 }
 
 export type AnyReactFormComponentMap = ReactFormComponentMap<
-  ReactFormComponents,
+  ReactComponentTree,
   ReactComponentTree
 >
 

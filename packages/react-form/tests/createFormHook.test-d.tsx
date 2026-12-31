@@ -23,7 +23,7 @@ function FieldInfoComponent(props: { field: ReadonlyFormField }) {
   return String(props.field.value)
 }
 
-const { fieldComponent } = getFormHookHelpers()
+const { fieldComponent, formHook } = getFormHookHelpers()
 const TextField = fieldComponent.create({
   component: TextFieldComponent,
   replaceProperty: 'field',
@@ -40,15 +40,15 @@ const MemoTextField = React.memo(TextField)
 const LazyTextField = React.lazy(() => Promise.resolve({ default: TextField }))
 
 const reusableFields = {
-  inputs: fieldComponent.namespace({
-    text: fieldComponent.namespace({
+  inputs: formHook.namespace({
+    text: formHook.namespace({
       TextField,
       MemoTextField,
       LazyTextField,
     }),
-    numbers: fieldComponent.namespace({ NumberField }),
+    numbers: formHook.namespace({ NumberField }),
   }),
-  feedback: fieldComponent.namespace({ FieldInfo }),
+  feedback: formHook.namespace({ FieldInfo }),
 } satisfies ReactComponentTree
 
 function SubmitButton() {
@@ -151,7 +151,7 @@ createFormHook({
   formComponents: {},
 })
 
-fieldComponent.namespace({
+formHook.namespace({
   // @ts-expect-error each deeper level also needs a namespace
   text: { TextField },
   // @ts-expect-error component-tree leaves must be React components

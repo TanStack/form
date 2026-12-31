@@ -23,7 +23,7 @@ function Input({
   )
 }
 
-const { fieldComponent } = getFormHookHelpers()
+const { fieldComponent, formHook } = getFormHookHelpers()
 const StringField = fieldComponent.create({
   component: Input,
   replaceProperty: 'source',
@@ -95,7 +95,7 @@ export function createLazyFields(ready: Promise<void>) {
   })
   const { useAppForm: useLazyForm } = createFormHook({
     fieldComponents: {
-      presets: fieldComponent.namespace({
+      presets: formHook.namespace({
         MemoLazy: memo(LazyField),
         LazyMemo: lazy(async () => {
           await ready

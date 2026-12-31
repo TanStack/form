@@ -55,7 +55,7 @@ function Choices<TValue extends string>({
   )
 }
 
-const { fieldComponent } = getFormHookHelpers()
+const { fieldComponent, formHook } = getFormHookHelpers()
 const { useAppForm } = createFormHook({
   fieldComponents: {
     TextInput: fieldComponent.create({
@@ -75,7 +75,7 @@ export function AvailableControls() {
   const form = useAppForm({
     defaultValues: { name: '' },
     fieldComponents: {
-      labels: fieldComponent.namespace({
+      labels: formHook.namespace({
         Short: Description,
         Long: Description,
       }),

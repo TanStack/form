@@ -21,15 +21,20 @@ function FormStatus({ form }: { form: ReactForm }) {
 const MemoNotice = memo(Notice)
 const LazyNotice = lazy(() => Promise.resolve({ default: Notice }))
 const LazyStatus = lazy(() => Promise.resolve({ default: FormStatus }))
-const { formComponent } = getFormHookHelpers()
+const { formComponent, formHook } = getFormHookHelpers()
+const { MemoNotice: Heading, ...notices } = formHook.namespace({
+  MemoNotice,
+  LazyNotice,
+})
 const { useAppForm } = createFormHook({
   fieldComponents: {},
   formComponents: {
-    MemoNotice,
-    LazyNotice,
-    Status: formComponent.create({
-      component: LazyStatus,
-      replaceProperty: 'form',
+    layout: formHook.namespace({
+      notices: { ...notices, Heading },
+      Status: formComponent.create({
+        component: LazyStatus,
+        replaceProperty: 'form',
+      }),
     }),
   },
 })
@@ -39,9 +44,9 @@ export function MixedFormComponents() {
 
   return (
     <Suspense fallback={<p>Loading components</p>}>
-      <form.MemoNotice message="Memo component" />
-      <form.LazyNotice message="Lazy component" />
-      <form.Status />
+      <form.layout.notices.Heading message="Memo component" />
+      <form.layout.notices.LazyNotice message="Lazy component" />
+      <form.layout.Status />
       <form.Field name="name">
         {(field) => (
           <input

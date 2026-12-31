@@ -10,13 +10,13 @@ function Replacement() {
   return <output>Replaced</output>
 }
 
-const { fieldComponent } = getFormHookHelpers()
+const { fieldComponent, formHook } = getFormHookHelpers()
 const Name = fieldComponent.create({
   component: FieldName,
   replaceProperty: 'field',
 })
 const { useAppForm, defineAppFieldGroup } = createFormHook({
-  fieldComponents: { shared: fieldComponent.namespace({ Name }) },
+  fieldComponents: { shared: formHook.namespace({ Name }) },
 })
 const contact = defineAppFieldGroup(({ strict }) => ({
   name: strict<string>(),
@@ -45,7 +45,7 @@ export function GroupedFields({ show }: { show: boolean }) {
       work: { contact: '', numbers: [''] },
     },
     fieldComponents: {
-      local: fieldComponent.namespace({ Name: show ? Replacement : Name }),
+      local: formHook.namespace({ Name: show ? Replacement : Name }),
     },
   })
 

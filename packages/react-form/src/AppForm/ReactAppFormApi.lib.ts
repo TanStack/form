@@ -4,6 +4,7 @@ import { InternalReactFormApi } from '../ReactForm/ReactFormApi.lib'
 import { createFieldWithContext } from './Field.lib'
 import { createFormGroupWithContext } from './FormGroup.lib'
 import { createFieldComponentFactories } from './fieldComponentBindings.lib'
+import { namespaceSymbol } from './helpers/fieldComponent.lib'
 import { bindFormComponent } from './helpers/helperFactories.lib'
 import type {
   AnyFormOptions,
@@ -20,6 +21,23 @@ type AppFormFn = (
   options: AppFormOptions,
   defaultOptions?: TanStackFormDefaultOptions,
 ) => InternalReactFormApi
+
+function bindFormEntry(
+  component: ReactComponentTree[string],
+  form: InternalReactFormApi,
+  name: string,
+): object {
+  if (!(namespaceSymbol in component))
+    return bindFormComponent(component, form, name)
+
+  const namespace = { [namespaceSymbol]: true }
+  for (const [key, child] of Object.entries(component)) {
+    defineLazyInstanceProp(namespace, key, () =>
+      bindFormEntry(child as never, form, key),
+    )
+  }
+  return namespace
+}
 
 export function createAppFormFactory({
   formComponents = {},
@@ -61,7 +79,7 @@ export function createAppFormFactory({
 
   for (const [name, component] of Object.entries(formComponents)) {
     defineLazyInstanceProp(BaseAppForm.prototype, name, (instance) =>
-      bindFormComponent(component, instance, name),
+      bindFormEntry(component, instance, name),
     )
   }
 

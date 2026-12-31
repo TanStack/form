@@ -2,7 +2,7 @@ import type { OmitProps } from '../../utils.lib'
 
 declare const fieldComponentSymbol: unique symbol
 
-export const fieldNamespaceSymbol = Symbol('TanStackForm.FieldNamespace')
+export const namespaceSymbol = Symbol('TanStackForm.ComponentNamespace')
 
 export interface GenericFieldComponentMetadata<
   TBinding,

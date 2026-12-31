@@ -99,15 +99,15 @@ describe('createFormHook', () => {
       return <h1>Form heading</h1>
     }
 
-    const { fieldComponent } = getFormHookHelpers()
+    const { fieldComponent, formHook } = getFormHookHelpers()
     const FieldValueWithContext = fieldComponent.create({
       component: FieldValue,
       replaceProperty: 'field',
     })
     const { useAppForm } = createFormHook({
       fieldComponents: {
-        display: fieldComponent.namespace({
-          values: fieldComponent.namespace({
+        display: formHook.namespace({
+          values: formHook.namespace({
             FieldValue: FieldValueWithContext,
           }),
         }),

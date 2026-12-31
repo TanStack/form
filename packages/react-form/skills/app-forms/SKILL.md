@@ -187,7 +187,7 @@ If a reusable section only needs shared form components such as `form.SubmitButt
 
 Loose matching does not make an unsafe writer safe. For example, a text input that writes arbitrary strings cannot safely edit a field restricted to `'draft' | 'published'`. Design the control's props and allowed values for that field type.
 
-Use `fieldComponent.namespace()` at each nested level, as in `fieldComponents: { inputs: fieldComponent.namespace({ TextInput }) }`. Form component maps are flat. Register ordinary prop-only components directly when no API injection or value restriction is needed.
+Use `formHook.namespace()` at each nested level, as in `fieldComponents: { inputs: formHook.namespace({ TextInput }) }`. Use the same helper to group form components. Register ordinary prop-only components directly when no API injection or value restriction is needed.
 
 ## Share defaults and typed options
 

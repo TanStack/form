@@ -1,6 +1,6 @@
 import React from 'react'
 import { FieldContext } from './contexts.lib'
-import { fieldNamespaceSymbol } from './helpers/fieldComponent.lib'
+import { namespaceSymbol } from './helpers/fieldComponent.lib'
 import type { ReactComponentTree } from './componentMap.public'
 import type { AnyInternalFieldApi } from '@tanstack/form-core/internals'
 import type { FunctionComponent } from 'react'
@@ -87,10 +87,8 @@ export function createFieldComponentFactories(
 
   const factories = new Map(sharedFactories)
   for (const [name, Component] of entries) {
-    if (fieldNamespaceSymbol in Component) {
-      const nested = createFieldComponentFactories(
-        Component[fieldNamespaceSymbol],
-      )
+    if (namespaceSymbol in Component) {
+      const nested = createFieldComponentFactories(Component)
       factories.set(
         name,
         (owner) => new Proxy({}, createFieldProxyHandler(nested, owner)),

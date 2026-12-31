@@ -1,6 +1,6 @@
 import { createFormHook } from '@tanstack/react-form'
 import { lazy } from 'react'
-import { fieldComponent } from './helpers'
+import { formHook } from './helpers'
 
 const Select = lazy(() => import('./fields-ui/select'))
 const TextInput = lazy(() => import('./fields-ui/text-input'))
@@ -34,7 +34,7 @@ export const { appFormOptions, useAppForm } = createFormHook({
     IntegerSlider,
     DateRangePicker,
 
-    preset: fieldComponent.namespace({
+    preset: formHook.namespace({
       TextInput: TextInputField,
     }),
   },

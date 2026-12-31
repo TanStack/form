@@ -3,7 +3,7 @@ import { expectTypeOf } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../../../src'
 import type { FormField, ReadonlyFormField } from '../../../src'
 
-const { fieldComponent } = getFormHookHelpers()
+const { fieldComponent, formHook } = getFormHookHelpers()
 const { create } = fieldComponent
 
 function Range(props: {
@@ -107,7 +107,7 @@ const { useAppForm } = createFormHook({
     Start,
     End,
     PropsOnly,
-    nested: fieldComponent.namespace({ Lazy, Memo }),
+    nested: formHook.namespace({ Lazy, Memo }),
     InlineMemo: create({ component: memo(Range), replaceProperty: 'start' }),
     InlineLazy: create({
       component: lazy(async () => ({ default: Range })),

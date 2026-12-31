@@ -1,10 +1,6 @@
 import { wrapField } from './helperFactories.lib'
 import type { StringKeys } from '../../utils.lib'
 import type { FormField, ReadonlyFormField } from '@tanstack/form-core'
-import type {
-  FieldComponentNamespace,
-  ReactComponentTree,
-} from '../componentMap.public'
 import type { ReactNode } from 'react'
 import type {
   GenericFieldComponentMetadata,
@@ -342,28 +338,4 @@ export interface FieldComponentHelper {
         ? unknown
         : never)
   }): NoInfer<FieldComponentRegistration<TComponent, TKey>>
-
-  /**
-   * Groups components under a shared name on the field. Call `namespace`
-   * at each level of a nested group.
-   *
-   * @typeParam TTree - Library-managed. Do not specify explicitly.
-   *
-   * @example
-   * ```tsx
-   * const { fieldComponent } = getFormHookHelpers()
-   * const { useAppForm } = createFormHook({
-   *   fieldComponents: {
-   *     text: fieldComponent.namespace({
-   *       Hint: ({ message }: { message: string }) => <small>{message}</small>,
-   *     }),
-   *   },
-   * })
-   *
-   * // Render <field.text.Hint message="Required" /> inside the field.
-   * ```
-   */
-  namespace<const TTree extends ReactComponentTree>(
-    tree: TTree,
-  ): FieldComponentNamespace<TTree>
 }

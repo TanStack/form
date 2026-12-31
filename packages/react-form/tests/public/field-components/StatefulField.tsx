@@ -28,10 +28,10 @@ function Editor({
   )
 }
 
-const { fieldComponent } = getFormHookHelpers()
+const { fieldComponent, formHook } = getFormHookHelpers()
 const { useAppForm } = createFormHook({
   fieldComponents: {
-    inputs: fieldComponent.namespace({
+    inputs: formHook.namespace({
       Editor: memo(
         fieldComponent.create({
           component: Editor,

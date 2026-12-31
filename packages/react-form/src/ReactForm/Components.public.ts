@@ -23,7 +23,7 @@ import type {
 } from '@tanstack/form-core'
 import type { FunctionComponent, ReactNode } from 'react'
 import type {
-  FieldComponentNamespace,
+  ComponentNamespace,
   ReactComponentTree,
 } from '../AppForm/componentMap.public'
 import type {
@@ -108,14 +108,14 @@ type FilteredFieldComponents<
   // It's more performant to keep the check inline. No clue why.
   // only couple K instantiations, so not too big a deal.
   [
-    K in keyof TFieldComponents as [
-      BoundFieldComponent<TFieldComponents[K], TField>,
-    ] extends [never]
-      ? [TFieldComponents[K]] extends [FunctionComponent<any>]
-        ? never
+    K in keyof TFieldComponents as K extends symbol
+      ? never
+      : [BoundFieldComponent<TFieldComponents[K], TField>] extends [never]
+        ? [TFieldComponents[K]] extends [FunctionComponent<any>]
+          ? never
+          : K
         : K
-      : K
-  ]: TFieldComponents[K] extends FieldComponentNamespace<infer TTree>
+  ]: TFieldComponents[K] extends ComponentNamespace<infer TTree>
     ? FieldComponentsMatchingType<TTree, TField>
     : BoundFieldComponent<TFieldComponents[K], TField>
 }

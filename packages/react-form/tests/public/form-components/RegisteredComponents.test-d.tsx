@@ -18,8 +18,8 @@ function IncompatibleComponent(_props: { count: number }) {
   return null
 }
 
-const { formComponent, fieldComponent } = getFormHookHelpers()
-const inputs = fieldComponent.namespace({ TextField })
+const { formComponent, formHook } = getFormHookHelpers()
+const inputs = formHook.namespace({ TextField })
 const SaveRegistration = formComponent.create({
   component: Save,
   replaceProperty: 'form',
@@ -28,7 +28,7 @@ const SaveRegistration = formComponent.create({
 createFormHook({
   fieldComponents: {},
   formComponents: {
-    // @ts-expect-error form components cannot contain namespaces
+    // @ts-expect-error nested form components require a namespace
     layout: { Notice },
   },
 })
@@ -143,3 +143,56 @@ function RegisteredComponents() {
 }
 
 void RegisteredComponents
+
+const actions = formHook.namespace({ Save: SaveRegistration, Notice })
+const { Notice: Message, ...buttons } = actions
+const nested = createFormHook({
+  formComponents: {
+    layout: formHook.namespace({ actions: { ...buttons, Message } }),
+  },
+})
+
+function Footer({ form }: { form: ReactForm<typeof nested.appFormOptions> }) {
+  return <form.layout.actions.Save label="Save" />
+}
+
+const RegisteredFooter = formComponent.create({
+  component: Footer,
+  replaceProperty: 'form',
+})
+const withFooter = createFormHook({
+  formComponents: {
+    layout: formHook.namespace({
+      actions: { ...buttons, Message },
+      Footer: RegisteredFooter,
+    }),
+  },
+})
+
+createFormHook({
+  formComponents: {
+    // @ts-expect-error Footer needs a Save component that accepts a label
+    layout: formHook.namespace({
+      actions: formHook.namespace({ Save: IncompatibleComponent, Message }),
+      Footer: RegisteredFooter,
+    }),
+  },
+})
+
+function NestedComponents() {
+  const form = withFooter.useAppForm({ defaultValues: {} })
+  return (
+    <>
+      <form.layout.Footer />
+      <form.layout.actions.Message message="Saved" />
+      {/* @ts-expect-error the input was renamed when spreading the namespace */}
+      <form.layout.actions.Notice message="Saved" />
+      {/* @ts-expect-error the form is injected */}
+      <form.layout.actions.Save form={form} label="Save" />
+      {/* @ts-expect-error the label remains required */}
+      <form.layout.actions.Save />
+    </>
+  )
+}
+
+void NestedComponents
