@@ -3,7 +3,7 @@ import { useForm } from '../src'
 import type {
   AnyFieldApi,
   AnyFormApi,
-  PreactFormField,
+  ReadonlyFormField,
   TanStackForm,
   ValidationIssue,
 } from '../src'
@@ -101,7 +101,7 @@ const fieldValidator = {
 declare function acceptAnyFormApi(form: AnyFormApi): void
 declare function acceptAnyFieldApi(field: AnyFieldApi): void
 declare function acceptTanStackForm(form: TanStackForm): void
-declare function acceptPreactFormField(field: PreactFormField): void
+declare function acceptReadonlyFormField(field: ReadonlyFormField): void
 
 function AnyApiAssignabilityMatrix() {
   const formWithFormAndFieldErrors = useForm({
@@ -146,7 +146,7 @@ function AnyApiAssignabilityMatrix() {
             <group.Field name="name" validators={[fieldValidator]}>
               {(field) => {
                 acceptAnyFieldApi(field)
-                acceptPreactFormField(field)
+                acceptReadonlyFormField(field)
                 return null
               }}
             </group.Field>
@@ -154,7 +154,7 @@ function AnyApiAssignabilityMatrix() {
             <group.Field name="name">
               {(field) => {
                 acceptAnyFieldApi(field)
-                acceptPreactFormField(field)
+                acceptReadonlyFormField(field)
                 return null
               }}
             </group.Field>
@@ -169,7 +169,7 @@ function AnyApiAssignabilityMatrix() {
             <group.Field name="name" validators={[fieldValidator]}>
               {(field) => {
                 acceptAnyFieldApi(field)
-                acceptPreactFormField(field)
+                acceptReadonlyFormField(field)
                 return null
               }}
             </group.Field>
@@ -177,7 +177,7 @@ function AnyApiAssignabilityMatrix() {
             <group.Field name="name">
               {(field) => {
                 acceptAnyFieldApi(field)
-                acceptPreactFormField(field)
+                acceptReadonlyFormField(field)
                 return null
               }}
             </group.Field>
@@ -192,7 +192,7 @@ function AnyApiAssignabilityMatrix() {
             <group.Field name="name" validators={[fieldValidator]}>
               {(field) => {
                 acceptAnyFieldApi(field)
-                acceptPreactFormField(field)
+                acceptReadonlyFormField(field)
                 return null
               }}
             </group.Field>
@@ -200,7 +200,7 @@ function AnyApiAssignabilityMatrix() {
             <group.Field name="name">
               {(field) => {
                 acceptAnyFieldApi(field)
-                acceptPreactFormField(field)
+                acceptReadonlyFormField(field)
                 return null
               }}
             </group.Field>
@@ -215,7 +215,7 @@ function AnyApiAssignabilityMatrix() {
             <group.Field name="name" validators={[fieldValidator]}>
               {(field) => {
                 acceptAnyFieldApi(field)
-                acceptPreactFormField(field)
+                acceptReadonlyFormField(field)
                 return null
               }}
             </group.Field>
@@ -223,7 +223,7 @@ function AnyApiAssignabilityMatrix() {
             <group.Field name="name">
               {(field) => {
                 acceptAnyFieldApi(field)
-                acceptPreactFormField(field)
+                acceptReadonlyFormField(field)
                 return null
               }}
             </group.Field>

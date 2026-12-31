@@ -28,8 +28,8 @@ type ExactFieldBrand<out TValue> = {
   readonly __tanstackFieldExactType: TValue
 }
 
-type AcceptsFieldBrand<out TAcceptedValue> = {
-  readonly __tanstackFieldAcceptsType: TAcceptedValue
+type AcceptsFieldBrand<out TField> = {
+  readonly __tanstackFieldAcceptsType: TField
 }
 
 type CompatibleFieldKey<TKey, TComponent, TTargetValue> = [TComponent] extends [
@@ -40,8 +40,8 @@ type CompatibleFieldKey<TKey, TComponent, TTargetValue> = [TComponent] extends [
       ? TKey
       : never
     : never
-  : [TComponent] extends [AcceptsFieldBrand<infer TLoose>]
-    ? [TTargetValue] extends [TLoose]
+  : [TComponent] extends [AcceptsFieldBrand<infer TField>]
+    ? FieldApi<TTargetValue, any, any> extends TField
       ? TKey
       : never
     : TKey
@@ -76,11 +76,9 @@ type FilteredFieldComponents<
 type FieldComponentsMatchingType<
   TFieldComponents extends Record<string, FunctionComponent<any>>,
   TTargetValue,
-> = unknown extends TTargetValue
+> = string extends keyof TFieldComponents
   ? TFieldComponents
-  : string extends keyof TFieldComponents
-    ? TFieldComponents
-    : FilteredFieldComponents<TFieldComponents, TTargetValue>
+  : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
 export type InferredFieldApi<
   TFieldValue,

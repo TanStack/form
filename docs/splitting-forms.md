@@ -612,16 +612,16 @@ export function NameField({ form }: { form: ProfileForm }) {
 
 # Preact
 
-Type the Preact component's field prop as `PreactFormField<string>`, then pass it
+Type the Preact component's field prop as `FormField<string>`, then pass it
 the field from the `form.Field` render prop.
 
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="TextField.tsx"
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { FormField } from '@tanstack/preact-form'
 
 interface TextFieldProps {
-  field: PreactFormField<string>
+  field: FormField<string>
   label: string
 }
 
@@ -961,9 +961,9 @@ from `form.Field` to `FieldErrors`, and pass the form instance to
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="FieldErrors.tsx"
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { ReadonlyFormField } from '@tanstack/preact-form'
 
-export function FieldErrors({ field }: { field: PreactFormField }) {
+export function FieldErrors({ field }: { field: ReadonlyFormField }) {
   return (
     <small role="alert" aria-live="polite">
       {field.errors.map((error) => error.message).join(', ')}

@@ -2,9 +2,9 @@ import { useForm } from '@tanstack/preact-form'
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { db, sleep } from './mock-db'
 import type { StoredUser } from './mock-db'
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { ReadonlyFormField } from '@tanstack/preact-form'
 
-function FieldInfo({ field }: { field: PreactFormField }) {
+function FieldInfo({ field }: { field: ReadonlyFormField }) {
   return (
     <>
       {field.meta.isInvalid && (

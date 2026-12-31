@@ -344,8 +344,12 @@
               "to": "framework/preact/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "PreactFormField<TValue>",
-              "to": "framework/preact/reference/type-aliases/PreactFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         },

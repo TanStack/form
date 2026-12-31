@@ -238,10 +238,10 @@ export default function App() {
 ```
 
 ```tsx fixture=preact file="TextInput.tsx"
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { FormField } from '@tanstack/preact-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function TextInput({ field }: { field: PreactFormField<string> }) {
+export function TextInput({ field }: { field: FormField<string> }) {
   return (
     <input
       id={field.name}
@@ -255,10 +255,10 @@ export function TextInput({ field }: { field: PreactFormField<string> }) {
 ```
 
 ```tsx fixture=preact file="FieldInfo.tsx"
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { ReadonlyFormField } from '@tanstack/preact-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function FieldInfo({ field }: { field: PreactFormField }) {
+export function FieldInfo({ field }: { field: ReadonlyFormField }) {
   if (field.meta.isValid) return null
 
   return (
