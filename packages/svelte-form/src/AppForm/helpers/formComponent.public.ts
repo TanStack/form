@@ -5,7 +5,7 @@ import type {
   SvelteFormComponentMap,
   SvelteFormComponents,
 } from '../componentMap.public.js'
-import type { TanStackFormApi } from '../../SvelteForm/formApiTypes.public.js'
+import type { InferredFormApi } from '../../SvelteForm/formApiTypes.public.js'
 import type { ComponentExports, OmitProps } from '../../utils.lib.js'
 
 declare const formComponentSymbol: unique symbol
@@ -27,7 +27,7 @@ type AcceptsRegisteredForm<
   TFormComponents extends SvelteFormComponents,
   TFieldComponents extends SvelteComponentTree,
 > =
-  TanStackFormApi<
+  InferredFormApi<
     FormApi<any, any, any>,
     SvelteFormComponentMap<TFormComponents, TFieldComponents>
   > extends NonNullable<TForm>

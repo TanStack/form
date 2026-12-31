@@ -7,7 +7,7 @@ type ExtendedFormApi<
   TFieldComponents extends Record<string, FunctionComponent<any>>,
 > = TForm & PreactTanStackFormComponents<TForm, TFieldComponents>
 
-export type TanStackFormApi<
+export type InferredFormApi<
   TForm,
   TComponents extends AnyPreactFormComponentMap,
 > = unknown extends TComponents['formComponents']

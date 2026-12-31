@@ -9,7 +9,7 @@ import type {
   AnyVueFormComponentMap,
   DefaultVueFormComponentMap,
 } from './AppForm/componentMap.public'
-import type { TanStackFormApi } from './VueForm/formApiTypes.public'
+import type { InferredFormApi } from './VueForm/formApiTypes.public'
 
 /**
  * A type helper for forms passed to reusable Vue components.
@@ -43,7 +43,7 @@ import type { TanStackFormApi } from './VueForm/formApiTypes.public'
  */
 export type VueForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? TanStackFormApi<FormApi<any, any, any>, any>
+    ? InferredFormApi<FormApi<any, any, any>, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
@@ -52,7 +52,7 @@ export type VueForm<TOptions extends AnyFormOptions = any> =
           infer TComponents,
           infer TSubmitMeta
         >
-      ? TanStackFormApi<
+      ? InferredFormApi<
           FormApi<
             TFormData,
             GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,

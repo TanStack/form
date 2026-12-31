@@ -12,7 +12,7 @@ import type {
   ReactComponentTree,
   ReactFormComponentMap,
 } from './AppForm/componentMap.public'
-import type { TanStackFormApi } from './ReactForm/formApiTypes.public'
+import type { InferredFormApi } from './ReactForm/formApiTypes.public'
 
 type ComponentOrDefault<TComponents> =
   TComponents extends AnyReactFormComponentMap
@@ -37,7 +37,7 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
     infer TComponents,
     infer TSubmitMeta
   >
-    ? TanStackFormApi<
+    ? InferredFormApi<
         FormApi<
           TFormData,
           GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
@@ -80,11 +80,11 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
 export type ReactForm<
   TOptions extends AnyFormOptions | FormOptionsApi<unknown> = any,
 > = unknown extends TOptions
-  ? TanStackFormApi<FormApi<any, any, any>, SharedFormComponentMap>
+  ? InferredFormApi<FormApi<any, any, any>, SharedFormComponentMap>
   : TOptions extends AnyFormOptions
     ? OptionsInferredForm<TOptions>
     : TOptions extends FormOptionsApi<infer TComponents>
-      ? TanStackFormApi<
+      ? InferredFormApi<
           FormApi<any, any, any>,
           SharedFormComponentMap<TComponents>
         >

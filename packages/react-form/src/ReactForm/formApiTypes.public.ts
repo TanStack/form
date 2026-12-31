@@ -9,7 +9,7 @@ type ExtendedFormApi<
   TFieldComponents extends ReactComponentTree,
 > = TForm & ReactTanStackFormComponents<TForm, TFieldComponents>
 
-export type TanStackFormApi<
+export type InferredFormApi<
   TForm,
   TComponents extends AnyReactFormComponentMap,
 > = unknown extends TComponents['formComponents']

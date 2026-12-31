@@ -9,7 +9,7 @@ import type {
   AnyPreactFormComponentMap,
   DefaultPreactFormComponentMap,
 } from './AppForm/componentMap.public'
-import type { TanStackFormApi } from './PreactForm/formApiTypes.public'
+import type { InferredFormApi } from './PreactForm/formApiTypes.public'
 
 /**
  * A type helper for forms passed to reusable Preact components.
@@ -42,7 +42,7 @@ import type { TanStackFormApi } from './PreactForm/formApiTypes.public'
  */
 export type PreactForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? TanStackFormApi<FormApi<any, any, any>, any>
+    ? InferredFormApi<FormApi<any, any, any>, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
@@ -51,7 +51,7 @@ export type PreactForm<TOptions extends AnyFormOptions = any> =
           infer TComponents,
           infer TSubmitMeta
         >
-      ? TanStackFormApi<
+      ? InferredFormApi<
           FormApi<
             TFormData,
             GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,

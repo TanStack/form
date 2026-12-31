@@ -5,7 +5,7 @@ import type {
   ReactComponentTree,
   ReactFormComponentMap,
 } from '../componentMap.public'
-import type { TanStackFormApi } from '../../ReactForm/formApiTypes.public'
+import type { InferredFormApi } from '../../ReactForm/formApiTypes.public'
 import type { OmitProps, StringKeys } from '../../utils.lib'
 
 declare const formComponentSymbol: unique symbol
@@ -60,7 +60,7 @@ type AcceptsRegisteredForm<
   TFormComponents extends ReactComponentTree,
   TFieldComponents extends ReactComponentTree,
 > =
-  TanStackFormApi<
+  InferredFormApi<
     FormApi<any, any, any>,
     ReactFormComponentMap<
       BoundFormComponents<TFormComponents>,

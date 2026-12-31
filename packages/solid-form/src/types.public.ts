@@ -10,7 +10,7 @@ import type {
   AnySolidFormComponentMap,
   DefaultSolidFormComponentMap,
 } from './AppForm/componentMap.public'
-import type { TanStackFormApi } from './formApiTypes.public'
+import type { InferredFormApi } from './formApiTypes.public'
 
 /**
  * A type helper for forms passed to reusable Solid components.
@@ -43,7 +43,7 @@ import type { TanStackFormApi } from './formApiTypes.public'
  */
 export type SolidForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
-    ? TanStackFormApi<FormApi<any, any, any>, any>
+    ? InferredFormApi<FormApi<any, any, any>, any>
     : TOptions extends FormOptions<
           infer TFormData,
           any,
@@ -52,7 +52,7 @@ export type SolidForm<TOptions extends AnyFormOptions = any> =
           infer TComponents,
           infer TSubmitMeta
         >
-      ? TanStackFormApi<
+      ? InferredFormApi<
           FormApi<
             TFormData,
             GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,

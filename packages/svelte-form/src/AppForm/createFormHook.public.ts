@@ -9,7 +9,7 @@ import type {
 } from './componentMap.public.js'
 import type { CompatibleFormComponents } from './helpers/formComponent.public.js'
 import type { getFormHookHelpers } from './helpers/getFormHookHelpers.public.js'
-import type { TanStackFormApi } from '../SvelteForm/formApiTypes.public.js'
+import type { InferredFormApi } from '../SvelteForm/formApiTypes.public.js'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public.js'
 import type {
   AnyFormOptions,
@@ -102,7 +102,7 @@ export type CreateAppForm<TComponents extends AnySvelteFormComponentMap> = <
     TSubmitMeta,
     TLocalFields
   >,
-) => TanStackFormApi<
+) => InferredFormApi<
   FormApi<
     TFormData,
     GetFormErrorTypes<TValidators, TSubmitReturn>,

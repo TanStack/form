@@ -10,7 +10,7 @@ type ExtendedFormApi<
   TFieldComponents extends Record<string, Component<any>>,
 > = TForm & SolidTanStackFormComponents<TForm, TFieldComponents>
 
-export type TanStackFormApi<
+export type InferredFormApi<
   TForm,
   TComponents extends AnySolidFormComponentMap = DefaultSolidFormComponentMap,
 > = unknown extends TComponents['formComponents']

@@ -10,7 +10,7 @@ type ExtendedFormApi<
   TFieldComponents extends Record<string, Component>,
 > = TForm & VueTanStackFormComponents<TForm, TFieldComponents>
 
-export type TanStackFormApi<
+export type InferredFormApi<
   TForm,
   TComponents extends AnyVueFormComponentMap = DefaultVueFormComponentMap,
 > = unknown extends TComponents['formComponents']

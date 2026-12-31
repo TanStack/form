@@ -12,7 +12,7 @@ import type {
   SvelteComponentTree,
   SvelteFormComponentMap,
 } from './AppForm/componentMap.public.js'
-import type { TanStackFormApi } from './SvelteForm/formApiTypes.public.js'
+import type { InferredFormApi } from './SvelteForm/formApiTypes.public.js'
 
 type ComponentOrDefault<TComponents> =
   TComponents extends AnySvelteFormComponentMap
@@ -37,7 +37,7 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
     infer TComponents,
     infer TSubmitMeta
   >
-    ? TanStackFormApi<
+    ? InferredFormApi<
         FormApi<
           TFormData,
           GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
@@ -70,11 +70,11 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
 export type SvelteForm<
   TOptions extends AnyFormOptions | FormOptionsApi<unknown> = any,
 > = unknown extends TOptions
-  ? TanStackFormApi<FormApi<any, any, any>, SharedFormComponentMap>
+  ? InferredFormApi<FormApi<any, any, any>, SharedFormComponentMap>
   : TOptions extends AnyFormOptions
     ? OptionsInferredForm<TOptions>
     : TOptions extends FormOptionsApi<infer TComponents>
-      ? TanStackFormApi<
+      ? InferredFormApi<
           FormApi<any, any, any>,
           SharedFormComponentMap<TComponents>
         >

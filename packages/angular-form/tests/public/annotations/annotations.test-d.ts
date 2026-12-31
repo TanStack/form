@@ -7,7 +7,7 @@ import type {
   FieldApi,
   FormApi,
   ScopedErrorTypes,
-  TanStackFieldApi,
+  InferredFieldApi,
   ValidationIssue,
 } from '../../../src/index'
 
@@ -69,7 +69,7 @@ test('preserves the renamed field inference type and its generic parameters', ()
   type Issue = { message: string; source: 'field' }
   type Validators = [{ triggers: []; run: () => Issue }]
   expectTypeOf<
-    TanStackFieldApi<
+    InferredFieldApi<
       { enabled: boolean },
       'enabled',
       boolean,

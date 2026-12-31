@@ -8,7 +8,7 @@ import type {
   ReactForm,
   ReactComponentTree,
   ScopedErrorTypes,
-  TanStackFormApi,
+  InferredFormApi,
 } from '../../../src'
 
 function CoreForm({
@@ -146,7 +146,7 @@ function SpecificCore(_props: { form: FormApi<{ name: string }, any> }) {
 }
 
 function SpecificReact(_props: {
-  form: TanStackFormApi<
+  form: InferredFormApi<
     FormApi<{ name: string }, any, undefined>,
     DefaultReactFormComponentMap
   >

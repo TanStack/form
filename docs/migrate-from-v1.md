@@ -733,13 +733,6 @@ and `SolidFormField`.
 Core no longer exports `AnyFormApi` or `AnyFieldApi`. Code that directly uses
 core primitives can still use `FormApi` and `FieldApi`.
 
-The inference types `ReactFormApi` and `ReactFieldApi` are now exported as
-`TanStackFormApi` and `TanStackFieldApi`. Preact, Solid, Svelte, and Vue use the
-same replacement names in their own packages. Angular's `AngularFieldApi`
-is now `TanStackFieldApi`. These types support inferred signatures; use the
-canonical adapter types above for component annotations. The old inference
-names have no compatibility aliases.
-
 If you used an earlier v2 preview, replace `ReactFormType` with `ReactForm`,
 `AnyReactFormApi` with bare `ReactForm`, and `FieldWithValue<T>` with
 `FormField<T>` for editors or `ReadonlyFormField<T>` for readers.
