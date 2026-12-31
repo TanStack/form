@@ -8,7 +8,11 @@ import {
 } from '@tanstack/query-core'
 import { TanStackFormController, formOptions } from '@tanstack/lit-form'
 import { db, sleep } from './mock-db'
-import type { LitFormField, TanStackForm } from '@tanstack/lit-form'
+import type {
+  FormField,
+  ReadonlyFormField,
+  TanStackForm,
+} from '@tanstack/lit-form'
 import type { QueryObserverResult } from '@tanstack/query-core'
 import type { StoredUser } from './mock-db'
 
@@ -25,7 +29,7 @@ const userFormOptions = formOptions({
 type UserForm = TanStackForm<typeof userFormOptions>
 type UserFormOptions = Parameters<UserForm['update']>[0]
 
-function fieldInfo(field: LitFormField) {
+function fieldInfo(field: ReadonlyFormField) {
   return html`
     ${
       field.meta.isInvalid
@@ -160,7 +164,7 @@ export class TanStackQueryForm extends LitElement {
     `
   }
 
-  private renderField(field: LitFormField, label: string) {
+  private renderField(field: FormField<string>, label: string) {
     return html`
       <div>
         <label for=${field.name}>${label}:</label>

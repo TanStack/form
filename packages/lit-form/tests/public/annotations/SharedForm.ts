@@ -1,11 +1,11 @@
 import { LitElement, html } from 'lit'
 import { TanStackFormController, formOptions } from '../../../src/index.js'
 import { defineOnce } from '../../utils.js'
-import type { LitFormField, TanStackForm } from '../../../src/index.js'
+import type { FormField, TanStackForm } from '../../../src/index.js'
 
 const sharedOptions = formOptions({ defaultValues: { enabled: false } })
 
-function booleanField(field: LitFormField<boolean>) {
+function booleanField(field: FormField<boolean>) {
   return html`
     <label>
       Enabled

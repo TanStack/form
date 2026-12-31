@@ -412,8 +412,12 @@
               "to": "framework/lit/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "LitFormField<TValue>",
-              "to": "framework/lit/reference/type-aliases/LitFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         },

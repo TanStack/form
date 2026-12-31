@@ -816,16 +816,16 @@ export function NameField(props: { form: ProfileForm }) {
 
 # Lit
 
-Type the Lit render helper's field parameter as `LitFormField<string>`, then
+Type the Lit render helper's field parameter as `FormField<string>`, then
 call it from the controller's `field` render callback.
 
 <!-- ::start:tabs variant="files" -->
 
 ```ts file="text-field.ts"
 import { html } from 'lit'
-import type { LitFormField } from '@tanstack/lit-form'
+import type { FormField } from '@tanstack/lit-form'
 
-export function textField(field: LitFormField<string>, label: string) {
+export function textField(field: FormField<string>, label: string) {
   return html`
     <label>
       <span>${label}</span>
@@ -1130,17 +1130,17 @@ export function SubmitButton(props: { form: TanStackForm }) {
 
 # Lit
 
-Use `LitFormField` for a field render helper and `TanStackForm` for a helper that
-accepts any Lit form controller. Pass the controller itself to `resetButton`;
-the helper calls `form.api.reset()` on its core form API.
+Use `ReadonlyFormField` to display errors for any field. Use `TanStackForm`
+to accept any Lit form controller. Pass the controller itself to `resetButton`,
+which calls `form.api.reset()` on its core form API.
 
 <!-- ::start:tabs variant="files" -->
 
 ```ts file="field-errors.ts"
 import { html } from 'lit'
-import type { LitFormField } from '@tanstack/lit-form'
+import type { ReadonlyFormField } from '@tanstack/lit-form'
 
-export function fieldErrors(field: LitFormField) {
+export function fieldErrors(field: ReadonlyFormField) {
   return html`
     <small role="alert" aria-live="polite">
       ${field.errors.map((error) => error.message).join(', ')}

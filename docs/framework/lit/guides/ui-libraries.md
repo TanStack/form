@@ -85,12 +85,12 @@ the UI library's richer object at the component boundary if necessary.
 ## Reuse the adapter
 
 If the same wiring appears throughout the application, extract a render
-function or Lit component that accepts `LitFormField<T>`:
+function or Lit component that accepts `FormField<T>`:
 
 ```ts
-import type { LitFormField } from '@tanstack/lit-form'
+import type { FormField } from '@tanstack/lit-form'
 
-function textField(field: LitFormField<string>, label: string) {
+function textField(field: FormField<string>, label: string) {
   return html`
     <label>
       ${label}

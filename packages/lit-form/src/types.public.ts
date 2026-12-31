@@ -55,38 +55,6 @@ export type TanStackForm<TOptions extends AnyFormOptions = any> =
       : never
 
 /**
- * A type helper for fields passed to reusable Lit components.
- *
- * The field can come from any form, as long as its value matches the specified
- * type. Omit the type argument to accept any field value.
- *
- * @typeParam TValue - The field value type accepted by the component.
- *
- * @example
- * ```ts
- * // Accepts a field with any value type.
- * class SharedField extends LitElement {
- *   static properties = { field: { attribute: false } }
- *   declare field: LitFormField
- * }
- * ```
- *
- * @example
- * ```ts
- * // Accepts a boolean field.
- * class BooleanField extends LitElement {
- *   static properties = { field: { attribute: false } }
- *   declare field: LitFormField<boolean>
- * }
- * ```
- */
-export type LitFormField<TValue = any> = FieldApi<
-  TValue,
-  any,
-  FormApi<any, any, any>
->
-
-/**
  * The core form API exposed by a Lit form controller's `api` property.
  *
  * @deprecated Use {@link TanStackForm} for Lit form controller annotations.
@@ -96,6 +64,6 @@ export type AnyFormApi = FormApi<any, any, any>
 /**
  * A core field API for any field name, value, and error types.
  *
- * @deprecated Use {@link LitFormField} for Lit field annotations.
+ * @deprecated Use `ReadonlyFormField` for readers or `FormField` for editors.
  */
 export type AnyFieldApi = FieldApi<any, any, FormApi<any, any, any>>

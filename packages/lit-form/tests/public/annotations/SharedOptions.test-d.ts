@@ -2,7 +2,7 @@ import { LitElement, html } from 'lit'
 import { expectTypeOf, test } from 'vitest'
 import { TanStackFormController, formOptions } from '../../../src/index.js'
 import type {
-  LitFormField,
+  FormField,
   TanStackForm,
   ValidationIssue,
 } from '../../../src/index.js'
@@ -36,7 +36,7 @@ const errorOptions = formOptions({
 
 class ChildForm extends LitElement {
   declare form: TanStackForm<typeof sharedOptions>
-  declare field: LitFormField<boolean>
+  declare field: FormField<boolean>
 }
 
 export class SharedOptions extends LitElement {

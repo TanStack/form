@@ -4,15 +4,16 @@ import type {
   AnyFormApi,
   FieldApi,
   FormApi,
-  LitFormField,
+  FormField,
+  ReadonlyFormField,
   TanStackForm,
   TanStackFormController,
   ValidationIssue,
 } from '../../../src/index.js'
 
-declare const booleanField: LitFormField<boolean>
-declare const unknownField: LitFormField<unknown>
-declare const neverField: LitFormField<never>
+declare const booleanField: FormField<boolean>
+declare const unknownField: FormField<unknown>
+declare const neverField: FormField<never>
 declare const coreForm: AnyFormApi
 declare const controller: TanStackForm
 
@@ -38,15 +39,12 @@ test('erases controller values and errors while preserving core-object shims', (
   void shim
 })
 
-test('keeps canonical field names as strings when the value is erased', () => {
-  expectTypeOf<LitFormField>().toEqualTypeOf<
-    FieldApi<any, any, FormApi<any, any, any>>
+test('reads field names and errors without knowing the value type', () => {
+  expectTypeOf<ReadonlyFormField['name']>().toEqualTypeOf<string>()
+  expectTypeOf<ReadonlyFormField['value']>().toBeUnknown()
+  expectTypeOf<ReadonlyFormField['errors']>().toEqualTypeOf<
+    Array<ValidationIssue>
   >()
-  expectTypeOf<LitFormField<any>>().toEqualTypeOf<LitFormField>()
-  expectTypeOf<LitFormField['name']>().toEqualTypeOf<string>()
-  expectTypeOf<LitFormField['value']>().toBeAny()
-  expectTypeOf<LitFormField['form']>().toEqualTypeOf<FormApi<any, any, any>>()
-  expectTypeOf<LitFormField['errors']>().toEqualTypeOf<Array<ValidationIssue>>()
 })
 
 test('checks concrete field updates and preserves unknown and never', () => {
@@ -62,7 +60,7 @@ test('checks concrete field updates and preserves unknown and never', () => {
   // @ts-expect-error An updater must return a boolean.
   booleanField.handleChange(() => 'yes')
   // @ts-expect-error The field value remains invariant.
-  const stringField: LitFormField<string> = booleanField
+  const stringField: FormField<string> = booleanField
   void stringField
 
   expectTypeOf(unknownField.name).toEqualTypeOf<string>()

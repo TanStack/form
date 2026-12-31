@@ -757,10 +757,10 @@ customElements.define('example-form', App)
 
 ```ts ignore file="TextInput.ts"
 import { html } from 'lit'
-import type { LitFormField } from '@tanstack/lit-form'
+import type { FormField } from '@tanstack/lit-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function textInput(field: LitFormField<string>) {
+export function textInput(field: FormField<string>) {
   return html`
     <input
       id=${field.name}
@@ -776,10 +776,10 @@ export function textInput(field: LitFormField<string>) {
 
 ```ts ignore file="FieldInfo.ts"
 import { html, nothing } from 'lit'
-import type { LitFormField } from '@tanstack/lit-form'
+import type { ReadonlyFormField } from '@tanstack/lit-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function fieldInfo(field: LitFormField) {
+export function fieldInfo(field: ReadonlyFormField) {
   if (field.meta.isValid) return nothing
 
   return html`
