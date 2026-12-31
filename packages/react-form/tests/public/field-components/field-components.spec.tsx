@@ -3,6 +3,7 @@ import { expect, it } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
 import { RangeForm } from './Range'
+import { FieldWithRef } from './FieldWithRef'
 import { ArraySummary } from './ArraySummary'
 import { StatefulField } from './StatefulField'
 import { AvailableControls, FieldComponents } from './FieldComponents'
@@ -226,4 +227,10 @@ it('provides local controls on fields with mount errors and after reset', async 
   await expect.element(picker).toHaveValue('')
   await picker.fill('2026-02-01')
   await expect.element(picker).toHaveValue('2026-02-01')
+})
+
+it('forwards a ref to a registered field component', async () => {
+  const screen = await render(<FieldWithRef />)
+  await screen.getByRole('button', { name: 'Focus name' }).click()
+  await expect.element(screen.getByLabelText('Name')).toHaveFocus()
 })

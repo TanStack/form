@@ -19,15 +19,20 @@ function bindFieldComponent(
 ): FunctionComponent<any> {
   // A parent control can render inside a child field. Select the parent again
   // before the prepared component reads FieldContext.
-  const Bound = (props: any): React.ReactElement => {
+  // eslint-disable-next-line @eslint-react/no-forward-ref -- Support React 18.
+  const Bound = React.forwardRef((props, ref) => {
     const field = React.useContext(OwnerContext)
     return (
       // eslint-disable-next-line @eslint-react/no-context-provider -- Support React 18.
       <FieldContext.Provider value={field}>
-        <Component {...props} />
+        {ref === null ? (
+          <Component {...props} />
+        ) : (
+          <Component {...props} ref={ref} />
+        )}
       </FieldContext.Provider>
     )
-  }
+  })
   Bound.displayName = `TanStackForm.Field.${name}`
   return Bound
 }
