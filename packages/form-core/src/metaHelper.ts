@@ -249,16 +249,15 @@ export function metaHelper<
     fields: DeepKeys<TFormData>[],
     direction: 'up' | 'down',
   ) {
-    const sortedFields = direction === 'up' ? fields : [...fields].reverse()
+    // Fields register in mount order, which can differ from array order.
+    // Read all sources before a destination overwrites another row's meta.
+    const shifted = fields.map((fieldKey) => {
+      const source = updateIndex(field, fieldKey.toString(), direction)
+      return formApi.getFieldMeta(source) ?? getEmptyFieldMeta()
+    })
 
-    sortedFields.forEach((fieldKey) => {
-      const nextFieldKey = updateIndex(field, fieldKey.toString(), direction)
-      const nextFieldMeta = formApi.getFieldMeta(nextFieldKey)
-      if (nextFieldMeta) {
-        formApi.setFieldMeta(fieldKey, nextFieldMeta)
-      } else {
-        formApi.setFieldMeta(fieldKey, getEmptyFieldMeta())
-      }
+    fields.forEach((fieldKey, index) => {
+      formApi.setFieldMeta(fieldKey, shifted[index]!)
     })
   }
 
