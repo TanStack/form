@@ -1375,27 +1375,35 @@ export class FieldApi<
 
     const blurErrKey = getErrorMapKey('blur')
 
-    if (
-      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-      this.state.meta.errorMap?.[blurErrKey] &&
-      this.state.meta.errorSourceMap[blurErrKey] === 'form' &&
-      cause === 'change' &&
-      !hasErrored
-    ) {
-      const { fieldErrors } = this.form.runFormBlurValidatorsForStaleCheck()
-      const refreshedBlurError = fieldErrors[this.name]
-      if (!refreshedBlurError) {
-        this.setMeta((prev) => ({
-          ...prev,
-          errorMap: {
-            ...prev.errorMap,
-            [blurErrKey]: undefined,
-          },
-          errorSourceMap: {
-            ...prev.errorSourceMap,
-            [blurErrKey]: undefined,
-          },
-        }))
+    if (cause === 'change' && !hasErrored) {
+      const formSourcedBlurFields = (
+        Object.values(this.form.fieldInfo) as Array<
+          FieldInfo<TFormData> | undefined
+        >
+      )
+        .map((fieldInfo) => fieldInfo?.instance)
+        .filter(
+          (field): field is AnyFieldApi =>
+            !!field?.state.meta.errorMap?.[blurErrKey] &&
+            field.state.meta.errorSourceMap[blurErrKey] === 'form',
+        )
+
+      if (formSourcedBlurFields.length > 0) {
+        const { fieldErrors } = this.form.runFormBlurValidatorsForStaleCheck()
+        for (const field of formSourcedBlurFields) {
+          if (fieldErrors[field.name]) continue
+          field.setMeta((prev) => ({
+            ...prev,
+            errorMap: {
+              ...prev.errorMap,
+              [blurErrKey]: undefined,
+            },
+            errorSourceMap: {
+              ...prev.errorSourceMap,
+              [blurErrKey]: undefined,
+            },
+          }))
+        }
       }
     }
 

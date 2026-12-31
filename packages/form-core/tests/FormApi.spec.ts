@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { FieldApi, FormApi, formEventClient, mergeForm } from '../src/index'
+import { revalidateLogic } from '../src/ValidationLogic'
 import { sleep } from './utils'
 import type {
   AnyFieldApi,
@@ -4643,5 +4644,52 @@ describe('form transform', () => {
     field.handleChange('abc')
     expect(form.state.errorMap.onBlur).toBeUndefined()
     expect(field.state.meta.errorMap.onBlur).toBeUndefined()
+  })
+
+  it('should skip non-blur validators during stale blur validation', () => {
+    const onDynamic = vi.fn(() => 'Dynamic error')
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validationLogic: revalidateLogic({ mode: 'blur' }),
+      validators: {
+        onBlur: () => 'Blur error',
+        onDynamic,
+      },
+    })
+
+    form.mount()
+
+    const { formError } = form.runFormBlurValidatorsForStaleCheck()
+
+    expect(formError).toBe('Blur error')
+    expect(onDynamic).not.toHaveBeenCalled()
+  })
+
+  it('should clear resolved form-sourced blur errors on sibling fields on change', () => {
+    const form = new FormApi({
+      defaultValues: { first: '', second: '' },
+      validators: {
+        onBlur: ({ value }) =>
+          value.first
+            ? undefined
+            : { fields: { first: 'First invalid', second: 'Second invalid' } },
+      },
+    })
+    const first = new FieldApi({ form, name: 'first' })
+    const second = new FieldApi({ form, name: 'second' })
+
+    form.mount()
+    first.mount()
+    second.mount()
+
+    first.handleBlur()
+    expect(first.state.meta.errorMap.onBlur).toBe('First invalid')
+    expect(second.state.meta.errorMap.onBlur).toBe('Second invalid')
+    expect(second.state.meta.errorSourceMap.onBlur).toBe('form')
+
+    first.handleChange('valid')
+    expect(first.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(second.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(second.state.meta.errorSourceMap.onBlur).toBeUndefined()
   })
 })

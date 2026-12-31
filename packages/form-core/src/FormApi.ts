@@ -1975,7 +1975,7 @@ export class FormApi<
       {}
 
     for (const validateObj of validates) {
-      if (!validateObj.validate) continue
+      if (!validateObj.validate || validateObj.cause !== 'blur') continue
       const rawError = this.runValidator({
         validate: validateObj.validate,
         value: {
