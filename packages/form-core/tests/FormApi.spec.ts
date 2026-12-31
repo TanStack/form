@@ -1028,6 +1028,48 @@ describe('form api', () => {
     expect(field2.state.meta.errors).toStrictEqual([])
   })
 
+  it('keeps errors with their rows when fields mount out of order', async () => {
+    const form = new FormApi({
+      defaultValues: { names: ['one', 'two', 'three'] },
+    })
+    form.mount()
+    new FieldApi({ form, name: 'names' }).mount()
+    const first = new FieldApi({ form, name: 'names[0]' })
+    const second = new FieldApi({ form, name: 'names[1]' })
+    const third = new FieldApi({ form, name: 'names[2]' })
+    second.mount()
+    first.mount()
+    third.mount()
+    second.setErrorMap({ onSubmit: 'duplicate' as never })
+
+    await form.removeFieldValue('names', 0, { dontValidate: true })
+
+    expect(form.getFieldValue('names')).toEqual(['two', 'three'])
+    expect(first.state.meta.errors).toEqual(['duplicate'])
+    expect(second.state.meta.errors).toEqual([])
+  })
+
+  it('preserves blur state when moving a row before earlier mounted fields', () => {
+    const form = new FormApi({
+      defaultValues: { names: ['one', 'two', 'three'] },
+    })
+    form.mount()
+    new FieldApi({ form, name: 'names' }).mount()
+    const first = new FieldApi({ form, name: 'names[0]' })
+    const second = new FieldApi({ form, name: 'names[1]' })
+    const third = new FieldApi({ form, name: 'names[2]' })
+    third.mount()
+    second.mount()
+    first.mount()
+    second.handleBlur()
+
+    form.moveFieldValues('names', 2, 0)
+
+    expect(form.getFieldValue('names')).toEqual(['three', 'one', 'two'])
+    expect(second.state.meta.isBlurred).toBe(false)
+    expect(third.state.meta.isBlurred).toBe(true)
+  })
+
   it('should move meta (nested) when moving array values forward', () => {
     const form = new FormApi({
       defaultValues: {
