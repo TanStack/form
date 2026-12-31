@@ -477,7 +477,11 @@ export function getAsyncValidatorArray<T>(
 export const isGlobalFormValidationError = (
   error: unknown,
 ): error is GlobalFormValidationError<unknown> => {
-  return !!error && typeof error === 'object' && 'fields' in error
+  return (
+    !!error &&
+    typeof error === 'object' &&
+    ('fields' in error || 'form' in error)
+  )
 }
 
 export function evaluate<T>(objA: T, objB: T) {

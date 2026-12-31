@@ -148,12 +148,16 @@ export type FormValidationError<TFormData> =
  */
 export type GlobalFormValidationError<TFormData> = {
   form?: ValidationError
-  fields: Partial<Record<DeepKeys<TFormData>, ValidationError>>
+  fields?: Partial<Record<DeepKeys<TFormData>, ValidationError>>
 }
 
 export type ExtractGlobalFormError<TFormError> =
   TFormError extends GlobalFormValidationError<any>
-    ? TFormError['form']
+    ? 'form' extends keyof TFormError
+      ? TFormError['form']
+      : 'fields' extends keyof TFormError
+        ? undefined
+        : TFormError
     : TFormError
 
 /**

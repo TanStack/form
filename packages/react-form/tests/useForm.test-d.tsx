@@ -126,6 +126,40 @@ describe('useForm', () => {
     }>()
   })
 
+  it('should infer form-level error types for global validation errors', () => {
+    function Comp() {
+      const fieldsOnlyForm = useForm({
+        defaultValues: { firstName: '' },
+        validators: {
+          onChange: () => ({
+            fields: {
+              firstName: 'firstName is required' as const,
+            },
+          }),
+        },
+      })
+
+      expectTypeOf(
+        fieldsOnlyForm.state.errorMap.onChange,
+      ).toEqualTypeOf<undefined>()
+      expectTypeOf(fieldsOnlyForm.state.errors).toEqualTypeOf<never[]>()
+
+      const formOnlyForm = useForm({
+        defaultValues: { firstName: '' },
+        validators: {
+          onChange: () => ({
+            form: 'Invalid form' as const,
+          }),
+        },
+      })
+
+      expectTypeOf(formOnlyForm.state.errorMap.onChange).toEqualTypeOf<
+        'Invalid form' | undefined
+      >()
+      expectTypeOf(formOnlyForm.state.errors).toEqualTypeOf<'Invalid form'[]>()
+    }
+  })
+
   it('types should be properly inferred when formOptions are being overridden', () => {
     type Person = {
       firstName: string

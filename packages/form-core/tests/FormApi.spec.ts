@@ -2691,6 +2691,84 @@ describe('form api', () => {
     )
   })
 
+  it('should normalize a form-level validation error that only returns a form error', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: {
+        onChange: () => ({ form: 'There is an error' }),
+      },
+    })
+    form.mount()
+
+    const field = new FieldApi({ form, name: 'name' })
+    field.mount()
+
+    field.handleChange('value')
+
+    expect(form.state.errorMap.onChange).toEqual('There is an error')
+    expect(form.state.errors).toEqual(['There is an error'])
+    expect(field.getMeta().errorMap.onChange).toBeUndefined()
+  })
+
+  it('should not set a form-level error when a validator only returns field errors', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: {
+        onChange: () => ({
+          fields: {
+            name: 'Name is required',
+          },
+        }),
+      },
+    })
+    form.mount()
+
+    const field = new FieldApi({ form, name: 'name' })
+    field.mount()
+
+    field.handleChange('value')
+
+    expect(form.state.errorMap.onChange).toBeUndefined()
+    expect(form.state.errors).toEqual([])
+    expect(field.getMeta().errorMap.onChange).toEqual('Name is required')
+  })
+
+  it('should normalize a form-only global validation error set through setErrorMap', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    form.mount()
+
+    const field = new FieldApi({ form, name: 'name' })
+    field.mount()
+
+    form.setErrorMap({
+      onChange: { form: 'Global error' },
+    })
+
+    expect(form.state.errorMap.onChange).toEqual('Global error')
+    expect(form.state.errors).toEqual(['Global error'])
+    expect(field.getMeta().errorMap.onChange).toBeUndefined()
+  })
+
+  it('should normalize a form-only global validation error from an async validator', async () => {
+    vi.useFakeTimers()
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: {
+        onSubmitAsync: async () => ({ form: 'Async form error' }),
+      },
+    })
+    form.mount()
+
+    const submitPromise = form.handleSubmit()
+    await vi.runAllTimersAsync()
+    await submitPromise
+
+    expect(form.state.errorMap.onSubmit).toEqual('Async form error')
+    expect(form.state.errors).toEqual(['Async form error'])
+  })
+
   it("should set errors for the fields from the form's onSubmit validator", async () => {
     const form = new FormApi({
       defaultValues: {

@@ -1129,8 +1129,13 @@ export class FormApi<
           continue
         }
 
-        for (const fieldName of Object.keys(errKeyMap.fields)) {
-          const fieldErr = errKeyMap.fields[fieldName]
+        const fieldErrors = errKeyMap.fields
+        if (!fieldErrors) {
+          continue
+        }
+
+        for (const fieldName of Object.keys(fieldErrors)) {
+          const fieldErr = fieldErrors[fieldName]
           if (fieldErr === undefined) {
             continue
           }
