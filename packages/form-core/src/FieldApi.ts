@@ -1370,6 +1370,28 @@ export class FieldApi<
       }))
     }
 
+    const blurErrKey = getErrorMapKey('blur')
+
+    if (
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+      this.state.meta.errorMap?.[blurErrKey] &&
+      this.state.meta.errorSourceMap[blurErrKey] === 'form' &&
+      cause === 'change' &&
+      !hasErrored
+    ) {
+      this.setMeta((prev) => ({
+        ...prev,
+        errorMap: {
+          ...prev.errorMap,
+          [blurErrKey]: undefined,
+        },
+        errorSourceMap: {
+          ...prev.errorSourceMap,
+          [blurErrKey]: undefined,
+        },
+      }))
+    }
+
     return { hasErrored }
   }
 

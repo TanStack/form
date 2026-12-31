@@ -1557,6 +1557,66 @@ describe('form api', () => {
     })
   })
 
+  it('should clear a form-level onBlur field error when the field value changes', () => {
+    const form = new FormApi({
+      defaultValues: {
+        firstName: '',
+      },
+      validators: {
+        onBlur: ({ value }) =>
+          value.firstName
+            ? undefined
+            : { fields: { firstName: 'First name is required' } },
+      },
+    })
+
+    form.mount()
+    const field = new FieldApi({
+      form,
+      name: 'firstName',
+    })
+    field.mount()
+
+    field.handleBlur()
+    expect(field.state.meta.errorMap.onBlur).toBe('First name is required')
+    expect(form.state.canSubmit).toBe(false)
+
+    field.handleChange('John')
+
+    expect(field.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(field.state.meta.errorSourceMap.onBlur).toBeUndefined()
+    expect(field.state.meta.errors).toStrictEqual([])
+    expect(form.state.canSubmit).toBe(true)
+  })
+
+  it('should clear a form-level onBlur error when the field value changes', () => {
+    const form = new FormApi({
+      defaultValues: {
+        name: 'other',
+      },
+      validators: {
+        onBlur: ({ value }) =>
+          value.name === 'other' ? 'Please enter a different value' : undefined,
+      },
+    })
+
+    form.mount()
+    const field = new FieldApi({
+      form,
+      name: 'name',
+    })
+    field.mount()
+
+    field.handleBlur()
+    expect(form.state.errorMap.onBlur).toBe('Please enter a different value')
+
+    field.handleChange('valid')
+
+    expect(form.state.errorMap.onBlur).toBeUndefined()
+    expect(form.state.errors).toStrictEqual([])
+    expect(form.state.canSubmit).toBe(true)
+  })
+
   it('should run async validation onBlur', async () => {
     vi.useFakeTimers()
 
