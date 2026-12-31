@@ -1,23 +1,25 @@
 import { brandComponentFactory, wrapField } from './fieldComponentHelpers.lib'
-import type { Component, JSX } from 'solid-js'
-import type { SolidFormField } from '../types.public'
+import type { Accessor, Component, JSX } from 'solid-js'
+import type { ReadonlyFormField } from '@tanstack/form-core'
 
 type ExactFieldBrand<out TValue> = {
   readonly __tanstackFieldExactType: TValue
 }
 
-type AcceptsFieldBrand<out TAcceptedValue> = {
-  readonly __tanstackFieldAcceptsType: TAcceptedValue
+type AcceptsFieldBrand<out TField> = {
+  readonly __tanstackFieldAcceptsType: TField
 }
 
 type AnyFieldComponent = Component<any>
 type PropsOf<TComponent> =
   TComponent extends Component<infer TProps> ? TProps : never
 type FieldValuePropKeys<TProps> = {
-  [K in keyof TProps]-?: TProps[K] extends SolidFormField ? K : never
+  [K in keyof TProps]-?: TProps[K] extends Accessor<ReadonlyFormField>
+    ? K
+    : never
 }[keyof TProps]
 type FieldValueFromProp<TProp> =
-  TProp extends SolidFormField<infer TValue> ? TValue : never
+  TProp extends Accessor<ReadonlyFormField<infer TValue>> ? TValue : never
 type FieldValueFromComponentProp<
   TProps,
   TFieldPropKey extends keyof TProps,
@@ -39,12 +41,12 @@ type LooseInjectedFieldComponent<
   TProps = PropsOf<TComponent>,
   TFieldPropKey extends FieldValuePropKeys<TProps> = FieldValuePropKeys<TProps>,
 > = ((props: PublicPropsReplacingField<TProps, TFieldPropKey>) => JSX.Element) &
-  AcceptsFieldBrand<FieldValueFromComponentProp<TProps, TFieldPropKey>>
+  AcceptsFieldBrand<TProps[TFieldPropKey]>
 
 type StrictBrandedFieldComponent<TComponent, TValue> = TComponent &
   ExactFieldBrand<TValue>
 type LooseBrandedFieldComponent<TComponent, TValue> = TComponent &
-  AcceptsFieldBrand<TValue>
+  AcceptsFieldBrand<Accessor<ReadonlyFormField<TValue>>>
 
 interface FieldComponentHelper {
   strict: <

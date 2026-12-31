@@ -767,16 +767,18 @@ export class NameFieldComponent {
 
 # Solid
 
-Solid's field render prop is an accessor. `SolidFormField<string>` includes
-that accessor, so the component reads the field with `props.field()`.
+Solid passes an accessor to the field render prop. Use
+`Accessor<FormField<string>>` for a text input and call `props.field()`
+to read or update the field.
 
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="TextField.tsx"
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { FormField } from '@tanstack/solid-form'
 
 interface TextFieldProps {
-  field: SolidFormField<string>
+  field: Accessor<FormField<string>>
   label: string
 }
 
@@ -1085,15 +1087,16 @@ export class ResetButtonComponent {
 
 # Solid
 
-Solid provides `TanStackForm` for form-level components. `SolidFormField`
-includes the field accessor accepted by `FieldErrors`.
+Use `TanStackForm` for form-level components. `FieldErrors` only reads the
+field, so it accepts an `Accessor<ReadonlyFormField>` from any field.
 
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="FieldErrors.tsx"
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { ReadonlyFormField } from '@tanstack/solid-form'
 
-export function FieldErrors(props: { field: SolidFormField }) {
+export function FieldErrors(props: { field: Accessor<ReadonlyFormField> }) {
   return (
     <small role="alert" aria-live="polite">
       {props

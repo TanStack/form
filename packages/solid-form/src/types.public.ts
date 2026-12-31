@@ -5,7 +5,6 @@ import type {
   FormOptions,
   GetSharedFormErrorTypes,
 } from '@tanstack/form-core'
-import type { Accessor } from 'solid-js'
 import type {
   AnySolidFormComponentMap,
   DefaultSolidFormComponentMap,
@@ -61,33 +60,6 @@ export type TanStackForm<TOptions extends AnyFormOptions = any> =
       : never
 
 /**
- * A type helper for field accessors passed to reusable Solid components.
- *
- * The field can come from any form, as long as its value matches the specified
- * type. Omit the type argument to accept any field value.
- *
- * @typeParam TValue - The field value type accepted by the component.
- *
- * @example
- * ```tsx
- * // Accepts a field with any value type.
- * function SharedField(props: { field: SolidFormField }) {
- *   // ...
- *   return null
- * }
- *
- * // Accepts a boolean field.
- * function BooleanField(props: { field: SolidFormField<boolean> }) {
- *   // ...
- *   return null
- * }
- * ```
- */
-export type SolidFormField<TValue = any> = Accessor<
-  FieldApi<TValue, any, FormApi<any, any, any>>
->
-
-/**
  * The core form API for any form value and error types.
  *
  * @deprecated Use {@link TanStackForm} for Solid form annotations.
@@ -97,6 +69,6 @@ export type AnyFormApi = FormApi<any, any, any>
 /**
  * A core field API for any field name, value, and error types.
  *
- * @deprecated Use {@link SolidFormField} for Solid field annotations.
+ * @deprecated Use `Accessor<ReadonlyFormField>` for readers or `Accessor<FormField<T>>` for editors.
  */
 export type AnyFieldApi = FieldApi<any, any, FormApi<any, any, any>>

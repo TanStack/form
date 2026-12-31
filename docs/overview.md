@@ -622,10 +622,11 @@ export default function App() {
 ```
 
 ```tsx fixture=solid file="SolidTextInput.tsx"
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { FormField } from '@tanstack/solid-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function SolidTextInput(props: { field: SolidFormField<string> }) {
+export function SolidTextInput(props: { field: Accessor<FormField<string>> }) {
   return (
     <input
       id={props.field().name}
@@ -640,10 +641,11 @@ export function SolidTextInput(props: { field: SolidFormField<string> }) {
 
 ```tsx fixture=solid file="SolidFieldInfo.tsx"
 import { Show } from 'solid-js'
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { ReadonlyFormField } from '@tanstack/solid-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function SolidFieldInfo(props: { field: SolidFormField }) {
+export function SolidFieldInfo(props: { field: Accessor<ReadonlyFormField> }) {
   return (
     <Show when={!props.field().meta.isValid}>
       <p role="alert">

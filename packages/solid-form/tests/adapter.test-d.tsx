@@ -7,7 +7,12 @@ import {
   getFormHookHelpers,
 } from '../src'
 import type { Accessor } from 'solid-js'
-import type { SolidFormField, TanStackForm, ValidationIssue } from '../src'
+import type {
+  FormField,
+  ReadonlyFormField,
+  TanStackForm,
+  ValidationIssue,
+} from '../src'
 
 function SubscribeTypes() {
   const form = createForm(() => ({
@@ -112,25 +117,39 @@ function SharedFormChild(props: { form: SharedForm }) {
   )
 }
 
-function TextField(props: { field: SolidFormField<string>; label: string }) {
+function TextField(props: {
+  field: Accessor<FormField<string>>
+  label: string
+}) {
   return props.label
 }
 
-function NumberField(props: { field: SolidFormField<number> }) {
+function NumberField(props: { field: Accessor<ReadonlyFormField<number>> }) {
   return String(props.field().value)
 }
 
+function TextReader(props: { field: Accessor<ReadonlyFormField<string>> }) {
+  return props.field().value
+}
+
 const { fieldComponent } = getFormHookHelpers()
+const ReadText = fieldComponent.loose(TextReader, 'field')
+const EditText = fieldComponent.loose(TextField, 'field')
 const Text = fieldComponent.strict(TextField, 'field')
 const Number = fieldComponent.strict(NumberField, 'field')
 const { useAppForm, defineAppFieldGroup } = createFormHook({
-  fieldComponents: { Text, Number },
+  fieldComponents: { Text, Number, ReadText, EditText },
   formComponents: {},
 })
 
 function AppFormTypes() {
   const form = useAppForm(() => ({
-    defaultValues: { name: '', age: 0 },
+    defaultValues: {
+      name: '',
+      age: 0,
+      status: 'draft' as const,
+      data: undefined as unknown,
+    },
   }))
   return (
     <>
@@ -138,9 +157,25 @@ function AppFormTypes() {
         {(field) => (
           <>
             <field.Text label="Name" />
+            <field.EditText label="Name" />
             {/* @ts-expect-error number-only component is filtered out */}
             <field.Number />
           </>
+        )}
+      </form.Field>
+      <form.Field name="status">
+        {(field) => (
+          <>
+            <field.ReadText />
+            {/* @ts-expect-error a text editor can write strings other than 'draft' */}
+            <field.EditText label="Status" />
+          </>
+        )}
+      </form.Field>
+      <form.Field name="data">
+        {(field) => (
+          // @ts-expect-error an unknown value cannot be read as a string
+          <field.ReadText />
         )}
       </form.Field>
       <form.Field name="age">

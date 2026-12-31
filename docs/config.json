@@ -387,8 +387,12 @@
               "to": "framework/solid/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "SolidFormField<TValue>",
-              "to": "framework/solid/reference/type-aliases/SolidFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         },
