@@ -474,22 +474,12 @@ export function getAsyncValidatorArray<T>(
   })
 }
 
-const opaqueFormErrors = new WeakSet<object>()
-
-export const markOpaqueFormError = <T>(error: T): T => {
-  if (error && typeof error === 'object') {
-    opaqueFormErrors.add(error)
-  }
-  return error
-}
-
 export const isGlobalFormValidationError = (
   error: unknown,
 ): error is GlobalFormValidationError<unknown> => {
   return (
     !!error &&
     typeof error === 'object' &&
-    !opaqueFormErrors.has(error) &&
     ('fields' in error || 'form' in error)
   )
 }

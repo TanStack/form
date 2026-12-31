@@ -4652,4 +4652,24 @@ describe('form transform', () => {
       schemaErrors.name,
     )
   })
+
+  it('should normalize falsey form errors to undefined', async () => {
+    const form = new FormApi({
+      defaultValues: {
+        name: 'test',
+      },
+      transform: (baseForm) => {
+        return mergeForm(baseForm as AnyFormApi, {
+          errorMap: {
+            onChange: { form: null, fields: undefined },
+          },
+        })
+      },
+    })
+
+    form.mount()
+
+    expect(form.state.errorMap.onChange).toBeUndefined()
+    expect(form.state.errors).toEqual([])
+  })
 })
