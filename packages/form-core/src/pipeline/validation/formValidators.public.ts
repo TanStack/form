@@ -592,7 +592,7 @@ type GetValidatorRunner<
   TValidatorConfig extends unknown[],
   TValidators,
   K extends keyof TValidatorConfig,
-  // Types like `ReactForm` don't care about validator configs. However, if left at
+  // Types like `TanStackForm` don't care about validator configs. However, if left at
   // `any`, it can mess with the inference. We simplify to "run must be present, can be whatever".
   // TValidators will narrow the rest.
   TSubmitMeta = undefined,

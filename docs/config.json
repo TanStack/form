@@ -323,8 +323,8 @@
           "label": "react",
           "children": [
             {
-              "label": "ReactForm<TOptions>",
-              "to": "framework/react/reference/type-aliases/ReactForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/react/reference/type-aliases/TanStackForm"
             },
             {
               "label": "FormField<T>",

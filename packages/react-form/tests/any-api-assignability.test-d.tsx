@@ -4,7 +4,7 @@ import type {
   AnyFieldApi,
   AnyFormApi,
   FormField,
-  ReactForm,
+  TanStackForm,
   ReadonlyFormField,
   ValidationIssue,
 } from '../src'
@@ -101,7 +101,7 @@ const fieldValidator = {
 
 declare function acceptAnyFormApi(form: AnyFormApi): void
 declare function acceptAnyFieldApi(field: AnyFieldApi): void
-declare function acceptReactForm(form: ReactForm): void
+declare function acceptReactForm(form: TanStackForm): void
 declare function acceptStringField(field: FormField<string>): void
 declare function acceptReadonlyFormField(field: ReadonlyFormField): void
 

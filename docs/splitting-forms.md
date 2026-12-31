@@ -17,7 +17,7 @@ form, while extracted sections can import the same form type.
 
 # React
 
-React's `ReactForm` derives the form prop from the shared options. The
+React's `TanStackForm` derives the form prop from the shared options. The
 result keeps the field names and values available to `form.Field` in the
 extracted component.
 
@@ -25,7 +25,7 @@ extracted component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/react-form'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -37,7 +37,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = ReactForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```tsx file="AddressFields.tsx"
@@ -908,14 +908,14 @@ only need form state and methods. Giving these controls the concrete
 
 Omit the generic type when a control doesn't depend on specific values or
 field paths. For example, `ReadonlyFormField` accepts any field and
-`ReactForm` accepts any React form. Use a concrete field value type or derive a
+`TanStackForm` accepts any React form. Use a concrete field value type or derive a
 form type from shared options when a component needs that information.
 
 <!-- ::start:framework -->
 
 # React
 
-React provides `ReactForm` for form-level components. Pass the field from
+React provides `TanStackForm` for form-level components. Pass the field from
 `form.Field` to `FieldErrors`, and pass the form instance to `SubmitButton`.
 
 <!-- ::start:tabs variant="files" -->
@@ -933,9 +933,9 @@ export function FieldErrors({ field }: { field: ReadonlyFormField }) {
 ```
 
 ```tsx file="SubmitButton.tsx"
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
-export function SubmitButton({ form }: { form: ReactForm }) {
+export function SubmitButton({ form }: { form: TanStackForm }) {
   return (
     <form.Subscribe
       selector={(state) => [state.canSubmit, state.isSubmitting] as const}

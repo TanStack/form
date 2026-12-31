@@ -2,7 +2,7 @@ import React from 'react'
 import { expectTypeOf } from 'vitest'
 import z from 'zod'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReadonlyFormField, ReactForm } from '../../../src'
+import type { ReadonlyFormField, TanStackForm } from '../../../src'
 
 function TextInput({ label }: { label: string }) {
   return <input aria-label={label} />
@@ -21,7 +21,11 @@ const { useAppForm, appFormOptions } = createFormHook({
   formComponents: { SubmitButton },
 })
 
-function ReusableSection({ form }: { form: ReactForm<typeof appFormOptions> }) {
+function ReusableSection({
+  form,
+}: {
+  form: TanStackForm<typeof appFormOptions>
+}) {
   return <form.SubmitButton label="Save" />
 }
 
@@ -61,7 +65,7 @@ const sharedOpts = appFormOptions({
   fieldComponents: { DatePickerInput },
 })
 
-function SplitSection({ form }: { form: ReactForm<typeof sharedOpts> }) {
+function SplitSection({ form }: { form: TanStackForm<typeof sharedOpts> }) {
   return (
     <form.Field name="startDate">
       {(field) => {

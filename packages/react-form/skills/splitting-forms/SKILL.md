@@ -45,12 +45,12 @@ Prefer these explicit props when splitting a large form. TypeScript checks the f
 
 ## Share the options and form type
 
-Define reusable options at module scope with `formOptions`, then derive the section's form prop with `ReactForm<typeof options>`.
+Define reusable options at module scope with `formOptions`, then derive the section's form prop with `TanStackForm<typeof options>`.
 
 ```ts
 // shared-form.ts
 import { formOptions } from '@tanstack/react-form'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 export const profileOptions = formOptions({
   defaultValues: {
@@ -59,7 +59,7 @@ export const profileOptions = formOptions({
   },
 })
 
-export type ProfileForm = ReactForm<typeof profileOptions>
+export type ProfileForm = TanStackForm<typeof profileOptions>
 ```
 
 `ProfileForm` retains this form's field paths and value types. Keep the options and type in a shared module so sections can import their contract without importing the parent component.
@@ -163,20 +163,20 @@ Mount one `form.Field` per path. A field can unmount before its form, but must n
 
 ## Preserve the shared options contract
 
-If the application already uses `useAppForm`, keep that hook and derive the type from its `appFormOptions`. If a section uses a field control specific to that form, include `fieldComponents` in the shared options so `ReactForm<typeof options>` carries both shared and local controls. A control added only at the parent's `useAppForm` call is missing from the section's options type.
+If the application already uses `useAppForm`, keep that hook and derive the type from its `appFormOptions`. If a section uses a field control specific to that form, include `fieldComponents` in the shared options so `TanStackForm<typeof options>` carries both shared and local controls. A control added only at the parent's `useAppForm` call is missing from the section's options type.
 
-Use `ReactForm<typeof appFormOptions>` (the helper itself) for a component that only needs shared form components such as `form.SubmitButton`. Forms from that hook can have different field controls, so this type does not require a particular field component map. Read [app forms](../app-forms/SKILL.md) when registering controls or sharing application defaults; ordinary component extraction does not require a registry.
+Use `TanStackForm<typeof appFormOptions>` (the helper itself) for a component that only needs shared form components such as `form.SubmitButton`. Forms from that hook can have different field controls, so this type does not require a particular field component map. Read [app forms](../app-forms/SKILL.md) when registering controls or sharing application defaults; ordinary component extraction does not require a registry.
 
-`ReactForm<typeof options>` preserves the metadata accepted by `handleSubmit`. Include a typed `onSubmitMeta` default in those shared options when sections submit different actions. Omitting it gives the shared form an `undefined` metadata type; adding metadata only in the parent does not update that shared contract. Load `@tanstack/form-core#form-options` for metadata defaults and per-attempt overrides.
+`TanStackForm<typeof options>` preserves the metadata accepted by `handleSubmit`. Include a typed `onSubmitMeta` default in those shared options when sections submit different actions. Omitting it gives the shared form an `undefined` metadata type; adding metadata only in the parent does not update that shared contract. Load `@tanstack/form-core#form-options` for metadata defaults and per-attempt overrides.
 
-When shared options omit `onSubmit`, `ReactForm<typeof options>` allows a handler to be supplied when the form is created with `useForm` or `useAppForm`. Its field errors can therefore include basic `ValidationIssue` objects even when the shared validators return custom properties. Narrow errors before reading those properties, or include the handler in shared options when descendants need its inferred error type.
+When shared options omit `onSubmit`, `TanStackForm<typeof options>` allows a handler to be supplied when the form is created with `useForm` or `useAppForm`. Its field errors can therefore include basic `ValidationIssue` objects even when the shared validators return custom properties. Narrow errors before reading those properties, or include the handler in shared options when descendants need its inferred error type.
 
 For schema helpers and default-value inference, load `@tanstack/form-core#form-options` through Intent.
 
 ## Avoid losing the component's contract
 
 - Keep `useForm` in the parent. Creating another form inside a section gives it separate values and a separate submission lifecycle, so the parent no longer owns all edits.
-- Use `ReactForm<typeof options>` for sections that read known field paths. Bare `ReactForm` defaults to `any`; reserve it for controls that only need general operations or status.
+- Use `TanStackForm<typeof options>` for sections that read known field paths. Bare `TanStackForm` defaults to `any`; reserve it for controls that only need general operations or status.
 - Use `ReadonlyFormField` from `@tanstack/react-form` for an error display that accepts any field. Use `ReadonlyFormField<string>` for a character counter. For editors that write only some of the values they read, see `FormField<TRead, TWrite>` in `@tanstack/form-core#form-options`.
 - Let form creation and options helpers infer their library-managed generic arguments. The utility type arguments shown here describe component props; they do not replace inference at those calls.
 

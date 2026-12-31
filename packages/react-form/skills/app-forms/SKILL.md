@@ -79,7 +79,7 @@ Define shared controls and register them with `createFormHook` at module scope. 
 
 ```tsx
 import { createFormHook, getFormHookHelpers } from '@tanstack/react-form'
-import type { ReactForm, FormField } from '@tanstack/react-form'
+import type { TanStackForm, FormField } from '@tanstack/react-form'
 
 function TextInputComponent({
   field,
@@ -107,7 +107,7 @@ function TextInputComponent({
   )
 }
 
-function SubmitButton({ form, label }: { form: ReactForm; label: string }) {
+function SubmitButton({ form, label }: { form: TanStackForm; label: string }) {
   return (
     <form.Subscribe selector={(state) => state.canSubmit}>
       {(canSubmit) => (
@@ -187,9 +187,9 @@ Prefer registering field controls on `createFormHook`. Consider per-form `fieldC
 
 The form keeps the hook's controls. Choose distinct top-level names, including for namespaces. Registrations stay fixed for the form's lifetime and follow the same injection and value matching rules as shared controls. Keep `formComponents` on `createFormHook`.
 
-If an extracted section needs the local picker, define `bookingOptions` with `appFormOptions({ defaultValues: { startDate: '' }, fieldComponents: { DatePicker } })`. Pass `bookingOptions` to `useAppForm` and type the section prop as `ReactForm<typeof bookingOptions>`. Both `appFormOptions.strictSchema` and `appFormOptions.looseSchema` also accept `fieldComponents`.
+If an extracted section needs the local picker, define `bookingOptions` with `appFormOptions({ defaultValues: { startDate: '' }, fieldComponents: { DatePicker } })`. Pass `bookingOptions` to `useAppForm` and type the section prop as `TanStackForm<typeof bookingOptions>`. Both `appFormOptions.strictSchema` and `appFormOptions.looseSchema` also accept `fieldComponents`.
 
-If a reusable section only needs shared form components such as `form.SubmitButton`, type its `form` prop as `ReactForm<typeof appFormOptions>`. Using the helper itself lets the section accept forms from the same hook with different field controls.
+If a reusable section only needs shared form components such as `form.SubmitButton`, type its `form` prop as `TanStackForm<typeof appFormOptions>`. Using the helper itself lets the section accept forms from the same hook with different field controls.
 
 ## Match controls to fields
 

@@ -125,7 +125,7 @@ type InferredAppFormOptions<
 /**
  * The type of the `appFormOptions` helper returned by `createFormHook`.
  *
- * Use `ReactForm<typeof options>` to type a child component's form prop.
+ * Use `TanStackForm<typeof options>` to type a child component's form prop.
  * It includes the form and field components registered with the hook and
  * any field components you add in `options`.
  *
@@ -156,7 +156,7 @@ export interface AppFormOptionsApi<out TComponents> {
    * })
    *
    * // Use the date picker in a child component.
-   * type BookingForm = ReactForm<typeof bookingOptions>
+   * type BookingForm = TanStackForm<typeof bookingOptions>
    *
    * function StartDate({ form }: { form: BookingForm }) {
    *   return (

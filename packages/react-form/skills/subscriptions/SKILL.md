@@ -82,10 +82,10 @@ export function ProfileEditor() {
 
 ```tsx
 import { formOptions, useForm, useSelector } from '@tanstack/react-form'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 const profileOptions = formOptions({ defaultValues: { name: '' } })
-type ProfileForm = ReactForm<typeof profileOptions>
+type ProfileForm = TanStackForm<typeof profileOptions>
 
 function NameLength({ form }: { form: ProfileForm }) {
   const length = useSelector(form.store, (state) => state.values.name.length)

@@ -1,9 +1,9 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
 import type { ReactNode } from 'react'
-import type { ReactForm } from '../../../src'
+import type { TanStackForm } from '../../../src'
 
-function FormValues({ form, label }: { form: ReactForm; label: string }) {
+function FormValues({ form, label }: { form: TanStackForm; label: string }) {
   return (
     <>
       <form.Subscribe selector={(state) => state.values}>

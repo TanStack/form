@@ -66,7 +66,7 @@ function AvailabilityTimeRange({ form }: { form: AvailabilityForm }) {
 ```
 
 ```ts file="form.ts"
-import { formOptions, type ReactForm } from '@tanstack/react-form'
+import { formOptions, type TanStackForm } from '@tanstack/react-form'
 
 export const availabilityFormOptions = formOptions({
   defaultValues: {
@@ -77,7 +77,7 @@ export const availabilityFormOptions = formOptions({
   },
 })
 
-export type AvailabilityForm = ReactForm<typeof availabilityFormOptions>
+export type AvailabilityForm = TanStackForm<typeof availabilityFormOptions>
 ```
 
 ```tsx file="TextInput.tsx"

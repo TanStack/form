@@ -6,11 +6,11 @@ title: Form Components
 Most forms reuse the same components. The [Splitting Forms guide](./splitting-forms) covers the basics of extracting boilerplate into separate components. For example, we can extract a `form` element that uses the form's `formId` and sets up an `onSubmit` handler:
 
 ```tsx file="FormElement.tsx" fixture=react
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 import type { ReactNode } from 'react'
 
 interface FormElementProps {
-  form: ReactForm
+  form: TanStackForm
   children?: ReactNode
 }
 
@@ -53,11 +53,11 @@ function Example() {
 ```
 
 ```tsx file="FormElement.tsx" fixture=react
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 import type { ReactNode } from 'react'
 
 interface FormElementProps {
-  form: ReactForm
+  form: TanStackForm
   children?: ReactNode
 }
 
@@ -113,11 +113,11 @@ In our example, we want `FormElement` to be available wherever we use a form. To
 
 ```tsx file="FormElement.tsx" fixture=react
 import { getFormHookHelpers } from '@tanstack/react-form'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 import type { ReactNode } from 'react'
 
 export interface FormElementProps {
-  form: ReactForm
+  form: TanStackForm
   children?: ReactNode
 }
 
@@ -172,14 +172,14 @@ We've covered the basics of creating a form component. There are a few more thin
 
 ### Accessing form components of any form
 
-You can use `ReactForm` to type a `form` prop that accepts any React form. To access the form components you registered, you'll need a type alias that includes those components.
+You can use `TanStackForm` to type a `form` prop that accepts any React form. To access the form components you registered, you'll need a type alias that includes those components.
 
 You can define the alias alongside `useAppForm` and use it for any form you create with that hook.
 
 ```ts
 import { createFormHook } from '@tanstack/react-form'
 import { FormElementComponent } from './FormElement'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 export const { useAppForm, appFormOptions } = createFormHook({
   formComponents: {
@@ -187,8 +187,8 @@ export const { useAppForm, appFormOptions } = createFormHook({
   },
 })
 
-// Pass the type of the `appFormOptions` function itself to ReactForm.
-export type AnyAppForm = ReactForm<typeof appFormOptions>
+// Pass the type of the `appFormOptions` function itself to TanStackForm.
+export type AnyAppForm = TanStackForm<typeof appFormOptions>
 
 interface ExampleProps {
   // The component can render <form.Form />.
@@ -248,10 +248,10 @@ export const { useAppForm } = createFormHook({
 ```
 
 ```tsx file="SubmitButton.tsx" fixture=reactFormHookHelpers
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 interface SubmitButtonComponentProps {
-  form: ReactForm
+  form: TanStackForm
 }
 
 function SubmitButtonComponent(props: SubmitButtonComponentProps) {
@@ -269,10 +269,10 @@ export const SubmitButton = formComponent.create({
 ```
 
 ```tsx file="ResetButton.tsx" fixture=reactFormHookHelpers
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 interface ResetButtonComponentProps {
-  form: ReactForm
+  form: TanStackForm
 }
 
 function ResetButtonComponent(props: ResetButtonComponentProps) {
@@ -313,10 +313,10 @@ export const { useAppForm } = createFormHook({
 ```
 
 ```tsx file="SubmitButton.tsx" fixture=reactFormHookHelpers
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 interface SubmitButtonComponentProps {
-  form: ReactForm
+  form: TanStackForm
 }
 
 function SubmitButtonComponent(props: SubmitButtonComponentProps) {
@@ -343,11 +343,11 @@ export default SubmitButton
 
 ```tsx file="FormElement.tsx" fixture=react
 import { getFormHookHelpers } from '@tanstack/react-form'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 import type { ReactNode } from 'react'
 
 interface FormElementProps {
-  form: ReactForm
+  form: TanStackForm
   children?: ReactNode
 }
 
@@ -415,7 +415,7 @@ function Example() {
 ```
 
 ```tsx file="Buttons.tsx" fixture=reactFormHookHelpers
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 export function FormActions() {
   return (
@@ -427,7 +427,7 @@ export function FormActions() {
 }
 
 interface SubmitButtonComponentProps {
-  form: ReactForm
+  form: TanStackForm
 }
 
 function SubmitButtonComponent(props: SubmitButtonComponentProps) {
@@ -444,7 +444,7 @@ export const SubmitButton = formComponent.create({
 })
 
 interface ResetButtonComponentProps {
-  form: ReactForm
+  form: TanStackForm
 }
 
 function ResetButtonComponent(props: ResetButtonComponentProps) {
@@ -462,11 +462,11 @@ export const ResetButton = formComponent.create({
 ```
 
 ```tsx file="FormElement.tsx" fixture=reactFormHookHelpers
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 import type { ReactNode } from 'react'
 
 interface FormElementProps {
-  form: ReactForm
+  form: TanStackForm
   children?: ReactNode
 }
 
