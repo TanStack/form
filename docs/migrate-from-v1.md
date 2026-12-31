@@ -714,8 +714,9 @@ and read `validatorOutputs` in `onSubmit`, as described in
 
 ## Form and field type helpers
 
-Use `TanStackForm` for form props. Choose the field prop type based on what the
-component does with the field.
+Every framework adapter exports the same three type helpers. Use `TanStackForm`
+for form props, `ReadonlyFormField` for components that only read a field, and
+`FormField` for components that edit it.
 
 | Component needs     | Annotation                     |
 | ------------------- | ------------------------------ |
@@ -725,18 +726,10 @@ component does with the field.
 | Read a string field | `ReadonlyFormField<string>`    |
 | Read any field      | `ReadonlyFormField`            |
 
-Other adapters provide their own types, such as `SolidForm`
-and `SolidFormField`.
-
 `AnyFormApi` and `AnyFieldApi` are deprecated. Use the types above instead.
 
 Core no longer exports `AnyFormApi` or `AnyFieldApi`. Code that directly uses
 core primitives can still use `FormApi` and `FieldApi`.
-
-If you used an earlier v2 preview, replace `ReactForm` or `ReactFormType` with
-`TanStackForm` and keep any type argument. Replace `AnyReactFormApi` with
-bare `TanStackForm`. Replace `FieldWithValue<T>` with `FormField<T>` for editors
-or `ReadonlyFormField<T>` for readers.
 
 ## Shared form options
 
@@ -793,9 +786,9 @@ function SubmitButton({ form }: { form: TanStackForm }) {
 }
 ```
 
-`TanStackForm` and `FormField<T>` omit unrelated type details for generic
-UI components. Use `TanStackForm<typeof formOpts>` when a component needs the
-data and field-path types inferred from the options. Options created with
+`TanStackForm`, `ReadonlyFormField<T>`, and `FormField<T>` omit unrelated type
+details for generic UI components. Use `TanStackForm<typeof formOpts>` when a
+component needs the data and field paths inferred from the options. Options from
 `appFormOptions` also retain their app component map. Submit error types may
 widen when shared options omit `onSubmit` so it can be supplied later. Prefer
 these aliases over writing the full `FormApi` or `FieldApi` generic parameter
