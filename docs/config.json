@@ -366,8 +366,8 @@
           "label": "angular",
           "children": [
             {
-              "label": "AngularForm<TOptions>",
-              "to": "framework/angular/reference/type-aliases/AngularForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/angular/reference/type-aliases/TanStackForm"
             },
             {
               "label": "AngularFormField<TValue>",

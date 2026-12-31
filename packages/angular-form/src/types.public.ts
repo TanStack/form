@@ -7,38 +7,36 @@ import type {
 } from '@tanstack/form-core'
 
 /**
- * A type helper for forms passed to reusable Angular components.
+ * A type helper for forms passed to Angular components or utility functions.
  *
- * Use `AngularForm<typeof options>` to retain the value type from reusable form
- * options. Use `AngularForm` to accept any form from `injectForm`.
+ * Use `TanStackForm` without a type argument to accept any form from
+ * `injectForm`.
  *
- * @typeParam TOptions - The type of reusable form options.
- *
- * @example
- * ```ts
- * // Accepts any Angular form.
- * @Component({ selector: 'app-shared-form', template: '' })
- * export class SharedForm {
- *   form = input.required<AngularForm>()
- * }
- * ```
+ * @typeParam TOptions - The type of the form options. Pass `typeof options`
+ * to infer field names and value types from the options returned by
+ * `formOptions`.
  *
  * @example
  * ```ts
- * // Keeps the value type from reusable form options.
- * const profileOptions = formOptions({
- *   defaultValues: { name: '' },
+ * const options = formOptions({ defaultValues: { name: '' } })
+ *
+ * type MyForm = TanStackForm<typeof options>
+ *
+ * @Component({
+ *   selector: 'app-greeting',
+ *   imports: [TanStackField],
+ *   template: `
+ *     <ng-container [tanstackField]="form()" name="name" #field="field">
+ *       <p>Hello, {{ field.api.value.trim() || 'guest' }}!</p>
+ *     </ng-container>
+ *   `,
  * })
- *
- * type ProfileForm = AngularForm<typeof profileOptions>
- *
- * @Component({ selector: 'app-profile-form', template: '' })
- * export class ProfileFormComponent {
- *   form = input.required<ProfileForm>()
+ * export class Greeting {
+ *   form = input.required<MyForm>()
  * }
  * ```
  */
-export type AngularForm<TOptions extends AnyFormOptions = any> =
+export type TanStackForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
     ? FormApi<any, any, any>
     : TOptions extends FormOptions<
@@ -91,7 +89,7 @@ export type AngularFormField<TValue = any> = FieldApi<
 /**
  * The core form API for any form value and error types.
  *
- * @deprecated Use {@link AngularForm} for Angular form annotations.
+ * @deprecated Use {@link TanStackForm} for Angular form annotations.
  */
 export type AnyFormApi = FormApi<any, any, any>
 

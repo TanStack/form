@@ -1,13 +1,13 @@
 import { expectTypeOf, test } from 'vitest'
 import type {
-  AngularForm,
   AngularFormField,
   AnyFieldApi,
   AnyFormApi,
   FieldApi,
   FormApi,
-  ScopedErrorTypes,
   InferredFieldApi,
+  ScopedErrorTypes,
+  TanStackForm,
   ValidationIssue,
 } from '../../../src/index'
 
@@ -16,8 +16,8 @@ declare const unknownField: AngularFormField<unknown>
 declare const neverField: AngularFormField<never>
 
 test('erases form values and errors while preserving the core-object shims', () => {
-  expectTypeOf<AngularForm>().toEqualTypeOf<FormApi<any, any, any>>()
-  expectTypeOf<AngularForm<any>>().toEqualTypeOf<AngularForm>()
+  expectTypeOf<TanStackForm>().toEqualTypeOf<FormApi<any, any, any>>()
+  expectTypeOf<TanStackForm<any>>().toEqualTypeOf<TanStackForm>()
   expectTypeOf<AnyFormApi>().toEqualTypeOf<FormApi<any, any, any>>()
   expectTypeOf<AnyFieldApi>().toEqualTypeOf<
     FieldApi<any, any, FormApi<any, any, any>>

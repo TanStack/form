@@ -1,5 +1,5 @@
 import { formOptions } from '@tanstack/angular-form'
-import type { AngularForm } from '@tanstack/angular-form'
+import type { TanStackForm } from '@tanstack/angular-form'
 
 export const peopleFormOptions = formOptions({
   defaultValues: {
@@ -38,4 +38,4 @@ export const peopleFormOptions = formOptions({
   ],
 })
 
-export type PeopleForm = AngularForm<typeof peopleFormOptions>
+export type PeopleForm = TanStackForm<typeof peopleFormOptions>

@@ -6,12 +6,12 @@ import {
   injectForm,
 } from '../../../src/index'
 import type {
-  AngularForm,
   AngularFormField,
   AnyFieldApi,
   AnyFormApi,
   FieldValidators,
   FormGroupValidators,
+  TanStackForm,
 } from '../../../src/index'
 
 const sectionValues = {
@@ -25,7 +25,7 @@ const sectionValues = {
 export class FieldAnnotations {
   field = input.required<AngularFormField<boolean>>()
   anyField = input.required<AnyFieldApi>()
-  form = input.required<AngularForm>()
+  form = input.required<TanStackForm>()
   anyForm = input.required<AnyFormApi>()
 }
 
@@ -318,8 +318,8 @@ export class AssignabilityMatrix {
 }
 
 test('accepts inferred forms with and without validation errors', () => {
-  expectTypeOf<AssignabilityMatrix['withErrors']>().toExtend<AngularForm>()
+  expectTypeOf<AssignabilityMatrix['withErrors']>().toExtend<TanStackForm>()
   expectTypeOf<AssignabilityMatrix['withErrors']>().toExtend<AnyFormApi>()
-  expectTypeOf<AssignabilityMatrix['withoutErrors']>().toExtend<AngularForm>()
+  expectTypeOf<AssignabilityMatrix['withoutErrors']>().toExtend<TanStackForm>()
   expectTypeOf<AssignabilityMatrix['withoutErrors']>().toExtend<AnyFormApi>()
 })

@@ -244,7 +244,7 @@ const form = useForm({
 
 # Angular
 
-Angular's `AngularForm` derives the form input from the shared options. The
+Angular's `TanStackForm` derives the form input from the shared options. The
 result keeps the field names and values available to `TanStackField` in the
 extracted component.
 
@@ -252,7 +252,7 @@ extracted component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/angular-form'
-import type { AngularForm } from '@tanstack/angular-form'
+import type { TanStackForm } from '@tanstack/angular-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -264,7 +264,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = AngularForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```ts file="address-fields.component.ts"
@@ -1041,7 +1041,7 @@ const form = computed(() => props.form)
 
 For a field control that doesn't read the value, use `injectField<unknown>()`
 to receive the field and react to its metadata. Angular provides
-`AngularForm` when a separate component only needs form methods.
+`TanStackForm` when a separate component only needs form methods.
 
 <!-- ::start:tabs variant="files" -->
 
@@ -1068,7 +1068,7 @@ export class FieldErrorsComponent {
 
 ```ts file="reset-button.component.ts"
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
-import type { AngularForm } from '@tanstack/angular-form'
+import type { TanStackForm } from '@tanstack/angular-form'
 
 @Component({
   selector: 'app-reset-button',
@@ -1077,7 +1077,7 @@ import type { AngularForm } from '@tanstack/angular-form'
   template: `<button type="button" (click)="form().reset()">Reset</button>`,
 })
 export class ResetButtonComponent {
-  form = input.required<AngularForm>()
+  form = input.required<TanStackForm>()
 }
 ```
 

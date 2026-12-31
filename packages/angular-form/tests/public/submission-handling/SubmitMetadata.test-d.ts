@@ -2,9 +2,9 @@ import { Component } from '@angular/core'
 import { expectTypeOf, test } from 'vitest'
 import { formOptions, injectForm } from '../../../src'
 import type {
-  AngularForm,
   ScopedErrorTypes,
   TanStackField,
+  TanStackForm,
   TanStackFormGroup,
 } from '../../../src'
 
@@ -52,7 +52,7 @@ export class SubmitMetadata {
   })
 
   check() {
-    const form: AngularForm<typeof options> = this.form
+    const form: TanStackForm<typeof options> = this.form
     expectTypeOf(form.handleSubmit)
       .parameter(0)
       .toEqualTypeOf<Meta | undefined>()
