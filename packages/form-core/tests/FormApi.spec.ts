@@ -2228,6 +2228,38 @@ describe('form api', () => {
     expect(form.state.errorMap.onServer).toBeUndefined()
   })
 
+  it('should not clear form onServer errors on blur validation when validators are configured', () => {
+    const form = new FormApi({
+      defaultValues: {
+        firstName: '',
+      },
+      validators: {
+        onBlur: () => undefined,
+      },
+    })
+    form.mount()
+    const field = new FieldApi({
+      form,
+      name: 'firstName',
+    })
+    field.mount()
+
+    form.setErrorMap({
+      onServer: 'something went wrong on the server',
+    } as never)
+    expect(form.state.errorMap.onServer).toBe(
+      'something went wrong on the server',
+    )
+
+    field.handleBlur()
+    expect(form.state.errorMap.onServer).toBe(
+      'something went wrong on the server',
+    )
+
+    field.handleChange('Alice')
+    expect(form.state.errorMap.onServer).toBeUndefined()
+  })
+
   it('should validate all fields consistently - field level onChange validators', async () => {
     const form = new FormApi({
       defaultValues: {

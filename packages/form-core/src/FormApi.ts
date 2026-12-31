@@ -2006,6 +2006,17 @@ export class FormApi<
       for (const validateObj of validates) {
         if (!validateObj.validate) continue
 
+        // Form-level onServer errors should only be cleared by a valid value
+        // change. The default validation logic includes a no-op server
+        // validator on blur/submit/change to clear those errors, so skip it
+        // unless this is a clean change validation.
+        if (
+          validateObj.cause === 'server' &&
+          (cause !== 'change' || hasErrored)
+        ) {
+          continue
+        }
+
         const rawError = this.runValidator({
           validate: validateObj.validate,
           value: {
