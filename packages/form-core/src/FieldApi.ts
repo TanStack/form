@@ -1378,7 +1378,7 @@ export class FieldApi<
     if (cause === 'change' && !hasErrored) {
       const formSourcedBlurFields = (
         Object.values(this.form.fieldInfo) as Array<
-          FieldInfo<TFormData> | undefined
+          FieldInfo<TParentData> | undefined
         >
       )
         .map((fieldInfo) => fieldInfo?.instance)
