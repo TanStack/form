@@ -10,6 +10,7 @@ import {
   isFieldInGroup,
   isGlobalFormValidationError,
   isNonEmptyArray,
+  markOpaqueFormError,
   mergeOpts,
   setBy,
   throttleFormState,
@@ -1128,6 +1129,10 @@ export class FormApi<
         ) {
           continue
         }
+
+        baseStoreVal.errorMap[errKey as never] = markOpaqueFormError(
+          errKeyMap.form,
+        ) as never
 
         const fieldErrors = errKeyMap.fields
         if (!fieldErrors) {
@@ -3122,7 +3127,7 @@ function normalizeError<TFormData>(rawError?: FormValidationError<unknown>): {
 } {
   if (rawError) {
     if (isGlobalFormValidationError(rawError)) {
-      const formError = normalizeError(rawError.form).formError
+      const formError = markOpaqueFormError(rawError.form)
       const fieldErrors = rawError.fields
       return { formError, fieldErrors } as never
     }

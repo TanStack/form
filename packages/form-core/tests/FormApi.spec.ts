@@ -4601,4 +4601,55 @@ describe('form transform', () => {
 
     expect(field.state.meta.errorMap.onChange).toBe('Error')
   })
+
+  it('should normalize form-only transformed error map objects', async () => {
+    const form = new FormApi({
+      defaultValues: {
+        name: 'test',
+      },
+      transform: (baseForm) => {
+        return mergeForm(baseForm as AnyFormApi, {
+          errorMap: {
+            onChange: { form: 'Invalid form' },
+          },
+        })
+      },
+    })
+
+    form.mount()
+
+    expect(form.state.errorMap.onChange).toBe('Invalid form')
+    expect(form.state.errors).toEqual(['Invalid form'])
+  })
+
+  it('should preserve extracted form error objects containing a form key', async () => {
+    const schemaErrors = {
+      form: [{ message: 'Form field error' }],
+      name: [{ message: 'Name field error' }],
+    }
+    const form = new FormApi({
+      defaultValues: {
+        form: '',
+        name: '',
+      },
+      validators: {
+        onChange: () => ({
+          form: schemaErrors,
+          fields: schemaErrors,
+        }),
+      },
+    })
+
+    form.mount()
+    form.validateSync('change')
+
+    expect(form.state.errorMap.onChange).toEqual(schemaErrors)
+    expect(form.state.errors).toEqual([schemaErrors])
+    expect(form.getFieldMeta('form')?.errorMap.onChange).toEqual(
+      schemaErrors.form,
+    )
+    expect(form.getFieldMeta('name')?.errorMap.onChange).toEqual(
+      schemaErrors.name,
+    )
+  })
 })
