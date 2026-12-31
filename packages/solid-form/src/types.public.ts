@@ -13,35 +13,31 @@ import type {
 import type { InferredFormApi } from './formApiTypes.public'
 
 /**
- * A type helper for forms passed to reusable Solid components.
+ * A type helper for forms passed to Solid components or utility functions.
  *
- * Use `SolidForm<typeof options>` to retain the value type from reusable form
- * options. Use `SolidForm` to accept any form from `createForm` or `useAppForm`.
+ * Use `TanStackForm` without a type argument to accept any form from
+ * `createForm` or `useAppForm`.
  *
- * @typeParam TOptions - The type of reusable form or app-form options.
+ * @typeParam TOptions - The type of the form options. Pass `typeof options`
+ * to infer field names and value types from the options returned by
+ * `formOptions` or `appFormOptions`.
  *
  * @example
  * ```tsx
- * // Accepts any Solid form.
- * function SharedForm(props: { form: SolidForm }) {
- *   // ...
- *   return null
- * }
+ * const options = formOptions({ defaultValues: { name: '' } })
  *
- * // Keeps the value type from reusable form options.
- * const profileOptions = formOptions({
- *   defaultValues: { name: '' },
- * })
+ * type MyForm = TanStackForm<typeof options>
  *
- * type ProfileForm = SolidForm<typeof profileOptions>
- *
- * function ProfileForm(props: { form: ProfileForm }) {
- *   // ...
- *   return null
+ * function Greeting(props: { form: MyForm }) {
+ *   return (
+ *     <props.form.Subscribe selector={(state) => state.values.name}>
+ *       {(name) => <p>Hello, {name().trim() || 'guest'}!</p>}
+ *     </props.form.Subscribe>
+ *   )
  * }
  * ```
  */
-export type SolidForm<TOptions extends AnyFormOptions = any> =
+export type TanStackForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
     ? InferredFormApi<FormApi<any, any, any>, any>
     : TOptions extends FormOptions<
@@ -94,7 +90,7 @@ export type SolidFormField<TValue = any> = Accessor<
 /**
  * The core form API for any form value and error types.
  *
- * @deprecated Use {@link SolidForm} for Solid form annotations.
+ * @deprecated Use {@link TanStackForm} for Solid form annotations.
  */
 export type AnyFormApi = FormApi<any, any, any>
 

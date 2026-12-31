@@ -379,8 +379,8 @@
           "label": "solid",
           "children": [
             {
-              "label": "SolidForm<TOptions>",
-              "to": "framework/solid/reference/type-aliases/SolidForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/solid/reference/type-aliases/TanStackForm"
             },
             {
               "label": "SolidFormField<TValue>",

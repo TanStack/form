@@ -328,7 +328,7 @@ export class ProfileFormComponent {
 
 # Solid
 
-Solid's `SolidForm` derives the form prop from the shared options. The
+Solid's `TanStackForm` derives the form prop from the shared options. The
 result keeps the field names and values available to `form.Field` in the
 extracted component.
 
@@ -336,7 +336,7 @@ extracted component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/solid-form'
-import type { SolidForm } from '@tanstack/solid-form'
+import type { TanStackForm } from '@tanstack/solid-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -348,7 +348,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = SolidForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```tsx file="AddressFields.tsx"
@@ -1085,7 +1085,7 @@ export class ResetButtonComponent {
 
 # Solid
 
-Solid provides `SolidForm` for form-level components. `SolidFormField`
+Solid provides `TanStackForm` for form-level components. `SolidFormField`
 includes the field accessor accepted by `FieldErrors`.
 
 <!-- ::start:tabs variant="files" -->
@@ -1106,9 +1106,9 @@ export function FieldErrors(props: { field: SolidFormField }) {
 ```
 
 ```tsx file="SubmitButton.tsx"
-import type { SolidForm } from '@tanstack/solid-form'
+import type { TanStackForm } from '@tanstack/solid-form'
 
-export function SubmitButton(props: { form: SolidForm }) {
+export function SubmitButton(props: { form: TanStackForm }) {
   return (
     <props.form.Subscribe
       selector={(state) => [state.canSubmit, state.isSubmitting] as const}

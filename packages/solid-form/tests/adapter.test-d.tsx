@@ -7,7 +7,7 @@ import {
   getFormHookHelpers,
 } from '../src'
 import type { Accessor } from 'solid-js'
-import type { SolidForm, SolidFormField, ValidationIssue } from '../src'
+import type { SolidFormField, TanStackForm, ValidationIssue } from '../src'
 
 function SubscribeTypes() {
   const form = createForm(() => ({
@@ -99,7 +99,7 @@ const sharedOptions = formOptions({
   defaultValues: { email: '' },
   validators: [],
 })
-type SharedForm = SolidForm<typeof sharedOptions>
+type SharedForm = TanStackForm<typeof sharedOptions>
 
 function SharedFormChild(props: { form: SharedForm }) {
   return (
