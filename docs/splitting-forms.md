@@ -482,7 +482,7 @@ export class ProfileForm extends LitElement {
 
 # Svelte
 
-Svelte's `SvelteForm` derives the form prop from the shared options. The
+Svelte's `TanStackForm` derives the form prop from the shared options. The
 result keeps the field names and values available to `form.Field` in the
 extracted component.
 
@@ -490,7 +490,7 @@ extracted component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/svelte-form'
-import type { SvelteForm } from '@tanstack/svelte-form'
+import type { TanStackForm } from '@tanstack/svelte-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -502,7 +502,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = SvelteForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```svelte file="AddressFields.svelte"
@@ -1161,7 +1161,7 @@ export function resetButton(form: LitForm) {
 
 # Svelte
 
-Svelte provides `SvelteForm` for form-level components. Pass the field
+Svelte provides `TanStackForm` for form-level components. Pass the field
 from the `form.Field` snippet to `FieldErrors`, and pass the form instance to
 `SubmitButton`.
 
@@ -1181,9 +1181,9 @@ from the `form.Field` snippet to `FieldErrors`, and pass the form instance to
 
 ```svelte file="SubmitButton.svelte"
 <script lang="ts">
-  import type { SvelteForm } from '@tanstack/svelte-form'
+  import type { TanStackForm } from '@tanstack/svelte-form'
 
-  const { form }: { form: SvelteForm } = $props()
+  const { form }: { form: TanStackForm } = $props()
 </script>
 
 <form.Subscribe

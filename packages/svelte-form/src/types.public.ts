@@ -48,26 +48,33 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
     : never
 
 /**
- * A type helper for forms passed to reusable Svelte components.
+ * A type helper for forms passed to Svelte components or utility functions.
  *
- * Use `SvelteForm` to accept any Svelte form. If the component needs
- * specific fields, use `SvelteForm<typeof options>` to preserve the field
- * names and value types inferred from `formOptions`.
+ * Use `TanStackForm` without a type argument to accept any form from
+ * `createForm` or `createAppForm`.
  *
- * @typeParam TOptions - The type of a reusable options object or of the
- * `appFormOptions` function returned by `createFormHook`.
+ * @typeParam TOptions - The type of the form options or the hook's
+ * `appFormOptions` function.
+ *
+ * - Pass `typeof options` to infer field names and value types from the options
+ *   returned by `formOptions` or `appFormOptions`.
+ * - Pass `typeof appFormOptions` to access the hook's
+ *   registered form components even when forms have different fields.
  *
  * @example
- * ```ts
- * // A reset button can reset any Svelte form.
- * type ResetButtonProps = { form: SvelteForm }
+ * ```svelte
+ * <script lang="ts">
+ *   const options = formOptions({ defaultValues: { name: '' } })
  *
- * // A profile editor needs a specific form
- * const profileOptions = formOptions({ defaultValues: { name: '' } })
- * type ProfileProps = { form: SvelteForm<typeof profileOptions> }
+ *   type MyForm = TanStackForm<typeof options>
+ *
+ *   const { form }: { form: MyForm } = $props()
+ * </script>
+ *
+ * <p>Hello, {form.state.values.name.trim() || 'guest'}!</p>
  * ```
  */
-export type SvelteForm<
+export type TanStackForm<
   TOptions extends AnyFormOptions | FormOptionsApi<unknown> = any,
 > = unknown extends TOptions
   ? InferredFormApi<FormApi<any, any, any>, SharedFormComponentMap>
@@ -113,7 +120,7 @@ export type SvelteFormField<TValue = any> = FieldApi<
 /**
  * The core form API for any form value and error types.
  *
- * @deprecated Use {@link SvelteForm} for Svelte form annotations.
+ * @deprecated Use {@link TanStackForm} for Svelte form annotations.
  */
 export type AnyFormApi = FormApi<any, any, any>
 

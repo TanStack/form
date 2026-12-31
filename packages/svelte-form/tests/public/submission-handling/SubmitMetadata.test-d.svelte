@@ -1,7 +1,7 @@
 <script lang="ts">
   import { expectTypeOf } from 'vitest'
   import { createForm, createFormHook } from '../../../src'
-  import type { SvelteForm } from '../../../src'
+  import type { TanStackForm } from '../../../src'
 
   type Meta = 'save' | 'publish'
   const expectedMeta = undefined as Meta | undefined
@@ -50,7 +50,7 @@
   }))
   const app = createAppForm(() => options)
   expectTypeOf(app.handleSubmit).parameter(0).toEqualTypeOf<Meta | undefined>()
-  expectTypeOf<SvelteForm<typeof options>['handleSubmit']>()
+  expectTypeOf<TanStackForm<typeof options>['handleSubmit']>()
     .parameter(0)
     .toEqualTypeOf<Meta | undefined>()
   // @ts-expect-error Submit calls cannot widen the metadata type.

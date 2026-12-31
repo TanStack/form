@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { SvelteForm } from '@tanstack/svelte-form'
+  import type { TanStackForm } from '@tanstack/svelte-form'
 
-  const { form }: { form: SvelteForm } = $props()
+  const { form }: { form: TanStackForm } = $props()
 </script>
 
 <button

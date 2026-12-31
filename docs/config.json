@@ -405,8 +405,8 @@
           "label": "svelte",
           "children": [
             {
-              "label": "SvelteForm<TOptions>",
-              "to": "framework/svelte/reference/type-aliases/SvelteForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/svelte/reference/type-aliases/TanStackForm"
             },
             {
               "label": "SvelteFormField<TValue>",

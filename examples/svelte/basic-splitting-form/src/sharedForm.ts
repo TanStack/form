@@ -1,5 +1,5 @@
 import { formOptions } from '@tanstack/svelte-form'
-import type { SvelteForm } from '@tanstack/svelte-form'
+import type { TanStackForm } from '@tanstack/svelte-form'
 
 export const sharedFormOptions = formOptions({
   defaultValues: {
@@ -12,4 +12,4 @@ export const sharedFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = SvelteForm<typeof sharedFormOptions>
+export type ProfileForm = TanStackForm<typeof sharedFormOptions>
