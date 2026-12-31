@@ -1317,8 +1317,11 @@ export class FieldApi<
             fieldLevelError,
           })
 
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-        if (field.state.meta.errorMap?.[errorMapKey] !== newErrorValue) {
+        if (
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          field.state.meta.errorMap?.[errorMapKey] !== newErrorValue ||
+          field.state.meta.errorSourceMap[errorMapKey] !== newSource
+        ) {
           field.setMeta((prev) => ({
             ...prev,
             errorMap: {
@@ -1379,17 +1382,21 @@ export class FieldApi<
       cause === 'change' &&
       !hasErrored
     ) {
-      this.setMeta((prev) => ({
-        ...prev,
-        errorMap: {
-          ...prev.errorMap,
-          [blurErrKey]: undefined,
-        },
-        errorSourceMap: {
-          ...prev.errorSourceMap,
-          [blurErrKey]: undefined,
-        },
-      }))
+      const { fieldErrors } = this.form.runFormBlurValidatorsForStaleCheck()
+      const refreshedBlurError = fieldErrors[this.name]
+      if (!refreshedBlurError) {
+        this.setMeta((prev) => ({
+          ...prev,
+          errorMap: {
+            ...prev.errorMap,
+            [blurErrKey]: undefined,
+          },
+          errorSourceMap: {
+            ...prev.errorSourceMap,
+            [blurErrKey]: undefined,
+          },
+        }))
+      }
     }
 
     return { hasErrored }

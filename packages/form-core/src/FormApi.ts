@@ -1958,6 +1958,46 @@ export class FormApi<
   }
 
   /**
+   * @private
+   */
+  runFormBlurValidatorsForStaleCheck = (): {
+    formError: ValidationError
+    fieldErrors: Partial<Record<DeepKeys<TFormData>, ValidationError>>
+  } => {
+    const validates = getSyncValidatorArray('blur', {
+      ...this.options,
+      form: this,
+      validationLogic: this.options.validationLogic || defaultValidationLogic,
+    })
+
+    let formError: ValidationError = undefined
+    const fieldErrors: Partial<Record<DeepKeys<TFormData>, ValidationError>> =
+      {}
+
+    for (const validateObj of validates) {
+      if (!validateObj.validate) continue
+      const rawError = this.runValidator({
+        validate: validateObj.validate,
+        value: {
+          value: this.state.values,
+          formApi: this,
+          validationSource: 'form',
+        },
+        type: 'validate',
+      })
+      const normalized = normalizeError<TFormData>(rawError)
+      if (normalized.formError) {
+        formError = normalized.formError
+      }
+      if (normalized.fieldErrors) {
+        Object.assign(fieldErrors, normalized.fieldErrors)
+      }
+    }
+
+    return { formError, fieldErrors }
+  }
+
+  /**
    * TODO: This code is copied from FieldApi, we should refactor to share
    * @private
    */
@@ -2135,13 +2175,16 @@ export class FormApi<
         cause === 'change' &&
         !hasErrored
       ) {
-        this.baseStore.setState((prev) => ({
-          ...prev,
-          errorMap: {
-            ...prev.errorMap,
-            [blurErrKey]: undefined,
-          },
-        }))
+        const { formError } = this.runFormBlurValidatorsForStaleCheck()
+        if (!formError) {
+          this.baseStore.setState((prev) => ({
+            ...prev,
+            errorMap: {
+              ...prev.errorMap,
+              [blurErrKey]: undefined,
+            },
+          }))
+        }
       }
 
       /**

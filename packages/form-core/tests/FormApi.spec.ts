@@ -4583,4 +4583,65 @@ describe('form transform', () => {
 
     expect(field.state.meta.errorMap.onChange).toBe('Error')
   })
+
+  it('should preserve field-level blur error source when form and field return same error', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: {
+        onBlur: ({ value }) =>
+          value.name.length === 0
+            ? { fields: { name: 'Required' } }
+            : undefined,
+      },
+    })
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onBlur: ({ value }) => (value.length === 0 ? 'Required' : undefined),
+      },
+    })
+
+    form.mount()
+    field.mount()
+
+    field.handleBlur()
+    expect(field.state.meta.errorMap.onBlur).toBe('Required')
+    expect(field.state.meta.errorSourceMap.onBlur).toBe('field')
+
+    field.handleChange('a')
+    expect(field.state.meta.errorMap.onBlur).toBe('Required')
+    expect(field.state.meta.errorSourceMap.onBlur).toBe('field')
+  })
+
+  it('should keep form-level blur errors on change while still invalid and clear once valid', () => {
+    const form = new FormApi({
+      defaultValues: { name: 'a' },
+      validators: {
+        onBlur: ({ value }) =>
+          value.name.length < 3
+            ? {
+                form: 'Form invalid',
+                fields: { name: 'Too short' },
+              }
+            : undefined,
+      },
+    })
+    const field = new FieldApi({ form, name: 'name' })
+
+    form.mount()
+    field.mount()
+
+    field.handleBlur()
+    expect(form.state.errorMap.onBlur).toBe('Form invalid')
+    expect(field.state.meta.errorMap.onBlur).toBe('Too short')
+
+    field.handleChange('ab')
+    expect(form.state.errorMap.onBlur).toBe('Form invalid')
+    expect(field.state.meta.errorMap.onBlur).toBe('Too short')
+
+    field.handleChange('abc')
+    expect(form.state.errorMap.onBlur).toBeUndefined()
+    expect(field.state.meta.errorMap.onBlur).toBeUndefined()
+  })
 })
