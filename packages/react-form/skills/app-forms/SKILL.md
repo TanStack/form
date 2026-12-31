@@ -8,7 +8,7 @@ metadata:
   type: framework
   framework: React
   library: '@tanstack/react-form'
-  library_version: '2.0.0-alpha.3'
+  library_version: '2.0.0-alpha.5'
 requires: []
 sources:
   - TanStack/form:INVARIANTS.md

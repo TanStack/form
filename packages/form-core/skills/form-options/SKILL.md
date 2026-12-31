@@ -9,7 +9,7 @@ metadata:
   purpose: Choose reusable form options that preserve value and callback inference across framework adapters.
   type: core
   library: '@tanstack/form-core'
-  library_version: '2.0.0-alpha.4'
+  library_version: '2.0.0-alpha.5'
 sources:
   - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts
