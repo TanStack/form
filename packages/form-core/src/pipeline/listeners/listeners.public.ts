@@ -13,6 +13,10 @@ import type { DeepKeys } from '../../deep-keys.public'
  *
  * - `'change'`: The field, one of its descendants, or a watched field reported
  *   a value change.
+ * - `'arrayChange'`: The array of the field or a watched field changed, for
+ *   example through `pushValue`, `moveValue`, or `handleChange`. Changes made
+ *   through its subfields don't cause this event. Array changes also cause a
+ *   `'change'` event.
  * - `'blur'`: The field, one of its descendants, or a watched field was
  *   blurred.
  * - `'submit'`: A submission attempt notified the field before validation.
@@ -21,7 +25,8 @@ import type { DeepKeys } from '../../deep-keys.public'
  *   form reset.
  * - `'unmount'`: The field or a watched field was unregistered.
  */
-export type FieldListenerTriggers = FormListenerTriggers | 'unmount'
+export type FieldListenerTriggers =
+  FormListenerTriggers | 'arrayChange' | 'unmount'
 
 /**
  * Context used to conditionally enable or debounce a listener.
@@ -135,8 +140,8 @@ export type ListenerTriggerOption<
  *
  * The function is called after a trigger matches and its condition is enabled.
  * The returned number is interpreted as milliseconds; values less than or
- * equal to `0` run immediately. Only `'change'` and `'blur'` events call this
- * function; lifecycle and submission events run immediately.
+ * equal to `0` run immediately. Only `'change'`, `'arrayChange'`, and `'blur'`
+ * events call this function; lifecycle and submission events run immediately.
  *
  * @example
  * ```ts
@@ -171,9 +176,9 @@ export interface Listener<
   /**
    * The debounce delay in milliseconds before the listener runs.
    *
-   * A function recalculates the delay for each matching change or blur event.
-   * Repeated matching events restart the delay. The callback receives current
-   * values when execution begins. Values less than or equal to `0` run
+   * A function recalculates the delay for each matching change, array change, or
+   * blur event. Repeated matching events restart the delay. The callback receives
+   * current values when execution begins. Values less than or equal to `0` run
    * immediately. Lifecycle and submission events always run immediately.
    *
    * @default 0
@@ -360,8 +365,8 @@ export type AnyFieldListener = FieldListener<any, any, any, any, any, any>
  * A listener configured on a field.
  *
  * `'change'` and `'blur'` events from descendant fields propagate to their
- * ancestor field listeners. Use `watchFields` to receive matching events from
- * other fields.
+ * ancestor field listeners. `'arrayChange'` events do not. Use `watchFields` to
+ * receive matching events from other fields.
  *
  * @example
  * ```ts

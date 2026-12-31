@@ -79,6 +79,7 @@ export function handleFieldEvent(
   field: AnyInternalFieldApi,
   options: FieldEventOptions,
   event: 'change' | 'blur' | 'submit',
+  arrayChanged = false,
 ): void {
   if (field._isKilled) return
 
@@ -124,6 +125,14 @@ export function handleFieldEvent(
       if (currNode === group?._groupField) return stop
       return undefined
     })
+
+    // Only the written field reports this. Ancestors only receive 'change'.
+    if (arrayChanged) {
+      field._notifyListener({
+        trigger: 'arrayChange',
+        seenFields: new WeakSet(),
+      })
+    }
   })
 
   if (event === 'change') {
@@ -179,6 +188,8 @@ export function notifyFieldListener(
       watchedFieldName,
     })
   }
+
+  if (trigger === 'arrayChange' && watchedFieldName !== undefined) return
 
   // Listener callbacks can dispose this field after the initial check.
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition

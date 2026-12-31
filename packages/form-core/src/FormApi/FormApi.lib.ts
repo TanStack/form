@@ -1,4 +1,4 @@
-import { batch, compareDeep } from '@tanstack/store'
+import { batch, compareDeep, shallow } from '@tanstack/store'
 import {
   callUpdater,
   getBy,
@@ -334,6 +334,11 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
         previousValue !== nextValue &&
         previousValue.length === nextValue.length
 
+      const arrayChanged =
+        previousValue !== nextValue &&
+        (Array.isArray(previousValue) || Array.isArray(nextValue)) &&
+        (!replacedSameLengthArray || !shallow(previousValue, nextValue))
+
       this._atoms.values.set((prev) => setBy(prev, fieldName, () => nextValue))
       // Same-value writes shouldn't cancel validation
       if (!Object.is(previousValue, nextValue)) {
@@ -349,7 +354,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
 
       // Array mutations must finish removing and moving fields before user code runs.
       updateFieldStructure?.()
-      this._notifyFieldChange(field, updateOptions)
+      this._notifyFieldChange(field, updateOptions, arrayChanged)
     })
 
     notifyDevtoolsFieldValueUpdate(field)
@@ -558,13 +563,14 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   _notifyFieldChange(
     field: AnyInternalFieldApi,
     options: ResolvedInternalFieldUpdateOptions,
+    arrayChanged = false,
   ) {
     const { markAsDirty } = options
     if (markAsDirty && !this._atoms.meta.isDirty.get()) {
       this._atoms.meta.isDirty.set(true)
     }
 
-    field._handleEvent(options, 'change')
+    field._handleEvent(options, 'change', arrayChanged)
   }
 
   _notifyFormListener(

@@ -540,8 +540,9 @@ export class InternalFieldApi<
   _handleEvent(
     options: FieldEventOptions,
     event: 'change' | 'blur' | 'submit',
+    arrayChanged = false,
   ): void {
-    handleFieldEvent(this, options, event)
+    handleFieldEvent(this, options, event, arrayChanged)
   }
 
   _notifyListener(options: NotifyFieldListenerOptions) {
