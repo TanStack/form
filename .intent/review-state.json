@@ -199,7 +199,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "e6cbf5130c0b5e5a5ec20eded722587b379d42ee2bfcd2480aa7dd8c928e94dc",
+      "fingerprint": "9159ce694b9a868f08e89dca0e7a8818fa2c9f51fd84a479733891364eab4fb2",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "_artifacts/domain_map.yaml": "be13a552cd4dedea126429c577660087b42e62f7755af282538ab735d1e9d1c5",
@@ -417,7 +417,7 @@
         "packages/react-form/src/AppForm/componentMap.public.ts": "a80603f7e4b3c4b23908327d5594da7a4d0c4e3b48371dd5447fb1d045d5f568",
         "packages/react-form/src/AppForm/contexts.lib.ts": "65e162679bacbfa5d891c3bec029d19554b8d349fa008a3432f7adb0d3a0265b",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "5287f8b09533e51afaddc149acf34077e889dd7f4b39f6c2ad27d3273e24e6d3",
-        "packages/react-form/src/AppForm/fieldComponentBindings.lib.tsx": "a1b04f67c86f74e981adf6c99b88a6d4a4384d58ce6124d19f0bceeaa92147e7",
+        "packages/react-form/src/AppForm/fieldComponentBindings.lib.tsx": "0ceab629bd911473e49fabae551bd127a49105022356cf9fd05eaac86726fff6",
         "packages/react-form/src/AppForm/helpers/fieldComponent.lib.ts": "ba87bfe11d76cf9447f975d4ed4b6ffae8ce70df0c79a926daf79244e8665e4f",
         "packages/react-form/src/AppForm/helpers/fieldComponent.public.ts": "f9948f74ad9c257b349b04deed37af9f41824939efb84ec4fb62fd2b3ab28e92",
         "packages/react-form/src/AppForm/helpers/formComponent.public.ts": "d6335811c30db585279bbf9a76f6453ce91a41882f0d1a3fc9d7f4f9d5c32a8a",
@@ -459,6 +459,7 @@
         "packages/react-form/tests/public/field-components/FieldComponentInjection.test-d.tsx": "f66496cec08c05748d5e757d6297c79e4dfc1ea54b7faecd1c22adbb12736099",
         "packages/react-form/tests/public/field-components/FieldComponents.test-d.tsx": "9ecb2aa2403bf98fb2895607dd85be53cf53b3baac504c20bcc154788ec9dec2",
         "packages/react-form/tests/public/field-components/FieldComponents.tsx": "ff5941bc4b1060841a0208d10037c762933f92fa3dbdb671489877fb3d550c1d",
+        "packages/react-form/tests/public/field-components/FieldWithRef.tsx": "608ecf920ee40474367e015522573a884ecf951b3f8bfbf01a896b65dd4426cf",
         "packages/react-form/tests/public/field-components/FormField.test-d.tsx": "9e67e833a9db4a415206737a5c2575ea16f32c67bc50765f82c0951beb3174c1",
         "packages/react-form/tests/public/field-components/GroupedFields.tsx": "786b01eedccdc6069b0c90519111c8c53e2ca3dc6b0be16c6429a6755b8a819a",
         "packages/react-form/tests/public/field-components/NestedFields.tsx": "8386425aa0af9a6c16a066e36af7b9ae1a06136d252c2ade954bf21009c80903",
@@ -468,7 +469,7 @@
         "packages/react-form/tests/public/field-components/SiblingForms.tsx": "171582aa1e4040ec1f41be1639792dcf81aadc322c4c27bb3b509e020ce34184",
         "packages/react-form/tests/public/field-components/StatefulField.tsx": "1d79bf138d52e50a9b12e5ddb23a462296a1edb2541a53cba2682710fa9358f5",
         "packages/react-form/tests/public/field-components/WrappedFields.test-d.tsx": "2e218c045d29e2be75ad36744ae2fd2877d0d6ba1e685339ce2bb520eb127a0e",
-        "packages/react-form/tests/public/field-components/field-components.spec.tsx": "635215c20cc06b28515a68c3470808aa6db5de67634aa45f6d0fa2e98c9395fd",
+        "packages/react-form/tests/public/field-components/field-components.spec.tsx": "c55152cb994d812c1207f2f4788f6d41849afff529d17c9d3cb4abfda9f6168e",
         "packages/react-form/tests/public/field-groups/BoundFieldMeta.tsx": "c911b650ae443f5fa1b7accf9e5c0917b45b57b937764bf4932691701f674094",
         "packages/react-form/tests/public/field-groups/DiscriminatedFieldGroupProps.test-d.tsx": "c733ab3dd7b8f7016e44b1f2e68a65630035e2634e485602fb7dbc3613012ee6",
         "packages/react-form/tests/public/field-groups/MemoizedFieldGroup.tsx": "c92a51ac28a42f337a0dce51867eb3d07773cca0ff79a39994278c087fa848dc",
@@ -588,15 +589,15 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "4442af773756545e0574547f5a5336dfaf4d1d76",
+      "head": "ced27c5bdfd08ee46299bb57cf9847bfab57d213",
       "outcome": "no-change",
-      "reason": "Only library_version changed to target the upcoming 2.0.0-alpha.5 release. The existing guidance and planning records already cover injected array subscriptions, component registration and reusable field types.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Changed: packages/form-core/skills/form-options/SKILL.md, packages/react-form/skills/app-forms/SKILL.md, packages/react-form/skills/arrays/SKILL.md, packages/react-form/skills/splitting-forms/SKILL.md, packages/react-form/skills/subscriptions/SKILL.md at 4442af773756545e0574547f5a5336dfaf4d1d76"
+        "Changed: packages/react-form/src/AppForm/fieldComponentBindings.lib.tsx, packages/react-form/tests/public/field-components/FieldWithRef.tsx, packages/react-form/tests/public/field-components/field-components.spec.tsx at ced27c5bdfd08ee46299bb57cf9847bfab57d213"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "603ef2093919083e3e322329aad071b0a227a40067b0ac8ca841149c36f329ef",
+      "fingerprint": "267723402c49ce56630fcbf8665f4c1939ff4177e9cbc425678a97c48884eb4b",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
@@ -638,7 +639,7 @@
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "9cfc68efbb9a923794ddce7ee7db529412f25382702ccfa538b8c26badf144f7",
         "packages/react-form/src/AppForm/componentMap.public.ts": "a80603f7e4b3c4b23908327d5594da7a4d0c4e3b48371dd5447fb1d045d5f568",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "5287f8b09533e51afaddc149acf34077e889dd7f4b39f6c2ad27d3273e24e6d3",
-        "packages/react-form/src/AppForm/fieldComponentBindings.lib.tsx": "a1b04f67c86f74e981adf6c99b88a6d4a4384d58ce6124d19f0bceeaa92147e7",
+        "packages/react-form/src/AppForm/fieldComponentBindings.lib.tsx": "0ceab629bd911473e49fabae551bd127a49105022356cf9fd05eaac86726fff6",
         "packages/react-form/src/AppForm/helpers/fieldComponent.lib.ts": "ba87bfe11d76cf9447f975d4ed4b6ffae8ce70df0c79a926daf79244e8665e4f",
         "packages/react-form/src/AppForm/helpers/fieldComponent.public.ts": "f9948f74ad9c257b349b04deed37af9f41824939efb84ec4fb62fd2b3ab28e92",
         "packages/react-form/src/AppForm/helpers/formComponent.public.ts": "d6335811c30db585279bbf9a76f6453ce91a41882f0d1a3fc9d7f4f9d5c32a8a",
@@ -658,6 +659,7 @@
         "packages/react-form/tests/public/field-components/FieldComponentInjection.test-d.tsx": "f66496cec08c05748d5e757d6297c79e4dfc1ea54b7faecd1c22adbb12736099",
         "packages/react-form/tests/public/field-components/FieldComponents.test-d.tsx": "9ecb2aa2403bf98fb2895607dd85be53cf53b3baac504c20bcc154788ec9dec2",
         "packages/react-form/tests/public/field-components/FieldComponents.tsx": "ff5941bc4b1060841a0208d10037c762933f92fa3dbdb671489877fb3d550c1d",
+        "packages/react-form/tests/public/field-components/FieldWithRef.tsx": "608ecf920ee40474367e015522573a884ecf951b3f8bfbf01a896b65dd4426cf",
         "packages/react-form/tests/public/field-components/FormField.test-d.tsx": "9e67e833a9db4a415206737a5c2575ea16f32c67bc50765f82c0951beb3174c1",
         "packages/react-form/tests/public/field-components/GroupedFields.tsx": "786b01eedccdc6069b0c90519111c8c53e2ca3dc6b0be16c6429a6755b8a819a",
         "packages/react-form/tests/public/field-components/NestedFields.tsx": "8386425aa0af9a6c16a066e36af7b9ae1a06136d252c2ade954bf21009c80903",
@@ -667,7 +669,7 @@
         "packages/react-form/tests/public/field-components/SiblingForms.tsx": "171582aa1e4040ec1f41be1639792dcf81aadc322c4c27bb3b509e020ce34184",
         "packages/react-form/tests/public/field-components/StatefulField.tsx": "1d79bf138d52e50a9b12e5ddb23a462296a1edb2541a53cba2682710fa9358f5",
         "packages/react-form/tests/public/field-components/WrappedFields.test-d.tsx": "2e218c045d29e2be75ad36744ae2fd2877d0d6ba1e685339ce2bb520eb127a0e",
-        "packages/react-form/tests/public/field-components/field-components.spec.tsx": "635215c20cc06b28515a68c3470808aa6db5de67634aa45f6d0fa2e98c9395fd",
+        "packages/react-form/tests/public/field-components/field-components.spec.tsx": "c55152cb994d812c1207f2f4788f6d41849afff529d17c9d3cb4abfda9f6168e",
         "packages/react-form/tests/public/form-components/DiscriminatedFormProps.test-d.tsx": "b3f90eba3e1f4a293d753bd8bac2e131ef901732862ee58a0267652ce45a4a22",
         "packages/react-form/tests/public/form-components/FormComponentProps.test-d.tsx": "b13426cca1cbdec929d6b76582139105020a7a7654c0407fdb7b574f7e7769d4",
         "packages/react-form/tests/public/form-components/FormComponentStatus.tsx": "f7b426c503847000c9a1e7a7386f4a34c72d311ae53b55f041589548b21108fd",
@@ -703,15 +705,15 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "4ebf0a046678b337ca9c4b7bbb243fa76f4c201ec7fd7f8ca9733f1713c957f6",
         "packages/react-form/tests/submit-return.test-d.tsx": "22e459f8dc4997d7e2a4e8b708c12f8d74e5d8528df230b94123d301c40897b1"
       },
-      "head": "4442af773756545e0574547f5a5336dfaf4d1d76",
+      "head": "ced27c5bdfd08ee46299bb57cf9847bfab57d213",
       "outcome": "no-change",
-      "reason": "Only library_version changed to target the upcoming 2.0.0-alpha.5 release. The existing guidance and planning records already cover injected array subscriptions, component registration and reusable field types.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Changed: packages/react-form/skills/app-forms/SKILL.md at 4442af773756545e0574547f5a5336dfaf4d1d76"
+        "Changed: packages/react-form/src/AppForm/fieldComponentBindings.lib.tsx, packages/react-form/tests/public/field-components/FieldWithRef.tsx, packages/react-form/tests/public/field-components/field-components.spec.tsx at ced27c5bdfd08ee46299bb57cf9847bfab57d213"
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
-      "fingerprint": "195ffeed58b968e847da6d896d29cfa3bea65d90b567d4539253b1efa2d3f1da",
+      "fingerprint": "edaae373429e4a01bfa8c7cf720606cc6164d4858f5df3af59483b7b14a4ea9a",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
@@ -731,13 +733,13 @@
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440",
         "packages/react-form/tests/public/field-components/ArraySummary.tsx": "9f4acd2df3b15e9440dc79e21491191dc6ee42d086c26740e245ce8fab2517e7",
-        "packages/react-form/tests/public/field-components/field-components.spec.tsx": "635215c20cc06b28515a68c3470808aa6db5de67634aa45f6d0fa2e98c9395fd"
+        "packages/react-form/tests/public/field-components/field-components.spec.tsx": "c55152cb994d812c1207f2f4788f6d41849afff529d17c9d3cb4abfda9f6168e"
       },
-      "head": "4442af773756545e0574547f5a5336dfaf4d1d76",
+      "head": "ced27c5bdfd08ee46299bb57cf9847bfab57d213",
       "outcome": "no-change",
-      "reason": "Only library_version changed to target the upcoming 2.0.0-alpha.5 release. The existing guidance and planning records already cover injected array subscriptions, component registration and reusable field types.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Changed: packages/react-form/skills/arrays/SKILL.md at 4442af773756545e0574547f5a5336dfaf4d1d76"
+        "Changed: packages/react-form/tests/public/field-components/field-components.spec.tsx at ced27c5bdfd08ee46299bb57cf9847bfab57d213"
       ]
     },
     "skill:packages/react-form/skills/async-initial-values/SKILL.md": {
@@ -814,7 +816,7 @@
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "96911b13dce950f252905f7eea5da893d3c5ace0d670030053e77ac54882ecef",
+      "fingerprint": "eac1e1d68ffa4a3a4528c96b85fea14c37c354fb35ac23b5576bda0797e7e25a",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "docs/framework/react/guides/form-state.md": "c44d401a7772f9f77587f47156f2d6e479cecd8ecf91a82a20d54eec8c1b26a6",
@@ -833,13 +835,13 @@
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
         "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440",
         "packages/react-form/tests/public/field-components/ArraySummary.tsx": "9f4acd2df3b15e9440dc79e21491191dc6ee42d086c26740e245ce8fab2517e7",
-        "packages/react-form/tests/public/field-components/field-components.spec.tsx": "635215c20cc06b28515a68c3470808aa6db5de67634aa45f6d0fa2e98c9395fd"
+        "packages/react-form/tests/public/field-components/field-components.spec.tsx": "c55152cb994d812c1207f2f4788f6d41849afff529d17c9d3cb4abfda9f6168e"
       },
-      "head": "4442af773756545e0574547f5a5336dfaf4d1d76",
+      "head": "ced27c5bdfd08ee46299bb57cf9847bfab57d213",
       "outcome": "no-change",
-      "reason": "Only library_version changed to target the upcoming 2.0.0-alpha.5 release. The existing guidance and planning records already cover injected array subscriptions, component registration and reusable field types.",
+      "reason": "Trivial changes",
       "evidence": [
-        "Changed: packages/react-form/skills/subscriptions/SKILL.md at 4442af773756545e0574547f5a5336dfaf4d1d76"
+        "Changed: packages/react-form/tests/public/field-components/field-components.spec.tsx at ced27c5bdfd08ee46299bb57cf9847bfab57d213"
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
