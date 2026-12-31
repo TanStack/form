@@ -411,19 +411,16 @@ Finally, the `action` will be called when the form submits.
 
 ```tsx
 // routes/_index/route.tsx
-import {
-  Form,
-  mergeForm,
-  useActionData,
-  useForm,
-  useSelector,
-  useTransform,
-} from '@tanstack/react-form'
+import { Form, useActionData } from '@remix-run/react'
 import {
   ServerValidateError,
   createServerValidate,
   formOptions,
   initialFormState,
+  mergeForm,
+  useForm,
+  useSelector,
+  useTransform,
 } from '@tanstack/react-form-remix'
 
 import type { ActionFunctionArgs } from '@remix-run/node'
