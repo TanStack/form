@@ -13,6 +13,8 @@ requires: []
 sources:
   - TanStack/form:INVARIANTS.md
   - TanStack/form:docs/overview.md
+  - TanStack/form:docs/splitting-forms.md
+  - TanStack/form:docs/framework/react/guides/ui-libraries.md
   - TanStack/form:docs/framework/react/guides/splitting-forms.md
   - TanStack/form:docs/framework/react/guides/form-components.md
   - TanStack/form:docs/framework/react/guides/handling-submissions.md
@@ -66,17 +68,17 @@ When present, always define `defaultValues`, `validators`, and `onSubmitMeta` in
 
 ## Extract a control by value type
 
-Use `ReactFormField<T>` when a control needs to read and update one value type at any field path. No component registration or context is needed.
+Use `FormField<T>` when a control needs to read and update one value type at any field path. No component registration or context is needed.
 
 ```tsx
 // TextField.tsx
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 export function TextField({
   field,
   label,
 }: {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }) {
   return (
@@ -93,7 +95,7 @@ export function TextField({
 }
 ```
 
-`ReactFormField<string>` preserves the string value for reads and updates while erasing error types and owning form types. Keep logic that needs those specific types at the concrete field or form boundary. A number-valued field cannot be passed to this text control.
+`FormField<string>` preserves the string value for reads and updates while erasing error types and owning form types. Keep logic that needs those specific types at the concrete field or form boundary. A number-valued field cannot be passed to this text control.
 
 Field and form-group APIs expose `name` as `string`, including concrete fields and groups. Field creation still checks the supplied path and infers its value type. Use known paths or typed path expressions when rendering subfields; `field.name` does not retain a literal path type.
 
@@ -175,10 +177,10 @@ For schema helpers and default-value inference, load `@tanstack/form-core#form-o
 
 - Keep `useForm` in the parent. Creating another form inside a section gives it separate values and a separate submission lifecycle, so the parent no longer owns all edits.
 - Use `ReactForm<typeof options>` for sections that read known field paths. Bare `ReactForm` defaults to `any`; reserve it for controls that only need general operations or status.
-- Use `ReactFormField<T>` for a value-specific control. Bare `ReactFormField` defaults to `any`, so it cannot check the control's value-specific reads and writes.
+- Use `ReadonlyFormField` from `@tanstack/react-form` for an error display that accepts any field. Use `ReadonlyFormField<string>` for a character counter. For editors that write only some of the values they read, see `FormField<TRead, TWrite>` in `@tanstack/form-core#form-options`.
 - Let form creation and options helpers infer their library-managed generic arguments. The utility type arguments shown here describe component props; they do not replace inference at those calls.
 
-The [splitting guide](https://github.com/TanStack/form/blob/alpha/docs/framework/react/guides/splitting-forms.md) and [form and field annotation types](https://github.com/TanStack/form/blob/alpha/packages/react-form/src/types.public.ts) establish these contracts for v2.0.0-alpha.3.
+The [splitting guide](https://github.com/TanStack/form/blob/alpha/docs/framework/react/guides/splitting-forms.md), [form types](https://github.com/TanStack/form/blob/alpha/packages/react-form/src/types.public.ts) and [field types](https://github.com/TanStack/form/blob/alpha/packages/form-core/src/FieldApi/FieldApi.public.ts) establish these contracts for v2.0.0-alpha.3.
 
 When a section must work across different parent form shapes or field paths, read [field groups](../field-groups/SKILL.md). When sections need independent wizard-step validation and submission, read [form groups](../form-groups/SKILL.md).
 

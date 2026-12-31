@@ -717,13 +717,13 @@ and read `validatorOutputs` in `onSubmit`, as described in
 Use `ReactForm` for form props. Choose the field prop type based on what the
 component does with the field.
 
-| Component needs       | Annotation                  |
-| --------------------- | --------------------------- |
-| Known form options    | `ReactForm<typeof options>` |
-| Any form              | `ReactForm`                 |
-| Edit a string field   | `FormField<string>`         |
-| Read a string field   | `ReadonlyFormField<string>` |
-| Read any field        | `ReadonlyFormField`         |
+| Component needs     | Annotation                  |
+| ------------------- | --------------------------- |
+| Known form options  | `ReactForm<typeof options>` |
+| Any form            | `ReactForm`                 |
+| Edit a string field | `FormField<string>`         |
+| Read a string field | `ReadonlyFormField<string>` |
+| Read any field      | `ReadonlyFormField`         |
 
 Other adapters provide their own types, such as `SolidForm`
 and `SolidFormField`.

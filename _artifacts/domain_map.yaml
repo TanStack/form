@@ -39,6 +39,7 @@ skills:
       - strictSchema
       - looseSchema
       - defaultValues
+      - FormField and ReadonlyFormField for reusable readers and writers
       - option reuse
       - reset a field while keeping its own errors
       - reset defaults, submission status and attempt counts after saving
@@ -227,9 +228,10 @@ skills:
       - optional field and form component registration
       - per-form fieldComponents on useAppForm and appFormOptions
       - getFormHookHelpers
-      - fieldComponent
+      - fieldComponent.create and fieldComponent.generic
+      - formHook.namespace for field and form components
       - formComponent
-      - nested component presets and inherited field or form context
+      - explicit field props in presets and owning form context
       - React.memo and React.lazy wrappers
       - appFormOptions
       - shared defaults
@@ -247,13 +249,13 @@ skills:
         status: active
       - mistake: Erase registered component value types
         mechanism: Unrestricted annotations or unsafe matching expose controls that cannot safely edit a field.
-        correct_pattern: Match the control value contract with strict or loose helpers and preserve inference.
+        correct_pattern: Choose a field prop that describes reads and writes. Use fieldComponent.generic when other props depend on the field value type.
         source: packages/react-form/tests/public/field-components/FieldComponents.test-d.tsx
         priority: HIGH
         status: active
       - mistake: Render injected controls without an owning field or form context
-        mechanism: Prepared controls read their API from context, including when rendered inside a preset.
-        correct_pattern: Render field controls inside an application field callback and form controls through a registered form component or below an owning form provider.
+        mechanism: A control accessed through a field needs that field above it. Prepared form components need an owning form provider.
+        correct_pattern: Render bound controls below their field, pass the field to imported controls, and render form controls through the form or below its provider.
         source: docs/framework/react/guides/form-components.md
         priority: HIGH
         status: active
@@ -385,6 +387,7 @@ skills:
       - field.store
       - field-group store
       - selector scope
+      - independent subscriptions for injected array controls
     type: framework
     failure_modes:
       - mistake: Render an imperative state snapshot
@@ -395,7 +398,7 @@ skills:
         status: active
       - mistake: Use ArrayField as a complete value subscription
         mechanism: Structural and optional metadata updates do not track every item edit.
-        correct_pattern: Select needed item values explicitly for totals or previews.
+        correct_pattern: Select needed item values explicitly or render a registered summary with an injected field.
         source: packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx
         priority: HIGH
         status: active
@@ -457,7 +460,7 @@ skills:
       - Reuse a field control by value type without binding it to one form shape or field path.
     covers:
       - ReactForm
-      - ReactFormField
+      - FormField and ReadonlyFormField props
       - typed form props
       - shared form instance
       - shared onSubmitMeta inference
@@ -473,15 +476,15 @@ skills:
         priority: HIGH
         status: active
       - mistake: Erase field value types in reusable controls
-        mechanism: Bare ReactFormField defaults to any and cannot check the value-specific reads and writes that a control requires.
-        correct_pattern: Use ReactFormField<T> for a reusable control and ReactForm<typeof options> for sections with known paths.
-        source: packages/react-form/src/types.public.ts
+        mechanism: A writer that accepts arbitrary strings cannot safely edit a field restricted to specific strings.
+        correct_pattern: Use FormField<T> for an editor and ReadonlyFormField<T> for a reader.
+        source: packages/form-core/src/FieldApi/FieldApi.public.ts
         priority: HIGH
         status: active
-      - mistake: Expect ReactFormField to retain concrete error types
+      - mistake: Expect FormField to retain concrete error types
         mechanism: The utility preserves the value type while erasing errors and owning form types. Field and group names are strings even on concrete APIs; creation still checks paths.
         correct_pattern: Keep logic needing specific errors or form paths at the concrete field or form boundary.
-        source: packages/react-form/src/types.public.ts
+        source: packages/form-core/src/FieldApi/FieldApi.public.ts
         priority: HIGH
         status: active
       - mistake: Add onSubmitMeta only where the parent form is created

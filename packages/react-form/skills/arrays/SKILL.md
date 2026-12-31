@@ -16,6 +16,10 @@ sources:
   - TanStack/form:docs/arrays.md
   - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
   - TanStack/form:packages/react-form/tests/public/array-field-subscriptions/*
+  - TanStack/form:packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts
+  - TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx
+  - TanStack/form:packages/react-form/tests/public/field-components/ArraySummary.tsx
+  - TanStack/form:packages/react-form/tests/public/field-components/field-components.spec.tsx
   - TanStack/form:packages/form-core/src/FormApi/array-methods.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts
   - TanStack/form:packages/form-core/src/deep-keys.public.ts
@@ -32,7 +36,7 @@ Choose whether one control edits the complete array or each item has its own fie
 | One control edits an entire array, such as a multi-select or tag picker | `form.Field`                         | `field.handleChange(nextArray)`                                                             |
 | Separate fields edit properties inside each row                         | `form.ArrayField` around item fields | Array mutation methods for structural edits; each item field's `handleChange` for its value |
 
-`ArrayField` subscribes to structural changes without rerendering the list for every item value change. Do not use its render callback as a live preview of all item values. For a derived total or preview, read [subscriptions](../subscriptions/SKILL.md).
+`ArrayField` subscribes to structural changes without rerendering the list for every item value change. Do not use its render callback as a live preview of all item values. For a derived total or preview, use a registered summary with an injected field or a separate subscription. See [subscriptions](../subscriptions/SKILL.md).
 
 ## Render rows with stable identity
 
