@@ -45,6 +45,8 @@ sources:
   - TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx
   - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:examples/react/large-form/src/hooks/form.tsx
+  - TanStack/form:examples/react/multi-step-wizard/src/hooks/form.tsx
+  - TanStack/form:examples/react/ui-integration-shadcn/src/components/form/form-ui/*
   - TanStack/form:examples/react/large-form/src/components/text-fields.tsx
   - TanStack/form:examples/react/ui-integration-shadcn/src/components/form/app-form.ts
   - TanStack/form:examples/react/ui-integration-shadcn/src/components/form/fields-ui/*

@@ -55,6 +55,16 @@ sources:
   - TanStack/form:packages/react-form/src/ReactForm/useForm.public.ts
   - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:packages/react-form/tests/public/field-state/FieldValues.test-d.tsx
+  - TanStack/form:packages/angular-form/tests/public/annotations/annotations.test-d.ts
+  - TanStack/form:packages/lit-form/tests/public/annotations/annotations.test-d.ts
+  - TanStack/form:packages/preact-form/tests/public/field-components/FieldAnnotations.test-d.tsx
+  - TanStack/form:packages/solid-form/tests/adapter.test-d.tsx
+  - TanStack/form:packages/svelte-form/tests/public/field-components/LooseFields.test-d.svelte
+  - TanStack/form:packages/svelte-form/tests/public/field-components/Bio.svelte
+  - TanStack/form:packages/svelte-form/tests/public/field-components/FieldSummary.svelte
+  - TanStack/form:packages/vue-form/tests/public/annotations/FormField.test-d.vue
+  - TanStack/form:packages/vue-form/tests/public/annotations/TextReader.test-d.vue
+  - TanStack/form:packages/vue-form/tests/public/annotations/TextEditor.test-d.vue
   - TanStack/form:packages/angular-form/src/inject-form.ts
   - TanStack/form:packages/angular-form/src/types.public.ts
   - TanStack/form:packages/lit-form/src/tanstack-form-controller.ts
@@ -154,7 +164,7 @@ Calling `handleSubmit()` starts an attempt even when `canSubmit` is false. If us
 
 ## Type a reusable field parameter
 
-Choose the type by what the function reads and writes. Import these types from `@tanstack/form-core`.
+Choose the type by what the function reads and writes. Import `FormField` and `ReadonlyFormField` from `@tanstack/form-core` or your adapter package. All adapters use the same field type names.
 
 - Use `ReadonlyFormField` for errors or metadata on any field. Its value is `unknown`. Use `ReadonlyFormField<string>` to read strings, including string literals. Both allow `handleBlur()` and `reset()`.
 - Use `FormField<string>` to read and write arbitrary strings. A field limited to `'draft' | 'published'` cannot accept every string.

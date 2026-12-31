@@ -19,6 +19,9 @@ sources:
   - TanStack/form:docs/framework/react/guides/form-components.md
   - TanStack/form:docs/framework/react/guides/handling-submissions.md
   - TanStack/form:examples/react/basic-splitting-form/src/*
+  - TanStack/form:examples/react/large-form/src/features/people/shared-form.tsx
+  - TanStack/form:examples/react/ui-integration-shadcn/src/app/booking/shared-form.tsx
+  - TanStack/form:examples/react/ui-integration-dnd-kit/src/twoLists/index.tsx
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
   - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts
   - TanStack/form:packages/form-core/src/types.lib.ts
