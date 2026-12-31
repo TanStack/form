@@ -12,36 +12,33 @@ import type {
 import type { InferredFormApi } from './VueForm/formApiTypes.public'
 
 /**
- * A type helper for forms passed to reusable Vue components.
+ * A type helper for forms passed to Vue components or utility functions.
  *
- * Use `VueForm<typeof options>` to retain the value type from reusable form
- * options. Use `VueForm` to accept any form from `useForm` or `useAppForm`.
+ * Use `TanStackForm` without a type argument to accept any form from
+ * `useForm` or `useAppForm`.
  *
- * @typeParam TOptions - The type of reusable form or app-form options.
- *
- * @example
- * ```vue
- * <script setup lang="ts">
- * // Accepts any Vue form.
- * defineProps<{ form: VueForm }>()
- * </script>
- * ```
+ * @typeParam TOptions - The type of the form options. Pass `typeof options`
+ * to infer field names and value types from the options returned by
+ * `formOptions` or `appFormOptions`.
  *
  * @example
  * ```vue
  * <script setup lang="ts">
- * // Keeps the value type from reusable form options.
- * const profileOptions = formOptions({
- *   defaultValues: { name: '' },
- * })
+ * const options = formOptions({ defaultValues: { name: '' } })
  *
- * type ProfileForm = VueForm<typeof profileOptions>
+ * type MyForm = TanStackForm<typeof options>
  *
- * defineProps<{ form: ProfileForm }>()
+ * defineProps<{ form: MyForm }>()
  * </script>
+ *
+ * <template>
+ *   <form.Subscribe :selector="(state) => state.values.name" v-slot="name">
+ *     <p>Hello, {{ name.trim() || 'guest' }}!</p>
+ *   </form.Subscribe>
+ * </template>
  * ```
  */
-export type VueForm<TOptions extends AnyFormOptions = any> =
+export type TanStackForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
     ? InferredFormApi<FormApi<any, any, any>, any>
     : TOptions extends FormOptions<
@@ -97,7 +94,7 @@ export type VueFormField<TValue = any> = FieldApi<
 /**
  * The core form API for any form value and error types.
  *
- * @deprecated Use {@link VueForm} for Vue form annotations.
+ * @deprecated Use {@link TanStackForm} for Vue form annotations.
  */
 export type AnyFormApi = FormApi<any, any, any>
 

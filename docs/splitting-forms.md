@@ -170,7 +170,7 @@ export function ProfileForm() {
 
 # Vue
 
-Vue's `VueForm` derives the form prop from the shared options. The result
+Vue's `TanStackForm` derives the form prop from the shared options. The result
 keeps the field names and values available to `form.Field` in the extracted
 component.
 
@@ -178,7 +178,7 @@ component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/vue-form'
-import type { VueForm } from '@tanstack/vue-form'
+import type { TanStackForm } from '@tanstack/vue-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -190,7 +190,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = VueForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```vue file="AddressFields.vue"
@@ -994,7 +994,7 @@ export function SubmitButton({ form }: { form: TanStackForm }) {
 
 # Vue
 
-Vue provides `VueForm` for form-level components. Pass the field from the
+Vue provides `TanStackForm` for form-level components. Pass the field from the
 `form.Field` slot to `FieldErrors`, and pass the form instance to
 `SubmitButton`.
 
@@ -1017,9 +1017,9 @@ defineProps<{ field: VueFormField }>()
 ```vue file="SubmitButton.vue"
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { VueForm } from '@tanstack/vue-form'
+import type { TanStackForm } from '@tanstack/vue-form'
 
-const props = defineProps<{ form: VueForm }>()
+const props = defineProps<{ form: TanStackForm }>()
 const form = computed(() => props.form)
 </script>
 

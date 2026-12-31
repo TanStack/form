@@ -353,8 +353,8 @@
           "label": "vue",
           "children": [
             {
-              "label": "VueForm<TOptions>",
-              "to": "framework/vue/reference/type-aliases/VueForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/vue/reference/type-aliases/TanStackForm"
             },
             {
               "label": "VueFormField<TValue>",
