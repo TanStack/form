@@ -95,7 +95,7 @@ export function ProfileForm() {
 
 # Preact
 
-Preact's `PreactForm` derives the form prop from the shared options. The
+Preact's `TanStackForm` derives the form prop from the shared options. The
 result keeps the field names and values available to `form.Field` in the
 extracted component.
 
@@ -103,7 +103,7 @@ extracted component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/preact-form'
-import type { PreactForm } from '@tanstack/preact-form'
+import type { TanStackForm } from '@tanstack/preact-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -115,7 +115,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = PreactForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```tsx file="AddressFields.tsx"
@@ -954,7 +954,7 @@ export function SubmitButton({ form }: { form: TanStackForm }) {
 
 # Preact
 
-Preact provides `PreactForm` for form-level components. Pass the field
+Preact provides `TanStackForm` for form-level components. Pass the field
 from `form.Field` to `FieldErrors`, and pass the form instance to
 `SubmitButton`.
 
@@ -973,9 +973,9 @@ export function FieldErrors({ field }: { field: PreactFormField }) {
 ```
 
 ```tsx file="SubmitButton.tsx"
-import type { PreactForm } from '@tanstack/preact-form'
+import type { TanStackForm } from '@tanstack/preact-form'
 
-export function SubmitButton({ form }: { form: PreactForm }) {
+export function SubmitButton({ form }: { form: TanStackForm }) {
   return (
     <form.Subscribe
       selector={(state) => [state.canSubmit, state.isSubmitting] as const}

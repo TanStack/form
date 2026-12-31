@@ -340,8 +340,8 @@
           "label": "preact",
           "children": [
             {
-              "label": "PreactForm<TOptions>",
-              "to": "framework/preact/reference/type-aliases/PreactForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/preact/reference/type-aliases/TanStackForm"
             },
             {
               "label": "PreactFormField<TValue>",

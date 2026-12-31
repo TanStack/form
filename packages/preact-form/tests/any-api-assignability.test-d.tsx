@@ -3,8 +3,8 @@ import { useForm } from '../src'
 import type {
   AnyFieldApi,
   AnyFormApi,
-  PreactForm,
   PreactFormField,
+  TanStackForm,
   ValidationIssue,
 } from '../src'
 
@@ -100,7 +100,7 @@ const fieldValidator = {
 
 declare function acceptAnyFormApi(form: AnyFormApi): void
 declare function acceptAnyFieldApi(field: AnyFieldApi): void
-declare function acceptPreactForm(form: PreactForm): void
+declare function acceptTanStackForm(form: TanStackForm): void
 declare function acceptPreactFormField(field: PreactFormField): void
 
 function AnyApiAssignabilityMatrix() {
@@ -126,13 +126,13 @@ function AnyApiAssignabilityMatrix() {
   })
 
   acceptAnyFormApi(formWithFormAndFieldErrors)
-  acceptPreactForm(formWithFormAndFieldErrors)
+  acceptTanStackForm(formWithFormAndFieldErrors)
   acceptAnyFormApi(formWithOnlyFormErrors)
-  acceptPreactForm(formWithOnlyFormErrors)
+  acceptTanStackForm(formWithOnlyFormErrors)
   acceptAnyFormApi(formWithOnlyFieldErrors)
-  acceptPreactForm(formWithOnlyFieldErrors)
+  acceptTanStackForm(formWithOnlyFieldErrors)
   acceptAnyFormApi(formWithoutErrors)
-  acceptPreactForm(formWithoutErrors)
+  acceptTanStackForm(formWithoutErrors)
 
   return (
     <>

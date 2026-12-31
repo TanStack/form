@@ -12,35 +12,31 @@ import type {
 import type { InferredFormApi } from './PreactForm/formApiTypes.public'
 
 /**
- * A type helper for forms passed to reusable Preact components.
+ * A type helper for forms passed to Preact components or utility functions.
  *
- * Use `PreactForm<typeof options>` to retain the value type from reusable form
- * options. Use `PreactForm` to accept any form from `useForm` or `useAppForm`.
+ * Use `TanStackForm` without a type argument to accept any form from
+ * `useForm` or `useAppForm`.
  *
- * @typeParam TOptions - The type of reusable form or app-form options.
+ * @typeParam TOptions - The type of the form options. Pass `typeof options`
+ * to infer field names and value types from the options returned by
+ * `formOptions` or `appFormOptions`.
  *
  * @example
  * ```tsx
- * // Accepts any Preact form.
- * function SharedForm({ form }: { form: PreactForm }) {
- *   // ...
- *   return null
- * }
+ * const options = formOptions({ defaultValues: { name: '' } })
  *
- * // Keeps the value type from reusable form options.
- * const profileOptions = formOptions({
- *   defaultValues: { name: '' },
- * })
+ * type MyForm = TanStackForm<typeof options>
  *
- * type ProfileForm = PreactForm<typeof profileOptions>
- *
- * function ProfileForm({ form }: { form: ProfileForm }) {
- *   // ...
- *   return null
+ * function Greeting({ form }: { form: MyForm }) {
+ *   return (
+ *     <form.Subscribe selector={(state) => state.values.name}>
+ *       {(name) => <p>Hello, {name.trim() || 'guest'}!</p>}
+ *     </form.Subscribe>
+ *   )
  * }
  * ```
  */
-export type PreactForm<TOptions extends AnyFormOptions = any> =
+export type TanStackForm<TOptions extends AnyFormOptions = any> =
   unknown extends TOptions
     ? InferredFormApi<FormApi<any, any, any>, any>
     : TOptions extends FormOptions<
@@ -95,7 +91,7 @@ export type PreactFormField<TValue = any> = FieldApi<
 /**
  * The core form API for any form value and error types.
  *
- * @deprecated Use {@link PreactForm} for Preact form annotations.
+ * @deprecated Use {@link TanStackForm} for Preact form annotations.
  */
 export type AnyFormApi = FormApi<any, any, any>
 
