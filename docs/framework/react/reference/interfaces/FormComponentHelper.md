@@ -3,7 +3,7 @@ id: FormComponentHelper
 title: FormComponentHelper
 ---
 
-Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:196](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L196)
+Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:205](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L205)
 
 Prepares reusable components to receive the form API from a registered form
 component.
@@ -18,7 +18,7 @@ Obtain this helper from `getFormHookHelpers().formComponent`.
 create<TComponent, TPropKey>(options): FormComponentRegistration<TComponent, TPropKey>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:233](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L233)
+Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:242](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L242)
 
 Injects the nearest registered form component's form API into the selected prop.
 

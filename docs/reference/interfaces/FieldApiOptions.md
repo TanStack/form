@@ -3,7 +3,7 @@ id: FieldApiOptions
 title: FieldApiOptions
 ---
 
-Defined in: [FieldApi/FieldApi.public.ts:516](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L516)
+Defined in: [FieldApi/FieldApi.public.ts:602](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L602)
 
 Options for naming a field, validating its value, and responding to events.
 
@@ -65,7 +65,7 @@ Library-managed. Do not specify explicitly.
 optional errorBoundary?: boolean;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:557](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L557)
+Defined in: [FieldApi/FieldApi.public.ts:643](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L643)
 
 Whether this field receives errors that form or form group validators
 report for its subfields. The boundary closest to the error path wins.
@@ -82,7 +82,7 @@ report for its subfields. The boundary closest to the error path wins.
 optional errorVisibility?: ErrorVisibilityFn<TFormData>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:549](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L549)
+Defined in: [FieldApi/FieldApi.public.ts:635](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L635)
 
 Controls whether this field shows its errors. Return `true` to show all
 of them or `false` to hide them all. Either way, `field.meta.original.errors`
@@ -106,7 +106,7 @@ optional listeners?: FieldListeners<TFieldData, TFieldValue, NoInfer<FallbackToV
 | ExtractValidatorSelfError<TFieldValidators, FieldValidators<any, any, any, any>>>>, TFormData, TFormError, NoInfer<TSubmitMeta>>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:597](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L597)
+Defined in: [FieldApi/FieldApi.public.ts:683](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L683)
 
 Callbacks that respond to field events. Return a promise for asynchronous
 work so the library can track it. Validation and submission continue
@@ -134,7 +134,7 @@ listeners: [
 name: TFieldName;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:535](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L535)
+Defined in: [FieldApi/FieldApi.public.ts:621](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L621)
 
 The field path, such as `users[0].name`. When configuring a field
 through a form group, use a path relative to the group.
@@ -147,7 +147,7 @@ through a form group, use a path relative to the group.
 optional validators?: TFieldValidators;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:577](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L577)
+Defined in: [FieldApi/FieldApi.public.ts:663](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L663)
 
 Validators for this field's value. Each entry can run a function or a
 Standard Schema. Keep the number of entries fixed while the field is mounted.

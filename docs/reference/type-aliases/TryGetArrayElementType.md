@@ -7,7 +7,7 @@ title: TryGetArrayElementType
 type TryGetArrayElementType<TValue> = unknown extends TValue ? unknown : TValue extends ReadonlyArray<infer TElement> ? TElement : never;
 ```
 
-Defined in: [deep-keys.public.ts:374](https://github.com/TanStack/form/blob/main/packages/form-core/src/deep-keys.public.ts#L374)
+Defined in: [deep-keys.public.ts:380](https://github.com/TanStack/form/blob/main/packages/form-core/src/deep-keys.public.ts#L380)
 
 Extracts the element types from mutable or readonly arrays and tuples.
 

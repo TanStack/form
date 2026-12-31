@@ -3,15 +3,11 @@ id: BaseFieldApi
 title: BaseFieldApi
 ---
 
-Defined in: [FieldApi/FieldApi.public.ts:292](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L292)
+Defined in: [FieldApi/FieldApi.public.ts:291](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L291)
 
 A field you can read, blur, or reset to its default value.
 
 You cannot assign a new value through this API.
-
-## Extended by
-
-- [`MutableFieldApi`](MutableFieldApi.md)
 
 ## Type Parameters
 
@@ -41,7 +37,7 @@ Library-managed. Do not specify explicitly.
 readonly errors: FieldErrors<TFieldError>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:327](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L327)
+Defined in: [FieldApi/FieldApi.public.ts:326](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L326)
 
 All errors on this field, or an empty array when `errorVisibility`
 hides them. This is the same as `meta.errors`.
@@ -56,7 +52,7 @@ Use `meta.original.errors` to read the field's errors regardless of `errorVisibi
 readonly form: TForm;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:294](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L294)
+Defined in: [FieldApi/FieldApi.public.ts:293](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L293)
 
 The form that owns this field.
 
@@ -68,7 +64,7 @@ The form that owns this field.
 handleBlur: () => void;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:333](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L333)
+Defined in: [FieldApi/FieldApi.public.ts:332](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L332)
 
 Marks the field as touched and blurred.
 Runs listeners and validators configured for blur.
@@ -85,7 +81,7 @@ Runs listeners and validators configured for blur.
 readonly meta: FieldMeta<TFieldError>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:319](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L319)
+Defined in: [FieldApi/FieldApi.public.ts:318](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L318)
 
 Interaction state and validation results for this field and its subfields.
 
@@ -97,7 +93,7 @@ Interaction state and validation results for this field and its subfields.
 readonly name: string;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:303](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L303)
+Defined in: [FieldApi/FieldApi.public.ts:302](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L302)
 
 The full path to this field in the form, such as `users[0].name`.
 
@@ -114,7 +110,7 @@ The full path to this field in the form, such as `users[0].name`.
 reset: (options?) => void;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:347](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L347)
+Defined in: [FieldApi/FieldApi.public.ts:346](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L346)
 
 Restores the default value and resets interaction state for this field
 and its subfields. Cancels pending validation and notifies reset listeners.
@@ -146,7 +142,7 @@ clears `isSelfTouched`.
 readonly store: ReadonlyAtom<FieldState<TRead, TFieldError>>;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:314](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L314)
+Defined in: [FieldApi/FieldApi.public.ts:313](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L313)
 
 A read-only [TanStack Store](https://tanstack.com/store/latest/docs/overview)
 containing the field's current value and metadata.
@@ -161,6 +157,6 @@ Use this store to subscribe to changes in the field's state.
 readonly value: TRead;
 ```
 
-Defined in: [FieldApi/FieldApi.public.ts:306](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L306)
+Defined in: [FieldApi/FieldApi.public.ts:305](https://github.com/TanStack/form/blob/main/packages/form-core/src/FieldApi/FieldApi.public.ts#L305)
 
 The current value at this field's path.

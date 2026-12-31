@@ -5,6 +5,7 @@ title: "@tanstack/react-form"
 
 ## Classes
 
+- [FieldComponentSpecialization](classes/FieldComponentSpecialization.md)
 - [ReadonlyStore](classes/ReadonlyStore.md)
 - [Store](classes/Store.md)
 
@@ -56,8 +57,11 @@ title: "@tanstack/react-form"
 - [AnyReactFormComponentMap](type-aliases/AnyReactFormComponentMap.md)
 - [BoundFormComponents](type-aliases/BoundFormComponents.md)
 - [CompatibleFormComponents](type-aliases/CompatibleFormComponents.md)
+- [ComponentNamespace](type-aliases/ComponentNamespace.md)
 - [DefaultReactFormComponentMap](type-aliases/DefaultReactFormComponentMap.md)
 - [DefineFieldGroupFn](type-aliases/DefineFieldGroupFn.md)
+- [FieldComponentFromDefinition](type-aliases/FieldComponentFromDefinition.md)
+- [FieldComponentRegistration](type-aliases/FieldComponentRegistration.md)
 - [FieldGroupFieldBindingsOf](type-aliases/FieldGroupFieldBindingsOf.md)
 - [FieldGroupFieldComponentsOf](type-aliases/FieldGroupFieldComponentsOf.md)
 - [FieldGroupFieldsOf](type-aliases/FieldGroupFieldsOf.md)
@@ -67,13 +71,13 @@ title: "@tanstack/react-form"
 - [FieldGroupSubscribeProps](type-aliases/FieldGroupSubscribeProps.md)
 - [FieldGroupWithFieldsFn](type-aliases/FieldGroupWithFieldsFn.md)
 - [FormComponentProps](type-aliases/FormComponentProps.md)
+- [GenericFieldComponentBase](type-aliases/GenericFieldComponentBase.md)
+- [GenericFieldComponentRegistration](type-aliases/GenericFieldComponentRegistration.md)
 - [Observer](type-aliases/Observer.md)
 - [ReactComponentTree](type-aliases/ReactComponentTree.md)
 - [ReactFieldGroup](type-aliases/ReactFieldGroup.md)
 - [ReactForm](type-aliases/ReactForm.md)
 - [ReactFormArrayFieldComponent](type-aliases/ReactFormArrayFieldComponent.md)
-- [ReactFormComponents](type-aliases/ReactFormComponents.md)
-- [ReactFormField](type-aliases/ReactFormField.md)
 - [ReactFormFieldComponent](type-aliases/ReactFormFieldComponent.md)
 - [ReactFormGroupArrayFieldComponent](type-aliases/ReactFormGroupArrayFieldComponent.md)
 - [ReactFormGroupSubscribeComponent](type-aliases/ReactFormGroupSubscribeComponent.md)

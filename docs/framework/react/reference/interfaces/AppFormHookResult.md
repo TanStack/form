@@ -3,7 +3,7 @@ id: AppFormHookResult
 title: AppFormHookResult
 ---
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:126](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L126)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:123](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L123)
 
 App Form hooks and helpers bound to the components registered with
 `createFormHook`.
@@ -24,7 +24,7 @@ Library-managed. Do not specify explicitly.
 appFormOptions: AppFormOptionsApi<TComponents>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:153](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L153)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:150](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L150)
 
 Defines reusable form options that retain the components registered with
 `createFormHook`.
@@ -58,7 +58,7 @@ function NameField({ form }: { form: ProfileForm }) {
 defineAppFieldGroup: DefineFieldGroupFn<TComponents["fieldComponents"]>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:192](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L192)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:189](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L189)
 
 Defines a field group whose fields expose the field components registered
 with `createFormHook`.
@@ -106,7 +106,7 @@ function PasswordFields({ fields }: PasswordFieldsProps) {
 useAppForm: UseAppFormHook<TComponents>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:215](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L215)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:212](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L212)
 
 Creates a React form API extended with the field and form components
 registered with `createFormHook`.

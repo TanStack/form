@@ -3,7 +3,7 @@ id: ReactFormArrayFieldProps
 title: ReactFormArrayFieldProps
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:151](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L151)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:199](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L199)
 
 ## Extends
 
@@ -55,7 +55,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:151](https:/
 children: (fieldApi) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:141](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L141)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:189](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L189)
 
 #### Parameters
 
@@ -81,7 +81,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:141](https:/
 optional subscribeToMeta?: boolean;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:186](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L186)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:234](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L234)
 
 Whether `ArrayField` also re-renders when the array field's meta changes.
 

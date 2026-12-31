@@ -3,7 +3,7 @@ id: ReactFormGroupProps
 title: ReactFormGroupProps
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:340](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L340)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:388](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L388)
 
 ## Extends
 
@@ -51,7 +51,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:340](https:/
 children: (groupApi) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:364](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L364)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:412](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L412)
 
 #### Parameters
 

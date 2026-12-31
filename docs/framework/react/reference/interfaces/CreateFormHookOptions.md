@@ -3,7 +3,7 @@ id: CreateFormHookOptions
 title: CreateFormHookOptions
 ---
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:67](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L67)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:64](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L64)
 
 Configures the components and reusable defaults returned by
 `createFormHook`.
@@ -17,14 +17,13 @@ with `value` and `behaviour`.
 ## Example
 
 ```tsx
+const { formHook } = getFormHookHelpers()
 const { useAppForm } = createFormHook({
   formComponents: {
     SubmitButton,
   },
   fieldComponents: {
-    inputs: {
-      TextField,
-    },
+    inputs: formHook.namespace({ TextField }),
   },
   defaultOptions: {
     forms: {
@@ -39,7 +38,6 @@ const { useAppForm } = createFormHook({
   },
 })
 
-// Form components are flat; field components retain their namespaces:
 // <form.SubmitButton />
 // <field.inputs.TextField />
 ```
@@ -48,7 +46,7 @@ const { useAppForm } = createFormHook({
 
 ### TFormComponents
 
-`TFormComponents` *extends* [`ReactFormComponents`](../type-aliases/ReactFormComponents.md) = `Record`\<`never`, `never`\>
+`TFormComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md) = `Record`\<`never`, `never`\>
 
 Library-managed. Do not specify explicitly.
 
@@ -66,7 +64,7 @@ Library-managed. Do not specify explicitly.
 optional defaultOptions?: TanStackFormDefaultOptions;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:89](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L89)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:86](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L86)
 
 Setup-time defaults for forms, rendered fields and array fields, and form
 groups. Field defaults also apply to group subfields rendered through
@@ -86,7 +84,7 @@ or `localFirst`. Bare defaults use `replaceDefault`.
 optional fieldComponents?: TFieldComponents;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:77](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L77)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:74](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L74)
 
 ***
 
@@ -96,4 +94,4 @@ Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:77](https:
 optional formComponents?: TFormComponents & CompatibleFormComponents<NoInfer<TFormComponents>, TFormComponents, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:71](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L71)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:68](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L68)

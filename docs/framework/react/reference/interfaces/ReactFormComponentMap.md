@@ -3,13 +3,13 @@ id: ReactFormComponentMap
 title: ReactFormComponentMap
 ---
 
-Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:29](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L29)
+Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:30](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L30)
 
 ## Type Parameters
 
 ### TFormComponents
 
-`TFormComponents` *extends* [`ReactFormComponents`](../type-aliases/ReactFormComponents.md)
+`TFormComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
 
 ### TFieldComponents
 
@@ -23,7 +23,7 @@ Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:29](https://
 readonly fieldComponents: TFieldComponents;
 ```
 
-Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:36](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L36)
+Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:37](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L37)
 
 Components and component namespaces exposed on each App Field API.
 
@@ -35,6 +35,6 @@ Components and component namespaces exposed on each App Field API.
 readonly formComponents: TFormComponents;
 ```
 
-Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:34](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L34)
+Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:35](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L35)
 
 Components exposed on each App Form API.

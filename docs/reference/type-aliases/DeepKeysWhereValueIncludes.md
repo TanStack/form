@@ -7,7 +7,7 @@ title: DeepKeysWhereValueIncludes
 type DeepKeysWhereValueIncludes<TData, TValue> = DeepKeysAndValues<TData> extends infer TDeepKeyAndValue ? TDeepKeyAndValue extends AnyDeepKeyAndValue ? unknown extends TDeepKeyAndValue["value"] ? TDeepKeyAndValue["key"] : Extract<NonNullable<TDeepKeyAndValue["value"]>, TValue> extends never ? never : TDeepKeyAndValue["key"] : never : never;
 ```
 
-Defined in: [deep-keys.public.ts:351](https://github.com/TanStack/form/blob/main/packages/form-core/src/deep-keys.public.ts#L351)
+Defined in: [deep-keys.public.ts:357](https://github.com/TanStack/form/blob/main/packages/form-core/src/deep-keys.public.ts#L357)
 
 Selects field paths by matching their value types against `TValue`.
 

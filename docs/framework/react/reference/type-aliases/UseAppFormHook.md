@@ -7,7 +7,7 @@ title: UseAppFormHook
 type UseAppFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta, TLocalFields>(options) => TanStackFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, WithLocalFields<TComponents, TLocalFields>>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:92](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L92)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:89](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L89)
 
 ## Type Parameters
 

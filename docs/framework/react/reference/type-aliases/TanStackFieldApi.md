@@ -4,10 +4,10 @@ title: TanStackFieldApi
 ---
 
 ```ts
-type TanStackFieldApi<TFieldValue, TFieldError, TForm, TFieldComponents> = FieldApi<TFieldValue, TFieldError, TForm> & FieldComponentsMatchingType<TFieldComponents, TFieldValue>;
+type TanStackFieldApi<TFieldValue, TFieldError, TForm, TFieldComponents> = FieldApi<TFieldValue, TFieldError, TForm> & FieldComponentsMatchingType<TFieldComponents, FieldApi<TFieldValue, TFieldError, TForm>>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:85](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L85)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:130](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L130)
 
 ## Type Parameters
 

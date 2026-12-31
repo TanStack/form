@@ -3,7 +3,7 @@ id: ReactFormFieldProps
 title: ReactFormFieldProps
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:116](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L116)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:164](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L164)
 
 ## Extends
 
@@ -59,7 +59,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:116](https:/
 children: (fieldApi) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:141](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L141)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:189](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L189)
 
 #### Parameters
 
