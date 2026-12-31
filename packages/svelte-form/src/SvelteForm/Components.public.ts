@@ -48,8 +48,8 @@ type CompatibleFieldKey<TKey, TComponent, TTargetValue> = [TComponent] extends [
       ? TKey
       : never
     : never
-  : [TComponent] extends [AcceptsFieldBrand<infer TLoose>]
-    ? [TTargetValue] extends [TLoose]
+  : [TComponent] extends [AcceptsFieldBrand<infer TField>]
+    ? FieldApi<TTargetValue, any, any> extends TField
       ? TKey
       : never
     : TKey
@@ -72,11 +72,9 @@ type FilteredFieldComponents<
 type FieldComponentsMatchingType<
   TFieldComponents extends SvelteComponentTree,
   TTargetValue,
-> = unknown extends TTargetValue
+> = string extends keyof TFieldComponents
   ? TFieldComponents
-  : string extends keyof TFieldComponents
-    ? TFieldComponents
-    : FilteredFieldComponents<TFieldComponents, TTargetValue>
+  : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
 export type InferredFieldApi<
   TFieldValue,

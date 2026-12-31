@@ -854,17 +854,17 @@ export function nameField(form: ProfileForm) {
 
 # Svelte
 
-Type the Svelte component's field prop as `SvelteFormField<string>`, then pass it
+Type the Svelte component's field prop as `FormField<string>`, then pass it
 the field from the `form.Field` snippet.
 
 <!-- ::start:tabs variant="files" -->
 
 ```svelte file="TextField.svelte"
 <script lang="ts">
-  import type { SvelteFormField } from '@tanstack/svelte-form'
+  import type { FormField } from '@tanstack/svelte-form'
 
   interface Props {
-    field: SvelteFormField<string>
+    field: FormField<string>
     label: string
   }
 
@@ -1172,9 +1172,9 @@ from the `form.Field` snippet to `FieldErrors`, and pass the form instance to
 
 ```svelte file="FieldErrors.svelte"
 <script lang="ts">
-  import type { SvelteFormField } from '@tanstack/svelte-form'
+  import type { ReadonlyFormField } from '@tanstack/svelte-form'
 
-  const { field }: { field: SvelteFormField } = $props()
+  const { field }: { field: ReadonlyFormField } = $props()
 </script>
 
 <small role="alert" aria-live="polite">

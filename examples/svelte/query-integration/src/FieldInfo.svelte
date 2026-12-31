@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { SvelteFormField } from '@tanstack/svelte-form'
+  import type { ReadonlyFormField } from '@tanstack/svelte-form'
 
-  const { field }: { field: SvelteFormField } = $props()
+  const { field }: { field: ReadonlyFormField } = $props()
 </script>
 
 {#if field.meta.isInvalid}

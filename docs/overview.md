@@ -882,10 +882,10 @@ In the example below, you can see TanStack Form in action with the Svelte framew
 
 ```svelte file="TextInput.svelte"
 <script lang="ts">
-  import type { SvelteFormField } from '@tanstack/svelte-form'
+  import type { FormField } from '@tanstack/svelte-form'
 
   // This file provides the UI. Use any UI library you prefer.
-  const { field }: { field: SvelteFormField<string> } = $props()
+  const { field }: { field: FormField<string> } = $props()
 </script>
 
 <input
@@ -899,10 +899,10 @@ In the example below, you can see TanStack Form in action with the Svelte framew
 
 ```svelte file="FieldInfo.svelte"
 <script lang="ts">
-  import type { SvelteFormField } from '@tanstack/svelte-form'
+  import type { ReadonlyFormField } from '@tanstack/svelte-form'
 
   // This file provides the UI. Use any UI library you prefer.
-  const { field }: { field: SvelteFormField } = $props()
+  const { field }: { field: ReadonlyFormField } = $props()
 </script>
 
 {#if !field.meta.isValid}

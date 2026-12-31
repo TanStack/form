@@ -88,36 +88,6 @@ export type TanStackForm<
       : never
 
 /**
- * A type helper for fields passed to reusable Svelte components.
- *
- * The field can come from any form, as long as its value matches the specified
- * type. Omit the type argument to accept any field value.
- *
- * @typeParam TValue - The field value type accepted by the component.
- *
- * @example
- * ```svelte
- * <script lang="ts">
- *   // Accepts a field with any value type.
- *   const { field }: { field: SvelteFormField } = $props()
- * </script>
- * ```
- *
- * @example
- * ```svelte
- * <script lang="ts">
- *   // Accepts a boolean field.
- *   const { field }: { field: SvelteFormField<boolean> } = $props()
- * </script>
- * ```
- */
-export type SvelteFormField<TValue = any> = FieldApi<
-  TValue,
-  any,
-  FormApi<any, any, any>
->
-
-/**
  * The core form API for any form value and error types.
  *
  * @deprecated Use {@link TanStackForm} for Svelte form annotations.
@@ -127,6 +97,6 @@ export type AnyFormApi = FormApi<any, any, any>
 /**
  * A core field API for any field name, value, and error types.
  *
- * @deprecated Use {@link SvelteFormField} for Svelte field annotations.
+ * @deprecated Use `ReadonlyFormField` for readers or `FormField` for editors.
  */
 export type AnyFieldApi = FieldApi<any, any, FormApi<any, any, any>>

@@ -421,8 +421,12 @@
               "to": "framework/svelte/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "SvelteFormField<TValue>",
-              "to": "framework/svelte/reference/type-aliases/SvelteFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         }
