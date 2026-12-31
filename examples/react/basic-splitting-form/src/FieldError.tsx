@@ -1,7 +1,7 @@
-import type { ReactFormField } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
 interface FieldInfoProps {
-  field: ReactFormField
+  field: ReadonlyFormField
 }
 
 export function FieldError({ field }: FieldInfoProps) {

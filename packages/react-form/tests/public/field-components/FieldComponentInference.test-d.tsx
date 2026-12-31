@@ -1,220 +1,214 @@
 import React from 'react'
 import { expectTypeOf } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactFormField } from '../../../src'
-
-function Description(props: { label: string }) {
-  return props.label
-}
-
-function OptionalText(props: {
-  source?: ReactFormField<string> | null
-  label: string
-}) {
-  return props.label
-}
-
-function TextWithAnyProp(props: {
-  field: ReactFormField<string>
-  extra: any
-  label: string
-}) {
-  return props.label
-}
-
-function AnyField(props: { field: ReactFormField<any>; label: string }) {
-  return props.label
-}
-
-function AgreeingFields(props: {
-  first: ReactFormField<string>
-  second?: ReactFormField<string> | null
-  label: string
-}) {
-  return props.label
-}
-
-function UnionValue(props: { field: ReactFormField<string | number> }) {
-  return String(props.field.value)
-}
-
-function NullableValue(props: {
-  field: ReactFormField<string | null | undefined>
-}) {
-  return props.field.value
-}
+import type { FormField, ReadonlyFormField } from '../../../src'
 
 const { fieldComponent } = getFormHookHelpers()
+
+function Length({ field }: { field: ReadonlyFormField<string> }) {
+  return field.value.length
+}
+
+function Text({ field }: { field: FormField<string> }) {
+  return field.value
+}
+
+function NullableText({ field }: { field: FormField<string | null, string> }) {
+  return field.value
+}
+
+function WriteText({ field }: { field: FormField<unknown, string> }) {
+  return <button onClick={() => field.handleChange('')}>Clear</button>
+}
+
+const { create } = fieldComponent
+const components = {
+  Length: create({ component: Length, replaceProperty: 'field' }),
+  Text: create({ component: Text, replaceProperty: 'field' }),
+  NullableText: create({ component: NullableText, replaceProperty: 'field' }),
+  WriteText: create({ component: WriteText, replaceProperty: 'field' }),
+}
+
+type MatchingKeys<Field> = Extract<keyof Field, keyof typeof components>
+
+function Summary({ field }: { field: ReadonlyFormField }) {
+  return String(field.value)
+}
+
+function Unrestricted({ field }: { field: FormField<unknown> }) {
+  return <button onClick={() => field.handleChange(null)}>Clear</button>
+}
+
+function Profile({
+  field,
+}: {
+  field: FormField<any> & {
+    readonly form: { state: { values: { name: string } } }
+  }
+}) {
+  return field.form.state.values.name
+}
+
 const { useAppForm } = createFormHook({
   fieldComponents: {
-    StrictDescription: fieldComponent.strict()({ component: Description }),
-    LooseDescription: fieldComponent.loose()({ component: Description }),
-    StrictNumberDescription: fieldComponent.strict<number>()({
-      component: Description,
-    }),
-    LooseNumberDescription: fieldComponent.loose<number>()({
-      component: Description,
-    }),
-    StrictOptional: fieldComponent.strict()({ component: OptionalText }),
-    LooseOptional: fieldComponent.loose()({ component: OptionalText }),
-    StrictInjectedOptional: fieldComponent.strict()({
-      component: OptionalText,
-      replaceProperty: 'source',
-    }),
-    LooseInjectedOptional: fieldComponent.loose()({
-      component: OptionalText,
-      replaceProperty: 'source',
-    }),
-    StrictExplicitOptional: fieldComponent.strict<string>()({
-      component: OptionalText,
-      replaceProperty: 'source',
-    }),
-    LooseExplicitOptional: fieldComponent.loose<string>()({
-      component: OptionalText,
-      replaceProperty: 'source',
-    }),
-    StrictUnknown: fieldComponent.strict<unknown>()({
-      component: OptionalText,
-    }),
-    LooseUnknown: fieldComponent.loose<unknown>()({ component: OptionalText }),
-    StrictWithAny: fieldComponent.strict()({ component: TextWithAnyProp }),
-    LooseWithAny: fieldComponent.loose()({ component: TextWithAnyProp }),
-    StrictAny: fieldComponent.strict()({ component: AnyField }),
-    LooseAny: fieldComponent.loose()({ component: AnyField }),
-    StrictAnyField: fieldComponent.strict()({
-      component: AnyField,
-      replaceProperty: 'field',
-    }),
-    LooseAnyField: fieldComponent.loose()({
-      component: AnyField,
-      replaceProperty: 'field',
-    }),
-    StrictAgreeing: fieldComponent.strict()({ component: AgreeingFields }),
-    LooseAgreeing: fieldComponent.loose()({ component: AgreeingFields }),
-    StrictUnion: fieldComponent.strict()({ component: UnionValue }),
-    LooseUnion: fieldComponent.loose()({ component: UnionValue }),
-    StrictInjectedUnion: fieldComponent.strict()({
-      component: UnionValue,
-      replaceProperty: 'field',
-    }),
-    LooseInjectedUnion: fieldComponent.loose()({
-      component: UnionValue,
-      replaceProperty: 'field',
-    }),
-    StrictNullableValue: fieldComponent.strict()({ component: NullableValue }),
-    LooseNullableValue: fieldComponent.loose()({ component: NullableValue }),
-    StrictInjectedNullableValue: fieldComponent.strict()({
-      component: NullableValue,
-      replaceProperty: 'field',
-    }),
+    ...components,
+    Summary: create({ component: Summary, replaceProperty: 'field' }),
+    Unrestricted: create({ component: Unrestricted, replaceProperty: 'field' }),
+    Profile: create({ component: Profile, replaceProperty: 'field' }),
+    Plain: Text,
   },
-  formComponents: {},
 })
 
-function FieldComponentInference() {
-  const form = useAppForm({
-    defaultValues: {
-      text: '',
-      count: 0,
-      mixed: '' as string | number,
-      nullable: undefined as string | null | undefined,
-      unknown: undefined as unknown,
-    },
-  })
+type Language = 'en' | 'fr'
 
+export function FieldComponentInference({
+  defaultValues,
+}: {
+  defaultValues: {
+    name: string
+    nickname: string | null
+    language: Language
+    nullableLanguage: Language | null
+    optional: string | undefined
+    unknown: unknown
+    unchecked: any
+  }
+}) {
+  const form = useAppForm({ defaultValues })
   return (
     <>
-      <form.Field name="text">
-        {(field) => (
-          <>
-            <field.LooseDescription label="Description" />
-            <field.StrictOptional source={field} label="Text" />
-            <field.LooseOptional source={null} label="Text" />
-            <field.StrictInjectedOptional label="Text" />
-            <field.LooseInjectedOptional label="Text" />
-            <field.StrictExplicitOptional label="Text" />
-            <field.LooseExplicitOptional label="Text" />
-            <field.LooseUnknown source={field} label="Text" />
-            <field.StrictWithAny field={field} extra={0} label="Text" />
-            <field.LooseWithAny field={field} extra={0} label="Text" />
-            <field.StrictAny field={field} label="Text" />
-            <field.LooseAny field={field} label="Text" />
-            <field.StrictAnyField label="Text" />
-            <field.LooseAnyField label="Text" />
-            <field.StrictAgreeing first={field} second={field} label="Text" />
-            <field.LooseAgreeing first={field} label="Text" />
-            <field.LooseInjectedUnion />
-            {/* @ts-expect-error strict unknown fallback excludes string fields */}
-            <field.StrictDescription label="Description" />
-            {/* @ts-expect-error explicit unknown overrides inferred string */}
-            <field.StrictUnknown source={field} label="Text" />
-            {/* @ts-expect-error strict union branding excludes a string field */}
-            <field.StrictInjectedUnion />
-            {/* @ts-expect-error value nullability is retained in the strict brand */}
-            <field.StrictInjectedNullableValue />
-            {/* @ts-expect-error optional field injection removes the selected prop */}
-            <field.StrictInjectedOptional source={field} label="Text" />
-            {/* @ts-expect-error unrelated required props remain required */}
-            <field.LooseInjectedOptional />
-          </>
-        )}
-      </form.Field>
-      <form.Field name="count">
+      <form.Field name="name">
         {(field) => {
-          expectTypeOf(field).not.toHaveProperty('StrictWithAny')
-          expectTypeOf(field).not.toHaveProperty('LooseWithAny')
-          expectTypeOf(field).not.toHaveProperty('StrictAgreeing')
-          expectTypeOf(field).not.toHaveProperty('LooseAgreeing')
-
+          expectTypeOf<MatchingKeys<typeof field>>().toEqualTypeOf<
+            keyof typeof components
+          >()
+          // @ts-expect-error the component can write anything
+          void field.Unrestricted
           return (
             <>
-              <field.LooseDescription label="Description" />
-              <field.StrictNumberDescription label="Count" />
-              <field.LooseNumberDescription label="Count" />
-              <field.LooseUnknown label="Count" />
-              <field.StrictAnyField label="Count" />
-              <field.LooseAnyField label="Count" />
-              <field.LooseInjectedUnion />
-              {/* @ts-expect-error strict unknown fallback excludes number fields */}
-              <field.StrictDescription label="Count" />
-              {/* @ts-expect-error optional field props still infer string */}
-              <field.StrictOptional label="Count" />
-              {/* @ts-expect-error nullable field props still infer string */}
-              <field.LooseOptional label="Count" />
+              <NullableText field={field} />
+              <components.NullableText field={field} />
+              <field.Profile />
             </>
           )
         }}
       </form.Field>
-      <form.Field name="mixed">
-        {(field) => (
-          <>
-            <field.StrictUnion field={field} />
-            <field.LooseUnion field={field} />
-            <field.StrictInjectedUnion />
-            <field.LooseInjectedUnion />
-          </>
-        )}
+      <form.Field name="nickname">
+        {(field) => {
+          expectTypeOf<MatchingKeys<typeof field>>().toEqualTypeOf<
+            'NullableText' | 'WriteText'
+          >()
+          return (
+            <>
+              {/* @ts-expect-error Length cannot read null */}
+              <Length field={field} />
+              {/* @ts-expect-error Length cannot read null */}
+              <components.Length field={field} />
+              <NullableText field={field} />
+              <components.NullableText field={field} />
+              <field.NullableText />
+            </>
+          )
+        }}
       </form.Field>
-      <form.Field name="nullable">
-        {(field) => (
-          <>
-            <field.StrictNullableValue field={field} />
-            <field.LooseNullableValue field={field} />
-            <field.StrictInjectedNullableValue />
-          </>
-        )}
+      <form.Field name="language">
+        {(field) => {
+          expectTypeOf<MatchingKeys<typeof field>>().toEqualTypeOf<'Length'>()
+          return (
+            <>
+              {/* @ts-expect-error the editor can write any string */}
+              <Text field={field} />
+              {/* @ts-expect-error the editor can write any string */}
+              <components.Text field={field} />
+              <Length field={field} />
+              <components.Length field={field} />
+              <field.Length />
+            </>
+          )
+        }}
+      </form.Field>
+      <form.Field name="nullableLanguage">
+        {(field) => {
+          expectTypeOf<MatchingKeys<typeof field>>().toBeNever()
+          return (
+            <>
+              {/* @ts-expect-error the editor can write any string */}
+              <NullableText field={field} />
+              {/* @ts-expect-error the editor can write any string */}
+              <components.NullableText field={field} />
+              <field.Summary />
+            </>
+          )
+        }}
+      </form.Field>
+      <form.Field name="optional">
+        {(field) => {
+          expectTypeOf<
+            MatchingKeys<typeof field>
+          >().toEqualTypeOf<'WriteText'>()
+          return (
+            <>
+              {/* @ts-expect-error the editor cannot read undefined */}
+              <NullableText field={field} />
+              {/* @ts-expect-error the editor cannot read undefined */}
+              <components.NullableText field={field} />
+              <WriteText field={field} />
+              <components.WriteText field={field} />
+              <field.WriteText />
+            </>
+          )
+        }}
       </form.Field>
       <form.Field name="unknown">
-        {(field) => (
-          <>
-            <field.StrictDescription label="Unknown" />
-            <field.StrictUnknown label="Unknown" />
-            <field.StrictNumberDescription label="Unknown target" />
-          </>
-        )}
+        {(field) => {
+          expectTypeOf<
+            MatchingKeys<typeof field>
+          >().toEqualTypeOf<'WriteText'>()
+          expectTypeOf(field.Plain).toEqualTypeOf<typeof Text>()
+          return (
+            <>
+              {/* @ts-expect-error Length cannot read an unknown value */}
+              <Length field={field} />
+              {/* @ts-expect-error Length cannot read an unknown value */}
+              <components.Length field={field} />
+              <WriteText field={field} />
+              <components.WriteText field={field} />
+              <field.Unrestricted />
+            </>
+          )
+        }}
+      </form.Field>
+      <form.Field name="unchecked">
+        {(field) => {
+          expectTypeOf<MatchingKeys<typeof field>>().toEqualTypeOf<
+            keyof typeof components
+          >()
+          return (
+            <>
+              <Text field={field} />
+              <components.Text field={field} />
+              <field.Text />
+            </>
+          )
+        }}
       </form.Field>
     </>
   )
 }
 
-void FieldComponentInference
+export function OtherOwner({
+  defaultValues,
+}: {
+  defaultValues: { unchecked: any }
+}) {
+  const form = useAppForm({ defaultValues })
+  return (
+    <form.Field name="unchecked">
+      {(field) => {
+        // @ts-expect-error even an unchecked value requires the correct form owner
+        void field.Profile
+        return <field.Text />
+      }}
+    </form.Field>
+  )
+}

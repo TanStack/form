@@ -1,12 +1,12 @@
 import type { FormApi, ScopedErrorTypes } from '@tanstack/form-core'
 import type { ExoticComponent, FunctionComponent, ReactNode } from 'react'
 import type {
+  ComponentNamespace,
   ReactComponentTree,
   ReactFormComponentMap,
-  ReactFormComponents,
 } from '../componentMap.public'
 import type { TanStackFormApi } from '../../ReactForm/formApiTypes.public'
-import type { OmitProps } from '../../utils.lib'
+import type { OmitProps, StringKeys } from '../../utils.lib'
 
 declare const formComponentSymbol: unique symbol
 
@@ -18,37 +18,46 @@ export type FormComponentProps<TForm> = {
 type GetProps<TComponent extends FunctionComponent<any>> =
   TComponent extends FunctionComponent<infer TProps> ? TProps : never
 
-type StringKeys<T> = keyof T & string
-
 type StringProps<TComponent extends FunctionComponent<any>> = StringKeys<
   GetProps<TComponent>
 >
 
-// Small example for why the double symbol guard is needed: Record<symbol, unknown>
-type HasFormComponentProps<TProps> = symbol extends keyof TProps
-  ? false
+// A symbol index signature alone doesn't mean the component was prepared.
+type InjectedForm<TProps> = symbol extends keyof TProps
+  ? unknown
   : typeof formComponentSymbol extends keyof TProps
-    ? unknown extends TProps[typeof formComponentSymbol]
-      ? false
-      : true
-    : false
+    ? TProps[typeof formComponentSymbol]
+    : unknown
+
+// Only symbol keys can match our marker. Avoid checking every native HTML prop.
+type BoundFormPropKeys<TProps> =
+  | (keyof TProps & (string | number))
+  | Exclude<keyof TProps & symbol, typeof formComponentSymbol>
+
+type BoundFormProps<TProps> = TProps extends unknown
+  ? Pick<TProps, BoundFormPropKeys<TProps>>
+  : never
 
 type BoundFormComponent<TComponent> =
-  TComponent extends FunctionComponent<infer TProps>
-    ? HasFormComponentProps<TProps> extends true
-      ? (props: OmitProps<TProps, typeof formComponentSymbol>) => ReactNode
-      : TComponent extends ExoticComponent<any>
-        ? (props: TProps) => ReactNode
-        : TComponent
-    : never
+  TComponent extends ComponentNamespace<infer TTree>
+    ? ComponentNamespace<BoundFormComponents<TTree>>
+    : TComponent extends FunctionComponent<infer TProps>
+      ? unknown extends InjectedForm<TProps>
+        ? TComponent extends ExoticComponent<any>
+          ? (props: TProps) => ReactNode
+          : TComponent
+        : (props: BoundFormProps<TProps>) => ReactNode
+      : never
 
-export type BoundFormComponents<TComponents extends ReactFormComponents> = {
-  [K in keyof TComponents]: BoundFormComponent<TComponents[K]>
+export type BoundFormComponents<TComponents extends ReactComponentTree> = {
+  [K in keyof TComponents as K extends symbol ? never : K]: BoundFormComponent<
+    TComponents[K]
+  >
 }
 
 type AcceptsRegisteredForm<
   TForm,
-  TFormComponents extends ReactFormComponents,
+  TFormComponents extends ReactComponentTree,
   TFieldComponents extends ReactComponentTree,
 > =
   TanStackFormApi<
@@ -63,40 +72,40 @@ type AcceptsRegisteredForm<
 
 type CompatibleFormComponent<
   TComponent,
-  TFormComponents extends ReactFormComponents,
+  TFormComponents extends ReactComponentTree,
   TFieldComponents extends ReactComponentTree,
 > =
-  TComponent extends FunctionComponent<infer TProps>
-    ? HasFormComponentProps<TProps> extends true
-      ? AcceptsRegisteredForm<
-          TProps[typeof formComponentSymbol & keyof TProps],
-          TFormComponents,
-          TFieldComponents
-        > extends true
+  TComponent extends ComponentNamespace<infer TTree>
+    ? ComponentNamespace<
+        CompatibleFormComponents<TTree, TFormComponents, TFieldComponents>
+      >
+    : TComponent extends FunctionComponent<infer TProps>
+      ? unknown extends InjectedForm<TProps>
         ? TComponent
-        : never
-      : TComponent
-    : never
+        : AcceptsRegisteredForm<
+              InjectedForm<TProps>,
+              TFormComponents,
+              TFieldComponents
+            > extends true
+          ? TComponent
+          : never
+      : never
 
 export type CompatibleFormComponents<
   TComponents,
-  TFormComponents extends ReactFormComponents,
+  TFormComponents extends ReactComponentTree,
   TFieldComponents extends ReactComponentTree,
 > = {
-  [K in keyof TComponents]: CompatibleFormComponent<
-    TComponents[K],
-    TFormComponents,
-    TFieldComponents
-  >
+  [
+    K in keyof TComponents as K extends symbol ? never : K
+  ]: CompatibleFormComponent<TComponents[K], TFormComponents, TFieldComponents>
 }
 
 type AcceptsAnyForm<T> = unknown extends T
   ? false
-  : [NonNullable<T>] extends [FormApi<infer TFormData, infer TFormError, any>]
-    ? unknown extends TFormData
-      ? ScopedErrorTypes extends TFormError
-        ? true
-        : false
+  : [NonNullable<T>] extends [FormApi<unknown, infer TFormError, any>]
+    ? ScopedErrorTypes extends TFormError
+      ? true
       : false
     : false
 

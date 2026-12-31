@@ -6,7 +6,7 @@ import type {
   DefaultReactFormComponentMap,
   FormApi,
   ReactForm,
-  ReactFormComponents,
+  ReactComponentTree,
   ScopedErrorTypes,
   TanStackFormApi,
 } from '../../../src'
@@ -136,7 +136,7 @@ const registry = {
   LazyMemoPrepared: React.lazy(() =>
     Promise.resolve({ default: React.memo(Registration) }),
   ),
-} satisfies ReactFormComponents
+} satisfies ReactComponentTree
 
 const hooks = createFormHook({ fieldComponents: {}, formComponents: registry })
 const specificOptions = formOptions({ defaultValues: { name: '' } })

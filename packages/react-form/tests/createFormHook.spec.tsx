@@ -2,7 +2,7 @@ import React from 'react'
 import { render } from 'vitest-browser-react'
 import { describe, expect, it } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../src'
-import type { ReactFormField } from '../src'
+import type { ReadonlyFormField } from '../src'
 
 describe('createFormHook', () => {
   it('provides registered components to fields created during mount validation', async () => {
@@ -39,14 +39,14 @@ describe('createFormHook', () => {
   })
 
   it('provides field context to field components inside an ArrayField', async () => {
-    function ItemCount({ field }: { field: ReactFormField<Array<string>> }) {
+    function ItemCount({ field }: { field: ReadonlyFormField<Array<string>> }) {
       return <span>Items: {field.value.length}</span>
     }
 
     const { fieldComponent } = getFormHookHelpers()
     const { useAppForm } = createFormHook({
       fieldComponents: {
-        ItemCount: fieldComponent.strict()({
+        ItemCount: fieldComponent.create({
           component: ItemCount,
           replaceProperty: 'field',
         }),
@@ -91,7 +91,7 @@ describe('createFormHook', () => {
   })
 
   it('supports nested field components alongside flat form components', async () => {
-    function FieldValue({ field }: { field: ReactFormField<string> }) {
+    function FieldValue({ field }: { field: ReadonlyFormField<string> }) {
       return <span>Field value: {field.value}</span>
     }
 
@@ -99,18 +99,18 @@ describe('createFormHook', () => {
       return <h1>Form heading</h1>
     }
 
-    const { fieldComponent } = getFormHookHelpers()
-    const FieldValueWithContext = fieldComponent.strict()({
+    const { fieldComponent, formHook } = getFormHookHelpers()
+    const FieldValueWithContext = fieldComponent.create({
       component: FieldValue,
       replaceProperty: 'field',
     })
     const { useAppForm } = createFormHook({
       fieldComponents: {
-        display: {
-          values: {
+        display: formHook.namespace({
+          values: formHook.namespace({
             FieldValue: FieldValueWithContext,
-          },
-        },
+          }),
+        }),
       },
       formComponents: {
         FormHeading,

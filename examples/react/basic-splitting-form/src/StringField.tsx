@@ -1,8 +1,8 @@
 import { FieldError } from './FieldError'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 interface StringFieldProps {
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 export function StringField(props: StringFieldProps) {

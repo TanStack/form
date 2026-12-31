@@ -1,33 +1,38 @@
 import React from 'react'
 import { expectTypeOf } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../src'
-import type { ReactComponentTree, ReactFormField } from '../src'
+import type { FormField, ReactComponentTree, ReadonlyFormField } from '../src'
 
 function TextFieldComponent(props: {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }) {
-  return props.label
+  return (
+    <input
+      aria-label={props.label}
+      onChange={(event) => props.field.handleChange(event.target.value)}
+    />
+  )
 }
 
-function NumberFieldComponent(props: { field: ReactFormField<number> }) {
+function NumberFieldComponent(props: { field: ReadonlyFormField<number> }) {
   return String(props.field.value)
 }
 
-function FieldInfoComponent(props: { field: ReactFormField<unknown> }) {
+function FieldInfoComponent(props: { field: ReadonlyFormField }) {
   return String(props.field.value)
 }
 
-const { fieldComponent } = getFormHookHelpers()
-const TextField = fieldComponent.strict()({
+const { fieldComponent, formHook } = getFormHookHelpers()
+const TextField = fieldComponent.create({
   component: TextFieldComponent,
   replaceProperty: 'field',
 })
-const NumberField = fieldComponent.strict()({
+const NumberField = fieldComponent.create({
   component: NumberFieldComponent,
   replaceProperty: 'field',
 })
-const FieldInfo = fieldComponent.loose()({
+const FieldInfo = fieldComponent.create({
   component: FieldInfoComponent,
   replaceProperty: 'field',
 })
@@ -35,19 +40,15 @@ const MemoTextField = React.memo(TextField)
 const LazyTextField = React.lazy(() => Promise.resolve({ default: TextField }))
 
 const reusableFields = {
-  inputs: {
-    text: {
+  inputs: formHook.namespace({
+    text: formHook.namespace({
       TextField,
       MemoTextField,
       LazyTextField,
-    },
-    numbers: {
-      NumberField,
-    },
-  },
-  feedback: {
-    FieldInfo,
-  },
+    }),
+    numbers: formHook.namespace({ NumberField }),
+  }),
+  feedback: formHook.namespace({ FieldInfo }),
 } satisfies ReactComponentTree
 
 function SubmitButton() {
@@ -80,6 +81,7 @@ function NestedFieldComponentTrees() {
       name: '',
       age: 0,
       tags: [''],
+      unknown: undefined as unknown,
     },
   })
 
@@ -120,6 +122,12 @@ function NestedFieldComponentTrees() {
           return <field.feedback.FieldInfo />
         }}
       </form.ArrayField>
+      <form.Field name="unknown">
+        {(field) => {
+          expectTypeOf<keyof typeof field.inputs.text>().toBeNever()
+          return <field.feedback.FieldInfo />
+        }}
+      </form.Field>
       <nestedAppFieldGroup.fields.Field name="name">
         {(field) => (
           <>
@@ -137,12 +145,17 @@ void NestedFieldComponentTrees
 
 createFormHook({
   fieldComponents: {
-    invalid: {
-      // @ts-expect-error component-tree leaves must be React components
-      value: 'not a component',
-    },
+    // @ts-expect-error nested registrations need a namespace
+    inputs: { TextField },
   },
   formComponents: {},
+})
+
+formHook.namespace({
+  // @ts-expect-error each deeper level also needs a namespace
+  text: { TextField },
+  // @ts-expect-error component-tree leaves must be React components
+  value: 'not a component',
 })
 
 createFormHook({

@@ -2,9 +2,9 @@ import { useForm } from '@tanstack/react-form'
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { db, sleep } from './mock-db'
 import type { StoredUser } from './mock-db'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
-function FieldInfo({ field }: { field: ReactFormField }) {
+function FieldInfo({ field }: { field: ReadonlyFormField }) {
   return (
     <>
       {field.meta.isInvalid && (

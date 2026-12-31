@@ -1,11 +1,11 @@
 import { FieldErrors } from './FieldErrors'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 export function NumberField({
   field,
   label,
 }: {
-  field: ReactFormField<number>
+  field: FormField<number>
   label: string
 }) {
   return (

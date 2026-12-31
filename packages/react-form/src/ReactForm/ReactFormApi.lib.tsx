@@ -30,11 +30,8 @@ export class InternalReactFormApi
     defaultOptions?: TanStackFormDefaultOptions,
   ) {
     super(options, defaultOptions)
-    this.Field = createFieldComponent(
-      this,
-      'field',
-    ) as InternalReactFormApi['Field']
-    this.ArrayField = createArrayFieldComponent(this, 'field')
+    this.Field = createFieldComponent(this) as InternalReactFormApi['Field']
+    this.ArrayField = createArrayFieldComponent(this)
     this.Subscribe = createSubscribeComponent(this)
     this.FormGroup = createFormGroupComponent(
       this,

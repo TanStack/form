@@ -144,7 +144,7 @@ type IsSameType<T, U> =
 
 // Compare whole ancestor types; finite fields can be assignable to part of one.
 type IsRepeatedType<T, TParents extends AnyDeepKeyAndValue> = true extends (
-  TParents extends TParents
+  TParents extends unknown
     ? IsSameType<Extract<T, TParents['value']>, TParents['value']>
     : never
 )
@@ -249,12 +249,18 @@ type DeepKeysAndValuesImpl<
                   TParents | AnyDeepKeyAndValue<TParent['key'], T>
                 >
 
+// Distribute over paths first so MostSpecificKey
+// doesn't compare every field with every other field.
+// Basically assumes most fields have a very constrained name
+// (since yknow, they type `name='foo'` once.)
 type ValueMatchingAccessor<
   TValue extends AnyDeepKeyAndValue,
   TAccessor extends string,
-> = TValue extends TValue
-  ? TAccessor extends TValue['key']
-    ? TValue
+> = TAccessor extends unknown
+  ? TValue extends unknown
+    ? TAccessor extends TValue['key']
+      ? TValue
+      : never
     : never
   : never
 
@@ -272,7 +278,7 @@ type HasLonger<TAll extends AnyDeepKeyAndValue, TName extends string> =
 type MostSpecificKeyImpl<
   TValue extends AnyDeepKeyAndValue,
   TAll extends AnyDeepKeyAndValue,
-> = TValue extends TValue
+> = TValue extends unknown
   ? HasLonger<TAll, TValue['key']> extends true
     ? never
     : TValue['value']

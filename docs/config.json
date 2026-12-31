@@ -327,8 +327,12 @@
               "to": "framework/react/reference/type-aliases/ReactForm"
             },
             {
-              "label": "ReactFormField<TValue>",
-              "to": "framework/react/reference/type-aliases/ReactFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         },

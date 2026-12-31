@@ -91,35 +91,6 @@ export type ReactForm<
       : never
 
 /**
- * A type helper for fields passed to reusable React components.
- *
- * The field can come from any form, as long as its value matches the specified
- * type. Omit the type argument to accept any field value.
- *
- * @typeParam TValue - The field value type accepted by the component.
- *
- * @example
- * ```tsx
- * // Accepts a field with any value type.
- * function SharedField({ field }: { field: ReactFormField }) {
- *   // ...
- *   return null
- * }
- *
- * // Accepts a boolean field.
- * function BooleanField({ field }: { field: ReactFormField<boolean> }) {
- *   // ...
- *   return null
- * }
- * ```
- */
-export type ReactFormField<TValue = any> = FieldApi<
-  TValue,
-  any,
-  FormApi<any, any, any>
->
-
-/**
  * The core form API for any form value and error types.
  *
  * @deprecated Use {@link ReactForm} for React form annotations.
@@ -129,6 +100,6 @@ export type AnyFormApi = FormApi<any, any, any>
 /**
  * A field API for any field name, value, and error types.
  *
- * @deprecated Use {@link ReactFormField} for React field annotations.
+ * @deprecated Use `ReadonlyFormField` for readers or `FormField` for editors.
  */
 export type AnyFieldApi = FieldApi<any, any, FormApi<any, any, any>>

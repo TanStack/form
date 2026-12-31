@@ -8,7 +8,7 @@ metadata:
   type: framework
   framework: React
   library: '@tanstack/react-form'
-  library_version: '2.0.0-alpha.3'
+  library_version: '2.0.0-alpha.5'
 requires: []
 sources:
   - TanStack/form:INVARIANTS.md
@@ -20,6 +20,10 @@ sources:
   - TanStack/form:packages/react-form/src/FieldGroup/FieldGroupApi.public.ts
   - TanStack/form:docs/migrate-from-v1.md
   - TanStack/form:packages/react-form/tests/public/array-field-subscriptions/*
+  - TanStack/form:packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts
+  - TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx
+  - TanStack/form:packages/react-form/tests/public/field-components/ArraySummary.tsx
+  - TanStack/form:packages/react-form/tests/public/field-components/field-components.spec.tsx
 ---
 
 Find the value rendered by the component, choose its state source, and subscribe where the output is needed. These examples are self-contained; no other skill is required.
@@ -131,7 +135,7 @@ The optional `when` prop on `Subscribe` controls whether selected output renders
 
 `ArrayField` subscribes to array structure. Its `subscribeToMeta` prop adds metadata updates, including subfield flags, but does not subscribe to every item edit. An initial metadata change can incidentally refresh an item preview, making a missing value subscription look correct on the first edit.
 
-For totals, summaries, or other item-derived output, subscribe explicitly to the needed values. Read [arrays](../arrays/SKILL.md) when rendering editable rows or handling structural changes.
+A registered control rendered as `<array.Summary />` with an injected field subscribes to the array value and metadata independently, even with `subscribeToMeta={false}`. Passing `<Summary field={array} />` directly adds no subscription. For a summary rendered directly, subscribe to the needed values with `Subscribe`. Read [arrays](../arrays/SKILL.md) when rendering editable rows or handling structural changes.
 
 ## Check reactive output
 

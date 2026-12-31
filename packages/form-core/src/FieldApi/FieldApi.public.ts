@@ -6,7 +6,7 @@ import type {
 } from '../validation/state.public'
 import type { TryGetArrayElementType as FieldWriteElement } from '../deep-keys.public'
 import type { FieldUpdateOptions, Updater } from '../types.public'
-import type { FormApi } from '../FormApi/FormApi.public'
+import type { BaseFormApi, FormApi } from '../FormApi/FormApi.public'
 import type { ReadonlyAtom } from '@tanstack/store'
 import type { FieldValidators } from '../pipeline/validation/validation.public'
 import type { ErrorVisibilityFn } from '../FormApi/errorVisibility.public'
@@ -219,22 +219,21 @@ export type UnknownFieldApi<
   TSubmitMeta = undefined,
 > = FieldApi<unknown, any, FormApi<TFormData, TFormError, TSubmitMeta>>
 
-type SupportsArrayMethods<TWrite> = unknown extends TWrite
-  ? true
-  : [NonNullable<TWrite>] extends [never]
-    ? false
-    : [NonNullable<TWrite>] extends [ReadonlyArray<unknown>]
-      ? true
-      : false
+type SupportsArrayMethods<TWrite> = [FieldArray<TWrite>] extends [never]
+  ? false
+  : true
 
-type FieldArrayMethod<TWrite, TMethod> =
-  SupportsArrayMethods<TWrite> extends true ? TMethod : never
+type FieldArrayMethod<TEnabled extends boolean, TMethod> = [TEnabled] extends [
+  true,
+]
+  ? TMethod
+  : never
 
 // Only unknown falls through both the non-nullish and nullish branches
-type FieldReadArray<TRead> =
-  TRead extends NonNullable<unknown>
-    ? Extract<TRead, ReadonlyArray<unknown>>
-    : TRead extends null | undefined
+type FieldArray<TValue> =
+  TValue extends NonNullable<unknown>
+    ? Extract<TValue, ReadonlyArray<unknown>>
+    : TValue extends null | undefined
       ? never
       : ReadonlyArray<unknown>
 
@@ -273,9 +272,9 @@ interface FieldFilterFnOptions extends FieldUpdateOptions {
 
 type FieldFilterValuesFn<out TRead> = (
   predicate: (
-    value: FieldReadArray<TRead>[number],
+    value: FieldArray<TRead>[number],
     index: number,
-    array: FieldReadArray<TRead>,
+    array: FieldArray<TRead>,
   ) => boolean,
   options?: FieldFilterFnOptions,
 ) => void
@@ -347,19 +346,9 @@ export interface BaseFieldApi<out TRead, in out TFieldError, out TForm> {
   reset: (options?: ResetFieldOptions) => void
 }
 
-/**
- * A field you can read and update.
- *
- * The field may accept a narrower range of values than it can return.
- *
- * @typeParam TRead - Library-managed. Do not specify explicitly.
- * @typeParam TWrite - Library-managed. Do not specify explicitly.
- * @typeParam TFieldError - Library-managed. Do not specify explicitly.
- * @typeParam TForm - Library-managed. Do not specify explicitly.
- */
-export interface MutableFieldApi<
+interface FieldValueApi<
   out TRead,
-  TWrite extends TRead,
+  in TWrite extends TRead,
   in out TFieldError,
   out TForm,
 > extends BaseFieldApi<TRead, TFieldError, TForm> {
@@ -398,7 +387,9 @@ export interface MutableFieldApi<
     value: Updater<TRead, TWrite>,
     options?: FieldUpdateOptions,
   ) => void
+}
 
+interface FieldArrayApi<out TRead, in TElement, TEnabled extends boolean> {
   /**
    * Swaps two array elements and moves their fields with them. Both indexes must exist.
    *
@@ -409,7 +400,7 @@ export interface MutableFieldApi<
    * // field.value is now ['c', 'b', 'a']
    * ```
    */
-  swapValues: FieldArrayMethod<TWrite, FieldSwapValuesFn>
+  swapValues: FieldArrayMethod<TEnabled, FieldSwapValuesFn>
 
   /**
    * Moves an array element from `fromIndex` to `toIndex`, shifting the
@@ -422,16 +413,13 @@ export interface MutableFieldApi<
    * // field.value is now ['b', 'c', 'a']
    * ```
    */
-  moveValue: FieldArrayMethod<TWrite, FieldMoveValueFn>
+  moveValue: FieldArrayMethod<TEnabled, FieldMoveValueFn>
 
   /**
    * Appends a value to the array. If the field is `null` or `undefined`,
    * set it to an array first.
    */
-  pushValue: FieldArrayMethod<
-    TWrite,
-    FieldPushValueFn<FieldWriteElement<TWrite>>
-  >
+  pushValue: FieldArrayMethod<TEnabled, FieldPushValueFn<TElement>>
 
   /**
    * Inserts a value at `index`, shifting elements at and after it to the right.
@@ -448,27 +436,21 @@ export interface MutableFieldApi<
    * // field.value is now ['a', 'x', 'b', 'c', 'd']
    * ```
    */
-  insertValue: FieldArrayMethod<
-    TWrite,
-    FieldInsertValueFn<FieldWriteElement<TWrite>>
-  >
+  insertValue: FieldArrayMethod<TEnabled, FieldInsertValueFn<TElement>>
 
   /** Removes all elements and their fields, leaving an empty array. */
-  clearValues: FieldArrayMethod<TWrite, FieldClearValuesFn>
+  clearValues: FieldArrayMethod<TEnabled, FieldClearValuesFn>
 
   /**
    * Replaces the element at an existing index and keeps its field in place.
    * By default, change validation also runs for that element and its subfields.
    */
-  replaceValue: FieldArrayMethod<
-    TWrite,
-    FieldReplaceValueFn<FieldWriteElement<TWrite>>
-  >
+  replaceValue: FieldArrayMethod<TEnabled, FieldReplaceValueFn<TElement>>
 
   /**
    * Removes the element at an existing index and shifts later elements to the left.
    */
-  removeValue: FieldArrayMethod<TWrite, FieldRemoveValueFn>
+  removeValue: FieldArrayMethod<TEnabled, FieldRemoveValueFn>
 
   /**
    * Filters the field's array using the same predicate as
@@ -481,8 +463,112 @@ export interface MutableFieldApi<
    * field.filterValues((guest) => guest.isAttending)
    * ```
    */
-  filterValues: FieldArrayMethod<TWrite, FieldFilterValuesFn<TRead>>
+  filterValues: FieldArrayMethod<TEnabled, FieldFilterValuesFn<TRead>>
 }
+
+/**
+ * A field you can read and update.
+ *
+ * The field may accept a narrower range of values than it can return.
+ *
+ * @typeParam TRead - Library-managed. Do not specify explicitly.
+ * @typeParam TWrite - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldError - Library-managed. Do not specify explicitly.
+ * @typeParam TForm - Library-managed. Do not specify explicitly.
+ */
+export interface MutableFieldApi<
+  out TRead,
+  TWrite extends TRead,
+  in out TFieldError,
+  out TForm,
+>
+  extends
+    FieldValueApi<TRead, TWrite, TFieldError, TForm>,
+    FieldArrayApi<
+      TRead,
+      FieldWriteElement<TWrite>,
+      SupportsArrayMethods<TWrite>
+    > {}
+
+type FormFieldArrayMethods<TRead, TWrite> =
+  SupportsArrayMethods<TWrite> extends true
+    ? FieldArrayApi<TRead, FieldArray<TWrite>[number], true>
+    : DisabledArrayMethods
+
+type AnyArrayMethods = FieldArrayApi<any, any, true>
+
+// Show the message in call errors without accepting the string itself as `this`.
+type ArrayFieldRequired = 'This field does not accept arrays.' & {
+  readonly __error: never
+}
+
+// A field with array methods can still be passed to a scalar-only writer.
+// Restricting the receiver prevents that writer from calling the methods.
+type DisabledArrayMethods = {
+  [K in keyof AnyArrayMethods]: (
+    this: ArrayFieldRequired,
+    ...args: Parameters<AnyArrayMethods[K]>
+  ) => void
+}
+
+/**
+ * A type helper for reading a field's value.
+ *
+ * - `ReadonlyFormField` accepts any field.
+ * - `ReadonlyFormField<T>` accepts any field whose value matches the specified type.
+ *
+ * The component cannot set a new field value. It can still change the
+ * field's state by calling `field.handleBlur()` or `field.reset()`.
+ *
+ * @typeParam TRead - The type of `field.value`. Defaults to `unknown`.
+ */
+export type ReadonlyFormField<TRead = unknown> = BaseFieldApi<
+  TRead,
+  any,
+  BaseFormApi
+>
+
+/**
+ * A type helper for reading and changing a field's value.
+ *
+ * With one type argument, you read and write the same type. For example,
+ * `FormField<string>` lets you read a string and write any string.
+ *
+ * A field must accept every value you can write. If you only write some
+ * of the values you can read, specify a narrower write type to accept
+ * more fields.
+ *
+ * @remarks
+ * **Important:** Array methods are available when the write type includes
+ * an array, even if the current value is a string. If the value might not
+ * be an array, as with `FormField<string | string[]>`, check
+ * `Array.isArray(field.value)` before calling these methods.
+ *
+ * @typeParam TRead - The type of `field.value` when read.
+ * @typeParam TWrite - The type of value you can write. Defaults to `TRead`.
+ *
+ * @example
+ * ```ts
+ * // Trim strings and replace null with an empty string.
+ * function trimName(field: FormField<string | null, string>) {
+ *   field.handleChange((previous) => previous?.trim() ?? '')
+ * }
+ *
+ * // Both fields work because trimName only writes strings.
+ * declare const nameField: FormField<string>
+ * declare const nicknameField: FormField<string | null>
+ *
+ * trimName(nameField)
+ * trimName(nicknameField)
+ * ```
+ */
+export type FormField<TRead, TWrite extends TRead = TRead> = FieldValueApi<
+  TRead,
+  TWrite,
+  any,
+  BaseFormApi
+> &
+  FormFieldArrayMethods<TRead, TWrite>
 
 /**
  * A field with access to its owning form. You can read and write the same

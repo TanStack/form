@@ -1,10 +1,10 @@
 import { fieldComponent } from '../helpers'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 import { Input } from '@/components/ui/input'
 
 interface TanStackFormTextInputProps extends ComponentProps<'input'> {
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 function FormTextInput(props: TanStackFormTextInputProps) {
@@ -24,11 +24,7 @@ function FormTextInput(props: TanStackFormTextInputProps) {
   )
 }
 
-// Inject the field prop so callers do not need to pass it again.
-// This component isn't generic, so that is safe.
-
-// Strict is important, because if a field is 'a' | 'b', we don't want the user to be able to use a string input
-export default fieldComponent.strict()({
+export default fieldComponent.create({
   component: FormTextInput,
   replaceProperty: 'field',
 })

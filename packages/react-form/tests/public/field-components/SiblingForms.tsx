@@ -1,8 +1,8 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type { FormField, ReadonlyFormField } from '../../../src'
 
-type InputProps = { field: ReactFormField<string> }
+type InputProps = { field: FormField<string> }
 
 function NameInput({ field }: InputProps) {
   return (
@@ -24,12 +24,12 @@ function BioInput({ field }: InputProps) {
   )
 }
 
-function Summary({ field }: InputProps) {
+function Summary({ field }: { field: ReadonlyFormField<string> }) {
   return <output aria-label={field.name}>{field.value}</output>
 }
 
 const { fieldComponent } = getFormHookHelpers()
-const register = fieldComponent.strict<string>()
+const register = fieldComponent.create
 const Name = register({ component: NameInput, replaceProperty: 'field' })
 const Bio = register({ component: BioInput, replaceProperty: 'field' })
 const { useAppForm } = createFormHook({

@@ -24,7 +24,6 @@ function RoomPreferencesCard({
               <field.Field>
                 <field.Label>Room type</field.Label>
                 <field.Select
-                  field={field}
                   options={[
                     { value: 'standard', label: 'Standard' },
                     { value: 'deluxe', label: 'Deluxe' },
@@ -41,7 +40,6 @@ function RoomPreferencesCard({
               <field.Field>
                 <field.Label>Bed preference</field.Label>
                 <field.Select
-                  field={field}
                   options={[
                     { value: 'single', label: 'Single' },
                     { value: 'queen', label: 'Queen' },
@@ -58,7 +56,6 @@ function RoomPreferencesCard({
               <field.Field>
                 <field.Label>Smoking preference</field.Label>
                 <field.Select
-                  field={field}
                   options={[
                     { value: 'non-smoking', label: 'Non-smoking' },
                     { value: 'smoking', label: 'Smoking' },
@@ -73,7 +70,6 @@ function RoomPreferencesCard({
               <field.Field>
                 <field.Label>Floor preference</field.Label>
                 <field.Select
-                  field={field}
                   options={[
                     { value: 'low', label: 'Lower floor' },
                     { value: 'high', label: 'Higher floor' },

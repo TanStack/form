@@ -36,16 +36,17 @@ skills:
       path: skills/form-options/SKILL.md,
       description:
         'Use when choosing or sharing typed TanStack Form options, defining
-        initial values, resetting a field, resetting after a save, choosing
-        submission metadata, understanding recursive field value inference, or
-        deciding between formOptions, strictSchema, and looseSchema in any
-        framework adapter.',
+        initial values, typing reusable field readers and writers, resetting a
+        field, resetting after a save, choosing submission metadata,
+        understanding recursive field value inference, or deciding between
+        formOptions, strictSchema, and looseSchema in any framework adapter.',
       sources:
         [
           TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts,
           TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts,
+          TanStack/form:packages/form-core/tests/FieldApi/FieldApi.public.test-d.ts,
           TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts,
           TanStack/form:packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts,
           TanStack/form:packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts,
@@ -248,7 +249,8 @@ skills:
       description:
         'Use when registering field controls for one React TanStack Form or
         building a shared application hook with reusable field and form
-        components, value-type matching, injected props, or shared defaults.',
+        components, generic field controls, namespaces, injected props, or
+        shared defaults.',
       sources:
         [
           TanStack/form:INVARIANTS.md,
@@ -273,12 +275,26 @@ skills:
           TanStack/form:packages/react-form/src/utils.lib.ts,
           TanStack/form:packages/react-form/src/AppForm/initializeAppForm.lib.ts,
           TanStack/form:packages/react-form/src/AppForm/ReactAppFormApi.lib.ts,
-          TanStack/form:packages/react-form/src/AppForm/Components.lib.tsx,
+          TanStack/form:packages/react-form/src/AppForm/componentMap.public.ts,
+          TanStack/form:packages/react-form/src/AppForm/helpers/getFormHookHelpers.public.ts,
+          TanStack/form:packages/react-form/src/AppForm/helpers/fieldComponent.lib.ts,
+          TanStack/form:packages/react-form/src/ReactForm/Components.public.ts,
+          TanStack/form:packages/react-form/src/AppForm/fieldComponentBindings.lib.tsx,
+          TanStack/form:packages/react-form/src/AppForm/Field.lib.tsx,
+          TanStack/form:packages/react-form/src/AppForm/FormGroup.lib.tsx,
           TanStack/form:packages/react-form/src/AppForm/helpers/fieldComponent.public.ts,
           TanStack/form:packages/react-form/src/AppForm/helpers/formComponent.public.ts,
           TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx,
           TanStack/form:packages/react-form/src/types.public.ts,
           TanStack/form:examples/react/large-form/src/hooks/form.tsx,
+          TanStack/form:examples/react/large-form/src/components/text-fields.tsx,
+          TanStack/form:examples/react/ui-integration-shadcn/src/components/form/app-form.ts,
+          TanStack/form:examples/react/ui-integration-shadcn/src/components/form/fields-ui/*,
+          TanStack/form:examples/react/ui-integration-shadcn/src/components/form/wrappers/text-field.tsx,
+          TanStack/form:examples/react/ui-integration-shadcn/src/components/form/helpers.ts,
+          TanStack/form:packages/react-form/tests/createFormHook.spec.tsx,
+          TanStack/form:packages/react-form/tests/FormGroup.spec.tsx,
+          TanStack/form:packages/react-form/tests/public/generic-field-components/*,
           TanStack/form:packages/react-form/tests/createFormHook.test-d.tsx,
           TanStack/form:packages/react-form/tests/public/field-components/*,
           TanStack/form:packages/react-form/tests/public/form-components/*,
@@ -346,6 +362,10 @@ skills:
           TanStack/form:docs/arrays.md,
           TanStack/form:packages/react-form/src/ReactForm/Components.public.ts,
           TanStack/form:packages/react-form/tests/public/array-field-subscriptions/*,
+          TanStack/form:packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts,
+          TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx,
+          TanStack/form:packages/react-form/tests/public/field-components/ArraySummary.tsx,
+          TanStack/form:packages/react-form/tests/public/field-components/field-components.spec.tsx,
           TanStack/form:packages/form-core/src/FormApi/array-methods.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts,
           TanStack/form:packages/form-core/src/deep-keys.public.ts,
@@ -405,6 +425,10 @@ skills:
           TanStack/form:packages/react-form/src/FieldGroup/FieldGroupApi.public.ts,
           TanStack/form:docs/migrate-from-v1.md,
           TanStack/form:packages/react-form/tests/public/array-field-subscriptions/*,
+          TanStack/form:packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts,
+          TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx,
+          TanStack/form:packages/react-form/tests/public/field-components/ArraySummary.tsx,
+          TanStack/form:packages/react-form/tests/public/field-components/field-components.spec.tsx,
         ],
       requires: [],
       purpose:
@@ -483,6 +507,8 @@ skills:
         [
           TanStack/form:INVARIANTS.md,
           TanStack/form:docs/overview.md,
+          TanStack/form:docs/splitting-forms.md,
+          TanStack/form:docs/framework/react/guides/ui-libraries.md,
           TanStack/form:docs/framework/react/guides/splitting-forms.md,
           TanStack/form:docs/framework/react/guides/form-components.md,
           TanStack/form:docs/framework/react/guides/handling-submissions.md,

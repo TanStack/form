@@ -1,9 +1,9 @@
 import { fieldComponent } from '../helpers'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import { Checkbox } from '@/components/ui/checkbox'
 
 interface TanStackFormCheckboxProps {
-  field: ReactFormField<boolean>
+  field: FormField<boolean>
 }
 
 function FormCheckbox({ field }: TanStackFormCheckboxProps) {
@@ -18,7 +18,7 @@ function FormCheckbox({ field }: TanStackFormCheckboxProps) {
   )
 }
 
-export default fieldComponent.strict()({
+export default fieldComponent.create({
   component: FormCheckbox,
   replaceProperty: 'field',
 })

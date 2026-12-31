@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useSelector } from '@tanstack/react-store'
 import type {
   AnyInternalFieldApi,
-  FieldOptionsScope,
   InternalFormApi,
 } from '@tanstack/form-core/internals'
 import type { ReactFormFieldProps } from './Components.public'
@@ -21,10 +20,7 @@ interface InternalFieldProps extends ReactFormFieldProps<
   form: InternalFormApi<any>
 }
 
-export function useField(
-  options: InternalFieldProps,
-  scope: FieldOptionsScope,
-): AnyInternalFieldApi {
+export function useField(options: InternalFieldProps): AnyInternalFieldApi {
   const optionsRef = useRef(options)
   optionsRef.current = options
 
@@ -32,17 +28,13 @@ export function useField(
 
   const fieldApi = useMemo(() => {
     void resetVersion
-    const field = options.form._getOrCreateFieldApi(
-      {
-        ...optionsRef.current,
-        name: options.name,
-      },
-      scope,
-    )
-    return field
-  }, [options.name, options.form, resetVersion, scope])
+    return options.form._getOrCreateFieldApi({
+      ...optionsRef.current,
+      name: options.name,
+    })
+  }, [options.name, options.form, resetVersion])
 
-  useEffect(() => fieldApi._update(options, scope))
+  useEffect(() => fieldApi._update(options))
 
   useEffect(() => {
     const cleanup = fieldApi._register()

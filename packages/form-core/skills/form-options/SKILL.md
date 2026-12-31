@@ -1,19 +1,21 @@
 ---
 name: form-options
 description: Use when choosing or sharing typed TanStack Form options, defining
-  initial values, resetting a field, resetting after a save, choosing submission metadata, understanding recursive field value
+  initial values, typing reusable field readers and writers, resetting a field,
+  resetting after a save, choosing submission metadata, understanding recursive field value
   inference, or deciding between formOptions, strictSchema, and looseSchema in
   any framework adapter.
 metadata:
   purpose: Choose reusable form options that preserve value and callback inference across framework adapters.
   type: core
   library: '@tanstack/form-core'
-  library_version: '2.0.0-alpha.4'
+  library_version: '2.0.0-alpha.5'
 sources:
   - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
+  - TanStack/form:packages/form-core/tests/FieldApi/FieldApi.public.test-d.ts
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts
   - TanStack/form:packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts
@@ -149,6 +151,24 @@ Use `form.state.canSubmit` to enable a submit button when the form is valid and 
 For a button that submits one group, use `group.state.canSubmit`. While a shipping field is validating, the shipping group and the form both report `false`. An unrelated billing group can still report `true`.
 
 Calling `handleSubmit()` starts an attempt even when `canSubmit` is false. If users need to submit to reveal hidden errors or rerun submit-only validators, disable the button only while `isSubmitting` is true.
+
+## Type a reusable field parameter
+
+Choose the type by what the function reads and writes. Import these types from `@tanstack/form-core`.
+
+- Use `ReadonlyFormField` for errors or metadata on any field. Its value is `unknown`. Use `ReadonlyFormField<string>` to read strings, including string literals. Both allow `handleBlur()` and `reset()`.
+- Use `FormField<string>` to read and write arbitrary strings. A field limited to `'draft' | 'published'` cannot accept every string.
+- Use `FormField<TRead, TWrite>` when you write a narrower type than you read. This function accepts both string and nullable string fields because it always writes a string.
+
+```ts
+import type { FormField } from '@tanstack/form-core'
+
+function trimName(field: FormField<string | null, string>) {
+  field.handleChange((previous) => previous?.trim() ?? '')
+}
+```
+
+When the write type includes an array, array methods can be available even if the current value is a string. For a mixed type like `FormField<string | string[]>`, check `Array.isArray(field.value)` before calling them.
 
 ## Reset one field
 

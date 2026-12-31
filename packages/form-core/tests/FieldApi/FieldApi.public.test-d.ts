@@ -3,8 +3,11 @@ import type {
   BaseFieldApi,
   BaseFormApi,
   FieldApi,
+  FieldMeta,
   FormApi,
+  FormField,
   MutableFieldApi,
+  ReadonlyFormField,
   ScopedErrorTypes,
 } from '../../src'
 
@@ -166,5 +169,204 @@ describe('MutableFieldApi array methods', () => {
       expectTypeOf(array).toEqualTypeOf<readonly unknown[]>()
       return true
     })
+  })
+})
+
+type ProfileField<T> = FieldApi<T, Issue, ProfileForm>
+declare const nullable: ProfileField<string | null>
+declare const language: ProfileField<Language>
+declare const nullableLanguage: ProfileField<Language | null>
+declare const optional: ProfileField<string | undefined>
+declare const unknownValue: ProfileField<unknown>
+declare const anyValue: ProfileField<any>
+declare const strings: ProfileField<string[]>
+
+declare function readText(field: ReadonlyFormField<string>): void
+declare function editText(field: FormField<string>): void
+declare function editNullable(field: FormField<string | null, string>): void
+declare function writeText(field: FormField<unknown, string>): void
+
+describe('ReadonlyFormField', () => {
+  it('accepts any field by default and keeps shallow reads and the owning form', () => {
+    const field: ReadonlyFormField = unknownValue
+    const list: ReadonlyFormField<string[]> = strings
+    expectTypeOf(field.value).toBeUnknown()
+    expectTypeOf(list.store.get().value).toEqualTypeOf<string[]>()
+    expectTypeOf(list.meta).toEqualTypeOf<FieldMeta<any>>()
+    expectTypeOf(list.errors).toEqualTypeOf(list.meta.errors)
+    expectTypeOf(list.form).toEqualTypeOf<BaseFormApi>()
+    list.form.store.get()
+    expectTypeOf(list.form.state.isSubmitting).toBeBoolean()
+    list.form.reset()
+    list.form.validate('change')
+    list.handleBlur()
+    list.reset()
+    // @ts-expect-error Cannot supply replacement values
+    list.form.reset({ name: 'Ada' })
+    // @ts-expect-error Readonly value
+    list.value = []
+    // @ts-expect-error No change handler
+    list.handleChange([])
+    // @ts-expect-error No array operations
+    list.pushValue('a')
+    // @ts-expect-error Even a never writer requires a mutable field
+    const mutable: FormField<unknown, never> = list
+  })
+})
+
+declare const stringEditor: FormField<string>
+declare const nullableEditor: FormField<string | null>
+declare const textEditor: FormField<string | null, string>
+declare const mixedValue: ProfileField<string | string[]>
+declare const numbersAndStrings: FormField<Array<string | number>>
+declare const stringList: FormField<string[]>
+declare const nullableList: FormField<string[] | null>
+declare const anything: FormField<any>
+declare const unrestricted: FormField<unknown>
+
+describe('FormField', () => {
+  it('matches the entire read type and accepts every required write', () => {
+    readText(profileName)
+    editText(profileName)
+    editNullable(profileName)
+    writeText(profileName)
+
+    // @ts-expect-error May read null
+    readText(nullable)
+    // @ts-expect-error May read null
+    editText(nullable)
+    editNullable(nullable)
+    writeText(nullable)
+
+    readText(language)
+    // @ts-expect-error Cannot write arbitrary strings
+    editText(language)
+    // @ts-expect-error Cannot write arbitrary strings
+    editNullable(language)
+    // @ts-expect-error Cannot write arbitrary strings
+    writeText(language)
+
+    // @ts-expect-error May read null
+    readText(nullableLanguage)
+    // @ts-expect-error May read null
+    editText(nullableLanguage)
+    // @ts-expect-error Cannot write arbitrary strings
+    editNullable(nullableLanguage)
+    // @ts-expect-error Cannot write arbitrary strings
+    writeText(nullableLanguage)
+
+    // @ts-expect-error May read undefined
+    readText(optional)
+    // @ts-expect-error May read undefined
+    editText(optional)
+    // @ts-expect-error May read undefined
+    editNullable(optional)
+    writeText(optional)
+
+    // @ts-expect-error Unknown value
+    readText(unknownValue)
+    // @ts-expect-error Unknown value
+    editText(unknownValue)
+    // @ts-expect-error Unknown value
+    editNullable(unknownValue)
+    writeText(unknownValue)
+
+    readText(anyValue)
+    editText(anyValue)
+    editNullable(anyValue)
+    writeText(anyValue)
+    // @ts-expect-error The component could write anything
+    const writer: FormField<unknown> = profileName
+    // @ts-expect-error Mutable fields require a read type
+    const missing: FormField = profileName
+    // @ts-expect-error Writes must fit reads
+    type Invalid = FormField<string, number>
+  })
+
+  it('allows wider reads and narrower writes when forwarding fields', () => {
+    editNullable(nullableEditor)
+    writeText(textEditor)
+    writeText(unrestricted)
+    readText(stringEditor)
+    // @ts-expect-error The child could write null
+    const wider: FormField<string | null> = textEditor
+    const noWrites: FormField<unknown, never> = stringList
+    // @ts-expect-error Cannot supply a replacement
+    noWrites.handleChange([])
+    // @ts-expect-error No array writes
+    noWrites.clearValues()
+    // @ts-expect-error Scalar writes
+    textEditor.pushValue('a')
+  })
+
+  it('uses the full read type in updaters even after narrowing', () => {
+    if (textEditor.value !== null) {
+      textEditor.handleChange((prev) => prev ?? '')
+      // @ts-expect-error The previous value could be null
+      textEditor.handleChange((prev) => prev)
+    }
+    // @ts-expect-error Only strings can be written
+    textEditor.handleChange(null)
+    // @ts-expect-error Only strings can be assigned
+    textEditor.value = null
+    textEditor.value = 'Ada'
+  })
+
+  it('enables array methods when a write union includes an array', () => {
+    const mixed: FormField<string | string[]> = mixedValue
+    if (Array.isArray(mixedValue.value)) mixedValue.pushValue('a')
+    if (Array.isArray(mixed.value)) {
+      mixed.pushValue('a')
+      // @ts-expect-error The array only accepts strings
+      mixed.pushValue(1)
+    }
+    const list: FormField<string | string[], string[]> = mixed
+    if (Array.isArray(list.value)) {
+      list.pushValue('a')
+      list.filterValues((item, _, array) => {
+        expectTypeOf(array).toEqualTypeOf<string[]>()
+        return item.length > 0
+      })
+    }
+    const scalar: FormField<string | string[], string> = mixed
+    // @ts-expect-error Only the read type includes an array
+    scalar.pushValue('a')
+    const clear = scalar.clearValues
+    // @ts-expect-error Extracting the method does not enable it
+    clear()
+    // @ts-expect-error The parent could write a scalar
+    const parent: FormField<string | string[]> = list
+  })
+
+  it('uses write elements for mutations and read elements for filtering', () => {
+    const list: FormField<Array<string | number>, string[]> = numbersAndStrings
+    list.pushValue('a')
+    list.insertValue(0, 'b')
+    list.replaceValue(0, 'c')
+    // @ts-expect-error Numbers are read only
+    list.pushValue(1)
+    // @ts-expect-error Numbers are read only
+    list.insertValue(0, 1)
+    // @ts-expect-error Numbers are read only
+    list.replaceValue(0, 1)
+    list.filterValues((item, _, array) => {
+      expectTypeOf(item).toEqualTypeOf<string | number>()
+      expectTypeOf(array).toEqualTypeOf<Array<string | number>>()
+      return true
+    })
+    // @ts-expect-error The child could write numbers
+    const wider: FormField<Array<string | number>> = stringList
+    if (nullableList.value) nullableList.pushValue('a')
+  })
+
+  it('supports any and unknown writes while preserving the owning form', () => {
+    const list: FormField<any> = strings
+    const scalar: FormField<any> = profileName
+    editText(anything)
+    if (Array.isArray(list.value)) list.pushValue(1)
+    if (Array.isArray(unrestricted.value)) unrestricted.pushValue('a')
+    expectTypeOf(scalar.form).toEqualTypeOf<BaseFormApi>()
+    // @ts-expect-error A specific form is still required
+    const specific: FormField<any> & { readonly form: ProfileForm } = anything
   })
 })

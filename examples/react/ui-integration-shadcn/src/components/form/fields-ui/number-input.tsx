@@ -1,5 +1,5 @@
 import { fieldComponent } from '../helpers'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 import type { ComponentProps } from 'react'
 import { Input } from '@/components/ui/input'
 
@@ -7,7 +7,7 @@ interface TanStackFormNumberInputProps extends Omit<
   ComponentProps<'input'>,
   'value' | 'onChange'
 > {
-  field: ReactFormField<number>
+  field: FormField<number>
 }
 
 function FormNumberInput(props: TanStackFormNumberInputProps) {
@@ -27,7 +27,7 @@ function FormNumberInput(props: TanStackFormNumberInputProps) {
   )
 }
 
-export default fieldComponent.strict()({
+export default fieldComponent.create({
   component: FormNumberInput,
   replaceProperty: 'field',
 })

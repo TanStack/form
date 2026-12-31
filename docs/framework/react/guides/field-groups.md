@@ -81,13 +81,13 @@ export type AvailabilityForm = ReactForm<typeof availabilityFormOptions>
 ```
 
 ```tsx file="TextInput.tsx"
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 export function TextInput({
   field,
   label,
 }: {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }) {
   return (
@@ -300,13 +300,13 @@ export default function App() {
 ```
 
 ```tsx group=time-range-field-group file=/TextInput.tsx collapsed
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 export function TextInput({
   field,
   label,
 }: {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }) {
   return (
@@ -513,13 +513,13 @@ export const AppTimeRangeSection = appTimeRangeGroup.bindComponent(
 ```
 
 ```tsx file="TextInput.tsx"
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 export function TextInput({
   field,
   label,
 }: {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }) {
   return (

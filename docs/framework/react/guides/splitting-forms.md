@@ -47,13 +47,13 @@ function Example() {
 
 Repeating this UI for every field is cumbersome, and we risk forgetting a few props.
 
-The error display doesn't depend on the field's value, so we can reuse it with any form field. Use `ReactFormField` to type its `field` prop:
+The error display doesn't depend on the field's value, so we can reuse it with any form field. Use `ReadonlyFormField` to type its `field` prop:
 
 ```tsx title="FieldInfo.tsx" fixture=react
-import type { ReactFormField } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
 interface FieldInfoProps {
-  field: ReactFormField
+  field: ReadonlyFormField
 }
 
 export function FieldInfo(props: FieldInfoProps) {
@@ -65,14 +65,14 @@ export function FieldInfo(props: FieldInfoProps) {
 }
 ```
 
-The text `input` element is specific to string fields. Use the `ReactFormField` helper type to make sure the component only accepts string fields:
+The text input reads and writes strings, so use `FormField<string>` for its `field` prop.
 
 ```tsx title="TextInput.tsx" fixture=react
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 interface TextInputProps {
   label: string
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 export function TextInput(props: TextInputProps) {
@@ -126,11 +126,11 @@ function Example() {
 ```
 
 ```tsx file="TextInput.tsx" fixture=react
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 interface TextInputProps {
   label: string
-  field: ReactFormField<string>
+  field: FormField<string>
 }
 
 export function TextInput(props: TextInputProps) {
@@ -152,10 +152,10 @@ export function TextInput(props: TextInputProps) {
 ```
 
 ```tsx file="FieldInfo.tsx" fixture=react
-import type { ReactFormField } from '@tanstack/react-form'
+import type { ReadonlyFormField } from '@tanstack/react-form'
 
 interface FieldInfoProps {
-  field: ReactFormField
+  field: ReadonlyFormField
 }
 
 export function FieldInfo(props: FieldInfoProps) {
@@ -168,6 +168,65 @@ export function FieldInfo(props: FieldInfoProps) {
 ```
 
 <!-- ::end:tabs -->
+
+### When should I use `ReadonlyFormField`?
+
+Let's create a component that displays the length of a field's current value.
+
+```tsx title="CharacterCounter.tsx" fixture=react
+import type { FormField } from '@tanstack/react-form'
+
+interface CharacterCounterProps {
+  field: FormField<string>
+}
+
+export function CharacterCounter(props: CharacterCounterProps) {
+  return <span>{props.field.value.length}</span>
+}
+```
+
+Even though `CharacterCounter` only reads the field's value, `FormField<string>` is **mutable**.
+
+What happens if we pass `CharacterCounter` a field that only accepts `'a'` or `'b'`?
+
+- Both values are strings, so `CharacterCounter` can read the length of either one.
+- But `FormField<string>` also lets the component call `field.handleChange('Unrelated value')`, which would give the field a value it doesn't accept.
+
+That's why TypeScript won't let us pass a field of type `FormField<'a' | 'b'>` to a component that expects `FormField<string>`.
+
+We can use `ReadonlyFormField` to tell TypeScript that `CharacterCounter` only needs to read the field's value.
+
+```tsx title="CharacterCounter.tsx" fixture=react
+import type { ReadonlyFormField } from '@tanstack/react-form'
+
+interface CharacterCounterProps {
+  field: ReadonlyFormField<string>
+}
+
+export function CharacterCounter(props: CharacterCounterProps) {
+  return <span>{props.field.value.length}</span>
+}
+```
+
+Now we can pass `CharacterCounter` any string field, including one that only accepts `'a'` or `'b'`. Inside the component, we no longer have access to `handleChange`.
+
+If your component doesn't use the field's value, you can omit the type argument. Let's revisit the `FieldInfo` component from earlier.
+
+```tsx title="FieldInfo.tsx" fixture=react
+import type { ReadonlyFormField } from '@tanstack/react-form'
+
+interface FieldInfoProps {
+  field: ReadonlyFormField
+}
+
+export function FieldInfo(props: FieldInfoProps) {
+  return props.field.errors.map((error) => (
+    <small key={error.message} role="alert">
+      {error.message}
+    </small>
+  ))
+}
+```
 
 ## Split a large form
 

@@ -1,8 +1,8 @@
 import React from 'react'
 import { createFormHook } from '../../../src'
-import type { ReactFormField } from '../../../src'
+import type { FormField } from '../../../src'
 
-function DatePicker({ field }: { field: ReactFormField<string> }) {
+function DatePicker({ field }: { field: FormField<string> }) {
   return (
     <input
       type="date"

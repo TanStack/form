@@ -21,66 +21,111 @@ import type {
   ToFieldError,
   ToFormGroupErrorTypes,
 } from '@tanstack/form-core'
+import type { FunctionComponent, ReactNode } from 'react'
 import type {
-  FunctionComponent,
-  LazyExoticComponent,
-  MemoExoticComponent,
-  ReactNode,
-} from 'react'
-import type { ReactComponentTree } from '../AppForm/componentMap.public'
+  ComponentNamespace,
+  ReactComponentTree,
+} from '../AppForm/componentMap.public'
 import type {
-  AcceptsFieldBrand,
-  ExactFieldBrand,
+  BoundFieldProps,
+  FieldComponentMetadataOf,
+  GenericFieldComponentMetadata,
 } from '../AppForm/helpers/fieldComponent.lib'
+import type { FieldComponentSpecialization } from '../AppForm/helpers/fieldComponent.public'
 
-type CompatibleFieldKey<TKey, TComponent, TTargetValue> = [TComponent] extends [
-  ExactFieldBrand<infer TExact>,
-]
-  ? [TExact] extends [TTargetValue]
-    ? [TTargetValue] extends [TExact]
-      ? TKey
+// Match each props branch against the whole field before omitting the injected prop.
+type MatchingProps<
+  TProps,
+  TKey extends PropertyKey,
+  TField,
+> = TProps extends unknown
+  ? TKey extends keyof TProps
+    ? [TField] extends [NonNullable<TProps[TKey]>]
+      ? BoundFieldProps<TProps, TKey>
       : never
     : never
-  : [TComponent] extends [AcceptsFieldBrand<infer TLoose>]
-    ? [TTargetValue] extends [TLoose]
-      ? TKey
-      : never
-    : TKey
+  : never
 
-type UnwrapComponent<TComponent> =
-  TComponent extends LazyExoticComponent<infer TInner>
-    ? UnwrapComponent<TInner>
-    : TComponent extends MemoExoticComponent<infer TInner>
-      ? UnwrapComponent<TInner>
+type BoundComponent<TProps, TResult = ReactNode> = [TProps] extends [never]
+  ? never
+  : (props: TProps) => TResult
+
+type GenericBinding = GenericFieldComponentMetadata<
+  FieldComponentSpecialization<unknown>,
+  string
+>
+
+type ComponentAt<
+  TBinding extends GenericBinding,
+  TValue,
+> = (TBinding['binding'] & { readonly value: TValue })['component']
+
+type BoundComponentAt<
+  TBinding extends GenericBinding,
+  TField extends FieldApi<any, any, any>,
+  TComponent extends (props: never) => ReactNode = ComponentAt<
+    TBinding,
+    TField['value']
+  >,
+  TProps = Parameters<TComponent>[0],
+> = TBinding['key'] extends keyof TProps
+  ? BoundComponent<
+      MatchingProps<TProps, TBinding['key'], TField>,
+      ReturnType<TComponent>
+    >
+  : // Base props leave out the field. Check the original input with it added
+    // back, then keep the signature so JSX can infer the remaining generics.
+    TBinding['binding'] extends FieldComponentSpecialization<
+        unknown,
+        (props: TProps & Record<TBinding['key'], TField>) => ReactNode
+      >
+    ? TComponent
+    : never
+
+type BoundPreparedComponent<
+  TProps,
+  TMetadata extends { key: PropertyKey },
+  TField extends FieldApi<any, any, any>,
+> = TMetadata extends GenericBinding
+  ? [TField['value']] extends [TMetadata['binding']['value']]
+    ? BoundComponentAt<TMetadata, TField>
+    : never
+  : BoundComponent<MatchingProps<TProps, TMetadata['key'], TField>>
+
+type BoundFieldComponent<TComponent, TField extends FieldApi<any, any, any>> =
+  TComponent extends FunctionComponent<infer TProps>
+    ? FieldComponentMetadataOf<TProps> extends infer TMetadata extends {
+        key: PropertyKey
+      }
+      ? BoundPreparedComponent<TProps, TMetadata, TField>
       : TComponent
+    : never
 
 type FilteredFieldComponents<
   in out TFieldComponents extends ReactComponentTree,
-  in out TTargetValue,
+  in out TField extends FieldApi<any, any, any>,
 > = {
+  // It's more performant to keep the check inline. No clue why.
+  // only couple K instantiations, so not too big a deal.
   [
-    K in keyof TFieldComponents as TFieldComponents[K] extends FunctionComponent<any>
-      ? CompatibleFieldKey<
-          K,
-          UnwrapComponent<TFieldComponents[K]>,
-          TTargetValue
-        >
-      : K
-  ]: TFieldComponents[K] extends infer TComp extends FunctionComponent<any>
-    ? TComp
-    : TFieldComponents[K] extends ReactComponentTree
-      ? FieldComponentsMatchingType<TFieldComponents[K], TTargetValue>
-      : never
+    K in keyof TFieldComponents as K extends symbol
+      ? never
+      : [BoundFieldComponent<TFieldComponents[K], TField>] extends [never]
+        ? [TFieldComponents[K]] extends [FunctionComponent<any>]
+          ? never
+          : K
+        : K
+  ]: TFieldComponents[K] extends ComponentNamespace<infer TTree>
+    ? FieldComponentsMatchingType<TTree, TField>
+    : BoundFieldComponent<TFieldComponents[K], TField>
 }
 
 type FieldComponentsMatchingType<
   TFieldComponents extends ReactComponentTree,
-  TTargetValue,
-> = unknown extends TTargetValue
+  TField extends FieldApi<any, any, any>,
+> = string extends keyof TFieldComponents
   ? TFieldComponents
-  : string extends keyof TFieldComponents
-    ? TFieldComponents
-    : FilteredFieldComponents<TFieldComponents, TTargetValue>
+  : FilteredFieldComponents<TFieldComponents, TField>
 
 export type TanStackFieldApi<
   TFieldValue,
@@ -88,7 +133,10 @@ export type TanStackFieldApi<
   TForm,
   TFieldComponents extends ReactComponentTree,
 > = FieldApi<TFieldValue, TFieldError, TForm> &
-  FieldComponentsMatchingType<TFieldComponents, TFieldValue>
+  FieldComponentsMatchingType<
+    TFieldComponents,
+    FieldApi<TFieldValue, TFieldError, TForm>
+  >
 
 /**
  * Subscribe to `form.store` (full form state). The selector receives the full

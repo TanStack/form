@@ -1,6 +1,6 @@
 import { defineFieldGroup, useSelector } from '@tanstack/react-form'
 import { FieldError } from '../FieldError'
-import type { ReactFormField } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
 // DateRangeField needs two string fields, but it does not care where they live.
 // These virtual names are the only field names available inside the group.
@@ -62,7 +62,7 @@ export const DateRangeField = fieldGroup.bindComponent(
 )
 
 interface DateFieldProps {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }
 

@@ -30,6 +30,7 @@
     "test:lib:dev": "pnpm run test:lib && nx watch --all -- pnpm run test:lib",
     "test:build": "nx affected --target=test:build --exclude=examples/**",
     "test:types": "nx affected --target=test:types --exclude=examples/**",
+    "test:types:ts7": "pnpm --dir packages/form-core build && pnpm --filter @tanstack/form-core --filter @tanstack/react-form --no-bail exec pnpm dlx typescript@7.1.2",
     "test:knip": "knip",
     "test:docs": "node scripts/verify-links.ts",
     "test:intent": "intent maintainer check --artifacts _artifacts",

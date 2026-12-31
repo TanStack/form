@@ -2,13 +2,13 @@
 name: app-forms
 description: Use when registering field controls for one React TanStack Form or
   building a shared application hook with reusable field and form components,
-  value-type matching, injected props, or shared defaults.
+  generic field controls, namespaces, injected props, or shared defaults.
 metadata:
   purpose: Register reusable typed React controls and shared defaults through an application form hook.
   type: framework
   framework: React
   library: '@tanstack/react-form'
-  library_version: '2.0.0-alpha.3'
+  library_version: '2.0.0-alpha.5'
 requires: []
 sources:
   - TanStack/form:INVARIANTS.md
@@ -33,12 +33,26 @@ sources:
   - TanStack/form:packages/react-form/src/utils.lib.ts
   - TanStack/form:packages/react-form/src/AppForm/initializeAppForm.lib.ts
   - TanStack/form:packages/react-form/src/AppForm/ReactAppFormApi.lib.ts
-  - TanStack/form:packages/react-form/src/AppForm/Components.lib.tsx
+  - TanStack/form:packages/react-form/src/AppForm/componentMap.public.ts
+  - TanStack/form:packages/react-form/src/AppForm/helpers/getFormHookHelpers.public.ts
+  - TanStack/form:packages/react-form/src/AppForm/helpers/fieldComponent.lib.ts
+  - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
+  - TanStack/form:packages/react-form/src/AppForm/fieldComponentBindings.lib.tsx
+  - TanStack/form:packages/react-form/src/AppForm/Field.lib.tsx
+  - TanStack/form:packages/react-form/src/AppForm/FormGroup.lib.tsx
   - TanStack/form:packages/react-form/src/AppForm/helpers/fieldComponent.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/formComponent.public.ts
   - TanStack/form:packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx
   - TanStack/form:packages/react-form/src/types.public.ts
   - TanStack/form:examples/react/large-form/src/hooks/form.tsx
+  - TanStack/form:examples/react/large-form/src/components/text-fields.tsx
+  - TanStack/form:examples/react/ui-integration-shadcn/src/components/form/app-form.ts
+  - TanStack/form:examples/react/ui-integration-shadcn/src/components/form/fields-ui/*
+  - TanStack/form:examples/react/ui-integration-shadcn/src/components/form/wrappers/text-field.tsx
+  - TanStack/form:examples/react/ui-integration-shadcn/src/components/form/helpers.ts
+  - TanStack/form:packages/react-form/tests/createFormHook.spec.tsx
+  - TanStack/form:packages/react-form/tests/FormGroup.spec.tsx
+  - TanStack/form:packages/react-form/tests/public/generic-field-components/*
   - TanStack/form:packages/react-form/tests/createFormHook.test-d.tsx
   - TanStack/form:packages/react-form/tests/public/field-components/*
   - TanStack/form:packages/react-form/tests/public/form-components/*
@@ -65,13 +79,13 @@ Define shared controls and register them with `createFormHook` at module scope. 
 
 ```tsx
 import { createFormHook, getFormHookHelpers } from '@tanstack/react-form'
-import type { ReactForm, ReactFormField } from '@tanstack/react-form'
+import type { ReactForm, FormField } from '@tanstack/react-form'
 
-function TextInput({
+function TextInputComponent({
   field,
   label,
 }: {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }) {
   return (
@@ -107,14 +121,14 @@ function SubmitButton({ form, label }: { form: ReactForm; label: string }) {
 
 const { fieldComponent, formComponent } = getFormHookHelpers()
 
+export const TextInput = fieldComponent.create({
+  component: TextInputComponent,
+  replaceProperty: 'field',
+})
+
 export const { useAppForm, appFormOptions, defineAppFieldGroup } =
   createFormHook({
-    fieldComponents: {
-      TextInput: fieldComponent.strict()({
-        component: TextInput,
-        replaceProperty: 'field',
-      }),
-    },
+    fieldComponents: { TextInput },
     formComponents: {
       SubmitButton: formComponent.create({
         component: SubmitButton,
@@ -155,15 +169,15 @@ export function ProfileEditor() {
 }
 ```
 
-`replaceProperty` supplies the current API and removes that prop from the prepared component's call site. The original `TextInput` still accepts an explicit field when used directly.
+With `replaceProperty: 'field'`, render `<field.TextInput label="Name" />` through the field. If you import the prepared component directly, pass the field yourself with `<TextInput field={field} label="Name" />`.
 
 Use a single string literal for `replaceProperty` on field and form components. With a union such as `'first' | 'second'`, TypeScript can let callers omit both props even though the helper supplies only one.
 
-Field components render through `field.Component` inside a field render callback, which provides context for injected field props. Rendering an injected field component without that context throws. Form components render through `form.Component`, which provides the owning form to prepared components below it. A prepared form component rendered directly needs an owning form provider; using the registered `form.Component` is the usual path.
+Render `field.Component` below the field that supplied it. A nested child field can render `<parent.TextInput />` and still edit the parent. When composing a preset from imported field controls, pass the preset's field to each prepared control.
 
-Compose presets from prepared controls without passing the injected API props to each child. Nested field controls read the current field context; nested form controls read the nearest owning form. The prepared descendants do not need separate registration when the preset imports and renders them directly.
+Form components render through `form.Component`, which provides the owning form to prepared form components below it. A prepared form component rendered directly needs an owning form provider.
 
-Both field and form components support `React.memo` and `React.lazy`. Apply these wrappers before or after preparing the component with `fieldComponent` or `formComponent.create`. Use a `React.Suspense` boundary when rendering lazy controls.
+Both field and form components support `React.memo` and `React.lazy`. Apply these wrappers before or after preparing the component with `fieldComponent.create` or `formComponent.create`. Use a `React.Suspense` boundary when rendering lazy controls.
 
 This is the v2.0.0-alpha.3 API. Do not introduce v1's `createFormHookContexts`, `form.AppField`, or `form.AppForm` patterns.
 
@@ -177,15 +191,49 @@ If an extracted section needs the local picker, define `bookingOptions` with `ap
 
 If a reusable section only needs shared form components such as `form.SubmitButton`, type its `form` prop as `ReactForm<typeof appFormOptions>`. Using the helper itself lets the section accept forms from the same hook with different field controls.
 
-## Choose component value matching
+## Match controls to fields
 
-- Use `fieldComponent.strict()` for exact value-type matching. The example infers `string` from `ReactFormField<string>`; its registered input is exposed on exact string fields.
-- Use `fieldComponent.loose()` when a component supports fields with narrower compatible types. A generic control can preserve its call signature when registered without injection; it then still needs its explicit field prop.
-- When there is no field prop from which to infer a value type, use a helper such as `fieldComponent.strict<string>()`. These helper type arguments are intentional. Let `createFormHook`, `useAppForm`, and options helpers infer their library-managed generic arguments.
+`fieldComponent.create` checks the selected prop against each field. The example's `FormField<string>` lets the input write any string, so it won't appear on a field restricted to `'draft' | 'published'`. A counter with a `ReadonlyFormField<string>` prop works on both. See `@tanstack/form-core#form-options` for separate read and write types.
 
-Loose matching does not make an unsafe writer safe. For example, a text input that writes arbitrary strings cannot safely edit a field restricted to `'draft' | 'published'`. Design the control's props and allowed values for that field type.
+Register plain components directly when they need no injection. Use `const { formHook } = getFormHookHelpers()` and wrap each nested group with `formHook.namespace()`. For example, `fieldComponents: { inputs: formHook.namespace({ TextInput }) }` exposes `<field.inputs.TextInput label="Name" />`. The same pattern groups form components under names like `form.actions.Save`.
 
-Field component maps may contain namespaces, such as `inputs.TextInput`. Form component maps are flat. Register ordinary prop-only components directly when no API injection or value restriction is needed.
+## Keep other props tied to the field value
+
+Use `fieldComponent.generic` when a prop such as a choice's `value` must follow each field's exact type. Register the result of `createComponent()` in `fieldComponents`.
+
+```tsx
+import { getFormHookHelpers } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
+
+function ChoiceButton<T extends string>({
+  field,
+  value,
+}: {
+  field: FormField<T>
+  value: T
+}) {
+  return (
+    <button type="button" onClick={() => field.handleChange(value)}>
+      {value}
+    </button>
+  )
+}
+
+const { fieldComponent } = getFormHookHelpers()
+
+export class ChoiceDefinition extends fieldComponent.generic({
+  component: ChoiceButton,
+  replaceProperty: 'field',
+}) {
+  component = this.define(this.input<this['value']>)
+}
+
+export const Choice = ChoiceDefinition.createComponent()
+```
+
+On a `'draft' | 'published'` field, `<field.Choice value="draft" />` works and `value="archived"` fails type checking. Export the definition type when emitting declarations.
+
+For additional type parameters, define the caller's props without the field. Replace the class member above with a signature such as `declare component: <Option>(props: SelectProps<this['value'], Option>) => ReactNode`. This lets JSX infer `Option` at each call. In the standalone component, extend `SelectProps<NoInfer<TValue>, Option>` with `field: FormField<TValue>` so only the field determines `TValue`.
 
 ## Share defaults and typed options
 
@@ -225,6 +273,6 @@ When extracting sections for one known form, prefer [splitting forms through typ
 
 ## Check the controls
 
-Render two forms and verify each registered control reads and changes its owning form. Confirm injected API props are absent from the prepared call sites, value-specific controls reject incompatible fields, and ordinary props remain required. Check that the status button updates during edits or submission.
+Render two forms and verify each registered control reads and changes its owning form. Confirm injected API props are absent from calls through the field or form, value-specific controls reject incompatible fields, and ordinary props remain required. Check that the status button updates during edits or submission.
 
 The [large-form setup](https://github.com/TanStack/form/blob/main/examples/react/large-form/src/hooks/form.tsx), [field component cases](https://github.com/TanStack/form/tree/main/packages/react-form/tests/public/field-components), and [form component cases](https://github.com/TanStack/form/tree/main/packages/react-form/tests/public/form-components) establish these patterns.

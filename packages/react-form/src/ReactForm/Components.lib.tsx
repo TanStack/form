@@ -7,7 +7,6 @@ import {
   useValueFieldSubscription,
 } from './fieldSubscriptions.lib'
 import { useField } from './useField.lib'
-import type { FieldOptionsScope } from '@tanstack/form-core/internals'
 import type { InternalReactFormApi } from './ReactFormApi.lib'
 import type { FunctionComponent, ReactNode } from 'react'
 import type {
@@ -22,10 +21,9 @@ type AnyFieldComponent = FunctionComponent<
 
 export function createFieldComponent(
   form: InternalReactFormApi,
-  scope: FieldOptionsScope,
 ): AnyFieldComponent {
   const TanStackFormField: AnyFieldComponent = (props) => {
-    const fieldApi = useField({ ...props, form }, scope)
+    const fieldApi = useField({ ...props, form })
     const field = useValueFieldSubscription(fieldApi)
 
     return props.children(field)
@@ -43,10 +41,9 @@ type AnyArrayFieldComponent = {
 
 export function createArrayFieldComponent(
   form: InternalReactFormApi,
-  scope: FieldOptionsScope,
 ): AnyArrayFieldComponent {
   const TanStackFormArrayField: AnyArrayFieldComponent = (props) => {
-    const fieldApi = useField({ ...props, form }, scope)
+    const fieldApi = useField({ ...props, form })
     const field = useArrayFieldSubscription(fieldApi, props.subscribeToMeta)
 
     return props.children(field)
@@ -134,8 +131,8 @@ function attachReactFormGroupComponents(
   }
 
   const resultGroup: FormGroupComponents = group as never
-  const GroupField = createFieldComponent(form, 'field')
-  const GroupArrayField = createArrayFieldComponent(form, 'field')
+  const GroupField = createFieldComponent(form)
+  const GroupArrayField = createArrayFieldComponent(form)
 
   resultGroup.Field = function Field(props) {
     return (

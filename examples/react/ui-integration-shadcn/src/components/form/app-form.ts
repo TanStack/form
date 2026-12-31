@@ -1,12 +1,8 @@
 import { createFormHook } from '@tanstack/react-form'
 import { lazy } from 'react'
+import { formHook } from './helpers'
 
-// React lazy importing loses generics, so fix the type.
-const Select = lazy(
-  () => import('./fields-ui/select'),
-  // eslint-disable-next-line @typescript-eslint/consistent-type-imports
-) as unknown as typeof import('./fields-ui/select').default
-
+const Select = lazy(() => import('./fields-ui/select'))
 const TextInput = lazy(() => import('./fields-ui/text-input'))
 const SubmitButton = lazy(() => import('./form-ui/submit-button'))
 const Form = lazy(() => import('./form-ui/form'))
@@ -38,9 +34,9 @@ export const { appFormOptions, useAppForm } = createFormHook({
     IntegerSlider,
     DateRangePicker,
 
-    preset: {
+    preset: formHook.namespace({
       TextInput: TextInputField,
-    },
+    }),
   },
   formComponents: {
     SubmitButton,

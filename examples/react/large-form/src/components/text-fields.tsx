@@ -1,10 +1,11 @@
-import type { ReactFormField } from '@tanstack/react-form'
+import { getFormHookHelpers } from '@tanstack/react-form'
+import type { FormField } from '@tanstack/react-form'
 
-export default function TextField({
+function TextField({
   field,
   label,
 }: {
-  field: ReactFormField<string>
+  field: FormField<string>
   label: string
 }) {
   return (
@@ -25,3 +26,12 @@ export default function TextField({
     </div>
   )
 }
+
+const { fieldComponent } = getFormHookHelpers()
+
+const AppTextField = fieldComponent.create({
+  component: TextField,
+  replaceProperty: 'field',
+})
+
+export default AppTextField

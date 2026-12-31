@@ -9,7 +9,6 @@ import type {
 import type {
   AnyReactFormComponentMap,
   ReactComponentTree,
-  ReactFormComponents,
 } from './componentMap.public'
 import type { AppFormOptions, AppFormOptionsApi } from './appFormOptions.public'
 import type { WithLocalFields } from '../utils.lib'
@@ -34,14 +33,13 @@ import type {
  *
  * @example
  * ```tsx
+ * const { formHook } = getFormHookHelpers()
  * const { useAppForm } = createFormHook({
  *   formComponents: {
  *     SubmitButton,
  *   },
  *   fieldComponents: {
- *     inputs: {
- *       TextField,
- *     },
+ *     inputs: formHook.namespace({ TextField }),
  *   },
  *   defaultOptions: {
  *     forms: {
@@ -56,7 +54,6 @@ import type {
  *   },
  * })
  *
- * // Form components are flat; field components retain their namespaces:
  * // <form.SubmitButton />
  * // <field.inputs.TextField />
  * ```
@@ -65,7 +62,7 @@ import type {
  * @typeParam TFieldComponents - Library-managed. Do not specify explicitly.
  */
 export interface CreateFormHookOptions<
-  in out TFormComponents extends ReactFormComponents = Record<never, never>,
+  in out TFormComponents extends ReactComponentTree = Record<never, never>,
   in out TFieldComponents extends ReactComponentTree = Record<never, never>,
 > {
   formComponents?: TFormComponents &
@@ -216,7 +213,7 @@ export interface AppFormHookResult<
 }
 
 export function createFormHook<
-  const TFormComponents extends ReactFormComponents = Record<never, never>,
+  const TFormComponents extends ReactComponentTree = Record<never, never>,
   const TFieldComponents extends ReactComponentTree = Record<never, never>,
 >(
   createOptions: CreateFormHookOptions<TFormComponents, TFieldComponents>,
