@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import type { VueFormField } from '../../src'
+import type { FormField } from '../../src'
 
 const props = defineProps<{
-  field: VueFormField<string>
+  field: FormField<string>
   onMount: () => void
 }>()
 

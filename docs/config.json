@@ -361,8 +361,12 @@
               "to": "framework/vue/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "VueFormField<TValue>",
-              "to": "framework/vue/reference/type-aliases/VueFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         },

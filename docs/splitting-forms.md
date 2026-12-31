@@ -657,17 +657,17 @@ export function NameField({ form }: { form: ProfileForm }) {
 
 # Vue
 
-Type the Vue component's field prop as `VueFormField<string>`, then pass it
+Type the Vue component's field prop as `FormField<string>`, then pass it
 the field from the `form.Field` slot.
 
 <!-- ::start:tabs variant="files" -->
 
 ```vue file="TextField.vue"
 <script setup lang="ts">
-import type { VueFormField } from '@tanstack/vue-form'
+import type { FormField } from '@tanstack/vue-form'
 
 defineProps<{
-  field: VueFormField<string>
+  field: FormField<string>
   label: string
 }>()
 </script>
@@ -1004,9 +1004,9 @@ Vue provides `TanStackForm` for form-level components. Pass the field from the
 
 ```vue file="FieldErrors.vue"
 <script setup lang="ts">
-import type { VueFormField } from '@tanstack/vue-form'
+import type { ReadonlyFormField } from '@tanstack/vue-form'
 
-defineProps<{ field: VueFormField }>()
+defineProps<{ field: ReadonlyFormField }>()
 </script>
 
 <template>

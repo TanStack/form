@@ -350,10 +350,10 @@ function handleSubmit() {
 
 ```vue file="TextInput.vue"
 <script setup lang="ts">
-import type { VueFormField } from '@tanstack/vue-form'
+import type { FormField } from '@tanstack/vue-form'
 
 // This file provides the UI. Use any UI library you prefer.
-defineProps<{ field: VueFormField<string> }>()
+defineProps<{ field: FormField<string> }>()
 </script>
 
 <template>
@@ -369,10 +369,10 @@ defineProps<{ field: VueFormField<string> }>()
 
 ```vue file="FieldInfo.vue"
 <script setup lang="ts">
-import type { VueFormField } from '@tanstack/vue-form'
+import type { ReadonlyFormField } from '@tanstack/vue-form'
 
 // This file provides the UI. Use any UI library you prefer.
-defineProps<{ field: VueFormField }>()
+defineProps<{ field: ReadonlyFormField }>()
 </script>
 
 <template>
