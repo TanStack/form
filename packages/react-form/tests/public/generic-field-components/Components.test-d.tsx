@@ -56,7 +56,6 @@ class PickDefinition extends fieldComponent.generic({
 }
 
 export const Pick = PickDefinition.createComponent()
-export type { SelectDefinition, PickDefinition }
 
 interface OptionProps<TValue, Label, Meta> {
   options: ReadonlyArray<{ value: NoInfer<TValue>; label: Label }>
@@ -64,7 +63,7 @@ interface OptionProps<TValue, Label, Meta> {
   renderLabel: (label: Label, meta: Meta) => string
 }
 
-export interface OptionsInputProps<TValue, Label, Meta> extends OptionProps<
+interface OptionsInputProps<TValue, Label, Meta> extends OptionProps<
   TValue,
   Label,
   Meta
@@ -86,7 +85,7 @@ function OptionsInput<TValue extends string, Label, Meta>(
   )
 }
 
-export class OptionsDefinition extends fieldComponent.generic({
+class OptionsDefinition extends fieldComponent.generic({
   component: OptionsInput,
   replaceProperty: 'source',
 }) {
@@ -97,10 +96,18 @@ export class OptionsDefinition extends fieldComponent.generic({
 
 export const Options = OptionsDefinition.createComponent()
 
-export class StringInputDefinition extends fieldComponent.generic({
+class StringInputDefinition extends fieldComponent.generic({
   component: TextInput,
   replaceProperty: 'field',
 }) {
   declare component: (props: { label: string }) => React.ReactNode
 }
 export const StringInput = StringInputDefinition.createComponent()
+
+/** @public */
+export type {
+  SelectDefinition,
+  PickDefinition,
+  OptionsDefinition,
+  StringInputDefinition,
+}

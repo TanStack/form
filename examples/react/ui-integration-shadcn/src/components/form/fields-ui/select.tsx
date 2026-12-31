@@ -59,6 +59,10 @@ class SelectFieldDefinition extends fieldComponent.generic({
 }
 
 export default SelectFieldDefinition.createComponent()
-// It's important to export this if you emit declaration files. This example
-// doesn't, but keep it in mind.
+
+/**
+ * It's important to export this if you emit declaration files. This example
+ * doesn't, but keep it in mind.
+ * @public
+ */
 export type { SelectFieldDefinition }

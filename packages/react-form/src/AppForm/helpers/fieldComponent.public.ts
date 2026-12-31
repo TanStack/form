@@ -162,12 +162,28 @@ export abstract class FieldComponentSpecialization<
         return wrapField(
           component,
           replaceProperty,
-        ) as GenericFieldComponentRegistration<TComponent, TBinding, TKey>
+        ) as FieldComponentFromDefinition<TBinding, TKey>
       }
     }
     return Base
   }
 }
+
+/**
+ * The component created by a generic field definition. Inferring the input
+ * from the definition lets emitted declarations reference the definition
+ * without naming the input component's private props.
+ */
+export type FieldComponentFromDefinition<
+  TBinding extends FieldComponentSpecialization<unknown>,
+  TKey extends PropertyKey,
+> = GenericFieldComponentRegistration<
+  TBinding extends FieldComponentSpecialization<unknown, infer TComponent>
+    ? TComponent
+    : never,
+  TBinding,
+  TKey
+>
 
 // A definition with fixed props can intentionally target just one field type.
 // If specializing changes the signature, the input must accept the same
@@ -210,7 +226,7 @@ export type GenericFieldComponentBase<
   createComponent<TBinding extends FieldComponentSpecialization<unknown>>(
     this: (new () => TBinding) &
       CheckFieldSpecialization<TComponent, TKey, TBinding>,
-  ): GenericFieldComponentRegistration<TComponent, TBinding, TKey>
+  ): FieldComponentFromDefinition<TBinding, TKey>
 }
 
 /**
@@ -268,6 +284,9 @@ export interface FieldComponentHelper {
    * @remarks
    * For a component with only a field value parameter, use `this.define`.
    * You can reuse the class body from the example unchanged.
+   *
+   * When exporting the created component, also export the definition as a type
+   * so TypeScript can emit declarations for form hooks in other files.
    *
    * @typeParam TComponent - Library-managed. Do not specify explicitly.
    * @typeParam TKey - Library-managed. Do not specify explicitly.
