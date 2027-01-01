@@ -7,7 +7,7 @@ title: createServerSubmit
 const createServerSubmit: CreateServerSubmit;
 ```
 
-Defined in: [FormApi/formServerState.public.ts:341](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L341)
+Defined in: [FormApi/formServerState.public.ts:345](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L345)
 
 Creates a handler that validates and submits typed form values on the server.
 

@@ -3,7 +3,7 @@ id: FieldComponentSpecialization
 title: FieldComponentSpecialization
 ---
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:104](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L104)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:105](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L105)
 
 Describes how a generic component's props depend on the field value type.
 
@@ -32,7 +32,7 @@ Library-managed. Do not specify explicitly.
 new FieldComponentSpecialization<TValue, TComponent>(input): FieldComponentSpecialization<TValue, TComponent>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:108](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L108)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:109](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L109)
 
 #### Parameters
 
@@ -52,7 +52,7 @@ Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:10
 abstract component: (props) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:131](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L131)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:132](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L132)
 
 Declare the specialized component including its field prop, or the
 signature callers use after the field has been supplied.
@@ -75,7 +75,7 @@ signature callers use after the field has been supplied.
 protected readonly input: TComponent;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:108](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L108)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:109](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L109)
 
 ***
 
@@ -85,7 +85,7 @@ Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:10
 readonly value: TValue;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:113](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L113)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:114](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L114)
 
 Use `this['value']` to refer to the field's value type in the subclass.
 
@@ -97,7 +97,7 @@ Use `this['value']` to refer to the field's value type in the subclass.
 protected define<TProps, TResult>(component): (props) => TResult;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:119](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L119)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:120](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L120)
 
 Use `component = this.define(this.input<this['value']>)` when the
 field value is the component's only type parameter.
@@ -130,7 +130,7 @@ field value is the component's only type parameter.
 static generic<TComponent, TKey>(__namedParameters): GenericFieldComponentBase<TComponent, TKey>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:141](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L141)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:142](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L142)
 
 Creates a base class for a generic component whose required field
 prop is named by `replaceProperty`. See [FieldComponentHelper.generic](../interfaces/FieldComponentHelper.md#generic)

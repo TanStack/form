@@ -1,4 +1,6 @@
 import { useEffect, useLayoutEffect } from 'react'
+import type { Merge } from '@tanstack/form-core/internals'
+import type { RegisteredFields } from './AppForm/helpers/fieldComponent.lib'
 import type { AnyReactFormComponentMap } from './AppForm/componentMap.public'
 
 export const useIsomorphicLayoutEffect =
@@ -19,6 +21,9 @@ export type WithLocalFields<TComponents, TLocalFields> =
       ? TComponents
       : {
           formComponents: TComponents['formComponents']
-          fieldComponents: TComponents['fieldComponents'] & TLocalFields
+          fieldComponents: Merge<
+            TComponents['fieldComponents'],
+            RegisteredFields<TLocalFields>
+          >
         }
     : TComponents

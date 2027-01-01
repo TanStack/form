@@ -1,11 +1,6 @@
 import React from 'react'
 import { useValueFieldSubscription } from '../../ReactForm/fieldSubscriptions.lib'
-import {
-  FieldContext,
-  FormContext,
-  useFormComponentContext,
-  useFormContext,
-} from '../contexts.lib'
+import { FieldContext, FormContext, useFormContext } from '../contexts.lib'
 import type { AnyFormOptions, FormOptionsApi } from '@tanstack/form-core'
 import type { FunctionComponent, ReactNode } from 'react'
 import type { FormContextData } from './formContext.public'
@@ -54,6 +49,18 @@ export function prepareFieldComponent({
   return wrapField(component, replaceProperty)
 }
 
+export function renderWithRef(
+  Component: FunctionComponent<any>,
+  props: object,
+  ref: React.ForwardedRef<unknown>,
+) {
+  return ref === null ? (
+    <Component {...props} />
+  ) : (
+    <Component {...props} ref={ref} />
+  )
+}
+
 export function prepareFormComponent({
   component: Component,
   replaceProperty,
@@ -61,11 +68,15 @@ export function prepareFormComponent({
   component: FunctionComponent<any>
   replaceProperty: string
 }) {
-  const Wrapper = function TanStackFormComponent(props: any) {
-    const form = useFormComponentContext()
-    const innerProps = { ...props, [replaceProperty]: form }
-    return <Component {...innerProps} />
-  }
+  // eslint-disable-next-line @eslint-react/no-forward-ref -- Support React 18.
+  const Wrapper = React.forwardRef((props, ref) => {
+    const form = React.useContext(FormContext)
+    const innerProps =
+      form === null || Object.hasOwn(props, replaceProperty)
+        ? props
+        : { ...props, [replaceProperty]: form }
+    return renderWithRef(Component, innerProps, ref)
+  })
 
   Wrapper.displayName = 'TanStackForm.FormComponent'
   return Wrapper
@@ -76,14 +87,15 @@ export function bindFormComponent(
   form: AnyInternalFormApi,
   name: string,
 ) {
-  const Wrapper = function AppFormComponent(props: any) {
+  // eslint-disable-next-line @eslint-react/no-forward-ref -- Support React 18.
+  const Wrapper = React.forwardRef((props, ref) => {
     return (
       // eslint-disable-next-line @eslint-react/no-context-provider -- Support React 18.
       <FormContext.Provider value={form}>
-        <Component {...props} />
+        {renderWithRef(Component, props, ref)}
       </FormContext.Provider>
     )
-  }
+  })
 
   Wrapper.displayName = `TanstackForm.${name}`
   return Wrapper

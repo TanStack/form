@@ -1,12 +1,17 @@
 import { createAppFormFactory } from './ReactAppFormApi.lib'
 import type { InternalReactFormApi } from '../ReactForm/ReactFormApi.lib'
-import type { AnyReactFormComponentMap } from './componentMap.public'
+import type {
+  ReactComponentTree,
+  ReactFormComponentMap,
+} from './componentMap.public'
 import type {
   AnyFormOptions,
   TanStackFormDefaultOptions,
 } from '@tanstack/form-core'
 
-interface AnyCreateFormHookOptions extends Partial<AnyReactFormComponentMap> {
+interface AnyCreateFormHookOptions extends Partial<
+  ReactFormComponentMap<ReactComponentTree, ReactComponentTree>
+> {
   defaultOptions?: TanStackFormDefaultOptions
 }
 

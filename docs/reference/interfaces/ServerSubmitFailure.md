@@ -3,7 +3,7 @@ id: ServerSubmitFailure
 title: ServerSubmitFailure
 ---
 
-Defined in: [FormApi/formServerState.public.ts:160](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L160)
+Defined in: [FormApi/formServerState.public.ts:164](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L164)
 
 The result when server validation fails or `onSubmit` returns errors.
 
@@ -49,7 +49,7 @@ OnSubmitError.[submitErrorSymbol]
 readonly ~tanstackForm: object;
 ```
 
-Defined in: [FormApi/formServerState.public.ts:122](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L122)
+Defined in: [FormApi/formServerState.public.ts:126](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L126)
 
 **`Internal`**
 
@@ -109,4 +109,4 @@ ServerSubmitResultBase.~tanstackForm
 success: false;
 ```
 
-Defined in: [FormApi/formServerState.public.ts:162](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L162)
+Defined in: [FormApi/formServerState.public.ts:166](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L166)

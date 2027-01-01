@@ -49,12 +49,25 @@ function Profile({
   return field.form.state.values.name
 }
 
+// @ts-expect-error A field component cannot require a specific form owner.
+create({ component: Profile, replaceProperty: 'field' })
+
+function NamedField({
+  field,
+}: {
+  field: ReadonlyFormField<string> & { name: 'name' }
+}) {
+  return field.value
+}
+
+// @ts-expect-error A reader cannot require a particular field name.
+create({ component: NamedField, replaceProperty: 'field' })
+
 const { useAppForm } = createFormHook({
   fieldComponents: {
     ...components,
     Summary: create({ component: Summary, replaceProperty: 'field' }),
     Unrestricted: create({ component: Unrestricted, replaceProperty: 'field' }),
-    Profile: create({ component: Profile, replaceProperty: 'field' }),
     Plain: Text,
   },
 })
@@ -88,7 +101,6 @@ export function FieldComponentInference({
             <>
               <NullableText field={field} />
               <components.NullableText field={field} />
-              <field.Profile />
             </>
           )
         }}
@@ -196,19 +208,43 @@ export function FieldComponentInference({
   )
 }
 
-export function OtherOwner({
+function AddTag({ field }: { field: FormField<string | string[], string[]> }) {
+  if (!Array.isArray(field.value)) return null
+  return <button onClick={() => field.pushValue('new')}>Add tag</button>
+}
+
+export function ArrayWriter({
   defaultValues,
 }: {
-  defaultValues: { unchecked: any }
+  defaultValues: {
+    tags: string[]
+    mixed: string | string[]
+    fixed: 'new'[]
+    name: string
+  }
 }) {
-  const form = useAppForm({ defaultValues })
+  const form = useAppForm({
+    defaultValues,
+    fieldComponents: {
+      AddTag: create({ component: AddTag, replaceProperty: 'field' }),
+    },
+  })
   return (
-    <form.Field name="unchecked">
-      {(field) => {
-        // @ts-expect-error even an unchecked value requires the correct form owner
-        void field.Profile
-        return <field.Text />
-      }}
-    </form.Field>
+    <>
+      <form.Field name="tags">{(field) => <field.AddTag />}</form.Field>
+      <form.Field name="mixed">{(field) => <field.AddTag />}</form.Field>
+      <form.Field name="fixed">
+        {(field) => {
+          // @ts-expect-error The editor can write arbitrary strings.
+          return <field.AddTag />
+        }}
+      </form.Field>
+      <form.Field name="name">
+        {(field) => {
+          // @ts-expect-error A scalar field cannot accept an array.
+          return <field.AddTag />
+        }}
+      </form.Field>
+    </>
   )
 }

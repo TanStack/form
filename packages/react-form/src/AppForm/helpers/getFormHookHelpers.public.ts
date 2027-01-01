@@ -78,7 +78,9 @@ export function getFormHookHelpers(): FormHookHelpers {
     formHook: {
       namespace: (tree) => ({ ...tree, [namespaceSymbol]: true }),
     },
-    formComponent: { create: prepareFormComponent },
+    formComponent: {
+      create: prepareFormComponent as FormComponentHelper['create'],
+    },
     formContext: { create: createFormContext },
     fieldComponent: {
       generic: FieldComponentSpecialization.generic,

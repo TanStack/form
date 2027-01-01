@@ -3,7 +3,7 @@ id: ReactTanStackFormComponents
 title: ReactTanStackFormComponents
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:448](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L448)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:454](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L454)
 
 ## Type Parameters
 
@@ -13,7 +13,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:448](https:/
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`
 
 ## Properties
 
@@ -23,7 +23,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:448](https:/
 ArrayField: ReactFormArrayFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:457](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L457)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:463](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L463)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:457](https:/
 Field: ReactFormFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:455](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L455)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:461](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L461)
 
 TODO docs
 
@@ -45,7 +45,7 @@ TODO docs
 FormGroup: ReactFormGroupComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:464](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L464)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:470](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L470)
 
 ***
 
@@ -55,4 +55,4 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:464](https:/
 Subscribe: ReactFormSubscribeComponent<FormDataOf<TForm>, FormErrorTypesOf<TForm>>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:459](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L459)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:465](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L465)

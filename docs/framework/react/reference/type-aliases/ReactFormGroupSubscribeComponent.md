@@ -7,7 +7,7 @@ title: ReactFormGroupSubscribeComponent
 type ReactFormGroupSubscribeComponent<TGroupValue, TGroupError> = <TSelected>(props) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:300](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L300)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:306](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L306)
 
 ## Type Parameters
 

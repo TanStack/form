@@ -16,7 +16,17 @@ import type {
 } from './Components.public'
 
 type AnyFieldComponent = FunctionComponent<
-  ReactFormFieldProps<any, any, any, any, never, any, any, any, any>
+  ReactFormFieldProps<
+    any,
+    any,
+    any,
+    any,
+    never,
+    any,
+    any,
+    Record<never, never>,
+    any
+  >
 >
 
 export function createFieldComponent(

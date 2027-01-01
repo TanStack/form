@@ -2,14 +2,25 @@ import React from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-react'
+import { FormComponentsWithRefs } from './FormComponentsWithRefs'
 import { OwningForms } from './OwningForms'
 import { StableFormComponents } from './StableFormComponents'
 import { MixedFormComponents } from './MixedFormComponents'
 import { MemoLazyFormComponents } from './MemoLazyFormComponents'
 import { InheritedFormComponents } from './InheritedFormComponents'
-import { MissingFormOwner } from './MissingFormOwner'
+import { StandaloneFormStatus } from './StandaloneFormStatus'
 
 describe('form component wrapping', () => {
+  it.each(['Direct', 'Bound', 'Ordinary'])(
+    'forwards the ref to the %s input',
+    async (name) => {
+      await render(<FormComponentsWithRefs />)
+
+      await page.getByRole('button', { name: `Focus ${name}` }).click()
+      await expect.element(page.getByRole('textbox', { name })).toHaveFocus()
+    },
+  )
+
   it.each(['MemoInside', 'MemoOutside', 'LazyOutside'] as const)(
     'injects the form through %s',
     async (component) => {
@@ -25,7 +36,7 @@ describe('form component wrapping', () => {
     },
   )
 
-  it('binds destructured components to their own form and overrides extra injected props', async () => {
+  it('binds destructured components to their own form', async () => {
     await render(<OwningForms />)
 
     await expect
@@ -128,9 +139,34 @@ describe('form component wrapping', () => {
       .toHaveTextContent('{"name":"Bob"}')
   })
 
-  it('reports a missing owner even with an explicit form prop', async () => {
-    await expect(render(<MissingFormOwner />)).rejects.toThrow(
-      'TanStack Form: Components prepared with `formComponent.create()` must be rendered within a registered form component.',
-    )
+  it('preserves missing and explicitly empty form props', async () => {
+    await render(<InheritedFormComponents />)
+
+    await expect
+      .element(page.getByLabelText('Outside'))
+      .toHaveTextContent('Absent')
+    await expect
+      .element(page.getByLabelText('Undefined'))
+      .toHaveTextContent('undefined')
+    await expect.element(page.getByLabelText('Null')).toHaveTextContent('null')
+  })
+
+  it('uses an explicit form without changing the form inherited by children', async () => {
+    await render(<InheritedFormComponents />)
+
+    await expect
+      .element(page.getByLabelText('Explicit values'))
+      .toHaveTextContent('{"count":1}')
+    await expect
+      .element(page.getByLabelText('Inherited values'))
+      .toHaveTextContent('{"name":"Alice"}')
+  })
+
+  it('renders a prepared component directly with an explicit owner', async () => {
+    await render(<StandaloneFormStatus />)
+
+    await expect
+      .element(page.getByLabelText('Form status'))
+      .toHaveTextContent('Pristine')
   })
 })

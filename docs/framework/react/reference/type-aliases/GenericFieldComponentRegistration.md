@@ -7,7 +7,7 @@ title: GenericFieldComponentRegistration
 type GenericFieldComponentRegistration<TComponent, TBinding, TKey> = PreparedFieldComponent<TComponent, GenericFieldComponentMetadata<TBinding, TKey>>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:86](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L86)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:87](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L87)
 
 A generic component returned by `createComponent()`.
 

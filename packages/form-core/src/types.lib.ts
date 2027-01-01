@@ -2,6 +2,9 @@ import type { AnyInternalFieldApi } from './FieldApi/FieldApi.lib'
 import type { FormApi } from './FormApi/FormApi.public'
 import type { FieldUpdateOptions } from './types.public'
 
+/** The type equivalent of `{ ...previous, ...next }` */
+export type Merge<TPrevious, TNew> = Omit<TPrevious, keyof TNew> & TNew
+
 export type Mutable<T> = { -readonly [K in keyof T]: T[K] }
 
 export type FormDataOf<TForm> = unknown extends TForm

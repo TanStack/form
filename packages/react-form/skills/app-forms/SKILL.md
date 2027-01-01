@@ -109,7 +109,13 @@ function TextInputComponent({
   )
 }
 
-function SubmitButton({ form, label }: { form: TanStackForm; label: string }) {
+function SubmitButtonComponent({
+  form,
+  label,
+}: {
+  form: TanStackForm
+  label: string
+}) {
   return (
     <form.Subscribe selector={(state) => state.canSubmit}>
       {(canSubmit) => (
@@ -128,15 +134,15 @@ export const TextInput = fieldComponent.create({
   replaceProperty: 'field',
 })
 
+export const SubmitButton = formComponent.create({
+  component: SubmitButtonComponent,
+  replaceProperty: 'form',
+})
+
 export const { useAppForm, appFormOptions, defineAppFieldGroup } =
   createFormHook({
     fieldComponents: { TextInput },
-    formComponents: {
-      SubmitButton: formComponent.create({
-        component: SubmitButton,
-        replaceProperty: 'form',
-      }),
-    },
+    formComponents: { SubmitButton },
     defaultOptions: {
       forms: {
         errorVisibility: ({ state, fieldState }) =>
@@ -177,7 +183,11 @@ Use a single string literal for `replaceProperty` on field and form components. 
 
 Render `field.Component` below the field that supplied it. A nested child field can render `<parent.TextInput />` and still edit the parent. When composing a preset from imported field controls, pass the preset's field to each prepared control.
 
-Form components render through `form.Component`, which provides the owning form to prepared form components below it. A prepared form component rendered directly needs an owning form provider.
+Render `<form.SubmitButton label="Save" />` to supply the owning form to the button and its descendants. You can also import the prepared button and render `<SubmitButton form={form} label="Save" />` without a provider. Direct calls keep the original props.
+
+If the selected prop is optional, omitting it lets the prepared component inherit the nearest form. Without a provider, the prop stays absent. Passing the prop explicitly, even as `undefined` or `null` when allowed, overrides inheritance for that component alone. Its children still inherit the nearest provider's form.
+
+If the underlying form control accepts a ref, you can pass it through either render path.
 
 Both field and form components support `React.memo` and `React.lazy`. Apply these wrappers before or after preparing the component with `fieldComponent.create` or `formComponent.create`. Use a `React.Suspense` boundary when rendering lazy controls.
 
@@ -185,15 +195,21 @@ This is the v2.0.0-alpha.3 API. Do not introduce v1's `createFormHookContexts`, 
 
 ## Keep a control out of the shared bundle
 
-Prefer registering field controls on `createFormHook`. Consider per-form `fieldComponents` when bundle size matters. For example, if the booking route loads separately, put `import { DatePicker } from './DatePicker'` in the booking form module and pass `fieldComponents: { DatePicker }` to `useAppForm`. This lets the route statically import the picker without making it a dependency of the shared hook. Check the build output to confirm which chunks include it.
+Prefer registering field controls on `createFormHook`. Omit `fieldComponents` from individual forms unless you need a control specific to one form, such as a date picker that should load only with a particular route.
+
+If you do use per-form `fieldComponents`, always put them in the form's shared options when available. Pass them directly to `useAppForm` only when the form has no shared options.
+
+For example, if the booking route loads separately, import `DatePicker` in the booking form module and define `const bookingOptions = appFormOptions({ defaultValues: { startDate: '' }, fieldComponents: { DatePicker } })`. Call `useAppForm(bookingOptions)` and type section props as `TanStackForm<typeof bookingOptions>`. This keeps the picker out of the shared hook's dependencies. Check the build output to confirm which chunks include it.
 
 The form keeps the hook's controls. Choose distinct top-level names, including for namespaces. Registrations stay fixed for the form's lifetime and follow the same injection and value matching rules as shared controls. Keep `formComponents` on `createFormHook`.
 
-If an extracted section needs the local picker, define `bookingOptions` with `appFormOptions({ defaultValues: { startDate: '' }, fieldComponents: { DatePicker } })`. Pass `bookingOptions` to `useAppForm` and type the section prop as `TanStackForm<typeof bookingOptions>`. Both `appFormOptions.strictSchema` and `appFormOptions.looseSchema` also accept `fieldComponents`.
+Both `appFormOptions.strictSchema` and `appFormOptions.looseSchema` also accept `fieldComponents`.
 
 If a reusable section only needs shared form components such as `form.SubmitButton`, type its `form` prop as `TanStackForm<typeof appFormOptions>`. Using the helper itself lets the section accept forms from the same hook with different field controls.
 
 ## Match controls to fields
+
+For `fieldComponent.create` and `fieldComponent.generic`, describe the injected field with `FormField` or `ReadonlyFormField`. The prop cannot require a specific field name or owning form. Use a [field group](../field-groups/SKILL.md) if the control needs other fields.
 
 `fieldComponent.create` checks the selected prop against each field. The example's `FormField<string>` lets the input write any string, so it won't appear on a field restricted to `'draft' | 'published'`. A counter with a `ReadonlyFormField<string>` prop works on both. See `@tanstack/form-core#form-options` for separate read and write types.
 

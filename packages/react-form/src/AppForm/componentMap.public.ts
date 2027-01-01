@@ -1,5 +1,8 @@
 import type { FunctionComponent } from 'react'
-import type { namespaceSymbol } from './helpers/fieldComponent.lib'
+import type {
+  FieldComponentTree,
+  namespaceSymbol,
+} from './helpers/fieldComponent.lib'
 
 /** A group of components created by `formHook.namespace()`. */
 export type ComponentNamespace<TTree extends ReactComponentTree> = TTree & {
@@ -29,7 +32,7 @@ export type ReactComponentTree = {
 
 export interface ReactFormComponentMap<
   out TFormComponents extends ReactComponentTree,
-  out TFieldComponents extends ReactComponentTree,
+  out TFieldComponents extends FieldComponentTree,
 > {
   /** Components exposed on each App Form API. */
   readonly formComponents: TFormComponents
@@ -39,7 +42,7 @@ export interface ReactFormComponentMap<
 
 export type AnyReactFormComponentMap = ReactFormComponentMap<
   ReactComponentTree,
-  ReactComponentTree
+  FieldComponentTree
 >
 
 export type DefaultReactFormComponentMap = ReactFormComponentMap<

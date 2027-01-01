@@ -3,10 +3,9 @@ id: FormComponentHelper
 title: FormComponentHelper
 ---
 
-Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:205](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L205)
+Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:202](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L202)
 
-Prepares reusable components to receive the form API from a registered form
-component.
+Prepares reusable components for registration with `createFormHook`.
 
 Obtain this helper from `getFormHookHelpers().formComponent`.
 
@@ -18,13 +17,12 @@ Obtain this helper from `getFormHookHelpers().formComponent`.
 create<TComponent, TPropKey>(options): FormComponentRegistration<TComponent, TPropKey>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:242](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L242)
+Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:234](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/formComponent.public.ts#L234)
 
-Injects the nearest registered form component's form API into the selected prop.
-
+Selects the prop that the form supplies when you render a registered component.
 The prop must accept any form values and errors, such as `TanStackForm`.
-Register the result in `createFormHook`'s `formComponents`.
-Callers supply only the remaining props.
+
+When rendering the component directly, pass the selected prop.
 
 #### Type Parameters
 
@@ -48,12 +46,7 @@ Library-managed. Do not specify explicitly.
 
 #### Returns
 
-[`FormComponentRegistration`](FormComponentRegistration.md)\<`TComponent`, `TPropKey`\>
-
-#### Remarks
-
-**Important:** Render the result as a registered form component or inside one.
-Rendering outside that context throws an error.
+[`FormComponentRegistration`](../type-aliases/FormComponentRegistration.md)\<`TComponent`, `TPropKey`\>
 
 #### Example
 

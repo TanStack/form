@@ -3,7 +3,7 @@ id: ReactFormGroupProps
 title: ReactFormGroupProps
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:388](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L388)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:394](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L394)
 
 ## Extends
 
@@ -33,7 +33,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:388](https:/
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`
 
 ### TSubmitReturn
 
@@ -51,7 +51,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:388](https:/
 children: (groupApi) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:412](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L412)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:418](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L418)
 
 #### Parameters
 

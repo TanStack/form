@@ -41,7 +41,6 @@ export function OwningForms() {
   const first = useAppForm({ defaultValues: { name: 'Alice' } })
   const second = useAppForm({ defaultValues: { count: 1 } })
   const { FormControls: FirstControls } = first
-  const unexpectedProps = { owner: second, label: 'First' }
 
   return (
     <>
@@ -64,7 +63,7 @@ export function OwningForms() {
           />
         )}
       </second.Field>
-      <FirstControls {...unexpectedProps} />
+      <FirstControls label="First" />
       <second.FormControls label="Second" />
     </>
   )

@@ -4,6 +4,7 @@ import { devtools } from '../devtoolsBridge.lib'
 import { visitAllFormFields } from '../FieldApi/fieldTraversal.lib'
 import { getBy, setBy } from '../utils.lib'
 import { applyServerStateUpdate } from './formServerState.lib'
+import type { Merge } from '../types.lib'
 import type { AnyInternalFormApi, InternalFormApi } from './FormApi.lib'
 import type { FormValidator } from '../pipeline/validation/formValidators.public'
 import type { ValidatorTriggers } from '../pipeline/events.public'
@@ -15,24 +16,24 @@ import type {
   FormOptionsOnSubmitInvalidFn,
 } from './formSubmit.public'
 
-type InternalFormValidator<TFormData> = Omit<
+type InternalFormValidator<TFormData> = Merge<
   FormValidator<TFormData, ValidatorTriggers | boolean, any>,
-  'run'
-> & {
-  run: StandardSchemaV1<any, any> | ((context: any) => any)
-}
+  {
+    run: StandardSchemaV1<any, any> | ((context: any) => any)
+  }
+>
 
 // Funky form options are cool and all, but just using `any` killed our type inference internally.
 // This is hacky, but it should do.
-export type FormOptionsOfType<TFormData> = Omit<
+export type FormOptionsOfType<TFormData> = Merge<
   FormOptions<TFormData, any, any, unknown, any, any>,
-  'validators' | 'listeners' | 'onSubmit' | 'onSubmitInvalid'
-> & {
-  validators?: ReadonlyArray<InternalFormValidator<NoInfer<TFormData>>>
-  listeners?: FormListeners<NoInfer<TFormData>, any, any>
-  onSubmit?: FormOptionsOnSubmitFn<NoInfer<TFormData>, any, any, any>
-  onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<NoInfer<TFormData>, any, any>
-}
+  {
+    validators?: ReadonlyArray<InternalFormValidator<NoInfer<TFormData>>>
+    listeners?: FormListeners<NoInfer<TFormData>, any, any>
+    onSubmit?: FormOptionsOnSubmitFn<NoInfer<TFormData>, any, any, any>
+    onSubmitInvalid?: FormOptionsOnSubmitInvalidFn<NoInfer<TFormData>, any, any>
+  }
+>
 export type InternalFormOptions<TFormData> = FormOptionsOfType<TFormData> & {
   formId: string
 }

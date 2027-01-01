@@ -3,7 +3,20 @@ import { createFormHook, getFormHookHelpers } from '../../../src'
 import type { ReactNode } from 'react'
 import type { TanStackForm } from '../../../src'
 
-function FormValues({ form, label }: { form: TanStackForm; label: string }) {
+function FormValues(props: {
+  form?: TanStackForm | null
+  label: string
+  children?: ReactNode
+}) {
+  const { form, label, children } = props
+  if (!form) {
+    return (
+      <output aria-label={label}>
+        {Object.hasOwn(props, 'form') ? String(form) : 'Absent'}
+      </output>
+    )
+  }
+
   return (
     <>
       <form.Subscribe selector={(state) => state.values}>
@@ -16,6 +29,7 @@ function FormValues({ form, label }: { form: TanStackForm; label: string }) {
       <button type="button" onClick={() => form.reset()}>
         Reset {label}
       </button>
+      {children}
     </>
   )
 }
@@ -69,7 +83,13 @@ export function InheritedFormComponents() {
           />
         )}
       </second.Field>
+      <Values label="Outside" />
       <first.Toolbar label="First">
+        <Values label="Undefined" form={undefined} />
+        <Values label="Null" form={null} />
+        <Values label="Explicit" form={second}>
+          <Values label="Inherited" />
+        </Values>
         <second.Toolbar label="Second" />
         <Values label="First after nested" />
       </first.Toolbar>

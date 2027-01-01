@@ -15,7 +15,7 @@ Signature shared by `defineFieldGroup` and app-form field-group definers.
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`
 
 ## Type Parameters
 

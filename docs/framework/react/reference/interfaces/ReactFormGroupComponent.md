@@ -3,7 +3,7 @@ id: ReactFormGroupComponent
 title: ReactFormGroupComponent
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:422](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L422)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:428](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L428)
 
 ## Type Parameters
 
@@ -13,13 +13,13 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:422](https:/
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`
 
 ```ts
 ReactFormGroupComponent<TGroupName, TGroupValue, TGroupValidators, TSubmitReturn>(props): ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:426](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L426)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:432](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L432)
 
 ## Type Parameters
 

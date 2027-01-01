@@ -25,4 +25,4 @@ readonly [fieldGroupFieldsSymbol]: TFields;
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](ReactComponentTree.md) = `Record`\<`never`, `never`\>
+`TFieldComponents` *extends* `FieldComponentTree` = `Record`\<`never`, `never`\>

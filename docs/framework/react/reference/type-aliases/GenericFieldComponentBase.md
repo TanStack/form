@@ -7,7 +7,7 @@ title: GenericFieldComponentBase
 type GenericFieldComponentBase<TComponent, TKey> = () => FieldComponentSpecialization<FieldValueFromProp<PropsOf<TComponent>[TKey]>, TComponent> & object;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:214](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L214)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:215](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L215)
 
 The base class returned by `fieldComponent.generic()`.
 
