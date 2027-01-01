@@ -4665,6 +4665,34 @@ describe('form transform', () => {
     expect(form.state.errors).toEqual([schemaErrors])
   })
 
+  it('should still unwrap explicit raw error envelopes that structurally match normalized errors', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    const nameField = new FieldApi({ form, name: 'name' })
+    form.mount()
+    nameField.mount()
+
+    form.setErrorMap({
+      onChange: { form: { fields: { name: 'Required' } } },
+    })
+    expect(form.state.errorMap.onChange).toEqual({
+      fields: { name: 'Required' },
+    })
+
+    mergeAndUpdate(
+      form,
+      (baseForm) =>
+        mergeForm(baseForm as unknown as AnyFormApi, {
+          errorMap: {
+            onChange: { fields: { name: 'Required' } },
+          },
+        }) as unknown as typeof baseForm,
+    )
+    expect(form.state.errorMap.onChange).toBeUndefined()
+    expect(nameField.state.meta.errorMap.onChange).toBe('Required')
+  })
+
   it('should normalize falsey form errors to undefined', async () => {
     const form = new FormApi({
       defaultValues: {
