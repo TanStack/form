@@ -127,6 +127,7 @@ export function mergeAndUpdate<
     submissionAttempts: null,
     isSubmitSuccessful: null,
     _force_re_eval: null,
+    _blurErrorOwner: null,
     // Do not remove this, it ensures that we have all the keys in `BaseFormState`
   } satisfies Record<
     // Exclude errorMap since we need to handle that uniquely

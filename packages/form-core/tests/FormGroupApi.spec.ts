@@ -1329,4 +1329,35 @@ describe('form group api', () => {
       expect(step1Group.state.meta.isValid).toBe(true)
     })
   })
+
+  it('should preserve FormGroupApi-distributed blur errors on unrelated field change', () => {
+    const form = new FormApi({
+      defaultValues: { step1: { name: '', other: '' } },
+    })
+    const step1Group = new FormGroupApi({
+      name: 'step1',
+      form,
+      validators: {
+        onBlur: ({ value }) =>
+          !value.name ? { fields: { name: 'Group blur error' } } : undefined,
+      },
+    })
+    const nameField = new FieldApi({ form, name: 'step1.name' })
+    const otherField = new FieldApi({ form, name: 'step1.other' })
+
+    form.mount()
+    step1Group.mount()
+    nameField.mount()
+    otherField.mount()
+
+    nameField.handleBlur()
+    expect(nameField.state.meta.errorMap.onBlur).toBe('Group blur error')
+    expect(nameField.state.meta.errorSourceMap.onBlur).toBe('form')
+    expect(nameField.state.meta._blurErrorOwner).toBe('group')
+
+    otherField.handleChange('changed')
+    expect(nameField.state.meta.errorMap.onBlur).toBe('Group blur error')
+    expect(nameField.state.meta.errorSourceMap.onBlur).toBe('form')
+    expect(nameField.state.meta._blurErrorOwner).toBe('group')
+  })
 })

@@ -37,6 +37,11 @@ export type ValidationError = unknown
 export type ValidationSource = 'form' | 'field'
 
 /**
+ * @private
+ */
+export type BlurErrorOwner = 'sync' | 'async' | 'group' | 'manual'
+
+/**
  * "server" is only intended for SSR/SSG validation and should not execute anything
  * @private
  */
@@ -549,6 +554,10 @@ export type FieldLikeMetaBase<
    * @private allows tracking the source of the errors in the error map
    */
   errorSourceMap: ValidationErrorMapSource
+  /**
+   * @private tracks which validation path produced `errorMap.onBlur`
+   */
+  _blurErrorOwner?: BlurErrorOwner
   /**
    * A flag indicating whether the field is currently being validated.
    */

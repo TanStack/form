@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { FieldApi, FormApi, formEventClient, mergeForm } from '../src/index'
+import { revalidateLogic } from '../src/ValidationLogic'
 import { sleep } from './utils'
 import type {
   AnyFieldApi,
@@ -1555,6 +1556,66 @@ describe('form api', () => {
     expect(form.state.errorMap).toMatchObject({
       onBlur: 'Please enter a different value',
     })
+  })
+
+  it('should clear a form-level onBlur field error when the field value changes', () => {
+    const form = new FormApi({
+      defaultValues: {
+        firstName: '',
+      },
+      validators: {
+        onBlur: ({ value }) =>
+          value.firstName
+            ? undefined
+            : { fields: { firstName: 'First name is required' } },
+      },
+    })
+
+    form.mount()
+    const field = new FieldApi({
+      form,
+      name: 'firstName',
+    })
+    field.mount()
+
+    field.handleBlur()
+    expect(field.state.meta.errorMap.onBlur).toBe('First name is required')
+    expect(form.state.canSubmit).toBe(false)
+
+    field.handleChange('John')
+
+    expect(field.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(field.state.meta.errorSourceMap.onBlur).toBeUndefined()
+    expect(field.state.meta.errors).toStrictEqual([])
+    expect(form.state.canSubmit).toBe(true)
+  })
+
+  it('should clear a form-level onBlur error when the field value changes', () => {
+    const form = new FormApi({
+      defaultValues: {
+        name: 'other',
+      },
+      validators: {
+        onBlur: ({ value }) =>
+          value.name === 'other' ? 'Please enter a different value' : undefined,
+      },
+    })
+
+    form.mount()
+    const field = new FieldApi({
+      form,
+      name: 'name',
+    })
+    field.mount()
+
+    field.handleBlur()
+    expect(form.state.errorMap.onBlur).toBe('Please enter a different value')
+
+    field.handleChange('valid')
+
+    expect(form.state.errorMap.onBlur).toBeUndefined()
+    expect(form.state.errors).toStrictEqual([])
+    expect(form.state.canSubmit).toBe(true)
   })
 
   it('should run async validation onBlur', async () => {
@@ -4522,5 +4583,507 @@ describe('form transform', () => {
     field.mount()
 
     expect(field.state.meta.errorMap.onChange).toBe('Error')
+  })
+
+  it('should preserve field-level blur error source when form and field return same error', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: {
+        onBlur: ({ value }) =>
+          value.name.length < 2
+            ? { fields: { name: 'Required' } }
+            : undefined,
+      },
+    })
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onBlur: ({ value }) => (value.length < 2 ? 'Required' : undefined),
+      },
+    })
+
+    form.mount()
+    field.mount()
+
+    field.handleBlur()
+    expect(field.state.meta.errorMap.onBlur).toBe('Required')
+    expect(field.state.meta.errorSourceMap.onBlur).toBe('field')
+
+    field.handleChange('a')
+    expect(field.state.meta.errorMap.onBlur).toBe('Required')
+    expect(field.state.meta.errorSourceMap.onBlur).toBe('field')
+
+    field.handleChange('ab')
+    expect(field.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(field.state.meta.errorSourceMap.onBlur).toBeUndefined()
+  })
+
+  it('should keep form-level blur errors on change while still invalid and clear once valid', () => {
+    const form = new FormApi({
+      defaultValues: { name: 'a' },
+      validators: {
+        onBlur: ({ value }) =>
+          value.name.length < 3
+            ? {
+                form: 'Form invalid',
+                fields: { name: 'Too short' },
+              }
+            : undefined,
+      },
+    })
+    const field = new FieldApi({ form, name: 'name' })
+
+    form.mount()
+    field.mount()
+
+    field.handleBlur()
+    expect(form.state.errorMap.onBlur).toBe('Form invalid')
+    expect(field.state.meta.errorMap.onBlur).toBe('Too short')
+
+    field.handleChange('ab')
+    expect(form.state.errorMap.onBlur).toBe('Form invalid')
+    expect(field.state.meta.errorMap.onBlur).toBe('Too short')
+
+    field.handleChange('abc')
+    expect(form.state.errorMap.onBlur).toBeUndefined()
+    expect(field.state.meta.errorMap.onBlur).toBeUndefined()
+  })
+
+  it('should skip non-blur validators during stale blur validation', () => {
+    const onDynamic = vi.fn(() => 'Dynamic error')
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validationLogic: revalidateLogic({ mode: 'blur' }),
+      validators: {
+        onBlur: () => 'Blur error',
+        onDynamic,
+      },
+    })
+
+    form.mount()
+
+    const { formError } = form.runFormBlurValidatorsForStaleCheck()
+
+    expect(formError).toBe('Blur error')
+    expect(onDynamic).not.toHaveBeenCalled()
+  })
+
+  it('should clear resolved form-sourced blur errors on sibling fields on change', () => {
+    const form = new FormApi({
+      defaultValues: { first: '', second: '' },
+      validators: {
+        onBlur: ({ value }) =>
+          value.first
+            ? undefined
+            : { fields: { first: 'First invalid', second: 'Second invalid' } },
+      },
+    })
+    const first = new FieldApi({ form, name: 'first' })
+    const second = new FieldApi({ form, name: 'second' })
+
+    form.mount()
+    first.mount()
+    second.mount()
+
+    first.handleBlur()
+    expect(first.state.meta.errorMap.onBlur).toBe('First invalid')
+    expect(second.state.meta.errorMap.onBlur).toBe('Second invalid')
+    expect(second.state.meta.errorSourceMap.onBlur).toBe('form')
+
+    first.handleChange('valid')
+    expect(first.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(second.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(second.state.meta.errorSourceMap.onBlur).toBeUndefined()
+  })
+
+  it('should recheck form-sourced blur errors even when onChange reports an error', () => {
+    const form = new FormApi({
+      defaultValues: { password: 'a', confirm: 'b' },
+      validators: {
+        onBlur: ({ value }) =>
+          value.password !== value.confirm
+            ? { fields: { confirm: 'Must match' } }
+            : undefined,
+      },
+    })
+    const password = new FieldApi({
+      form,
+      name: 'password',
+      validators: {
+        onChange: ({ value }) => (value.length < 4 ? 'Too short' : undefined),
+      },
+    })
+    const confirm = new FieldApi({ form, name: 'confirm' })
+
+    form.mount()
+    password.mount()
+    confirm.mount()
+
+    confirm.handleBlur()
+    expect(confirm.state.meta.errorMap.onBlur).toBe('Must match')
+
+    password.handleChange('b')
+    expect(password.state.meta.errorMap.onChange).toBe('Too short')
+    expect(confirm.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(confirm.state.meta.errorSourceMap.onBlur).toBeUndefined()
+  })
+
+  it('should clear resolved form-sourced blur errors on unmounted fields', () => {
+    const form = new FormApi({
+      defaultValues: { active: '', unmounted: '' },
+      validators: {
+        onBlur: ({ value }) =>
+          value.active ? undefined : { fields: { unmounted: 'Stale error' } },
+      },
+    })
+    const active = new FieldApi({ form, name: 'active' })
+
+    form.mount()
+    active.mount()
+    const unmounted = new FieldApi({ form, name: 'unmounted' })
+    const unmount = unmounted.mount()
+    unmount()
+    active.handleBlur()
+    expect(form.state.fieldMeta.unmounted?.errorMap.onBlur).toBe('Stale error')
+    expect(form.state.fieldMeta.unmounted?.errorSourceMap.onBlur).toBe('form')
+
+    active.handleChange('ok')
+    expect(form.state.fieldMeta.unmounted?.errorMap.onBlur).toBeUndefined()
+    expect(form.state.fieldMeta.unmounted?.errorSourceMap.onBlur).toBeUndefined()
+  })
+
+  it('should respect skipFormValidation during stale blur checks', () => {
+    const onBlur = vi.fn(() => undefined)
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: { onBlur },
+    })
+    const field = new FieldApi({ form, name: 'name' })
+
+    form.mount()
+    field.mount()
+    form.setFieldMeta('name', (prev) => ({
+      ...prev,
+      isTouched: true,
+      errorMap: { ...prev.errorMap, onBlur: 'Existing blur error' },
+      errorSourceMap: { ...prev.errorSourceMap, onBlur: 'form' },
+      _blurErrorOwner: 'sync',
+    }))
+
+    field.validate('change', { skipFormValidation: true })
+    expect(onBlur).not.toHaveBeenCalled()
+    expect(field.state.meta.errorMap.onBlur).toBe('Existing blur error')
+  })
+
+  it('should not hijack manual or async blur error ownership during form sync blur validation', async () => {
+    const form = new FormApi({
+      defaultValues: { a: '', b: '' },
+      validators: {
+        onBlur: () => undefined,
+      },
+    })
+    const a = new FieldApi({
+      form,
+      name: 'a',
+      validators: {
+        onBlur: ({ value }): string | undefined =>
+          value === 'bad' ? 'Sync blur' : undefined,
+        onBlurAsync: async () => undefined,
+      },
+    })
+    const b = new FieldApi({ form, name: 'b' })
+
+    form.mount()
+    a.mount()
+    b.mount()
+
+    a.setErrorMap({ onBlur: 'Server blur error' })
+    b.handleBlur()
+    a.handleChange('ok')
+    expect(a.state.meta.errorMap.onBlur).toBe('Server blur error')
+    expect(a.state.meta._blurErrorOwner).toBe('manual')
+
+    form.setFieldMeta('a', (prev) => ({
+      ...prev,
+      errorMap: { ...prev.errorMap, onBlur: 'Async blur error' },
+      errorSourceMap: { ...prev.errorSourceMap, onBlur: 'field' },
+      _blurErrorOwner: 'async',
+    }))
+    b.handleBlur()
+    a.handleChange('ok2')
+    expect(a.state.meta.errorMap.onBlur).toBe('Async blur error')
+    expect(a.state.meta._blurErrorOwner).toBe('async')
+  })
+
+  it('should clear stale form error source when field.setErrorMap sets onBlur', () => {
+    const form = new FormApi({
+      defaultValues: { a: '', b: '' },
+      validators: {
+        onBlur: ({ value }) => (value.a ? undefined : { fields: { a: 'Form blur' } }),
+      },
+    })
+    const a = new FieldApi({ form, name: 'a' })
+    const b = new FieldApi({ form, name: 'b' })
+
+    form.mount()
+    a.mount()
+    b.mount()
+
+    a.handleBlur()
+    expect(a.state.meta.errorSourceMap.onBlur).toBe('form')
+
+    a.setErrorMap({ onBlur: 'Manual blur' })
+    expect(a.state.meta.errorSourceMap.onBlur).toBeUndefined()
+    expect(a.state.meta._blurErrorOwner).toBe('manual')
+
+    a.setValue('filled')
+    b.handleBlur()
+    expect(a.state.meta.errorMap.onBlur).toBe('Manual blur')
+  })
+
+  it('should preserve _blurErrorOwner across form.update when untouched', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: {
+        onBlur: ({ value }) => (value.name ? undefined : 'Form required'),
+      },
+    })
+    form.mount()
+    form.validate('blur')
+    expect(form.state.errorMap.onBlur).toBe('Form required')
+    expect(form.state._blurErrorOwner).toBe('sync')
+
+    form.update({
+      defaultValues: { name: 'updated' },
+      validators: {
+        onBlur: ({ value }) => (value.name ? undefined : 'Form required'),
+      },
+    })
+    expect(form.state._blurErrorOwner).toBe('sync')
+  })
+
+  it('should clear field-level sync onBlur errors on change once valid', () => {
+    const form = new FormApi({ defaultValues: { name: '' } })
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onBlur: ({ value }) => (value.length < 3 ? 'Too short' : undefined),
+      },
+    })
+
+    form.mount()
+    field.mount()
+
+    field.handleBlur()
+    expect(field.state.meta.errorMap.onBlur).toBe('Too short')
+    expect(field.state.meta.errorSourceMap.onBlur).toBe('field')
+    expect(field.state.meta._blurErrorOwner).toBe('sync')
+
+    field.handleChange('ab')
+    expect(field.state.meta.errorMap.onBlur).toBe('Too short')
+    expect(field.state.meta.errorSourceMap.onBlur).toBe('field')
+    expect(field.state.meta._blurErrorOwner).toBe('sync')
+
+    field.handleChange('abc')
+    expect(field.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(field.state.meta.errorSourceMap.onBlur).toBeUndefined()
+    expect(field.state.meta._blurErrorOwner).toBeUndefined()
+  })
+
+  it('should hand off cleared field-level sync onBlur errors to form-sourced errors', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: {
+        onBlur: ({ value }) =>
+          value.name.length < 4
+            ? {
+                form: 'Form invalid',
+                fields: { name: 'Form field error' },
+              }
+            : undefined,
+      },
+    })
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onBlur: ({ value }) => (value.length < 2 ? 'Field error' : undefined),
+      },
+    })
+
+    form.mount()
+    field.mount()
+
+    field.handleBlur()
+    expect(form.state.errorMap.onBlur).toBe('Form invalid')
+    expect(field.state.meta.errorMap.onBlur).toBe('Field error')
+    expect(field.state.meta.errorSourceMap.onBlur).toBe('field')
+    expect(field.state.meta._blurErrorOwner).toBe('sync')
+
+    field.handleChange('ab')
+    expect(field.state.meta.errorMap.onBlur).toBe('Form field error')
+    expect(field.state.meta.errorSourceMap.onBlur).toBe('form')
+    expect(field.state.meta._blurErrorOwner).toBe('sync')
+    expect(form.state.errorMap.onBlur).toBe('Form invalid')
+
+    field.handleChange('abcd')
+    expect(field.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(field.state.meta.errorSourceMap.onBlur).toBeUndefined()
+    expect(field.state.meta._blurErrorOwner).toBeUndefined()
+    expect(form.state.errorMap.onBlur).toBeUndefined()
+    expect(form.state._blurErrorOwner).toBeUndefined()
+  })
+
+  it('should not clear form-level or field-level onBlurAsync errors on change', async () => {
+    vi.useFakeTimers()
+    try {
+      const form = new FormApi({
+        defaultValues: { name: '' },
+        validators: {
+          onBlurAsync: async ({ value }) =>
+            value.name ? undefined : 'Async form error',
+        },
+      })
+      const field = new FieldApi({
+        form,
+        name: 'name',
+        validators: {
+          onBlurAsync: async ({ value }) =>
+            value ? undefined : 'Async field error',
+        },
+      })
+
+      form.mount()
+      field.mount()
+
+      field.handleBlur()
+      await vi.runAllTimersAsync()
+
+      expect(form.state.errorMap.onBlur).toBe('Async form error')
+      expect(form.state._blurErrorOwner).toBe('async')
+      expect(field.state.meta.errorMap.onBlur).toBe('Async field error')
+      expect(field.state.meta.errorSourceMap.onBlur).toBe('field')
+      expect(field.state.meta._blurErrorOwner).toBe('async')
+
+      field.handleChange('valid')
+      await vi.runAllTimersAsync()
+
+      expect(form.state.errorMap.onBlur).toBe('Async form error')
+      expect(form.state._blurErrorOwner).toBe('async')
+      expect(field.state.meta.errorMap.onBlur).toBe('Async field error')
+      expect(field.state.meta.errorSourceMap.onBlur).toBe('field')
+      expect(field.state.meta._blurErrorOwner).toBe('async')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('should not clear manually set onBlur errors on change', () => {
+    const form = new FormApi({ defaultValues: { name: '' } })
+    const field = new FieldApi({ form, name: 'name' })
+
+    form.mount()
+    field.mount()
+
+    form.setErrorMap({ onBlur: 'Form manual error' } as never)
+    field.setErrorMap({ onBlur: 'Field manual error' } as never)
+
+    expect(form.state._blurErrorOwner).toBe('manual')
+    expect(field.state.meta._blurErrorOwner).toBe('manual')
+
+    field.handleChange('valid')
+
+    expect(form.state.errorMap.onBlur).toBe('Form manual error')
+    expect(form.state._blurErrorOwner).toBe('manual')
+    expect(field.state.meta.errorMap.onBlur).toBe('Field manual error')
+    expect(field.state.meta._blurErrorOwner).toBe('manual')
+  })
+
+  it('should clear a linked field sync onBlur error when its dependency resolves on change', () => {
+    const form = new FormApi({
+      defaultValues: { password: 'a', confirm: 'b' },
+    })
+    const password = new FieldApi({ form, name: 'password' })
+    const confirm = new FieldApi({
+      form,
+      name: 'confirm',
+      validators: {
+        onChangeListenTo: ['password'],
+        onBlur: ({ value, fieldApi }) =>
+          value === fieldApi.form.getFieldValue('password')
+            ? undefined
+            : 'Passwords do not match',
+      },
+    })
+
+    form.mount()
+    password.mount()
+    confirm.mount()
+
+    confirm.handleBlur()
+    expect(confirm.state.meta.errorMap.onBlur).toBe('Passwords do not match')
+    expect(confirm.state.meta.errorSourceMap.onBlur).toBe('field')
+    expect(confirm.state.meta._blurErrorOwner).toBe('sync')
+
+    password.handleChange('b')
+    expect(confirm.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(confirm.state.meta.errorSourceMap.onBlur).toBeUndefined()
+    expect(confirm.state.meta._blurErrorOwner).toBeUndefined()
+  })
+
+  it('should clear array field sync onBlur errors and preserve owner across meta shifts', () => {
+    const form = new FormApi({
+      defaultValues: { items: [{ name: '' }, { name: 'ok' }] },
+    })
+    new FieldApi({ form, name: 'items' }).mount()
+    const item0 = new FieldApi({
+      form,
+      name: 'items[0].name',
+      validators: {
+        onBlur: ({ value }) =>
+          value.length < 2 ? 'Name required' : undefined,
+      },
+    })
+    const item1 = new FieldApi({
+      form,
+      name: 'items[1].name',
+      validators: {
+        onBlur: ({ value }) =>
+          value.length < 2 ? 'Name required' : undefined,
+      },
+    })
+
+    form.mount()
+    item0.mount()
+    item1.mount()
+
+    item0.handleBlur()
+    expect(item0.state.meta.errorMap.onBlur).toBe('Name required')
+    expect(item0.state.meta.errorSourceMap.onBlur).toBe('field')
+    expect(item0.state.meta._blurErrorOwner).toBe('sync')
+
+    form.swapFieldValues('items', 0, 1, { dontValidate: true })
+
+    expect(
+      form.state.fieldMeta['items[0].name']?.errorMap.onBlur,
+    ).toBeUndefined()
+    expect(form.state.fieldMeta['items[1].name']?.errorMap.onBlur).toBe(
+      'Name required',
+    )
+    expect(form.state.fieldMeta['items[1].name']?._blurErrorOwner).toBe('sync')
+
+    form.setFieldValue('items[1].name', 'valid')
+
+    expect(
+      form.state.fieldMeta['items[1].name']?.errorMap.onBlur,
+    ).toBeUndefined()
+    expect(
+      form.state.fieldMeta['items[1].name']?.errorSourceMap.onBlur,
+    ).toBeUndefined()
+    expect(
+      form.state.fieldMeta['items[1].name']?._blurErrorOwner,
+    ).toBeUndefined()
   })
 })
