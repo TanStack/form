@@ -11,7 +11,7 @@ type VueFormGroupComponent<TForm, TFieldComponents> = <TGroupName, TGroupValue, 
 }>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:414](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L414)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:412](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L412)
 
 ## Type Parameters
 

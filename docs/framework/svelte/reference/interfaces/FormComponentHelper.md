@@ -22,7 +22,7 @@ Defined in: [packages/svelte-form/src/AppForm/helpers/formComponent.public.ts:19
 Returns a component that passes the current form to the prop named by
 `replaceProperty`. You supply the remaining props when you render it.
 
-The prop must accept forms with any values and errors, as `SvelteForm`
+The prop must accept forms with any values and errors, as `TanStackForm`
 does. If it requires specific form or field components, register them
 in the same `createFormHook` call.
 
@@ -62,7 +62,7 @@ without that context throws.
 
 ```svelte
 <script lang="ts">
-  // ResetButton takes { form: SvelteForm, label: string }.
+  // ResetButton takes { form: TanStackForm, label: string }.
   const { formComponent } = getFormHookHelpers()
   const Reset = formComponent.create({
     component: ResetButton,

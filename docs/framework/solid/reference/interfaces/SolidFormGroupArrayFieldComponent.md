@@ -3,7 +3,7 @@ id: SolidFormGroupArrayFieldComponent
 title: SolidFormGroupArrayFieldComponent
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:257](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L257)
+Defined in: [packages/solid-form/src/Components.public.ts:255](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L255)
 
 ## Type Parameters
 
@@ -27,7 +27,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:257](https://github.co
 SolidFormGroupArrayFieldComponent<TFieldName, TFieldValidators>(props): Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:263](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L263)
+Defined in: [packages/solid-form/src/Components.public.ts:261](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L261)
 
 ## Type Parameters
 

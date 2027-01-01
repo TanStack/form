@@ -4,7 +4,7 @@ title: VueAppFormApi
 ---
 
 ```ts
-type VueAppFormApi<TForm, TComponents> = TanStackFormApi<TForm, TComponents> & object;
+type VueAppFormApi<TForm, TComponents> = InferredFormApi<TForm, TComponents> & object;
 ```
 
 Defined in: [packages/vue-form/src/AppForm/VueAppFormApi.public.ts:10](https://github.com/TanStack/form/blob/main/packages/vue-form/src/AppForm/VueAppFormApi.public.ts#L10)

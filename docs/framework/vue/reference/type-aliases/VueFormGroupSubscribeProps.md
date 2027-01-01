@@ -7,7 +7,7 @@ title: VueFormGroupSubscribeProps
 type VueFormGroupSubscribeProps<TGroupValue, TGroupError, TSelected> = VueSubscribeProps<FormGroupState<TGroupValue, TGroupError>, TSelected>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:239](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L239)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:237](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L237)
 
 ## Type Parameters
 

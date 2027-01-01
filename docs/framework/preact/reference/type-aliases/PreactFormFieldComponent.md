@@ -7,7 +7,7 @@ title: PreactFormFieldComponent
 type PreactFormFieldComponent<TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ComponentChildren;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:153](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L153)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:151](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L151)
 
 ## Type Parameters
 

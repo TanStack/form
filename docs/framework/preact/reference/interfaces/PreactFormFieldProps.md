@@ -3,7 +3,7 @@ id: PreactFormFieldProps
 title: PreactFormFieldProps
 ---
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:118](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L118)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:116](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L116)
 
 ## Extends
 
@@ -55,13 +55,13 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:118](https
 children: (fieldApi) => ComponentChildren;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:143](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L143)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:141](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L141)
 
 #### Parameters
 
 ##### fieldApi
 
-[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldValue`, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TInheritedFieldError`\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>, `TFieldComponents`\>
+[`InferredFieldApi`](../type-aliases/InferredFieldApi.md)\<`TFieldValue`, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TInheritedFieldError`\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>, `TFieldComponents`\>
 
 #### Returns
 

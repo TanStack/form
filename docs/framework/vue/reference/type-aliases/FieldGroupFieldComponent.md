@@ -6,7 +6,7 @@ title: FieldGroupFieldComponent
 ```ts
 type FieldGroupFieldComponent<TFieldData, TFieldComponents> = <TFieldName>(props) => VueComponentInstance<VueFormFieldProps<TFieldData, TFieldName, DeepValue<TFieldData, TFieldName>, FieldValidators<TFieldData, DeepValue<TFieldData, TFieldName>, unknown, any>, ValidationIssue, unknown, ScopedErrorTypes, TFieldComponents, any>, {
   default: {
-     field: TanStackFieldApi<DeepValue<TFieldData, TFieldName>, ToFieldError<FieldValidators<TFieldData, DeepValue<TFieldData, TFieldName>, unknown, any>, ValidationIssue>, FormApi<unknown, ScopedErrorTypes, unknown>, TFieldComponents>;
+     field: InferredFieldApi<DeepValue<TFieldData, TFieldName>, ToFieldError<FieldValidators<TFieldData, DeepValue<TFieldData, TFieldName>, unknown, any>, ValidationIssue>, FormApi<unknown, ScopedErrorTypes, unknown>, TFieldComponents>;
   };
 }>;
 ```
@@ -33,6 +33,6 @@ Defined in: [packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts:23](https:
 
 `VueComponentInstance`\<[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`TFieldData`, `TFieldName`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `FieldValidators`\<`TFieldData`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `unknown`, `any`\>, `ValidationIssue`, `unknown`, `ScopedErrorTypes`, `TFieldComponents`, `any`\>, \{
   `default`: \{
-     `field`: [`TanStackFieldApi`](TanStackFieldApi.md)\<`DeepValue`\<`TFieldData`, `TFieldName`\>, `ToFieldError`\<`FieldValidators`\<`TFieldData`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `unknown`, `any`\>, `ValidationIssue`\>, `FormApi`\<`unknown`, `ScopedErrorTypes`, `unknown`\>, `TFieldComponents`\>;
+     `field`: [`InferredFieldApi`](InferredFieldApi.md)\<`DeepValue`\<`TFieldData`, `TFieldName`\>, `ToFieldError`\<`FieldValidators`\<`TFieldData`, `DeepValue`\<`TFieldData`, `TFieldName`\>, `unknown`, `any`\>, `ValidationIssue`\>, `FormApi`\<`unknown`, `ScopedErrorTypes`, `unknown`\>, `TFieldComponents`\>;
   \};
 \}\>

@@ -3,7 +3,7 @@ id: PreactFormGroupProps
 title: PreactFormGroupProps
 ---
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:304](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L304)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:302](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L302)
 
 ## Extends
 
@@ -51,7 +51,7 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:304](https
 children: (groupApi) => ComponentChildren;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:328](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L328)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:326](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L326)
 
 #### Parameters
 

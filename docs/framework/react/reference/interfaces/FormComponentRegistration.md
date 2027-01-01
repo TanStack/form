@@ -22,7 +22,7 @@ error, even if a form prop is supplied.
 ```tsx
 const { formComponent } = getFormHookHelpers()
 
-function SaveButton({ owner, label }: { owner: ReactForm; label: string }) {
+function SaveButton({ owner, label }: { owner: TanStackForm; label: string }) {
   return (
     <button type="button" onClick={() => void owner.handleSubmit()}>
       {label}
@@ -98,7 +98,7 @@ error, even if a form prop is supplied.
 ```tsx
 const { formComponent } = getFormHookHelpers()
 
-function SaveButton({ owner, label }: { owner: ReactForm; label: string }) {
+function SaveButton({ owner, label }: { owner: TanStackForm; label: string }) {
   return (
     <button type="button" onClick={() => void owner.handleSubmit()}>
       {label}

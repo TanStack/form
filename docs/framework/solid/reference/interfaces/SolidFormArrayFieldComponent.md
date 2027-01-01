@@ -3,7 +3,7 @@ id: SolidFormArrayFieldComponent
 title: SolidFormArrayFieldComponent
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:182](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L182)
+Defined in: [packages/solid-form/src/Components.public.ts:180](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L180)
 
 ## Type Parameters
 
@@ -19,7 +19,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:182](https://github.co
 SolidFormArrayFieldComponent<TFieldName, TFieldValidators>(props): Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:186](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L186)
+Defined in: [packages/solid-form/src/Components.public.ts:184](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L184)
 
 ## Type Parameters
 

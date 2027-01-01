@@ -7,7 +7,7 @@ Defined in: [packages/svelte-form/src/AppForm/appFormOptions.public.ts:156](http
 
 The type of the `appFormOptions` helper returned by `createFormHook`.
 
-Use `SvelteForm<typeof options>` to type a child component's form prop.
+Use `TanStackForm<typeof options>` to type a child component's form prop.
 It includes the form and field components registered with the hook and
 any field components you add in `options`.
 
@@ -96,7 +96,7 @@ The supplied options object unchanged.
 
 <script lang="ts">
   // Accept a form created with these options.
-  type BookingForm = SvelteForm<typeof bookingOptions>
+  type BookingForm = TanStackForm<typeof bookingOptions>
   let { form }: { form: BookingForm } = $props()
 </script>
 

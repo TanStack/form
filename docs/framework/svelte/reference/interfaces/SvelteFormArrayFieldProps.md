@@ -3,7 +3,7 @@ id: SvelteFormArrayFieldProps
 title: SvelteFormArrayFieldProps
 ---
 
-Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:142](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L142)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:140](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L140)
 
 Props for `ArrayField` on a form, form group or field group.
 
@@ -75,12 +75,12 @@ Library-managed. Do not specify explicitly.
 ### children
 
 ```ts
-children: Snippet<[TanStackFieldApi<TFieldValue, FallbackToValidationIssue<
+children: Snippet<[InferredFieldApi<TFieldValue, FallbackToValidationIssue<
   | TInheritedFieldError
 | ExtractValidatorSelfError<NoInfer<TFieldValidators>, FieldValidators<any, any, any, any>>>, FormApi<TFormData, TFormError, TSubmitMeta>, TFieldComponents>]>;
 ```
 
-Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:114](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L114)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:112](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L112)
 
 #### Inherited from
 
@@ -94,7 +94,7 @@ Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:114](https
 optional subscribeToMeta?: boolean;
 ```
 
-Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:178](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L178)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:176](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L176)
 
 Whether `ArrayField` tracks changes to the array field's meta as well
 as changes to the array structure.

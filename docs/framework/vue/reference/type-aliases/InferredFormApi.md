@@ -1,10 +1,10 @@
 ---
-id: TanStackFormApi
-title: TanStackFormApi
+id: InferredFormApi
+title: InferredFormApi
 ---
 
 ```ts
-type TanStackFormApi<TForm, TComponents> = unknown extends TComponents["formComponents"] ? ExtendedFormApi<TForm, TComponents["fieldComponents"]> : ExtendedFormApi<TForm, TComponents["fieldComponents"]> & TComponents["formComponents"];
+type InferredFormApi<TForm, TComponents> = unknown extends TComponents["formComponents"] ? ExtendedFormApi<TForm, TComponents["fieldComponents"]> : ExtendedFormApi<TForm, TComponents["fieldComponents"]> & TComponents["formComponents"];
 ```
 
 Defined in: [packages/vue-form/src/VueForm/formApiTypes.public.ts:13](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/formApiTypes.public.ts#L13)

@@ -3,7 +3,7 @@ id: SolidFormArrayFieldProps
 title: SolidFormArrayFieldProps
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:131](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L131)
+Defined in: [packages/solid-form/src/Components.public.ts:129](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L129)
 
 ## Extends
 
@@ -43,13 +43,13 @@ Defined in: [packages/solid-form/src/Components.public.ts:131](https://github.co
 children: (fieldApi) => Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:121](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L121)
+Defined in: [packages/solid-form/src/Components.public.ts:119](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L119)
 
 #### Parameters
 
 ##### fieldApi
 
-[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldValue`, `FallbackToValidationIssue`\<
+[`InferredFieldApi`](../type-aliases/InferredFieldApi.md)\<`TFieldValue`, `FallbackToValidationIssue`\<
   \| `ExtractSubfieldError`\<`TFormError`\>
   \| `ExtractValidatorSelfError`\<`NoInfer`\<`TFieldValidators`\>, `FieldValidators`\<`any`, `any`, `any`, `any`\>\>\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>, `Record`\<`never`, `never`\>\>
 

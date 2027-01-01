@@ -1,10 +1,10 @@
 ---
-id: TanStackFieldApi
-title: TanStackFieldApi
+id: InferredFieldApi
+title: InferredFieldApi
 ---
 
 ```ts
-type TanStackFieldApi<TFormData, TFieldName, TFieldValue, TFieldValidators, TFormError, TSubmitMeta> = FieldApi<TFieldValue, ToFieldError<TFieldValidators, ExtractSubfieldError<TFormError>>, FormApi<TFormData, TFormError, TSubmitMeta>>;
+type InferredFieldApi<TFormData, TFieldName, TFieldValue, TFieldValidators, TFormError, TSubmitMeta> = FieldApi<TFieldValue, ToFieldError<TFieldValidators, ExtractSubfieldError<TFormError>>, FormApi<TFormData, TFormError, TSubmitMeta>>;
 ```
 
 Defined in: [tanstack-field.ts:105](https://github.com/TanStack/form/blob/main/packages/angular-form/src/tanstack-field.ts#L105)

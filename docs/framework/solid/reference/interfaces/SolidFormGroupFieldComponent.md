@@ -3,7 +3,7 @@ id: SolidFormGroupFieldComponent
 title: SolidFormGroupFieldComponent
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:228](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L228)
+Defined in: [packages/solid-form/src/Components.public.ts:226](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L226)
 
 ## Type Parameters
 
@@ -27,7 +27,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:228](https://github.co
 SolidFormGroupFieldComponent<TFieldName, TFieldValidators>(props): Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:234](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L234)
+Defined in: [packages/solid-form/src/Components.public.ts:232](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L232)
 
 ## Type Parameters
 

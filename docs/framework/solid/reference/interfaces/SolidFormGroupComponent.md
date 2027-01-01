@@ -3,7 +3,7 @@ id: SolidFormGroupComponent
 title: SolidFormGroupComponent
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:356](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L356)
+Defined in: [packages/solid-form/src/Components.public.ts:354](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L354)
 
 ## Type Parameters
 
@@ -19,7 +19,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:356](https://github.co
 SolidFormGroupComponent<TGroupName, TGroupValue, TGroupValidators, TSubmitReturn>(props): Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:360](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L360)
+Defined in: [packages/solid-form/src/Components.public.ts:358](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L358)
 
 ## Type Parameters
 

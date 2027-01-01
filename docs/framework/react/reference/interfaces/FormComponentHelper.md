@@ -22,7 +22,7 @@ Defined in: [packages/react-form/src/AppForm/helpers/formComponent.public.ts:242
 
 Injects the nearest registered form component's form API into the selected prop.
 
-The prop must accept any form values and errors, such as `ReactForm`.
+The prop must accept any form values and errors, such as `TanStackForm`.
 Register the result in `createFormHook`'s `formComponents`.
 Callers supply only the remaining props.
 
@@ -58,7 +58,7 @@ Rendering outside that context throws an error.
 #### Example
 
 ```tsx
-function ResetButtonComponent({ form }: { form: ReactForm }) {
+function ResetButtonComponent({ form }: { form: TanStackForm }) {
   return <button type="button" onClick={() => form.reset()}>Reset</button>
 }
 

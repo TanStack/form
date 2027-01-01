@@ -4,7 +4,7 @@ title: CreateFormHook
 ---
 
 ```ts
-type CreateFormHook = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(options) => TanStackFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, DefaultSolidFormComponentMap>;
+type CreateFormHook = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(options) => InferredFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, DefaultSolidFormComponentMap>;
 ```
 
 Defined in: [packages/solid-form/src/createForm.public.ts:12](https://github.com/TanStack/form/blob/main/packages/solid-form/src/createForm.public.ts#L12)
@@ -39,4 +39,4 @@ Defined in: [packages/solid-form/src/createForm.public.ts:12](https://github.com
 
 ## Returns
 
-[`TanStackFormApi`](TanStackFormApi.md)\<`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TSubmitMeta`\>, [`DefaultSolidFormComponentMap`](DefaultSolidFormComponentMap.md)\>
+[`InferredFormApi`](InferredFormApi.md)\<`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TSubmitMeta`\>, [`DefaultSolidFormComponentMap`](DefaultSolidFormComponentMap.md)\>

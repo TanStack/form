@@ -3,7 +3,7 @@ id: PreactFormGroupApi
 title: PreactFormGroupApi
 ---
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:281](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L281)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:279](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L279)
 
 ## Extends
 
@@ -37,7 +37,7 @@ ArrayField: PreactFormGroupArrayFieldComponent<TGroupValue,
 | ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:294](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L294)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:292](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L292)
 
 ***
 
@@ -49,7 +49,7 @@ Field: PreactFormGroupFieldComponent<TGroupValue,
 | ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:287](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L287)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:285](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L285)
 
 ***
 
@@ -59,4 +59,4 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:287](https
 Subscribe: PreactFormGroupSubscribeComponent<TGroupValue, TGroupError>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:301](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L301)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:299](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L299)

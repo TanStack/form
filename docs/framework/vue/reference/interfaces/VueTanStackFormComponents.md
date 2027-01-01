@@ -3,7 +3,7 @@ id: VueTanStackFormComponents
 title: VueTanStackFormComponents
 ---
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:467](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L467)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:465](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L465)
 
 ## Type Parameters
 
@@ -23,7 +23,7 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:467](https://git
 ArrayField: VueFormArrayFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:475](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L475)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:473](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L473)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:475](https://git
 Field: VueFormFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:474](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L474)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:472](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L472)
 
 ***
 
@@ -43,7 +43,7 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:474](https://git
 FormGroup: VueFormGroupComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:480](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L480)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:478](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L478)
 
 ***
 
@@ -53,4 +53,4 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:480](https://git
 Subscribe: VueFormSubscribeComponent<FormDataOf<TForm>, FormErrorTypesOf<TForm>>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:476](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L476)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:474](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L474)

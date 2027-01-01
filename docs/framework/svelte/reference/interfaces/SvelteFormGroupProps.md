@@ -3,7 +3,7 @@ id: SvelteFormGroupProps
 title: SvelteFormGroupProps
 ---
 
-Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:323](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L323)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:321](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L321)
 
 ## Extends
 
@@ -51,4 +51,4 @@ Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:323](https
 children: Snippet<[SvelteFormGroupApi<TGroupValue, ToFormGroupErrorTypes<NoInfer<TGroupValidators>, NoInfer<TSubmitReturn>>, FormApi<TFormData, TFormError, TSubmitMeta>, TFieldComponents>]>;
 ```
 
-Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:347](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L347)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:345](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L345)

@@ -3,7 +3,7 @@ id: SolidFormFieldProps
 title: SolidFormFieldProps
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:96](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L96)
+Defined in: [packages/solid-form/src/Components.public.ts:94](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L94)
 
 ## Extends
 
@@ -59,13 +59,13 @@ Defined in: [packages/solid-form/src/Components.public.ts:96](https://github.com
 children: (fieldApi) => Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:121](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L121)
+Defined in: [packages/solid-form/src/Components.public.ts:119](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L119)
 
 #### Parameters
 
 ##### fieldApi
 
-[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldValue`, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TInheritedFieldError`\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>, `TFieldComponents`\>
+[`InferredFieldApi`](../type-aliases/InferredFieldApi.md)\<`TFieldValue`, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TInheritedFieldError`\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>, `TFieldComponents`\>
 
 #### Returns
 
