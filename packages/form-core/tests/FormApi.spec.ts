@@ -4739,12 +4739,10 @@ describe('form transform', () => {
     active.mount()
     const unmounted = new FieldApi({ form, name: 'unmounted' })
     const unmount = unmounted.mount()
-    form.setFieldMeta('unmounted', (prev) => ({
-      ...prev,
-      errorMap: { ...prev.errorMap, onBlur: 'Stale error' },
-      errorSourceMap: { ...prev.errorSourceMap, onBlur: 'form' },
-    }))
     unmount()
+    active.handleBlur()
+    expect(form.state.fieldMeta.unmounted?.errorMap.onBlur).toBe('Stale error')
+    expect(form.state.fieldMeta.unmounted?.errorSourceMap.onBlur).toBe('form')
 
     active.handleChange('ok')
     expect(form.state.fieldMeta.unmounted?.errorMap.onBlur).toBeUndefined()
@@ -4763,6 +4761,7 @@ describe('form transform', () => {
     field.mount()
     form.setFieldMeta('name', (prev) => ({
       ...prev,
+      isTouched: true,
       errorMap: { ...prev.errorMap, onBlur: 'Existing blur error' },
       errorSourceMap: { ...prev.errorSourceMap, onBlur: 'form' },
     }))
