@@ -48,6 +48,12 @@ export class OnSubmitErrorSource implements ValidationErrorSourceState {
 /** A stable field or form-root identity, independent of its current path. */
 export interface ValidationErrorTarget {
   readonly _errorStore: ValidationErrorStore
+  /**
+   * Present on field nodes, absent on the form root. Lets error routing prune
+   * a node without importing the field class, which would close an import
+   * cycle through the validation pipeline.
+   */
+  _pruneIfUnused?: () => void
 }
 
 type SourceErrorMap = Map<ValidationErrorSource, ReadonlyArray<ValidationIssue>>
