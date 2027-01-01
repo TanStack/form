@@ -1,5 +1,33 @@
 # @tanstack/react-form
 
+## 2.0.0-alpha.5
+
+### Minor Changes
+
+- [#2555](https://github.com/TanStack/form/pull/2555) [`f11becb`](https://github.com/TanStack/form/commit/f11becb95eca7671de273f377877a7c97dfb531b) - Feat: Allow per-form `fieldComponents` options
+
+- [#2594](https://github.com/TanStack/form/pull/2594) [`c811fb1`](https://github.com/TanStack/form/commit/c811fb1010950a8460bbbedb6bd8067941827fa4) - Overhauled React form composition:
+
+  **BREAKING**: `fieldComponent.strict` / `fieldComponent.loose` no longer exist. There's only `fieldComponent.create`
+
+  Refactor: Editable and read-only field props with `FormField` and `ReadonlyFormField` determine whether field component is loose or strict
+  Feat: Generic field components with `fieldComponent.generic`
+  Feat: Nested form and field component namespaces with `formHook.namespace`
+  Perf: Fewer TypeScript type instantiations for `DeepKeys` for big forms
+
+- [#2563](https://github.com/TanStack/form/pull/2563) [`927b3b6`](https://github.com/TanStack/form/commit/927b3b6bec0d138c98ff79556b90e4a3a5cec907) - Feat: Add a `reset` helper to form and form group `onSubmit` callbacks. Works like the `reset` method, but keeps submission state like `isSubmitted` by default.
+
+  BREAKING: `updateDefaultValues: false` was renamed to `keepDefaultValues: true`
+
+### Patch Changes
+
+- [#2596](https://github.com/TanStack/form/pull/2596) [`ddd7338`](https://github.com/TanStack/form/commit/ddd7338ace530ba828bdbd4f77e2b82fb55aa3ef) - **BREAKING**: <Adapter>FormField no longer exists. Use FormField<T> or ReadonlyFormField<T> instead.
+  **BREAKING**: <Adapter>Form no longer exists. Use TanStackForm instead.
+
+- [#2587](https://github.com/TanStack/form/pull/2587) [`6af0098`](https://github.com/TanStack/form/commit/6af0098f8153efdca0bcc23aef52520ae86e8005) - BREAKING: Reverted the v2 change of naming `store` as `atom`. Access the store like in v1 through `field.store`, `form.store` and `group.store`
+- Updated dependencies [[`f11becb`](https://github.com/TanStack/form/commit/f11becb95eca7671de273f377877a7c97dfb531b), [`0dbbb6a`](https://github.com/TanStack/form/commit/0dbbb6a4485b57600e83fdbd3493cf0a96bb2f42), [`927b3b6`](https://github.com/TanStack/form/commit/927b3b6bec0d138c98ff79556b90e4a3a5cec907), [`c811fb1`](https://github.com/TanStack/form/commit/c811fb1010950a8460bbbedb6bd8067941827fa4), [`927b3b6`](https://github.com/TanStack/form/commit/927b3b6bec0d138c98ff79556b90e4a3a5cec907), [`ddd7338`](https://github.com/TanStack/form/commit/ddd7338ace530ba828bdbd4f77e2b82fb55aa3ef), [`6af0098`](https://github.com/TanStack/form/commit/6af0098f8153efdca0bcc23aef52520ae86e8005)]:
+  - @tanstack/form-core@2.0.0-alpha.5
+
 ## 2.0.0-alpha.4
 
 ### Minor Changes
