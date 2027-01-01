@@ -1,7 +1,7 @@
 import React from 'react'
 import { expectTypeOf } from 'vitest'
 import z from 'zod'
-import { createFormHook, getFormHookHelpers } from '../../../src'
+import { createFormHook, formOptions, getFormHookHelpers } from '../../../src'
 import type { ReadonlyFormField, TanStackForm } from '../../../src'
 
 function TextInput({ label }: { label: string }) {
@@ -29,11 +29,14 @@ function ReusableSection({
   return <form.SubmitButton label="Save" />
 }
 
+const plainOpts = formOptions({ defaultValues: { startDate: '' } })
+
 export function InlineForm() {
   const form = useAppForm({
-    defaultValues: { startDate: '' },
+    ...plainOpts,
     fieldComponents: { DatePickerInput },
   })
+  expectTypeOf(form).toExtend<TanStackForm<typeof plainOpts>>()
 
   return (
     <>
@@ -66,6 +69,8 @@ const sharedOpts = appFormOptions({
 })
 
 function SplitSection({ form }: { form: TanStackForm<typeof sharedOpts> }) {
+  expectTypeOf(form).toExtend<TanStackForm<typeof baseOpts>>()
+
   return (
     <form.Field name="startDate">
       {(field) => {
@@ -140,6 +145,31 @@ function DateValue({ field }: { field: ReadonlyFormField<Date> }) {
 }
 
 const { fieldComponent } = getFormHookHelpers()
+
+export function IncompatibleControls() {
+  const textOptions = appFormOptions({
+    ...plainOpts,
+    fieldComponents: {
+      Value: fieldComponent.create({
+        component: TextValue,
+        replaceProperty: 'field',
+      }),
+    },
+  })
+  const form = useAppForm({
+    ...plainOpts,
+    fieldComponents: {
+      Value: fieldComponent.create({
+        component: DateValue,
+        replaceProperty: 'field',
+      }),
+    },
+  })
+  // Both controls have empty props after binding, but DateValue requires a Date.
+  expectTypeOf(form).not.toExtend<TanStackForm<typeof textOptions>>()
+  return null
+}
+
 const { useAppForm: useValueForm } = createFormHook({
   fieldComponents: {
     TextValue: fieldComponent.create({
