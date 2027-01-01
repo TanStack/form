@@ -3293,6 +3293,21 @@ describe('form api', () => {
     expect(field.state.meta.errorMap.onChange).toBe(undefined)
   })
 
+  it('should update a sub-field when ancestor meta has no errorMap', () => {
+    const form = new FormApi({
+      defaultValues: {
+        entries: [{ name: 'a' }],
+      },
+    })
+    form.mount()
+
+    // Creates partial ancestor meta (no errorMap) before it mounts
+    form.setFieldMeta('entries', (prev) => ({ ...prev, isDirty: true }))
+
+    expect(() => form.setFieldValue('entries[0].name', 'b')).not.toThrow()
+    expect(form.state.values.entries[0]?.name).toBe('b')
+  })
+
   it("should set errors on a linked field from the form's onChange validator", async () => {
     const form = new FormApi({
       defaultValues: {
