@@ -1743,9 +1743,20 @@ export class FormGroupApi<
 
       if (newErrorValue) hasErrored = true
 
+      const newBlurErrorOwner =
+        errorMapKey === 'onBlur'
+          ? newErrorValue
+            ? newSource === 'form'
+              ? 'group'
+              : fieldMeta?._blurErrorOwner
+            : undefined
+          : fieldMeta?._blurErrorOwner
+
       if (
         previousErrorValue === newErrorValue &&
-        fieldMeta?.errorSourceMap[errorMapKey as never] === newSource
+        fieldMeta?.errorSourceMap[errorMapKey as never] === newSource &&
+        (errorMapKey !== 'onBlur' ||
+          fieldMeta?._blurErrorOwner === newBlurErrorOwner)
       ) {
         continue
       }
@@ -1760,6 +1771,9 @@ export class FormGroupApi<
           ...prev.errorSourceMap,
           [errorMapKey]: newSource,
         },
+        ...(errorMapKey === 'onBlur'
+          ? { _blurErrorOwner: newBlurErrorOwner }
+          : {}),
       }))
     }
 
@@ -1861,8 +1875,20 @@ export class FormGroupApi<
             fieldLevelError,
           })
 
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-        if (fieldOrGroup.state.meta.errorMap?.[errorMapKey] !== newErrorValue) {
+        const newBlurErrorOwner =
+          errorMapKey === 'onBlur'
+            ? newErrorValue
+              ? 'sync'
+              : undefined
+            : fieldOrGroup.state.meta._blurErrorOwner
+
+        if (
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          fieldOrGroup.state.meta.errorMap?.[errorMapKey] !== newErrorValue ||
+          fieldOrGroup.state.meta.errorSourceMap[errorMapKey] !== newSource ||
+          (errorMapKey === 'onBlur' &&
+            fieldOrGroup.state.meta._blurErrorOwner !== newBlurErrorOwner)
+        ) {
           fieldOrGroup.setMeta((prev) => ({
             ...prev,
             errorMap: {
@@ -1873,6 +1899,9 @@ export class FormGroupApi<
               ...prev.errorSourceMap,
               [errorMapKey]: newSource,
             },
+            ...(errorMapKey === 'onBlur'
+              ? { _blurErrorOwner: newBlurErrorOwner }
+              : {}),
           }))
         }
         if (newErrorValue) {
@@ -2096,6 +2125,12 @@ export class FormGroupApi<
           }
 
           fieldOrGroup.setMeta((prev) => {
+            const newBlurErrorOwner =
+              errorMapKey === 'onBlur'
+                ? newErrorValue
+                  ? 'async'
+                  : undefined
+                : prev._blurErrorOwner
             return {
               ...prev,
               errorMap: {
@@ -2107,6 +2142,9 @@ export class FormGroupApi<
                 ...prev.errorSourceMap,
                 [errorMapKey]: newSource,
               },
+              ...(errorMapKey === 'onBlur'
+                ? { _blurErrorOwner: newBlurErrorOwner }
+                : {}),
             }
           })
 

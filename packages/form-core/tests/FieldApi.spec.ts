@@ -2340,9 +2340,7 @@ describe('field api', () => {
       'Passwords do not match',
     ])
     passconfirmField.setValue('one')
-    expect(passconfirmField.state.meta.errors).toStrictEqual([
-      'Passwords do not match',
-    ])
+    expect(passconfirmField.state.meta.errors).toStrictEqual([])
     passField.handleBlur()
     expect(passconfirmField.state.meta.errors).toStrictEqual([])
     passField.setValue('two')

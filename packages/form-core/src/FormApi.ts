@@ -25,6 +25,7 @@ import { formEventClient } from './EventClient'
 import type {
   AnyFieldLikeMeta,
   AnyFieldLikeMetaBase,
+  BlurErrorOwner,
   ExtractGlobalFormError,
   FieldInfo,
   FormLikeAPI,
@@ -694,6 +695,10 @@ export type BaseFormState<
    * @private, used to force a re-evaluation of the form state when options change
    */
   _force_re_eval?: boolean
+  /**
+   * @private tracks which validation path produced `errorMap.onBlur`
+   */
+  _blurErrorOwner?: BlurErrorOwner
 }
 
 export type AnyBaseFormState = BaseFormState<
@@ -904,6 +909,9 @@ function getDefaultFormState<
       onServer: undefined,
       onDynamic: undefined,
     },
+    ...(defaultState._blurErrorOwner !== undefined
+      ? { _blurErrorOwner: defaultState._blurErrorOwner }
+      : {}),
   }
 }
 
@@ -1386,6 +1394,7 @@ export class FormApi<
             prevGroupMeta &&
             prevGroupMeta.errorMap === errorMap &&
             prevGroupMeta.errorSourceMap === errorSourceMap &&
+            prevGroupMeta._blurErrorOwner === ownFieldMeta?._blurErrorOwner &&
             prevGroupMeta.errors === errors &&
             prevGroupMeta.isFieldsValidating === isFieldsValidating &&
             prevGroupMeta.isFieldsValid === isFieldsValid &&
@@ -1416,6 +1425,7 @@ export class FormApi<
             // through `state.meta`).
             errorMap,
             errorSourceMap,
+            _blurErrorOwner: ownFieldMeta?._blurErrorOwner,
             _arrayVersion: ownFieldMeta?._arrayVersion ?? 0,
             // Aggregated descendant booleans (override field-level meaning
             // for groups — a group's "field" itself never receives input).
@@ -2105,9 +2115,23 @@ export class FormApi<
             }
           }
 
-          // This conditional check is required, otherwise we get runtime errors.
-          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-          if (currentErrorMap?.[errorMapKey] !== newErrorValue) {
+          const newBlurErrorOwner =
+            errorMapKey === 'onBlur'
+              ? newErrorValue
+                ? newSource === 'form'
+                  ? 'sync'
+                  : fieldMeta._blurErrorOwner
+                : undefined
+              : fieldMeta._blurErrorOwner
+
+          if (
+            // This conditional check is required, otherwise we get runtime errors.
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+            currentErrorMap?.[errorMapKey] !== newErrorValue ||
+            currentErrorMapSource[errorMapKey] !== newSource ||
+            (errorMapKey === 'onBlur' &&
+              fieldMeta._blurErrorOwner !== newBlurErrorOwner)
+          ) {
             this.setFieldMeta(field, (prev = defaultFieldMeta) => ({
               ...prev,
               errorMap: {
@@ -2118,19 +2142,36 @@ export class FormApi<
                 ...prev.errorSourceMap,
                 [errorMapKey]: newSource,
               },
+              ...(errorMapKey === 'onBlur'
+                ? { _blurErrorOwner: newBlurErrorOwner }
+                : {}),
             }))
           }
         }
 
         if (!validateOpts?.dontUpdateFormErrorMap) {
-          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-          if (this.state.errorMap?.[errorMapKey] !== formError) {
+          const newFormBlurErrorOwner =
+            errorMapKey === 'onBlur'
+              ? formError
+                ? 'sync'
+                : undefined
+              : this.state._blurErrorOwner
+
+          if (
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+            this.state.errorMap?.[errorMapKey] !== formError ||
+            (errorMapKey === 'onBlur' &&
+              this.state._blurErrorOwner !== newFormBlurErrorOwner)
+          ) {
             this.baseStore.setState((prev) => ({
               ...prev,
               errorMap: {
                 ...prev.errorMap,
                 [errorMapKey]: formError,
               },
+              ...(errorMapKey === 'onBlur'
+                ? { _blurErrorOwner: newFormBlurErrorOwner }
+                : {}),
             }))
           }
         }
@@ -2173,7 +2214,7 @@ export class FormApi<
         // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
         this.state.errorMap?.[blurErrKey] &&
         cause === 'change' &&
-        !hasErrored
+        this.state._blurErrorOwner === 'sync'
       ) {
         const { formError } = this.runFormBlurValidatorsForStaleCheck()
         if (!formError) {
@@ -2183,6 +2224,7 @@ export class FormApi<
               ...prev.errorMap,
               [blurErrKey]: undefined,
             },
+            _blurErrorOwner: undefined,
           }))
         }
       }
@@ -2345,8 +2387,22 @@ export class FormApi<
                 previousErrorValue: currentErrorMap?.[errorMapKey],
               })
 
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-            if (currentErrorMap?.[errorMapKey] !== newErrorValue) {
+            const newBlurErrorOwner =
+              errorMapKey === 'onBlur'
+                ? newErrorValue
+                  ? newSource === 'form'
+                    ? 'async'
+                    : fieldMeta._blurErrorOwner
+                  : undefined
+                : fieldMeta._blurErrorOwner
+
+            if (
+              // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+              currentErrorMap?.[errorMapKey] !== newErrorValue ||
+              currentErrorMapSource[errorMapKey] !== newSource ||
+              (errorMapKey === 'onBlur' &&
+                fieldMeta._blurErrorOwner !== newBlurErrorOwner)
+            ) {
               this.setFieldMeta(field, (prev = defaultFieldMeta) => ({
                 ...prev,
                 errorMap: {
@@ -2357,6 +2413,9 @@ export class FormApi<
                   ...prev.errorSourceMap,
                   [errorMapKey]: newSource,
                 },
+                ...(errorMapKey === 'onBlur'
+                  ? { _blurErrorOwner: newBlurErrorOwner }
+                  : {}),
               }))
             }
           }
@@ -2368,6 +2427,9 @@ export class FormApi<
                 ...prev.errorMap,
                 [errorMapKey]: formError,
               },
+              ...(errorMapKey === 'onBlur'
+                ? { _blurErrorOwner: formError ? 'async' : undefined }
+                : {}),
             }))
           }
 
@@ -3060,6 +3122,13 @@ export class FormApi<
                 ...prev.errorSourceMap,
                 [errorMapKey]: 'form',
               },
+              ...(errorMapKey === 'onBlur'
+                ? {
+                    _blurErrorOwner: fieldErrors?.[fieldName]
+                      ? 'manual'
+                      : undefined,
+                  }
+                : {}),
             }))
           }
 
@@ -3069,6 +3138,9 @@ export class FormApi<
               ...prev.errorMap,
               [errorMapKey]: formError,
             },
+            ...(errorMapKey === 'onBlur'
+              ? { _blurErrorOwner: formError ? 'manual' : undefined }
+              : {}),
           }))
         } else {
           this.baseStore.setState((prev) => ({
@@ -3077,6 +3149,9 @@ export class FormApi<
               ...prev.errorMap,
               [errorMapKey]: value,
             },
+            ...(errorMapKey === 'onBlur'
+              ? { _blurErrorOwner: value ? 'manual' : undefined }
+              : {}),
           }))
         }
       })

@@ -1251,6 +1251,57 @@ export class FieldApi<
   /**
    * @private
    */
+  hasSyncBlurValidator = () => {
+    const validates = getSyncValidatorArray('blur', {
+      ...this.options,
+      form: this.form,
+      fieldName: this.name,
+      validationLogic:
+        this.form.options.validationLogic || defaultValidationLogic,
+    })
+
+    return validates.some(
+      (validateObj) => validateObj.cause === 'blur' && !!validateObj.validate,
+    )
+  }
+
+  /**
+   * @private
+   */
+  runBlurValidatorsForStaleCheck = (): ValidationError => {
+    const validates = getSyncValidatorArray('blur', {
+      ...this.options,
+      form: this.form,
+      fieldName: this.name,
+      validationLogic:
+        this.form.options.validationLogic || defaultValidationLogic,
+    })
+
+    let fieldError: ValidationError = undefined
+
+    for (const validateObj of validates) {
+      if (validateObj.cause !== 'blur' || !validateObj.validate) continue
+      const rawError = this.runValidator({
+        validate: validateObj.validate,
+        value: {
+          value: this.store.state.value,
+          fieldApi: this,
+          validationSource: 'field',
+        },
+        type: 'validate',
+      })
+      const normalized = normalizeError(rawError as ValidationError)
+      if (normalized) {
+        fieldError = normalized
+      }
+    }
+
+    return fieldError
+  }
+
+  /**
+   * @private
+   */
   validateSync = (
     cause: ValidationCause,
     errorFromForm: ValidationErrorMap,
@@ -1318,10 +1369,19 @@ export class FieldApi<
             fieldLevelError,
           })
 
+        const newBlurErrorOwner =
+          errorMapKey === 'onBlur'
+            ? newErrorValue
+              ? 'sync'
+              : undefined
+            : field.state.meta._blurErrorOwner
+
         if (
           // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
           field.state.meta.errorMap?.[errorMapKey] !== newErrorValue ||
-          field.state.meta.errorSourceMap[errorMapKey] !== newSource
+          field.state.meta.errorSourceMap[errorMapKey] !== newSource ||
+          (errorMapKey === 'onBlur' &&
+            field.state.meta._blurErrorOwner !== newBlurErrorOwner)
         ) {
           field.setMeta((prev) => ({
             ...prev,
@@ -1333,6 +1393,9 @@ export class FieldApi<
               ...prev.errorSourceMap,
               [errorMapKey]: newSource,
             },
+            ...(errorMapKey === 'onBlur'
+              ? { _blurErrorOwner: newBlurErrorOwner }
+              : {}),
           }))
         }
         if (newErrorValue) {
@@ -1376,44 +1439,116 @@ export class FieldApi<
 
     const blurErrKey = getErrorMapKey('blur')
 
-    if (cause === 'change' && !opts?.skipFormValidation) {
-      const formSourcedBlurFieldNames = (
-        Object.entries(this.form.state.fieldMeta) as Array<
-          [
-            DeepKeys<TParentData>,
-            (
-              | {
-                  errorMap?: ValidationErrorMap
-                  errorSourceMap: Partial<Record<string, unknown>>
-                }
-              | undefined
-            ),
-          ]
-        >
-      )
-        .filter(
-          ([, meta]) =>
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-            !!meta?.errorMap?.[blurErrKey] &&
-            meta.errorSourceMap[blurErrKey] === 'form',
-        )
-        .map(([fieldName]) => fieldName)
+    if (cause === 'change') {
+      let formBlurCheck:
+        | {
+            formError: ValidationError
+            fieldErrors: Partial<
+              Record<DeepKeys<TParentData>, ValidationError>
+            >
+          }
+        | undefined
+      const getFormBlurCheck = () => {
+        if (!formBlurCheck) {
+          formBlurCheck = this.form.runFormBlurValidatorsForStaleCheck() as {
+            formError: ValidationError
+            fieldErrors: Partial<
+              Record<DeepKeys<TParentData>, ValidationError>
+            >
+          }
+        }
+        return formBlurCheck
+      }
 
-      if (formSourcedBlurFieldNames.length > 0) {
-        const { fieldErrors } = this.form.runFormBlurValidatorsForStaleCheck()
-        for (const fieldName of formSourcedBlurFieldNames) {
-          if (fieldErrors[fieldName]) continue
-          this.form.setFieldMeta(fieldName, (prev) => ({
+      for (const field of [this, ...linkedFields]) {
+        const fieldMeta = field.state.meta
+        if (
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          fieldMeta.errorMap?.[blurErrKey] &&
+          fieldMeta.errorSourceMap[blurErrKey] === 'field' &&
+          fieldMeta._blurErrorOwner === 'sync' &&
+          field.hasSyncBlurValidator()
+        ) {
+          const fieldBlurError = field.runBlurValidatorsForStaleCheck()
+          if (fieldBlurError) {
+            if (fieldMeta.errorMap[blurErrKey] !== fieldBlurError) {
+              field.setMeta((prev) => ({
+                ...prev,
+                errorMap: {
+                  ...prev.errorMap,
+                  [blurErrKey]: fieldBlurError,
+                },
+              }))
+            }
+            continue
+          }
+
+          let newErrorValue: ValidationError = undefined
+          let newSource: 'form' | undefined = undefined
+          if (!opts?.skipFormValidation) {
+            const { fieldErrors } = getFormBlurCheck()
+            const formFieldError =
+              fieldErrors[field.name as DeepKeys<TParentData>]
+            if (formFieldError) {
+              newErrorValue = formFieldError
+              newSource = 'form'
+            }
+          }
+
+          field.setMeta((prev) => ({
             ...prev,
             errorMap: {
               ...prev.errorMap,
-              [blurErrKey]: undefined,
+              [blurErrKey]: newErrorValue,
             },
             errorSourceMap: {
               ...prev.errorSourceMap,
-              [blurErrKey]: undefined,
+              [blurErrKey]: newSource,
             },
+            _blurErrorOwner: newErrorValue ? 'sync' : undefined,
           }))
+        }
+      }
+
+      if (!opts?.skipFormValidation) {
+        const formSourcedBlurFieldNames = (
+          Object.entries(this.form.state.fieldMeta) as Array<
+            [
+              DeepKeys<TParentData>,
+              | {
+                  errorMap?: ValidationErrorMap
+                  errorSourceMap?: Partial<Record<string, unknown>>
+                  _blurErrorOwner?: 'sync' | 'async' | 'group' | 'manual'
+                }
+              | undefined,
+            ]
+          >
+        )
+          .filter(
+            ([, meta]) =>
+              !!meta?.errorMap?.[blurErrKey] &&
+              meta.errorSourceMap?.[blurErrKey] === 'form' &&
+              meta._blurErrorOwner === 'sync',
+          )
+          .map(([fieldName]) => fieldName)
+
+        if (formSourcedBlurFieldNames.length > 0) {
+          const { fieldErrors } = getFormBlurCheck()
+          for (const fieldName of formSourcedBlurFieldNames) {
+            if (fieldErrors[fieldName]) continue
+            this.form.setFieldMeta(fieldName, (prev) => ({
+              ...prev,
+              errorMap: {
+                ...prev.errorMap,
+                [blurErrKey]: undefined,
+              },
+              errorSourceMap: {
+                ...prev.errorSourceMap,
+                [blurErrKey]: undefined,
+              },
+              _blurErrorOwner: undefined,
+            }))
+          }
         }
       }
     }
@@ -1604,6 +1739,12 @@ export class FieldApi<
           }
 
           field.setMeta((prev) => {
+            const newBlurErrorOwner =
+              errorMapKey === 'onBlur'
+                ? newErrorValue
+                  ? 'async'
+                  : undefined
+                : prev._blurErrorOwner
             return {
               ...prev,
               errorMap: {
@@ -1615,6 +1756,9 @@ export class FieldApi<
                 ...prev.errorSourceMap,
                 [errorMapKey]: newSource,
               },
+              ...(errorMapKey === 'onBlur'
+                ? { _blurErrorOwner: newBlurErrorOwner }
+                : {}),
             }
           })
 
@@ -1821,6 +1965,15 @@ export class FieldApi<
         ...prev.errorMap,
         ...errorMap,
       },
+      ...(Object.prototype.hasOwnProperty.call(errorMap, 'onBlur')
+        ? {
+            errorSourceMap: {
+              ...prev.errorSourceMap,
+              onBlur: undefined,
+            },
+            _blurErrorOwner: errorMap.onBlur ? 'manual' : undefined,
+          }
+        : {}),
     }))
   }
 
