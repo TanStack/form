@@ -203,8 +203,6 @@ formComponent.create({ component: CoreForm, replaceProperty: 'missing' })
 formComponent.create({ component: CoreForm })
 // @ts-expect-error the component and prop key are required
 formComponent.create()
-const preparedComponent = <Registration label="Save" />
-void preparedComponent
 
 function FormComponentProps() {
   const form = hooks.useAppForm({ defaultValues: { name: '' } })
@@ -226,6 +224,27 @@ function FormComponentProps() {
 
   return (
     <>
+      <Registration owner={form} label="Save" />
+      {/* @ts-expect-error standalone calls require the selected owner */}
+      <Registration label="Save" />
+      {/* @ts-expect-error standalone calls still require a label */}
+      <Registration owner={form} />
+      <registry.OptionalForm />
+      <registry.OptionalForm form={form} />
+      <registry.NullableForm form={null} />
+      <registry.SelectOwner owner={form} other={other} />
+      {/* @ts-expect-error both form props are required directly */}
+      <registry.SelectOwner other={other} />
+      <registry.MemoForm form={form} />
+      <registry.LazyForm form={form} />
+      <registry.MemoPrepared owner={form} label="Memo" />
+      <registry.LazyPrepared owner={form} label="Lazy" />
+      <registry.MemoLazyPrepared owner={form} label="Memo lazy" />
+      <registry.LazyMemoPrepared owner={form} label="Lazy memo" />
+      {/* @ts-expect-error memo preserves the required owner */}
+      <registry.MemoPrepared label="Memo" />
+      {/* @ts-expect-error lazy preserves the required owner */}
+      <registry.LazyPrepared label="Lazy" />
       <form.CoreForm label="Save" />
       <other.CoreForm label="Save other shape" disabled />
       <form.TanStackForm />

@@ -12,8 +12,8 @@ import type { OmitProps, StringKeys } from '../../utils.lib'
 declare const formComponentSymbol: unique symbol
 
 // Props keep this type-only requirement available through React.memo/lazy.
-export type FormComponentProps<TForm> = {
-  readonly [formComponentSymbol]?: TForm
+export type FormComponentProps<TMetadata> = {
+  readonly [formComponentSymbol]?: TMetadata
 }
 
 type GetProps<TComponent extends FunctionComponent<any>> =
@@ -24,31 +24,34 @@ type StringProps<TComponent extends FunctionComponent<any>> = StringKeys<
 >
 
 // A symbol index signature alone doesn't mean the component was prepared.
-type InjectedForm<TProps> = symbol extends keyof TProps
+type FormComponentMetadata<TProps> = symbol extends keyof TProps
   ? unknown
   : typeof formComponentSymbol extends keyof TProps
-    ? TProps[typeof formComponentSymbol]
+    ? NonNullable<TProps[typeof formComponentSymbol]>
     : unknown
 
-// Only symbol keys can match our marker. Avoid checking every native HTML prop.
-type BoundFormPropKeys<TProps> =
-  | (keyof TProps & (string | number))
-  | Exclude<keyof TProps & symbol, typeof formComponentSymbol>
-
-type BoundFormProps<TProps> = TProps extends unknown
-  ? Pick<TProps, BoundFormPropKeys<TProps>>
-  : never
+type FormComponentContract<TComponent> =
+  TComponent extends FunctionComponent<infer TProps>
+    ? {
+        form: FormComponentMetadata<TProps> extends { form: infer TForm }
+          ? NonNullable<TForm>
+          : unknown
+        component: FormComponentMetadata<TProps> extends {
+          key: infer TKey extends string
+        }
+          ? (
+              props: OmitProps<TProps, TKey | typeof formComponentSymbol>,
+            ) => ReactNode
+          : TComponent extends ExoticComponent<any>
+            ? (props: TProps) => ReactNode
+            : TComponent
+      }
+    : never
 
 type BoundFormComponent<TComponent> =
   TComponent extends ComponentNamespace<infer TTree>
     ? ComponentNamespace<BoundFormComponents<TTree>>
-    : TComponent extends FunctionComponent<infer TProps>
-      ? unknown extends InjectedForm<TProps>
-        ? TComponent extends ExoticComponent<any>
-          ? (props: TProps) => ReactNode
-          : TComponent
-        : (props: BoundFormProps<TProps>) => ReactNode
-      : never
+    : FormComponentContract<TComponent>['component']
 
 export type BoundFormComponents<TComponents extends ReactComponentTree> = {
   [K in keyof TComponents as K extends symbol ? never : K]: BoundFormComponent<
@@ -56,20 +59,16 @@ export type BoundFormComponents<TComponents extends ReactComponentTree> = {
   >
 }
 
-type AcceptsRegisteredForm<
-  TForm,
+type RegisteredForm<
   TFormComponents extends ReactComponentTree,
   TFieldComponents extends ReactComponentTree,
-> =
-  InferredFormApi<
-    FormApi<any, any, any>,
-    ReactFormComponentMap<
-      BoundFormComponents<TFormComponents>,
-      RegisteredFields<TFieldComponents>
-    >
-  > extends NonNullable<TForm>
-    ? true
-    : false
+> = InferredFormApi<
+  FormApi<any, any, any>,
+  ReactFormComponentMap<
+    BoundFormComponents<TFormComponents>,
+    RegisteredFields<TFieldComponents>
+  >
+>
 
 type CompatibleFormComponent<
   TComponent,
@@ -80,16 +79,11 @@ type CompatibleFormComponent<
     ? ComponentNamespace<
         CompatibleFormComponents<TTree, TFormComponents, TFieldComponents>
       >
-    : TComponent extends FunctionComponent<infer TProps>
-      ? unknown extends InjectedForm<TProps>
-        ? TComponent
-        : AcceptsRegisteredForm<
-              InjectedForm<TProps>,
-              TFormComponents,
-              TFieldComponents
-            > extends true
-          ? TComponent
-          : never
+    : RegisteredForm<
+          TFormComponents,
+          TFieldComponents
+        > extends FormComponentContract<TComponent>['form']
+      ? TComponent
       : never
 
 export type CompatibleFormComponents<
@@ -134,23 +128,19 @@ type InjectableFormPropKey<
   TPropKey extends StringKeys<TProps>,
 > = TPropKey & FormPropKeyConstraint<TProps, TPropKey>
 
-type RegisteredComponentProps<
-  TComponent extends FunctionComponent<any>,
-  TPropKey extends StringProps<TComponent>,
-> = OmitProps<GetProps<TComponent>, TPropKey> &
-  FormComponentProps<NonNullable<GetProps<TComponent>[TPropKey]>>
+// The default leaves direct calls to the original signature. React's memo
+// and lazy infer props from the last signature, including the selected key.
+type PreparedFormProps<
+  TProps,
+  TKey extends keyof TProps,
+  TMarker,
+> = TMarker extends typeof formComponentSymbol
+  ? TProps & FormComponentProps<{ key: TKey; form: NonNullable<TProps[TKey]> }>
+  : never
 
 /**
- * A component prepared by `formComponent.create()` to receive a form API through a
- * selected prop.
- *
- * Register the component in `createFormHook`'s `formComponents` to expose it on
- * each form API. Callers supply the remaining props.
- *
- * @remarks
- * **Important:** Render the component as a registered form component, such as
- * `<form.Save />`, or inside one. Rendering outside that form context throws an
- * error, even if a form prop is supplied.
+ * A component prepared by `formComponent.create()`. Direct calls retain the
+ * original props. When registered, the form supplies the selected prop.
  *
  * @typeParam TComponent - Library-managed. Do not specify explicitly.
  * @typeParam TPropKey - Library-managed. Do not specify explicitly.
@@ -179,15 +169,22 @@ type RegisteredComponentProps<
  *
  * function Profile() {
  *   const form = useAppForm({ defaultValues: { name: '' } })
- *   // The form supplies `owner`. Callers supply `label`.
- *   return <form.Save label="Save profile" />
+ *   return (
+ *     <>
+ *       <Save owner={form} label="Save directly" />
+ *       <form.Save label="Save through the form" />
+ *     </>
+ *   )
  * }
  * ```
  */
-export interface FormComponentRegistration<
+export type FormComponentRegistration<
   TComponent extends FunctionComponent<any>,
   TPropKey extends StringProps<TComponent>,
-> extends FunctionComponent<RegisteredComponentProps<TComponent, TPropKey>> {}
+> = TComponent &
+  (<TMarker extends typeof formComponentSymbol = never>(
+    props: PreparedFormProps<GetProps<TComponent>, TPropKey, TMarker>,
+  ) => ReturnType<TComponent>)
 
 export interface CreateFormComponentOptions<
   TComponent extends FunctionComponent<any>,
@@ -198,22 +195,16 @@ export interface CreateFormComponentOptions<
 }
 
 /**
- * Prepares reusable components to receive the form API from a registered form
- * component.
+ * Prepares reusable components for registration with `createFormHook`.
  *
  * Obtain this helper from `getFormHookHelpers().formComponent`.
  */
 export interface FormComponentHelper {
   /**
-   * Injects the nearest registered form component's form API into the selected prop.
-   *
+   * Selects the prop that the form supplies when you render a registered component.
    * The prop must accept any form values and errors, such as `TanStackForm`.
-   * Register the result in `createFormHook`'s `formComponents`.
-   * Callers supply only the remaining props.
    *
-   * @remarks
-   * **Important:** Render the result as a registered form component or inside one.
-   * Rendering outside that context throws an error.
+   * When rendering the component directly, pass the selected prop.
    *
    * @typeParam TComponent - Library-managed. Do not specify explicitly.
    * @typeParam TPropKey - Library-managed. Do not specify explicitly.

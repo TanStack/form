@@ -7,17 +7,6 @@ import type {
 export const FieldContext = createContext<AnyInternalFieldApi | null>(null)
 export const FormContext = createContext<AnyInternalFormApi | null>(null)
 
-export function useFormComponentContext(): AnyInternalFormApi {
-  const form = useContext(FormContext)
-  if (form === null) {
-    throw new Error(
-      'TanStack Form: Components prepared with `formComponent.create()` must be rendered within a registered form component.',
-    )
-  }
-
-  return form
-}
-
 export function useFormContext() {
   const form = useContext(FormContext)
   if (form === null) {
