@@ -7,7 +7,7 @@ title: ServerSubmitHandler
 type ServerSubmitHandler<TOptions, TResult, TArgs> = ServerSubmitConfig<TOptions["defaultValues"], TOptions extends object ? TValidators : [], TArgs, TResult>["onSubmit"];
 ```
 
-Defined in: [FormApi/formServerState.public.ts:288](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L288)
+Defined in: [FormApi/formServerState.public.ts:292](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L292)
 
 A type helper for the `onSubmit` callback in a custom server integration.
 

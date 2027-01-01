@@ -3,7 +3,7 @@ id: ServerSubmitConfig
 title: ServerSubmitConfig
 ---
 
-Defined in: [FormApi/formServerState.public.ts:245](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L245)
+Defined in: [FormApi/formServerState.public.ts:249](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L249)
 
 Callbacks for handling a server submission and restoring form values.
 
@@ -41,7 +41,7 @@ Library-managed. Do not specify explicitly.
 optional getValuesToRestore?: (value) => TValues | undefined;
 ```
 
-Defined in: [FormApi/formServerState.public.ts:270](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L270)
+Defined in: [FormApi/formServerState.public.ts:274](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L274)
 
 Selects the values to restore after a native submission, even if
 validation fails. Return a complete set of values that are safe to send
@@ -74,7 +74,7 @@ Returns the submitted values unchanged.
 onSubmit: (context, ...args) => TResult | Promise<TResult>;
 ```
 
-Defined in: [FormApi/formServerState.public.ts:256](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L256)
+Defined in: [FormApi/formServerState.public.ts:260](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L260)
 
 Handles the submitted values after server validation succeeds.
 The handler passes any extra arguments after the context and waits

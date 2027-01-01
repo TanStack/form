@@ -3,7 +3,7 @@ id: CreateFormHookOptions
 title: CreateFormHookOptions
 ---
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:64](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L64)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:65](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L65)
 
 Configures the components and reusable defaults returned by
 `createFormHook`.
@@ -64,7 +64,7 @@ Library-managed. Do not specify explicitly.
 optional defaultOptions?: TanStackFormDefaultOptions;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:86](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L86)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:87](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L87)
 
 Setup-time defaults for forms, rendered fields and array fields, and form
 groups. Field defaults also apply to group subfields rendered through
@@ -84,7 +84,7 @@ or `localFirst`. Bare defaults use `replaceDefault`.
 optional fieldComponents?: TFieldComponents;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:74](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L74)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:75](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L75)
 
 ***
 
@@ -94,4 +94,4 @@ Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:74](https:
 optional formComponents?: TFormComponents & CompatibleFormComponents<NoInfer<TFormComponents>, TFormComponents, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:68](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L68)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:69](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L69)

@@ -7,7 +7,7 @@ title: ReactComponentTree
 type ReactComponentTree = object;
 ```
 
-Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:25](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L25)
+Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:28](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L28)
 
 A recursively nested collection of field or form components registered with
 `createFormHook`.

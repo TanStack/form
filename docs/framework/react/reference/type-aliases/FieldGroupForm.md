@@ -13,7 +13,7 @@ Defined in: [packages/react-form/src/FieldGroup/withFields.public.ts:37](https:/
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](ReactComponentTree.md) = `Record`\<`never`, `never`\>
+`TFieldComponents` *extends* `FieldComponentTree` = `Record`\<`never`, `never`\>
 
 ### TFormData
 

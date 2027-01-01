@@ -3,7 +3,7 @@ id: ServerSubmitContext
 title: ServerSubmitContext
 ---
 
-Defined in: [FormApi/formServerState.public.ts:51](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L51)
+Defined in: [FormApi/formServerState.public.ts:55](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L55)
 
 The submitted values, validator outputs, and helpers that `onSubmit`
 receives after server validation succeeds.
@@ -77,7 +77,7 @@ formOptions({
 createOutput: CreateOutputFn;
 ```
 
-Defined in: [FormApi/formServerState.public.ts:107](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L107)
+Defined in: [FormApi/formServerState.public.ts:111](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L111)
 
 Wraps the data to include in a successful server submission.
 
@@ -184,7 +184,7 @@ Parses with synchronous or asynchronous schemas and always returns a promise.
 reset: SubmitResetFn<TValues>;
 ```
 
-Defined in: [FormApi/formServerState.public.ts:86](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L86)
+Defined in: [FormApi/formServerState.public.ts:90](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L90)
 
 Requests a reset when the form applies the server result.
 

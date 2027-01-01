@@ -4,10 +4,10 @@ title: InferredFieldApi
 ---
 
 ```ts
-type InferredFieldApi<TFieldValue, TFieldError, TForm, TFieldComponents> = FieldApi<TFieldValue, TFieldError, TForm> & FieldComponentsMatchingType<TFieldComponents, FieldApi<TFieldValue, TFieldError, TForm>>;
+type InferredFieldApi<TFieldValue, TFieldError, TForm, TFieldComponents> = ReactFieldApi<TFieldValue, TFieldError, TForm, TFieldComponents> & FilteredFieldComponents<TFieldComponents, TFieldValue>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:130](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L130)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:139](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L139)
 
 ## Type Parameters
 
@@ -25,4 +25,4 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:130](https:/
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`

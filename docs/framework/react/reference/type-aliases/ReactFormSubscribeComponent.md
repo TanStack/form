@@ -7,7 +7,7 @@ title: ReactFormSubscribeComponent
 type ReactFormSubscribeComponent<TFormData, TFormError> = <TSelected>(props) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:157](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L157)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:163](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L163)
 
 ## Type Parameters
 

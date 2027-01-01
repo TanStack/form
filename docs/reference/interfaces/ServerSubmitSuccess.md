@@ -3,7 +3,7 @@ id: ServerSubmitSuccess
 title: ServerSubmitSuccess
 ---
 
-Defined in: [FormApi/formServerState.public.ts:143](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L143)
+Defined in: [FormApi/formServerState.public.ts:147](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L147)
 
 The result of a successful server submission.
 
@@ -33,7 +33,7 @@ Library-managed. Do not specify explicitly.
 readonly ~tanstackForm: object;
 ```
 
-Defined in: [FormApi/formServerState.public.ts:122](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L122)
+Defined in: [FormApi/formServerState.public.ts:126](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L126)
 
 **`Internal`**
 
@@ -93,7 +93,7 @@ ServerSubmitResultBase.~tanstackForm
 data: TOutput;
 ```
 
-Defined in: [FormApi/formServerState.public.ts:149](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L149)
+Defined in: [FormApi/formServerState.public.ts:153](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L153)
 
 The value passed to `createOutput` in `onSubmit`, or `undefined` if omitted.
 
@@ -105,4 +105,4 @@ The value passed to `createOutput` in `onSubmit`, or `undefined` if omitted.
 success: true;
 ```
 
-Defined in: [FormApi/formServerState.public.ts:147](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L147)
+Defined in: [FormApi/formServerState.public.ts:151](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L151)

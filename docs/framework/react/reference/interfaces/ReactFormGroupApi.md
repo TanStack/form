@@ -3,7 +3,7 @@ id: ReactFormGroupApi
 title: ReactFormGroupApi
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:365](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L365)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:371](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L371)
 
 ## Extends
 
@@ -25,7 +25,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:365](https:/
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`
 
 ## Properties
 
@@ -37,7 +37,7 @@ ArrayField: ReactFormGroupArrayFieldComponent<TGroupValue,
 | ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:378](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L378)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:384](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L384)
 
 ***
 
@@ -49,7 +49,7 @@ Field: ReactFormGroupFieldComponent<TGroupValue,
 | ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:371](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L371)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:377](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L377)
 
 ***
 
@@ -59,4 +59,4 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:371](https:/
 Subscribe: ReactFormGroupSubscribeComponent<TGroupValue, TGroupError>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:385](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L385)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:391](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L391)

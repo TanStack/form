@@ -13,7 +13,7 @@ Defined in: [packages/react-form/src/FieldGroup/withFields.public.ts:124](https:
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`
 
 ## Properties
 

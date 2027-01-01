@@ -5,12 +5,12 @@ title: createFormHook
 
 ```ts
 function createFormHook<TFormComponents, TFieldComponents>(createOptions): AppFormHookResult<{
-  fieldComponents: TFieldComponents;
+  fieldComponents: RegisteredFields<TFieldComponents>;
   formComponents: BoundFormComponents<TFormComponents>;
 }>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:215](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L215)
+Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:216](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L216)
 
 ## Type Parameters
 
@@ -31,6 +31,6 @@ Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:215](https
 ## Returns
 
 [`AppFormHookResult`](../interfaces/AppFormHookResult.md)\<\{
-  `fieldComponents`: `TFieldComponents`;
+  `fieldComponents`: `RegisteredFields`\<`TFieldComponents`\>;
   `formComponents`: [`BoundFormComponents`](../type-aliases/BoundFormComponents.md)\<`TFormComponents`\>;
 \}\>
