@@ -1,5 +1,5 @@
 import { batch } from '@tanstack/store'
-import { deepCopy } from './utils'
+import { deepCopy, evaluate } from './utils'
 import type {
   AnyBaseFormState,
   FormApi,
@@ -147,8 +147,20 @@ export function mergeAndUpdate<
     }
 
     if (newObj.state.errorMap !== form.state.errorMap) {
-      // Check if we need to update `fieldMetaBase` with `errorMaps` set by
-      form.setErrorMap(newObj.state.errorMap)
+      // Only forward changed entries so already-normalized payloads containing
+      // a `form` key are not unwrapped again by setErrorMap.
+      const changedErrorMap = Object.fromEntries(
+        Object.entries(newObj.state.errorMap).filter(
+          ([key, value]) =>
+            !evaluate(
+              form.state.errorMap[key as keyof typeof form.state.errorMap],
+              value,
+            ),
+        ),
+      )
+      if (Object.keys(changedErrorMap).length > 0) {
+        form.setErrorMap(changedErrorMap)
+      }
     }
   })
 

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { FieldApi, FormApi, formEventClient, mergeForm } from '../src/index'
+import { mergeAndUpdate } from '../src/transform'
 import { sleep } from './utils'
 import type {
   AnyFieldApi,
@@ -4651,6 +4652,17 @@ describe('form transform', () => {
     expect(form.getFieldMeta('name')?.errorMap.onChange).toEqual(
       schemaErrors.name,
     )
+
+    // Subsequent unrelated transform updates must not re-unwrap errorMap.onChange
+    mergeAndUpdate(
+      form,
+      (baseForm) =>
+        mergeForm(baseForm as unknown as AnyFormApi, {
+          isSubmitting: true,
+        }) as unknown as typeof baseForm,
+    )
+    expect(form.state.errorMap.onChange).toEqual(schemaErrors)
+    expect(form.state.errors).toEqual([schemaErrors])
   })
 
   it('should normalize falsey form errors to undefined', async () => {
