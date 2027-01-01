@@ -10,6 +10,7 @@ import type {
   DeepKeys,
   DeepValue,
   FormApi,
+  FormGroupListener,
   FormGroupOnSubmitInvalidFn,
   FormGroupSubmitFn,
   FormGroupValidators,
@@ -27,6 +28,7 @@ export class TanStackFormGroup<
   const TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
   const TGroupValidators extends FormGroupValidators<
+    TFormData,
     TGroupValue,
     NoInfer<TSubmitMeta>
   >,
@@ -37,6 +39,18 @@ export class TanStackFormGroup<
   tanstackFormGroup =
     input.required<FormApi<TFormData, TFormError, TSubmitMeta>>()
   name = input.required<TGroupName>()
+  listeners =
+    input<
+      Array<
+        FormGroupListener<
+          TFormData,
+          TGroupValue,
+          NoInfer<ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>>,
+          TFormError,
+          NoInfer<TSubmitMeta>
+        >
+      >
+    >()
   validators = input<NoInfer<TGroupValidators>>()
   onSubmit =
     input<
@@ -76,6 +90,7 @@ export class TanStackFormGroup<
       form: this.tanstackFormGroup(),
       name: this.name(),
       validators: this.validators(),
+      listeners: this.listeners(),
       onSubmit: this.onSubmit(),
       onSubmitInvalid: this.onSubmitInvalid(),
     }

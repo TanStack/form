@@ -69,8 +69,9 @@ interface FormMountValidation<TFormData> {
 }
 
 export interface GroupValidationOptions {
+  watchedFieldName?: string
   catchErrors: boolean
-  triggerFieldApi?: AnyInternalFieldApi
+  fieldApi?: AnyInternalFieldApi
   upstreamInvalid?: Awaitable<boolean>
   submission?: SubmissionAttempt
 }
@@ -105,6 +106,7 @@ export function startFieldValidation(
     onRegister: options.onRegister,
     submission: options.submission,
     createPredicateContext: () => ({
+      event,
       scope: 'field',
       meta: submitMeta,
       fieldApi: field,
@@ -239,6 +241,7 @@ export function startFormValidation(
     upstreamInvalid: options.hasFailedBefore,
     submission: options.submission,
     createPredicateContext: () => ({
+      event,
       scope: 'form',
       meta: submitMeta,
       formApi: form,
@@ -256,7 +259,7 @@ export function startFormValidation(
           : form._atoms.values.get(),
         signal,
         formApi: form,
-        triggerFieldApi: options.fieldApiOverride ?? undefined,
+        fieldApi: options.fieldApiOverride ?? undefined,
       }),
     onPending: () => {
       form._setValidationCount((count) => count + 1)
@@ -309,6 +312,7 @@ export function startGroupValidation(
   const invalidate = event === 'change'
   const runOptions: ClientValidationOptions<InternalGroupValidatorInstance> = {
     catchErrors: options.catchErrors,
+    watchedFieldName: options.watchedFieldName,
     tracker,
     validators: options.submission
       ? (options.submission
@@ -318,10 +322,11 @@ export function startGroupValidation(
     upstreamInvalid: options.upstreamInvalid,
     submission: options.submission,
     createPredicateContext: () => ({
+      event,
       scope: 'group',
       meta: submitMeta,
       formApi: group.form,
-      fieldApi: options.triggerFieldApi,
+      fieldApi: options.fieldApi,
       groupApi: group,
       value: options.submission ? options.submission.value : group.value,
     }),
@@ -331,7 +336,7 @@ export function startGroupValidation(
         submitMeta,
         formApi: group.form,
         groupApi: group,
-        triggerFieldApi: options.triggerFieldApi,
+        fieldApi: options.fieldApi,
         value: options.submission ? options.submission.value : group.value,
         signal,
       }),
@@ -346,7 +351,7 @@ export function startGroupValidation(
   if (invalidate) {
     runOptions.onSelected = (selected) =>
       group.form._clearStaleErrors(
-        options.triggerFieldApi ?? groupField,
+        options.fieldApi ?? groupField,
         true,
         (source) =>
           source.scope === validationSourceScopes.group &&
@@ -354,10 +359,10 @@ export function startGroupValidation(
           !selected.has(source),
       )
 
-    if (options.triggerFieldApi) {
+    if (options.fieldApi) {
       runOptions.onSkip = (instance) =>
         group.form._clearStaleErrors(
-          options.triggerFieldApi!,
+          options.fieldApi!,
           true,
           (source) => source === instance,
         )

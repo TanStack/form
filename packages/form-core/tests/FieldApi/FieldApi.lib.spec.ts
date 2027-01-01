@@ -1046,7 +1046,7 @@ describe('InternalFieldApi - _kill', () => {
     field._register()
     field.handleBlur()
     expect(onBlur).toHaveBeenCalledWith(
-      expect.objectContaining({ triggerFieldApi: field }),
+      expect.objectContaining({ fieldApi: field }),
     )
     onBlur.mockClear()
 

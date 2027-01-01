@@ -15,13 +15,13 @@ export function UnrenderedFieldChange({
     listeners: [
       {
         triggers: ['change'],
-        run: ({ triggerFieldApi }) => onChange(triggerFieldApi?.name),
+        run: ({ fieldApi }) => onChange(fieldApi?.name),
       },
     ],
     validators: [
       {
         triggers: ['change'],
-        run: ({ triggerFieldApi }) => onValidate(triggerFieldApi?.name),
+        run: ({ fieldApi }) => onValidate(fieldApi?.name),
       },
     ],
   })

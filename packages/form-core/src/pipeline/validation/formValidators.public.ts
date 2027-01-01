@@ -21,7 +21,10 @@ import type {
   SchemaParsingContext,
   StandardSchemaV1,
 } from '../../validation/results/standardSchema.public'
-import type { ValidationDebounceFn } from './validation.public'
+import type {
+  ValidationDebounceFn,
+  ValidationPredicateFn,
+} from './validation.public'
 
 // ===================================
 // `run: () => {}` Context data
@@ -165,7 +168,7 @@ interface BaseFormValidatorClientContext<
    * The field whose change or blur triggered validation. `undefined` when no
    * field triggered the run.
    */
-  triggerFieldApi?: UnknownFieldApi<TFormData, any, TSubmitMeta>
+  fieldApi?: UnknownFieldApi<TFormData, any, TSubmitMeta>
 }
 
 export interface FormValidatorClientSubmitContext<
@@ -233,51 +236,6 @@ export type FormValidatorFn<
 
 // ==================================
 // Other contexts and functions
-
-/**
- * Current form state passed to `when` and `skipOnSubmit` callbacks.
- *
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TValue - Library-managed. Do not specify explicitly.
- */
-export interface ValidatorPredicateContext<
-  TFormData,
-  TValue,
-  TSubmitMeta = undefined,
-> {
-  meta?: TSubmitMeta
-  /**
-   * Identifies a form validator in predicates shared with field or form group
-   * validators. Remains `'form'` when a field change or blur triggers validation.
-   */
-  scope: 'form'
-  /** The owning form calling this function. */
-  formApi: FormApi<TFormData, any, TSubmitMeta>
-  /**
-   * The field that triggered validation. `undefined` when no field triggered
-   * the run.
-   */
-  fieldApi?: UnknownFieldApi<TFormData, any, TSubmitMeta>
-  /**
-   * The current value when the condition is evaluated.
-   */
-  value: TValue
-}
-
-// TODO this should be merged into all validators. This doesn't change for field, group and form.
-/**
- * Synchronously decides whether a trigger is enabled or submission validation
- * is skipped.
- *
- * @returns For `when`, `true` enables the trigger and `false` disables it. For
- * `skipOnSubmit`, `true` skips validation for the submission attempt and
- * `false` allows it. Promises are not supported.
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TValue - Library-managed. Do not specify explicitly.
- */
-type ValidatorPredicateFn<TFormData, TValue, TSubmitMeta = undefined> = (
-  context: ValidatorPredicateContext<TFormData, TValue, TSubmitMeta>,
-) => boolean
 
 /**
  * Treats callback conditions as variable booleans when inferring validator
@@ -369,7 +327,8 @@ type DynamicTriggerConfig<TFormData, TTrigger, TSubmitMeta = undefined> = {
    * Whether validation runs for this trigger. A callback reads the current
    * form values and state; return `true` to run validation or `false` to skip it.
    */
-  when: boolean | ValidatorPredicateFn<TFormData, TFormData, TSubmitMeta>
+  when:
+    boolean | ValidationPredicateFn<TFormData, TFormData, 'form', TSubmitMeta>
 }
 
 // Constraining the TTrigger + Extracting early would kill autocomplete.
@@ -469,7 +428,7 @@ type GetValidatorEvents<TValidatorConfig> =
 
 type SkipOnSubmitConfig<TFormData, TValidatorConfig, TSubmitMeta = undefined> =
   | (TValidatorConfig & boolean)
-  | ValidatorPredicateFn<TFormData, TFormData, TSubmitMeta>
+  | ValidationPredicateFn<TFormData, TFormData, 'form', TSubmitMeta, 'submit'>
 
 interface FormValidatorConfig<
   TFormData,

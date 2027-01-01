@@ -388,6 +388,7 @@ export class TanStackFormController<
     const TGroupName extends DeepKeys<TFormData>,
     TGroupValue extends DeepValue<TFormData, TGroupName>,
     const TGroupValidators extends FormGroupValidators<
+      TFormData,
       TGroupValue,
       NoInfer<TSubmitMeta>
     >,

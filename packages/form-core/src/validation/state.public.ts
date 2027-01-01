@@ -297,11 +297,11 @@ type ToValidatorErrorTypes<
  * @typeParam TGroupValidators - Library-managed. Do not specify explicitly.
  */
 export type ToFormGroupErrorTypes<
-  TGroupValidators extends FormGroupValidators<any, any>,
+  TGroupValidators extends FormGroupValidators<any, any, any>,
   TSubmitReturn,
 > = ToValidatorErrorTypes<
   TGroupValidators,
-  FormGroupValidators<any, any>,
+  FormGroupValidators<any, any, any>,
   TSubmitReturn
 >
 

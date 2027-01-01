@@ -319,6 +319,7 @@ export interface SolidFormGroupProps<
   TGroupName,
   TGroupValue,
   TGroupValidators extends FormGroupValidators<
+    TFormData,
     TGroupValue,
     NoInfer<TSubmitMeta>
   >,
@@ -356,6 +357,7 @@ export interface SolidFormGroupComponent<
     TGroupName extends DeepKeys<FormDataOf<TForm>>,
     TGroupValue extends DeepValue<FormDataOf<TForm>, TGroupName>,
     const TGroupValidators extends FormGroupValidators<
+      FormDataOf<TForm>,
       TGroupValue,
       NoInfer<SubmitMetaOf<TForm>>
     >,

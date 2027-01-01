@@ -25,7 +25,7 @@ describe('runFormListenerPipeline', () => {
     expect(listener).toHaveBeenCalledWith(
       expect.objectContaining({
         formApi: form,
-        triggerFieldApi: field,
+        fieldApi: field,
         value: { name: 'Alice' },
       }),
     )
@@ -58,7 +58,7 @@ describe('runFormListenerPipeline', () => {
     expect(listener).toHaveBeenCalledWith(
       expect.objectContaining({
         formApi: form,
-        triggerFieldApi: field,
+        fieldApi: field,
         value: { name: 'Alice' },
       }),
     )
@@ -92,7 +92,7 @@ describe('runFormListenerPipeline', () => {
     expect(listener).toHaveBeenCalledWith(
       expect.objectContaining({
         formApi: form,
-        triggerFieldApi: field,
+        fieldApi: field,
         value: { name: 'Alice' },
       }),
     )
@@ -162,8 +162,8 @@ describe('runFieldListenerPipeline', () => {
           triggers: [
             {
               trigger: 'change',
-              when: ({ triggerFieldApi, value }) =>
-                triggerFieldApi?.name === 'name' && value === 'Alice',
+              when: ({ fieldApi, value }) =>
+                fieldApi.name === 'name' && value === 'Alice',
             },
           ],
           run: listener,
@@ -195,10 +195,10 @@ describe('runFieldListenerPipeline', () => {
       listeners: [
         {
           triggers: ['change'],
-          triggerDebounceMs: ({ formApi, triggerFieldApi, value }) => {
+          triggerDebounceMs: ({ formApi, fieldApi, value }) => {
             // These make the unit test fail if true. Checks that
             // the params agree with each other
-            if (triggerFieldApi?.name !== 'name') return 0
+            if (fieldApi.name !== 'name') return 0
             if (formApi.state.values.name !== value) return 0
             return value.length * 20
           },

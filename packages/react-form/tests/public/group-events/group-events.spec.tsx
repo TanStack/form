@@ -5,6 +5,8 @@ import { GroupEventBoundary } from './GroupEventBoundary'
 import { CrossGroupWatches } from './CrossGroupWatches'
 import { GroupArrayEvents } from './GroupArrayEvents'
 import { FullPathGroupField } from './FullPathGroupField'
+import { GroupWatches } from './GroupWatches'
+import { GroupLifecycle } from './GroupLifecycle'
 
 it('uses group validation for a full-path form field on change', async () => {
   const screen = await render(<FullPathGroupField />)
@@ -269,4 +271,69 @@ it('keeps an operation above the groups owned by the form', async () => {
   expect(onValidate).toHaveBeenCalledTimes(2)
   expect(onValidate).toHaveBeenCalledWith('form')
   expect(onValidate).toHaveBeenCalledWith('users')
+})
+
+it('runs group callbacks once for both external watches and changes inside the group', async () => {
+  const report = vi.fn()
+  const screen = await render(<GroupWatches report={report} />)
+  await screen.getByRole('textbox', { name: 'Country' }).fill('DE')
+  await expect
+    .element(screen.getByRole('status', { name: 'Address errors' }))
+    .toHaveTextContent('Check address')
+  expect(report.mock.calls).toEqual([
+    ['validate country'],
+    ['change country Bern'],
+  ])
+  report.mockClear()
+  await screen.getByRole('textbox', { name: 'City' }).fill('Berlin')
+  expect(report.mock.calls).toEqual([
+    ['validate address.city'],
+    ['change address.city Berlin'],
+  ])
+})
+
+it('reports one group reset with restored values and submits only at the requested scope', async () => {
+  const report = vi.fn()
+  const screen = await render(<GroupWatches report={report} />)
+  await screen.getByRole('textbox', { name: 'City' }).fill('Basel')
+  report.mockClear()
+  await screen.getByRole('button', { name: 'Reset address' }).click()
+  expect(report.mock.calls.flat().sort()).toEqual([
+    'city reset Bern',
+    'reset group Bern',
+  ])
+  report.mockClear()
+  await screen.getByRole('button', { name: 'Submit form' }).click()
+  expect(report).not.toHaveBeenCalled()
+  await screen.getByRole('button', { name: 'Submit address' }).click()
+  expect(report).toHaveBeenCalledWith('submit group Bern')
+  await screen.getByRole('textbox', { name: 'City' }).fill('Basel')
+  report.mockClear()
+  await screen.getByRole('button', { name: 'Reset form' }).click()
+  expect(report.mock.calls.flat().sort()).toEqual([
+    'city reset Basel',
+    'reset group Bern',
+  ])
+})
+
+it('distinguishes watched field lifecycle events from group mount and unmount', async () => {
+  const report = vi.fn()
+  const screen = await render(<GroupLifecycle report={report} />)
+  expect(report).toHaveBeenCalledWith('mount address')
+  expect(report).toHaveBeenCalledWith('validate')
+  report.mockClear()
+  const toggle = screen.getByRole('button', { name: 'Toggle country' })
+  await toggle.click()
+  expect(report).toHaveBeenCalledWith('mount country')
+  expect(report).not.toHaveBeenCalledWith('validate')
+  await screen.getByRole('button', { name: 'Reset country' }).click()
+  expect(report).toHaveBeenCalledWith('reset country')
+  report.mockClear()
+  await toggle.click()
+  expect(report).toHaveBeenCalledWith('unmount country')
+  await screen.getByRole('button', { name: 'Remove address' }).click()
+  expect(report).toHaveBeenCalledWith('unmount address')
+  report.mockClear()
+  await toggle.click()
+  expect(report).not.toHaveBeenCalled()
 })

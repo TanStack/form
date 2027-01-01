@@ -1,16 +1,17 @@
 import { PipelineInstance } from '../pipelineInstance.lib'
 import type { AnyFormListener } from './formListeners.public'
-import type { AnyFieldListener } from './listeners.public'
+import type { AnyFieldListener, FormGroupListener } from './listeners.public'
 import type { ListenerContext } from './listenerContext.lib'
 import type { Awaitable } from '../../types.public'
 
-export type ListenerDefinition = AnyFormListener | AnyFieldListener
+export type ListenerDefinition = GetDefinition<ListenerScope>
 
-type ListenerScope = 'form' | 'field'
+type ListenerScope = 'form' | 'field' | 'group'
 
 type GetDefinition<TScope extends ListenerScope> = {
   form: AnyFormListener
   field: AnyFieldListener
+  group: FormGroupListener<any, any, any, any, any>
 }[TScope]
 
 interface ListenerRunInput {

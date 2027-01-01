@@ -18,7 +18,7 @@ interface BaseFormListenerContext<
   formApi: FormApi<TFormData, TFormError, TSubmitMeta>
   /** The form's values when the callback begins executing. */
   value: TFormData
-  triggerFieldApi?: UnknownFieldApi<TFormData, TFormError, TSubmitMeta>
+  fieldApi?: UnknownFieldApi<TFormData, TFormError, TSubmitMeta>
   /**
    * Aborted when this invocation is canceled or replaced by a newer one.
    *
@@ -79,7 +79,13 @@ export interface FormListener<
   TFormData,
   TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
-> extends Listener<FormListenerTriggers, TFormData, TFormData, TSubmitMeta> {
+> extends Listener<
+  FormListenerTriggers,
+  TFormData,
+  TFormData,
+  TSubmitMeta,
+  'form'
+> {
   run: FormListenerFn<TFormData, TFormError, TSubmitMeta>
 }
 

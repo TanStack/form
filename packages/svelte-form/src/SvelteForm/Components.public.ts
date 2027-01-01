@@ -323,6 +323,7 @@ export interface SvelteFormGroupProps<
   TGroupName,
   TGroupValue,
   TGroupValidators extends FormGroupValidators<
+    TFormData,
     TGroupValue,
     NoInfer<TSubmitMeta>
   >,
@@ -364,6 +365,7 @@ export type SvelteFormGroupComponent<
   TGroupName extends DeepKeys<FormDataOf<TForm>>,
   TGroupValue extends DeepValue<FormDataOf<TForm>, TGroupName>,
   const TGroupValidators extends FormGroupValidators<
+    FormDataOf<TForm>,
     TGroupValue,
     NoInfer<SubmitMetaOf<TForm>>
   >,

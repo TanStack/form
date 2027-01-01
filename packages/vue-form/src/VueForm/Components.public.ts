@@ -387,6 +387,7 @@ export interface VueFormGroupProps<
   in out TGroupName,
   in out TGroupValue,
   in out TGroupValidators extends FormGroupValidators<
+    TFormData,
     TGroupValue,
     NoInfer<TSubmitMeta>
   >,
@@ -416,6 +417,7 @@ export type VueFormGroupComponent<
   TGroupName extends DeepKeys<FormDataOf<TForm>>,
   TGroupValue extends DeepValue<FormDataOf<TForm>, TGroupName>,
   const TGroupValidators extends FormGroupValidators<
+    FormDataOf<TForm>,
     TGroupValue,
     NoInfer<SubmitMetaOf<TForm>>
   >,

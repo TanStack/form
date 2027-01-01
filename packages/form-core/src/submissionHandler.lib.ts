@@ -552,7 +552,7 @@ export function createGroupSubmissionHandler<
   TFormData,
   TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
-  TGroupValidators extends FormGroupValidators<TGroupValue, any>,
+  TGroupValidators extends FormGroupValidators<TFormData, TGroupValue, any>,
   TFormError extends ScopedErrorTypes,
   TSubmitReturn,
 >(
@@ -568,6 +568,7 @@ export function createGroupSubmissionHandler<
 ): FormGroupSubmissionHandler<TGroupValue> {
   return new SubmissionHandler<TGroupValue, InternalGroupValidatorInstance>({
     reset: group.reset,
+    notifySubmit: (meta) => group._notifyListener('submit', undefined, meta),
     capture: (submitMeta) => {
       const values = group.form.state.values
       return {

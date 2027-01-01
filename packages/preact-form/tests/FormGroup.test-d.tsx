@@ -78,8 +78,7 @@ function FormGroupTypes() {
         >()
         // @ts-expect-error group state values are scoped to guestDetails
         group.state.values.budget
-        // @ts-expect-error isDefaultValue is exposed on form state and field meta, not group state
-        group.state.isDefaultValue
+        expectTypeOf(group.state.isDefaultValue).toEqualTypeOf<boolean>()
 
         return (
           <>
@@ -263,7 +262,7 @@ function FormGroupSubscribeTypes() {
 
           <group.Subscribe selector={(state) => state.meta}>
             {(meta) => {
-              expectTypeOf(meta).toBeUnknown()
+              expectTypeOf(meta.isSelfTouched).toEqualTypeOf<boolean>()
               return null
             }}
           </group.Subscribe>

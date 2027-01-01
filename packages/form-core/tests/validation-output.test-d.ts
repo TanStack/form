@@ -26,9 +26,9 @@ function defineValidators<
   return formOptions({ defaultValues: { name: '' }, validators }).validators!
 }
 
-function defineGroupValidators<const T extends FormGroupValidators<Data>>(
-  validators: T,
-): T {
+function defineGroupValidators<
+  const T extends FormGroupValidators<Data, Data, undefined>,
+>(validators: T): T {
   return validators
 }
 

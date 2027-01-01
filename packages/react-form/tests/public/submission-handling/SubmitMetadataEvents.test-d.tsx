@@ -12,17 +12,17 @@ const options = formOptions({
     {
       triggers: ['change', 'blur', 'mount', 'server'],
       skipOnSubmit: (context) => {
-        expectTypeOf(context.meta).toEqualTypeOf<Meta | undefined>()
+        expectTypeOf(context.meta).toEqualTypeOf<Meta>()
         expectTypeOf<Pick<typeof context, 'meta'>>().toEqualTypeOf<{
-          meta?: Meta
+          meta: Meta
         }>()
         expectTypeOf(context.formApi.handleSubmit)
           .parameter(0)
           .toEqualTypeOf<Meta | undefined>()
-        return context.meta?.intent === 'save'
+        return context.meta.intent === 'save'
       },
       triggerDebounceMs: ({ meta }) => {
-        expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
+        expectTypeOf(meta).toEqualTypeOf<undefined>()
         return 0
       },
       run: (context) => {
@@ -83,7 +83,7 @@ export function MetadataEventContexts() {
       validators={[
         {
           skipOnSubmit: ({ meta, groupApi }) => {
-            expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
+            expectTypeOf(meta).toEqualTypeOf<Meta>()
             expectTypeOf(groupApi.handleSubmit)
               .parameter(0)
               .toEqualTypeOf<Meta | undefined>()
@@ -113,7 +113,7 @@ export function MetadataEventContexts() {
             validators={[
               {
                 skipOnSubmit: ({ meta, fieldApi }) => {
-                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
+                  expectTypeOf(meta).toEqualTypeOf<Meta>()
                   expectTypeOf(fieldApi.form.handleSubmit)
                     .parameter(0)
                     .toEqualTypeOf<Meta | undefined>()
@@ -123,7 +123,7 @@ export function MetadataEventContexts() {
                   {
                     trigger: 'change',
                     when: ({ meta }) => {
-                      expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
+                      expectTypeOf(meta).toEqualTypeOf<undefined>()
                       return true
                     },
                   },
@@ -148,7 +148,7 @@ export function MetadataEventContexts() {
               {
                 triggers: ['submit', 'change'],
                 triggerDebounceMs: ({ meta }) => {
-                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
+                  expectTypeOf(meta).toEqualTypeOf<undefined>()
                   return 0
                 },
                 run: (context) => {

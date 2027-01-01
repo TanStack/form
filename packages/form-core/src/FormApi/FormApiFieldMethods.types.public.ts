@@ -85,12 +85,41 @@ export type ResetFieldFn<in out TFormData> = <
 ) => void
 
 /**
+ * Provides read access to field values on a form or group.
+ *
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ */
+export interface FormApiFieldReads<in out TFormData> {
+  /**
+   * Returns the current value at a field path, even if the field has never
+   * mounted.
+   *
+   * On a group, use the field's path within the group.
+   *
+   * @returns `undefined` if the path is missing from the current values,
+   * for example when an array index is out of bounds.
+   *
+   * @example
+   * ```ts
+   * // Read from the form using the full path.
+   * const city = form.getFieldValue('address.city')
+   *
+   * // Read the same field from the address group.
+   * const sameCity = addressGroup.getFieldValue('city')
+   * ```
+   */
+  getFieldValue: GetFieldValueFn<TFormData>
+}
+
+/**
  * Type-safe methods for reading, updating, and resetting individual field
  * values.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
-export interface FormApiFieldMethods<in out TFormData> {
+export interface FormApiFieldMethods<
+  in out TFormData,
+> extends FormApiFieldReads<TFormData> {
   /**
    * Updates the current value at a field path.
    *
@@ -105,21 +134,6 @@ export interface FormApiFieldMethods<in out TFormData> {
    * ```
    */
   setFieldValue: SetFieldValueFn<TFormData>
-
-  /**
-   * Reads the current value at a field path.
-   *
-   * This is a read-only operation and does not create a `FieldApi` for the path.
-   *
-   * @example
-   * ```ts
-   * const name = formApi.getFieldValue('profile.name')
-   * ```
-   *
-   * @returns The current value at the path, or `undefined` when the path cannot
-   * be resolved at runtime.
-   */
-  getFieldValue: GetFieldValueFn<TFormData>
 
   /**
    * Restores a field path from `defaultValues` and resets state for its field

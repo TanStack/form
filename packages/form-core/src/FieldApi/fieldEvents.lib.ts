@@ -1,5 +1,6 @@
 import { batch } from '@tanstack/store'
-import { runFieldListenerPipeline } from '../pipeline/listeners/listeners.lib'
+import { runListenerPipeline } from '../pipeline/listeners/listeners.lib'
+import { watchesField } from './linked-fields.lib'
 import {
   getContainingFormGroup,
   visitFieldAndAncestors,
@@ -12,6 +13,7 @@ import type { FieldListenerTriggers } from '../pipeline/listeners/listeners.publ
 import type { FieldEventOptions } from '../types.lib'
 
 export interface NotifyFieldListenerOptions {
+  resetOwner?: 'form' | AnyInternalFormGroupApi
   submitMeta?: unknown
   trigger: FieldListenerTriggers
   seenFields: WeakSet<AnyInternalFieldApi>
@@ -56,9 +58,26 @@ export function triggerValidationFromField(
     return
   })
 
+  // The containing group already receives this event through the normal path.
+  if (event !== 'submit') {
+    for (const other of field.form._formGroups) {
+      if (
+        other === group ||
+        !other._validatorInstances?.some((instance) =>
+          watchesField(instance.definition.watchFields, field.name),
+        )
+      )
+        continue
+      other._runGroupValidation(event, {
+        catchErrors: true,
+        fieldApi: field,
+        watchedFieldName: field.name,
+      })
+    }
+  }
   if (group) {
     void group
-      .validate(event, { triggerFieldApi: field })
+      .validate(event, { fieldApi: field })
       .catch((error) => console.error(error))
   } else {
     void field.form
@@ -134,9 +153,21 @@ export function handleFieldEvent(
     field._triggerValidationFromField(event, group)
   }
 
-  // TODO group listeners
-  if (event !== 'submit' && !group) {
-    field.form._notifyFormListener(event, field)
+  if (event !== 'submit') {
+    if (group) group._notifyListener(event, field)
+    else field.form._notifyFormListener(event, field)
+    notifyWatchingGroups(field, event, group)
+  }
+}
+
+function notifyWatchingGroups(
+  field: AnyInternalFieldApi,
+  event: FieldListenerTriggers,
+  skip?: AnyInternalFormGroupApi | null,
+) {
+  for (const group of field.form._formGroups) {
+    if (group !== skip)
+      group._notifyListener(event, field, undefined, field.name)
   }
 }
 
@@ -152,6 +183,7 @@ export function notifyFieldListener(
     seenFields,
     watchedFieldName,
     submitMeta,
+    resetOwner,
   }: NotifyFieldListenerOptions,
 ): void {
   if (field._isKilled) return
@@ -168,9 +200,10 @@ export function notifyFieldListener(
   seenFields.add(field)
 
   if (field._listenerInstances) {
-    runFieldListenerPipeline({
+    runListenerPipeline({
       pipeline: field._listenerInstances,
       context: {
+        scope: 'field',
         event: trigger,
         submitMeta,
         fieldApi: field,
@@ -183,6 +216,13 @@ export function notifyFieldListener(
   // Listener callbacks can dispose this field after the initial check.
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (!field._isKilled) {
+    if (
+      watchedFieldName === undefined &&
+      resetOwner !== 'form' &&
+      (trigger === 'reset' || trigger === 'mount' || trigger === 'unmount')
+    ) {
+      notifyWatchingGroups(field, trigger, resetOwner)
+    }
     notifyWatchingFieldListeners(
       field.form,
       field.name,

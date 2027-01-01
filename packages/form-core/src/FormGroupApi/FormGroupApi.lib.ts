@@ -1,7 +1,10 @@
 import { batch, createAtom } from '@tanstack/store'
+import { GroupFieldMethods } from '../FormApi/groupFieldMethods.lib'
+import { runListenerPipeline } from '../pipeline/listeners/listeners.lib'
+import { ListenerInstance } from '../pipeline/listeners/ListenerInstance.lib'
 import { ValidatorInstance } from '../pipeline/validation/ValidatorInstance.lib'
 import { ValidationRunTracker } from '../pipeline/runTracker.lib'
-import { concatenateFieldNames } from '../utils.lib'
+import { concatenateFieldNames, getBy } from '../utils.lib'
 import { resolveDefaultOptions } from '../defaultOptions.lib'
 import { startGroupValidation } from '../pipeline/validation/ownerValidation.lib'
 import { transformFieldOptionsFieldNames } from '../FieldApi/fieldOptions.lib'
@@ -20,6 +23,8 @@ import {
   createFormGroupStateAtom,
   getFormGroupStateOverrides,
 } from './formGroupState.lib'
+import type { FieldListenerTriggers } from '../pipeline/listeners/listeners.public'
+import type { ListenerInstances } from '../pipeline/listeners/ListenerInstance.lib'
 import type {
   FormValidationResult,
   FormattedValidationError,
@@ -71,17 +76,22 @@ export class InternalFormGroupApi<
   TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
   const TGroupValidators extends FormGroupValidators<
+    TFormData,
     TGroupValue,
     NoInfer<TSubmitMeta>
   >,
   TFormError extends ScopedErrorTypes,
   TSubmitReturn,
   TSubmitMeta = undefined,
-> implements FormGroupApi<
-  TGroupValue,
-  ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>,
-  FormApi<TFormData, TFormError, TSubmitMeta>
-> {
+>
+  extends GroupFieldMethods<TGroupValue>
+  implements
+    FormGroupApi<
+      TGroupValue,
+      ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>,
+      FormApi<TFormData, TFormError, TSubmitMeta>
+    >
+{
   readonly form: FormApi<TFormData, TFormError, TSubmitMeta> &
     InternalFormApi<any, TSubmitMeta>
   /** The trie node occupied by this form group. */
@@ -95,7 +105,8 @@ export class InternalFormGroupApi<
     TSubmitReturn,
     TSubmitMeta
   >
-  /** Stable runtime instances correlated with `_options.validators` by slot. */
+  /** Each listener and validator keeps its runtime instance by array index. */
+  _listenerInstances: ListenerInstances<'group'> = null
   _validatorInstances: ValidatorInstances<'group'> = null
   store: ReadonlyAtom<
     FormGroupState<
@@ -120,7 +131,8 @@ export class InternalFormGroupApi<
   private readonly _validationRuns = new ValidationRunTracker()
   private readonly _submissionHandler: FormGroupSubmissionHandler<TGroupValue>
 
-  _resetSubmissions(opts?: FormResetOptions): void {
+  _resetSubmissionsAndListeners(opts?: FormResetOptions): void {
+    this._listenerInstances?.forEach((instance) => instance.resetRuntime())
     this._submissionHandler.reset(opts)
     pruneErrorTargets(removeSourceErrors(this._onSubmitSource))
   }
@@ -139,6 +151,10 @@ export class InternalFormGroupApi<
     return this.state.values
   }
 
+  get defaultValues(): TGroupValue {
+    return getBy(this.form.defaultValues, this.name)
+  }
+
   constructor(
     options: FormGroupOptions<
       TFormData,
@@ -150,6 +166,7 @@ export class InternalFormGroupApi<
       TSubmitMeta
     >,
   ) {
+    super()
     this.form = options.form as never
     const resolvedOptions = resolveDefaultOptions(
       options,
@@ -223,7 +240,7 @@ export class InternalFormGroupApi<
         TSubmitReturn,
         TSubmitMeta
       >,
-      'validators'
+      'validators' | 'listeners'
     >,
   ): void {
     if (
@@ -232,6 +249,12 @@ export class InternalFormGroupApi<
     ) {
       this._groupField._cancelValidation()
     }
+    this._listenerInstances = ListenerInstance.update({
+      scope: 'group',
+      definitions: this._options.listeners,
+      previousDefinitions: previousOptions?.listeners,
+      instances: this._listenerInstances,
+    })
     this._validatorInstances = ValidatorInstance.update({
       definitions: this._options.validators,
       previousDefinitions:
@@ -246,14 +269,36 @@ export class InternalFormGroupApi<
 
   mount = (): void => {
     this._attachToField(this.name)
+    this._notifyListener('mount')
     this._runGroupValidation('mount', { catchErrors: true })
+  }
+
+  _notifyListener(
+    event: FieldListenerTriggers,
+    fieldApi?: AnyInternalFieldApi,
+    submitMeta?: unknown,
+    watchedFieldName?: string,
+  ) {
+    if (!this._listenerInstances) return
+    runListenerPipeline({
+      pipeline: this._listenerInstances,
+      context: {
+        scope: 'group',
+        formApi: this.form,
+        groupApi: this,
+        event,
+        fieldApi,
+        submitMeta,
+      },
+      watchedFieldName,
+    })
   }
 
   _getScopedFormStateOverrides(): FormStateOverrides {
     return getFormGroupStateOverrides(this)
   }
 
-  _getPrefixedFieldName(fieldName: string): string {
+  _resolveFieldName(fieldName: string): string {
     return concatenateFieldNames(this.name, fieldName)
   }
 
@@ -263,7 +308,7 @@ export class InternalFormGroupApi<
   ): AnyFieldApiOptions {
     return transformFieldOptionsFieldNames(
       options,
-      (fieldName) => this._getPrefixedFieldName(fieldName),
+      (fieldName) => this._resolveFieldName(fieldName),
       mergeOptions,
     )
   }
@@ -322,7 +367,7 @@ export class InternalFormGroupApi<
 
   validate = async (
     signal: ClientValidationTrigger,
-    opts?: { triggerFieldApi?: AnyInternalFieldApi },
+    opts?: { fieldApi?: AnyInternalFieldApi },
   ): Promise<Array<FormattedValidationError<TGroupValue>>> => {
     const run = this._runGroupValidation(signal, {
       ...opts,
@@ -344,12 +389,13 @@ export class InternalFormGroupApi<
 
   _cleanup() {
     batch(() => {
-      this._resetSubmissions()
+      this._resetSubmissionsAndListeners()
       this._groupField._cancelValidation()
       this._clearRoutedErrors()
       this._validatorInstances?.forEach((instance) => {
         instance.resetRuntime()
       })
+      this._notifyListener('unmount')
       setFormGroup(this._groupField, null)
     })
   }

@@ -30,7 +30,7 @@ export function resetForm<T>({
 
     form._initialSubmitSuccessful = undefined
     form._submissionHandler.reset(options)
-    form._formGroups.forEach((group) => group._resetSubmissions())
+    form._formGroups.forEach((group) => group._resetSubmissionsAndListeners())
 
     form._cancelValidation()
     form._listenerInstances?.forEach((instance) => instance.resetRuntime())
@@ -58,5 +58,6 @@ export function resetForm<T>({
     form._atoms.values.set(() => definedOr(values, form.defaultValues))
   })
 
+  form._formGroups.forEach((group) => group._notifyListener('reset'))
   form._notifyFormListener('reset', null)
 }

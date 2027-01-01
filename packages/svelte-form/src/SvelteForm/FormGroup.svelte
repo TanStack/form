@@ -8,6 +8,7 @@
     children: Snippet<[any]>
     name: string
     validators?: any
+    listeners?: any
     onSubmit?: any
     onSubmitInvalid?: any
   }

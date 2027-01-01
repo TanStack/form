@@ -35,7 +35,7 @@ import {
   pruneErrorTargets,
 } from '../validation/routedErrors.lib'
 import { resetFieldMeta } from '../FieldApi/fieldState.lib'
-import { runFormListenerPipeline } from '../pipeline/listeners/listeners.lib'
+import { runListenerPipeline } from '../pipeline/listeners/listeners.lib'
 import { updateFormOptions } from './formOptions.lib'
 import { initializeForm } from './initializeForm.lib'
 import { ArrayMethods } from './array-methods.lib'
@@ -569,18 +569,19 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
 
   _notifyFormListener(
     trigger: FormListenerTriggers,
-    triggerFieldApi: AnyInternalFieldApi | null,
+    fieldApi: AnyInternalFieldApi | null,
     submitMeta?: unknown,
   ) {
     if (!this._listenerInstances) return
 
-    runFormListenerPipeline({
+    runListenerPipeline({
       pipeline: this._listenerInstances,
       context: {
+        scope: 'form',
         event: trigger,
         submitMeta,
         formApi: this,
-        triggerFieldApi: triggerFieldApi ?? undefined,
+        fieldApi: fieldApi ?? undefined,
       },
     })
   }

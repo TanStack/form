@@ -521,7 +521,7 @@ skills:
         priority: HIGH
         status: active
       - mistake: Treat a watched event as the listening field's replacement context
-        mechanism: A field listener retains its own value and fieldApi; its predicates also identify the listening field through triggerFieldApi.
+        mechanism: A field listener and its predicates receive the listening field’s value and fieldApi.
         correct_pattern: Read dependencies through formApi, or use a form listener when the exact triggering field must select the operation.
         source: packages/form-core/src/pipeline/listeners/listenerContext.lib.ts
         priority: HIGH

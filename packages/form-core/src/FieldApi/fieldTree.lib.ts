@@ -79,7 +79,11 @@ function notifyFieldSubtreeListeners(
 
   for (const node of collectFieldSubtree(field)) {
     if (node._isKilled) continue
-    node._notifyListener({ trigger, seenFields: new WeakSet() })
+    node._notifyListener({
+      trigger,
+      seenFields: new WeakSet(),
+      resetOwner: trigger === 'reset' ? 'form' : undefined,
+    })
   }
 }
 

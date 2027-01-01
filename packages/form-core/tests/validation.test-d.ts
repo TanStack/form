@@ -56,7 +56,11 @@ function defineFieldValidators<
 }
 
 function defineGroupValidators<
-  const TValidators extends FormGroupValidators<TestFormData>,
+  const TValidators extends FormGroupValidators<
+    TestFormData,
+    TestFormData,
+    undefined
+  >,
 >(validators: TValidators): TValidators {
   return validators
 }
@@ -71,7 +75,7 @@ type TestFormErrors<
 
 type TestFieldErrors<
   TFieldValidators extends FieldValidators<any, any, any>,
-  TGroupValidators extends FormGroupValidators<any>,
+  TGroupValidators extends FormGroupValidators<any, any, undefined>,
   TFormValidators extends ReadonlyArray<unknown>,
   TSubmitReturn,
 > = FieldErrors<
@@ -515,7 +519,7 @@ describe('ValidationTriggerOption', () => {
               expectTypeOf(context.scope).toEqualTypeOf<'group'>()
               expectTypeOf(context.groupApi).not.toBeUndefined()
               expectTypeOf(context.fieldApi).toEqualTypeOf<
-                UnknownFieldApi | undefined
+                UnknownFieldApi<TestFormData> | undefined
               >()
               return context.groupApi.state.submissionAttempts > 0
             },

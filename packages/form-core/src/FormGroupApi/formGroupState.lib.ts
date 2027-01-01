@@ -23,7 +23,7 @@ export function createFormGroupStateAtom<
   TFormData,
   TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
-  TGroupValidators extends FormGroupValidators<TGroupValue, any>,
+  TGroupValidators extends FormGroupValidators<TFormData, TGroupValue, any>,
   TFormError extends ScopedErrorTypes,
   TSubmitReturn,
 >(
@@ -70,6 +70,7 @@ export function createFormGroupStateAtom<
         errors: groupErrors,
         isTouched: meta.isTouched,
         isDirty: meta.isDirty,
+        isDefaultValue: meta.isDefaultValue,
         isPristine: meta.isPristine,
         isValid: !isInvalid,
         isInvalid,

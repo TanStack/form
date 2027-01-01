@@ -1,40 +1,27 @@
 import { watchesField } from '../../FieldApi/linked-fields.lib'
 import { resolveDebounceMs, selectTriggers } from '../selection.lib'
 import { runPipeline } from '../runPipeline.lib'
-import {
-  createFieldListenerContext,
-  createFormListenerContext,
-  createListenerPredicateContext,
-} from './listenerContext.lib'
-import type {
-  FieldListenerContextInput,
-  FormListenerContextInput,
-  ListenerContext,
-} from './listenerContext.lib'
+import { createListenerContext } from './listenerContext.lib'
+import type { ListenerInput } from './listenerContext.lib'
 import type {
   AnyListenerInstance,
   ListenerDefinition,
 } from './ListenerInstance.lib'
 import type { PipelineEntry } from '../state.lib'
 
-type FormInputContext = FormListenerContextInput
-
-type FieldInputContext = FieldListenerContextInput
-
-type InputContext = FormInputContext | FieldInputContext
-
-function runListenerPipeline<TContext extends InputContext>({
+export function runListenerPipeline({
   pipeline,
   context,
-  getContext,
   watchedFieldName,
 }: {
   pipeline: ReadonlyArray<AnyListenerInstance>
-  context: TContext
-  getContext: (inputContext: TContext, signal: AbortSignal) => ListenerContext
+  context: ListenerInput
   watchedFieldName?: string
 }): void {
-  const createPredicateContext = () => createListenerPredicateContext(context)
+  const createPredicateContext = () => ({
+    ...createListenerContext(context),
+    scope: context.scope,
+  })
   const entries: Array<PipelineEntry<AnyListenerInstance>> = []
   const disabled: Array<AnyListenerInstance> = []
   for (const listenerInstance of pipeline) {
@@ -51,7 +38,7 @@ function runListenerPipeline<TContext extends InputContext>({
     }
     try {
       const listener = listenerInstance.definition as ListenerDefinition
-      const selection = selectTriggers(
+      const selection = selectTriggers<string, any>(
         listener.triggers,
         context.event,
         createPredicateContext,
@@ -62,7 +49,7 @@ function runListenerPipeline<TContext extends InputContext>({
         continue
       }
 
-      entry.debounceMs = resolveDebounceMs(
+      entry.debounceMs = resolveDebounceMs<any>(
         listener,
         context.event,
         createPredicateContext,
@@ -77,7 +64,12 @@ function runListenerPipeline<TContext extends InputContext>({
     for (const listenerInstance of disabled) listenerInstance.resetRuntime()
     const run = runPipeline({
       entries,
-      input: { createContext: (signal) => getContext(context, signal) },
+      input: {
+        createContext: (signal) => ({
+          ...createListenerContext(context),
+          signal,
+        }),
+      },
     })
     void run.pending?.catch((error: unknown) => {
       console.error('Listener threw an error:', error)
@@ -85,46 +77,4 @@ function runListenerPipeline<TContext extends InputContext>({
   } catch (error) {
     console.error('Listener threw an error:', error)
   }
-}
-
-interface FormListenerPipelineArgs {
-  pipeline: ReadonlyArray<AnyListenerInstance>
-  context: FormInputContext
-}
-
-export function runFormListenerPipeline({
-  pipeline,
-  context,
-}: FormListenerPipelineArgs): void {
-  return runListenerPipeline({
-    pipeline,
-    context,
-    getContext: createFormListenerContext,
-  })
-}
-
-interface FieldListenerPipelineArgs {
-  pipeline: ReadonlyArray<AnyListenerInstance>
-  context: FieldInputContext
-  /**
-   * @private
-   * When an incoming watched field notifies, we should only run listeners
-   * that are actually interested in it.
-   */
-  watchedFieldName?: string
-}
-
-export function runFieldListenerPipeline({
-  pipeline,
-  context,
-  watchedFieldName,
-}: FieldListenerPipelineArgs): void {
-  if (context.fieldApi._isKilled) return
-
-  return runListenerPipeline({
-    pipeline,
-    context,
-    watchedFieldName,
-    getContext: createFieldListenerContext,
-  })
 }

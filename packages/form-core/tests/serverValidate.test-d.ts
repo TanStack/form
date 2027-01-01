@@ -308,7 +308,7 @@ describe('server validation types', () => {
         ],
       },
     ]
-    const groupValidators: FormGroupValidators<Values> = [
+    const groupValidators: FormGroupValidators<Values, Values, undefined> = [
       {
         run: () => undefined,
         triggers: [

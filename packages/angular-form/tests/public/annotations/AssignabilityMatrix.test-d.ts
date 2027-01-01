@@ -304,7 +304,11 @@ export class AssignabilityMatrix {
         },
       }),
     },
-  ] satisfies FormGroupValidators<typeof sectionValues>
+  ] satisfies FormGroupValidators<
+    { withGroup: typeof sectionValues; withoutGroup: typeof sectionValues },
+    typeof sectionValues,
+    undefined
+  >
   fieldValidators = [
     {
       triggers: [],

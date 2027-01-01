@@ -27,7 +27,7 @@ expectTypeOf<
     | keyof FormValidatorContext<Values>
     | keyof FormValidatorPreprocessContext<Values, 'mount'>
     | keyof FormValidatorServerContext<Values, 'server'>
-    | keyof FormGroupValidatorContext<Values>
+    | keyof FormGroupValidatorContext<Values, Values, undefined>
     | keyof FieldValidatorContext<number | null, Values>
     | keyof BaseSubmitContext<Values>
   >

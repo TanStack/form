@@ -1,12 +1,11 @@
 import { createAtom, shallow } from '@tanstack/store'
+import { GroupFieldMethods } from '../FormApi/groupFieldMethods.lib'
 import { getBy } from '../utils.lib'
 import { transformFieldOptionsFieldNames } from '../FieldApi/fieldOptions.lib'
-import type { ResetFieldOptions } from '../FormApi/FormApiFieldMethods.types.public'
 import type { AnyInternalFormApi } from '../FormApi/FormApi.lib'
 import type { FieldGroupApi } from './FieldGroupApi.public'
 import type { ReadonlyAtom } from '@tanstack/store'
 import type { AnyFieldApiOptions } from '../FieldApi/FieldApi.lib'
-import type { InternalFieldUpdateOptions } from '../types.lib'
 
 export type InternalFieldGroupBindings = Record<string, string>
 
@@ -30,7 +29,10 @@ function getRootSegmentEnd(name: string): number {
   return Math.min(dotIndex, arrayIndex)
 }
 
-export class InternalFieldGroupApi implements FieldGroupApi<any> {
+export class InternalFieldGroupApi
+  extends GroupFieldMethods<any>
+  implements FieldGroupApi<any>
+{
   readonly store: ReadonlyAtom<Record<string, unknown>>
   readonly form: AnyInternalFormApi
   readonly fieldNames: ReadonlyArray<string>
@@ -39,6 +41,7 @@ export class InternalFieldGroupApi implements FieldGroupApi<any> {
   private readonly resolvedNameCache = new Map<string, ResolvedNameCacheEntry>()
 
   constructor(options: InternalFieldGroupOptions) {
+    super()
     if (options.form instanceof InternalFieldGroupApi) {
       this.parent = options.form
       this.form = options.form.form
@@ -108,105 +111,6 @@ export class InternalFieldGroupApi implements FieldGroupApi<any> {
       ? this.parent._getFormFieldOptions(parentOptions, mergeOptions)
       : parentOptions
   }
-
-  getFieldValue = (fieldName: string) =>
-    this.form.getFieldValue(this._resolveFieldName(fieldName))
-
-  setFieldValue = (
-    fieldName: string,
-    value: unknown,
-    options?: InternalFieldUpdateOptions,
-  ) =>
-    this.form.setFieldValue(this._resolveFieldName(fieldName), value, options)
-
-  resetField = (fieldName: string, options?: ResetFieldOptions) =>
-    this.form.resetField(this._resolveFieldName(fieldName), options)
-
-  swapFieldValues = (
-    fieldName: string,
-    indexA: number,
-    indexB: number,
-    options?: InternalFieldUpdateOptions,
-  ) =>
-    this.form.swapFieldValues(
-      this._resolveFieldName(fieldName),
-      indexA,
-      indexB,
-      options,
-    )
-
-  moveFieldValue = (
-    fieldName: string,
-    fromIndex: number,
-    toIndex: number,
-    options?: InternalFieldUpdateOptions,
-  ) =>
-    this.form.moveFieldValue(
-      this._resolveFieldName(fieldName),
-      fromIndex,
-      toIndex,
-      options,
-    )
-
-  pushFieldValue = (
-    fieldName: string,
-    value: unknown,
-    options?: InternalFieldUpdateOptions,
-  ) =>
-    this.form.pushFieldValue(this._resolveFieldName(fieldName), value, options)
-
-  insertFieldValue = (
-    fieldName: string,
-    index: number,
-    value: unknown,
-    options?: InternalFieldUpdateOptions,
-  ) =>
-    this.form.insertFieldValue(
-      this._resolveFieldName(fieldName),
-      index,
-      value,
-      options,
-    )
-
-  clearFieldValues = (
-    fieldName: string,
-    options?: InternalFieldUpdateOptions,
-  ) => this.form.clearFieldValues(this._resolveFieldName(fieldName), options)
-
-  replaceFieldValue = (
-    fieldName: string,
-    index: number,
-    value: unknown,
-    options?: InternalFieldUpdateOptions,
-  ) =>
-    this.form.replaceFieldValue(
-      this._resolveFieldName(fieldName),
-      index,
-      value,
-      options,
-    )
-
-  removeFieldValue = (
-    fieldName: string,
-    index: number,
-    options?: InternalFieldUpdateOptions,
-  ) =>
-    this.form.removeFieldValue(
-      this._resolveFieldName(fieldName),
-      index,
-      options,
-    )
-
-  filterFieldValues = (
-    fieldName: string,
-    predicate: (...args: Array<any>) => boolean,
-    options?: InternalFieldUpdateOptions & { thisArg?: any },
-  ) =>
-    this.form.filterFieldValues(
-      this._resolveFieldName(fieldName),
-      predicate,
-      options,
-    )
 }
 
 export const fieldGroupHelperRuntime = {

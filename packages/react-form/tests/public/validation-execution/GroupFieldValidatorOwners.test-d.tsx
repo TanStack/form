@@ -38,7 +38,7 @@ export function GroupFieldValidatorOwners() {
                   },
                 ],
                 skipOnSubmit: ({ formApi, fieldApi, meta }) => {
-                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
+                  expectTypeOf(meta).toEqualTypeOf<Meta>()
                   expectTypeOf(
                     formApi.getFieldValue('details.name'),
                   ).toEqualTypeOf<string>()

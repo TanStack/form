@@ -16,7 +16,7 @@ interface FormClientInput {
   value: any
   signal: AbortSignal
   formApi: any
-  triggerFieldApi?: any
+  fieldApi?: any
 }
 
 interface FieldContextInput {
@@ -35,7 +35,7 @@ interface GroupContextInput {
   signal: AbortSignal
   formApi: any
   groupApi: any
-  triggerFieldApi?: any
+  fieldApi?: any
 }
 
 function createResultHelpers(value: any) {
@@ -59,7 +59,7 @@ export function createFormClientValidatorContext(input: FormClientInput) {
     value,
     signal: input.signal,
     formApi: input.formApi,
-    triggerFieldApi: input.triggerFieldApi,
+    fieldApi: input.fieldApi,
     ...createResultHelpers(value),
   }
 }
@@ -119,7 +119,7 @@ export function createGroupValidatorContext(input: GroupContextInput) {
     signal: input.signal,
     formApi: input.formApi,
     groupApi: input.groupApi,
-    triggerFieldApi: input.triggerFieldApi,
+    fieldApi: input.fieldApi,
     ...createResultHelpers(value),
   }
 }

@@ -948,35 +948,35 @@ describe('formOptions listener inference', () => {
             { trigger: 'blur', when: false },
             {
               trigger: 'change',
-              when: ({ value, formApi, triggerFieldApi }) => {
+              when: ({ value, formApi, fieldApi }) => {
                 expectTypeOf(value).toEqualTypeOf<{
                   name: string
                   age: number
                 }>()
                 expectTypeOf(formApi.state.values).toEqualTypeOf<typeof value>()
-                expectTypeOf(triggerFieldApi).toEqualTypeOf<
+                expectTypeOf(fieldApi).toEqualTypeOf<
                   FieldApi<unknown, any, FormApi<typeof value, any>> | undefined
                 >()
                 return value.age > 0
               },
             },
           ],
-          triggerDebounceMs: ({ value, formApi, triggerFieldApi }) => {
+          triggerDebounceMs: ({ value, formApi, fieldApi }) => {
             expectTypeOf(value).toEqualTypeOf<{ name: string; age: number }>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<typeof value>()
-            expectTypeOf(triggerFieldApi).toEqualTypeOf<
+            expectTypeOf(fieldApi).toEqualTypeOf<
               UnknownFieldApi<typeof value> | undefined
             >()
             return value.age > 0 ? 200 : 0
           },
-          run: async ({ value, formApi, triggerFieldApi }) => {
+          run: async ({ value, formApi, fieldApi }) => {
             expectTypeOf(value).toEqualTypeOf<{ name: string; age: number }>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<typeof value>()
-            expectTypeOf(triggerFieldApi?.value).toBeUnknown()
-            expectTypeOf(triggerFieldApi?.form.state.values).toEqualTypeOf<
+            expectTypeOf(fieldApi?.value).toBeUnknown()
+            expectTypeOf(fieldApi?.form.state.values).toEqualTypeOf<
               typeof value | undefined
             >()
-            expectTypeOf(triggerFieldApi?.form.state.errors).toEqualTypeOf<
+            expectTypeOf(fieldApi?.form.state.errors).toEqualTypeOf<
               typeof formApi.state.errors | undefined
             >()
           },

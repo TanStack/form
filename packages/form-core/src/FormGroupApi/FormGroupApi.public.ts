@@ -1,3 +1,5 @@
+import type { FieldMeta } from '../FieldApi/FieldApi.public'
+import type { FormGroupListener } from '../pipeline/listeners/listeners.public'
 import type {
   FallbackToValidationIssue,
   ScopedErrorTypes,
@@ -5,6 +7,8 @@ import type {
 } from '../validation/state.public'
 import type {
   FormApi,
+  FormLike,
+  FormLikeState,
   HandleSubmitFn,
   ResetFn,
   SubmitResetFn,
@@ -165,6 +169,7 @@ export type FormGroupSubmitFn<
   in out TFormData,
   in out TGroupValue,
   in out TGroupValidators extends FormGroupValidators<
+    TFormData,
     TGroupValue,
     NoInfer<TSubmitMeta>
   >,
@@ -231,6 +236,7 @@ export interface FormGroupOptions<
   in out TGroupName,
   in out TGroupValue,
   in out TGroupValidators extends FormGroupValidators<
+    TFormData,
     TGroupValue,
     NoInfer<TSubmitMeta>
   >,
@@ -252,8 +258,19 @@ export interface FormGroupOptions<
    */
   name: TGroupName
 
-  // FormOptions-style inference from each validator's triggers could be added
-  // here. If so, we should think about the firing timing of them. Could go with a form approach.
+  /**
+   * Respond to changes and blurs within the group, group submission attempts,
+   * and group mount, unmount and reset events.
+   */
+  listeners?: Array<
+    FormGroupListener<
+      TFormData,
+      TGroupValue,
+      ToFormGroupErrorTypes<NoInfer<TGroupValidators>, NoInfer<TSubmitReturn>>,
+      TFormError,
+      NoInfer<TSubmitMeta>
+    >
+  >
 
   /**
    * Validators for the group's values. Each `run` accepts a validator
@@ -295,7 +312,7 @@ export interface FormGroupOptions<
       Record<
         Exclude<
           keyof TGroupValidators[K],
-          keyof FormGroupValidator<TGroupValue, NoInfer<TSubmitMeta>>
+          keyof FormGroupValidator<TFormData, TGroupValue, NoInfer<TSubmitMeta>>
         >,
         never
       >
@@ -375,111 +392,12 @@ export interface FormGroupOptions<
 export interface FormGroupState<
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
+> extends FormLikeState<
+  TGroupValue,
+  FallbackToValidationIssue<TGroupError['selfError']>
 > {
-  /** The current values of the fields in the group. */
-  values: TGroupValue
   /** Field metadata for the group's path in the form. */
-  meta: unknown
-  /**
-   * Validation issues reported on the group by its validators and
-   * `onSubmit` callback.
-   *
-   * Errors reported only on fields can make `isInvalid` true even when
-   * this array is empty.
-   */
-  errors: Array<FallbackToValidationIssue<TGroupError['selfError']>>
-  /**
-   * Whether any field in the group is touched.
-   *
-   * Changing or blurring a field touches it by default. A group submission
-   * attempt touches all fields in the group. A form submission attempt
-   * touches all fields in the form.
-   */
-  isTouched: boolean
-  /**
-   * Whether a change has marked the group dirty.
-   *
-   * Field changes in the group mark it dirty by default. Changing values
-   * back to their defaults leaves the group dirty. Resetting the group
-   * or the form clears this flag.
-   *
-   * Opposite of `isPristine`.
-   */
-  isDirty: boolean
-  /**
-   * Whether the group has not been marked dirty.
-   *
-   * A reset marks the group pristine even if you supply values that
-   * differ from the defaults.
-   *
-   * Opposite of `isDirty`.
-   */
-  isPristine: boolean
-  /**
-   * Whether the group and its fields have no known validation errors.
-   *
-   * Errors hidden by `errorVisibility` still count.
-   *
-   * Opposite of `isInvalid`.
-   */
-  isValid: boolean
-  /**
-   * Whether the group or any of its fields has a validation error.
-   *
-   * Errors hidden by `errorVisibility` still count.
-   *
-   * Opposite of `isValid`.
-   */
-  isInvalid: boolean
-  /**
-   * Whether the group is valid with no pending validation in the group
-   * and no group submission in progress.
-   *
-   * Use this to enable a group submit button. Also check `isDirty` if you
-   * require edits.
-   *
-   * Equivalent to `isValid && !isValidating && !isSubmitting`.
-   *
-   * @remarks
-   * **Important:** Calling `group.handleSubmit()` starts a new attempt
-   * even when this is `false`.
-   */
-  canSubmit: boolean
-  /**
-   * Whether a group submission is in progress.
-   *
-   * This stays `true` while the group validates its fields, runs its own
-   * validators, and waits for `onSubmit` or `onSubmitInvalid` to finish.
-   *
-   * This flag tracks only the group's current submission attempt.
-   */
-  isSubmitting: boolean
-  /**
-   * Whether a group submission has completed, successfully or otherwise.
-   *
-   * This stays `true` during subsequent attempts. Use `isSubmitSuccessful`
-   * to check the outcome of the last completed group submission.
-   */
-  isSubmitted: boolean
-  /**
-   * Whether the last completed group submission succeeded.
-   *
-   * Validation must pass and `onSubmit`, if provided, must finish without
-   * reporting errors or throwing. A new attempt leaves the previous outcome
-   * in place until it finishes. A canceled attempt cannot record an outcome.
-   */
-  isSubmitSuccessful: boolean
-  /** Whether validation is pending for the group or any of its fields. */
-  isValidating: boolean
-  /**
-   * The number of group submission attempts, including failed and canceled
-   * attempts. Submitting the form does not increment this count.
-   *
-   * Each `group.handleSubmit()` call increments the count before validation.
-   * A group reset sets it to zero unless you set `keepSubmissionAttempts: true`.
-   * A form reset always clears the group's count.
-   */
-  submissionAttempts: number
+  meta: FieldMeta<unknown>
 }
 
 /**
@@ -494,6 +412,10 @@ export interface FormGroupApi<
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TForm,
+> extends FormLike<
+  TGroupValue,
+  FormGroupState<TGroupValue, TGroupError>,
+  SubmitMetaOf<TForm>
 > {
   /** The form that contains the group. */
   readonly form: TForm

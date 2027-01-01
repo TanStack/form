@@ -50,8 +50,8 @@ export const addressOptions = formOptions({
   listeners: [
     {
       triggers: ['change'],
-      run: ({ triggerFieldApi, formApi }) => {
-        if (triggerFieldApi?.name !== 'country') return
+      run: ({ fieldApi, formApi }) => {
+        if (fieldApi?.name !== 'country') return
         if (formApi.getFieldValue('city') === '') return
         formApi.setFieldValue('city', '')
       },
@@ -68,14 +68,15 @@ Use an ordered `listeners` array of objects with `triggers` and `run`. This is t
 
 | Scope | Context and events                                                                                                                                              |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Form  | `value` contains the form values. `triggerFieldApi` identifies the field for field-originated events and is absent for form-level mount, reset, and submit.     |
+| Form  | `value` contains the form values. `fieldApi` identifies the field for field-originated events and is absent for form-level mount, reset, and submit.            |
+| Group | `value` contains the group values. `groupApi` uses relative paths. `fieldApi` identifies the field that caused the event, if any.                               |
 | Field | `value` and `fieldApi` belong to the listening field. Change and blur events also walk up from subfields. `watchFields` adds matching events from other fields. |
 
-Form listeners support `change`, `blur`, `submit`, `mount`, and `reset`. Field listeners also support `unmount`. Connect input changes and blurs to the adapter's field handlers so those events reach the form.
+Form listeners support `change`, `blur`, `submit`, `mount`, and `reset`. Group and field listeners also support `unmount`. Connect input changes and blurs to the adapter's field handlers so those events reach the form.
 
 Use field `mount` and `unmount` listeners for setup and cleanup tied to a specific field. Switching a control from `firstName` to `lastName` can unmount one field and mount the other. A form `mount` listener won't run again just because the field name changes.
 
-Automatic change and blur notifications stop at the owning form group; they do not reach the parent form's listeners. Explicit field watches can receive events across groups. Group submission also leaves parent form listeners out. For fields inside a form group, choose field listeners and watched dependencies instead of relying on a parent form listener.
+Change and blur events walk up to the owning form group and stop there. Group listeners can watch fields anywhere using absolute paths in `watchFields`. Submitting a group runs its submit listeners. Submitting the form skips group submit listeners.
 
 Every listener requires `triggers`. An empty trigger array disables it. A submit listener must explicitly include `'submit'`; validators have a separate submission policy. A submit event describes an attempt before validation, so it can occur for invalid input. Put saving that requires successful validation in `onSubmit`.
 
@@ -85,7 +86,7 @@ An entry can be an event name or an object such as `{ trigger: 'change', when: (
 
 On a field listener, set `watchFields` to the paths of its dependencies, for example `watchFields: ['country']` on the city field. The configured `triggers` still select which events matter. Watching another field adds to the listening field's own events; it does not restrict the listener to dependency changes.
 
-The callback still receives the listening field's `value` and `fieldApi`. Read the country through `formApi.getFieldValue('country')`. In field-listener predicates, `triggerFieldApi` also identifies the listening field, not the watched source. Choose a form listener and inspect its `triggerFieldApi` when the operation must distinguish exactly which field changed, as in the dependent-selection example.
+The listening field supplies `value` and `fieldApi` in the callback and its predicates. Read the country through `formApi.getFieldValue('country')`. Use a form or group listener to identify which field changed through `fieldApi`.
 
 Use canonical paths such as `users[0].country`. Watch relationships can connect fields anywhere in the form; they are separate from walking up through parent fields. When a reusable field group maps virtual names, use that group's virtual paths in its listener options.
 
