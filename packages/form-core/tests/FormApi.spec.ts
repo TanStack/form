@@ -3268,6 +3268,31 @@ describe('form api', () => {
     expect(form.state.canSubmit).toBe(false)
   })
 
+  it('should validate a field whose meta was created before it mounted', () => {
+    const form = new FormApi({
+      defaultValues: {
+        name: '',
+      },
+    })
+    form.mount()
+
+    // Creates partial meta (no errorSourceMap) before the field mounts
+    form.setFieldValue('name', 'seed')
+
+    const field = new FieldApi({
+      form,
+      name: 'name',
+      validators: {
+        onChange: () => undefined,
+      },
+    })
+    field.mount()
+
+    expect(() => field.handleChange('next')).not.toThrow()
+    expect(field.state.value).toBe('next')
+    expect(field.state.meta.errorMap.onChange).toBe(undefined)
+  })
+
   it("should set errors on a linked field from the form's onChange validator", async () => {
     const form = new FormApi({
       defaultValues: {

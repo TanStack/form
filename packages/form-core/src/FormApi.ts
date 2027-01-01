@@ -2692,7 +2692,7 @@ export class FormApi<
           ] as AnyFieldLikeMetaBase
           if (
             ancestorMeta.errorMap.onSubmit === undefined ||
-            ancestorMeta.errorSourceMap.onSubmit !== 'form'
+            ancestorMeta.errorSourceMap?.onSubmit !== 'form'
           ) {
             continue
           }
