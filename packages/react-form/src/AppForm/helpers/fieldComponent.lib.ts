@@ -1,5 +1,3 @@
-import type { OmitProps } from '../../utils.lib'
-
 declare const fieldComponentSymbol: unique symbol
 
 export const namespaceSymbol = Symbol('TanStackForm.ComponentNamespace')
@@ -42,7 +40,7 @@ export type FieldComponentMetadataOf<T> = symbol extends keyof T
     ? NonNullable<T[typeof fieldComponentSymbol]>
     : unknown
 
-export type BoundFieldProps<TProps, TKey extends PropertyKey> = OmitProps<
+export type BoundFieldProps<TProps, TKey extends PropertyKey> = Omit<
   TProps,
   TKey | typeof fieldComponentSymbol
 >

@@ -101,26 +101,27 @@ type BoundFieldComponent<TComponent, TField extends FieldApi<any, any, any>> =
       : TComponent
     : never
 
-type BoundFieldComponents<
-  out TFieldComponents extends ReactComponentTree,
+type FilteredFieldComponents<
+  TFieldComponents extends ReactComponentTree,
   in out TField extends FieldApi<any, any, any>,
 > = {
-  // Keep index signatures intact when the component names are unknown.
-  [K in keyof TFieldComponents]: string extends K
+  // Keep index signatures and namespaces. Filter individual controls at each level.
+  [
+    K in keyof TFieldComponents as K extends symbol
+      ? never
+      : string extends K
+        ? K
+        : TFieldComponents[K] extends ComponentNamespace<ReactComponentTree>
+          ? K
+          : [BoundFieldComponent<TFieldComponents[K], TField>] extends [never]
+            ? never
+            : K
+  ]: string extends K
     ? TFieldComponents[K]
     : TFieldComponents[K] extends ComponentNamespace<infer TTree>
       ? FilteredFieldComponents<TTree, TField>
       : BoundFieldComponent<TFieldComponents[K], TField>
 }
-
-type AvailableFieldComponents<T> = {
-  [K in keyof T as [T[K]] extends [never] ? never : Exclude<K, symbol>]: T[K]
-}
-
-type FilteredFieldComponents<
-  TFieldComponents extends ReactComponentTree,
-  TField extends FieldApi<any, any, any>,
-> = AvailableFieldComponents<BoundFieldComponents<TFieldComponents, TField>>
 
 declare const registeredFieldsSymbol: unique symbol
 
