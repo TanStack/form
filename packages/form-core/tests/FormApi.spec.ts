@@ -4747,4 +4747,31 @@ describe('form transform', () => {
     expect(form.state.errorMap.onChange).toBeUndefined()
     expect(form.state.errors).toEqual([])
   })
+
+  it('should clear a form onChange error and submit after the validator resolves valid', async () => {
+    const onSubmit = vi.fn()
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      onSubmit,
+      validators: {
+        onChange: ({ value }) => ({
+          form: value.name ? null : 'Required',
+          fields: undefined,
+        }),
+      },
+    })
+    const field = new FieldApi({ form, name: 'name' })
+
+    form.mount()
+    field.mount()
+
+    field.handleChange('')
+    expect(form.state.errorMap.onChange).toBe('Required')
+
+    field.handleChange('valid')
+    expect(form.state.errorMap.onChange).toBeUndefined()
+
+    await form.handleSubmit()
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+  })
 })
