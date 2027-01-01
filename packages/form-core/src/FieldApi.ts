@@ -1254,6 +1254,7 @@ export class FieldApi<
   validateSync = (
     cause: ValidationCause,
     errorFromForm: ValidationErrorMap,
+    opts?: { skipFormValidation?: boolean },
   ) => {
     const validates = getSyncValidatorArray(cause, {
       ...this.options,
@@ -1375,24 +1376,34 @@ export class FieldApi<
 
     const blurErrKey = getErrorMapKey('blur')
 
-    if (cause === 'change' && !hasErrored) {
-      const formSourcedBlurFields = (
-        Object.values(this.form.fieldInfo) as Array<
-          FieldInfo<TParentData> | undefined
+    if (cause === 'change' && !opts?.skipFormValidation) {
+      const formSourcedBlurFieldNames = (
+        Object.entries(this.form.state.fieldMeta) as Array<
+          [
+            DeepKeys<TParentData>,
+            (
+              | {
+                  errorMap?: ValidationErrorMap
+                  errorSourceMap: Partial<Record<string, unknown>>
+                }
+              | undefined
+            ),
+          ]
         >
       )
-        .map((fieldInfo) => fieldInfo?.instance)
         .filter(
-          (field): field is AnyFieldApi =>
-            !!field?.state.meta.errorMap?.[blurErrKey] &&
-            field.state.meta.errorSourceMap[blurErrKey] === 'form',
+          ([, meta]) =>
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+            !!meta?.errorMap?.[blurErrKey] &&
+            meta.errorSourceMap[blurErrKey] === 'form',
         )
+        .map(([fieldName]) => fieldName)
 
-      if (formSourcedBlurFields.length > 0) {
+      if (formSourcedBlurFieldNames.length > 0) {
         const { fieldErrors } = this.form.runFormBlurValidatorsForStaleCheck()
-        for (const field of formSourcedBlurFields) {
-          if (fieldErrors[field.name]) continue
-          field.setMeta((prev) => ({
+        for (const fieldName of formSourcedBlurFieldNames) {
+          if (fieldErrors[fieldName]) continue
+          this.form.setFieldMeta(fieldName, (prev) => ({
             ...prev,
             errorMap: {
               ...prev.errorMap,
@@ -1700,7 +1711,9 @@ export class FieldApi<
       }
     }
 
-    const { hasErrored } = this.validateSync(cause, fieldsErrorMap)
+    const { hasErrored } = this.validateSync(cause, fieldsErrorMap, {
+      skipFormValidation: opts?.skipFormValidation,
+    })
 
     const groupHasErroredWeakMap = new WeakMap<AnyFormGroupApi, boolean>()
     for (const group of encompassingGroups) {

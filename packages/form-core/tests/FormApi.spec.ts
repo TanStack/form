@@ -4692,4 +4692,83 @@ describe('form transform', () => {
     expect(second.state.meta.errorMap.onBlur).toBeUndefined()
     expect(second.state.meta.errorSourceMap.onBlur).toBeUndefined()
   })
+
+  it('should recheck form-sourced blur errors even when onChange reports an error', () => {
+    const form = new FormApi({
+      defaultValues: { password: 'a', confirm: 'b' },
+      validators: {
+        onBlur: ({ value }) =>
+          value.password !== value.confirm
+            ? { fields: { confirm: 'Must match' } }
+            : undefined,
+      },
+    })
+    const password = new FieldApi({
+      form,
+      name: 'password',
+      validators: {
+        onChange: ({ value }) => (value.length < 4 ? 'Too short' : undefined),
+      },
+    })
+    const confirm = new FieldApi({ form, name: 'confirm' })
+
+    form.mount()
+    password.mount()
+    confirm.mount()
+
+    confirm.handleBlur()
+    expect(confirm.state.meta.errorMap.onBlur).toBe('Must match')
+
+    password.handleChange('b')
+    expect(password.state.meta.errorMap.onChange).toBe('Too short')
+    expect(confirm.state.meta.errorMap.onBlur).toBeUndefined()
+    expect(confirm.state.meta.errorSourceMap.onBlur).toBeUndefined()
+  })
+
+  it('should clear resolved form-sourced blur errors on unmounted fields', () => {
+    const form = new FormApi({
+      defaultValues: { active: '', unmounted: '' },
+      validators: {
+        onBlur: ({ value }) =>
+          value.active ? undefined : { fields: { unmounted: 'Stale error' } },
+      },
+    })
+    const active = new FieldApi({ form, name: 'active' })
+
+    form.mount()
+    active.mount()
+    const unmounted = new FieldApi({ form, name: 'unmounted' })
+    const unmount = unmounted.mount()
+    form.setFieldMeta('unmounted', (prev) => ({
+      ...prev,
+      errorMap: { ...prev.errorMap, onBlur: 'Stale error' },
+      errorSourceMap: { ...prev.errorSourceMap, onBlur: 'form' },
+    }))
+    unmount()
+
+    active.handleChange('ok')
+    expect(form.state.fieldMeta.unmounted?.errorMap.onBlur).toBeUndefined()
+    expect(form.state.fieldMeta.unmounted?.errorSourceMap.onBlur).toBeUndefined()
+  })
+
+  it('should respect skipFormValidation during stale blur checks', () => {
+    const onBlur = vi.fn(() => undefined)
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: { onBlur },
+    })
+    const field = new FieldApi({ form, name: 'name' })
+
+    form.mount()
+    field.mount()
+    form.setFieldMeta('name', (prev) => ({
+      ...prev,
+      errorMap: { ...prev.errorMap, onBlur: 'Existing blur error' },
+      errorSourceMap: { ...prev.errorSourceMap, onBlur: 'form' },
+    }))
+
+    field.validate('change', { skipFormValidation: true })
+    expect(onBlur).not.toHaveBeenCalled()
+    expect(field.state.meta.errorMap.onBlur).toBe('Existing blur error')
+  })
 })
