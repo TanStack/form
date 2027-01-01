@@ -1,5 +1,12 @@
 # @tanstack/solid-form-devtools
 
+## 1.0.0-alpha.5
+
+### Patch Changes
+
+- [#2596](https://github.com/TanStack/form/pull/2596) [`ddd7338`](https://github.com/TanStack/form/commit/ddd7338ace530ba828bdbd4f77e2b82fb55aa3ef) - **BREAKING**: <Adapter>FormField no longer exists. Use FormField<T> or ReadonlyFormField<T> instead.
+  **BREAKING**: <Adapter>Form no longer exists. Use TanStackForm instead.
+
 ## 1.0.0-alpha.4
 
 ### Minor Changes
