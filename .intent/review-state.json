@@ -213,7 +213,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "c1e13897739e85c9bfe243490b68e6d68c2f019a3402db6408f0645f418030de",
+      "fingerprint": "ca82f3626e4ec0084253beddc04ededbb7e5c8aa5566dbd8644db6606af11c83",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "_artifacts/domain_map.yaml": "b136c0da46b1cf65cba44ac9099166dc2850c191dd00c29df6ea5c4717411023",
@@ -233,7 +233,7 @@
         "docs/framework/react/guides/splitting-forms.md": "79ae8c8df16abf70cba919d42d59fc2656970300139ffdc37428eae7d9afcc62",
         "docs/framework/react/guides/ui-libraries.md": "9c7d70585cb7ae658f4dd210be9a108896cac1fda1350a6bbb46bdbaedc9ca69",
         "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
-        "docs/migrate-from-v1.md": "b93363a643ee41fb26861958af041aedb3ea2650bdb226773d9566b876022621",
+        "docs/migrate-from-v1.md": "68c1118289e05e5c3fd374ed9a7df510c1eb2d0992552e65f309331c9b7bf203",
         "docs/overview.md": "b019994f6d41f3cf7e01c0c7a948fd2418c5d27affeb38e05a98cf7d0d92bde1",
         "docs/splitting-forms.md": "20ed7abaaabee83043b44e67496373485ecb4a675d16b1bc05098ba27a67e4b4",
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
@@ -419,9 +419,11 @@
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
+        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
+        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/skills/app-forms/SKILL.md": "5c4cbb330f90c800631fc39a988f4495d30c160b68f89668ebdffccd9b1d27a6",
@@ -618,13 +620,11 @@
         "packages/vue-form/tests/public/annotations/TextReader.test-d.vue": "3a74acce7b8e0aba6d5bc5882abfb4abffcd77ba25d30f5a6fd10dfccc2699e7",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "bc752a77d6a6190609e5b890587e048827dcb8aaa9f0a3b6f75f4123da5f4aad"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
-      "outcome": "updated",
-      "reason": "Updated active planning references to TanStackForm and synchronized adapter type tests and React examples with their owning skills.",
+      "head": "03d428ea9ce5dd37983210dfa54a771f8da6f6e8",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md",
-        "_artifacts/skill_tree.yaml"
+        "Changed: docs/migrate-from-v1.md at 03d428ea9ce5dd37983210dfa54a771f8da6f6e8"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -857,11 +857,11 @@
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "0d2023b47aca4a7873e6c3f894bb2545e58b7925a542b36c1efc9e0e931f3ef7",
+      "fingerprint": "a76ed01b11ecef123534c7720d71e4a770f72b716ad035a460c9645e02f3d509",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "docs/framework/react/guides/form-state.md": "c44d401a7772f9f77587f47156f2d6e479cecd8ecf91a82a20d54eec8c1b26a6",
-        "docs/migrate-from-v1.md": "b93363a643ee41fb26861958af041aedb3ea2650bdb226773d9566b876022621",
+        "docs/migrate-from-v1.md": "68c1118289e05e5c3fd374ed9a7df510c1eb2d0992552e65f309331c9b7bf203",
         "packages/react-form/skills/subscriptions/SKILL.md": "a4aa300995b850405fc1d1fe7078edee1f3681c33d5f2c222813bdc013271eb8",
         "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "715ade71b511cdb79ec8606d679b04f57c0bdb4241c817d43e040093c156b911",
         "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "f7482b5c80da00e1f4a5b3ee9f6fe043b5e22766bd8767cbaa5093ddafb1435f",
@@ -878,13 +878,11 @@
         "packages/react-form/tests/public/field-components/ArraySummary.tsx": "9f4acd2df3b15e9440dc79e21491191dc6ee42d086c26740e245ce8fab2517e7",
         "packages/react-form/tests/public/field-components/field-components.spec.tsx": "c55152cb994d812c1207f2f4788f6d41849afff529d17c9d3cb4abfda9f6168e"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
-      "outcome": "updated",
-      "reason": "The subscription example now derives its form prop with TanStackForm.",
+      "head": "03d428ea9ce5dd37983210dfa54a771f8da6f6e8",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/react-form/skills/subscriptions/SKILL.md",
-        "docs/migrate-from-v1.md",
-        "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx"
+        "Changed: docs/migrate-from-v1.md at 03d428ea9ce5dd37983210dfa54a771f8da6f6e8"
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
