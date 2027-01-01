@@ -209,7 +209,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "01c01c6e5a6783da1282d28e578914e727dcf65e20d1edd5ca90e897d780dd39",
+      "fingerprint": "1d412ace65b7daec64803e0f1dcc3b87c9641b2ef3386bdc64e4c758ca6d1359",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "_artifacts/domain_map.yaml": "90203d742cc42e8f0d1d3f97afcd1eab44a665708fd9fe118dc494faa35a9b77",
@@ -221,7 +221,7 @@
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
         "docs/framework/react/guides/field-components.md": "a0cbc25e62d3327e1ddfddc65db0c526b6175e9b0ccc0756aa9e29f9f2fe7ccd",
         "docs/framework/react/guides/field-groups.md": "40a4c2bdaeb24e648475d05049a71093487d5e139a25b29e4a7a82cc4d3871ba",
-        "docs/framework/react/guides/form-components.md": "a2b4158633ed93cc895a94ccce9d15fa144e54d78233ef3ca982cd9ea230b9a5",
+        "docs/framework/react/guides/form-components.md": "3e1c0f5266b7ef0159211842d42e4da6ab3077735d9837d2905bfd9432846713",
         "docs/framework/react/guides/form-state.md": "c44d401a7772f9f77587f47156f2d6e479cecd8ecf91a82a20d54eec8c1b26a6",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/initial-values-and-resetting.md": "799ac5af3a5ced9e8881049763abe15c438074098c1d4aa51725691454bd51e0",
@@ -415,9 +415,11 @@
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
+        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
+        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/skills/app-forms/SKILL.md": "9a497a79e564f022ae6cb90df75dcd311aac943b6f4f0b1b4aa33abaaa5e0035",
@@ -617,21 +619,20 @@
         "packages/vue-form/tests/public/annotations/TextReader.test-d.vue": "3a74acce7b8e0aba6d5bc5882abfb4abffcd77ba25d30f5a6fd10dfccc2699e7",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "bc752a77d6a6190609e5b890587e048827dcb8aaa9f0a3b6f75f4123da5f4aad"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
-      "outcome": "updated",
-      "reason": "Prefer hook registration. The shared options rule applies only when using per-form fieldComponents.",
+      "head": "543ce02e2724124bd1ae576ee12123521e73de80",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "_artifacts/domain_map.yaml",
-        "_artifacts/skill_spec.md"
+        "Changed: docs/framework/react/guides/form-components.md at 543ce02e2724124bd1ae576ee12123521e73de80"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "d729b057300a7fc90c1d7d0b6f243e7af54a7a8beec8804dd88e7ad1e010cd76",
+      "fingerprint": "4ad476b0216ea64e99a5a9f229fee199b8db9f0a66ac4f3a4d73a440e5c5ebad",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
         "docs/framework/react/guides/field-components.md": "a0cbc25e62d3327e1ddfddc65db0c526b6175e9b0ccc0756aa9e29f9f2fe7ccd",
-        "docs/framework/react/guides/form-components.md": "a2b4158633ed93cc895a94ccce9d15fa144e54d78233ef3ca982cd9ea230b9a5",
+        "docs/framework/react/guides/form-components.md": "3e1c0f5266b7ef0159211842d42e4da6ab3077735d9837d2905bfd9432846713",
         "examples/react/large-form/src/components/text-fields.tsx": "f5f329e9abda43cdc200bae4762e128a4967a4db197cded524595ad52a331e3a",
         "examples/react/large-form/src/hooks/form.tsx": "d02b1720333b01c3444855c8791b19f50ec993b8d768e57b95543e4e91401f0b",
         "examples/react/multi-step-wizard/src/hooks/form.tsx": "d662a67110c6938305b7b788d22e5b5190015042c6dbb49aa0085810d1cb4adb",
@@ -740,11 +741,11 @@
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "03bd121eb296b141f4490252103d539781015b3a6219ff7dfcbd3ef0158623f1",
         "packages/react-form/tests/submit-return.test-d.tsx": "00050ad65af2cc5afa60014d91da5f1b26f5b9c17eb5344f81d38c2afac14170"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
-      "outcome": "updated",
-      "reason": "Prefer hook registration. The shared options rule applies only when using per-form fieldComponents.",
+      "head": "543ce02e2724124bd1ae576ee12123521e73de80",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/react-form/skills/app-forms/SKILL.md"
+        "Changed: docs/framework/react/guides/form-components.md at 543ce02e2724124bd1ae576ee12123521e73de80"
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
@@ -1424,10 +1425,10 @@
       ]
     },
     "skill:packages/react-form/skills/splitting-forms/SKILL.md": {
-      "fingerprint": "2b3530393d063b9264ff483ebccdb09269cc0bdafd225a9423bab4dd79a6cdd8",
+      "fingerprint": "809447ea64091ce16f1565d38cc328b696da442328a63bcad19f050890521d2b",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
-        "docs/framework/react/guides/form-components.md": "a2b4158633ed93cc895a94ccce9d15fa144e54d78233ef3ca982cd9ea230b9a5",
+        "docs/framework/react/guides/form-components.md": "3e1c0f5266b7ef0159211842d42e4da6ab3077735d9837d2905bfd9432846713",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/splitting-forms.md": "79ae8c8df16abf70cba919d42d59fc2656970300139ffdc37428eae7d9afcc62",
         "docs/framework/react/guides/ui-libraries.md": "9c7d70585cb7ae658f4dd210be9a108896cac1fda1350a6bbb46bdbaedc9ca69",
@@ -1463,11 +1464,11 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "f091b68422e056e8cac14ea3f5ff0c35557f16ee81c8dea33451bcb1c12c9bcf",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "03bd121eb296b141f4490252103d539781015b3a6219ff7dfcbd3ef0158623f1"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
-      "outcome": "updated",
-      "reason": "Prefer hook registration. The shared options rule applies only when using per-form fieldComponents.",
+      "head": "543ce02e2724124bd1ae576ee12123521e73de80",
+      "outcome": "no-change",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/react-form/skills/splitting-forms/SKILL.md"
+        "Changed: docs/framework/react/guides/form-components.md at 543ce02e2724124bd1ae576ee12123521e73de80"
       ]
     },
     "source:packages/preact-form/src/AppForm/createFormHookTypes.public.ts": {

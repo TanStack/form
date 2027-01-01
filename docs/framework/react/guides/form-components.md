@@ -163,9 +163,6 @@ function Example() {
 
 And we're done! At the bottom of the page, you can see a larger snippet with some example components.
 
-> [!IMPORTANT] Form components usage
-> Components created with `formComponent.create` access the form through React context provided by `createFormHook`. Rendering them outside that context throws an error.
-
 ## Additional features
 
 We've covered the basics of creating a form component. There are a few more things you can do with form components:
@@ -220,23 +217,31 @@ export const { useAppForm } = createFormHook({
 
 Let's say we've created `SubmitButton` and `ResetButton` form components. We often display them next to each other, so we'd like to group them in a `FormActions` component.
 
-The form context is also available to nested components. Both buttons can access it directly, so `FormActions` doesn't need its own `form` prop:
+Since we're rendering the imported buttons directly, we need to pass the `form` prop to each one. Let's use `formComponent.create` to define `FormActions`. When we render `<form.Actions />`, `FormActions` receives the form and passes it to both buttons.
 
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="FormActions.tsx" fixture=react
-import { createFormHook } from '@tanstack/react-form'
+import { createFormHook, getFormHookHelpers } from '@tanstack/react-form'
 import { ResetButton } from './ResetButton'
 import { SubmitButton } from './SubmitButton'
+import type { TanStackForm } from '@tanstack/react-form'
 
-function FormActions() {
+const { formComponent } = getFormHookHelpers()
+
+function FormActionsComponent({ form }: { form: TanStackForm }) {
   return (
     <>
-      <ResetButton />
-      <SubmitButton />
+      <ResetButton form={form} />
+      <SubmitButton form={form} />
     </>
   )
 }
+
+const FormActions = formComponent.create({
+  component: FormActionsComponent,
+  replaceProperty: 'form',
+})
 
 export const { useAppForm } = createFormHook({
   formComponents: {
@@ -247,8 +252,11 @@ export const { useAppForm } = createFormHook({
 })
 ```
 
-```tsx file="SubmitButton.tsx" fixture=reactFormHookHelpers
+```tsx file="SubmitButton.tsx" fixture=react
+import { getFormHookHelpers } from '@tanstack/react-form'
 import type { TanStackForm } from '@tanstack/react-form'
+
+const { formComponent } = getFormHookHelpers()
 
 interface SubmitButtonComponentProps {
   form: TanStackForm
@@ -268,8 +276,11 @@ export const SubmitButton = formComponent.create({
 })
 ```
 
-```tsx file="ResetButton.tsx" fixture=reactFormHookHelpers
+```tsx file="ResetButton.tsx" fixture=react
+import { getFormHookHelpers } from '@tanstack/react-form'
 import type { TanStackForm } from '@tanstack/react-form'
+
+const { formComponent } = getFormHookHelpers()
 
 interface ResetButtonComponentProps {
   form: TanStackForm
@@ -386,45 +397,25 @@ export default FormElementComponent
 
 <!-- ::start:tabs variant="files" -->
 
-```tsx file="Example.tsx" fixture=react
-import { createFormHook } from '@tanstack/react-form'
-import { FormActions, ResetButton, SubmitButton } from './Buttons'
-import { FormElementComponent } from './FormElement'
-
-export const { useAppForm } = createFormHook({
-  formComponents: {
-    Form: FormElementComponent,
-    Divider: () => <hr />,
-    Actions: FormActions,
-    SubmitButton,
-    ResetButton,
-  },
-})
-
-function Example() {
-  const form = useAppForm({ defaultValues: { name: '' } })
-
-  return (
-    <>
-      <form.Form>{/* ... */}</form.Form>
-      <form.Divider />
-      <form.Actions />
-    </>
-  )
-}
-```
-
-```tsx file="Buttons.tsx" fixture=reactFormHookHelpers
+```tsx file="Buttons.tsx" fixture=react
+import { getFormHookHelpers } from '@tanstack/react-form'
 import type { TanStackForm } from '@tanstack/react-form'
 
-export function FormActions() {
+const { formComponent } = getFormHookHelpers()
+
+function FormActionsComponent({ form }: { form: TanStackForm }) {
   return (
     <>
-      <ResetButton />
-      <SubmitButton />
+      <ResetButton form={form} />
+      <SubmitButton form={form} />
     </>
   )
 }
+
+export const FormActions = formComponent.create({
+  component: FormActionsComponent,
+  replaceProperty: 'form',
+})
 
 interface SubmitButtonComponentProps {
   form: TanStackForm
@@ -461,9 +452,40 @@ export const ResetButton = formComponent.create({
 })
 ```
 
-```tsx file="FormElement.tsx" fixture=reactFormHookHelpers
+```tsx file="Example.tsx" fixture=react
+import { createFormHook } from '@tanstack/react-form'
+import { FormActions, ResetButton, SubmitButton } from './Buttons'
+import { FormElementComponent } from './FormElement'
+
+export const { useAppForm } = createFormHook({
+  formComponents: {
+    Form: FormElementComponent,
+    Divider: () => <hr />,
+    Actions: FormActions,
+    SubmitButton,
+    ResetButton,
+  },
+})
+
+function Example() {
+  const form = useAppForm({ defaultValues: { name: '' } })
+
+  return (
+    <>
+      <form.Form>{/* ... */}</form.Form>
+      <form.Divider />
+      <form.Actions />
+    </>
+  )
+}
+```
+
+```tsx file="FormElement.tsx" fixture=react
+import { getFormHookHelpers } from '@tanstack/react-form'
 import type { TanStackForm } from '@tanstack/react-form'
 import type { ReactNode } from 'react'
+
+const { formComponent } = getFormHookHelpers()
 
 interface FormElementProps {
   form: TanStackForm
