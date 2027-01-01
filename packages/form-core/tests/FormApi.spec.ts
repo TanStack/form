@@ -4693,6 +4693,41 @@ describe('form transform', () => {
     expect(nameField.state.meta.errorMap.onChange).toBe('Required')
   })
 
+  it('should forward primitive and cleared errorMap updates from mergeForm', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    form.mount()
+    form.setErrorMap({ onChange: 'Old error' as never })
+
+    mergeAndUpdate(
+      form,
+      (baseForm) =>
+        mergeForm(baseForm as unknown as AnyFormApi, {
+          errorMap: { onChange: undefined },
+        }) as unknown as typeof baseForm,
+    )
+    expect(form.state.errorMap.onChange).toBeUndefined()
+  })
+
+  it('should preserve non-plain error objects in mergeForm', () => {
+    const err = new Error('Invalid form')
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    form.mount()
+
+    mergeAndUpdate(
+      form,
+      (baseForm) =>
+        mergeForm(baseForm as unknown as AnyFormApi, {
+          errorMap: { onChange: err as unknown as string },
+        }) as unknown as typeof baseForm,
+    )
+    expect(form.state.errorMap.onChange).toBe(err)
+    expect(form.state.errorMap.onChange).toBeInstanceOf(Error)
+  })
+
   it('should normalize falsey form errors to undefined', async () => {
     const form = new FormApi({
       defaultValues: {

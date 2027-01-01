@@ -105,7 +105,7 @@ export function mergeAndUpdate<
   const newObj = Object.assign({}, form, {
     state: deepCopy(form.state),
   })
-  const initialErrorMap = newObj.state.errorMap
+  const initialErrorMap = { ...newObj.state.errorMap }
 
   fn(newObj)
 

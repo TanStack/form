@@ -128,7 +128,10 @@ export function mergeForm<
       const k = key as keyof typeof nextErrorMap
       const val = nextErrorMap[k]
       if (val && typeof val === 'object' && !Array.isArray(val)) {
-        ;(nextErrorMap as Record<string, unknown>)[key] = { ...val }
+        const proto = Object.getPrototypeOf(val)
+        if (proto === Object.prototype || proto === null) {
+          ;(nextErrorMap as Record<string, unknown>)[key] = { ...val }
+        }
       }
     }
     baseForm.state.errorMap = nextErrorMap
