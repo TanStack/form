@@ -1,11 +1,11 @@
 import React from 'react'
-import type { ReactForm } from '../../../src'
+import type { TanStackForm } from '../../../src'
 
 export function FormComponentStatus({
   owner,
   label = 'Form status',
 }: {
-  owner: ReactForm
+  owner: TanStackForm
   label?: string
 }) {
   return (

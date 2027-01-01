@@ -1,5 +1,5 @@
 import { brandComponentFactory, wrapField } from './fieldComponentHelpers.lib'
-import type { VueFormField } from '../types.public'
+import type { ReadonlyFormField } from '@tanstack/form-core'
 import type { Component, PublicProps } from 'vue'
 import type { VueComponentInstance } from '../vueTypes.lib'
 
@@ -7,8 +7,8 @@ type ExactFieldBrand<out TValue> = {
   readonly __tanstackFieldExactType: TValue
 }
 
-type AcceptsFieldBrand<out TAcceptedValue> = {
-  readonly __tanstackFieldAcceptsType: TAcceptedValue
+type AcceptsFieldBrand<out TField> = {
+  readonly __tanstackFieldAcceptsType: TField
 }
 
 type AnyFieldComponent = Component
@@ -18,10 +18,10 @@ type PropsOf<TComponent> = TComponent extends new (...args: any[]) => {
   ? Omit<TProps, keyof PublicProps>
   : never
 type FieldValuePropKeys<TProps> = {
-  [K in keyof TProps]-?: TProps[K] extends VueFormField<any> ? K : never
+  [K in keyof TProps]-?: TProps[K] extends ReadonlyFormField ? K : never
 }[keyof TProps]
 type FieldValueFromProp<TProp> =
-  TProp extends VueFormField<infer TValue> ? TValue : never
+  TProp extends ReadonlyFormField<infer TValue> ? TValue : never
 type FieldValueFromComponentProp<
   TProps,
   TFieldPropKey extends keyof TProps,
@@ -53,12 +53,12 @@ type LooseInjectedFieldComponent<
   PublicPropsReplacingField<TProps, TFieldPropKey> & Record<string, any>,
   {}
 >) &
-  AcceptsFieldBrand<FieldValueFromComponentProp<TProps, TFieldPropKey>>
+  AcceptsFieldBrand<TProps[TFieldPropKey]>
 
 type StrictBrandedFieldComponent<TComponent, TValue> = TComponent &
   ExactFieldBrand<TValue>
 type LooseBrandedFieldComponent<TComponent, TValue> = TComponent &
-  AcceptsFieldBrand<TValue>
+  AcceptsFieldBrand<ReadonlyFormField<TValue>>
 
 interface FieldComponentHelper {
   strict: <

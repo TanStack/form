@@ -7,7 +7,7 @@ title: PreactFormGroupArrayFieldComponent
 type PreactFormGroupArrayFieldComponent<TGroupValue, TInheritedFieldError, TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ComponentChildren;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:252](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L252)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:250](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L250)
 
 ## Type Parameters
 

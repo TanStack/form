@@ -9,7 +9,7 @@ import type {
 } from './componentMap.public.js'
 import type { CompatibleFormComponents } from './helpers/formComponent.public.js'
 import type { getFormHookHelpers } from './helpers/getFormHookHelpers.public.js'
-import type { TanStackFormApi } from '../SvelteForm/formApiTypes.public.js'
+import type { InferredFormApi } from '../SvelteForm/formApiTypes.public.js'
 import type { DefineFieldGroupFn } from '../FieldGroup/withFields.public.js'
 import type {
   AnyFormOptions,
@@ -102,7 +102,7 @@ export type CreateAppForm<TComponents extends AnySvelteFormComponentMap> = <
     TSubmitMeta,
     TLocalFields
   >,
-) => TanStackFormApi<
+) => InferredFormApi<
   FormApi<
     TFormData,
     GetFormErrorTypes<TValidators, TSubmitReturn>,
@@ -124,7 +124,7 @@ export interface AppFormHookResult<
    * Defines reusable form options that preserve the types of this hook's
    * registered components.
    *
-   * Use `SvelteForm<typeof appFormOptions>` to accept any Svelte form with
+   * Use `TanStackForm<typeof appFormOptions>` to accept any Svelte form with
    * this hook's registered form and field components. Use the type of the
    * returned options object to also preserve a specific form's field names
    * and value types.
@@ -132,11 +132,11 @@ export interface AppFormHookResult<
    * @example
    * ```ts
    * // A toolbar needs only the registered components.
-   * type ToolbarForm = SvelteForm<typeof appFormOptions>
+   * type ToolbarForm = TanStackForm<typeof appFormOptions>
    *
    * // A profile editor also needs the name field.
    * const profileOptions = appFormOptions({ defaultValues: { name: '' } })
-   * type ProfileForm = SvelteForm<typeof profileOptions>
+   * type ProfileForm = TanStackForm<typeof profileOptions>
    * ```
    */
   appFormOptions: AppFormOptionsApi<TComponents>

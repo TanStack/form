@@ -4,8 +4,9 @@ import { TanStackFormController } from '../../../src/index.js'
 import type {
   AnyFieldApi,
   AnyFormApi,
-  LitForm,
-  LitFormField,
+  FormField,
+  ReadonlyFormField,
+  TanStackForm,
 } from '../../../src/index.js'
 
 const sectionValues = {
@@ -15,14 +16,14 @@ const sectionValues = {
   fullPlain: false,
 }
 
-function renderField(field: LitFormField<boolean>, anyField: AnyFieldApi) {
+function renderField(field: FormField<boolean>, anyField: AnyFieldApi) {
   expectTypeOf(field.value).toEqualTypeOf<boolean>()
   expectTypeOf(anyField.value).toBeAny()
-  const erased: LitFormField = field
-  return html`${erased.value}`
+  const reader: ReadonlyFormField = field
+  return html`${reader.value}`
 }
 
-function acceptForm(form: LitForm, anyForm: AnyFormApi) {
+function acceptForm(form: TanStackForm, anyForm: AnyFormApi) {
   expectTypeOf(form.api).toEqualTypeOf<AnyFormApi>()
   expectTypeOf(anyForm.state.values).toBeAny()
 }
@@ -46,7 +47,11 @@ export class AssignabilityMatrix extends LitElement {
     ],
   })
   withoutErrors = new TanStackFormController(this, {
-    defaultValues: { withGroup: sectionValues, withoutGroup: sectionValues },
+    defaultValues: {
+      withGroup: sectionValues,
+      withoutGroup: sectionValues,
+      status: 'draft' as const,
+    },
     validators: [],
   })
 
@@ -54,7 +59,14 @@ export class AssignabilityMatrix extends LitElement {
     acceptForm(this.withErrors, this.withErrors.api)
     acceptForm(this.withoutErrors, this.withoutErrors.api)
 
+    const status = this.withoutErrors.field({ name: 'status' }, (field) => {
+      expectTypeOf(field).toExtend<ReadonlyFormField<string>>()
+      expectTypeOf(field).not.toExtend<FormField<string>>()
+      return html`${field.value}`
+    })
+
     return html`
+      ${status}
       ${this.withErrors.formGroup(
         {
           name: 'withGroup',
@@ -240,8 +252,8 @@ export class AssignabilityMatrix extends LitElement {
 }
 
 test('accepts inferred controllers and core APIs with and without form errors', () => {
-  expectTypeOf<AssignabilityMatrix['withErrors']>().toExtend<LitForm>()
-  expectTypeOf<AssignabilityMatrix['withoutErrors']>().toExtend<LitForm>()
+  expectTypeOf<AssignabilityMatrix['withErrors']>().toExtend<TanStackForm>()
+  expectTypeOf<AssignabilityMatrix['withoutErrors']>().toExtend<TanStackForm>()
   expectTypeOf<
     AssignabilityMatrix['withErrors']['api']
   >().toExtend<AnyFormApi>()

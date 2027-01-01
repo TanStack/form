@@ -2,7 +2,7 @@ import { render } from 'vitest-browser-angular'
 import { describe, expect, it } from 'vitest'
 import { SharedForm } from './SharedForm'
 
-describe('AngularForm', () => {
+describe('TanStackForm', () => {
   it('types a reusable child component and keeps its field reactive', async () => {
     const screen = await render(SharedForm)
     const lastName = screen.getByLabelText('Last name:')

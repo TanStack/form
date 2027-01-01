@@ -1,5 +1,5 @@
 import { appFormOptions } from '../../hooks/form.ts'
-import type { VueForm } from '@tanstack/vue-form'
+import type { TanStackForm } from '@tanstack/vue-form'
 
 export const peopleFormOpts = appFormOptions({
   defaultValues: {
@@ -49,4 +49,4 @@ export const peopleFormOpts = appFormOptions({
   ],
 })
 
-export type PeopleForm = VueForm<typeof peopleFormOpts>
+export type PeopleForm = TanStackForm<typeof peopleFormOpts>

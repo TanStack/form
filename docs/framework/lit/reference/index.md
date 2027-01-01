@@ -23,9 +23,8 @@ title: "@tanstack/lit-form"
 - [FieldGroupWithFieldsFn](type-aliases/FieldGroupWithFieldsFn.md)
 - [LitFieldGroup](type-aliases/LitFieldGroup.md)
 - [LitFieldGroupApi](type-aliases/LitFieldGroupApi.md)
-- [LitForm](type-aliases/LitForm.md)
-- [LitFormField](type-aliases/LitFormField.md)
 - [LitFormGroupApi](type-aliases/LitFormGroupApi.md)
+- [TanStackForm](type-aliases/TanStackForm.md)
 
 ## Variables
 

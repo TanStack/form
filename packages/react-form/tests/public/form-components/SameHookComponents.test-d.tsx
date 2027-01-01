@@ -1,7 +1,7 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
 import type { ReactNode } from 'react'
-import type { AppFormHookResult, ReactForm } from '../../../src'
+import type { AppFormHookResult, TanStackForm } from '../../../src'
 
 const { formComponent } = getFormHookHelpers()
 
@@ -25,7 +25,7 @@ function SameHookSave({
   form,
   label,
 }: {
-  form: ReactForm<typeof appFormOptions>
+  form: TanStackForm<typeof appFormOptions>
   label: string
 }) {
   return <button onClick={() => void form.handleSubmit()}>{label}</button>

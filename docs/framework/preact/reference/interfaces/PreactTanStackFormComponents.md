@@ -3,7 +3,7 @@ id: PreactTanStackFormComponents
 title: PreactTanStackFormComponents
 ---
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:364](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L364)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:362](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L362)
 
 ## Type Parameters
 
@@ -23,7 +23,7 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:364](https
 ArrayField: PreactFormArrayFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:373](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L373)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:371](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L371)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:373](https
 Field: PreactFormFieldComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:371](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L371)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:369](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L369)
 
 TODO docs
 
@@ -45,7 +45,7 @@ TODO docs
 FormGroup: PreactFormGroupComponent<TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:380](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L380)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:378](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L378)
 
 ***
 
@@ -55,4 +55,4 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:380](https
 Subscribe: PreactFormSubscribeComponent<FormDataOf<TForm>, FormErrorTypesOf<TForm>>;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:375](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L375)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:373](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L373)

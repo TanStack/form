@@ -9,7 +9,7 @@ import type {
   AnyPreactFormComponentMap,
   DefaultPreactFormComponentMap,
 } from '../AppForm/componentMap.public'
-import type { TanStackFormApi } from './formApiTypes.public'
+import type { InferredFormApi } from './formApiTypes.public'
 
 export type UseFormHook<in out TComponents extends AnyPreactFormComponentMap> =
   <
@@ -27,7 +27,7 @@ export type UseFormHook<in out TComponents extends AnyPreactFormComponentMap> =
       unknown,
       TSubmitMeta
     >,
-  ) => TanStackFormApi<
+  ) => InferredFormApi<
     FormApi<
       TFormData,
       GetFormErrorTypes<TValidators, TSubmitReturn>,

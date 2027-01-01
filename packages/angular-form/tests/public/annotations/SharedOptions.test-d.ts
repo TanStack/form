@@ -7,13 +7,14 @@ import {
   injectSelector,
 } from '../../../src/index'
 import type {
-  AngularForm,
-  AngularFormField,
+  FormField,
+  ReadonlyFormField,
+  TanStackForm,
   ValidationIssue,
 } from '../../../src/index'
 
 const sharedOptions = formOptions({
-  defaultValues: { enabled: false },
+  defaultValues: { enabled: false, status: 'draft' as const },
 })
 
 const errorOptions = formOptions({
@@ -40,18 +41,26 @@ const errorOptions = formOptions({
 
 @Component({
   selector: 'app-shared-annotations',
-  template: `<button (click)="field().handleChange(true)">Enable</button>`,
+  template: `<span>{{ status().value.toUpperCase() }}</span>
+    <button (click)="field().handleChange(true)">Enable</button>`,
 })
 export class SharedAnnotations {
-  form = input.required<AngularForm<typeof sharedOptions>>()
-  field = input.required<AngularFormField<boolean>>()
+  form = input.required<TanStackForm<typeof sharedOptions>>()
+  status = input.required<ReadonlyFormField<string>>()
+  field = input.required<FormField<boolean>>()
 }
 
 @Component({
   imports: [TanStackField, SharedAnnotations],
   template: `
     <ng-container [tanstackField]="form" name="enabled" #field="field">
-      <app-shared-annotations [form]="form" [field]="field.api" />
+      <ng-container [tanstackField]="form" name="status" #status="field">
+        <app-shared-annotations
+          [form]="form"
+          [field]="field.api"
+          [status]="status.api"
+        />
+      </ng-container>
       <button (click)="field.api.handleChange(true)">Enable</button>
     </ng-container>
   `,
@@ -72,13 +81,13 @@ export class SharedOptions {
 
 test('retains reusable option values and accepts submission handlers supplied later', () => {
   expectTypeOf<SharedOptions['form']>().toExtend<
-    AngularForm<typeof sharedOptions>
+    TanStackForm<typeof sharedOptions>
   >()
   expectTypeOf<
-    AngularForm<typeof sharedOptions>['state']['values']
-  >().toEqualTypeOf<{ enabled: boolean }>()
+    TanStackForm<typeof sharedOptions>['state']['values']
+  >().toEqualTypeOf<{ enabled: boolean; status: 'draft' }>()
   expectTypeOf<
-    AngularForm<typeof sharedOptions>['state']['errors']
+    TanStackForm<typeof sharedOptions>['state']['errors']
   >().toEqualTypeOf<Array<ValidationIssue>>()
   expectTypeOf<ReturnType<SharedOptions['enabled']>>().toEqualTypeOf<boolean>()
   expectTypeOf<SharedOptions['form']['state']['errors']>().toEqualTypeOf<
@@ -91,14 +100,14 @@ test('retains shared validation and submit errors and selected signal values', (
     | { message: string; source: 'validation' }
     | { message: string; source: 'submit' }
   expectTypeOf<SharedOptions['withErrors']>().toEqualTypeOf<
-    AngularForm<typeof errorOptions>
+    TanStackForm<typeof errorOptions>
   >()
   expectTypeOf<
-    AngularForm<typeof errorOptions>['state']['errors']
+    TanStackForm<typeof errorOptions>['state']['errors']
   >().toEqualTypeOf<Array<Issue>>()
   expectTypeOf<ReturnType<SharedOptions['errors']>>().toEqualTypeOf<
     Array<Issue>
   >()
   // @ts-expect-error Angular annotations accept options objects, not factories.
-  type FactoryForm = AngularForm<() => typeof sharedOptions>
+  type FactoryForm = TanStackForm<() => typeof sharedOptions>
 })

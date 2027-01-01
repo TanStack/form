@@ -61,7 +61,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:189](https:/
 
 ##### fieldApi
 
-[`TanStackFieldApi`](../type-aliases/TanStackFieldApi.md)\<`TFieldValue`, `NoInfer`\<`FallbackToValidationIssue`\<
+[`InferredFieldApi`](../type-aliases/InferredFieldApi.md)\<`TFieldValue`, `NoInfer`\<`FallbackToValidationIssue`\<
   \| `TInheritedFieldError`
   \| `ExtractValidatorSelfError`\<`TFieldValidators`, `FieldValidators`\<`any`, `any`, `any`, `any`\>\>\>\>, `FormApi`\<`TFormData`, `TFormError`, `TSubmitMeta`\>, `TFieldComponents`\>
 

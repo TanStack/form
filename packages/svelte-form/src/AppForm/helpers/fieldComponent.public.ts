@@ -1,5 +1,5 @@
 import type { Component, ComponentProps } from 'svelte'
-import type { SvelteFormField } from '../../types.public.js'
+import type { FieldApi, ReadonlyFormField } from '@tanstack/form-core'
 import type {
   AcceptsFieldBrand,
   ExactFieldBrand,
@@ -11,7 +11,10 @@ type FieldComponentMode = 'strict' | 'loose'
 type FieldBrand<
   TMode extends FieldComponentMode,
   TValue,
-> = TMode extends 'strict' ? ExactFieldBrand<TValue> : AcceptsFieldBrand<TValue>
+  TProp = unknown,
+> = TMode extends 'strict'
+  ? ExactFieldBrand<TValue>
+  : AcceptsFieldBrand<ReadonlyFormField<TValue> & TProp>
 
 type AnyFieldComponent = Component<any>
 
@@ -19,7 +22,7 @@ type PropsOf<TComponent extends AnyFieldComponent> = ComponentProps<TComponent>
 
 type CheckForField<TValue, K> = unknown extends TValue
   ? never
-  : NonNullable<TValue> extends SvelteFormField<any>
+  : NonNullable<TValue> extends ReadonlyFormField
     ? K
     : never
 
@@ -30,7 +33,7 @@ type FilteredValueProps<TProps> = {
 type FieldValuePropKeys<TProps> = FilteredValueProps<TProps>[keyof TProps]
 
 type FieldValueFromProp<TProp> =
-  TProp extends SvelteFormField<infer TValue> ? TValue : never
+  TProp extends ReadonlyFormField<infer TValue> ? TValue : never
 
 type InferredFieldValue<TProps> = [FieldValuePropKeys<TProps>] extends [never]
   ? unknown
@@ -49,7 +52,7 @@ type FieldComponentPropValue<TExplicit, TValue, TProp> = FieldComponentValue<
 // we intersect with unknown or never to make sure that
 // T agrees with the field being specified.
 type FieldInjectionConstraint<TExplicit, TValue, TProp> = [
-  SvelteFormField<FieldComponentPropValue<TExplicit, TValue, TProp>>,
+  FieldApi<FieldComponentPropValue<TExplicit, TValue, TProp>, any, any>,
 ] extends [NonNullable<TProp>]
   ? unknown
   : never
@@ -78,7 +81,7 @@ type InjectedFieldComponent<
   OmitProps<PropsOf<TComponent>, TFieldPropKey>,
   ComponentExports<TComponent>
 > &
-  FieldBrand<TMode, TValue>
+  FieldBrand<TMode, TValue, PropsOf<TComponent>[TFieldPropKey]>
 
 /**
  * Options for a field component that keeps all its props.
@@ -220,11 +223,11 @@ export interface FieldComponentHelper {
    * the component's value type exactly.
    *
    * For example, a component for `string` matches a `string` field but excludes
-   * a field typed as `'draft' | 'published'`. Use `loose()` to include both.
+   * a field typed as `'draft' | 'published'`. Use `loose()` for a reader that accepts both.
    *
    * @example
    * ```ts
-   * // Infer string from TextInput's field prop of type SvelteFormField<string>.
+   * // Infer string from TextInput's field prop of type FormField<string>.
    * const TextField = fieldComponent.strict()({
    *   component: TextInput,
    *   replaceProperty: 'field',
@@ -239,12 +242,13 @@ export interface FieldComponentHelper {
    * Exposes the registered component on fields whose value type is assignable
    * to the component's value type.
    *
-   * For example, a component for `string` matches both `string` and
-   * `'draft' | 'published'` fields.
+   * When you set `replaceProperty`, the field must also fit that prop.
+   * A `ReadonlyFormField<string>` reader accepts a `'draft' | 'published'`
+   * field. A `FormField<string>` editor could write any string, so it doesn't.
    *
    * @example
    * ```ts
-   * // Infer string from TextPreview's field prop of type SvelteFormField<string>.
+   * // Infer string from TextPreview's ReadonlyFormField<string> prop.
    * const Preview = fieldComponent.loose()({
    *   component: TextPreview,
    *   replaceProperty: 'field',

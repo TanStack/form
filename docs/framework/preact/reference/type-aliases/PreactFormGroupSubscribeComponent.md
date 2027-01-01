@@ -7,7 +7,7 @@ title: PreactFormGroupSubscribeComponent
 type PreactFormGroupSubscribeComponent<TGroupValue, TGroupError> = <TSelected>(props) => CrossVersionPreactNode;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:216](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L216)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:214](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L214)
 
 ## Type Parameters
 

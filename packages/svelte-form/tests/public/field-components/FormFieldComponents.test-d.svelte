@@ -8,7 +8,7 @@
   import NameFields, { nameGroup } from './NameFields.svelte'
   import type {
     FieldGroupFieldComponentsOf,
-    SvelteForm,
+    TanStackForm,
   } from '../../../src/index.js'
   import type { ComponentProps } from 'svelte'
   import type { StandardSchemaV1 } from '@tanstack/form-core'
@@ -24,7 +24,7 @@
   const withoutNumber = appForm.createAppForm(() => ({
     defaultValues: { name: '', age: 0 },
   }))
-  type SharedForm = SvelteForm<typeof appForm.appFormOptions>
+  type SharedForm = TanStackForm<typeof appForm.appFormOptions>
   expectTypeOf(withNumber).toExtend<SharedForm>()
   expectTypeOf(withoutNumber).toExtend<SharedForm>()
   expectTypeOf<SharedForm>().toHaveProperty('Summary')
@@ -51,7 +51,7 @@
       expectTypeOf(meta).toEqualTypeOf<{ draft: boolean }>()
     },
   }))
-  type NumberForm = SvelteForm<typeof extended>
+  type NumberForm = TanStackForm<typeof extended>
   expectTypeOf(shared).toExtend<NumberForm>()
 
   expectTypeOf(baseOptions).not.toHaveProperty('fieldComponents')

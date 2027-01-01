@@ -12,7 +12,7 @@ import type {
   ReactComponentTree,
   ReactFormComponentMap,
 } from './AppForm/componentMap.public'
-import type { TanStackFormApi } from './ReactForm/formApiTypes.public'
+import type { InferredFormApi } from './ReactForm/formApiTypes.public'
 
 type ComponentOrDefault<TComponents> =
   TComponents extends AnyReactFormComponentMap
@@ -37,7 +37,7 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
     infer TComponents,
     infer TSubmitMeta
   >
-    ? TanStackFormApi<
+    ? InferredFormApi<
         FormApi<
           TFormData,
           GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
@@ -48,43 +48,42 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
     : never
 
 /**
- * A type helper for forms passed to reusable React components.
+ * A type helper for forms passed to React components or utility functions.
  *
- * Use `ReactForm<typeof options>` to retain the value type from reusable form
- * options. Use `ReactForm` to accept any form from `useForm` or `useAppForm`.
+ * Use `TanStackForm` without a type argument to accept any form from
+ * `useForm` or `useAppForm`.
  *
- * @typeParam TOptions - The type of reusable form options or an `appFormOptions`
- * helper.
+ * @typeParam TOptions - The type of the form options or the hook's
+ * `appFormOptions` function.
+ *
+ * - Pass `typeof options` to infer field names and value types from the options
+ *   returned by `formOptions` or `appFormOptions`.
+ * - Pass `typeof appFormOptions` to access the hook's
+ *   registered form components even when forms have different fields.
  *
  * @example
  * ```tsx
- * // Accepts any React form.
- * function SharedForm({ form }: { form: ReactForm }) {
- *   // ...
- *   return null
- * }
+ * const options = formOptions({ defaultValues: { name: '' } })
  *
- * // Keeps the value type from reusable form options.
- * const profileOptions = formOptions({
- *   defaultValues: { name: '' },
- * })
+ * type MyForm = TanStackForm<typeof options>
  *
- * type ProfileForm = ReactForm<typeof profileOptions>
- *
- * function ProfileForm({ form }: { form: ProfileForm }) {
- *   // ...
- *   return null
+ * function Greeting({ form }: { form: MyForm }) {
+ *   return (
+ *     <form.Subscribe selector={(state) => state.values.name}>
+ *       {(name) => <p>Hello, {name.trim() || 'guest'}!</p>}
+ *     </form.Subscribe>
+ *   )
  * }
  * ```
  */
-export type ReactForm<
+export type TanStackForm<
   TOptions extends AnyFormOptions | FormOptionsApi<unknown> = any,
 > = unknown extends TOptions
-  ? TanStackFormApi<FormApi<any, any, any>, SharedFormComponentMap>
+  ? InferredFormApi<FormApi<any, any, any>, SharedFormComponentMap>
   : TOptions extends AnyFormOptions
     ? OptionsInferredForm<TOptions>
     : TOptions extends FormOptionsApi<infer TComponents>
-      ? TanStackFormApi<
+      ? InferredFormApi<
           FormApi<any, any, any>,
           SharedFormComponentMap<TComponents>
         >
@@ -93,7 +92,7 @@ export type ReactForm<
 /**
  * The core form API for any form value and error types.
  *
- * @deprecated Use {@link ReactForm} for React form annotations.
+ * @deprecated Use {@link TanStackForm} for React form annotations.
  */
 export type AnyFormApi = FormApi<any, any, any>
 

@@ -34,10 +34,10 @@ composition when migrating React apps from TanStack Form v1 to v2.
   `createValidationError(...)`, or return a schema parsing result's `errors`,
   when a submit handler needs to report server validation errors.
 - Replace the deprecated `useStore` hook with `useSelector`.
-- `AnyFormApi` is deprecated. Use `ReactForm` instead.
+- `AnyFormApi` is deprecated. Use `TanStackForm` instead.
 - `AnyFieldApi` is deprecated. Use `ReadonlyFormField` to read a field or `FormField<T>` to edit it.
 - Replace `withForm` components with plain components that accept a `form` prop
-  typed as `ReactForm<typeof formOpts>`.
+  typed as `TanStackForm<typeof formOpts>`.
 - Replace `useFormGroup` with `form.FormGroup` for scoped sections of the same
   form.
 - Replace `withFieldGroup` with `defineFieldGroup(...).bindComponent(...)` for
@@ -714,36 +714,22 @@ and read `validatorOutputs` in `onSubmit`, as described in
 
 ## Form and field type helpers
 
-Use `ReactForm` for form props. Choose the field prop type based on what the
-component does with the field.
+Every framework adapter exports the same three type helpers. Use `TanStackForm`
+for form props, `ReadonlyFormField` for components that only read a field, and
+`FormField` for components that edit it.
 
-| Component needs     | Annotation                  |
-| ------------------- | --------------------------- |
-| Known form options  | `ReactForm<typeof options>` |
-| Any form            | `ReactForm`                 |
-| Edit a string field | `FormField<string>`         |
-| Read a string field | `ReadonlyFormField<string>` |
-| Read any field      | `ReadonlyFormField`         |
-
-Other adapters provide their own types, such as `SolidForm`
-and `SolidFormField`.
+| Component needs     | Annotation                     |
+| ------------------- | ------------------------------ |
+| Known form options  | `TanStackForm<typeof options>` |
+| Any form            | `TanStackForm`                 |
+| Edit a string field | `FormField<string>`            |
+| Read a string field | `ReadonlyFormField<string>`    |
+| Read any field      | `ReadonlyFormField`            |
 
 `AnyFormApi` and `AnyFieldApi` are deprecated. Use the types above instead.
 
 Core no longer exports `AnyFormApi` or `AnyFieldApi`. Code that directly uses
 core primitives can still use `FormApi` and `FieldApi`.
-
-The inference types `ReactFormApi` and `ReactFieldApi` are now exported as
-`TanStackFormApi` and `TanStackFieldApi`. Preact, Solid, Svelte, and Vue use the
-same replacement names in their own packages. Angular's `AngularFieldApi`
-is now `TanStackFieldApi`. These types support inferred signatures; use the
-canonical adapter types above for component annotations. The old inference
-names have no compatibility aliases.
-
-If you used an earlier v2 preview, replace `ReactFormType` with `ReactForm`,
-`AnyReactFormApi` with bare `ReactForm`, and `FieldWithValue<T>` with
-`FormField<T>` for editors or `ReadonlyFormField<T>` for readers.
-These preview names have been removed.
 
 ## Shared form options
 
@@ -776,7 +762,7 @@ When typing extracted components, prefer the v2 public types covered in
 [Splitting forms](./splitting-forms):
 
 ```tsx
-import type { FormField, ReactForm } from '@tanstack/react-form'
+import type { FormField, TanStackForm } from '@tanstack/react-form'
 
 function StringField({ field }: { field: FormField<string> }) {
   return (
@@ -787,7 +773,7 @@ function StringField({ field }: { field: FormField<string> }) {
   )
 }
 
-function SubmitButton({ form }: { form: ReactForm }) {
+function SubmitButton({ form }: { form: TanStackForm }) {
   return (
     <form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
       {([canSubmit, isSubmitting]) => (
@@ -800,9 +786,9 @@ function SubmitButton({ form }: { form: ReactForm }) {
 }
 ```
 
-`ReactForm` and `FormField<T>` omit unrelated type details for generic
-UI components. Use `ReactForm<typeof formOpts>` when a component needs the
-data and field-path types inferred from the options. Options created with
+`TanStackForm`, `ReadonlyFormField<T>`, and `FormField<T>` omit unrelated type
+details for generic UI components. Use `TanStackForm<typeof formOpts>` when a
+component needs the data and field paths inferred from the options. Options from
 `appFormOptions` also retain their app component map. Submit error types may
 widen when shared options omit `onSubmit` so it can be supplied later. Prefer
 these aliases over writing the full `FormApi` or `FieldApi` generic parameter
@@ -832,7 +818,7 @@ const AddressFields = withForm({
 ```tsx
 // v2
 import { formOptions } from '@tanstack/react-form'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -843,7 +829,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = ReactForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 
 interface AddressFieldsProps {
   form: ProfileForm
@@ -1242,7 +1228,7 @@ export function SignupForm() {
    and report endpoint validation errors from `onSubmit` with `createErrorMap`,
    `createValidationError`, or a schema parsing result's `errors`.
 8. Replace `withForm` with components that accept a form prop typed as
-   `ReactForm<typeof formOpts>`, `useFormGroup` with `form.FormGroup`, and
+   `TanStackForm<typeof formOpts>`, `useFormGroup` with `form.FormGroup`, and
    `withFieldGroup` with `defineFieldGroup(...).bindComponent(...)`.
 9. Rerun your app's React integration tests for validation timing, field
    rerenders, groups, server errors passed to the client, and array mutations.

@@ -3,7 +3,7 @@ id: SolidFormFieldComponent
 title: SolidFormFieldComponent
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:155](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L155)
+Defined in: [packages/solid-form/src/Components.public.ts:153](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L153)
 
 ## Type Parameters
 
@@ -19,7 +19,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:155](https://github.co
 SolidFormFieldComponent<TFieldName, TFieldValidators>(props): Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:159](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L159)
+Defined in: [packages/solid-form/src/Components.public.ts:157](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L157)
 
 ## Type Parameters
 

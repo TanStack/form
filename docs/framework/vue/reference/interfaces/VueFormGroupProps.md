@@ -3,7 +3,7 @@ id: VueFormGroupProps
 title: VueFormGroupProps
 ---
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:387](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L387)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:385](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L385)
 
 ## Extends
 
@@ -51,4 +51,4 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:387](https://git
 readonly optional [fieldComponentsType]?: TFieldComponents;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:411](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L411)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:409](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L409)

@@ -1,7 +1,7 @@
 import z from 'zod'
 import { createValidator } from '@tanstack/preact-form'
 import { appFormOptions } from '../../hooks/form.tsx'
-import type { PreactForm } from '@tanstack/preact-form'
+import type { TanStackForm } from '@tanstack/preact-form'
 
 export const step1Schema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -47,4 +47,4 @@ export const wizardFormOpts = appFormOptions({
   ],
 })
 
-export type WizardForm = PreactForm<typeof wizardFormOpts>
+export type WizardForm = TanStackForm<typeof wizardFormOpts>

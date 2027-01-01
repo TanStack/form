@@ -1,6 +1,6 @@
 import { expectTypeOf } from 'vitest'
 import { createFormHook, formOptions, useForm } from '../../../src'
-import type { PreactForm } from '../../../src'
+import type { TanStackForm } from '../../../src'
 
 type Meta = 'save' | 'publish'
 const { useAppForm, appFormOptions } = createFormHook({
@@ -32,7 +32,7 @@ const options = appFormOptions({
     },
   ],
 })
-expectTypeOf<PreactForm<typeof options>['handleSubmit']>()
+expectTypeOf<TanStackForm<typeof options>['handleSubmit']>()
   .parameter(0)
   .toEqualTypeOf<Meta | undefined>()
 

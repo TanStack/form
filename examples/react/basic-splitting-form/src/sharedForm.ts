@@ -1,5 +1,5 @@
 import { formOptions } from '@tanstack/react-form'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 export const sharedFormOptions = formOptions({
   defaultValues: {
@@ -12,4 +12,4 @@ export const sharedFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = ReactForm<typeof sharedFormOptions>
+export type ProfileForm = TanStackForm<typeof sharedFormOptions>

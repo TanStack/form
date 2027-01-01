@@ -283,7 +283,7 @@ skills:
       - formContext.create
       - Provider
       - useFormContext
-      - ReactForm
+      - TanStackForm
       - nearest form owner
       - shared error types
       - shared submission metadata type
@@ -459,7 +459,7 @@ skills:
       - Split one large React form into typed section components that share the parent form instance.
       - Reuse a field control by value type without binding it to one form shape or field path.
     covers:
-      - ReactForm
+      - TanStackForm
       - FormField and ReadonlyFormField props
       - typed form props
       - shared form instance
@@ -488,7 +488,7 @@ skills:
         priority: HIGH
         status: active
       - mistake: Add onSubmitMeta only where the parent form is created
-        mechanism: ReactForm derived from shared options without onSubmitMeta retains an undefined metadata type.
+        mechanism: TanStackForm derived from shared options without onSubmitMeta retains an undefined metadata type.
         correct_pattern: Include onSubmitMeta with defaultValues and validators when those options define the shared form contract.
         source: packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx
         priority: HIGH
@@ -799,7 +799,7 @@ cross_references:
     reason: Context is a less type-safe alternative when descendants need access without intermediate props.
   - from: form-context
     to: splitting-forms
-    reason: Typed props are preferred for ordinary section extraction and own the shared ReactForm error contract.
+    reason: Typed props are preferred for ordinary section extraction and own the shared TanStackForm error contract.
   - from: app-forms
     to: splitting-forms
     reason: Sections for one known app form can receive a prop derived from appFormOptions.

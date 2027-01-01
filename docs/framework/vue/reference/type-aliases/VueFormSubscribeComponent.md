@@ -9,7 +9,7 @@ type VueFormSubscribeComponent<TFormData, TFormError> = <TSelected>(props) => Vu
 }>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:91](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L91)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:89](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L89)
 
 ## Type Parameters
 

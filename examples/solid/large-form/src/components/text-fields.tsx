@@ -1,8 +1,9 @@
 import { For } from 'solid-js'
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { FormField } from '@tanstack/solid-form'
 
 export default function TextField(props: {
-  field: SolidFormField<string>
+  field: Accessor<FormField<string>>
   label: string
 }) {
   return (

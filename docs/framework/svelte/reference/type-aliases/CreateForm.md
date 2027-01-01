@@ -4,7 +4,7 @@ title: CreateForm
 ---
 
 ```ts
-type CreateForm = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(options) => TanStackFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, DefaultSvelteFormComponentMap>;
+type CreateForm = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta>(options) => InferredFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, DefaultSvelteFormComponentMap>;
 ```
 
 Defined in: [packages/svelte-form/src/SvelteForm/createForm.public.ts:25](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/createForm.public.ts#L25)
@@ -53,4 +53,4 @@ Library-managed. Do not specify explicitly.
 
 ## Returns
 
-[`TanStackFormApi`](TanStackFormApi.md)\<`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TSubmitMeta`\>, [`DefaultSvelteFormComponentMap`](DefaultSvelteFormComponentMap.md)\>
+[`InferredFormApi`](InferredFormApi.md)\<`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TSubmitMeta`\>, [`DefaultSvelteFormComponentMap`](DefaultSvelteFormComponentMap.md)\>

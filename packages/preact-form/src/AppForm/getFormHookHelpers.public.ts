@@ -1,13 +1,13 @@
 import { brandComponentFactory, wrapField } from './fieldComponentHelpers.lib'
 import type { CrossVersionPreactNode } from '../preactTypes.public'
-import type { PreactFormField } from '../types.public'
+import type { ReadonlyFormField } from '@tanstack/form-core'
 
 type ExactFieldBrand<out TValue> = {
   readonly __tanstackFieldExactType: TValue
 }
 
-type AcceptsFieldBrand<out TAcceptedValue> = {
-  readonly __tanstackFieldAcceptsType: TAcceptedValue
+type AcceptsFieldBrand<out TField> = {
+  readonly __tanstackFieldAcceptsType: TField
 }
 
 type AnyFieldComponent = (props: any) => CrossVersionPreactNode
@@ -19,11 +19,11 @@ type PropsOf<TComponent> = TComponent extends (
   : never
 
 type FieldValuePropKeys<TProps> = {
-  [K in keyof TProps]-?: TProps[K] extends PreactFormField<any> ? K : never
+  [K in keyof TProps]-?: TProps[K] extends ReadonlyFormField ? K : never
 }[keyof TProps]
 
 type FieldValueFromProp<TProp> =
-  TProp extends PreactFormField<infer TValue> ? TValue : never
+  TProp extends ReadonlyFormField<infer TValue> ? TValue : never
 
 type FieldValueFromComponentProp<
   TProps,
@@ -51,7 +51,7 @@ type LooseInjectedFieldComponent<
 > = ((
   props: PublicPropsReplacingField<TProps, TFieldPropKey>,
 ) => CrossVersionPreactNode) &
-  AcceptsFieldBrand<FieldValueFromComponentProp<TProps, TFieldPropKey>>
+  AcceptsFieldBrand<TProps[TFieldPropKey]>
 
 type StrictBrandedFieldComponent<
   TComponent extends AnyFieldComponent,
@@ -61,7 +61,7 @@ type StrictBrandedFieldComponent<
 type LooseBrandedFieldComponent<
   TComponent extends AnyFieldComponent,
   TAcceptedValue,
-> = TComponent & AcceptsFieldBrand<TAcceptedValue>
+> = TComponent & AcceptsFieldBrand<ReadonlyFormField<TAcceptedValue>>
 
 interface FieldComponentHelper {
   strict: <

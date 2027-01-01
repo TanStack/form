@@ -1,10 +1,11 @@
 import { For } from 'solid-js'
 import { render } from 'solid-js/web'
 import { createForm } from '@tanstack/solid-form'
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { ReadonlyFormField } from '@tanstack/solid-form'
 import './index.css'
 
-function FieldError(props: { field: SolidFormField }) {
+function FieldError(props: { field: Accessor<ReadonlyFormField> }) {
   return (
     <small
       role={props.field().meta.isInvalid ? 'alert' : undefined}

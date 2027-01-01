@@ -6,12 +6,12 @@ title: VueFormGroupFieldComponent
 ```ts
 type VueFormGroupFieldComponent<TGroupValue, TInheritedFieldError, TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => VueComponentInstance<VueFormFieldProps<TGroupValue, TFieldName, DeepValue<TGroupValue, TFieldName>, TFieldValidators, TInheritedFieldError, FormDataOf<TForm>, FormErrorTypesOf<TForm>, TFieldComponents, SubmitMetaOf<TForm>>, {
   default: {
-     field: TanStackFieldApi<DeepValue<TGroupValue, TFieldName>, ToFieldError<NoInfer<TFieldValidators>, TInheritedFieldError>, FormApi<FormDataOf<TForm>, FormErrorTypesOf<TForm>, SubmitMetaOf<TForm>>, TFieldComponents>;
+     field: InferredFieldApi<DeepValue<TGroupValue, TFieldName>, ToFieldError<NoInfer<TFieldValidators>, TInheritedFieldError>, FormApi<FormDataOf<TForm>, FormErrorTypesOf<TForm>, SubmitMetaOf<TForm>>, TFieldComponents>;
   };
 }>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:256](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L256)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:254](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L254)
 
 ## Type Parameters
 
@@ -41,6 +41,6 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:256](https://git
 
 `VueComponentInstance`\<[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`TGroupValue`, `TFieldName`, `DeepValue`\<`TGroupValue`, `TFieldName`\>, `TFieldValidators`, `TInheritedFieldError`, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\>, \{
   `default`: \{
-     `field`: [`TanStackFieldApi`](TanStackFieldApi.md)\<`DeepValue`\<`TGroupValue`, `TFieldName`\>, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TInheritedFieldError`\>, `FormApi`\<`FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `SubmitMetaOf`\<`TForm`\>\>, `TFieldComponents`\>;
+     `field`: [`InferredFieldApi`](InferredFieldApi.md)\<`DeepValue`\<`TGroupValue`, `TFieldName`\>, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `TInheritedFieldError`\>, `FormApi`\<`FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `SubmitMetaOf`\<`TForm`\>\>, `TFieldComponents`\>;
   \};
 \}\>

@@ -1,5 +1,5 @@
 import { formOptions } from '@tanstack/lit-form'
-import type { LitForm } from '@tanstack/lit-form'
+import type { TanStackForm } from '@tanstack/lit-form'
 
 export const peopleFormOptions = formOptions({
   defaultValues: {
@@ -47,4 +47,4 @@ export const peopleFormOptions = formOptions({
   ],
 })
 
-export type PeopleForm = LitForm<typeof peopleFormOptions>
+export type PeopleForm = TanStackForm<typeof peopleFormOptions>

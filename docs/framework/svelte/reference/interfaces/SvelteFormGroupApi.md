@@ -3,7 +3,7 @@ id: SvelteFormGroupApi
 title: SvelteFormGroupApi
 ---
 
-Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:301](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L301)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:299](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L299)
 
 ## Extends
 
@@ -37,7 +37,7 @@ ArrayField: SvelteFormGroupArrayFieldComponent<TGroupValue,
 | ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:314](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L314)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:312](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L312)
 
 ***
 
@@ -49,4 +49,4 @@ Field: SvelteFormGroupFieldComponent<TGroupValue,
 | ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:307](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L307)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:305](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L305)

@@ -238,10 +238,10 @@ export default function App() {
 ```
 
 ```tsx fixture=preact file="TextInput.tsx"
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { FormField } from '@tanstack/preact-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function TextInput({ field }: { field: PreactFormField<string> }) {
+export function TextInput({ field }: { field: FormField<string> }) {
   return (
     <input
       id={field.name}
@@ -255,10 +255,10 @@ export function TextInput({ field }: { field: PreactFormField<string> }) {
 ```
 
 ```tsx fixture=preact file="FieldInfo.tsx"
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { ReadonlyFormField } from '@tanstack/preact-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function FieldInfo({ field }: { field: PreactFormField }) {
+export function FieldInfo({ field }: { field: ReadonlyFormField }) {
   if (field.meta.isValid) return null
 
   return (
@@ -350,10 +350,10 @@ function handleSubmit() {
 
 ```vue file="TextInput.vue"
 <script setup lang="ts">
-import type { VueFormField } from '@tanstack/vue-form'
+import type { FormField } from '@tanstack/vue-form'
 
 // This file provides the UI. Use any UI library you prefer.
-defineProps<{ field: VueFormField<string> }>()
+defineProps<{ field: FormField<string> }>()
 </script>
 
 <template>
@@ -369,10 +369,10 @@ defineProps<{ field: VueFormField<string> }>()
 
 ```vue file="FieldInfo.vue"
 <script setup lang="ts">
-import type { VueFormField } from '@tanstack/vue-form'
+import type { ReadonlyFormField } from '@tanstack/vue-form'
 
 // This file provides the UI. Use any UI library you prefer.
-defineProps<{ field: VueFormField }>()
+defineProps<{ field: ReadonlyFormField }>()
 </script>
 
 <template>
@@ -478,7 +478,7 @@ export class AppComponent {
 
 ```ts ignore file="TextInput.ts"
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
-import type { AngularFormField } from '@tanstack/angular-form'
+import type { FormField } from '@tanstack/angular-form'
 
 // This file provides the UI. Use any UI library you prefer.
 @Component({
@@ -497,13 +497,13 @@ import type { AngularFormField } from '@tanstack/angular-form'
   `,
 })
 export class TextInputComponent {
-  field = input.required<AngularFormField<string>>()
+  field = input.required<FormField<string>>()
 }
 ```
 
 ```ts ignore file="FieldInfo.ts"
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
-import type { AngularFormField } from '@tanstack/angular-form'
+import type { ReadonlyFormField } from '@tanstack/angular-form'
 
 // This file provides the UI. Use any UI library you prefer.
 @Component({
@@ -517,7 +517,7 @@ import type { AngularFormField } from '@tanstack/angular-form'
   `,
 })
 export class FieldInfoComponent {
-  field = input.required<AngularFormField>()
+  field = input.required<ReadonlyFormField>()
 
   get errorMessages() {
     return this.field()
@@ -622,10 +622,11 @@ export default function App() {
 ```
 
 ```tsx fixture=solid file="SolidTextInput.tsx"
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { FormField } from '@tanstack/solid-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function SolidTextInput(props: { field: SolidFormField<string> }) {
+export function SolidTextInput(props: { field: Accessor<FormField<string>> }) {
   return (
     <input
       id={props.field().name}
@@ -640,10 +641,11 @@ export function SolidTextInput(props: { field: SolidFormField<string> }) {
 
 ```tsx fixture=solid file="SolidFieldInfo.tsx"
 import { Show } from 'solid-js'
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { ReadonlyFormField } from '@tanstack/solid-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function SolidFieldInfo(props: { field: SolidFormField }) {
+export function SolidFieldInfo(props: { field: Accessor<ReadonlyFormField> }) {
   return (
     <Show when={!props.field().meta.isValid}>
       <p role="alert">
@@ -755,10 +757,10 @@ customElements.define('example-form', App)
 
 ```ts ignore file="TextInput.ts"
 import { html } from 'lit'
-import type { LitFormField } from '@tanstack/lit-form'
+import type { FormField } from '@tanstack/lit-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function textInput(field: LitFormField<string>) {
+export function textInput(field: FormField<string>) {
   return html`
     <input
       id=${field.name}
@@ -774,10 +776,10 @@ export function textInput(field: LitFormField<string>) {
 
 ```ts ignore file="FieldInfo.ts"
 import { html, nothing } from 'lit'
-import type { LitFormField } from '@tanstack/lit-form'
+import type { ReadonlyFormField } from '@tanstack/lit-form'
 
 // This file provides the UI. Use any UI library you prefer.
-export function fieldInfo(field: LitFormField) {
+export function fieldInfo(field: ReadonlyFormField) {
   if (field.meta.isValid) return nothing
 
   return html`
@@ -880,10 +882,10 @@ In the example below, you can see TanStack Form in action with the Svelte framew
 
 ```svelte file="TextInput.svelte"
 <script lang="ts">
-  import type { SvelteFormField } from '@tanstack/svelte-form'
+  import type { FormField } from '@tanstack/svelte-form'
 
   // This file provides the UI. Use any UI library you prefer.
-  const { field }: { field: SvelteFormField<string> } = $props()
+  const { field }: { field: FormField<string> } = $props()
 </script>
 
 <input
@@ -897,10 +899,10 @@ In the example below, you can see TanStack Form in action with the Svelte framew
 
 ```svelte file="FieldInfo.svelte"
 <script lang="ts">
-  import type { SvelteFormField } from '@tanstack/svelte-form'
+  import type { ReadonlyFormField } from '@tanstack/svelte-form'
 
   // This file provides the UI. Use any UI library you prefer.
-  const { field }: { field: SvelteFormField } = $props()
+  const { field }: { field: ReadonlyFormField } = $props()
 </script>
 
 {#if !field.meta.isValid}

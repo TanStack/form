@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { SvelteFormField } from '../../../src/index.js'
+  import type { FormField } from '../../../src/index.js'
 
-  const { field }: { field: SvelteFormField<Array<string>> } = $props()
+  const { field }: { field: FormField<Array<string>> } = $props()
   let added = $state(0)
 </script>
 

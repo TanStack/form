@@ -5,7 +5,7 @@ import {
   defineFieldGroup,
   formOptions,
 } from '../../../src/index.js'
-import type { LitForm, ValidationIssue } from '../../../src/index.js'
+import type { TanStackForm, ValidationIssue } from '../../../src/index.js'
 import type { ReactiveControllerHost } from 'lit'
 
 const options = formOptions({
@@ -16,7 +16,7 @@ const options = formOptions({
   },
 })
 
-type Form = LitForm<typeof options>
+type Form = TanStackForm<typeof options>
 
 class Parent extends LitElement {
   form = new TanStackFormController(this, {
@@ -97,7 +97,7 @@ describe('Lit controller types', () => {
   })
 
   it('infers fields, arrays, and form groups', () => {
-    expectTypeOf<Form>().toExtend<LitForm>()
+    expectTypeOf<Form>().toExtend<TanStackForm>()
     expectTypeOf(assertControllerTypes).toBeFunction()
     expectTypeOf(assertReusableFieldTypes).toBeFunction()
   })
@@ -108,7 +108,7 @@ function assertSharedSubmitTypes(host: ReactiveControllerHost) {
     defaultValues: { email: '' },
     validators: [],
   })
-  type SharedForm = LitForm<typeof sharedOptions>
+  type SharedForm = TanStackForm<typeof sharedOptions>
   const acceptSharedForm = (form: SharedForm) => form
 
   const syncForm = new TanStackFormController(host, {

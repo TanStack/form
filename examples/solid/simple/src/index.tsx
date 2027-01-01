@@ -1,9 +1,10 @@
 import { For, Show } from 'solid-js'
 import { render } from 'solid-js/web'
 import { createForm } from '@tanstack/solid-form'
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { ReadonlyFormField } from '@tanstack/solid-form'
 
-function FieldInfo(props: { field: SolidFormField }) {
+function FieldInfo(props: { field: Accessor<ReadonlyFormField> }) {
   return (
     <>
       <Show when={props.field().meta.isTouched && props.field().meta.isInvalid}>

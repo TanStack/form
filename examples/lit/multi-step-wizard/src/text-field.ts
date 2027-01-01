@@ -1,7 +1,7 @@
 import { html } from 'lit'
-import type { LitFormField } from '@tanstack/lit-form'
+import type { FormField } from '@tanstack/lit-form'
 
-export function textField(field: LitFormField<string>, label: string) {
+export function textField(field: FormField<string>, label: string) {
   return html`
     <label>
       <span>${label}</span>

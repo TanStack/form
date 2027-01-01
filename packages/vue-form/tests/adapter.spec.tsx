@@ -16,7 +16,7 @@ import {
   getFormHookHelpers,
   useForm,
 } from '../src'
-import type { VueFormField } from '../src'
+import type { FormField, ReadonlyFormField } from '../src'
 
 describe('Vue adapter parity', () => {
   it('creates a mounted form with a stable generated form id', async () => {
@@ -96,7 +96,7 @@ describe('Vue adapter parity', () => {
       const form = useForm({ defaultValues: { name: 'Tony' } })
       return () => (
         <form.Field name="name">
-          {({ field }: { field: VueFormField }) => (
+          {({ field }: { field: FormField<string> }) => (
             <label>
               Name
               <input
@@ -168,7 +168,11 @@ describe('Vue adapter parity', () => {
       push = () => form.pushFieldValue('people', { name: 'Bob' })
       return () => (
         <form.ArrayField name="people">
-          {({ field }: { field: VueFormField }) => {
+          {({
+            field,
+          }: {
+            field: ReadonlyFormField<Array<{ name: string }>>
+          }) => {
             renders++
             return <output data-testid="length">{field.value.length}</output>
           }}
@@ -197,7 +201,7 @@ describe('Vue adapter parity', () => {
           {({ group }: { group: any }) => (
             <>
               <group.Field name="name">
-                {({ field }: { field: VueFormField }) => (
+                {({ field }: { field: FormField<string> }) => (
                   <input
                     aria-label="Guest name"
                     value={field.value}
@@ -243,7 +247,7 @@ describe('Vue adapter parity', () => {
         <form.FormGroup name="guest">
           {({ group }: { group: any }) => (
             <group.Field name={fieldName.value}>
-              {({ field }: { field: VueFormField }) => (
+              {({ field }: { field: ReadonlyFormField<string> }) => (
                 <output data-testid="group-field">
                   {field.name}:{field.value}
                 </output>
@@ -295,7 +299,7 @@ describe('Vue adapter parity', () => {
                 },
               ]}
             >
-              {({ field }: { field: VueFormField }) => {
+              {({ field }: { field: FormField<string> }) => {
                 change = field.handleChange
                 return null
               }}
@@ -319,7 +323,7 @@ describe('Vue adapter parity', () => {
 
   it('composes typed field components through Vue injection', async () => {
     const TextField = defineComponent<{
-      field: VueFormField<string>
+      field: ReadonlyFormField<string>
       label: string
     }>(
       (props) => () => (
@@ -347,7 +351,7 @@ describe('Vue adapter parity', () => {
                 {({
                   field,
                 }: {
-                  field: VueFormField & { AppTextField: any }
+                  field: ReadonlyFormField & { AppTextField: any }
                 }) => <field.AppTextField label="Name" />}
               </form.Field>
             ),
@@ -371,7 +375,7 @@ describe('Vue adapter parity', () => {
     }>(
       (props) => () => (
         <props.fields.Field name="name">
-          {({ field }: { field: VueFormField }) => (
+          {({ field }: { field: FormField<string> }) => (
             <input
               aria-label="Profile name"
               value={field.value}
@@ -406,7 +410,7 @@ describe('Vue adapter parity', () => {
       defineComponent<{ fields: typeof nameFieldGroup.fields }>(
         (props) => () => (
           <props.fields.Field name="name">
-            {({ field }: { field: VueFormField }) => (
+            {({ field }: { field: FormField<string> }) => (
               <input
                 aria-label="Name"
                 value={field.value}
@@ -442,7 +446,7 @@ describe('Vue adapter parity', () => {
       defineComponent<{ fields: typeof nameFieldGroup.fields }>(
         (props) => () => (
           <props.fields.Field name="name">
-            {({ field }: { field: VueFormField }) => (
+            {({ field }: { field: ReadonlyFormField<string> }) => (
               <output data-testid="logical-field">
                 {field.name}:{field.value}
               </output>

@@ -2,7 +2,7 @@ import React from 'react'
 import { expectTypeOf } from 'vitest'
 import { z } from 'zod'
 import { createFormHook, formOptions, useForm } from '../../../src'
-import type { ReactForm, ValidationIssue } from '../../../src'
+import type { TanStackForm, ValidationIssue } from '../../../src'
 
 type ScopedIssue = { message: string; scope: string }
 
@@ -100,7 +100,7 @@ const sharedOptions = formOptions({
   },
 })
 
-type SharedForm = ReactForm<typeof sharedOptions>
+type SharedForm = TanStackForm<typeof sharedOptions>
 
 function SharedChild({ form }: { form: SharedForm }) {
   return (
@@ -174,8 +174,8 @@ export function SharedAppCustomErrors() {
 
   expectTypeOf(direct.state.errors).toEqualTypeOf<Array<ScopedIssue>>()
   expectTypeOf(spread.state.errors).toEqualTypeOf<Array<ScopedIssue>>()
-  expectTypeOf(direct).toExtend<ReactForm<typeof sharedAppOptions>>()
-  expectTypeOf(submitted).toExtend<ReactForm<typeof sharedAppOptions>>()
+  expectTypeOf(direct).toExtend<TanStackForm<typeof sharedAppOptions>>()
+  expectTypeOf(submitted).toExtend<TanStackForm<typeof sharedAppOptions>>()
 
   return (
     <spread.Field name="name">
@@ -237,7 +237,7 @@ const knownSubmitOptions = formOptions({
 function KnownSharedChild({
   form,
 }: {
-  form: ReactForm<typeof knownSubmitOptions>
+  form: TanStackForm<typeof knownSubmitOptions>
 }) {
   return (
     <form.Field name="name">
@@ -255,8 +255,8 @@ export function KnownSharedSubmitErrors() {
   const form = useForm(knownSubmitOptions)
   const appForm = useAppForm(knownSubmitOptions)
 
-  expectTypeOf(form).toExtend<ReactForm<typeof knownSubmitOptions>>()
-  expectTypeOf(appForm).toExtend<ReactForm<typeof knownSubmitOptions>>()
+  expectTypeOf(form).toExtend<TanStackForm<typeof knownSubmitOptions>>()
+  expectTypeOf(appForm).toExtend<TanStackForm<typeof knownSubmitOptions>>()
 
   return (
     <>

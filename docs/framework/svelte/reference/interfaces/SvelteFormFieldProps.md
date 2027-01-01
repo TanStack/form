@@ -3,7 +3,7 @@ id: SvelteFormFieldProps
 title: SvelteFormFieldProps
 ---
 
-Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:89](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L89)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:87](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L87)
 
 ## Extends
 
@@ -56,9 +56,9 @@ Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:89](https:
 ### children
 
 ```ts
-children: Snippet<[TanStackFieldApi<TFieldValue, FallbackToValidationIssue<
+children: Snippet<[InferredFieldApi<TFieldValue, FallbackToValidationIssue<
   | TInheritedFieldError
 | ExtractValidatorSelfError<NoInfer<TFieldValidators>, FieldValidators<any, any, any, any>>>, FormApi<TFormData, TFormError, TSubmitMeta>, TFieldComponents>]>;
 ```
 
-Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:114](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L114)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:112](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L112)

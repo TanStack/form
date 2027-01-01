@@ -7,11 +7,11 @@ import {
   formOptions,
   useForm,
 } from '../../../src'
-import type { ReactForm } from '../../../src'
+import type { TanStackForm } from '../../../src'
 
 type Meta = { intent: 'save' | 'publish' }
 const omittedOptions = formOptions({ defaultValues: { title: '' } })
-expectTypeOf<ReactForm<typeof omittedOptions>['handleSubmit']>()
+expectTypeOf<TanStackForm<typeof omittedOptions>['handleSubmit']>()
   .parameter(0)
   .toBeUndefined()
 
@@ -268,10 +268,10 @@ const { useAppForm, appFormOptions } = createFormHook({
 })
 const appOptions = appFormOptions(sharedOptions)
 const omittedAppOptions = appFormOptions({ defaultValues: { title: '' } })
-expectTypeOf<ReactForm<typeof omittedAppOptions>['handleSubmit']>()
+expectTypeOf<TanStackForm<typeof omittedAppOptions>['handleSubmit']>()
   .parameter(0)
   .toBeUndefined()
-type SharedAppForm = ReactForm<typeof appOptions>
+type SharedAppForm = TanStackForm<typeof appOptions>
 expectTypeOf<SharedAppForm['handleSubmit']>()
   .parameter(0)
   .toEqualTypeOf<Meta | undefined>()

@@ -46,5 +46,5 @@ Defined in: [packages/svelte-form/src/AppForm/helpers/formComponent.public.ts:15
 The name of the prop to fill with the current form. Omit this prop when
 you render the prepared component.
 
-The prop must accept forms with any values and errors. Use `SvelteForm`
+The prop must accept forms with any values and errors. Use `TanStackForm`
 for a prop that can accept any form.

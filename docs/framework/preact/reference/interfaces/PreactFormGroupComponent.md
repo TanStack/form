@@ -3,7 +3,7 @@ id: PreactFormGroupComponent
 title: PreactFormGroupComponent
 ---
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:338](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L338)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:336](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L336)
 
 ## Type Parameters
 
@@ -19,7 +19,7 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:338](https
 PreactFormGroupComponent<TGroupName, TGroupValue, TGroupValidators, TSubmitReturn>(props): ComponentChildren;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:342](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L342)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:340](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L340)
 
 ## Type Parameters
 

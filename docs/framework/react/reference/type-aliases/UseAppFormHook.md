@@ -4,7 +4,7 @@ title: UseAppFormHook
 ---
 
 ```ts
-type UseAppFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta, TLocalFields>(options) => TanStackFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, WithLocalFields<TComponents, TLocalFields>>;
+type UseAppFormHook<TComponents> = <TFormData, TValidatorConfig, TValidators, TSubmitReturn, TSubmitMeta, TLocalFields>(options) => InferredFormApi<FormApi<TFormData, GetFormErrorTypes<TValidators, TSubmitReturn>, TSubmitMeta>, WithLocalFields<TComponents, TLocalFields>>;
 ```
 
 Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:89](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/createFormHook.public.ts#L89)
@@ -49,4 +49,4 @@ Defined in: [packages/react-form/src/AppForm/createFormHook.public.ts:89](https:
 
 ## Returns
 
-[`TanStackFormApi`](TanStackFormApi.md)\<`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TSubmitMeta`\>, `WithLocalFields`\<`TComponents`, `TLocalFields`\>\>
+[`InferredFormApi`](InferredFormApi.md)\<`FormApi`\<`TFormData`, `GetFormErrorTypes`\<`TValidators`, `TSubmitReturn`\>, `TSubmitMeta`\>, `WithLocalFields`\<`TComponents`, `TLocalFields`\>\>

@@ -7,7 +7,7 @@ Defined in: [packages/react-form/src/AppForm/appFormOptions.public.ts:134](https
 
 The type of the `appFormOptions` helper returned by `createFormHook`.
 
-Use `ReactForm<typeof options>` to type a child component's form prop.
+Use `TanStackForm<typeof options>` to type a child component's form prop.
 It includes the form and field components registered with the hook and
 any field components you add in `options`.
 
@@ -93,7 +93,7 @@ const bookingOptions = appFormOptions({
 })
 
 // Use the date picker in a child component.
-type BookingForm = ReactForm<typeof bookingOptions>
+type BookingForm = TanStackForm<typeof bookingOptions>
 
 function StartDate({ form }: { form: BookingForm }) {
   return (

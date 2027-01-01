@@ -1,6 +1,6 @@
 import { createFormHook, getFormHookHelpers } from '@tanstack/react-form'
 import TextField from '../components/text-fields'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 const { formComponent } = getFormHookHelpers()
 
@@ -8,7 +8,7 @@ function SubscribeButtonComponent({
   form,
   label,
 }: {
-  form: ReactForm
+  form: TanStackForm
   label: string
 }) {
   return (

@@ -7,7 +7,7 @@ title: PreactFormSubscribeComponent
 type PreactFormSubscribeComponent<TFormData, TFormError> = <TSelected>(props) => CrossVersionPreactNode;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:111](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L111)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:109](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L109)
 
 ## Type Parameters
 

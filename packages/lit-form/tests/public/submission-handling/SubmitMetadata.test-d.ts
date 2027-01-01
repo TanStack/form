@@ -1,7 +1,7 @@
 import { LitElement } from 'lit'
 import { expectTypeOf, test } from 'vitest'
 import { TanStackFormController, formOptions } from '../../../src/index.js'
-import type { LitForm } from '../../../src/index.js'
+import type { TanStackForm } from '../../../src/index.js'
 
 type Meta = 'save' | 'publish'
 const options = formOptions({
@@ -43,7 +43,7 @@ export class SubmitMetadata extends LitElement {
   })
 
   check() {
-    const form: LitForm<typeof options> = this.form
+    const form: TanStackForm<typeof options> = this.form
     expectTypeOf(form.api.handleSubmit)
       .parameter(0)
       .toEqualTypeOf<Meta | undefined>()
@@ -115,7 +115,9 @@ export class SubmitMetadata extends LitElement {
 }
 
 test('preserves submission metadata in controller APIs', () => {
-  expectTypeOf<SubmitMetadata['form']>().toExtend<LitForm<typeof options>>()
+  expectTypeOf<SubmitMetadata['form']>().toExtend<
+    TanStackForm<typeof options>
+  >()
   expectTypeOf<SubmitMetadata['form']['api']['handleSubmit']>()
     .parameter(0)
     .toEqualTypeOf<Meta | undefined>()

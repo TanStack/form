@@ -5,6 +5,6 @@ export type ExactFieldBrand<out TValue> = {
   readonly [exactFieldSymbol]: TValue
 }
 
-export type AcceptsFieldBrand<out TAcceptedValue> = {
-  readonly [acceptsFieldSymbol]: TAcceptedValue
+export type AcceptsFieldBrand<out TField> = {
+  readonly [acceptsFieldSymbol]: TField
 }

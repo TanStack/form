@@ -3,7 +3,7 @@ id: FieldComponentHelper
 title: FieldComponentHelper
 ---
 
-Defined in: [packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts:217](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts#L217)
+Defined in: [packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts:220](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts#L220)
 
 Prepares field components for registration with `createFormHook`.
 
@@ -18,18 +18,19 @@ types. Pass the component options to the returned function.
 loose: FieldComponentFactory<"loose">;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts:257](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts#L257)
+Defined in: [packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts:261](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts#L261)
 
 Exposes the registered component on fields whose value type is assignable
 to the component's value type.
 
-For example, a component for `string` matches both `string` and
-`'draft' | 'published'` fields.
+When you set `replaceProperty`, the field must also fit that prop.
+A `ReadonlyFormField<string>` reader accepts a `'draft' | 'published'`
+field. A `FormField<string>` editor could write any string, so it doesn't.
 
 #### Example
 
 ```ts
-// Infer string from TextPreview's field prop of type SvelteFormField<string>.
+// Infer string from TextPreview's ReadonlyFormField<string> prop.
 const Preview = fieldComponent.loose()({
   component: TextPreview,
   replaceProperty: 'field',
@@ -47,18 +48,18 @@ const FieldHint = fieldComponent.loose<unknown>()({ component: Hint })
 strict: FieldComponentFactory<"strict">;
 ```
 
-Defined in: [packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts:237](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts#L237)
+Defined in: [packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts:240](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/AppForm/helpers/fieldComponent.public.ts#L240)
 
 Exposes the registered component on fields whose value type matches
 the component's value type exactly.
 
 For example, a component for `string` matches a `string` field but excludes
-a field typed as `'draft' | 'published'`. Use `loose()` to include both.
+a field typed as `'draft' | 'published'`. Use `loose()` for a reader that accepts both.
 
 #### Example
 
 ```ts
-// Infer string from TextInput's field prop of type SvelteFormField<string>.
+// Infer string from TextInput's field prop of type FormField<string>.
 const TextField = fieldComponent.strict()({
   component: TextInput,
   replaceProperty: 'field',

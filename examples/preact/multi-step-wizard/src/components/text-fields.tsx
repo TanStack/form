@@ -1,10 +1,10 @@
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { FormField } from '@tanstack/preact-form'
 
 export function TextField({
   field,
   label,
 }: {
-  field: PreactFormField<string>
+  field: FormField<string>
   label: string
 }) {
   return (

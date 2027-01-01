@@ -24,7 +24,7 @@ import { LitElement, html } from 'lit'
 import {
   TanStackFormController,
   formOptions,
-  type LitForm,
+  type TanStackForm,
 } from '@tanstack/lit-form'
 
 type User = {
@@ -39,7 +39,7 @@ const userFormShape = formOptions({
   },
 })
 
-type UserForm = LitForm<typeof userFormShape>
+type UserForm = TanStackForm<typeof userFormShape>
 
 class UserEditor extends LitElement {
   private form?: UserForm

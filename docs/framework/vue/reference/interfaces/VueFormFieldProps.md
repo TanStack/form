@@ -3,7 +3,7 @@ id: VueFormFieldProps
 title: VueFormFieldProps
 ---
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:101](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L101)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:99](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L99)
 
 ## Extends
 
@@ -55,4 +55,4 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:101](https://git
 readonly optional [fieldComponentsType]?: TFieldComponents;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:126](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L126)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:124](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L124)

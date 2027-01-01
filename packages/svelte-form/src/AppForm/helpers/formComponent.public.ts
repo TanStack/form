@@ -5,7 +5,7 @@ import type {
   SvelteFormComponentMap,
   SvelteFormComponents,
 } from '../componentMap.public.js'
-import type { TanStackFormApi } from '../../SvelteForm/formApiTypes.public.js'
+import type { InferredFormApi } from '../../SvelteForm/formApiTypes.public.js'
 import type { ComponentExports, OmitProps } from '../../utils.lib.js'
 
 declare const formComponentSymbol: unique symbol
@@ -27,7 +27,7 @@ type AcceptsRegisteredForm<
   TFormComponents extends SvelteFormComponents,
   TFieldComponents extends SvelteComponentTree,
 > =
-  TanStackFormApi<
+  InferredFormApi<
     FormApi<any, any, any>,
     SvelteFormComponentMap<TFormComponents, TFieldComponents>
   > extends NonNullable<TForm>
@@ -145,7 +145,7 @@ export interface CreateFormComponentOptions<
    * The name of the prop to fill with the current form. Omit this prop when
    * you render the prepared component.
    *
-   * The prop must accept forms with any values and errors. Use `SvelteForm`
+   * The prop must accept forms with any values and errors. Use `TanStackForm`
    * for a prop that can accept any form.
    */
   replaceProperty: InjectableFormPropKey<ComponentProps<TComponent>, TPropKey>
@@ -161,7 +161,7 @@ export interface FormComponentHelper {
    * Returns a component that passes the current form to the prop named by
    * `replaceProperty`. You supply the remaining props when you render it.
    *
-   * The prop must accept forms with any values and errors, as `SvelteForm`
+   * The prop must accept forms with any values and errors, as `TanStackForm`
    * does. If it requires specific form or field components, register them
    * in the same `createFormHook` call.
    *
@@ -177,7 +177,7 @@ export interface FormComponentHelper {
    * @example
    * ```svelte
    * <script lang="ts">
-   *   // ResetButton takes { form: SvelteForm, label: string }.
+   *   // ResetButton takes { form: TanStackForm, label: string }.
    *   const { formComponent } = getFormHookHelpers()
    *   const Reset = formComponent.create({
    *     component: ResetButton,

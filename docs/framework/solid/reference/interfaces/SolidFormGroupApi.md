@@ -3,7 +3,7 @@ id: SolidFormGroupApi
 title: SolidFormGroupApi
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:286](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L286)
+Defined in: [packages/solid-form/src/Components.public.ts:284](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L284)
 
 ## Extends
 
@@ -37,7 +37,7 @@ ArrayField: SolidFormGroupArrayFieldComponent<TGroupValue,
 | ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:299](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L299)
+Defined in: [packages/solid-form/src/Components.public.ts:297](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L297)
 
 ***
 
@@ -49,7 +49,7 @@ Field: SolidFormGroupFieldComponent<TGroupValue,
 | ExtractSubfieldError<FormErrorTypesOf<TForm>>, TForm, TFieldComponents>;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:292](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L292)
+Defined in: [packages/solid-form/src/Components.public.ts:290](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L290)
 
 ***
 
@@ -59,4 +59,4 @@ Defined in: [packages/solid-form/src/Components.public.ts:292](https://github.co
 Subscribe: SolidFormGroupSubscribeComponent<TGroupValue, TGroupError>;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:306](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L306)
+Defined in: [packages/solid-form/src/Components.public.ts:304](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L304)

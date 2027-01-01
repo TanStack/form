@@ -1,8 +1,8 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactForm } from '../../../src'
+import type { TanStackForm } from '../../../src'
 
-function Save({ label }: { form: ReactForm; label: string }) {
+function Save({ label }: { form: TanStackForm; label: string }) {
   return <button>{label}</button>
 }
 
@@ -41,13 +41,13 @@ const { appFormOptions: requiredOptions } = createFormHook({
 function RequiresComponents({
   form,
 }: {
-  form: ReactForm<typeof requiredOptions>
+  form: TanStackForm<typeof requiredOptions>
 }) {
   return (
     <>
       <form.Save label="Save" />
       <form.Notice message="Notice" />
-      {/* @ts-expect-error ReactForm exposes bound components */}
+      {/* @ts-expect-error TanStackForm exposes bound components */}
       <form.Save form={form} label="Save" />
     </>
   )
@@ -116,7 +116,7 @@ createFormHook({
 
 const profileOptions = appFormOptions({ defaultValues: { name: '' } })
 
-function FromOptions({ form }: { form: ReactForm<typeof profileOptions> }) {
+function FromOptions({ form }: { form: TanStackForm<typeof profileOptions> }) {
   return (
     <>
       <form.Consumer />
@@ -152,7 +152,11 @@ const nested = createFormHook({
   },
 })
 
-function Footer({ form }: { form: ReactForm<typeof nested.appFormOptions> }) {
+function Footer({
+  form,
+}: {
+  form: TanStackForm<typeof nested.appFormOptions>
+}) {
   return <form.layout.actions.Save label="Save" />
 }
 

@@ -5,10 +5,10 @@ import type {
   AnyFormApi,
   DefaultReactFormComponentMap,
   FormApi,
-  ReactForm,
+  InferredFormApi,
   ReactComponentTree,
   ScopedErrorTypes,
-  TanStackFormApi,
+  TanStackForm,
 } from '../../../src'
 
 function CoreForm({
@@ -21,7 +21,7 @@ function CoreForm({
   return label
 }
 
-function ErasedReactForm(_props: { form: ReactForm }) {
+function ErasedReactForm(_props: { form: TanStackForm }) {
   return null
 }
 
@@ -29,7 +29,7 @@ function OptionalForm(_props: { form?: AnyFormApi }) {
   return null
 }
 
-function NullableForm(_props: { form: ReactForm | null }) {
+function NullableForm(_props: { form: TanStackForm | null }) {
   return null
 }
 
@@ -37,7 +37,7 @@ function BroadErrors(_props: { form: FormApi<any, ScopedErrorTypes, any> }) {
   return null
 }
 
-function TwoFormProps(_props: { owner: AnyFormApi; other: ReactForm }) {
+function TwoFormProps(_props: { owner: AnyFormApi; other: TanStackForm }) {
   return null
 }
 
@@ -94,7 +94,7 @@ const registry = {
   }),
   OrdinaryFormProps,
   OrdinarySymbolProps,
-  ReactForm: formComponent.create({
+  TanStackForm: formComponent.create({
     replaceProperty: 'form',
     component: ErasedReactForm,
   }),
@@ -146,7 +146,7 @@ function SpecificCore(_props: { form: FormApi<{ name: string }, any> }) {
 }
 
 function SpecificReact(_props: {
-  form: TanStackFormApi<
+  form: InferredFormApi<
     FormApi<{ name: string }, any, undefined>,
     DefaultReactFormComponentMap
   >
@@ -154,7 +154,9 @@ function SpecificReact(_props: {
   return null
 }
 
-function SpecificOptions(_props: { form: ReactForm<typeof specificOptions> }) {
+function SpecificOptions(_props: {
+  form: TanStackForm<typeof specificOptions>
+}) {
   return null
 }
 
@@ -226,7 +228,7 @@ function FormComponentProps() {
     <>
       <form.CoreForm label="Save" />
       <other.CoreForm label="Save other shape" disabled />
-      <form.ReactForm />
+      <form.TanStackForm />
       <form.OptionalForm />
       <form.NullableForm />
       <form.BroadErrors />

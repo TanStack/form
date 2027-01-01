@@ -102,7 +102,7 @@ type AngularSourceFieldApi<
   >
 >
 
-export type TanStackFieldApi<
+export type InferredFieldApi<
   TFormData,
   TFieldName extends DeepKeys<TFormData>,
   TFieldValue extends DeepValue<TFormData, TFieldName>,

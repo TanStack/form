@@ -1,9 +1,9 @@
 <script lang="ts">
-  import type { SvelteFormField } from '@tanstack/svelte-form'
+  import type { FormField } from '@tanstack/svelte-form'
   import FieldError from './FieldError.svelte'
 
   interface Props {
-    field: SvelteFormField<string>
+    field: FormField<string>
     label: string
   }
 

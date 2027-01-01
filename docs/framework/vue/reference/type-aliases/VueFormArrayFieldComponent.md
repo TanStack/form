@@ -6,12 +6,12 @@ title: VueFormArrayFieldComponent
 ```ts
 type VueFormArrayFieldComponent<TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => VueComponentInstance<VueFormFieldProps<FormDataOf<TForm>, TFieldName, DeepValue<FormDataOf<TForm>, TFieldName>, TFieldValidators, ExtractSubfieldError<FormErrorTypesOf<TForm>>, FormDataOf<TForm>, FormErrorTypesOf<TForm>, TFieldComponents, SubmitMetaOf<TForm>>, {
   default: {
-     field: TanStackFieldApi<DeepValue<FormDataOf<TForm>, TFieldName>, ToFieldError<NoInfer<TFieldValidators>, ExtractSubfieldError<FormErrorTypesOf<TForm>>>, FormApi<FormDataOf<TForm>, FormErrorTypesOf<TForm>, SubmitMetaOf<TForm>>, TFieldComponents>;
+     field: InferredFieldApi<DeepValue<FormDataOf<TForm>, TFieldName>, ToFieldError<NoInfer<TFieldValidators>, ExtractSubfieldError<FormErrorTypesOf<TForm>>>, FormApi<FormDataOf<TForm>, FormErrorTypesOf<TForm>, SubmitMetaOf<TForm>>, TFieldComponents>;
   };
 }>;
 ```
 
-Defined in: [packages/vue-form/src/VueForm/Components.public.ts:184](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L184)
+Defined in: [packages/vue-form/src/VueForm/Components.public.ts:182](https://github.com/TanStack/form/blob/main/packages/vue-form/src/VueForm/Components.public.ts#L182)
 
 ## Type Parameters
 
@@ -33,6 +33,6 @@ Defined in: [packages/vue-form/src/VueForm/Components.public.ts:184](https://git
 
 `VueComponentInstance`\<[`VueFormFieldProps`](../interfaces/VueFormFieldProps.md)\<`FormDataOf`\<`TForm`\>, `TFieldName`, `DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `TFieldValidators`, `ExtractSubfieldError`\<`FormErrorTypesOf`\<`TForm`\>\>, `FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `TFieldComponents`, `SubmitMetaOf`\<`TForm`\>\>, \{
   `default`: \{
-     `field`: [`TanStackFieldApi`](TanStackFieldApi.md)\<`DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `ExtractSubfieldError`\<`FormErrorTypesOf`\<`TForm`\>\>\>, `FormApi`\<`FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `SubmitMetaOf`\<`TForm`\>\>, `TFieldComponents`\>;
+     `field`: [`InferredFieldApi`](InferredFieldApi.md)\<`DeepValue`\<`FormDataOf`\<`TForm`\>, `TFieldName`\>, `ToFieldError`\<`NoInfer`\<`TFieldValidators`\>, `ExtractSubfieldError`\<`FormErrorTypesOf`\<`TForm`\>\>\>, `FormApi`\<`FormDataOf`\<`TForm`\>, `FormErrorTypesOf`\<`TForm`\>, `SubmitMetaOf`\<`TForm`\>\>, `TFieldComponents`\>;
   \};
 \}\>

@@ -7,7 +7,7 @@ title: SolidFormGroupSubscribeProps
 type SolidFormGroupSubscribeProps<TGroupValue, TGroupErrorTypes, TSelected> = SolidSubscribeProps<FormGroupState<TGroupValue, TGroupErrorTypes>, TSelected>;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:212](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L212)
+Defined in: [packages/solid-form/src/Components.public.ts:210](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L210)
 
 ## Type Parameters
 

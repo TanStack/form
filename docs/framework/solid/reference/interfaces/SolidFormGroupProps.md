@@ -3,7 +3,7 @@ id: SolidFormGroupProps
 title: SolidFormGroupProps
 ---
 
-Defined in: [packages/solid-form/src/Components.public.ts:322](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L322)
+Defined in: [packages/solid-form/src/Components.public.ts:320](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L320)
 
 ## Extends
 
@@ -51,7 +51,7 @@ Defined in: [packages/solid-form/src/Components.public.ts:322](https://github.co
 children: (groupApi) => Element;
 ```
 
-Defined in: [packages/solid-form/src/Components.public.ts:346](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L346)
+Defined in: [packages/solid-form/src/Components.public.ts:344](https://github.com/TanStack/form/blob/main/packages/solid-form/src/Components.public.ts#L344)
 
 #### Parameters
 

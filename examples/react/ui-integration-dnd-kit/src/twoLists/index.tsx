@@ -8,7 +8,7 @@ import {
   itemGroupLabels,
 } from '../sharedForm'
 import { SortableItem } from './SortableItem'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 import type { ItemGroup, TodoId, TodoItem } from '../sharedForm'
 
 // Using the same array-field approach as the single-list example caused race
@@ -32,7 +32,7 @@ const multiListFormOptions = formOptions({
   },
 })
 
-export type MultiListDndForm = ReactForm<typeof multiListFormOptions>
+export type MultiListDndForm = TanStackForm<typeof multiListFormOptions>
 
 function formatItems(
   ids: Array<TodoId>,

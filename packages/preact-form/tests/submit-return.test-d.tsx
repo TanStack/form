@@ -2,7 +2,11 @@ import Preact from 'preact/compat'
 import { describe, expectTypeOf, it } from 'vitest'
 import { z } from 'zod'
 import { createFormHook, formOptions, useForm } from '../src'
-import type { PreactForm, StandardSchemaV1Issue, ValidationIssue } from '../src'
+import type {
+  StandardSchemaV1Issue,
+  TanStackForm,
+  ValidationIssue,
+} from '../src'
 
 const emailSchema = z.object({ email: z.string() })
 
@@ -66,7 +70,7 @@ describe('submit return', () => {
         validators: [],
       })
 
-      type SharedFormWithoutSubmit = PreactForm<
+      type SharedFormWithoutSubmit = TanStackForm<
         typeof sharedOptionsWithoutSubmit
       >
 
@@ -147,7 +151,7 @@ describe('submit return', () => {
         validators: [],
       })
 
-      type SharedFormWithoutSubmit = PreactForm<
+      type SharedFormWithoutSubmit = TanStackForm<
         typeof sharedOptionsWithoutSubmit
       >
 

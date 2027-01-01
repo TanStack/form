@@ -7,7 +7,7 @@ title: SvelteFormGroupFieldComponent
 type SvelteFormGroupFieldComponent<TGroupValue, TInheritedFieldError, TForm, TFieldComponents> = <TFieldName, TFieldValidators>(options) => SvelteComponent & Component<any> & WithoutFunction<Component>;
 ```
 
-Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:239](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L239)
+Defined in: [packages/svelte-form/src/SvelteForm/Components.public.ts:237](https://github.com/TanStack/form/blob/main/packages/svelte-form/src/SvelteForm/Components.public.ts#L237)
 
 ## Type Parameters
 

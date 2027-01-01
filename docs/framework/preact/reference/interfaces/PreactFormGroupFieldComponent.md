@@ -3,7 +3,7 @@ id: PreactFormGroupFieldComponent
 title: PreactFormGroupFieldComponent
 ---
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:223](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L223)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:221](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L221)
 
 ## Type Parameters
 
@@ -27,7 +27,7 @@ Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:223](https
 PreactFormGroupFieldComponent<TFieldName, TFieldValidators>(props): ComponentChildren;
 ```
 
-Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:229](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L229)
+Defined in: [packages/preact-form/src/PreactForm/Components.public.ts:227](https://github.com/TanStack/form/blob/main/packages/preact-form/src/PreactForm/Components.public.ts#L227)
 
 ## Type Parameters
 
