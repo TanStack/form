@@ -209,7 +209,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "1d412ace65b7daec64803e0f1dcc3b87c9641b2ef3386bdc64e4c758ca6d1359",
+      "fingerprint": "425a8ebd66a81a78e8886005290b3f81053f513babff00c0f70faffb747b54f1",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "_artifacts/domain_map.yaml": "90203d742cc42e8f0d1d3f97afcd1eab44a665708fd9fe118dc494faa35a9b77",
@@ -229,7 +229,7 @@
         "docs/framework/react/guides/splitting-forms.md": "79ae8c8df16abf70cba919d42d59fc2656970300139ffdc37428eae7d9afcc62",
         "docs/framework/react/guides/ui-libraries.md": "9c7d70585cb7ae658f4dd210be9a108896cac1fda1350a6bbb46bdbaedc9ca69",
         "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
-        "docs/migrate-from-v1.md": "b93363a643ee41fb26861958af041aedb3ea2650bdb226773d9566b876022621",
+        "docs/migrate-from-v1.md": "68c1118289e05e5c3fd374ed9a7df510c1eb2d0992552e65f309331c9b7bf203",
         "docs/overview.md": "b019994f6d41f3cf7e01c0c7a948fd2418c5d27affeb38e05a98cf7d0d92bde1",
         "docs/splitting-forms.md": "20ed7abaaabee83043b44e67496373485ecb4a675d16b1bc05098ba27a67e4b4",
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
@@ -619,11 +619,11 @@
         "packages/vue-form/tests/public/annotations/TextReader.test-d.vue": "3a74acce7b8e0aba6d5bc5882abfb4abffcd77ba25d30f5a6fd10dfccc2699e7",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "bc752a77d6a6190609e5b890587e048827dcb8aaa9f0a3b6f75f4123da5f4aad"
       },
-      "head": "543ce02e2724124bd1ae576ee12123521e73de80",
+      "head": "88f969bfda5c35f57b8bd01b9fa5543ea630e7f3",
       "outcome": "no-change",
       "reason": "Trivial changes",
       "evidence": [
-        "Changed: docs/framework/react/guides/form-components.md at 543ce02e2724124bd1ae576ee12123521e73de80"
+        "Changed: docs/migrate-from-v1.md at 88f969bfda5c35f57b8bd01b9fa5543ea630e7f3"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -851,11 +851,11 @@
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "687c24a39da880a64e29276fe2af2f3b8ece2c8db93071d5ec9383c2c0baa64c",
+      "fingerprint": "e7ef8fb1c36c71485f96672d2df154324c71f70f37302791975adbf90867e9f7",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "docs/framework/react/guides/form-state.md": "c44d401a7772f9f77587f47156f2d6e479cecd8ecf91a82a20d54eec8c1b26a6",
-        "docs/migrate-from-v1.md": "b93363a643ee41fb26861958af041aedb3ea2650bdb226773d9566b876022621",
+        "docs/migrate-from-v1.md": "68c1118289e05e5c3fd374ed9a7df510c1eb2d0992552e65f309331c9b7bf203",
         "packages/react-form/skills/subscriptions/SKILL.md": "a4aa300995b850405fc1d1fe7078edee1f3681c33d5f2c222813bdc013271eb8",
         "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "9c9be1705976b9ad3518969f947bfd027ea0c7f6a489a82767d2e6fd21e80429",
         "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "c087fc9f926a44007c2a5fcf9fdaaf16c5631641a89d34c1de17b15d367321d1",
@@ -872,11 +872,11 @@
         "packages/react-form/tests/public/field-components/ArraySummary.tsx": "9f4acd2df3b15e9440dc79e21491191dc6ee42d086c26740e245ce8fab2517e7",
         "packages/react-form/tests/public/field-components/field-components.spec.tsx": "c55152cb994d812c1207f2f4788f6d41849afff529d17c9d3cb4abfda9f6168e"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
+      "head": "88f969bfda5c35f57b8bd01b9fa5543ea630e7f3",
       "outcome": "no-change",
-      "reason": "Form component wrappers still supply the owning form and leave subscription selectors unchanged.",
+      "reason": "Trivial changes",
       "evidence": [
-        "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx"
+        "Changed: docs/migrate-from-v1.md at 88f969bfda5c35f57b8bd01b9fa5543ea630e7f3"
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
