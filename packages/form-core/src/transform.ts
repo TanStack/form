@@ -105,6 +105,7 @@ export function mergeAndUpdate<
   const newObj = Object.assign({}, form, {
     state: deepCopy(form.state),
   })
+  const initialErrorMap = { ...newObj.state.errorMap }
 
   fn(newObj)
 
@@ -147,8 +148,18 @@ export function mergeAndUpdate<
     }
 
     if (newObj.state.errorMap !== form.state.errorMap) {
-      // Check if we need to update `fieldMetaBase` with `errorMaps` set by
-      form.setErrorMap(newObj.state.errorMap)
+      // Only forward entries whose reference changed from the initial copied
+      // errorMap so unchanged normalized payloads with a `form` key are not
+      // unwrapped again, while explicit raw envelopes are still processed.
+      const changedErrorMap = Object.fromEntries(
+        Object.entries(newObj.state.errorMap).filter(
+          ([key, value]) =>
+            initialErrorMap[key as keyof typeof initialErrorMap] !== value,
+        ),
+      )
+      if (Object.keys(changedErrorMap).length > 0) {
+        form.setErrorMap(changedErrorMap)
+      }
     }
   })
 

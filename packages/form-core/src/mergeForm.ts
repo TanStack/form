@@ -120,5 +120,21 @@ export function mergeForm<
   >,
 ) {
   mutateMergeDeep(baseForm.state, state)
+  if (state.errorMap) {
+    // Replace references for errorMap keys explicitly passed to mergeForm so
+    // transform diffing distinguishes them from untouched normalized entries.
+    const nextErrorMap = { ...baseForm.state.errorMap }
+    for (const key of Object.keys(state.errorMap)) {
+      const k = key as keyof typeof nextErrorMap
+      const val = nextErrorMap[k]
+      if (val && typeof val === 'object' && !Array.isArray(val)) {
+        const proto = Object.getPrototypeOf(val)
+        if (proto === Object.prototype || proto === null) {
+          ;(nextErrorMap as Record<string, unknown>)[key] = { ...val }
+        }
+      }
+    }
+    baseForm.state.errorMap = nextErrorMap
+  }
   return baseForm
 }

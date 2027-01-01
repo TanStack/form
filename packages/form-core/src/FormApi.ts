@@ -1129,8 +1129,16 @@ export class FormApi<
           continue
         }
 
-        for (const fieldName of Object.keys(errKeyMap.fields)) {
-          const fieldErr = errKeyMap.fields[fieldName]
+        baseStoreVal.errorMap[errKey as never] = (errKeyMap.form ||
+          undefined) as never
+
+        const fieldErrors = errKeyMap.fields
+        if (!fieldErrors) {
+          continue
+        }
+
+        for (const fieldName of Object.keys(fieldErrors)) {
+          const fieldErr = fieldErrors[fieldName]
           if (fieldErr === undefined) {
             continue
           }
@@ -1541,10 +1549,6 @@ export class FormApi<
         >((prev, curr) => {
           if (curr === undefined) return prev
 
-          if (curr && isGlobalFormValidationError(curr)) {
-            prev.push(curr.form as never)
-            return prev
-          }
           prev.push(curr as never)
           return prev
         }, [])
@@ -3117,7 +3121,7 @@ function normalizeError<TFormData>(rawError?: FormValidationError<unknown>): {
 } {
   if (rawError) {
     if (isGlobalFormValidationError(rawError)) {
-      const formError = normalizeError(rawError.form).formError
+      const formError = (rawError.form || undefined) as ValidationError
       const fieldErrors = rawError.fields
       return { formError, fieldErrors } as never
     }

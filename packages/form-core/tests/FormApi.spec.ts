@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 import { FieldApi, FormApi, formEventClient, mergeForm } from '../src/index'
+import { mergeAndUpdate } from '../src/transform'
 import { sleep } from './utils'
 import type {
   AnyFieldApi,
@@ -2691,6 +2692,84 @@ describe('form api', () => {
     )
   })
 
+  it('should normalize a form-level validation error that only returns a form error', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: {
+        onChange: () => ({ form: 'There is an error' }),
+      },
+    })
+    form.mount()
+
+    const field = new FieldApi({ form, name: 'name' })
+    field.mount()
+
+    field.handleChange('value')
+
+    expect(form.state.errorMap.onChange).toEqual('There is an error')
+    expect(form.state.errors).toEqual(['There is an error'])
+    expect(field.getMeta().errorMap.onChange).toBeUndefined()
+  })
+
+  it('should not set a form-level error when a validator only returns field errors', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: {
+        onChange: () => ({
+          fields: {
+            name: 'Name is required',
+          },
+        }),
+      },
+    })
+    form.mount()
+
+    const field = new FieldApi({ form, name: 'name' })
+    field.mount()
+
+    field.handleChange('value')
+
+    expect(form.state.errorMap.onChange).toBeUndefined()
+    expect(form.state.errors).toEqual([])
+    expect(field.getMeta().errorMap.onChange).toEqual('Name is required')
+  })
+
+  it('should normalize a form-only global validation error set through setErrorMap', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    form.mount()
+
+    const field = new FieldApi({ form, name: 'name' })
+    field.mount()
+
+    form.setErrorMap({
+      onChange: { form: 'Global error' },
+    })
+
+    expect(form.state.errorMap.onChange).toEqual('Global error')
+    expect(form.state.errors).toEqual(['Global error'])
+    expect(field.getMeta().errorMap.onChange).toBeUndefined()
+  })
+
+  it('should normalize a form-only global validation error from an async validator', async () => {
+    vi.useFakeTimers()
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      validators: {
+        onSubmitAsync: async () => ({ form: 'Async form error' }),
+      },
+    })
+    form.mount()
+
+    const submitPromise = form.handleSubmit()
+    await vi.runAllTimersAsync()
+    await submitPromise
+
+    expect(form.state.errorMap.onSubmit).toEqual('Async form error')
+    expect(form.state.errors).toEqual(['Async form error'])
+  })
+
   it("should set errors for the fields from the form's onSubmit validator", async () => {
     const form = new FormApi({
       defaultValues: {
@@ -4522,5 +4601,177 @@ describe('form transform', () => {
     field.mount()
 
     expect(field.state.meta.errorMap.onChange).toBe('Error')
+  })
+
+  it('should normalize form-only transformed error map objects', async () => {
+    const form = new FormApi({
+      defaultValues: {
+        name: 'test',
+      },
+      transform: (baseForm) => {
+        return mergeForm(baseForm as AnyFormApi, {
+          errorMap: {
+            onChange: { form: 'Invalid form' },
+          },
+        })
+      },
+    })
+
+    form.mount()
+
+    expect(form.state.errorMap.onChange).toBe('Invalid form')
+    expect(form.state.errors).toEqual(['Invalid form'])
+  })
+
+  it('should preserve extracted form error objects containing a form key', async () => {
+    const schemaErrors = {
+      form: [{ message: 'Form field error' }],
+      name: [{ message: 'Name field error' }],
+    }
+    const form = new FormApi({
+      defaultValues: {
+        form: '',
+        name: '',
+      },
+      validators: {
+        onChange: () => ({
+          form: schemaErrors,
+          fields: schemaErrors,
+        }),
+      },
+    })
+
+    form.mount()
+    form.validateSync('change')
+
+    expect(form.state.errorMap.onChange).toEqual(schemaErrors)
+    expect(form.state.errors).toEqual([schemaErrors])
+    expect(form.getFieldMeta('form')?.errorMap.onChange).toEqual(
+      schemaErrors.form,
+    )
+    expect(form.getFieldMeta('name')?.errorMap.onChange).toEqual(
+      schemaErrors.name,
+    )
+
+    // Subsequent unrelated transform updates must not re-unwrap errorMap.onChange
+    mergeAndUpdate(
+      form,
+      (baseForm) =>
+        mergeForm(baseForm as unknown as AnyFormApi, {
+          isSubmitting: true,
+        }) as unknown as typeof baseForm,
+    )
+    expect(form.state.errorMap.onChange).toEqual(schemaErrors)
+    expect(form.state.errors).toEqual([schemaErrors])
+  })
+
+  it('should still unwrap explicit raw error envelopes that structurally match normalized errors', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    const nameField = new FieldApi({ form, name: 'name' })
+    form.mount()
+    nameField.mount()
+
+    form.setErrorMap({
+      onChange: { form: { fields: { name: 'Required' } } },
+    })
+    expect(form.state.errorMap.onChange).toEqual({
+      fields: { name: 'Required' },
+    })
+
+    mergeAndUpdate(
+      form,
+      (baseForm) =>
+        mergeForm(baseForm as unknown as AnyFormApi, {
+          errorMap: {
+            onChange: { fields: { name: 'Required' } },
+          },
+        }) as unknown as typeof baseForm,
+    )
+    expect(form.state.errorMap.onChange).toBeUndefined()
+    expect(nameField.state.meta.errorMap.onChange).toBe('Required')
+  })
+
+  it('should forward primitive and cleared errorMap updates from mergeForm', () => {
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    form.mount()
+    form.setErrorMap({ onChange: 'Old error' as never })
+
+    mergeAndUpdate(
+      form,
+      (baseForm) =>
+        mergeForm(baseForm as unknown as AnyFormApi, {
+          errorMap: { onChange: undefined },
+        }) as unknown as typeof baseForm,
+    )
+    expect(form.state.errorMap.onChange).toBeUndefined()
+  })
+
+  it('should preserve non-plain error objects in mergeForm', () => {
+    const err = new Error('Invalid form')
+    const form = new FormApi({
+      defaultValues: { name: '' },
+    })
+    form.mount()
+
+    mergeAndUpdate(
+      form,
+      (baseForm) =>
+        mergeForm(baseForm as unknown as AnyFormApi, {
+          errorMap: { onChange: err as unknown as string },
+        }) as unknown as typeof baseForm,
+    )
+    expect(form.state.errorMap.onChange).toBe(err)
+    expect(form.state.errorMap.onChange).toBeInstanceOf(Error)
+  })
+
+  it('should normalize falsey form errors to undefined', async () => {
+    const form = new FormApi({
+      defaultValues: {
+        name: 'test',
+      },
+      transform: (baseForm) => {
+        return mergeForm(baseForm as AnyFormApi, {
+          errorMap: {
+            onChange: { form: null, fields: undefined },
+          },
+        })
+      },
+    })
+
+    form.mount()
+
+    expect(form.state.errorMap.onChange).toBeUndefined()
+    expect(form.state.errors).toEqual([])
+  })
+
+  it('should clear a form onChange error and submit after the validator resolves valid', async () => {
+    const onSubmit = vi.fn()
+    const form = new FormApi({
+      defaultValues: { name: '' },
+      onSubmit,
+      validators: {
+        onChange: ({ value }) => ({
+          form: value.name ? null : 'Required',
+          fields: undefined,
+        }),
+      },
+    })
+    const field = new FieldApi({ form, name: 'name' })
+
+    form.mount()
+    field.mount()
+
+    field.handleChange('')
+    expect(form.state.errorMap.onChange).toBe('Required')
+
+    field.handleChange('valid')
+    expect(form.state.errorMap.onChange).toBeUndefined()
+
+    await form.handleSubmit()
+    expect(onSubmit).toHaveBeenCalledTimes(1)
   })
 })

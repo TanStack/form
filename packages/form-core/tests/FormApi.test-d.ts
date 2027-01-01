@@ -368,6 +368,82 @@ it('should extract the form error type from a global form error', () => {
   >
 })
 
+it('should not infer form-level errors from validators that only return field errors', () => {
+  const form = new FormApi({
+    defaultValues: {
+      firstName: '',
+      lastName: '',
+    },
+    validators: {
+      onChange: () => ({
+        fields: {
+          firstName: 'firstName is required' as const,
+        },
+      }),
+    },
+  })
+
+  expectTypeOf(form.state.errorMap.onChange).toEqualTypeOf<undefined>()
+  expectTypeOf(form.state.errors).toEqualTypeOf<never[]>()
+})
+
+it('should infer form-level errors from validators that only return a form error', () => {
+  const form = new FormApi({
+    defaultValues: {
+      firstName: '',
+    },
+    validators: {
+      onChange: () => ({
+        form: 'Invalid form' as const,
+      }),
+    },
+  })
+
+  expectTypeOf(form.state.errorMap.onChange).toEqualTypeOf<
+    'Invalid form' | undefined
+  >()
+  expectTypeOf(form.state.errors).toEqualTypeOf<'Invalid form'[]>()
+})
+
+it('should infer form-level errors from async validators that only return a form error', () => {
+  const form = new FormApi({
+    defaultValues: {
+      firstName: '',
+    },
+    validators: {
+      onBlurAsync: async () => ({
+        form: 'Async form error' as const,
+      }),
+    },
+  })
+
+  expectTypeOf(form.state.errorMap.onBlur).toEqualTypeOf<
+    'Async form error' | undefined
+  >()
+  expectTypeOf(form.state.errors).toEqualTypeOf<'Async form error'[]>()
+})
+
+it('should preserve custom object error types returned from validators', () => {
+  const form = new FormApi({
+    defaultValues: {
+      firstName: '',
+    },
+    validators: {
+      onChange: () => ({
+        message: 'Custom error' as const,
+        code: 100,
+      }),
+    },
+  })
+
+  expectTypeOf(form.state.errorMap.onChange).toEqualTypeOf<
+    { message: 'Custom error'; code: number } | undefined
+  >()
+  expectTypeOf(form.state.errors).toEqualTypeOf<
+    { message: 'Custom error'; code: number }[]
+  >()
+})
+
 it('listeners should be typed correctly', () => {
   type FormData = {
     firstName: string
