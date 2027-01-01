@@ -1,7 +1,7 @@
 import type { FieldComponentTree } from '../AppForm/helpers/fieldComponent.lib'
 import type {
+  DeepArrayKeys,
   DeepKeys,
-  DeepKeysWhereValueIncludes,
   DeepValue,
   FieldValidators,
   FormApiArrayMethods,
@@ -129,7 +129,7 @@ export interface FieldGroupArrayFieldComponent<
    * }
    * ```
    */
-  <const TFieldName extends DeepKeysWhereValueIncludes<TFieldData, Array<any>>>(
+  <const TFieldName extends DeepArrayKeys<TFieldData>>(
     props: ReactFormArrayFieldProps<
       TFieldData,
       TFieldName,

@@ -4,7 +4,8 @@ import type {
   ToFieldError,
   FieldErrors as ValidationFieldErrors,
 } from '../validation/state.public'
-import type { TryGetArrayElementType as FieldWriteElement } from '../deep-keys.public'
+import type { FieldArray, VariableLengthArray } from '../types.lib'
+import type { TryGetArrayElementType } from '../deep-keys.public'
 import type { FieldUpdateOptions, Updater } from '../types.public'
 import type { BaseFormApi, FormApi } from '../FormApi/FormApi.public'
 import type { ReadonlyAtom } from '@tanstack/store'
@@ -219,7 +220,9 @@ export type UnknownFieldApi<
   TSubmitMeta = undefined,
 > = FieldApi<unknown, any, FormApi<TFormData, TFormError, TSubmitMeta>>
 
-type SupportsArrayMethods<TWrite> = [FieldArray<TWrite>] extends [never]
+type SupportsArrayMethods<TWrite> = [VariableLengthArray<TWrite>] extends [
+  never,
+]
   ? false
   : true
 
@@ -228,14 +231,6 @@ type FieldArrayMethod<TEnabled extends boolean, TMethod> = [TEnabled] extends [
 ]
   ? TMethod
   : never
-
-// Only unknown falls through both the non-nullish and nullish branches
-type FieldArray<TValue> =
-  TValue extends NonNullable<unknown>
-    ? Extract<TValue, ReadonlyArray<unknown>>
-    : TValue extends null | undefined
-      ? never
-      : ReadonlyArray<unknown>
 
 type FieldSwapValuesFn = (indexA: number, indexB: number) => void
 
@@ -486,13 +481,13 @@ export interface MutableFieldApi<
     FieldValueApi<TRead, TWrite, TFieldError, TForm>,
     FieldArrayApi<
       TRead,
-      FieldWriteElement<TWrite>,
+      TryGetArrayElementType<VariableLengthArray<TWrite>>,
       SupportsArrayMethods<TWrite>
     > {}
 
 type FormFieldArrayMethods<TRead, TWrite> =
   SupportsArrayMethods<TWrite> extends true
-    ? FieldArrayApi<TRead, FieldArray<TWrite>[number], true>
+    ? FieldArrayApi<TRead, VariableLengthArray<TWrite>[number], true>
     : DisabledArrayMethods
 
 type AnyArrayMethods = FieldArrayApi<any, any, true>

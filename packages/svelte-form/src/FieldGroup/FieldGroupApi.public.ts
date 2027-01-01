@@ -1,6 +1,6 @@
 import type {
+  DeepArrayKeys,
   DeepKeys,
-  DeepKeysWhereValueIncludes,
   DeepValue,
   FieldValidators,
   FormApiArrayMethods,
@@ -52,9 +52,7 @@ export type FieldGroupFieldComponent<
 export type FieldGroupArrayFieldComponent<
   TFieldData,
   TFieldComponents extends SvelteComponentTree,
-> = (new <
-  const TFieldName extends DeepKeysWhereValueIncludes<TFieldData, Array<any>>,
->(
+> = (new <const TFieldName extends DeepArrayKeys<TFieldData>>(
   options: ComponentConstructorOptions<
     SvelteFormArrayFieldProps<
       TFieldData,

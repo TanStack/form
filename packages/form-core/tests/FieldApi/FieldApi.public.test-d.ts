@@ -217,6 +217,7 @@ describe('ReadonlyFormField', () => {
 declare const stringEditor: FormField<string>
 declare const nullableEditor: FormField<string | null>
 declare const textEditor: FormField<string | null, string>
+declare const mixedList: ProfileField<string[] | readonly [number, number]>
 declare const mixedValue: ProfileField<string | string[]>
 declare const numbersAndStrings: FormField<Array<string | number>>
 declare const stringList: FormField<string[]>
@@ -310,6 +311,22 @@ describe('FormField', () => {
     // @ts-expect-error Only strings can be assigned
     textEditor.value = null
     textEditor.value = 'Ada'
+  })
+
+  it('excludes fixed tuples from writes but keeps their elements in filters', () => {
+    type Pair = readonly [number, number]
+    const field: FormField<string[] | Pair> = mixedList
+    field.pushValue('a')
+    // @ts-expect-error Only the tuple contains numbers
+    field.replaceValue(0, 1)
+    field.filterValues((item, _, array) => {
+      expectTypeOf(item).toEqualTypeOf<string | number>()
+      expectTypeOf(array).toEqualTypeOf<string[] | Pair>()
+      return true
+    })
+    const pairWriter: FormField<string[] | Pair, Pair> = mixedList
+    // @ts-expect-error The only writable value is a fixed tuple
+    pairWriter.clearValues()
   })
 
   it('enables array methods when a write union includes an array', () => {

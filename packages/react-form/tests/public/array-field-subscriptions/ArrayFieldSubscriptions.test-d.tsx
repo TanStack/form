@@ -125,7 +125,7 @@ export function AppArrayFieldSubscriptions() {
 }
 
 const { fields: arrayFields } = defineFieldGroup(({ strict }) => ({
-  items: strict<Array<{ label: string }>>(),
+  items: strict<ReadonlyArray<{ label: string }>>(),
   name: strict<string>(),
 }))
 
@@ -138,7 +138,9 @@ export function FieldGroupArraySubscriptions({
     <>
       <fields.ArrayField name="items" subscribeToMeta>
         {(field) => {
-          expectTypeOf(field.value).toEqualTypeOf<Array<{ label: string }>>()
+          expectTypeOf(field.value).toEqualTypeOf<
+            ReadonlyArray<{ label: string }>
+          >()
           return null
         }}
       </fields.ArrayField>
@@ -155,5 +157,42 @@ export function FieldGroupArraySubscriptions({
         {() => null}
       </fields.ArrayField>
     </>
+  )
+}
+
+export function ArrayFieldUnions() {
+  const defaultValues: {
+    section: {
+      items: readonly string[] | [number, number] | null
+      pair: [number, number]
+    }
+  } = { section: { items: null, pair: [1, 2] } }
+  const form = useForm({ defaultValues })
+  return (
+    <form.FormGroup name="section">
+      {(group) => (
+        <>
+          <group.ArrayField name="items">
+            {(field) => {
+              expectTypeOf(field.value).toEqualTypeOf<
+                typeof defaultValues.section.items
+              >()
+              field.pushValue('a')
+              // @ts-expect-error Tuple elements cannot be pushed
+              field.pushValue(1)
+              return null
+            }}
+          </group.ArrayField>
+          {/* @ts-expect-error Fixed tuples only support regular fields */}
+          <group.ArrayField name="pair">{() => null}</group.ArrayField>
+          <group.Field name="pair">
+            {(field) => {
+              expectTypeOf(field.pushValue).toBeNever()
+              return null
+            }}
+          </group.Field>
+        </>
+      )}
+    </form.FormGroup>
   )
 }

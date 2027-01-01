@@ -1,9 +1,7 @@
+import { selectArrayFieldState } from '@tanstack/form-core/internals'
 import { shallow } from '@tanstack/svelte-store'
 import { untrack } from 'svelte'
-import type {
-  AnyInternalFieldApi,
-  InternalBaseFieldMeta,
-} from '@tanstack/form-core/internals'
+import type { AnyInternalFieldApi } from '@tanstack/form-core/internals'
 
 export function useFieldSubscription(
   getField: () => AnyInternalFieldApi,
@@ -19,12 +17,8 @@ export function useFieldSubscription(
     }
     // Read outside the selector, so toggling it selects again.
     const withMeta = subscribeToMeta()
-    return (field: AnyInternalFieldApi) => ({
-      length: field.value.length,
-      metaOrArrayVersion: withMeta
-        ? field.meta
-        : (field.meta as InternalBaseFieldMeta)._arrayVersion,
-    })
+    return (field: AnyInternalFieldApi) =>
+      selectArrayFieldState(field, withMeta)
   }
 
   let selected = $state.raw(getSelector()(getField()))

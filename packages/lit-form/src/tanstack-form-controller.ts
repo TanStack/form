@@ -5,10 +5,11 @@ import { TanStackStoreSelector, shallow } from '@tanstack/lit-store'
 import {
   InternalFormApi,
   InternalFormGroupApi,
+  selectArrayFieldState,
 } from '@tanstack/form-core/internals'
 import type {
+  DeepArrayKeys,
   DeepKeys,
-  DeepKeysWhereValueIncludes,
   DeepValue,
   ExtractSubfieldError,
   FieldApi,
@@ -32,7 +33,6 @@ import type {
   AnyInternalFormApi,
   FormDataOf,
   FormErrorTypesOf,
-  InternalBaseFieldMeta,
   SubmitMetaOf,
 } from '@tanstack/form-core/internals'
 import type { ReactiveController, ReactiveControllerHost } from 'lit'
@@ -131,7 +131,7 @@ export interface LitFieldMethods<
   ): unknown
 
   arrayField<
-    const TFieldName extends DeepKeysWhereValueIncludes<TFieldData, Array<any>>,
+    const TFieldName extends DeepArrayKeys<TFieldData>,
     const TFieldValidators extends FieldValidators<
       TFieldData,
       DeepValue<TFieldData, TFieldName>,
@@ -338,7 +338,7 @@ export class TanStackFormController<
   }
 
   arrayField<
-    const TFieldName extends DeepKeysWhereValueIncludes<TFormData, Array<any>>,
+    const TFieldName extends DeepArrayKeys<TFormData>,
     const TFieldValidators extends FieldValidators<
       TFormData,
       DeepValue<TFormData, TFieldName>,
@@ -427,7 +427,7 @@ class FieldDirective extends AsyncDirective {
   #field?: AnyInternalFieldApi
   #unregister?: () => void
   #unsubscribe?: () => void
-  #selection?: readonly [any, any]
+  #selection?: readonly [any, any, boolean?]
 
   constructor(partInfo: PartInfo) {
     super(partInfo)
@@ -482,7 +482,8 @@ class FieldDirective extends AsyncDirective {
         const next = this.#select(field)
         if (
           this.#selection?.[0] === next[0] &&
-          this.#selection?.[1] === next[1]
+          this.#selection?.[1] === next[1] &&
+          this.#selection?.[2] === next[2]
         ) {
           return
         }
@@ -492,12 +493,9 @@ class FieldDirective extends AsyncDirective {
     }
   }
 
-  #select(field: AnyInternalFieldApi): readonly [any, any] {
+  #select(field: AnyInternalFieldApi): readonly [any, any, boolean?] {
     if (this.#isArrayField) {
-      return [
-        field.value.length,
-        (field.meta as InternalBaseFieldMeta)._arrayVersion,
-      ]
+      return selectArrayFieldState(field)
     }
     return [field.value, field.meta]
   }

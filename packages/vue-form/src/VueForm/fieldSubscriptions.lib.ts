@@ -1,10 +1,8 @@
+import { selectArrayFieldState } from '@tanstack/form-core/internals'
 import { shallow } from '@tanstack/vue-store'
 import { shallowRef, toRaw, watch } from 'vue'
 import type { ShallowRef } from 'vue'
-import type {
-  AnyInternalFieldApi,
-  InternalBaseFieldMeta,
-} from '@tanstack/form-core/internals'
+import type { AnyInternalFieldApi } from '@tanstack/form-core/internals'
 
 function createFieldSelection<TSelected>(
   fieldApi: ShallowRef<AnyInternalFieldApi>,
@@ -45,8 +43,5 @@ export function createValueFieldSubscription(
 export function createArrayFieldSubscription(
   fieldApi: ShallowRef<AnyInternalFieldApi>,
 ) {
-  return createFieldSelection(fieldApi, (field) => ({
-    length: field.value.length,
-    version: (field.meta as InternalBaseFieldMeta)._arrayVersion,
-  }))
+  return createFieldSelection(fieldApi, selectArrayFieldState)
 }

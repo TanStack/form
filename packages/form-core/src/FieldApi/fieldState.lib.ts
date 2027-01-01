@@ -52,6 +52,19 @@ export interface InternalFieldState extends PublicFieldState<any, any> {
   meta: InternalFieldMeta
 }
 
+// Keep the array flag separate so switching between 0 and [] also renders.
+export function selectArrayFieldState(
+  { value, meta }: Pick<InternalFieldState, 'value' | 'meta'>,
+  subscribeToMeta = false,
+) {
+  const isArray = Array.isArray(value)
+  return [
+    isArray ? value.length : value,
+    subscribeToMeta ? meta : meta._arrayVersion,
+    isArray,
+  ] as const
+}
+
 export interface FieldAtoms {
   store?: ReadonlyAtom<InternalFieldState>
   meta?: Atom<InternalBaseFieldMeta>

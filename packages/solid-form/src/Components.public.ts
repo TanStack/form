@@ -4,8 +4,8 @@ import type {
   SubmitMetaOf,
 } from '@tanstack/form-core/internals'
 import type {
+  DeepArrayKeys,
   DeepKeys,
-  DeepKeysWhereValueIncludes,
   DeepValue,
   ExtractSubfieldError,
   FieldApi,
@@ -182,10 +182,7 @@ export interface SolidFormArrayFieldComponent<
   TFieldComponents extends Record<string, Component<any>>,
 > {
   <
-    TFieldName extends DeepKeysWhereValueIncludes<
-      FormDataOf<TForm>,
-      Array<any>
-    >,
+    TFieldName extends DeepArrayKeys<FormDataOf<TForm>>,
     const TFieldValidators extends FieldValidators<
       FormDataOf<TForm>,
       DeepValue<FormDataOf<TForm>, TFieldName>,
@@ -259,7 +256,7 @@ export interface SolidFormGroupArrayFieldComponent<
   TFieldComponents extends Record<string, Component<any>>,
 > {
   <
-    TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
+    TFieldName extends DeepArrayKeys<TGroupValue>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       DeepValue<TGroupValue, TFieldName>,

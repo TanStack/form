@@ -4,8 +4,8 @@ import type {
   SubmitMetaOf,
 } from '@tanstack/form-core/internals'
 import type {
+  DeepArrayKeys,
   DeepKeys,
-  DeepKeysWhereValueIncludes,
   DeepValue,
   ExtractSubfieldError,
   FieldApi,
@@ -183,7 +183,7 @@ export type VueFormArrayFieldComponent<
   in out TForm,
   in out TFieldComponents extends Record<string, Component>,
 > = new <
-  TFieldName extends DeepKeysWhereValueIncludes<FormDataOf<TForm>, Array<any>>,
+  TFieldName extends DeepArrayKeys<FormDataOf<TForm>>,
   const TFieldValidators extends FieldValidators<
     FormDataOf<TForm>,
     DeepValue<FormDataOf<TForm>, TFieldName>,
@@ -311,7 +311,7 @@ export type VueFormGroupArrayFieldComponent<
   in out TForm,
   in out TFieldComponents extends Record<string, Component>,
 > = new <
-  TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
+  TFieldName extends DeepArrayKeys<TGroupValue>,
   const TFieldValidators extends FieldValidators<
     TGroupValue,
     DeepValue<TGroupValue, TFieldName>,

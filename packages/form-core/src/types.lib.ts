@@ -7,6 +7,26 @@ export type Merge<TPrevious, TNew> = Omit<TPrevious, keyof TNew> & TNew
 
 export type Mutable<T> = { -readonly [K in keyof T]: T[K] }
 
+/** Filters can read every array member, including fixed-length tuples. */
+// Only unknown falls through both the non-nullish and nullish branches.
+// This keeps FieldFilterValuesFn covariant in its read type.
+export type FieldArray<T> =
+  T extends NonNullable<unknown>
+    ? Extract<T, ReadonlyArray<unknown>>
+    : T extends null | undefined
+      ? never
+      : ReadonlyArray<unknown>
+
+/** Array members that can change length, including types like [string, ...string[]]. */
+export type VariableLengthArray<T> =
+  T extends ReadonlyArray<unknown>
+    ? number extends T['length']
+      ? T
+      : never
+    : unknown extends T
+      ? ReadonlyArray<unknown>
+      : never
+
 export type FormDataOf<TForm> = unknown extends TForm
   ? any
   : TForm extends FormApi<infer TFormData, any, any>

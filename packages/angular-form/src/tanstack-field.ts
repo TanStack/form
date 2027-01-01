@@ -6,8 +6,12 @@ import {
   input,
   signal,
 } from '@angular/core'
-import { InternalFormGroupApi } from '@tanstack/form-core/internals'
+import {
+  InternalFormGroupApi,
+  selectArrayFieldState,
+} from '@tanstack/form-core/internals'
 import type {
+  DeepArrayKeys,
   DeepKeys,
   DeepValue,
   ErrorVisibilityFn,
@@ -24,7 +28,6 @@ import type {
   AnyFieldApiOptions,
   AnyInternalFieldApi,
   AnyInternalFormApi,
-  InternalBaseFieldMeta,
 } from '@tanstack/form-core/internals'
 import type {
   AngularParentFormData,
@@ -230,7 +233,12 @@ abstract class TanStackFieldBase<
 
       const subscription = api.store.subscribe(() => {
         const next = this.selectRenderState(api)
-        if (previous[0] === next[0] && previous[1] === next[1]) return
+        if (
+          previous[0] === next[0] &&
+          previous[1] === next[1] &&
+          previous[2] === next[2]
+        )
+          return
         previous = next
         this.changeDetector.markForCheck()
       })
@@ -239,12 +247,11 @@ abstract class TanStackFieldBase<
     })
   }
 
-  private selectRenderState(api: AnyInternalFieldApi): readonly [any, any] {
+  private selectRenderState(
+    api: AnyInternalFieldApi,
+  ): readonly [any, any, boolean?] {
     if (this.isArrayField) {
-      return [
-        api.value.length,
-        (api.meta as InternalBaseFieldMeta)._arrayVersion,
-      ]
+      return selectArrayFieldState(api)
     }
 
     return [api.value, api.meta]
@@ -286,7 +293,7 @@ export class TanStackField<
 })
 export class TanStackArrayField<
   TSource extends AngularFieldSource,
-  const TFieldName extends DeepKeys<AngularFieldData<TSource>>,
+  const TFieldName extends DeepArrayKeys<AngularFieldData<TSource>>,
   TFieldValue extends DeepValue<AngularFieldData<TSource>, TFieldName>,
   const TFieldValidators extends FieldValidators<
     AngularFieldData<TSource>,

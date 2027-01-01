@@ -1,3 +1,4 @@
+import { selectArrayFieldState } from '@tanstack/form-core/internals'
 import { shallow } from '@tanstack/solid-store'
 import {
   createMemo,
@@ -10,7 +11,6 @@ import type { FieldApi, FieldApiOptions, FormApi } from '@tanstack/form-core'
 import type {
   AnyInternalFieldApi,
   AnyInternalFormApi,
-  InternalBaseFieldMeta,
 } from '@tanstack/form-core/internals'
 import type { Accessor } from 'solid-js'
 
@@ -119,10 +119,7 @@ export function createArrayField(
   const fieldApi = createInternalField(options)
   const arrayState = createFieldSelector(
     fieldApi,
-    (field) => ({
-      length: field.value.length,
-      version: (field.meta as InternalBaseFieldMeta)._arrayVersion,
-    }),
+    selectArrayFieldState,
     shallow,
   )
 
