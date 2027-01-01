@@ -91,6 +91,25 @@ describe('mutateMergeDeep', () => {
     expect(target).toStrictEqual({ a: [] })
   })
 
+  it('should replace non-plain objects instead of merging into them', () => {
+    const target = {
+      when: new Date('2025-01-01T00:00:00.000Z'),
+      tags: new Set(['old']),
+      pattern: /old/,
+    }
+    const source = {
+      when: new Date('2026-01-01T00:00:00.000Z'),
+      tags: new Set(['new']),
+      pattern: /new/,
+    }
+
+    mutateMergeDeep(target, source)
+
+    expect(target.when).toBe(source.when)
+    expect(target.tags).toBe(source.tags)
+    expect(target.pattern).toBe(source.pattern)
+  })
+
   it('Should merge two deeply nested objects', () => {
     const a = { a: { a: 1 } }
     const b = { a: { b: 2 } }

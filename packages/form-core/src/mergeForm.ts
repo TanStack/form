@@ -4,6 +4,12 @@ import type {
   FormValidateOrFn,
 } from './FormApi'
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (typeof value !== 'object' || value === null) return false
+  const proto = Object.getPrototypeOf(value)
+  return proto === Object.prototype || proto === null
+}
+
 function isValidKey(key: string | number | symbol): boolean {
   const dangerousProps = ['__proto__', 'constructor', 'prototype']
   return !dangerousProps.includes(String(key))
@@ -48,14 +54,11 @@ export function mutateMergeDeep(
       continue
     }
 
-    // Handle nested objects (type assertion to satisfy ESLint)
-    const isTargetObj = typeof targetValue === 'object' && targetValue !== null
-    const isSourceObj = typeof sourceValue === 'object' && sourceValue !== null
-    const areObjects =
-      isTargetObj &&
-      isSourceObj &&
-      !Array.isArray(targetValue) &&
-      !Array.isArray(sourceValue)
+    // Only merge plain objects recursively. Non-plain values (Date, Map,
+    // Set, RegExp, File, class instances, ...) carry their state outside
+    // own enumerable keys, so merging into them would silently keep the
+    // target value; replace them instead.
+    const areObjects = isPlainObject(targetValue) && isPlainObject(sourceValue)
 
     if (areObjects) {
       mutateMergeDeep(targetValue as object, sourceValue as object)
