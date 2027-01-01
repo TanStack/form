@@ -1,4 +1,5 @@
 import { defineFieldGroupRuntime } from './withFields.lib'
+import type { FieldComponentTree } from '../AppForm/helpers/fieldComponent.lib'
 import type {
   FieldGroupFieldBindings,
   FieldGroupFieldBindingsProps,
@@ -11,7 +12,6 @@ import type {
 import type { ReactNode } from 'react'
 import type { ReactTanStackFormComponents } from '../ReactForm/Components.public'
 import type { FieldGroupApi } from './FieldGroupApi.public'
-import type { ReactComponentTree } from '../AppForm/componentMap.public'
 import type { OmitProps } from '../utils.lib'
 
 declare const fieldGroupFieldsSymbol: unique symbol
@@ -24,7 +24,7 @@ export type FieldGroupFieldsOf<TFieldGroup> = TFieldGroup extends {
 
 export type ReactFieldGroup<
   TFields extends FieldGroupFields,
-  TFieldComponents extends ReactComponentTree = Record<never, never>,
+  TFieldComponents extends FieldComponentTree = Record<never, never>,
 > = FieldGroupApi<FieldGroupFieldData<TFields>, TFieldComponents> & {
   readonly [fieldGroupFieldsSymbol]: TFields
 }
@@ -35,7 +35,7 @@ export type FieldGroupFieldComponentsOf<TFieldGroup> =
     : never
 
 export type FieldGroupForm<
-  TFieldComponents extends ReactComponentTree = Record<never, never>,
+  TFieldComponents extends FieldComponentTree = Record<never, never>,
   TFormData = any,
 > = FormApi<TFormData, any, any> &
   ReactTanStackFormComponents<FormApi<TFormData, any, any>, TFieldComponents>
@@ -123,7 +123,7 @@ export type FieldGroupWithFieldsFn<
 
 export interface FieldGroupDefinition<
   TFields extends FieldGroupFields,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
 > {
   /**
    * The virtual field-group API injected into the component passed to
@@ -202,7 +202,7 @@ export interface FieldGroupDefinition<
 /**
  * Signature shared by `defineFieldGroup` and app-form field-group definers.
  */
-export type DefineFieldGroupFn<TFieldComponents extends ReactComponentTree> = <
+export type DefineFieldGroupFn<TFieldComponents extends FieldComponentTree> = <
   const TFields extends FieldGroupFields,
 >(
   defineFn: (helper: FieldGroupHelper) => TFields,

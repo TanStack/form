@@ -12,9 +12,8 @@ const { useAppForm } = createFormHook({
   formComponents: {},
 })
 
-export function MissingFormOwner() {
+export function StandaloneFormStatus() {
   const form = useAppForm({ defaultValues: { name: 'Alice' } })
-  const extraProps = { owner: form, label: 'Unowned status' }
 
-  return <Status {...extraProps} />
+  return <Status owner={form} />
 }

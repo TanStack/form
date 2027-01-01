@@ -82,3 +82,13 @@ class MistypedOptionsDefinition extends fieldComponent.generic({
 
 // @ts-expect-error the injected source must accept the specialized field
 MistypedOptionsDefinition.createComponent()
+
+declare function Profile<T extends string>(props: {
+  field: FormField<T> & { form: { state: { values: { name: string } } } }
+}): null
+
+fieldComponent.generic({
+  component: Profile,
+  // @ts-expect-error A generic component cannot require a specific form owner.
+  replaceProperty: 'field',
+})

@@ -166,7 +166,9 @@ Mount one `form.Field` per path. A field can unmount before its form, but must n
 
 ## Preserve the shared options contract
 
-If the application already uses `useAppForm`, keep that hook and derive the type from its `appFormOptions`. If a section uses a field control specific to that form, include `fieldComponents` in the shared options so `TanStackForm<typeof options>` carries both shared and local controls. A control added only at the parent's `useAppForm` call is missing from the section's options type.
+If the application already uses `useAppForm`, keep that hook and derive the type from its `appFormOptions`. If you register controls just for this form, put them all in `fieldComponents` in the shared options, even when a section uses only the hook's controls. Controls added only at the parent's `useAppForm` call are missing from that type.
+
+If two forms register a control under the same name, make sure they agree on field injection, value types, and required props.
 
 Use `TanStackForm<typeof appFormOptions>` (the helper itself) for a component that only needs shared form components such as `form.SubmitButton`. Forms from that hook can have different field controls, so this type does not require a particular field component map. Read [app forms](../app-forms/SKILL.md) when registering controls or sharing application defaults; ordinary component extraction does not require a registry.
 

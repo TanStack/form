@@ -9,7 +9,17 @@ import type { ReactFormArrayFieldProps } from '../ReactForm/Components.public'
 import type { InternalReactFormApi } from '../ReactForm/ReactFormApi.lib'
 
 type AnyFieldComponent = FunctionComponent<
-  ReactFormArrayFieldProps<any, any, any, any, never, any, any, any, any>
+  ReactFormArrayFieldProps<
+    any,
+    any,
+    any,
+    any,
+    never,
+    any,
+    any,
+    Record<never, never>,
+    any
+  >
 >
 
 export function createFieldWithContext(

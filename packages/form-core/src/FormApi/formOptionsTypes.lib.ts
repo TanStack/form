@@ -1,3 +1,4 @@
+import type { Merge } from '../types.lib'
 import type { FormOptions } from './formOptions.public'
 import type { Editable, InferUnion } from '../utils.public'
 
@@ -75,7 +76,7 @@ export type LooseSchemaFormOptions<
   TValidators,
   TSubmitReturn,
   TSubmitMeta = undefined,
-> = Omit<
+> = Merge<
   FormOptions<
     InferUnion<TFormData, TSchemaInput>,
     TValidatorConfig,
@@ -84,7 +85,7 @@ export type LooseSchemaFormOptions<
     unknown,
     TSubmitMeta
   >,
-  'defaultValues'
-> & {
-  defaultValues: TFormData
-}
+  {
+    defaultValues: TFormData
+  }
+>

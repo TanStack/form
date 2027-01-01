@@ -226,7 +226,7 @@ skills:
     covers:
       - createFormHook
       - optional field and form component registration
-      - per-form fieldComponents on useAppForm and appFormOptions
+      - hook registration by default and optional per-form fieldComponents in shared options when available
       - getFormHookHelpers
       - fieldComponent.create and fieldComponent.generic
       - formHook.namespace for field and form components
@@ -253,10 +253,10 @@ skills:
         source: packages/react-form/tests/public/field-components/FieldComponents.test-d.tsx
         priority: HIGH
         status: active
-      - mistake: Render injected controls without an owning field or form context
-        mechanism: A control accessed through a field needs that field above it. Prepared form components need an owning form provider.
-        correct_pattern: Render bound controls below their field, pass the field to imported controls, and render form controls through the form or below its provider.
-        source: docs/framework/react/guides/form-components.md
+      - mistake: Assume imported controls always receive the field or form
+        mechanism: Direct calls preserve the original props. Prepared form components inherit the nearest form only when the selected prop is absent.
+        correct_pattern: Pass the field or form directly to imported controls. Render bound field controls below their field and use form.Component to supply the form to descendants.
+        source: packages/react-form/tests/public/form-components/InheritedFormComponents.tsx
         priority: HIGH
         status: active
       - mistake: Treat explicit undefined like an omitted listener or invalid-submit callback

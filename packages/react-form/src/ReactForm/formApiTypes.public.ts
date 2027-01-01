@@ -1,12 +1,10 @@
+import type { FieldComponentTree } from '../AppForm/helpers/fieldComponent.lib'
 import type { ReactTanStackFormComponents } from './Components.public'
-import type {
-  AnyReactFormComponentMap,
-  ReactComponentTree,
-} from '../AppForm/componentMap.public'
+import type { AnyReactFormComponentMap } from '../AppForm/componentMap.public'
 
 type ExtendedFormApi<
   TForm,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
 > = TForm & ReactTanStackFormComponents<TForm, TFieldComponents>
 
 export type InferredFormApi<

@@ -1,6 +1,7 @@
 import React from 'react'
 import { FieldContext } from './contexts.lib'
 import { namespaceSymbol } from './helpers/fieldComponent.lib'
+import { renderWithRef } from './helpers/helperFactories.lib'
 import type { ReactComponentTree } from './componentMap.public'
 import type { AnyInternalFieldApi } from '@tanstack/form-core/internals'
 import type { FunctionComponent } from 'react'
@@ -25,11 +26,7 @@ function bindFieldComponent(
     return (
       // eslint-disable-next-line @eslint-react/no-context-provider -- Support React 18.
       <FieldContext.Provider value={field}>
-        {ref === null ? (
-          <Component {...props} />
-        ) : (
-          <Component {...props} ref={ref} />
-        )}
+        {renderWithRef(Component, props, ref)}
       </FieldContext.Provider>
     )
   })

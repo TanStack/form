@@ -1,4 +1,5 @@
 import { createServerSubmitImpl } from './formServerState.lib'
+import type { Merge } from '../types.lib'
 import type { SubmitResetFn } from './FormApi.public'
 import type { ParsedValidationResult } from '../validation/results/errors.lib'
 import type {
@@ -29,9 +30,12 @@ type ServerOutputValidators<TValidators extends ReadonlyArray<unknown>> = {
   }
     ? [SkipServerTrigger<TTrigger>] extends [never]
       ? undefined
-      : Omit<TValidators[K], 'skipOnSubmit'> & {
-          skipOnSubmit: SkipServerTrigger<TTrigger>
-        }
+      : Merge<
+          TValidators[K],
+          {
+            skipOnSubmit: SkipServerTrigger<TTrigger>
+          }
+        >
     : undefined
 }
 

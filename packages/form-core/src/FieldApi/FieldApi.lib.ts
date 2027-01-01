@@ -80,10 +80,10 @@ import type {
 import type { ClientValidationRun } from '../pipeline/validation/clientValidation.lib'
 import type { FieldValidationOptions } from '../pipeline/validation/ownerValidation.lib'
 import type { PipelineResult } from '../pipeline/state.lib'
-import type { FieldEventOptions } from '../types.lib'
+import type { FieldEventOptions, Merge } from '../types.lib'
 import type { FieldErrors } from '../validation/state.public'
 
-export type AnyFieldApiOptions = Omit<
+export type AnyFieldApiOptions = Merge<
   FieldApiOptions<
     any,
     any,
@@ -94,12 +94,12 @@ export type AnyFieldApiOptions = Omit<
     any,
     any
   >,
-  'listeners'
-> & {
-  // error types would become something like `ValidationIssue[]` for adapter compat.
-  // breaks our intended internal usage, though.
-  listeners?: FieldListeners<any, any, any, any, any, any>
-}
+  {
+    // error types would become something like `ValidationIssue[]` for adapter compat.
+    // breaks our intended internal usage, though.
+    listeners?: FieldListeners<any, any, any, any, any, any>
+  }
+>
 export type AnyFieldValidator = FieldValidator<any, any, any, any>
 
 export interface DefaultValueCacheEntry {

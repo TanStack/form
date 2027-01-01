@@ -16,17 +16,19 @@ const PreparedSummary = formComponent.create({
   replaceProperty: 'owner',
 })
 
-function PreparedSummaries() {
+function PreparedSummaries({ form }: { form: TanStackForm }) {
   return (
     <>
+      <PreparedSummary owner={form} variant="label" label="Save" />
+      <PreparedSummary owner={form} variant="icon" icon="save" />
+      {/* @ts-expect-error standalone calls require an owner even inside a registered component */}
       <PreparedSummary variant="label" label="Save" />
-      <PreparedSummary variant="icon" icon="save" />
       {/* @ts-expect-error preparation preserves the required label */}
-      <PreparedSummary variant="label" />
+      <PreparedSummary owner={form} variant="label" />
       {/* @ts-expect-error preparation preserves the required icon */}
-      <PreparedSummary variant="icon" />
+      <PreparedSummary owner={form} variant="icon" />
       {/* @ts-expect-error the label variant does not accept icon props */}
-      <PreparedSummary variant="label" icon="save" />
+      <PreparedSummary owner={form} variant="label" icon="save" />
     </>
   )
 }
@@ -41,7 +43,7 @@ function DiscriminatedFormProps() {
 
   return (
     <>
-      <form.PreparedSummaries />
+      <form.PreparedSummaries form={form} />
       <form.Summary variant="label" label="Save" />
       <form.Summary variant="icon" icon="save" />
       {/* @ts-expect-error binding preserves the required label */}
