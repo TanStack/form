@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
 import { TanStackField, formOptions, injectForm } from '../../../src/index'
-import type { AngularForm } from '../../../src/index'
+import type { TanStackForm } from '../../../src/index'
 
 const personFormOptions = formOptions({
   defaultValues: { firstName: '', lastName: 'Lovelace' },
@@ -23,7 +23,7 @@ const personFormOptions = formOptions({
   `,
 })
 class ChildForm {
-  form = input.required<AngularForm<typeof personFormOptions>>()
+  form = input.required<TanStackForm<typeof personFormOptions>>()
 }
 
 @Component({

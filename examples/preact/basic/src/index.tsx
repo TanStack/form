@@ -1,10 +1,10 @@
 import { useForm } from '@tanstack/preact-form'
 import { render } from 'preact'
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { ReadonlyFormField } from '@tanstack/preact-form'
 import './index.css'
 
 interface FieldInfoProps {
-  field: PreactFormField
+  field: ReadonlyFormField
 }
 function FieldError({ field }: FieldInfoProps) {
   return (

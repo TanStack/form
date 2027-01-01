@@ -80,7 +80,7 @@ export function ProfileEditor() {
 
 `formContext.create(options)` supplies a type contract. It does not create a form, validate values, or apply options at runtime. The form is still created by `useForm` or `useAppForm`.
 
-The provider's `form` prop and the returned hook use `ReactForm<typeof options>`. Keep options in a typed declaration so descendants retain field paths and value types. If descendants use a form-specific field control, include `fieldComponents` in the application's `appFormOptions` call. Pass the resulting options to both `formContext.create` and `useAppForm` so descendants see the same controls as the parent.
+The provider's `form` prop and the returned hook use `TanStackForm<typeof options>`. Keep options in a typed declaration so descendants retain field paths and value types. If descendants use a form-specific field control, include `fieldComponents` in the application's `appFormOptions` call. Pass the resulting options to both `formContext.create` and `useAppForm` so descendants see the same controls as the parent.
 
 Include `onSubmitMeta` in those shared options when descendants need typed submission actions. The provider and hook retain the shared form's `handleSubmit` metadata type. Follow the [shared options contract](../splitting-forms/SKILL.md#preserve-the-shared-options-contract) when defining that type.
 

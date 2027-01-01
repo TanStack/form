@@ -14,6 +14,7 @@ sources:
   - TanStack/form:INVARIANTS.md
   - TanStack/form:docs/framework/react/guides/array-fields.md
   - TanStack/form:docs/arrays.md
+  - TanStack/form:examples/react/ui-integration-dnd-kit/src/singleList/index.tsx
   - TanStack/form:packages/react-form/src/ReactForm/Components.public.ts
   - TanStack/form:packages/react-form/tests/public/array-field-subscriptions/*
   - TanStack/form:packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts

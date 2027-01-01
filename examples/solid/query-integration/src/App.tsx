@@ -6,10 +6,11 @@ import {
 } from '@tanstack/solid-query'
 import { createForm } from '@tanstack/solid-form'
 import { db, sleep } from './mock-db'
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { ReadonlyFormField } from '@tanstack/solid-form'
 import type { StoredUser } from './mock-db'
 
-function FieldInfo(props: { field: SolidFormField }) {
+function FieldInfo(props: { field: Accessor<ReadonlyFormField> }) {
   return (
     <>
       <Show when={props.field().meta.isInvalid}>

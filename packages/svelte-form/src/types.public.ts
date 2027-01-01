@@ -12,7 +12,7 @@ import type {
   SvelteComponentTree,
   SvelteFormComponentMap,
 } from './AppForm/componentMap.public.js'
-import type { TanStackFormApi } from './SvelteForm/formApiTypes.public.js'
+import type { InferredFormApi } from './SvelteForm/formApiTypes.public.js'
 
 type ComponentOrDefault<TComponents> =
   TComponents extends AnySvelteFormComponentMap
@@ -37,7 +37,7 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
     infer TComponents,
     infer TSubmitMeta
   >
-    ? TanStackFormApi<
+    ? InferredFormApi<
         FormApi<
           TFormData,
           GetSharedFormErrorTypes<TFormValidators, TSubmitReturn>,
@@ -48,78 +48,55 @@ type OptionsInferredForm<TOptions extends AnyFormOptions> =
     : never
 
 /**
- * A type helper for forms passed to reusable Svelte components.
+ * A type helper for forms passed to Svelte components or utility functions.
  *
- * Use `SvelteForm` to accept any Svelte form. If the component needs
- * specific fields, use `SvelteForm<typeof options>` to preserve the field
- * names and value types inferred from `formOptions`.
+ * Use `TanStackForm` without a type argument to accept any form from
+ * `createForm` or `createAppForm`.
  *
- * @typeParam TOptions - The type of a reusable options object or of the
- * `appFormOptions` function returned by `createFormHook`.
+ * @typeParam TOptions - The type of the form options or the hook's
+ * `appFormOptions` function.
+ *
+ * - Pass `typeof options` to infer field names and value types from the options
+ *   returned by `formOptions` or `appFormOptions`.
+ * - Pass `typeof appFormOptions` to access the hook's
+ *   registered form components even when forms have different fields.
  *
  * @example
- * ```ts
- * // A reset button can reset any Svelte form.
- * type ResetButtonProps = { form: SvelteForm }
+ * ```svelte
+ * <script lang="ts">
+ *   const options = formOptions({ defaultValues: { name: '' } })
  *
- * // A profile editor needs a specific form
- * const profileOptions = formOptions({ defaultValues: { name: '' } })
- * type ProfileProps = { form: SvelteForm<typeof profileOptions> }
+ *   type MyForm = TanStackForm<typeof options>
+ *
+ *   const { form }: { form: MyForm } = $props()
+ * </script>
+ *
+ * <p>Hello, {form.state.values.name.trim() || 'guest'}!</p>
  * ```
  */
-export type SvelteForm<
+export type TanStackForm<
   TOptions extends AnyFormOptions | FormOptionsApi<unknown> = any,
 > = unknown extends TOptions
-  ? TanStackFormApi<FormApi<any, any, any>, SharedFormComponentMap>
+  ? InferredFormApi<FormApi<any, any, any>, SharedFormComponentMap>
   : TOptions extends AnyFormOptions
     ? OptionsInferredForm<TOptions>
     : TOptions extends FormOptionsApi<infer TComponents>
-      ? TanStackFormApi<
+      ? InferredFormApi<
           FormApi<any, any, any>,
           SharedFormComponentMap<TComponents>
         >
       : never
 
 /**
- * A type helper for fields passed to reusable Svelte components.
- *
- * The field can come from any form, as long as its value matches the specified
- * type. Omit the type argument to accept any field value.
- *
- * @typeParam TValue - The field value type accepted by the component.
- *
- * @example
- * ```svelte
- * <script lang="ts">
- *   // Accepts a field with any value type.
- *   const { field }: { field: SvelteFormField } = $props()
- * </script>
- * ```
- *
- * @example
- * ```svelte
- * <script lang="ts">
- *   // Accepts a boolean field.
- *   const { field }: { field: SvelteFormField<boolean> } = $props()
- * </script>
- * ```
- */
-export type SvelteFormField<TValue = any> = FieldApi<
-  TValue,
-  any,
-  FormApi<any, any, any>
->
-
-/**
  * The core form API for any form value and error types.
  *
- * @deprecated Use {@link SvelteForm} for Svelte form annotations.
+ * @deprecated Use {@link TanStackForm} for Svelte form annotations.
  */
 export type AnyFormApi = FormApi<any, any, any>
 
 /**
  * A core field API for any field name, value, and error types.
  *
- * @deprecated Use {@link SvelteFormField} for Svelte field annotations.
+ * @deprecated Use `ReadonlyFormField` for readers or `FormField` for editors.
  */
 export type AnyFieldApi = FieldApi<any, any, FormApi<any, any, any>>

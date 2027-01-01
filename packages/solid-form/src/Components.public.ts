@@ -27,8 +27,8 @@ type ExactFieldBrand<out TValue> = {
   readonly __tanstackFieldExactType: TValue
 }
 
-type AcceptsFieldBrand<out TAcceptedValue> = {
-  readonly __tanstackFieldAcceptsType: TAcceptedValue
+type AcceptsFieldBrand<out TField> = {
+  readonly __tanstackFieldAcceptsType: TField
 }
 
 type CompatibleFieldKey<TKey, TComponent, TTargetValue> =
@@ -38,8 +38,8 @@ type CompatibleFieldKey<TKey, TComponent, TTargetValue> =
         ? TKey
         : never
       : never
-    : TComponent extends AcceptsFieldBrand<infer TLoose>
-      ? [TTargetValue] extends [TLoose]
+    : TComponent extends AcceptsFieldBrand<infer TField>
+      ? Accessor<FieldApi<TTargetValue, any, any>> extends TField
         ? TKey
         : never
       : TKey
@@ -60,13 +60,11 @@ type FilteredFieldComponents<
 type FieldComponentsMatchingType<
   TFieldComponents extends Record<string, Component<any>>,
   TTargetValue,
-> = unknown extends TTargetValue
+> = string extends keyof TFieldComponents
   ? TFieldComponents
-  : string extends keyof TFieldComponents
-    ? TFieldComponents
-    : FilteredFieldComponents<TFieldComponents, TTargetValue>
+  : FilteredFieldComponents<TFieldComponents, TTargetValue>
 
-export type TanStackFieldApi<
+export type InferredFieldApi<
   TFieldValue,
   TFieldError,
   TForm,
@@ -119,7 +117,7 @@ export interface SolidFormFieldProps<
   NoInfer<TSubmitMeta>
 > {
   children: (
-    fieldApi: TanStackFieldApi<
+    fieldApi: InferredFieldApi<
       TFieldValue,
       ToFieldError<NoInfer<TFieldValidators>, TInheritedFieldError>,
       FormApi<TFormData, TFormError, TSubmitMeta>,

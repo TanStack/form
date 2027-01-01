@@ -5,16 +5,13 @@ import { useState } from 'preact/hooks'
 import { z } from 'zod'
 import { createFormHook, getFormHookHelpers, useForm } from '../src'
 import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
-import type { PreactFormField } from '../src'
+import type { FormField, ReadonlyFormField } from '../src'
 
-function FieldNameComp(props: { field: PreactFormField<string> }) {
+function FieldNameComp(props: { field: ReadonlyFormField<string> }) {
   return <span data-testid="app-field-name">{props.field.name}</span>
 }
 
-function TextFieldComp(props: {
-  field: PreactFormField<string>
-  label: string
-}) {
+function TextFieldComp(props: { field: FormField<string>; label: string }) {
   return (
     <label>
       {props.label}

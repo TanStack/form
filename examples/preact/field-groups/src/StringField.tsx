@@ -1,8 +1,8 @@
 import { FieldError } from './FieldError'
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { FormField } from '@tanstack/preact-form'
 
 interface StringFieldProps {
-  field: PreactFormField<string>
+  field: FormField<string>
   label: string
 }
 

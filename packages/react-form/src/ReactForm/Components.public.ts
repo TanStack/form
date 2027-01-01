@@ -127,7 +127,7 @@ type FieldComponentsMatchingType<
   ? TFieldComponents
   : FilteredFieldComponents<TFieldComponents, TField>
 
-export type TanStackFieldApi<
+export type InferredFieldApi<
   TFieldValue,
   TFieldError,
   TForm,
@@ -187,7 +187,7 @@ export interface ReactFormFieldProps<
   NoInfer<TSubmitMeta>
 > {
   children: (
-    fieldApi: TanStackFieldApi<
+    fieldApi: InferredFieldApi<
       TFieldValue,
       NoInfer<ToFieldError<TFieldValidators, TInheritedFieldError>>,
       FormApi<TFormData, TFormError, TSubmitMeta>,

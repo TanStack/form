@@ -1,12 +1,12 @@
 import React, { Suspense, lazy, memo } from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactForm } from '../../../src'
+import type { TanStackForm } from '../../../src'
 
 function Notice({ message }: { message: string }) {
   return <p>{message}</p>
 }
 
-function FormStatus({ form }: { form: ReactForm }) {
+function FormStatus({ form }: { form: TanStackForm }) {
   return (
     <form.Subscribe selector={(state) => state.isDirty}>
       {(isDirty) => (

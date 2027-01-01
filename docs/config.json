@@ -323,8 +323,8 @@
           "label": "react",
           "children": [
             {
-              "label": "ReactForm<TOptions>",
-              "to": "framework/react/reference/type-aliases/ReactForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/react/reference/type-aliases/TanStackForm"
             },
             {
               "label": "FormField<T>",
@@ -340,12 +340,16 @@
           "label": "preact",
           "children": [
             {
-              "label": "PreactForm<TOptions>",
-              "to": "framework/preact/reference/type-aliases/PreactForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/preact/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "PreactFormField<TValue>",
-              "to": "framework/preact/reference/type-aliases/PreactFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         },
@@ -353,12 +357,16 @@
           "label": "vue",
           "children": [
             {
-              "label": "VueForm<TOptions>",
-              "to": "framework/vue/reference/type-aliases/VueForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/vue/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "VueFormField<TValue>",
-              "to": "framework/vue/reference/type-aliases/VueFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         },
@@ -366,12 +374,16 @@
           "label": "angular",
           "children": [
             {
-              "label": "AngularForm<TOptions>",
-              "to": "framework/angular/reference/type-aliases/AngularForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/angular/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "AngularFormField<TValue>",
-              "to": "framework/angular/reference/type-aliases/AngularFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         },
@@ -379,12 +391,16 @@
           "label": "solid",
           "children": [
             {
-              "label": "SolidForm<TOptions>",
-              "to": "framework/solid/reference/type-aliases/SolidForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/solid/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "SolidFormField<TValue>",
-              "to": "framework/solid/reference/type-aliases/SolidFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         },
@@ -392,12 +408,16 @@
           "label": "lit",
           "children": [
             {
-              "label": "LitForm<TOptions>",
-              "to": "framework/lit/reference/type-aliases/LitForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/lit/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "LitFormField<TValue>",
-              "to": "framework/lit/reference/type-aliases/LitFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         },
@@ -405,12 +425,16 @@
           "label": "svelte",
           "children": [
             {
-              "label": "SvelteForm<TOptions>",
-              "to": "framework/svelte/reference/type-aliases/SvelteForm"
+              "label": "TanStackForm<TOptions>",
+              "to": "framework/svelte/reference/type-aliases/TanStackForm"
             },
             {
-              "label": "SvelteFormField<TValue>",
-              "to": "framework/svelte/reference/type-aliases/SvelteFormField"
+              "label": "FormField<T>",
+              "to": "reference/type-aliases/FormField"
+            },
+            {
+              "label": "ReadonlyFormField<T>",
+              "to": "reference/type-aliases/ReadonlyFormField"
             }
           ]
         }

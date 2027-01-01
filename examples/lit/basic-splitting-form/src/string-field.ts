@@ -1,8 +1,8 @@
 import { html } from 'lit'
 import { fieldError } from './field-error'
-import type { LitFormField } from '@tanstack/lit-form'
+import type { FormField } from '@tanstack/lit-form'
 
-export function stringField(field: LitFormField<string>, label: string) {
+export function stringField(field: FormField<string>, label: string) {
   return html`
     <label class=${field.meta.isValidating ? 'validating' : ''}>
       <span>${label}</span>

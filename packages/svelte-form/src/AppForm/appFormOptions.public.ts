@@ -147,7 +147,7 @@ type InferredAppFormOptions<
 /**
  * The type of the `appFormOptions` helper returned by `createFormHook`.
  *
- * Use `SvelteForm<typeof options>` to type a child component's form prop.
+ * Use `TanStackForm<typeof options>` to type a child component's form prop.
  * It includes the form and field components registered with the hook and
  * any field components you add in `options`.
  *
@@ -181,7 +181,7 @@ export interface AppFormOptionsApi<out TComponents> {
    *
    * <script lang="ts">
    *   // Accept a form created with these options.
-   *   type BookingForm = SvelteForm<typeof bookingOptions>
+   *   type BookingForm = TanStackForm<typeof bookingOptions>
    *   let { form }: { form: BookingForm } = $props()
    * </script>
    *

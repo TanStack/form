@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { SvelteFormField } from '../../../src/index.js'
+  import type { FormField } from '../../../src/index.js'
 
-  const { field }: { field: SvelteFormField<string> } = $props()
+  const { field }: { field: FormField<string> } = $props()
 
   export function clear() {
     field.handleChange('')

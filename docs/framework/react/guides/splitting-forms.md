@@ -235,7 +235,7 @@ know which form options to expect:
 
 ```ts file="FormOptions.ts"
 import { formOptions } from '@tanstack/react-form'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 export const sharedOptions = formOptions({
   // Shared options should include default values
@@ -245,7 +245,7 @@ export const sharedOptions = formOptions({
 })
 
 // Get the form's type from these options
-export type SharedForm = ReactForm<typeof sharedOptions>
+export type SharedForm = TanStackForm<typeof sharedOptions>
 ```
 
 Each section can now accept a form with this type:

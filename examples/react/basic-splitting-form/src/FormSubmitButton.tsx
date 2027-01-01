@@ -1,7 +1,7 @@
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 interface FormSubmitButtonProps {
-  form: ReactForm
+  form: TanStackForm
 }
 
 export function FormSubmitButton(props: FormSubmitButtonProps) {

@@ -1,5 +1,5 @@
 import { appFormOptions } from '../../hooks/form'
-import type { SolidForm } from '@tanstack/solid-form'
+import type { TanStackForm } from '@tanstack/solid-form'
 
 export const peopleFormOpts = appFormOptions({
   defaultValues: {
@@ -49,4 +49,4 @@ export const peopleFormOpts = appFormOptions({
   ],
 })
 
-export type PeopleForm = SolidForm<typeof peopleFormOpts>
+export type PeopleForm = TanStackForm<typeof peopleFormOpts>

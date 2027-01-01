@@ -1,9 +1,9 @@
 <script lang="ts">
   import { untrack } from 'svelte'
-  import type { SvelteFormField } from '../../src/index.js'
+  import type { ReadonlyFormField } from '../../src/index.js'
 
   interface Props {
-    field: SvelteFormField<Array<{ name: string }>>
+    field: ReadonlyFormField<Array<{ name: string }>>
   }
 
   const { field }: Props = $props()

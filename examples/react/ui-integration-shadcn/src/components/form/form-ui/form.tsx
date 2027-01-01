@@ -1,11 +1,11 @@
 import { formComponent } from '../helpers'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 import type { ComponentProps, SubmitEvent } from 'react'
 
 function TanStackFormElementComponent({
   formApi,
   ...props
-}: ComponentProps<'form'> & { formApi: ReactForm }) {
+}: ComponentProps<'form'> & { formApi: TanStackForm }) {
   function defaultHandler(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     event.stopPropagation()

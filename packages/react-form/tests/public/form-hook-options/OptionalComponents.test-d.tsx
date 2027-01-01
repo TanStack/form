@@ -1,7 +1,7 @@
 import React from 'react'
 import { expectTypeOf } from 'vitest'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactForm, ReadonlyFormField } from '../../../src'
+import type { TanStackForm, ReadonlyFormField } from '../../../src'
 
 // @ts-expect-error the options object is required, even with no components
 createFormHook()
@@ -12,11 +12,11 @@ const defaultsOnly = createFormHook({
 })
 
 expectTypeOf<
-  keyof ReactForm<typeof emptyOptions.appFormOptions>
->().toEqualTypeOf<keyof ReactForm>()
+  keyof TanStackForm<typeof emptyOptions.appFormOptions>
+>().toEqualTypeOf<keyof TanStackForm>()
 expectTypeOf<
-  keyof ReactForm<typeof defaultsOnly.appFormOptions>
->().toEqualTypeOf<keyof ReactForm>()
+  keyof TanStackForm<typeof defaultsOnly.appFormOptions>
+>().toEqualTypeOf<keyof TanStackForm>()
 
 function TextInput({
   field,
@@ -28,7 +28,7 @@ function TextInput({
   return <input aria-label={label} value={field.value} readOnly />
 }
 
-function Submit({ form, label }: { form: ReactForm; label: string }) {
+function Submit({ form, label }: { form: TanStackForm; label: string }) {
   return <button onClick={() => void form.handleSubmit()}>{label}</button>
 }
 

@@ -3,7 +3,7 @@ import { isSortable, useSortable } from '@dnd-kit/react/sortable'
 import { formOptions, useForm } from '@tanstack/react-form'
 import { createItem, initialItems } from '../sharedForm'
 import type { DragEndEvent } from '@dnd-kit/react'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 const singleListFormOptions = formOptions({
   defaultValues: {
@@ -11,7 +11,7 @@ const singleListFormOptions = formOptions({
   },
 })
 
-type SingleListForm = ReactForm<typeof singleListFormOptions>
+type SingleListForm = TanStackForm<typeof singleListFormOptions>
 
 interface SingleListItemProps {
   form: SingleListForm

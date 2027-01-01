@@ -890,7 +890,7 @@ To register a field component for a single form, add `fieldComponents` to that f
 ```ts
 import { createFormHook } from '@tanstack/react-form'
 import { DatePicker } from './DatePicker'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 const { appFormOptions } = createFormHook({ fieldComponents: {} })
 
@@ -901,7 +901,7 @@ const sharedOpts = appFormOptions({
   },
 })
 
-export type SharedForm = ReactForm<typeof sharedOpts>
+export type SharedForm = TanStackForm<typeof sharedOpts>
 ```
 
 ## Full example

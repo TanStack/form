@@ -1,7 +1,7 @@
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { ReadonlyFormField } from '@tanstack/preact-form'
 
 interface FieldInfoProps {
-  field: PreactFormField
+  field: ReadonlyFormField
 }
 
 export function FieldError({ field }: FieldInfoProps) {

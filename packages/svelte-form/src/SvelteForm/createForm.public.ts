@@ -8,7 +8,7 @@ import type {
   FormOptions,
   GetFormErrorTypes,
 } from '@tanstack/form-core'
-import type { TanStackFormApi } from './formApiTypes.public.js'
+import type { InferredFormApi } from './formApiTypes.public.js'
 import type { DefaultSvelteFormComponentMap } from '../AppForm/componentMap.public.js'
 
 /**
@@ -38,7 +38,7 @@ export type CreateForm = <
     unknown,
     TSubmitMeta
   >,
-) => TanStackFormApi<
+) => InferredFormApi<
   FormApi<
     TFormData,
     GetFormErrorTypes<TValidators, TSubmitReturn>,

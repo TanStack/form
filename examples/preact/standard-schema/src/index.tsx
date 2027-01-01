@@ -7,9 +7,9 @@ import { z } from 'zod'
 
 import { useForm } from '@tanstack/preact-form'
 
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { ReadonlyFormField } from '@tanstack/preact-form'
 
-function FieldInfo({ field }: { field: PreactFormField }) {
+function FieldInfo({ field }: { field: ReadonlyFormField }) {
   return (
     <>
       {field.meta.isTouched && field.meta.isInvalid ? (

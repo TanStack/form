@@ -1,6 +1,6 @@
-import type { SolidForm } from '@tanstack/solid-form'
+import type { TanStackForm } from '@tanstack/solid-form'
 
-export function FormSubmitButton(props: { form: SolidForm }) {
+export function FormSubmitButton(props: { form: TanStackForm }) {
   return (
     <props.form.Subscribe
       selector={(state) => [state.canSubmit, state.isSubmitting] as const}

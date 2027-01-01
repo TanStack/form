@@ -1,10 +1,10 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactForm } from '../../../src'
+import type { TanStackForm } from '../../../src'
 
 type SummaryProps =
-  | { owner: ReactForm; variant: 'label'; label: string }
-  | { owner: ReactForm; variant: 'icon'; icon: string }
+  | { owner: TanStackForm; variant: 'label'; label: string }
+  | { owner: TanStackForm; variant: 'icon'; icon: string }
 
 function Summary(props: SummaryProps) {
   return props.variant === 'label' ? props.label : props.icon

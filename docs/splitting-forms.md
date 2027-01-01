@@ -17,7 +17,7 @@ form, while extracted sections can import the same form type.
 
 # React
 
-React's `ReactForm` derives the form prop from the shared options. The
+React's `TanStackForm` derives the form prop from the shared options. The
 result keeps the field names and values available to `form.Field` in the
 extracted component.
 
@@ -25,7 +25,7 @@ extracted component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/react-form'
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -37,7 +37,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = ReactForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```tsx file="AddressFields.tsx"
@@ -95,7 +95,7 @@ export function ProfileForm() {
 
 # Preact
 
-Preact's `PreactForm` derives the form prop from the shared options. The
+Preact's `TanStackForm` derives the form prop from the shared options. The
 result keeps the field names and values available to `form.Field` in the
 extracted component.
 
@@ -103,7 +103,7 @@ extracted component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/preact-form'
-import type { PreactForm } from '@tanstack/preact-form'
+import type { TanStackForm } from '@tanstack/preact-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -115,7 +115,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = PreactForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```tsx file="AddressFields.tsx"
@@ -170,7 +170,7 @@ export function ProfileForm() {
 
 # Vue
 
-Vue's `VueForm` derives the form prop from the shared options. The result
+Vue's `TanStackForm` derives the form prop from the shared options. The result
 keeps the field names and values available to `form.Field` in the extracted
 component.
 
@@ -178,7 +178,7 @@ component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/vue-form'
-import type { VueForm } from '@tanstack/vue-form'
+import type { TanStackForm } from '@tanstack/vue-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -190,7 +190,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = VueForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```vue file="AddressFields.vue"
@@ -244,7 +244,7 @@ const form = useForm({
 
 # Angular
 
-Angular's `AngularForm` derives the form input from the shared options. The
+Angular's `TanStackForm` derives the form input from the shared options. The
 result keeps the field names and values available to `TanStackField` in the
 extracted component.
 
@@ -252,7 +252,7 @@ extracted component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/angular-form'
-import type { AngularForm } from '@tanstack/angular-form'
+import type { TanStackForm } from '@tanstack/angular-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -264,7 +264,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = AngularForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```ts file="address-fields.component.ts"
@@ -328,7 +328,7 @@ export class ProfileFormComponent {
 
 # Solid
 
-Solid's `SolidForm` derives the form prop from the shared options. The
+Solid's `TanStackForm` derives the form prop from the shared options. The
 result keeps the field names and values available to `form.Field` in the
 extracted component.
 
@@ -336,7 +336,7 @@ extracted component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/solid-form'
-import type { SolidForm } from '@tanstack/solid-form'
+import type { TanStackForm } from '@tanstack/solid-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -348,7 +348,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = SolidForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```tsx file="AddressFields.tsx"
@@ -403,7 +403,7 @@ export function ProfileForm() {
 
 # Lit
 
-Lit’s `LitForm` derives a controller type from the shared options. The
+Lit’s `TanStackForm` derives a controller type from the shared options. The
 result keeps the field names and values available to the controller's `field`
 method in the extracted render function.
 
@@ -411,7 +411,7 @@ method in the extracted render function.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/lit-form'
-import type { LitForm } from '@tanstack/lit-form'
+import type { TanStackForm } from '@tanstack/lit-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -423,7 +423,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = LitForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```ts file="address-fields.ts"
@@ -482,7 +482,7 @@ export class ProfileForm extends LitElement {
 
 # Svelte
 
-Svelte's `SvelteForm` derives the form prop from the shared options. The
+Svelte's `TanStackForm` derives the form prop from the shared options. The
 result keeps the field names and values available to `form.Field` in the
 extracted component.
 
@@ -490,7 +490,7 @@ extracted component.
 
 ```ts file="shared-form.ts"
 import { formOptions } from '@tanstack/svelte-form'
-import type { SvelteForm } from '@tanstack/svelte-form'
+import type { TanStackForm } from '@tanstack/svelte-form'
 
 export const profileFormOptions = formOptions({
   defaultValues: {
@@ -502,7 +502,7 @@ export const profileFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = SvelteForm<typeof profileFormOptions>
+export type ProfileForm = TanStackForm<typeof profileFormOptions>
 ```
 
 ```svelte file="AddressFields.svelte"
@@ -612,16 +612,16 @@ export function NameField({ form }: { form: ProfileForm }) {
 
 # Preact
 
-Type the Preact component's field prop as `PreactFormField<string>`, then pass it
+Type the Preact component's field prop as `FormField<string>`, then pass it
 the field from the `form.Field` render prop.
 
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="TextField.tsx"
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { FormField } from '@tanstack/preact-form'
 
 interface TextFieldProps {
-  field: PreactFormField<string>
+  field: FormField<string>
   label: string
 }
 
@@ -657,17 +657,17 @@ export function NameField({ form }: { form: ProfileForm }) {
 
 # Vue
 
-Type the Vue component's field prop as `VueFormField<string>`, then pass it
+Type the Vue component's field prop as `FormField<string>`, then pass it
 the field from the `form.Field` slot.
 
 <!-- ::start:tabs variant="files" -->
 
 ```vue file="TextField.vue"
 <script setup lang="ts">
-import type { VueFormField } from '@tanstack/vue-form'
+import type { FormField } from '@tanstack/vue-form'
 
 defineProps<{
-  field: VueFormField<string>
+  field: FormField<string>
   label: string
 }>()
 </script>
@@ -767,16 +767,18 @@ export class NameFieldComponent {
 
 # Solid
 
-Solid's field render prop is an accessor. `SolidFormField<string>` includes
-that accessor, so the component reads the field with `props.field()`.
+Solid passes an accessor to the field render prop. Use
+`Accessor<FormField<string>>` for a text input and call `props.field()`
+to read or update the field.
 
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="TextField.tsx"
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { FormField } from '@tanstack/solid-form'
 
 interface TextFieldProps {
-  field: SolidFormField<string>
+  field: Accessor<FormField<string>>
   label: string
 }
 
@@ -814,16 +816,16 @@ export function NameField(props: { form: ProfileForm }) {
 
 # Lit
 
-Type the Lit render helper's field parameter as `LitFormField<string>`, then
+Type the Lit render helper's field parameter as `FormField<string>`, then
 call it from the controller's `field` render callback.
 
 <!-- ::start:tabs variant="files" -->
 
 ```ts file="text-field.ts"
 import { html } from 'lit'
-import type { LitFormField } from '@tanstack/lit-form'
+import type { FormField } from '@tanstack/lit-form'
 
-export function textField(field: LitFormField<string>, label: string) {
+export function textField(field: FormField<string>, label: string) {
   return html`
     <label>
       <span>${label}</span>
@@ -852,17 +854,17 @@ export function nameField(form: ProfileForm) {
 
 # Svelte
 
-Type the Svelte component's field prop as `SvelteFormField<string>`, then pass it
+Type the Svelte component's field prop as `FormField<string>`, then pass it
 the field from the `form.Field` snippet.
 
 <!-- ::start:tabs variant="files" -->
 
 ```svelte file="TextField.svelte"
 <script lang="ts">
-  import type { SvelteFormField } from '@tanstack/svelte-form'
+  import type { FormField } from '@tanstack/svelte-form'
 
   interface Props {
-    field: SvelteFormField<string>
+    field: FormField<string>
     label: string
   }
 
@@ -908,14 +910,14 @@ only need form state and methods. Giving these controls the concrete
 
 Omit the generic type when a control doesn't depend on specific values or
 field paths. For example, `ReadonlyFormField` accepts any field and
-`ReactForm` accepts any React form. Use a concrete field value type or derive a
+`TanStackForm` accepts any React form. Use a concrete field value type or derive a
 form type from shared options when a component needs that information.
 
 <!-- ::start:framework -->
 
 # React
 
-React provides `ReactForm` for form-level components. Pass the field from
+React provides `TanStackForm` for form-level components. Pass the field from
 `form.Field` to `FieldErrors`, and pass the form instance to `SubmitButton`.
 
 <!-- ::start:tabs variant="files" -->
@@ -933,9 +935,9 @@ export function FieldErrors({ field }: { field: ReadonlyFormField }) {
 ```
 
 ```tsx file="SubmitButton.tsx"
-import type { ReactForm } from '@tanstack/react-form'
+import type { TanStackForm } from '@tanstack/react-form'
 
-export function SubmitButton({ form }: { form: ReactForm }) {
+export function SubmitButton({ form }: { form: TanStackForm }) {
   return (
     <form.Subscribe
       selector={(state) => [state.canSubmit, state.isSubmitting] as const}
@@ -954,16 +956,16 @@ export function SubmitButton({ form }: { form: ReactForm }) {
 
 # Preact
 
-Preact provides `PreactForm` for form-level components. Pass the field
+Preact provides `TanStackForm` for form-level components. Pass the field
 from `form.Field` to `FieldErrors`, and pass the form instance to
 `SubmitButton`.
 
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="FieldErrors.tsx"
-import type { PreactFormField } from '@tanstack/preact-form'
+import type { ReadonlyFormField } from '@tanstack/preact-form'
 
-export function FieldErrors({ field }: { field: PreactFormField }) {
+export function FieldErrors({ field }: { field: ReadonlyFormField }) {
   return (
     <small role="alert" aria-live="polite">
       {field.errors.map((error) => error.message).join(', ')}
@@ -973,9 +975,9 @@ export function FieldErrors({ field }: { field: PreactFormField }) {
 ```
 
 ```tsx file="SubmitButton.tsx"
-import type { PreactForm } from '@tanstack/preact-form'
+import type { TanStackForm } from '@tanstack/preact-form'
 
-export function SubmitButton({ form }: { form: PreactForm }) {
+export function SubmitButton({ form }: { form: TanStackForm }) {
   return (
     <form.Subscribe
       selector={(state) => [state.canSubmit, state.isSubmitting] as const}
@@ -994,7 +996,7 @@ export function SubmitButton({ form }: { form: PreactForm }) {
 
 # Vue
 
-Vue provides `VueForm` for form-level components. Pass the field from the
+Vue provides `TanStackForm` for form-level components. Pass the field from the
 `form.Field` slot to `FieldErrors`, and pass the form instance to
 `SubmitButton`.
 
@@ -1002,9 +1004,9 @@ Vue provides `VueForm` for form-level components. Pass the field from the
 
 ```vue file="FieldErrors.vue"
 <script setup lang="ts">
-import type { VueFormField } from '@tanstack/vue-form'
+import type { ReadonlyFormField } from '@tanstack/vue-form'
 
-defineProps<{ field: VueFormField }>()
+defineProps<{ field: ReadonlyFormField }>()
 </script>
 
 <template>
@@ -1017,9 +1019,9 @@ defineProps<{ field: VueFormField }>()
 ```vue file="SubmitButton.vue"
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { VueForm } from '@tanstack/vue-form'
+import type { TanStackForm } from '@tanstack/vue-form'
 
-const props = defineProps<{ form: VueForm }>()
+const props = defineProps<{ form: TanStackForm }>()
 const form = computed(() => props.form)
 </script>
 
@@ -1041,7 +1043,7 @@ const form = computed(() => props.form)
 
 For a field control that doesn't read the value, use `injectField<unknown>()`
 to receive the field and react to its metadata. Angular provides
-`AngularForm` when a separate component only needs form methods.
+`TanStackForm` when a separate component only needs form methods.
 
 <!-- ::start:tabs variant="files" -->
 
@@ -1068,7 +1070,7 @@ export class FieldErrorsComponent {
 
 ```ts file="reset-button.component.ts"
 import { ChangeDetectionStrategy, Component, input } from '@angular/core'
-import type { AngularForm } from '@tanstack/angular-form'
+import type { TanStackForm } from '@tanstack/angular-form'
 
 @Component({
   selector: 'app-reset-button',
@@ -1077,7 +1079,7 @@ import type { AngularForm } from '@tanstack/angular-form'
   template: `<button type="button" (click)="form().reset()">Reset</button>`,
 })
 export class ResetButtonComponent {
-  form = input.required<AngularForm>()
+  form = input.required<TanStackForm>()
 }
 ```
 
@@ -1085,15 +1087,16 @@ export class ResetButtonComponent {
 
 # Solid
 
-Solid provides `SolidForm` for form-level components. `SolidFormField`
-includes the field accessor accepted by `FieldErrors`.
+Use `TanStackForm` for form-level components. `FieldErrors` only reads the
+field, so it accepts an `Accessor<ReadonlyFormField>` from any field.
 
 <!-- ::start:tabs variant="files" -->
 
 ```tsx file="FieldErrors.tsx"
-import type { SolidFormField } from '@tanstack/solid-form'
+import type { Accessor } from 'solid-js'
+import type { ReadonlyFormField } from '@tanstack/solid-form'
 
-export function FieldErrors(props: { field: SolidFormField }) {
+export function FieldErrors(props: { field: Accessor<ReadonlyFormField> }) {
   return (
     <small role="alert" aria-live="polite">
       {props
@@ -1106,9 +1109,9 @@ export function FieldErrors(props: { field: SolidFormField }) {
 ```
 
 ```tsx file="SubmitButton.tsx"
-import type { SolidForm } from '@tanstack/solid-form'
+import type { TanStackForm } from '@tanstack/solid-form'
 
-export function SubmitButton(props: { form: SolidForm }) {
+export function SubmitButton(props: { form: TanStackForm }) {
   return (
     <props.form.Subscribe
       selector={(state) => [state.canSubmit, state.isSubmitting] as const}
@@ -1127,17 +1130,17 @@ export function SubmitButton(props: { form: SolidForm }) {
 
 # Lit
 
-Use `LitFormField` for a field render helper and `LitForm` for a helper that
-accepts any Lit form controller. Pass the controller itself to `resetButton`;
-the helper calls `form.api.reset()` on its core form API.
+Use `ReadonlyFormField` to display errors for any field. Use `TanStackForm`
+to accept any Lit form controller. Pass the controller itself to `resetButton`,
+which calls `form.api.reset()` on its core form API.
 
 <!-- ::start:tabs variant="files" -->
 
 ```ts file="field-errors.ts"
 import { html } from 'lit'
-import type { LitFormField } from '@tanstack/lit-form'
+import type { ReadonlyFormField } from '@tanstack/lit-form'
 
-export function fieldErrors(field: LitFormField) {
+export function fieldErrors(field: ReadonlyFormField) {
   return html`
     <small role="alert" aria-live="polite">
       ${field.errors.map((error) => error.message).join(', ')}
@@ -1148,9 +1151,9 @@ export function fieldErrors(field: LitFormField) {
 
 ```ts file="reset-button.ts"
 import { html } from 'lit'
-import type { LitForm } from '@tanstack/lit-form'
+import type { TanStackForm } from '@tanstack/lit-form'
 
-export function resetButton(form: LitForm) {
+export function resetButton(form: TanStackForm) {
   return html`
     <button type="button" @click=${() => form.api.reset()}>Reset</button>
   `
@@ -1161,7 +1164,7 @@ export function resetButton(form: LitForm) {
 
 # Svelte
 
-Svelte provides `SvelteForm` for form-level components. Pass the field
+Svelte provides `TanStackForm` for form-level components. Pass the field
 from the `form.Field` snippet to `FieldErrors`, and pass the form instance to
 `SubmitButton`.
 
@@ -1169,9 +1172,9 @@ from the `form.Field` snippet to `FieldErrors`, and pass the form instance to
 
 ```svelte file="FieldErrors.svelte"
 <script lang="ts">
-  import type { SvelteFormField } from '@tanstack/svelte-form'
+  import type { ReadonlyFormField } from '@tanstack/svelte-form'
 
-  const { field }: { field: SvelteFormField } = $props()
+  const { field }: { field: ReadonlyFormField } = $props()
 </script>
 
 <small role="alert" aria-live="polite">
@@ -1181,9 +1184,9 @@ from the `form.Field` snippet to `FieldErrors`, and pass the form instance to
 
 ```svelte file="SubmitButton.svelte"
 <script lang="ts">
-  import type { SvelteForm } from '@tanstack/svelte-form'
+  import type { TanStackForm } from '@tanstack/svelte-form'
 
-  const { form }: { form: SvelteForm } = $props()
+  const { form }: { form: TanStackForm } = $props()
 </script>
 
 <form.Subscribe

@@ -28,7 +28,7 @@ import type {
   LitSubscribeMethod,
   TanStackFormController,
 } from './tanstack-form-controller'
-import type { LitForm } from './types.public'
+import type { TanStackForm } from './types.public'
 
 declare const fieldGroupFieldsSymbol: unique symbol
 
@@ -72,8 +72,11 @@ type AnyLitForm<TFormData = any> = TanStackFormController<
 >
 
 class InternalLitFieldGroupApi extends InternalFieldGroupApi {
-  readonly formController: LitForm
-  constructor(options: InternalFieldGroupOptions, formController: LitForm) {
+  readonly formController: TanStackForm
+  constructor(
+    options: InternalFieldGroupOptions,
+    formController: TanStackForm,
+  ) {
     super(options)
     this.formController = formController
   }

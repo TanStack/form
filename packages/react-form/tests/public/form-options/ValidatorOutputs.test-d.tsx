@@ -3,7 +3,7 @@ import { expectTypeOf } from 'vitest'
 import React from 'react'
 import { createFormHook, formOptions, useForm } from '../../../src'
 import type {
-  ReactForm,
+  TanStackForm,
   StandardSchemaV1Issue,
   ValidationIssue,
 } from '../../../src'
@@ -41,7 +41,7 @@ const formOpts = formOptions({
   ],
 })
 
-type MyForm = ReactForm<typeof formOpts>
+type MyForm = TanStackForm<typeof formOpts>
 
 function Child(_props: { form: MyForm }) {
   return <></>
@@ -89,7 +89,7 @@ const appFormOpts = appFormOptions({
   ],
 })
 
-type MyAppForm = ReactForm<typeof appFormOpts>
+type MyAppForm = TanStackForm<typeof appFormOpts>
 
 function AppChild(_props: { form: MyAppForm }) {
   return <></>

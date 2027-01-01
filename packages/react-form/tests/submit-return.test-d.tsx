@@ -2,7 +2,11 @@ import React from 'react'
 import { describe, expectTypeOf, it } from 'vitest'
 import { z } from 'zod'
 import { createFormHook, formOptions, useForm } from '../src'
-import type { ReactForm, StandardSchemaV1Issue, ValidationIssue } from '../src'
+import type {
+  StandardSchemaV1Issue,
+  TanStackForm,
+  ValidationIssue,
+} from '../src'
 
 const emailSchema = z.object({ email: z.string() })
 
@@ -137,7 +141,7 @@ describe('submit return', () => {
         validators: [],
       })
 
-      type SharedFormWithoutSubmit = ReactForm<
+      type SharedFormWithoutSubmit = TanStackForm<
         typeof sharedOptionsWithoutSubmit
       >
 
@@ -226,10 +230,10 @@ describe('submit return', () => {
         })
 
         expectTypeOf<
-          ReactForm<typeof strictOptions>['SubmitButton']
+          TanStackForm<typeof strictOptions>['SubmitButton']
         >().toEqualTypeOf<typeof SubmitButton>()
         expectTypeOf<
-          ReactForm<typeof looseOptions>['SubmitButton']
+          TanStackForm<typeof looseOptions>['SubmitButton']
         >().toEqualTypeOf<typeof SubmitButton>()
       })
 
@@ -239,7 +243,7 @@ describe('submit return', () => {
           validators: [],
         })
 
-        type SharedFormWithoutSubmit = ReactForm<
+        type SharedFormWithoutSubmit = TanStackForm<
           typeof sharedOptionsWithoutSubmit
         >
 

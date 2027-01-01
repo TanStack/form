@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { VueFormField } from '@tanstack/vue-form'
+import type { ReadonlyFormField } from '@tanstack/vue-form'
 
-defineProps<{ field: VueFormField }>()
+defineProps<{ field: ReadonlyFormField }>()
 </script>
 
 <template>

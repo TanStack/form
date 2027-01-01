@@ -10,7 +10,7 @@ type ExtendedFormApi<
   TFieldComponents extends SvelteComponentTree,
 > = TForm & SvelteTanStackFormComponents<TForm, TFieldComponents>
 
-export type TanStackFormApi<
+export type InferredFormApi<
   TForm,
   TComponents extends AnySvelteFormComponentMap = DefaultSvelteFormComponentMap,
 > = unknown extends TComponents['formComponents']

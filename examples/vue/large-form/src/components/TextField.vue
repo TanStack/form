@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { VueFormField } from '@tanstack/vue-form'
+import type { FormField } from '@tanstack/vue-form'
 
 defineProps<{
-  field: VueFormField<string>
+  field: FormField<string>
   label: string
 }>()
 </script>

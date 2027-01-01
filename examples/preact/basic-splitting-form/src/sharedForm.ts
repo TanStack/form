@@ -1,5 +1,5 @@
 import { formOptions } from '@tanstack/preact-form'
-import type { PreactForm } from '@tanstack/preact-form'
+import type { TanStackForm } from '@tanstack/preact-form'
 
 export const sharedFormOptions = formOptions({
   defaultValues: {
@@ -12,4 +12,4 @@ export const sharedFormOptions = formOptions({
   },
 })
 
-export type ProfileForm = PreactForm<typeof sharedFormOptions>
+export type ProfileForm = TanStackForm<typeof sharedFormOptions>

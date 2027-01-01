@@ -1,8 +1,14 @@
 import React from 'react'
 import { createFormHook, getFormHookHelpers } from '../../../src'
-import type { ReactForm } from '../../../src'
+import type { TanStackForm } from '../../../src'
 
-function FormControls({ owner, label }: { owner: ReactForm; label: string }) {
+function FormControls({
+  owner,
+  label,
+}: {
+  owner: TanStackForm
+  label: string
+}) {
   return (
     <section aria-label={label}>
       <owner.Subscribe selector={(state) => state.values}>
