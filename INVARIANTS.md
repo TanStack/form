@@ -6,6 +6,16 @@ When an assumption doesn't hold, the resulting behavior is unspecified. Even sim
 
 Sometimes we take precautions, such as emitting a warning or keeping a reference count. Those precautions don't change what we can assume.
 
+## Type compatibility
+
+**We assume users write explicit type annotations with public types.** A type's intended use determines what we keep compatible. An export alone doesn't tell us which of these three categories a type belongs to.
+
+- **Internal types** help us implement the library. Users may occasionally see them in inference results. We can change them freely. Examples are `DeepKeysAndValues` or `Merge`.
+- **Inferred types** must be exported so TypeScript can name them in declaration files it emits for consumers. We can change them freely, including the number and order of their type parameters. Examples include `InferredFormApi` and `DeepKeys`.
+- **Public types** are the types we encourage users to write in their own code. We preserve compatibility for explicit uses of types such as `FormField` and `ReadonlyFormField`.
+
+**Public types must follow semver**.
+
 ## Field ownership
 
 A field has one set of options. If two components render the same field with different options, which component gets to decide how the field behaves?
