@@ -1,3 +1,4 @@
+import type { RegisteredFields } from './fieldComponent.lib'
 import type { FormApi, ScopedErrorTypes } from '@tanstack/form-core'
 import type { ExoticComponent, FunctionComponent, ReactNode } from 'react'
 import type {
@@ -64,7 +65,7 @@ type AcceptsRegisteredForm<
     FormApi<any, any, any>,
     ReactFormComponentMap<
       BoundFormComponents<TFormComponents>,
-      TFieldComponents
+      RegisteredFields<TFieldComponents>
     >
   > extends NonNullable<TForm>
     ? true

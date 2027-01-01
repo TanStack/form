@@ -3,6 +3,7 @@ import type { StringKeys } from '../../utils.lib'
 import type { FormField, ReadonlyFormField } from '@tanstack/form-core'
 import type { ReactNode } from 'react'
 import type {
+  FieldBounds,
   GenericFieldComponentMetadata,
   PreparedFieldComponent,
 } from './fieldComponent.lib'
@@ -17,9 +18,9 @@ type IsFieldProp<T> = unknown extends T
   ? false
   : [NonNullable<T>] extends [never]
     ? false
-    : [NonNullable<T>] extends [ReadonlyFormField]
-      ? true
-      : false
+    : false extends FieldBounds<NonNullable<T>>
+      ? false
+      : true
 
 // Check props branches separately so a missing or invalid prop cannot
 // disappear when TypeScript combines the prop types.
@@ -325,6 +326,9 @@ export interface FieldComponentHelper {
    * Prepares a component for registration in `fieldComponents`. Choose a single
    * field prop by name, even when the prop is named `field`. Other props remain
    * the caller's responsibility.
+   *
+   * Use `ReadonlyFormField` or `FormField` to specify what the component can
+   * read and write. Use a field group if it requires other fields on the form.
    *
    * @example
    * ```tsx

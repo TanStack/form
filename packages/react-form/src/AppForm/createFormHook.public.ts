@@ -2,6 +2,7 @@ import { formOptions } from '@tanstack/form-core'
 import { useInternalForm } from '../ReactForm/ReactFormApi.lib'
 import { defineFieldGroup } from '../FieldGroup/withFields.public'
 import { createAppFormInitializer } from './initializeAppForm.lib'
+import type { RegisteredFields } from './helpers/fieldComponent.lib'
 import type {
   BoundFormComponents,
   CompatibleFormComponents,
@@ -219,7 +220,7 @@ export function createFormHook<
   createOptions: CreateFormHookOptions<TFormComponents, TFieldComponents>,
 ): AppFormHookResult<{
   formComponents: BoundFormComponents<TFormComponents>
-  fieldComponents: TFieldComponents
+  fieldComponents: RegisteredFields<TFieldComponents>
 }> {
   const initializeAppForm = createAppFormInitializer(createOptions)
 
@@ -231,7 +232,7 @@ export function createFormHook<
   }
   const useAppForm = useExtendedForm as never as UseAppFormHook<{
     formComponents: BoundFormComponents<TFormComponents>
-    fieldComponents: TFieldComponents
+    fieldComponents: RegisteredFields<TFieldComponents>
   }>
 
   return {

@@ -11,8 +11,8 @@ import type {
   TanStackFormDefaultOptions,
 } from '@tanstack/form-core'
 import type {
-  AnyReactFormComponentMap,
   ReactComponentTree,
+  ReactFormComponentMap,
 } from './componentMap.public'
 
 type AppFormOptions = AnyFormOptions & { fieldComponents?: ReactComponentTree }
@@ -42,7 +42,9 @@ function bindFormEntry(
 export function createAppFormFactory({
   formComponents = {},
   fieldComponents,
-}: Partial<AnyReactFormComponentMap>): AppFormFn {
+}: Partial<
+  ReactFormComponentMap<ReactComponentTree, ReactComponentTree>
+>): AppFormFn {
   const sharedFactories = createFieldComponentFactories(fieldComponents)
 
   class BaseAppForm extends InternalReactFormApi {

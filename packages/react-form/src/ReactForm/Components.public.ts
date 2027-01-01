@@ -12,6 +12,7 @@ import type {
   FieldApiOptions,
   FieldValidators,
   FormApi,
+  FormField,
   FormGroupApi,
   FormGroupOptions,
   FormGroupState,
@@ -23,24 +24,32 @@ import type {
 } from '@tanstack/form-core'
 import type { FunctionComponent, ReactNode } from 'react'
 import type {
-  ComponentNamespace,
-  ReactComponentTree,
-} from '../AppForm/componentMap.public'
-import type {
   BoundFieldProps,
-  FieldComponentMetadataOf,
+  FieldComponentTree,
   GenericFieldComponentMetadata,
+  RegisterComponent,
+  Registration,
 } from '../AppForm/helpers/fieldComponent.lib'
 import type { FieldComponentSpecialization } from '../AppForm/helpers/fieldComponent.public'
 
-// Match each props branch against the whole field before omitting the injected prop.
-type MatchingProps<
+// The field must accept every write, and the component must read the whole value.
+type MatchingProps<TContract, TValue> = TContract extends {
+  read: infer TRead
+  write: TValue
+  props: infer TProps
+}
+  ? [TValue] extends [TRead]
+    ? TProps
+    : never
+  : never
+
+type SpecializedProps<
   TProps,
   TKey extends PropertyKey,
-  TField,
+  TValue,
 > = TProps extends unknown
   ? TKey extends keyof TProps
-    ? [TField] extends [NonNullable<TProps[TKey]>]
+    ? [FormField<TValue>] extends [NonNullable<TProps[TKey]>]
       ? BoundFieldProps<TProps, TKey>
       : never
     : never
@@ -62,65 +71,56 @@ type ComponentAt<
 
 type BoundComponentAt<
   TBinding extends GenericBinding,
-  TField extends FieldApi<any, any, any>,
+  TValue,
   TComponent extends (props: never) => ReactNode = ComponentAt<
     TBinding,
-    TField['value']
+    TValue
   >,
   TProps = Parameters<TComponent>[0],
 > = TBinding['key'] extends keyof TProps
   ? BoundComponent<
-      MatchingProps<TProps, TBinding['key'], TField>,
+      SpecializedProps<TProps, TBinding['key'], TValue>,
       ReturnType<TComponent>
     >
   : // Base props leave out the field. Check the original input with it added
     // back, then keep the signature so JSX can infer the remaining generics.
     TBinding['binding'] extends FieldComponentSpecialization<
         unknown,
-        (props: TProps & Record<TBinding['key'], TField>) => ReactNode
+        (
+          props: TProps & Record<TBinding['key'], FormField<TValue>>,
+        ) => ReactNode
       >
     ? TComponent
     : never
 
-type BoundPreparedComponent<
-  TProps,
-  TMetadata extends { key: PropertyKey },
-  TField extends FieldApi<any, any, any>,
-> = TMetadata extends GenericBinding
-  ? [TField['value']] extends [TMetadata['binding']['value']]
-    ? BoundComponentAt<TMetadata, TField>
-    : never
-  : BoundComponent<MatchingProps<TProps, TMetadata['key'], TField>>
+type BoundFieldComponent<T, TValue> =
+  T extends Registration<infer TKind, infer TContract>
+    ? TKind extends 'prepared'
+      ? BoundComponent<MatchingProps<TContract, TValue>>
+      : TKind extends 'direct'
+        ? TContract
+        : TContract extends GenericBinding
+          ? [TValue] extends [TContract['binding']['value']]
+            ? BoundComponentAt<TContract, TValue>
+            : never
+          : never
+    : // Public field types also accept raw component trees.
+      T extends FunctionComponent<any>
+      ? BoundFieldComponent<RegisterComponent<T>, TValue>
+      : FilteredFieldComponents<T, TValue>
 
-type BoundFieldComponent<TComponent, TField extends FieldApi<any, any, any>> =
-  TComponent extends FunctionComponent<infer TProps>
-    ? FieldComponentMetadataOf<TProps> extends infer TMetadata extends {
-        key: PropertyKey
-      }
-      ? BoundPreparedComponent<TProps, TMetadata, TField>
-      : TComponent
-    : never
-
-type FilteredFieldComponents<
-  TFieldComponents extends ReactComponentTree,
-  in out TField extends FieldApi<any, any, any>,
-> = {
-  // Keep index signatures and namespaces. Filter individual controls at each level.
+type FilteredFieldComponents<TFieldComponents, in out TValue> = {
   [
     K in keyof TFieldComponents as K extends symbol
       ? never
       : string extends K
         ? K
-        : TFieldComponents[K] extends ComponentNamespace<ReactComponentTree>
-          ? K
-          : [BoundFieldComponent<TFieldComponents[K], TField>] extends [never]
-            ? never
-            : K
+        : [BoundFieldComponent<TFieldComponents[K], TValue>] extends [never]
+          ? never
+          : K
   ]: string extends K
     ? TFieldComponents[K]
-    : TFieldComponents[K] extends ComponentNamespace<infer TTree>
-      ? FilteredFieldComponents<TTree, TField>
-      : BoundFieldComponent<TFieldComponents[K], TField>
+    : BoundFieldComponent<TFieldComponents[K], TValue>
 }
 
 declare const registeredFieldsSymbol: unique symbol
@@ -129,7 +129,7 @@ interface ReactFieldApi<
   in out TFieldValue,
   in out TFieldError,
   in out TForm,
-  out TFieldComponents extends ReactComponentTree,
+  out TFieldComponents extends FieldComponentTree,
 > extends FieldApi<TFieldValue, TFieldError, TForm> {
   // Binding can erase the only difference between controls, such as the
   // field value type. Keep their registrations for form assignability.
@@ -140,12 +140,9 @@ export type InferredFieldApi<
   TFieldValue,
   TFieldError,
   TForm,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
 > = ReactFieldApi<TFieldValue, TFieldError, TForm, TFieldComponents> &
-  FilteredFieldComponents<
-    TFieldComponents,
-    FieldApi<TFieldValue, TFieldError, TForm>
-  >
+  FilteredFieldComponents<TFieldComponents, TFieldValue>
 
 /**
  * Subscribe to `form.store` (full form state). The selector receives the full
@@ -183,7 +180,7 @@ export interface ReactFormFieldProps<
   in out TInheritedFieldError,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
   TSubmitMeta = undefined,
 > extends FieldApiOptions<
   TFieldData,
@@ -218,7 +215,7 @@ export interface ReactFormArrayFieldProps<
   in out TInheritedFieldError,
   in out TFormData,
   in out TFormError extends ScopedErrorTypes,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
   TSubmitMeta = undefined,
 > extends ReactFormFieldProps<
   TFieldData,
@@ -245,7 +242,7 @@ export interface ReactFormArrayFieldProps<
 
 export type ReactFormFieldComponent<
   in out TForm,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
 > = {
   <
     TFieldName extends DeepKeys<FormDataOf<TForm>>,
@@ -272,7 +269,7 @@ export type ReactFormFieldComponent<
 
 export type ReactFormArrayFieldComponent<
   in out TForm,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
 > = {
   <
     TFieldName extends DeepKeysWhereValueIncludes<
@@ -317,7 +314,7 @@ export interface ReactFormGroupFieldComponent<
   in out TGroupValue,
   in out TInheritedFieldError,
   in out TForm,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
 > {
   <
     TFieldName extends DeepKeys<TGroupValue>,
@@ -346,7 +343,7 @@ export type ReactFormGroupArrayFieldComponent<
   in out TGroupValue,
   in out TInheritedFieldError,
   in out TForm,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
 > = {
   <
     TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
@@ -375,7 +372,7 @@ export interface ReactFormGroupApi<
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TForm,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
 > extends FormGroupApi<TGroupValue, TGroupError, TForm> {
   Field: ReactFormGroupFieldComponent<
     TGroupValue,
@@ -403,7 +400,7 @@ export interface ReactFormGroupProps<
     NoInfer<TSubmitMeta>
   >,
   in out TFormError extends ScopedErrorTypes,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
   in out TSubmitReturn = void,
   TSubmitMeta = undefined,
 > extends Omit<
@@ -430,7 +427,7 @@ export interface ReactFormGroupProps<
 
 export interface ReactFormGroupComponent<
   in out TForm,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
 > {
   <
     TGroupName extends DeepKeys<FormDataOf<TForm>>,
@@ -456,7 +453,7 @@ export interface ReactFormGroupComponent<
 
 export interface ReactTanStackFormComponents<
   in out TForm,
-  TFieldComponents extends ReactComponentTree,
+  TFieldComponents extends FieldComponentTree,
 > {
   /**
    * TODO docs
