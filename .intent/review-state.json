@@ -199,7 +199,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "9159ce694b9a868f08e89dca0e7a8818fa2c9f51fd84a479733891364eab4fb2",
+      "fingerprint": "0685903da0768072f80c815accfc385b4f2bac05db0c29941639da302fa29984",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "_artifacts/domain_map.yaml": "be13a552cd4dedea126429c577660087b42e62f7755af282538ab735d1e9d1c5",
@@ -219,7 +219,7 @@
         "docs/framework/react/guides/splitting-forms.md": "662447b406049c2e84282978a9be1cf159af601ea3ce257590effd6b481f7659",
         "docs/framework/react/guides/ui-libraries.md": "9c7d70585cb7ae658f4dd210be9a108896cac1fda1350a6bbb46bdbaedc9ca69",
         "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
-        "docs/migrate-from-v1.md": "5c4644964ccbc2402cd16b81fb0013decb523ad0e28158736b7c0d3898394fe2",
+        "docs/migrate-from-v1.md": "528c927f635b7740fc3a60c684feda330c2fa1c829589c15225d4d267b4b48de",
         "docs/overview.md": "c152e4ca45ef326269b35e31ab5ef5d8e34fbdfa8ac1a53f0c4036529cab0e64",
         "docs/splitting-forms.md": "32d0977a2ee53b4c8115004d3bdeb58643c4929f262e01bd4f7f0c713eea6824",
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
@@ -395,11 +395,9 @@
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
-        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
-        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/skills/app-forms/SKILL.md": "75575a3d76a9ed31ff0859b10890e08799e485e214e4788136e78df9016c8e4b",
@@ -589,11 +587,11 @@
         "packages/vue-form/src/types.public.ts": "d01c12737d7f675f8db8fcce5506ddea210b9e11860dd187b74d322979bb883e",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "1337e2c58996a8278b78811723149230c809c3f30f0b11849f6412b1c3ccd1af"
       },
-      "head": "ced27c5bdfd08ee46299bb57cf9847bfab57d213",
+      "head": "c1cd795c9d32ec06474571309ce10f8dc4eb4a83",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The migration guide change only rewrites the Server and framework integrations section for the new server API. This guidance does not depend on that section.",
       "evidence": [
-        "Changed: packages/react-form/src/AppForm/fieldComponentBindings.lib.tsx, packages/react-form/tests/public/field-components/FieldWithRef.tsx, packages/react-form/tests/public/field-components/field-components.spec.tsx at ced27c5bdfd08ee46299bb57cf9847bfab57d213"
+        "Changed: docs/migrate-from-v1.md at c1cd795c9d32ec06474571309ce10f8dc4eb4a83"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -816,11 +814,11 @@
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "eac1e1d68ffa4a3a4528c96b85fea14c37c354fb35ac23b5576bda0797e7e25a",
+      "fingerprint": "5db0a22edf26a71fa4d193cc5c9abc5b9904ed0f728d56e0ad7e8377e8419ebe",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "docs/framework/react/guides/form-state.md": "c44d401a7772f9f77587f47156f2d6e479cecd8ecf91a82a20d54eec8c1b26a6",
-        "docs/migrate-from-v1.md": "5c4644964ccbc2402cd16b81fb0013decb523ad0e28158736b7c0d3898394fe2",
+        "docs/migrate-from-v1.md": "528c927f635b7740fc3a60c684feda330c2fa1c829589c15225d4d267b4b48de",
         "packages/react-form/skills/subscriptions/SKILL.md": "241ba911de00e187e7b0404417b7dbf341c605b4d68a09d69b90b2822bf1c09f",
         "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "e595238239110eae9cf0a0d35d7446ae0718f9a3fdeb0176597dc04f7b929e1b",
         "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "f7482b5c80da00e1f4a5b3ee9f6fe043b5e22766bd8767cbaa5093ddafb1435f",
@@ -837,11 +835,11 @@
         "packages/react-form/tests/public/field-components/ArraySummary.tsx": "9f4acd2df3b15e9440dc79e21491191dc6ee42d086c26740e245ce8fab2517e7",
         "packages/react-form/tests/public/field-components/field-components.spec.tsx": "c55152cb994d812c1207f2f4788f6d41849afff529d17c9d3cb4abfda9f6168e"
       },
-      "head": "ced27c5bdfd08ee46299bb57cf9847bfab57d213",
+      "head": "c1cd795c9d32ec06474571309ce10f8dc4eb4a83",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "The migration guide change only rewrites the Server and framework integrations section for the new server API. This guidance does not depend on that section.",
       "evidence": [
-        "Changed: packages/react-form/tests/public/field-components/field-components.spec.tsx at ced27c5bdfd08ee46299bb57cf9847bfab57d213"
+        "Changed: docs/migrate-from-v1.md at c1cd795c9d32ec06474571309ce10f8dc4eb4a83"
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
