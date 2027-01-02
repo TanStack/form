@@ -183,7 +183,7 @@ export function createServerSubmitImpl(
         {
           value,
           validatorOutputs: collector.getOutputs(validators?.length ?? 0),
-          ...createSubmitHelpers(value),
+          ...createSubmitHelpers(value, { sanitizeIssues: true }),
           createOutput,
           reset(values, opts) {
             const payload = base['~tanstackForm']

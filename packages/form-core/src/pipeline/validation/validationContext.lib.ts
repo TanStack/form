@@ -38,11 +38,13 @@ interface GroupContextInput {
   triggerFieldApi?: any
 }
 
-function createResultHelpers(value: any) {
+function createResultHelpers(value: any, sanitizeIssues = false) {
   return {
     createErrorMap,
     createOutput,
-    ...createSchemaParsingHelpers(value, createSchemaErrorMap),
+    ...createSchemaParsingHelpers(value, (issues, input) =>
+      createSchemaErrorMap(issues, input, { sanitizeIssues }),
+    ),
   }
 }
 
@@ -88,7 +90,7 @@ export function createFormServerValidatorContext(input: {
   return {
     event: 'server',
     value,
-    ...createResultHelpers(value),
+    ...createResultHelpers(value, true),
   }
 }
 

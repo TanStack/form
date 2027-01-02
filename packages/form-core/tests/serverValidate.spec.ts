@@ -3,7 +3,11 @@ import { z } from 'zod'
 import { InternalFormApi } from '../src/FormApi/FormApi.lib'
 import { createServerSubmit, formOptions } from '../src'
 import { promiseWithResolvers } from './test-utils'
-import type { ServerSubmitResult } from '../src'
+import type {
+  ServerSubmitResult,
+  StandardSchemaV1,
+  StandardSchemaV1Issue,
+} from '../src'
 
 function expectSubmissionData<T>(
   result: ServerSubmitResult<T, unknown, unknown>,
@@ -599,5 +603,145 @@ describe('server validation', () => {
         },
       })({ value: options.defaultValues }),
     ).rejects.toThrow('Unexpected')
+  })
+
+  it('strips raw schema issue inputs and metadata before returning server submit results', async () => {
+    type Credentials = { name: string; secret: string }
+    const schemaWithInputLeak: StandardSchemaV1<Credentials> = {
+      '~standard': {
+        version: 1,
+        vendor: 'valibot',
+        validate: (raw) => {
+          const value = raw as Credentials
+          return {
+            issues: [
+              {
+                kind: 'validation',
+                type: 'min_length',
+                input: value.name,
+                expected: '>=3',
+                received: String(value.name.length),
+                message: 'Too short',
+                requirement: 3,
+                path: [
+                  {
+                    type: 'object',
+                    origin: 'value',
+                    input: value,
+                    key: 'name',
+                    value: value.name,
+                  },
+                ],
+              },
+              {
+                kind: 'validation',
+                type: 'min_length',
+                input: value.secret,
+                message: 'Secret invalid',
+                path: [
+                  {
+                    type: 'object',
+                    origin: 'value',
+                    input: value,
+                    key: Symbol('secret'),
+                    value: value.secret,
+                  },
+                ],
+              },
+            ] as unknown as Array<StandardSchemaV1Issue>,
+          }
+        },
+      },
+    }
+
+    const validatorSubmit = createServerSubmit(
+      formOptions({
+        defaultValues: { name: '', secret: '' },
+        validators: [{ triggers: ['server'], run: schemaWithInputLeak }],
+      }),
+      {
+        getValuesToRestore: ({ name }) => ({ name, secret: '' }),
+        onSubmit: () => undefined,
+      },
+    )
+
+    const directResult = await validatorSubmit({
+      value: { name: 'ab', secret: 'hunter2' },
+      native: true,
+    })
+    expect(directResult.success).toBe(false)
+    expect(directResult.values).toEqual({ name: 'ab', secret: '' })
+    expect(JSON.stringify(directResult)).not.toContain('hunter2')
+    expect(directResult['~tanstackForm'].validationResults).toEqual([
+      {
+        source: 0,
+        result: {
+          self: [{ message: 'Secret invalid' }],
+          subfields: {
+            name: [{ message: 'Too short', path: ['name'] }],
+          },
+        },
+      },
+    ])
+
+    const helperValidatorSubmit = createServerSubmit(
+      formOptions({
+        defaultValues: { name: '', secret: '' },
+        validators: [
+          {
+            triggers: ['server'],
+            run: ({ parseWithSchema }) =>
+              parseWithSchema(schemaWithInputLeak).errors,
+          },
+        ],
+      }),
+      {
+        getValuesToRestore: ({ name }) => ({ name, secret: '' }),
+        onSubmit: () => undefined,
+      },
+    )
+
+    const helperValidatorResult = await helperValidatorSubmit({
+      value: { name: 'ab', secret: 'hunter2' },
+      native: true,
+    })
+    expect(JSON.stringify(helperValidatorResult)).not.toContain('hunter2')
+    expect(helperValidatorResult['~tanstackForm'].validationResults).toEqual([
+      {
+        source: 0,
+        result: {
+          self: [{ message: 'Secret invalid' }],
+          subfields: {
+            name: [{ message: 'Too short', path: ['name'] }],
+          },
+        },
+      },
+    ])
+
+    const onSubmitHelperSubmit = createServerSubmit(
+      formOptions({ defaultValues: { name: '', secret: '' } }),
+      {
+        getValuesToRestore: ({ name }) => ({ name, secret: '' }),
+        onSubmit: async ({ parseWithSchemaAsync }) =>
+          (await parseWithSchemaAsync(schemaWithInputLeak)).errors,
+      },
+    )
+
+    const onSubmitResult = await onSubmitHelperSubmit({
+      value: { name: 'ab', secret: 'hunter2' },
+      native: true,
+    })
+    expect(JSON.stringify(onSubmitResult)).not.toContain('hunter2')
+    expect(onSubmitResult['~tanstackForm'].validationResults).toEqual([
+      {
+        source: 'onSubmit',
+        result: {
+          self: [{ message: 'Secret invalid' }],
+          subfields: {
+            name: [{ message: 'Too short', path: ['name'] }],
+          },
+        },
+      },
+    ])
   })
 })

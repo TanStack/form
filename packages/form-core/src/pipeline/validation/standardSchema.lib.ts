@@ -25,7 +25,10 @@ export function isStandardSchema(
 export function parseStandardSchema<TOutput>(
   schema: StandardSchemaV1<any, TOutput>,
   value: unknown,
-  { scope }: { scope: ValidatorScope },
+  {
+    scope,
+    sanitizeIssues,
+  }: { scope: ValidatorScope; sanitizeIssues?: boolean },
 ): Awaitable<
   | ValidationOutput<TOutput>
   | ValidationErrorMap<
@@ -44,6 +47,6 @@ export function parseStandardSchema<TOutput>(
       return result.issues
     }
 
-    return parseIssuesToErrorMap(result.issues, value)
+    return parseIssuesToErrorMap(result.issues, value, { sanitizeIssues })
   })
 }
