@@ -74,7 +74,7 @@ We can evaluate these callbacks whenever we need an answer. We make no guarantee
 
 ## Validators
 
-A validator's job is to evaluate a value. Although validators have access to APIs that can change form values, **we assume validators leave form values unchanged**. We don't have to reconcile a validation result with a new value set by the validator itself.
+A validator's job is to evaluate a value. **We assume validators leave form values and metadata unchanged.** We don't have to manage the race condition problems that would come up with on-the-fly changes.
 
 ## Validation ordering
 

@@ -13,8 +13,8 @@ import type {
   FieldValidators,
   FormApi,
   FormGroupApi,
+  FormGroupApiState,
   FormGroupOptions,
-  FormGroupState,
   FormGroupValidators,
   FormState,
   ScopedErrorTypes,
@@ -238,7 +238,7 @@ export type VueFormGroupSubscribeProps<
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TSelected,
-> = VueSubscribeProps<FormGroupState<TGroupValue, TGroupError>, TSelected>
+> = VueSubscribeProps<FormGroupApiState<TGroupValue, TGroupError>, TSelected>
 
 export type VueFormGroupSubscribeComponent<
   in out TGroupValue,

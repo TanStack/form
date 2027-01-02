@@ -48,6 +48,8 @@ export function GroupFieldValidatorOwners() {
                   return false
                 },
                 triggerDebounceMs: ({ formApi, fieldApi }) => {
+                  // @ts-expect-error Delay callbacks cannot reset fields.
+                  fieldApi.reset()
                   expectTypeOf(
                     formApi.getFieldValue('budget'),
                   ).toEqualTypeOf<number>()
@@ -57,6 +59,14 @@ export function GroupFieldValidatorOwners() {
                   return 0
                 },
                 run: (context) => {
+                  // @ts-expect-error Nested metadata is read-only.
+                  context.fieldApi.meta.subfields.isSomeDirty = true
+                  // @ts-expect-error A validator cannot write through the field.
+                  context.fieldApi.value = 'test'
+                  // @ts-expect-error Readers cannot report blur.
+                  context.fieldApi.handleBlur()
+                  // @ts-expect-error Readers cannot subscribe to field state.
+                  void context.fieldApi.store
                   expectTypeOf(context.value).toEqualTypeOf<string>()
                   expectTypeOf(context.fieldApi.value).toEqualTypeOf<string>()
                   expectTypeOf(
@@ -69,12 +79,10 @@ export function GroupFieldValidatorOwners() {
                   context.formApi.getFieldValue('name')
                   // @ts-expect-error The field's owner is also the root form.
                   context.fieldApi.form.getFieldValue('aliases')
-                  expectTypeOf(context.formApi.handleSubmit)
-                    .parameter(0)
-                    .toEqualTypeOf<Meta | undefined>()
-                  expectTypeOf(context.fieldApi.form.handleSubmit)
-                    .parameter(0)
-                    .toEqualTypeOf<Meta | undefined>()
+                  // @ts-expect-error Validators cannot submit.
+                  context.formApi.handleSubmit()
+                  // @ts-expect-error Validators cannot submit.
+                  context.fieldApi.form.handleSubmit()
                   if (context.event === 'submit') {
                     expectTypeOf<Pick<typeof context, 'meta'>>().toEqualTypeOf<{
                       meta: Meta
@@ -106,9 +114,8 @@ export function GroupFieldValidatorOwners() {
                 run: ({ formApi, fieldApi, value, meta }) => {
                   expectTypeOf(value).toEqualTypeOf<Array<string>>()
                   expectTypeOf(fieldApi.value).toEqualTypeOf<Array<string>>()
-                  expectTypeOf(fieldApi.pushValue)
-                    .parameter(0)
-                    .toEqualTypeOf<string>()
+                  // @ts-expect-error Validators cannot change the array.
+                  fieldApi.pushValue('alias')
                   expectTypeOf(
                     formApi.getFieldValue('budget'),
                   ).toEqualTypeOf<number>()

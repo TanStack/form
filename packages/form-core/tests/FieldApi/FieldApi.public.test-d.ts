@@ -4,11 +4,14 @@ import type {
   BaseFormApi,
   FieldApi,
   FieldMeta,
+  FieldReader,
+  FieldState,
   FormApi,
   FormField,
   MutableFieldApi,
   ReadonlyFormField,
   ScopedErrorTypes,
+  ValidationIssue,
 } from '../../src'
 
 type TextInput = MutableFieldApi<string | null, string, any, Owner>
@@ -186,13 +189,30 @@ declare function editText(field: FormField<string>): void
 declare function editNullable(field: FormField<string | null, string>): void
 declare function writeText(field: FormField<unknown, string>): void
 
+describe('FieldReader', () => {
+  it('widens field values and resolved errors through state and metadata', () => {
+    type Coded = Issue & { code: string }
+    type Narrow = FieldReader<'en', Coded, Owner>
+    type Wide = FieldReader<string, ValidationIssue, Owner>
+    expectTypeOf<Narrow>().toExtend<Wide>()
+    expectTypeOf<Wide>().not.toExtend<Narrow>()
+    expectTypeOf<FieldState<'en', Coded>>().toExtend<
+      FieldState<string, ValidationIssue>
+    >()
+    expectTypeOf<FieldApi<string, unknown, Owner>>().toExtend<Wide>()
+    expectTypeOf<FieldApi<string, unknown, Owner>['errors']>().toEqualTypeOf<
+      Array<ValidationIssue>
+    >()
+  })
+})
+
 describe('ReadonlyFormField', () => {
   it('accepts any field by default and keeps shallow reads and the owning form', () => {
     const field: ReadonlyFormField = unknownValue
     const list: ReadonlyFormField<string[]> = strings
     expectTypeOf(field.value).toBeUnknown()
     expectTypeOf(list.store.get().value).toEqualTypeOf<string[]>()
-    expectTypeOf(list.meta).toEqualTypeOf<FieldMeta<any>>()
+    expectTypeOf(list.meta).toEqualTypeOf<FieldMeta<Issue>>()
     expectTypeOf(list.errors).toEqualTypeOf(list.meta.errors)
     expectTypeOf(list.form).toEqualTypeOf<BaseFormApi>()
     list.form.store.get()

@@ -90,14 +90,22 @@ describe('TanStackField', () => {
           run: (({ value }) =>
             value.length < 3
               ? { message: changeMessage }
-              : undefined) satisfies FieldValidatorFn<Person, string>,
+              : undefined) satisfies FieldValidatorFn<
+            Person,
+            string,
+            undefined
+          >,
         },
         {
           triggers: ['blur'] as const,
           run: (({ value }) =>
             value === 'Ada'
               ? { message: blurMessage }
-              : undefined) satisfies FieldValidatorFn<Person, string>,
+              : undefined) satisfies FieldValidatorFn<
+            Person,
+            string,
+            undefined
+          >,
         },
       ]
       form = injectForm({ defaultValues: { firstName: 'Ada' } as Person })

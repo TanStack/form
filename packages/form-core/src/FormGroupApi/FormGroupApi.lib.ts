@@ -47,8 +47,8 @@ import type {
 } from '../validation/state.public'
 import type {
   FormGroupApi,
+  FormGroupApiState,
   FormGroupOptions,
-  FormGroupState,
 } from './FormGroupApi.public'
 import type { FormApi, FormResetOptions } from '../FormApi/FormApi.public'
 import type { InternalFormApi } from '../FormApi/FormApi.lib'
@@ -109,7 +109,7 @@ export class InternalFormGroupApi<
   _listenerInstances: ListenerInstances<'group'> = null
   _validatorInstances: ValidatorInstances<'group'> = null
   store: ReadonlyAtom<
-    FormGroupState<
+    FormGroupApiState<
       TGroupValue,
       ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>
     >

@@ -317,7 +317,8 @@ export class AssignabilityMatrix {
   ] satisfies FieldValidators<
     typeof sectionValues,
     boolean,
-    typeof sectionValues
+    typeof sectionValues,
+    undefined
   >
 }
 

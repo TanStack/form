@@ -8,6 +8,7 @@ import type {
 import type {
   FormApi,
   FormLike,
+  FormLikeReader,
   FormLikeState,
   HandleSubmitFn,
   ResetFn,
@@ -26,7 +27,10 @@ import type { Awaitable } from '../types.public'
 import type { SubmitMetaOf } from '../types.lib'
 import type { ReadonlyAtom } from '@tanstack/store'
 import type { DynamicValidatorTriggers } from '../pipeline/events.public'
-import type { FormattedValidationError } from '../validation/results/results.public'
+import type {
+  FormattedValidationError,
+  ValidationIssue,
+} from '../validation/results/results.public'
 
 /**
  * The submitted group values, validator outputs, and helpers available
@@ -387,17 +391,39 @@ export interface FormGroupOptions<
  * The group's current values, validation results, and submission state.
  *
  * @typeParam TGroupValue - Library-managed. Do not specify explicitly.
- * @typeParam TGroupError - Library-managed. Do not specify explicitly.
+ * @typeParam TError - Library-managed. Do not specify explicitly.
  */
 export interface FormGroupState<
-  in out TGroupValue,
-  in out TGroupError extends ScopedErrorTypes,
-> extends FormLikeState<
-  TGroupValue,
-  FallbackToValidationIssue<TGroupError['selfError']>
-> {
+  out TGroupValue,
+  out TError,
+> extends FormLikeState<TGroupValue, TError> {
   /** Field metadata for the group's path in the form. */
-  meta: FieldMeta<unknown>
+  readonly meta: FieldMeta<ValidationIssue>
+}
+
+type GroupError<TGroupError extends ScopedErrorTypes> =
+  FallbackToValidationIssue<TGroupError['selfError']>
+
+export type FormGroupApiState<
+  TGroupValue,
+  TGroupError extends ScopedErrorTypes,
+> = FormGroupState<TGroupValue, GroupError<TGroupError>>
+
+export interface FormGroupReader<
+  in out TGroupValue,
+  out TForm,
+  out TError,
+> extends FormLikeReader<TGroupValue, FormGroupState<TGroupValue, TError>> {
+  /** The form that contains the group. */
+  readonly form: TForm
+  /**
+   * The group's current field path in the form. For a group attached to
+   * an array item, the index changes when the item moves.
+   */
+  readonly name: string
+
+  /** The group's current values. Equivalent to `group.state.values`. */
+  readonly value: TGroupValue
 }
 
 /**
@@ -412,25 +438,18 @@ export interface FormGroupApi<
   in out TGroupValue,
   in out TGroupError extends ScopedErrorTypes,
   in out TForm,
-> extends FormLike<
-  TGroupValue,
-  FormGroupState<TGroupValue, TGroupError>,
-  SubmitMetaOf<TForm>
-> {
-  /** The form that contains the group. */
-  readonly form: TForm
-  /**
-   * The group's current field path in the form. For a group attached to
-   * an array item, the index changes when the item moves.
-   */
-  readonly name: string
-
+>
+  extends
+    FormGroupReader<TGroupValue, TForm, GroupError<TGroupError>>,
+    FormLike<
+      TGroupValue,
+      FormGroupApiState<TGroupValue, TGroupError>,
+      SubmitMetaOf<TForm>
+    > {
   /** A read-only TanStack Store you can subscribe to for group state changes. */
-  store: ReadonlyAtom<FormGroupState<TGroupValue, TGroupError>>
+  store: ReadonlyAtom<FormGroupApiState<TGroupValue, TGroupError>>
   /** The group's current values, validation results, and submission status. */
-  readonly state: FormGroupState<TGroupValue, TGroupError>
-  /** The group's current values. Equivalent to `group.state.values`. */
-  readonly value: TGroupValue
+  readonly state: FormGroupApiState<TGroupValue, TGroupError>
   /**
    * Runs the group validators enabled for `'change'` or `'blur'`.
    *

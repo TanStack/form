@@ -17,8 +17,8 @@ import type {
   FieldValidators,
   FormApi,
   FormGroupApi,
+  FormGroupApiState,
   FormGroupOptions,
-  FormGroupState,
   FormGroupValidators,
   FormOptions,
   FormState,
@@ -184,7 +184,7 @@ export type LitFormGroupApi<
     FormErrorTypesOf<TForm>,
     SubmitMetaOf<TForm>
   > &
-  LitSubscribeMethod<FormGroupState<TGroupValue, TGroupError>>
+  LitSubscribeMethod<FormGroupApiState<TGroupValue, TGroupError>>
 
 /**
  * Owns a form for a Lit reactive-controller host and provides Lit-specific

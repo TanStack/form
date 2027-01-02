@@ -16,9 +16,8 @@ const options = formOptions({
         expectTypeOf<Pick<typeof context, 'meta'>>().toEqualTypeOf<{
           meta: Meta
         }>()
-        expectTypeOf(context.formApi.handleSubmit)
-          .parameter(0)
-          .toEqualTypeOf<Meta | undefined>()
+        // @ts-expect-error Validators cannot submit.
+        context.formApi.handleSubmit()
         return context.meta.intent === 'save'
       },
       triggerDebounceMs: ({ meta }) => {
@@ -37,9 +36,8 @@ const options = formOptions({
           // @ts-expect-error Preprocess and server contexts have no client form.
           context.formApi
         } else {
-          expectTypeOf(context.formApi.handleSubmit)
-            .parameter(0)
-            .toEqualTypeOf<Meta | undefined>()
+          // @ts-expect-error Validators cannot submit.
+          context.formApi.handleSubmit()
         }
 
         return null
@@ -84,9 +82,8 @@ export function MetadataEventContexts() {
         {
           skipOnSubmit: ({ meta, groupApi }) => {
             expectTypeOf(meta).toEqualTypeOf<Meta>()
-            expectTypeOf(groupApi.handleSubmit)
-              .parameter(0)
-              .toEqualTypeOf<Meta | undefined>()
+            // @ts-expect-error Validators cannot submit.
+            groupApi.handleSubmit()
             return false
           },
           run: (context) => {
@@ -97,9 +94,8 @@ export function MetadataEventContexts() {
             } else {
               expectTypeOf(context.meta).toBeUndefined()
             }
-            expectTypeOf(context.groupApi.handleSubmit)
-              .parameter(0)
-              .toEqualTypeOf<Meta | undefined>()
+            // @ts-expect-error Validators cannot submit.
+            context.groupApi.handleSubmit()
 
             return null
           },
@@ -114,9 +110,8 @@ export function MetadataEventContexts() {
               {
                 skipOnSubmit: ({ meta, fieldApi }) => {
                   expectTypeOf(meta).toEqualTypeOf<Meta>()
-                  expectTypeOf(fieldApi.form.handleSubmit)
-                    .parameter(0)
-                    .toEqualTypeOf<Meta | undefined>()
+                  // @ts-expect-error Validators cannot submit.
+                  fieldApi.form.handleSubmit()
                   return false
                 },
                 triggers: [
@@ -136,9 +131,8 @@ export function MetadataEventContexts() {
                   } else {
                     expectTypeOf(context.meta).toBeUndefined()
                   }
-                  expectTypeOf(context.fieldApi.form.handleSubmit)
-                    .parameter(0)
-                    .toEqualTypeOf<Meta | undefined>()
+                  // @ts-expect-error Validators cannot submit.
+                  context.fieldApi.form.handleSubmit()
 
                   return null
                 },

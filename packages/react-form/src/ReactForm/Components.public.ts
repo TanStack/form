@@ -14,8 +14,8 @@ import type {
   FormApi,
   FormField,
   FormGroupApi,
+  FormGroupApiState,
   FormGroupOptions,
-  FormGroupState,
   FormGroupValidators,
   FormState,
   ScopedErrorTypes,
@@ -298,7 +298,7 @@ export type ReactFormGroupSubscribeProps<
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TSelected,
-> = ReactSubscribeProps<FormGroupState<TGroupValue, TGroupError>, TSelected>
+> = ReactSubscribeProps<FormGroupApiState<TGroupValue, TGroupError>, TSelected>
 
 export type ReactFormGroupSubscribeComponent<
   in out TGroupValue,

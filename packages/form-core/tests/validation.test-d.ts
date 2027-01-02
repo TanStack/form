@@ -11,14 +11,14 @@ import type {
   CreatedSubmitErrorMap,
   ErrorVisibilityFieldState,
   ExtractSubfieldError,
-  FieldApi,
   FieldApiOptions,
   FieldErrors,
+  FieldReader,
   FieldValidators,
-  FormApi,
   FormGroupValidators,
   FormOptions,
   FormOptionsValidators,
+  FormReader,
   FormState,
   GetFormErrorTypes,
   GetValidatorOutputs,
@@ -29,7 +29,6 @@ import type {
   ToFieldError,
   ToFormGroupErrorTypes,
   ToFormGroupOutputs,
-  UnknownFieldApi,
   ValidationIssue,
 } from '../src'
 
@@ -44,13 +43,19 @@ function defineFormValidators<
   const TConfig extends unknown[],
   const TValidators extends ReadonlyArray<unknown>,
 >(
-  validators: TValidators & FormOptionsValidators<TestFormData, TConfig>,
+  validators: TValidators &
+    FormOptionsValidators<TestFormData, TConfig, unknown, undefined>,
 ): TValidators {
   return formOptions({ defaultValues: { name: '' }, validators }).validators!
 }
 
 function defineFieldValidators<
-  const TValidators extends FieldValidators<TestFormData, string, TestFormData>,
+  const TValidators extends FieldValidators<
+    TestFormData,
+    string,
+    TestFormData,
+    undefined
+  >,
 >(validators: TValidators): TValidators {
   return validators
 }
@@ -74,7 +79,7 @@ type TestFormErrors<
 > = Array<GetFormErrorTypes<TFormValidators, TSubmitReturn>['selfError']>
 
 type TestFieldErrors<
-  TFieldValidators extends FieldValidators<any, any, any>,
+  TFieldValidators extends FieldValidators<any, any, any, undefined>,
   TGroupValidators extends FormGroupValidators<any, any, undefined>,
   TFormValidators extends ReadonlyArray<unknown>,
   TSubmitReturn,
@@ -349,7 +354,9 @@ describe('ErrorVisibility', () => {
           FormState<TestFormData, ScopedErrorTypes>
         >()
         expectTypeOf(fieldState).toEqualTypeOf<ErrorVisibilityFieldState>()
-        expectTypeOf(fieldState.value).toEqualTypeOf<any>()
+        expectTypeOf(fieldState.value).toBeUnknown()
+        // @ts-expect-error Visibility policies cannot change field metadata.
+        fieldState.meta.isDirty = false
         expectTypeOf(state.isDefaultValue).toEqualTypeOf<boolean>()
         expectTypeOf(fieldState.meta.isDefaultValue).toEqualTypeOf<boolean>()
         // @ts-expect-error Filtered error output is not available while deciding visibility.
@@ -500,7 +507,12 @@ describe('ValidationTriggerOption', () => {
             when: (context) => {
               expectTypeOf(context.value).toEqualTypeOf<TestFormData>()
               expectTypeOf(context.fieldApi).toEqualTypeOf<
-                UnknownFieldApi<TestFormData> | undefined
+                | FieldReader<
+                    unknown,
+                    ValidationIssue,
+                    FormReader<TestFormData, ValidationIssue>
+                  >
+                | undefined
               >()
               return context.formApi.state.submissionAttempts > 0
             },
@@ -519,7 +531,12 @@ describe('ValidationTriggerOption', () => {
               expectTypeOf(context.scope).toEqualTypeOf<'group'>()
               expectTypeOf(context.groupApi).not.toBeUndefined()
               expectTypeOf(context.fieldApi).toEqualTypeOf<
-                UnknownFieldApi<TestFormData> | undefined
+                | FieldReader<
+                    unknown,
+                    ValidationIssue,
+                    FormReader<TestFormData, ValidationIssue>
+                  >
+                | undefined
               >()
               return context.groupApi.state.submissionAttempts > 0
             },
@@ -576,7 +593,7 @@ describe('ValidationTriggerOption', () => {
               void context.formApi
             } else {
               expectTypeOf(context.formApi).toEqualTypeOf<
-                FormApi<TestFormData, any>
+                FormReader<TestFormData, ValidationIssue>
               >()
             }
             return undefined
@@ -587,7 +604,7 @@ describe('ValidationTriggerOption', () => {
           run: (context) => {
             if (context.event !== 'server') {
               expectTypeOf(context.formApi).toEqualTypeOf<
-                FormApi<TestFormData, any>
+                FormReader<TestFormData, ValidationIssue>
               >()
             }
             return undefined
@@ -596,7 +613,9 @@ describe('ValidationTriggerOption', () => {
         },
         {
           run: ({ formApi }) => {
-            expectTypeOf(formApi).toEqualTypeOf<FormApi<TestFormData, any>>()
+            expectTypeOf(formApi).toEqualTypeOf<
+              FormReader<TestFormData, ValidationIssue>
+            >()
             return undefined
           },
           triggers: ['change'],
@@ -725,8 +744,7 @@ describe('FormErrors', () => {
       triggers: [
         {
           trigger: 'change',
-          when: ({ formApi }: { formApi: FormApi<any, any> }) =>
-            formApi.state.submissionAttempts > 0,
+          when: ({ formApi }) => formApi.state.submissionAttempts > 0,
         },
       ],
       skipOnSubmit: false,
@@ -749,8 +767,7 @@ describe('FormErrors', () => {
         triggers: [
           {
             trigger: 'change',
-            when: ({ formApi }: { formApi: FormApi<any, any> }) =>
-              formApi.state.submissionAttempts > 0,
+            when: ({ formApi }) => formApi.state.submissionAttempts > 0,
           },
         ],
         skipOnSubmit: false,
@@ -759,8 +776,7 @@ describe('FormErrors', () => {
         triggers: [
           {
             trigger: 'change',
-            when: ({ formApi }: { formApi: FormApi<any, any> }) =>
-              formApi.state.submissionAttempts > 0,
+            when: ({ formApi }) => formApi.state.submissionAttempts > 0,
           },
         ],
         skipOnSubmit: false,

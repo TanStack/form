@@ -13,8 +13,8 @@ import type {
   FieldValidators,
   FormApi,
   FormGroupApi,
+  FormGroupApiState,
   FormGroupOptions,
-  FormGroupState,
   FormGroupValidators,
   FormState,
   ScopedErrorTypes,
@@ -209,7 +209,7 @@ export type SolidFormGroupSubscribeProps<
   TGroupErrorTypes extends ScopedErrorTypes,
   TSelected,
 > = SolidSubscribeProps<
-  FormGroupState<TGroupValue, TGroupErrorTypes>,
+  FormGroupApiState<TGroupValue, TGroupErrorTypes>,
   TSelected
 >
 

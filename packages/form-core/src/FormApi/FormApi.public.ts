@@ -14,11 +14,15 @@ import type { FormApiArrayMethods } from './FormApiArrayMethods.types.public'
 import type { ReadonlyAtom } from '@tanstack/store'
 import type { DynamicValidatorTriggers } from '../pipeline/events.public'
 
-type FormError<TFormError extends ScopedErrorTypes> = FallbackToValidationIssue<
-  TFormError extends ScopedErrorTypes<infer TError extends ValidationIssue, any>
-    ? TError
-    : never
->
+export type FormError<TFormError extends ScopedErrorTypes> =
+  FallbackToValidationIssue<
+    TFormError extends ScopedErrorTypes<
+      infer TError extends ValidationIssue,
+      any
+    >
+      ? TError
+      : never
+  >
 
 /**
  * Values, validation results and submission status for a form or group.
@@ -153,6 +157,7 @@ export type FormState<
 > = FormLikeState<TFormData, FormError<TFormError>>
 
 export interface FormLikeReader<
+  // Keep `in out`. getFieldValue is affected for union paths otherwise
   in out TFormData,
   out TState extends FormLikeState<TFormData, unknown>,
 > extends FormApiFieldReads<TFormData> {
@@ -324,6 +329,24 @@ export type ResetFn<in out TFormData> = (
   opts?: FormResetOptions,
 ) => void
 
+export interface BaseFormReader {
+  /** The form's current values, validation results, and submission status. */
+  readonly state: FormState<unknown, ScopedErrorTypes>
+  /** The values that `reset()` restores and `isDefaultValue` compares against. */
+  readonly defaultValues: unknown
+  /**
+   * The identifier supplied through `formId` or generated when the form was created.
+   */
+  readonly formId: string
+}
+
+export interface FormReader<
+  in out TFormData,
+  out TError,
+> extends FormLikeReader<TFormData, FormLikeState<TFormData, TError>> {
+  readonly formId: string
+}
+
 /**
  * The operations shared by all forms, regardless of their values,
  * errors, or submission metadata.
@@ -332,9 +355,7 @@ export type ResetFn<in out TFormData> = (
  * submit. You cannot supply replacement values or override submission
  * metadata through this type.
  */
-export interface BaseFormApi {
-  /** The form's current values, validation results, and submission status. */
-  readonly state: FormState<unknown, ScopedErrorTypes>
+export interface BaseFormApi extends BaseFormReader {
   /**
    * A read-only {@link https://tanstack.com/store/latest/docs/overview | TanStack Store}
    * containing the form's current state.
@@ -342,13 +363,6 @@ export interface BaseFormApi {
    * Use this store to subscribe to changes in the form's state.
    */
   readonly store: ReadonlyAtom<FormState<unknown, ScopedErrorTypes>>
-  /** The values that `reset()` restores and `isDefaultValue` compares against. */
-  readonly defaultValues: unknown
-  /**
-   * The identifier supplied through `formId` or generated when the form was created.
-   */
-  readonly formId: string
-
   /**
    * Restores the form's defaults, clears errors and field metadata, and
    * cancels pending validation.
@@ -416,27 +430,33 @@ export interface BaseFormApi {
  */
 export interface FormApi<
   in out TFormData,
-  // TODO in out?
-  TFormError extends ScopedErrorTypes,
+  in out TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
+> extends ResolvedFormApi<TFormData, FormError<TFormError>, TSubmitMeta> {}
+
+export interface ResolvedFormApi<
+  in out TFormData,
+  out TError extends ValidationIssue,
+  TSubmitMeta,
 >
   extends
     BaseFormApi,
-    FormLike<TFormData, FormState<TFormData, TFormError>, TSubmitMeta> {
+    FormReader<TFormData, TError>,
+    FormLike<TFormData, FormLikeState<TFormData, TError>, TSubmitMeta> {
   /**
    * A read-only {@link https://tanstack.com/store/latest/docs/overview | TanStack Store}
    * containing the form's current state.
    *
    * Use this store to subscribe to changes in the form's state.
    */
-  store: ReadonlyAtom<FormState<TFormData, TFormError>>
+  store: ReadonlyAtom<FormLikeState<TFormData, TError>>
   /**
    * The form's current values, validation results, and submission status.
    *
    * Use form or field methods to update values. Subscribe to `form.store`
    * to observe changes.
    */
-  readonly state: FormState<TFormData, TFormError>
+  readonly state: FormLikeState<TFormData, TError>
   /**
    * The values that `reset()` restores and `isDefaultValue` compares against.
    *

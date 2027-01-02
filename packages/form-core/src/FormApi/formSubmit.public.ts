@@ -11,7 +11,12 @@ import type {
 } from '../validation/results/standardSchema.public'
 import type { ParseValidatorCondition } from '../pipeline/validation/formValidators.public'
 import type { submitErrorSymbol } from '../submissionError.lib'
-import type { FormApi, SubmitResetFn } from './FormApi.public'
+import type {
+  FormApi,
+  FormError,
+  ResolvedFormApi,
+  SubmitResetFn,
+} from './FormApi.public'
 import type { ScopedErrorTypes } from '../validation/state.public'
 import type { Awaitable } from '../types.public'
 
@@ -377,7 +382,7 @@ export interface FormSubmitInvalidContext<
    * The form whose submission failed. Use `formApi.state` to inspect current
    * values and validation state, including edits made since submission started.
    */
-  formApi: FormApi<TFormData, TFormError, TSubmitMeta>
+  formApi: ResolvedFormApi<TFormData, FormError<TFormError>, TSubmitMeta>
 }
 
 /**

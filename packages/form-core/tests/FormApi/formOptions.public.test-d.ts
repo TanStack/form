@@ -7,10 +7,9 @@ import {
 } from '../../src/pipeline/validation/validation.public'
 import type {
   AnyFormOptions,
-  FieldApi,
-  FormApi,
+  FieldReader,
+  FormReader,
   ParseWithSchema,
-  UnknownFieldApi,
   ValidationErrorMapHelper,
   ValidationFailureItem,
 } from '../../src'
@@ -955,7 +954,12 @@ describe('formOptions listener inference', () => {
                 }>()
                 expectTypeOf(formApi.state.values).toEqualTypeOf<typeof value>()
                 expectTypeOf(fieldApi).toEqualTypeOf<
-                  FieldApi<unknown, any, FormApi<typeof value, any>> | undefined
+                  | FieldReader<
+                      unknown,
+                      ValidationIssue,
+                      FormReader<typeof value, ValidationIssue>
+                    >
+                  | undefined
                 >()
                 return value.age > 0
               },
@@ -965,13 +969,21 @@ describe('formOptions listener inference', () => {
             expectTypeOf(value).toEqualTypeOf<{ name: string; age: number }>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<typeof value>()
             expectTypeOf(fieldApi).toEqualTypeOf<
-              UnknownFieldApi<typeof value> | undefined
+              | FieldReader<
+                  unknown,
+                  ValidationIssue,
+                  FormReader<typeof value, ValidationIssue>
+                >
+              | undefined
             >()
             return value.age > 0 ? 200 : 0
           },
           run: async ({ value, formApi, fieldApi }) => {
             expectTypeOf(value).toEqualTypeOf<{ name: string; age: number }>()
             expectTypeOf(formApi.state.values).toEqualTypeOf<typeof value>()
+            // @ts-expect-error The triggering field has no known write type.
+            fieldApi?.handleChange('Alice')
+            fieldApi?.form.setFieldValue('age', 1)
             expectTypeOf(fieldApi?.value).toBeUnknown()
             expectTypeOf(fieldApi?.form.state.values).toEqualTypeOf<
               typeof value | undefined
@@ -1028,6 +1040,51 @@ describe('formOptions listener inference', () => {
 })
 
 describe('formOptions validator inference', () => {
+  it('exposes only reads in validation and listener conditions', () => {
+    formOptions({
+      defaultValues: { names: ['Ada'] },
+      validators: [
+        {
+          triggers: ['change'],
+          run: ({ formApi, fieldApi, value }) => {
+            expectTypeOf(value.names).toEqualTypeOf<Array<string>>()
+            expectTypeOf(formApi.state.errors).toEqualTypeOf<
+              Array<ValidationIssue>
+            >()
+            expectTypeOf(fieldApi?.errors).toEqualTypeOf<
+              Array<ValidationIssue> | undefined
+            >()
+            // @ts-expect-error Form readers cannot subscribe to the store.
+            void formApi.store
+            // @ts-expect-error The triggering field also exposes a reader.
+            fieldApi?.form.reset()
+            return undefined
+          },
+        },
+      ],
+      listeners: [
+        {
+          triggers: [
+            {
+              trigger: 'change',
+              when: ({ formApi }) => {
+                // @ts-expect-error Listener conditions cannot write to the form.
+                formApi.pushFieldValue('names', 'Grace')
+                return true
+              },
+            },
+          ],
+          triggerDebounceMs: ({ formApi }) => {
+            // @ts-expect-error Delay callbacks cannot start validation.
+            void formApi.validate('change')
+            return 0
+          },
+          run: ({ formApi }) => formApi.pushFieldValue('names', 'Grace'),
+        },
+      ],
+    })
+  })
+
   it('exposes separate error helpers across client, mount, and server contexts', () => {
     formOptions({
       defaultValues: { users: [{ name: '' }] },

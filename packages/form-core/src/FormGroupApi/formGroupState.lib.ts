@@ -8,7 +8,7 @@ import type {
   AnyInternalFormGroupApi,
   InternalFormGroupApi,
 } from './FormGroupApi.lib'
-import type { FormGroupState } from './FormGroupApi.public'
+import type { FormGroupApiState } from './FormGroupApi.public'
 import type { FormStateOverrides } from '../FormApi/formState.lib'
 import type { DeepKeys, DeepValue } from '../deep-keys.public'
 import type { FormGroupValidators } from '../pipeline/validation/validation.public'
@@ -40,7 +40,7 @@ export function createFormGroupStateAtom<
   let cachedErrorMap: ValidationErrorStoreState | undefined
   let cachedGroupErrors: Array<ValidationIssue> = []
   return createAtom<
-    FormGroupState<
+    FormGroupApiState<
       TGroupValue,
       ToFormGroupErrorTypes<TGroupValidators, TSubmitReturn>
     >

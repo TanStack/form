@@ -13,8 +13,8 @@ import type {
   FieldValidators,
   FormApi,
   FormGroupApi,
+  FormGroupApiState,
   FormGroupOptions,
-  FormGroupState,
   FormGroupValidators,
   FormState,
   ScopedErrorTypes,
@@ -206,7 +206,7 @@ export type PreactFormGroupSubscribeProps<
   TGroupValue,
   TFormError extends ScopedErrorTypes,
   TSelected,
-> = PreactSubscribeProps<FormGroupState<TGroupValue, TFormError>, TSelected>
+> = PreactSubscribeProps<FormGroupApiState<TGroupValue, TFormError>, TSelected>
 
 export type PreactFormGroupSubscribeComponent<
   in out TGroupValue,

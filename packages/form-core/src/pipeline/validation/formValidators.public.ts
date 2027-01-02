@@ -4,6 +4,7 @@ import type {
   FieldErrorTarget,
   FormValidationResult,
   ValidationErrorMapHelper,
+  ValidationIssue,
 } from '../../validation/results/results.public'
 import type {
   ClientSideEvents,
@@ -14,8 +15,8 @@ import type {
   ValidatorEvents,
   ValidatorTriggers,
 } from '../events.public'
-import type { FormApi } from '../../FormApi/FormApi.public'
-import type { UnknownFieldApi } from '../../FieldApi/FieldApi.public'
+import type { FormReader } from '../../FormApi/FormApi.public'
+import type { FieldReader } from '../../FieldApi/FieldApi.public'
 import type { Awaitable } from '../../types.public'
 import type {
   SchemaParsingContext,
@@ -153,12 +154,11 @@ export interface FormValidatorPreprocessContext<
 
 interface BaseFormValidatorClientContext<
   in out TFormData,
-  TSubmitMeta,
 > extends BaseFormValidatorContext<TFormData> {
   /** The complete form values being validated in this run. */
   value: TFormData
   /** The form instance that owns this validator. */
-  formApi: FormApi<TFormData, any, TSubmitMeta>
+  formApi: FormReader<TFormData, ValidationIssue>
   /**
    * Aborted when this validation run is cancelled. Pass it to asynchronous work
    * such as `fetch` to cancel that work too.
@@ -168,13 +168,17 @@ interface BaseFormValidatorClientContext<
    * The field whose change or blur triggered validation. `undefined` when no
    * field triggered the run.
    */
-  fieldApi?: UnknownFieldApi<TFormData, any, TSubmitMeta>
+  fieldApi?: FieldReader<
+    unknown,
+    ValidationIssue,
+    FormReader<TFormData, ValidationIssue>
+  >
 }
 
 export interface FormValidatorClientSubmitContext<
   in out TFormData,
   TSubmitMeta,
-> extends BaseFormValidatorClientContext<TFormData, TSubmitMeta> {
+> extends BaseFormValidatorClientContext<TFormData> {
   event: 'submit'
   meta: TSubmitMeta
 }
@@ -182,8 +186,7 @@ export interface FormValidatorClientSubmitContext<
 export interface FormValidatorClientNonSubmitContext<
   in out TFormData,
   TEvents extends ClientSideEvents,
-  TSubmitMeta,
-> extends BaseFormValidatorClientContext<TFormData, TSubmitMeta> {
+> extends BaseFormValidatorClientContext<TFormData> {
   event: TEvents
   meta?: undefined
 }
@@ -198,21 +201,21 @@ export interface FormValidatorClientNonSubmitContext<
 export type FormValidatorClientContext<
   TFormData,
   TEvents extends ClientSideEvents,
-  TSubmitMeta = undefined,
+  TSubmitMeta,
 > = TEvents extends 'submit'
   ? FormValidatorClientSubmitContext<TFormData, TSubmitMeta>
-  : FormValidatorClientNonSubmitContext<TFormData, TEvents, TSubmitMeta>
+  : FormValidatorClientNonSubmitContext<TFormData, TEvents>
 
 type GetValidatorContext<
   TFormData,
   TEvents extends ValidatorEvents,
-  TSubmitMeta = undefined,
+  TSubmitMeta,
 > = TEvents extends ServerSideEvents
   ? FormValidatorServerContext<TFormData, TEvents>
   : TEvents extends 'submit'
     ? FormValidatorClientSubmitContext<TFormData, TSubmitMeta>
     : TEvents extends ClientSideEvents
-      ? FormValidatorClientNonSubmitContext<TFormData, TEvents, TSubmitMeta>
+      ? FormValidatorClientNonSubmitContext<TFormData, TEvents>
       : TEvents extends PreprocessEvents
         ? FormValidatorPreprocessContext<TFormData, TEvents>
         : never
@@ -229,7 +232,7 @@ type GetValidatorContext<
 export type FormValidatorFn<
   TFormData,
   TEvents extends ValidatorEvents,
-  TSubmitMeta = undefined,
+  TSubmitMeta,
 > = (
   context: GetValidatorContext<TFormData, TEvents, TSubmitMeta>,
 ) => Awaitable<FormValidationResult<TFormData>>
@@ -261,7 +264,7 @@ export type ParseValidatorCondition<TCondition> = TCondition extends (
 interface FormValidatorRunner<
   TFormData,
   TFormEvents extends ValidatorEvents,
-  TSubmitMeta = undefined,
+  TSubmitMeta,
 > {
   /**
    * Validates the complete form values with a function or Standard Schema.
@@ -320,7 +323,7 @@ type StaticTriggerConfig<TTrigger> = {
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TTrigger - Library-managed. Do not specify explicitly.
  */
-type DynamicTriggerConfig<TFormData, TTrigger, TSubmitMeta = undefined> = {
+type DynamicTriggerConfig<TFormData, TTrigger, TSubmitMeta> = {
   /** The change or blur event to match before evaluating `when`. */
   trigger: TTrigger & DynamicValidatorTriggers
   /**
@@ -328,7 +331,14 @@ type DynamicTriggerConfig<TFormData, TTrigger, TSubmitMeta = undefined> = {
    * form values and state; return `true` to run validation or `false` to skip it.
    */
   when:
-    boolean | ValidationPredicateFn<TFormData, TFormData, 'form', TSubmitMeta>
+    | boolean
+    | ValidationPredicateFn<
+        TFormData,
+        TFormData,
+        'form',
+        TSubmitMeta,
+        'change' | 'blur'
+      >
 }
 
 // Constraining the TTrigger + Extracting early would kill autocomplete.
@@ -343,7 +353,7 @@ type DynamicTriggerConfig<TFormData, TTrigger, TSubmitMeta = undefined> = {
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TTrigger - Library-managed. Do not specify explicitly.
  */
-type TriggerConfig<TFormData, TTrigger, TSubmitMeta = undefined> =
+type TriggerConfig<TFormData, TTrigger, TSubmitMeta> =
   // Hejlsberg, forgive them; for they know not what they do.
   | `${TTrigger & ValidatorTriggers}`
   | StaticTriggerConfig<TTrigger>
@@ -363,7 +373,7 @@ interface BaseFormValidator<
   TFormData,
   TFormTriggers,
   TAvailableTriggers,
-  TSubmitMeta = undefined,
+  TSubmitMeta,
 > {
   /**
    * Events that run this validator in addition to submission, optionally with
@@ -426,7 +436,7 @@ type GetValidatorEvents<TValidatorConfig> =
   | Extract<TValidatorConfig, ValidatorTriggers>
   | MaybeSubmitEvent<ParseValidatorCondition<TValidatorConfig>>
 
-type SkipOnSubmitConfig<TFormData, TValidatorConfig, TSubmitMeta = undefined> =
+type SkipOnSubmitConfig<TFormData, TValidatorConfig, TSubmitMeta> =
   | (TValidatorConfig & boolean)
   | ValidationPredicateFn<TFormData, TFormData, 'form', TSubmitMeta, 'submit'>
 
@@ -434,7 +444,7 @@ interface FormValidatorConfig<
   TFormData,
   TValidatorConfig,
   TAvailableTriggers,
-  TSubmitMeta = undefined,
+  TSubmitMeta,
 > extends BaseFormValidator<
   TFormData,
   TValidatorConfig,
@@ -508,11 +518,7 @@ interface FormValidatorConfig<
  * })
  * ```
  */
-export interface FormValidator<
-  TFormData,
-  TValidatorConfig,
-  TSubmitMeta = undefined,
->
+export interface FormValidator<TFormData, TValidatorConfig, TSubmitMeta>
   extends
     FormValidatorConfig<
       TFormData,
@@ -539,7 +545,7 @@ type FormOptionsValidatorRunner<
   TFormData,
   TEvents extends ValidatorEvents,
   TValidator,
-  TSubmitMeta = undefined,
+  TSubmitMeta,
 > = TValidator extends {
   run: infer TRun extends StandardSchemaV1<TFormData, any>
 }
@@ -554,7 +560,7 @@ type GetValidatorRunner<
   // Types like `TanStackForm` don't care about validator configs. However, if left at
   // `any`, it can mess with the inference. We simplify to "run must be present, can be whatever".
   // TValidators will narrow the rest.
-  TSubmitMeta = undefined,
+  TSubmitMeta,
 > = 0 extends 1 & TValidatorConfig
   ? { run: unknown }
   : number extends TValidatorConfig['length']
@@ -575,7 +581,7 @@ type FormOptionsValidator<
   TValidatorConfig extends unknown[],
   TValidators,
   K extends keyof TValidatorConfig,
-  TSubmitMeta = undefined,
+  TSubmitMeta,
 > = FormValidatorConfig<
   TFormData,
   TValidatorConfig[K],
@@ -593,8 +599,8 @@ type FormOptionsValidator<
 export type FormOptionsValidators<
   TFormData,
   TValidatorConfig extends unknown[],
-  TValidators = unknown,
-  TSubmitMeta = undefined,
+  TValidators,
+  TSubmitMeta,
 > = {
   // Infer trigger names and the skip condition together before contextualizing run.
   // Extract keeps skip conditions and unknown (omitted options) out of events.

@@ -4,11 +4,12 @@ import { createServerSubmit, formOptions } from '../src'
 import type {
   AnyFormOptions,
   FieldValidators,
-  FormApi,
   FormGroupValidators,
+  FormReader,
   ServerSubmitHandler,
   ServerSubmitOptions,
   ServerSubmitReturnFor,
+  ValidationIssue,
 } from '../src'
 
 type Values = { name: string }
@@ -259,7 +260,7 @@ describe('server validation types', () => {
               void context.formApi
             } else {
               expectTypeOf(context.formApi).toEqualTypeOf<
-                FormApi<Values, any>
+                FormReader<Values, ValidationIssue>
               >()
               expectTypeOf(context.signal).toEqualTypeOf<AbortSignal>()
             }
@@ -273,7 +274,9 @@ describe('server validation types', () => {
           },
           triggerDebounceMs: 100,
           run: ({ formApi }) => {
-            expectTypeOf(formApi).toEqualTypeOf<FormApi<Values, any>>()
+            expectTypeOf(formApi).toEqualTypeOf<
+              FormReader<Values, ValidationIssue>
+            >()
           },
         },
       ],
@@ -299,15 +302,16 @@ describe('server validation types', () => {
   })
 
   it('rejects server triggers on field and group validators', () => {
-    const fieldValidators: FieldValidators<Values, string, Values> = [
-      {
-        run: () => undefined,
-        triggers: [
-          // @ts-expect-error Server triggers belong to form validators.
-          'server',
-        ],
-      },
-    ]
+    const fieldValidators: FieldValidators<Values, string, Values, undefined> =
+      [
+        {
+          run: () => undefined,
+          triggers: [
+            // @ts-expect-error Server triggers belong to form validators.
+            'server',
+          ],
+        },
+      ]
     const groupValidators: FormGroupValidators<Values, Values, undefined> = [
       {
         run: () => undefined,

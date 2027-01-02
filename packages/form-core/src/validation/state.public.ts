@@ -220,14 +220,16 @@ type ExtractSubmitFieldError<TSubmitReturn> = unknown extends TSubmitReturn
 export type ExtractSubfieldError<TError extends ScopedErrorTypes> =
   unknown extends TError['subfieldError'] ? never : TError['subfieldError']
 
+export type ResolvedFieldError<TFieldError> = unknown extends TFieldError
+  ? ValidationIssue
+  : TFieldError
+
 /**
  * A field's error array, with string messages normalized to issue objects.
  *
  * @typeParam TFieldError - Library-managed. Do not specify explicitly.
  */
-export type FieldErrors<TFieldError> = Array<
-  unknown extends TFieldError ? ValidationIssue : TFieldError
->
+export type FieldErrors<TFieldError> = Array<ResolvedFieldError<TFieldError>>
 
 type TryGetRunnerError<TRun, TTarget extends ErrorTarget> =
   TRun extends StandardSchemaV1<any, any>
