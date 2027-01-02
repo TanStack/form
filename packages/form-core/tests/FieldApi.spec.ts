@@ -3945,8 +3945,14 @@ describe('edge cases and error handling', () => {
 
       a.setValue('a1', { dontValidate: true })
       const oldRun = a.validateAsync('change', Promise.resolve({}))
+      // Let oldRun resume past its initial await so it captures the pre-unmount
+      // generation, increments the count, and schedules its debounce timer.
+      await Promise.resolve()
+      expect(a.state.meta.isValidating).toBe(true)
+      expect(a.state.meta._pendingValidationsCount).toBe(1)
+      expect(a.timeoutIds.validations.change).not.toBeNull()
 
-      // Unmount and remount the same FieldApi instance in the same synchronous turn.
+      // Unmount and remount the same FieldApi instance before the timer fires.
       unmountFirst()
       const unmountSecond = a.mount()
 
