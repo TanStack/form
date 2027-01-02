@@ -3669,4 +3669,256 @@ describe('edge cases and error handling', () => {
       }
     },
   )
+
+  it('settles linked debounced validateAsync when the linked field cancels its pending timer', async () => {
+    vi.useFakeTimers()
+    try {
+      const aCalls: Array<string> = []
+      const bCalls: Array<string> = []
+      const form = new FormApi({ defaultValues: { a: '', b: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            aCalls.push(value)
+            return undefined
+          },
+        },
+      })
+
+      const b = new FieldApi({
+        form,
+        name: 'b',
+        validators: {
+          onChangeListenTo: ['a'],
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            bCalls.push(value)
+            return value === 'b1' ? 'b error' : undefined
+          },
+        },
+      })
+
+      a.mount()
+      b.mount()
+
+      let aSettled = false
+      let bSettled = false
+
+      const aPromise = a
+        .validateAsync('change', Promise.resolve({}))
+        .then(() => {
+          aSettled = true
+        })
+
+      await vi.advanceTimersByTimeAsync(50)
+
+      b.setValue('b1', { dontValidate: true })
+      const bPromise = b
+        .validateAsync('change', Promise.resolve({}))
+        .then(() => {
+          bSettled = true
+        })
+
+      // At t=100ms, a's timer fires while b's newer debounced run is still pending.
+      await vi.advanceTimersByTimeAsync(50)
+      await aPromise
+
+      expect(aSettled).toBe(true)
+      expect(bSettled).toBe(false)
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(a.state.meta._pendingValidationsCount).toBe(0)
+      expect(b.state.meta.isValidating).toBe(true)
+      expect(b.state.meta._pendingValidationsCount).toBe(1)
+
+      // At t=150ms, b's newer timer fires and finishes.
+      await vi.advanceTimersByTimeAsync(50)
+      await bPromise
+
+      expect(bSettled).toBe(true)
+      expect(aCalls).toEqual([''])
+      expect(bCalls).toEqual(['b1'])
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(a.state.meta._pendingValidationsCount).toBe(0)
+      expect(b.state.meta.isValidating).toBe(false)
+      expect(b.state.meta._pendingValidationsCount).toBe(0)
+      expect(b.state.meta.errors).toEqual(['b error'])
+      expect(form.state.isFieldsValidating).toBe(false)
+      expect(form.state.isValidating).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('clears isValidating and updates canSubmit for linked debounced handleChange overlap', async () => {
+    vi.useFakeTimers()
+    try {
+      const aCalls: Array<string> = []
+      const bCalls: Array<string> = []
+      const form = new FormApi({ defaultValues: { a: '', b: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            aCalls.push(value)
+            return undefined
+          },
+        },
+      })
+
+      const b = new FieldApi({
+        form,
+        name: 'b',
+        validators: {
+          onChangeListenTo: ['a'],
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            bCalls.push(value)
+            return undefined
+          },
+        },
+      })
+
+      a.mount()
+      b.mount()
+
+      a.handleChange('a1')
+      await vi.advanceTimersByTimeAsync(50)
+      b.handleChange('b1')
+
+      await vi.advanceTimersByTimeAsync(50)
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(b.state.meta.isValidating).toBe(true)
+
+      await vi.advanceTimersByTimeAsync(50)
+      expect(aCalls).toEqual(['a1'])
+      expect(bCalls).toEqual(['b1'])
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(b.state.meta.isValidating).toBe(false)
+      expect(form.state.isFieldsValidating).toBe(false)
+      expect(form.state.isValidating).toBe(false)
+      expect(form.state.canSubmit).toBe(true)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('settles superseded debounced validateAsync on the same field without clearing isValidating early', async () => {
+    vi.useFakeTimers()
+    try {
+      const calls: Array<string> = []
+      const form = new FormApi({ defaultValues: { a: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            calls.push(value)
+            return value === 'a2' ? 'a2 error' : undefined
+          },
+        },
+      })
+      a.mount()
+
+      let firstSettled = false
+      let secondSettled = false
+
+      a.setValue('a1', { dontValidate: true })
+      const first = a.validateAsync('change', Promise.resolve({})).then(() => {
+        firstSettled = true
+      })
+
+      await vi.advanceTimersByTimeAsync(50)
+
+      a.setValue('a2', { dontValidate: true })
+      const second = a.validateAsync('change', Promise.resolve({})).then(() => {
+        secondSettled = true
+      })
+
+      await first
+      expect(firstSettled).toBe(true)
+      expect(secondSettled).toBe(false)
+      expect(a.state.meta.isValidating).toBe(true)
+      expect(a.state.meta._pendingValidationsCount).toBe(1)
+
+      await vi.advanceTimersByTimeAsync(100)
+      await second
+
+      expect(secondSettled).toBe(true)
+      expect(calls).toEqual(['a2'])
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(a.state.meta._pendingValidationsCount).toBe(0)
+      expect(a.state.meta.errors).toEqual(['a2 error'])
+      expect(form.state.isFieldsValidating).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('settles linked debounced validation when a sync error aborts the linked field inside the debounce window', async () => {
+    vi.useFakeTimers()
+    try {
+      const aCalls: Array<string> = []
+      const bCalls: Array<string> = []
+      const form = new FormApi({ defaultValues: { a: '', b: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            aCalls.push(value)
+            return undefined
+          },
+        },
+      })
+
+      const b = new FieldApi({
+        form,
+        name: 'b',
+        validators: {
+          onChangeListenTo: ['a'],
+          onChange: ({ value }) => (value === 'bad' ? 'sync error' : undefined),
+          onChangeAsyncDebounceMs: 500,
+          onChangeAsync: async ({ value }) => {
+            bCalls.push(value)
+            return undefined
+          },
+        },
+      })
+
+      a.mount()
+      b.mount()
+
+      a.handleChange('a1')
+      await vi.advanceTimersByTimeAsync(50)
+      b.handleChange('bad')
+      await vi.advanceTimersByTimeAsync(50)
+
+      expect(aCalls).toEqual(['a1'])
+      expect(bCalls).toEqual([])
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(a.state.meta._pendingValidationsCount).toBe(0)
+      expect(b.state.meta.isValidating).toBe(false)
+      expect(b.state.meta._pendingValidationsCount).toBe(0)
+      expect(b.state.meta.errors).toEqual(['sync error'])
+      expect(form.state.isFieldsValidating).toBe(false)
+      expect(form.state.isValidating).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })

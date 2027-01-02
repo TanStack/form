@@ -1506,34 +1506,56 @@ export class FieldApi<
           let rawError!: ValidationError | undefined
           try {
             rawError = await new Promise((rawResolve, rawReject) => {
-              if (field.timeoutIds.validations[validateObj.cause]) {
-                clearTimeout(field.timeoutIds.validations[validateObj.cause]!)
-                field.endValidation()
+              const validatorCause = validateObj.cause
+              if (field.timeoutIds.validations[validatorCause]) {
+                clearTimeout(field.timeoutIds.validations[validatorCause]!)
+                field.timeoutIds.validations[validatorCause] = null
               }
 
-              field.timeoutIds.validations[validateObj.cause] = setTimeout(
-                async () => {
-                  field.timeoutIds.validations[validateObj.cause] = null
-                  if (controller.signal.aborted) return rawResolve(undefined)
-                  try {
-                    rawResolve(
-                      await this.runValidator({
-                        validate: validateObj.validate,
-                        value: {
-                          value: field.store.state.value,
-                          fieldApi: field,
-                          signal: controller.signal,
-                          validationSource: 'field',
-                        },
-                        type: 'validateAsync',
-                      }),
-                    )
-                  } catch (e) {
-                    rawReject(e)
-                  }
-                },
-                validateObj.debounceMs,
-              )
+              const timeoutId = setTimeout(async () => {
+                if (
+                  field.timeoutIds.validations[validatorCause] === timeoutId
+                ) {
+                  field.timeoutIds.validations[validatorCause] = null
+                }
+                controller.signal.removeEventListener('abort', onAbort)
+                if (controller.signal.aborted) return rawResolve(undefined)
+                try {
+                  rawResolve(
+                    await this.runValidator({
+                      validate: validateObj.validate,
+                      value: {
+                        value: field.store.state.value,
+                        fieldApi: field,
+                        signal: controller.signal,
+                        validationSource: 'field',
+                      },
+                      type: 'validateAsync',
+                    }),
+                  )
+                } catch (e) {
+                  rawReject(e)
+                }
+              }, validateObj.debounceMs)
+
+              const onAbort = () => {
+                clearTimeout(timeoutId)
+                if (
+                  field.timeoutIds.validations[validatorCause] === timeoutId
+                ) {
+                  field.timeoutIds.validations[validatorCause] = null
+                }
+                rawResolve(undefined)
+              }
+
+              field.timeoutIds.validations[validatorCause] = timeoutId
+              if (controller.signal.aborted) {
+                onAbort()
+              } else {
+                controller.signal.addEventListener('abort', onAbort, {
+                  once: true,
+                })
+              }
             })
           } catch (e: unknown) {
             rawError = e as ValidationError
