@@ -610,7 +610,9 @@ ${this.#form.field(
 - The `onChange` validator for `firstName` hasn't run yet, so `canSubmit` can still be `true`.
 - A form-level `onChange` validator runs when any field changes. If it reports the missing `firstName`, `canSubmit` becomes `false`.
 
-The same distinction applies to `onBlur` when a field loses focus. By default, submitting the form also runs `onChange` and `onBlur` validators, including those on untouched fields. If validation fails, the form skips `onSubmit`.
+The same distinction applies to `onBlur` when a field loses focus.
+
+By default, `handleSubmit` marks all mounted fields as touched. If `canSubmit` is `false` on the first attempt, `handleSubmit` stops there. On a first attempt with `canSubmit` set to `true` and on all later attempts, it runs each mounted field's `onChange` and `onBlur` validators, even if the user hasn't touched that field. If the form is invalid, `handleSubmit` skips `onSubmit`.
 
 You can access this flag via `this.#form.api.state` and use the value in order to, for example, disable the submit button when the form is invalid (in practice, disabled buttons are not accessible, use `aria-disabled` instead).
 
