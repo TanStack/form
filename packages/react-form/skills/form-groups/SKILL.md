@@ -11,6 +11,7 @@ metadata:
   library_version: '2.0.0-alpha.4'
 requires: []
 sources:
+  - TanStack/form:packages/react-form/tests/public/group-events/*
   - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts
   - TanStack/form:packages/form-core/src/FormGroupApi/formGroupReset.lib.ts
@@ -51,7 +52,6 @@ sources:
   - TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx
   - TanStack/form:packages/react-form/tests/public/submission-handling/group-submission.spec.tsx
-  - TanStack/form:packages/react-form/tests/public/group-events/FullPathGroupField.tsx
 ---
 
 Keep one parent form mounted for the whole wizard. Put each step's values under its own path, then render that step with `form.FormGroup`. This workflow needs no other skill.
@@ -185,7 +185,9 @@ A group override does not change the parent's default. To carry the action into 
 
 For a group named `shipping`, `<group.Field name="street">` edits `shipping.street`. Rendering `<form.Field name="shipping.street">` is also supported. Render only one field consumer for that path.
 
-For fields rendered through `group.Field` or `group.ArrayField`, validator `watchFields` paths are relative to the group. Their validator callbacks receive the field's value, while `formApi` and `fieldApi.form` refer to the root form and retain its value and submission metadata types. For example, a shipping field can watch `street` and read it through `formApi.getFieldValue('shipping.street')`. Subfields rendered through `form.Field` use full form paths for watches too.
+Pass group-wide `validators` and `listeners` directly to `form.FormGroup`. Their `watchFields` use full form paths, including for dependencies outside the step.
+
+For fields rendered through `group.Field` or `group.ArrayField`, validator and listener `watchFields` paths are relative to the group. Their validator callbacks receive the field's value, while `formApi` and `fieldApi.form` refer to the root form and preserve its value types. Read submission metadata from the callback’s `meta`. For example, a shipping field can watch `street` and read it through `formApi.getFieldValue('shipping.street')`. Subfields rendered through `form.Field` use full form paths for watches too.
 
 Group validator values, submission `value`, schema issue paths, and error-map field paths are relative to the group. A group error targets `street`. A parent form error targets `shipping.street`. The `form` entry in a group error map targets the group itself.
 

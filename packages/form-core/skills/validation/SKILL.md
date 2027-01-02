@@ -9,6 +9,8 @@ metadata:
   library: '@tanstack/form-core'
   library_version: '2.0.0-alpha.4'
 sources:
+  - TanStack/form:packages/form-core/tests/FormApi/formOptions.public.test-d.ts
+  - TanStack/form:packages/react-form/tests/public/group-events/*
   - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/form-core/src/pipeline/validation/serverValidation.lib.ts
   - TanStack/form:packages/form-core/src/pipeline/validation/selection.lib.ts
@@ -123,6 +125,8 @@ export const contactOptions = formOptions.strictSchema(schema, {
 
 `createValidator` shares one scheduling policy. `createValidators` pairs an ordered tuple of policies with the same number of runners. Both helpers allow policies without `triggers` for submission-only validation. Keep validator and listener array lengths constant. Use `when` and `skipOnSubmit` for conditions instead of adding or removing entries.
 
+Validator callbacks, predicates, and debounce callbacks receive read-only APIs. Read values through `state` or `getFieldValue` and return validation errors from the validator. Put dependent writes in a listener’s `run` callback.
+
 Predicates and debounce callbacks must be synchronous and have no side effects. They can inspect values, touched state, or submission attempts. Their call count is unspecified. Validation-state reads in predicates have no ordering guarantee. Use `bailIfInvalid` when a check depends on earlier validation succeeding.
 
 ## Validate for the selected submission action
@@ -140,7 +144,7 @@ export const articleOptions = formOptions({
   onSubmitMeta: defaultSubmitMeta,
   validators: [
     {
-      skipOnSubmit: ({ meta }) => meta?.intent === 'save',
+      skipOnSubmit: ({ meta }) => meta.intent === 'save',
       run: (context) => {
         if (context.event === 'submit' && !context.value.title.trim()) {
           return context.createErrorMap({
@@ -154,9 +158,9 @@ export const articleOptions = formOptions({
 })
 ```
 
-This check allows saving an incomplete draft and requires a title when submitting with `{ intent: 'publish' }`. Predicate contexts expose optional `meta`, so use optional access in `skipOnSubmit`. Change and blur predicates and debounce callbacks receive `undefined`, even when a listener causes those events during a submission.
+This check allows saving an incomplete draft and requires a title when submitting with `{ intent: 'publish' }`. `skipOnSubmit` receives the captured `meta` directly. Handle null or undefined if the metadata type allows it. Change and blur predicates and debounce callbacks receive `undefined`, even when a listener causes those events during a submission.
 
-Form and field listener `run` contexts also expose `event`: narrow it to `'submit'` to read that attempt's typed metadata. Submit-trigger `when` predicates receive optional metadata, including listeners watching another field. These additions preserve the existing validation scope: parent submission runs parent and field validators; group submission runs that group's validators and fields.
+Parent submission runs parent and field validators. Group submission runs that group's validators and fields. See [listeners](../listeners/SKILL.md) for submit events and side effects.
 
 ## Order inexpensive and expensive checks
 
@@ -212,6 +216,8 @@ Form and form-group validators support `fieldErrorTarget` for field errors from 
 Routing happens after the callback returns, so inspect and edit the map before returning it. Existing `form` errors stay on the form or group. When adding field errors there, they follow existing owner errors in field-entry order. Group maps use group-relative paths. Inferred error types follow the selected destinations; a union or optional target includes the possible destinations.
 
 Ordinary returned issues or issue arrays remain form or group errors, even when an issue has a `path`. Use a schema or an error map to target fields. Field validators report all errors on their own field and do not support `fieldErrorTarget`. Routing leaves successful `createOutput` data unchanged and does not apply to errors returned by `onSubmit`.
+
+A group validator can watch a field outside the group. On the `address` group, use `watchFields: ['country']` and read `formApi.getFieldValue('country')`. Watches use full form paths. Use `groupApi.getFieldValue('city')` for the group’s own city and `fieldApi?.name` to identify the field that triggered validation.
 
 For a cross-field rule on one field, set that validator's `watchFields` to the other field paths. Its `run` still receives its own field's value; read the other values from `formApi`. Use a form validator and an error map when the rule belongs to the complete form.
 

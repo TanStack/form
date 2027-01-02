@@ -4,11 +4,17 @@ description: Use when configuring TanStack Form side effects in any framework
   adapter, resetting dependent fields, watching other fields, debouncing
   autosave, or canceling asynchronous listener work.
 metadata:
-  purpose: Configure form and field side effects through shared listener triggers, watched fields, and cancellation.
+  purpose: Configure form, group, and field side effects through shared listener triggers, watched fields, and cancellation.
   type: core
   library: '@tanstack/form-core'
   library_version: '2.0.0-alpha.4'
 sources:
+  - TanStack/form:packages/angular-form/src/form-group.ts
+  - TanStack/form:packages/svelte-form/src/SvelteForm/FormGroup.svelte
+  - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts
+  - TanStack/form:packages/form-core/tests/FormApi/formOptions.public.test-d.ts
+  - TanStack/form:packages/form-core/tests/FormGroupApi/FormGroupApi.lib.spec.ts
+  - TanStack/form:packages/form-core/tests/listeners.lib.spec.ts
   - TanStack/form:INVARIANTS.md
   - TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
@@ -77,6 +83,8 @@ Form listeners support `change`, `blur`, `submit`, `mount`, and `reset`. Group a
 Use field `mount` and `unmount` listeners for setup and cleanup tied to a specific field. Switching a control from `firstName` to `lastName` can unmount one field and mount the other. A form `mount` listener won't run again just because the field name changes.
 
 Change and blur events walk up to the owning form group and stop there. Group listeners can watch fields anywhere using absolute paths in `watchFields`. Submitting a group runs its submit listeners. Submitting the form skips group submit listeners.
+
+Use the read-only APIs in `when` and `triggerDebounceMs` to decide whether and when to run. Make changes in `run`. In a form or group listener, the triggering field’s value type is unknown. Write through a named path such as `formApi.setFieldValue('address.city', '')` or `groupApi.setFieldValue('city', '')` on the address group.
 
 Every listener requires `triggers`. An empty trigger array disables it. A submit listener must explicitly include `'submit'`; validators have a separate submission policy. A submit event describes an attempt before validation, so it can occur for invalid input. Put saving that requires successful validation in `onSubmit`.
 
@@ -157,7 +165,7 @@ export const articleOptions = formOptions({
 })
 ```
 
-Narrow `context.event` to `'submit'` before reading that attempt's typed metadata. Submit-trigger predicates receive optional metadata, so use optional access such as `meta?.intent === 'publish'` in `when`. Change, blur, and lifecycle events receive `undefined`, including changes caused by a submit listener. Read [form options](../form-options/SKILL.md) for metadata defaults, inference, and per-attempt overrides.
+Narrow `context.event` to `'submit'` before reading that attempt's typed metadata. In a `when` predicate, check `event === 'submit'` to narrow `meta` to the configured type. Change, blur, and lifecycle events receive `undefined`, including changes caused by a submit listener. Read [form options](../form-options/SKILL.md) for metadata defaults, inference, and per-attempt overrides.
 
 ## Check the behavior
 

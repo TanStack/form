@@ -5,9 +5,9 @@ import type { FormApiFieldMethods } from './FormApiFieldMethods.types.public'
 type GroupMethods<T> = FormApiFieldMethods<T> & FormApiArrayMethods<T>
 
 /** Both kinds of group resolve local paths before calling the owning form. */
-export abstract class GroupFieldMethods<TGroupValue>
-  implements GroupMethods<TGroupValue>
-{
+export abstract class GroupFieldMethods<
+  TGroupValue,
+> implements GroupMethods<TGroupValue> {
   abstract readonly form: AnyInternalFormApi
   abstract _resolveFieldName(name: string): string
 

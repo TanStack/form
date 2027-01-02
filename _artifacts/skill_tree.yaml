@@ -42,6 +42,11 @@ skills:
         formOptions, strictSchema, and looseSchema in any framework adapter.',
       sources:
         [
+          TanStack/form:packages/preact-form/tests/FormGroup.test-d.tsx,
+          TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts,
+          TanStack/form:packages/form-core/tests/FormGroupApi/FormGroupApi.lib.spec.ts,
+          TanStack/form:packages/form-core/src/FormApi/groupFieldMethods.lib.ts,
+          TanStack/form:packages/form-core/tests/FormApi/FormApi.public.test-d.ts,
           TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts,
           TanStack/form:packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts,
@@ -183,6 +188,8 @@ skills:
         visibility.',
       sources:
         [
+          TanStack/form:packages/form-core/tests/FormApi/formOptions.public.test-d.ts,
+          TanStack/form:packages/react-form/tests/public/group-events/*,
           TanStack/form:INVARIANTS.md,
           TanStack/form:packages/form-core/src/pipeline/validation/serverValidation.lib.ts,
           TanStack/form:packages/form-core/src/pipeline/validation/selection.lib.ts,
@@ -460,6 +467,7 @@ skills:
         across unmounted steps.',
       sources:
         [
+          TanStack/form:packages/react-form/tests/public/group-events/*,
           TanStack/form:INVARIANTS.md,
           TanStack/form:packages/form-core/src/FormApi/FormApi.public.ts,
           TanStack/form:packages/form-core/src/FormGroupApi/formGroupReset.lib.ts,
@@ -500,7 +508,6 @@ skills:
           TanStack/form:packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx,
           TanStack/form:packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx,
           TanStack/form:packages/react-form/tests/public/submission-handling/group-submission.spec.tsx,
-          TanStack/form:packages/react-form/tests/public/group-events/FullPathGroupField.tsx,
         ],
       requires: [],
       purpose:
@@ -565,6 +572,12 @@ skills:
         autosave, or canceling asynchronous listener work.',
       sources:
         [
+          TanStack/form:packages/angular-form/src/form-group.ts,
+          TanStack/form:packages/svelte-form/src/SvelteForm/FormGroup.svelte,
+          TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts,
+          TanStack/form:packages/form-core/tests/FormApi/formOptions.public.test-d.ts,
+          TanStack/form:packages/form-core/tests/FormGroupApi/FormGroupApi.lib.spec.ts,
+          TanStack/form:packages/form-core/tests/listeners.lib.spec.ts,
           TanStack/form:INVARIANTS.md,
           TanStack/form:packages/form-core/src/FormApi/formOptions.public.ts,
           TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts,
@@ -592,7 +605,8 @@ skills:
           TanStack/form:packages/svelte-form/tests/public/field-registration/*,
         ],
       requires: [],
-      purpose: 'Configure form and field side effects through shared listener
+      purpose:
+        'Configure form, group, and field side effects through shared listener
         triggers, watched fields, and cancellation.',
     },
     {

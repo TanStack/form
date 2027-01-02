@@ -3,7 +3,7 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "f0e31b4aab3151b745d724d482649833394b996bae591107eafcf14783a6c470",
+      "fingerprint": "9cb2bcdd116d88cf8d3fa0d5dbc0e6bc01b60921130e8c81bd1d22813bd8d3cf",
       "snapshot": {
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
         "examples/lit/query-integration/src/index.ts": "d252b334281390127b2114fefdd1e48cdd85780147cfaf5839517a5832dab9d7",
@@ -16,40 +16,45 @@
         "packages/angular-form/src/types.public.ts": "f8e16254bb7b71d15c6c24bb3198e882723c69a4a11be455c59ad15e12fe836d",
         "packages/angular-form/tests/public/annotations/annotations.test-d.ts": "52bc47434daf958391d7f9eb958522321c911a3e60f0078e3057b5417f8ec7d1",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ee0aa655f0f3a5160a9484225630ab58f5c199351f5d9cd544404429c65e39d6",
-        "packages/form-core/skills/form-options/SKILL.md": "70e6c9ba73aae3c8e474bdf5b62b199309c90f0d25ef7e5bce019b898bf8ddf8",
+        "packages/form-core/skills/form-options/SKILL.md": "054424afb5246117e4b65b23686645e007b1df245e44618dc250c9fdf37dd49b",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "26ed144a1a4aa0dd3d16f086fcbffba957aa8389aa8812ec1f850c4131533530",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "b4984112aa234cb788f9a08f822a10af87134006b0ed3d9bca6e0591c26fcee1",
-        "packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts": "6055cc61972c02282de0863bded72f94fd603d1b8997d93ebc1df5f5abf71723",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "ec28e3d6fe55445d45e09909a29a49460519948bf0e927ae773a62a71560068b",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "329d264099369cfaeabb577583d2193797425f557ef575c10756d64ee345c31b",
-        "packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts": "04041507e9a60d47f181492944a81fb77b153c8474ff6f921d17c37dd2a0d9fa",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "aa01ce25957f3a618e24a371ad829843fcb9a8ef687c4f277057910d4e98b5e4",
+        "packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts": "f2919f3009d1bef03a6febf5f8fd64187eb3c5c1b18aa7cfdd742a0c8ce2a305",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "4d2225fbca5a33092c8053340cd2e20713d129c442021e4322aa8e060c49977c",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "c82e0e20bb2a7103f496c8cf6fb0e399f0d70e223b6220afd444f2c9f42fff27",
+        "packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts": "09a9a4289fc55fa31ff9db10dafdf527286b27ff77b4ef15a65efdc0b8401ca0",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
         "packages/form-core/src/FormApi/formOptionsTypes.lib.ts": "ad3ec897f83bda1c411df2b7145a9cfcc206ca74f736b9a9e593ca7a3493f942",
-        "packages/form-core/src/FormApi/formReset.lib.ts": "86c84314033eb68a35a2ce2ea41b6b4068ebf6a5222f53b42722c0019264000d",
+        "packages/form-core/src/FormApi/formReset.lib.ts": "9f779194c1835d338f424efb60d94ae2b753a5116910cc41f964b69368f12463",
         "packages/form-core/src/FormApi/formState.lib.ts": "9bdb97b0c2930fd3eb50a924cedb9cfbb85ec4a257a5cd58bc2a67212367d16b",
-        "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
-        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "100b39e028a968b8628c2bb083a7ca353cd36343c11903416ca2e02f77f256fc",
-        "packages/form-core/src/deep-keys.public.ts": "476398822fd52fdff297211eb3270bb2853a9d5735652a8a58078401b80df2b0",
-        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "9ea4f5fea4e9ff185703febfee1a5e1f8c8d5d96dd44a7a13bc87026eea23645",
+        "packages/form-core/src/FormApi/formSubmit.public.ts": "d0eeb85fd3967a15d1e87c401bb0cfb72dd1f6028e17338997bf1e9d9c4df329",
+        "packages/form-core/src/FormApi/groupFieldMethods.lib.ts": "4acbe82467bd19189d3e95fd195ee88594f165378fb9af82cbfbbe0fe56ad0c0",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "0c5cc1cdaf786318923d1c1bb0d85bef2a3ed28670e8e147556f4f199e27626d",
+        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "6c5dcd2b991d0b36522b539b7d706f63d075a1056774a48bcacd8f59e8174f8e",
+        "packages/form-core/src/deep-keys.public.ts": "7c71a8af9a7eba19a788049a716423af5bd52973aaaa578dd7275ece4755188f",
+        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "dddaab9050265ae0e8338838b34946d0f4b02621007481df29087e12ee5c663c",
         "packages/form-core/src/submissionAttempt.lib.ts": "1e00d2e878d02f3a11504c2310dc8a28d6062b14661ef327283f7d9ab3f1afe9",
-        "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
+        "packages/form-core/src/submissionHandler.lib.ts": "b36b2c574c02d43c17f604d723f13f8a23f18dd59292a9b0d74881bbd7c3db7d",
         "packages/form-core/src/utils.lib.ts": "70d42d5041714565dffb51c59127d2a609081c7ab603dc11a20b8a13c57979cf",
-        "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
-        "packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts": "fff4214f10232b15faac728dfddf84d370f2d88ab42c21ddb6b0502623029366",
-        "packages/form-core/tests/FieldApi/FieldApi.public.test-d.ts": "7c5d2bc018babf11dd9a8bebd673b40acebc6742658a43f765b30c20648fe567",
-        "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "05606b604b033ea6bcb79c5c220f7dadf68160272794fdcfaacc2ff7915429da",
-        "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "3094bf08e1f18699e4705ad46aa275610d002880f398768fdb121237d6e80a5e",
+        "packages/form-core/src/validation/state.public.ts": "edb1f178cc8ca02d000be86add5b4aeed9171fac1af7e02c6b2e59bef2d1856d",
+        "packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts": "b99d2ad5b68c4b31f1baa8eb0f8a4eca8b7adb9cbe49869081aaa4b0180d7087",
+        "packages/form-core/tests/FieldApi/FieldApi.public.test-d.ts": "b0087015f2c9f04257d09b3ade0304b0dd04547d8c7d4acf684a9a6f0f8896f1",
+        "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "063cdd4260737dcb5190e54a08cc2a9017faaf1bf91267ccbaa498038b424006",
+        "packages/form-core/tests/FormApi/FormApi.public.test-d.ts": "6bae344de3a92a5fb105bfdd5578ba3a0dcfd5d489982e758ff34cd90efaac6c",
+        "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "f64ace8e4e58cf511f79f44bf7b3e7bf1b8486ee9dd7857f7e716b74c380aa8e",
         "packages/form-core/tests/FormApi/submission-handling.spec.ts": "189977af5a9a6bb4afebbf1bae8eacc2cc2217421f0e44288d2478e2071a7d8a",
         "packages/form-core/tests/FormApi/validation.spec.ts": "835c48ddc17d07adc6a1e44824f2dc5142dcdbe96c9897a80b1d5cc1f7e30dc8",
+        "packages/form-core/tests/FormGroupApi/FormGroupApi.lib.spec.ts": "2b884be40f35d0bb354345931b20266dc41fea7dd73795ebc4420389372fa69c",
         "packages/form-core/tests/FormGroupApi/FormGroupApi.spec.ts": "4ae6d6d15bc5fd082825d6b3bb47b17fdae2e1b849aa8b33da392ec7421a3fbe",
-        "packages/form-core/tests/deep-keys.test-d.ts": "a85725c53ed6c377c8f92b1023f56e317ee93757cc501837c0400bb07a7b8ecd",
-        "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
-        "packages/lit-form/src/tanstack-form-controller.ts": "aa20d737828004c0ccb72567a7ead037a4b2e1aa8096dcdd4b66821e2ce15459",
+        "packages/form-core/tests/deep-keys.test-d.ts": "19ec65d4f20df9a49a8936d6147c4def43cdb67e9b2f230ace8ebd291df41e9c",
+        "packages/form-core/tests/validation.test-d.ts": "bd18bf9f53398ac145e06895da6989133bc2fef6361f1d502be9fff819f01997",
+        "packages/lit-form/src/tanstack-form-controller.ts": "621fd0b9563ee4385b30ed93a0eae4f8cd32a693caafaa366cf25067d2216886",
         "packages/lit-form/src/types.public.ts": "cd3fcb6c6967a5b7cff5d4dad7e6e5ae1afc4c54ecc0914d3e913b7713a8dbf5",
         "packages/lit-form/tests/public/annotations/annotations.test-d.ts": "377f1d538927a9036657fade99c4547f31cabaeebeed09daa8272ba4b368f8c0",
         "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "56f0d1a786b46a7b5887a46ec9d067020236a8bb45aa3ced8fa8e3aa48d3eb64",
         "packages/preact-form/src/PreactForm/useForm.public.ts": "74f2c2a36d629048be60be1c657f91d30edff7f532e914f076abbc8edbe945cb",
         "packages/preact-form/src/types.public.ts": "5746c044ef52eb8e46f3eaa78f7369dac2c691f2b2acae793fddea882f66899f",
+        "packages/preact-form/tests/FormGroup.test-d.tsx": "04e6674f6103ffbcca04d484418dd9787fde9722854bcf3bd550435d186bebb6",
         "packages/preact-form/tests/public/field-components/FieldAnnotations.test-d.tsx": "a60f35c2e781bcf7a4897dd371e382aa6517bd0b86b425e896c7b7231dc927a0",
         "packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "e95ad0d885c308f62e3335f5f8f5749c2642709afb9d70aa368861beecfd36d7",
         "packages/react-form/src/ReactForm/useForm.public.ts": "c107a0bc2363a12dfb15509fab23918fa565ce2f4940b3e33fa1b839b32d370f",
@@ -61,7 +66,7 @@
         "packages/react-form/tests/public/submission-handling/ResetAfterSave.tsx": "d04d189306895f9cf209405783d98475a9b754662417e73d8d9d8957203f46f6",
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "f091b68422e056e8cac14ea3f5ff0c35557f16ee81c8dea33451bcb1c12c9bcf",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataForm.tsx": "e3db5c84d97aaa18b39d1903f0dd5c6c2c596569f5226237f91ba87045571f17",
-        "packages/react-form/tests/public/submission-handling/SubmitMetadataOrder.test-d.tsx": "527c1c31b6846cb136dd0c9bcf8f68695a2ac1e206eabbc3ffb70831a14e2749",
+        "packages/react-form/tests/public/submission-handling/SubmitMetadataOrder.test-d.tsx": "ee02960491e6fc586da27af3126060d2d5279ba76a5a30c5f1c77407cbbb709c",
         "packages/react-form/tests/public/submission-handling/reset-after-save.spec.tsx": "807027afc62e87eaa399f194e875f890955624b799bbc68d7628f0e0ac29db78",
         "packages/react-form/tests/public/submission-handling/submission-cleanup.spec.tsx": "e81e85eed5feec93cdfeff57ca70615ad39f25d390bf4d5dfc25b758a585da11",
         "packages/react-form/tests/public/submission-handling/submission-errors.spec.tsx": "1e5b6907235c0a2bf45d1305f56ae264c3b725fa18212a894f289a61df233d54",
@@ -87,15 +92,17 @@
         "packages/vue-form/tests/public/annotations/TextReader.test-d.vue": "3a74acce7b8e0aba6d5bc5882abfb4abffcd77ba25d30f5a6fd10dfccc2699e7",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "bc752a77d6a6190609e5b890587e048827dcb8aaa9f0a3b6f75f4123da5f4aad"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
-      "outcome": "no-change",
-      "reason": "Shared field read and write types and option inference remain accurate. Registration constraints belong in React.",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
+      "outcome": "updated",
+      "reason": "Clarified group defaults, relative operations, callback readers and fixed tuple writes.",
       "evidence": [
-        "packages/form-core/src/FormApi/formOptionsTypes.lib.ts"
+        "packages/form-core/skills/form-options/SKILL.md",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts",
+        "packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts"
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
-      "fingerprint": "d3fd08657749a979e8b78dac452c2a7901198f8679363c17a31225d44435d946",
+      "fingerprint": "53fc3fe9b291c41d1c765d5e24b772af731bd3721210457587400375f5772d64",
       "snapshot": {
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
@@ -104,19 +111,19 @@
         "examples/react/standard-schema/src/index.tsx": "e3b3191eceed339aeb2c891e98fdec63e70461f40834521f62f30f76286d85fd",
         "packages/form-core/skills/schema-validation/SKILL.md": "d8c98e6a09c64cea3a246c19082f4f5979e0e694402df38e1bd817c4b36a3e29",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
-        "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
+        "packages/form-core/src/FormApi/formSubmit.public.ts": "d0eeb85fd3967a15d1e87c401bb0cfb72dd1f6028e17338997bf1e9d9c4df329",
         "packages/form-core/src/pipeline/validation/clientValidation.lib.ts": "9a8bb1176d377f6fd1c3654fa39d5d2f04e90317e3d070af2c64bdde0a6a0e50",
-        "packages/form-core/src/pipeline/validation/formValidators.public.ts": "198ba1a73305eacd826a80473149c7a747bac1b16e9ee0cfd447bb372871a2e9",
+        "packages/form-core/src/pipeline/validation/formValidators.public.ts": "060d85fe67f995e71c9982eb68391e524977a41062bb97abf7c942a02cc8458a",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
         "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "fc1521a3b6020520ffbda853dd555bbdad9e807e2ddacbd9adbba18e2c3018db",
-        "packages/form-core/src/pipeline/validation/validation.public.ts": "5e5362464b9ead4430f55e0aecbd65200ae59e2aa689b2f2a31ac164cde059a0",
-        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
+        "packages/form-core/src/pipeline/validation/validation.public.ts": "9cddddf1e3dde2891eb165445afa0eb0628697a35ad90cb4784e5c7e87ebd2d3",
+        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "d2385c9a1a375d0b7640388da94dfb8a3145764be7961376f0ed12dc733e24d4",
         "packages/form-core/src/validation/results/parseIssues.lib.ts": "0bc0b59b7e6e1c578efd16479b6a82e8249a7868bbe360f8f4a0e29f512d2dbf",
         "packages/form-core/src/validation/results/standardSchema.lib.ts": "25ca9e47cc46000d013e52e84b4a5fb4b5ddbef7e660852b1fb38885e5f10bfb",
         "packages/form-core/src/validation/results/standardSchema.public.ts": "e809cd525d005ba3c4d92bc3edb5c752ce29f63235c44513390b51f6e3ca9117",
-        "packages/form-core/tests/schema-parsing.test-d.ts": "138c26f0481b8fb266fc45f765eabbbc2d3caece56521db8581f1949c14a9a80",
-        "packages/form-core/tests/validation-output.test-d.ts": "f666e2e904b7353e2b98b4e24d1073b1bb2263d321954d76b682911fded62ad6",
-        "packages/form-core/tests/validation-output.test.ts": "c0817edee27ee09457b844a634d815ecdbb139acb29e5ee3fa3c5e4728f93df6",
+        "packages/form-core/tests/schema-parsing.test-d.ts": "18f32ac6332712962cb913486afdac870bc6a627c4186775fe1bc08e672c8459",
+        "packages/form-core/tests/validation-output.test-d.ts": "3dcdcb8e09247f719440809fc0a51b81c024ebb87298d8c64af2abf8537c89d1",
+        "packages/form-core/tests/validation-output.test.ts": "07b5462338578a24acfa09f53fefc9eaea1539e10612c4c3ccb43962d9751b47",
         "packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx": "6f35ea83e4653b46100dbaf1a2441b71b5a3c6108addde6d762fa152cee3dbef",
         "packages/react-form/tests/public/schema-parsing/FieldSchemaParsing.tsx": "e697821452d99377958a7a458cadbcc79a0117a18baff26b1fc058ca646f0a9b",
         "packages/react-form/tests/public/schema-parsing/ParsedOutputs.tsx": "efcd2c6b11e1208e987c714209203461efd203fcf5d1d5894b9edbbbe04f9047",
@@ -128,59 +135,68 @@
         "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d",
         "packages/react-form/tests/public/submission-handling/submission-handling.spec.tsx": "0690dd7e20e367f86081aa1b769026e4c044e9a33dfc09bf8882810254ddb8dd"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "The validator comment and test annotation rename leave schema output inference unchanged.",
+      "reason": "Reader types preserve the parsing helpers, error routing and output slots used here.",
       "evidence": [
         "packages/form-core/skills/schema-validation/SKILL.md",
-        "packages/form-core/src/pipeline/validation/formValidators.public.ts",
-        "packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx"
+        "packages/form-core/src/FormApi/formSubmit.public.ts",
+        "packages/form-core/src/pipeline/validation/formValidators.public.ts"
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "8563c09812082e27820ac64179f3767473f05db1754cdf19e2b9470877ec7a6c",
+      "fingerprint": "d27b11063085b253b45fc6f3c7ad62b00c5d234bde9881a3add12f99e503d8d4",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/showing-errors.md": "24e3bfb32939e9c5c27db8fa49d5bd5fe9470680bb781dd072db6ba5d5366cfe",
         "docs/overview.md": "b019994f6d41f3cf7e01c0c7a948fd2418c5d27affeb38e05a98cf7d0d92bde1",
         "examples/react/basic/src/index.tsx": "0fded10bed51190d51c2277179914c17dbeb6ddf42a3b5eea361d57af0b185cd",
-        "packages/form-core/skills/validation/SKILL.md": "3ce2ace6135f235c9d0629cf3da036e2147b8f7d8ab76da64518b1ec667f443a",
+        "packages/form-core/skills/validation/SKILL.md": "88bcce3fd543df88fa652c0b5a4866d958a809214a1d6499eaea680de26cc1b1",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "26ed144a1a4aa0dd3d16f086fcbffba957aa8389aa8812ec1f850c4131533530",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "b4984112aa234cb788f9a08f822a10af87134006b0ed3d9bca6e0591c26fcee1",
-        "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
-        "packages/form-core/src/FormApi/errorVisibility.public.ts": "249f22d944b5e4611417a15e1b28d71436b0b225e7f071af844b9e875e840694",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "aa01ce25957f3a618e24a371ad829843fcb9a8ef687c4f277057910d4e98b5e4",
+        "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2660bb09bb51e345b51379471264fe653d26eeb5fe157d09f2cd04265b6f36af",
+        "packages/form-core/src/FormApi/errorVisibility.public.ts": "2245a52835ac5197aa94242af48b4ad5a5f77c22bd3ae9b7fb591b2e4e5879b8",
         "packages/form-core/src/pipeline/eventContext.lib.ts": "c9f3f88d5af94dd43059661aa3cb6af2f9fa9e78bb852fb804d91969787c53dd",
-        "packages/form-core/src/pipeline/listeners/formListeners.public.ts": "e37c824536dc2ddcd6dff6c4be3800f9480ce7d357f8e6a1d7c9c4e8df7092b3",
-        "packages/form-core/src/pipeline/listeners/listenerContext.lib.ts": "150087511ada5b06e1109c68299eca7d3ecdeb3da6361b9e7bafccd29c8500d6",
-        "packages/form-core/src/pipeline/listeners/listeners.lib.ts": "bebe5efd0f89c02346d77604ea34bdf616906aa69b20a760c6b66be3819d6fa4",
-        "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
-        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "9ea4f5fea4e9ff185703febfee1a5e1f8c8d5d96dd44a7a13bc87026eea23645",
-        "packages/form-core/src/pipeline/validation/formValidators.public.ts": "198ba1a73305eacd826a80473149c7a747bac1b16e9ee0cfd447bb372871a2e9",
-        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "7baca70fcc3e78dcf64d886e4e4e4384a4d672c363a8e3758829209301357493",
+        "packages/form-core/src/pipeline/listeners/formListeners.public.ts": "32055cf5ea7bcee3b365b3d312ddfa87a99a7f6d9eada4a7865c265058f769b4",
+        "packages/form-core/src/pipeline/listeners/listenerContext.lib.ts": "8989ada55ad24e42ad5286907b8a0308eac7fac1b0d64cb36e2276d17da42e92",
+        "packages/form-core/src/pipeline/listeners/listeners.lib.ts": "eb331791f991070522779c0dd8ec7533af982aeeb3330f7add43d5bfb6d586ed",
+        "packages/form-core/src/pipeline/listeners/listeners.public.ts": "d3ac57c42cfadeb7ae82068dc708970893d7e112b550b0a846bcb1a505907f61",
+        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "dddaab9050265ae0e8338838b34946d0f4b02621007481df29087e12ee5c663c",
+        "packages/form-core/src/pipeline/validation/formValidators.public.ts": "060d85fe67f995e71c9982eb68391e524977a41062bb97abf7c942a02cc8458a",
+        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "07a4f20d36d185e7a43aef1f591ca770e869c44cacefa0459903ae833faf768a",
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
-        "packages/form-core/src/pipeline/validation/validation.public.ts": "5e5362464b9ead4430f55e0aecbd65200ae59e2aa689b2f2a31ac164cde059a0",
-        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
-        "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
+        "packages/form-core/src/pipeline/validation/validation.public.ts": "9cddddf1e3dde2891eb165445afa0eb0628697a35ad90cb4784e5c7e87ebd2d3",
+        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "d2385c9a1a375d0b7640388da94dfb8a3145764be7961376f0ed12dc733e24d4",
+        "packages/form-core/src/submissionHandler.lib.ts": "b36b2c574c02d43c17f604d723f13f8a23f18dd59292a9b0d74881bbd7c3db7d",
         "packages/form-core/src/validation/results/errors.lib.ts": "8593536c4539238fd472d1573eb8c555a9704dfdf917e221aa5aec0d953faf3c",
         "packages/form-core/src/validation/results/results.public.ts": "7ea8a7e861ec28f4dd5588347bca2065da14b6c5fef891d49e2dd8258cd93571",
         "packages/form-core/src/validation/routedErrors.lib.ts": "089595d848feb81593f70b02afeb88a37cf6b3c02aadd543d509526fb7119682",
-        "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
+        "packages/form-core/src/validation/state.public.ts": "edb1f178cc8ca02d000be86add5b4aeed9171fac1af7e02c6b2e59bef2d1856d",
+        "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "f64ace8e4e58cf511f79f44bf7b3e7bf1b8486ee9dd7857f7e716b74c380aa8e",
         "packages/form-core/tests/validation-errors.test.ts": "0c7f80f0bbb59f08e85a4f4916668e93af7f98ebe4aa75fb233b87a4f5e27bdc",
-        "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
-        "packages/form-core/tests/validation/submitMetadata.test-d.ts": "693966f28e9c74657814785e7bcc3243707c549e56b17367bdc24ff841c11698",
+        "packages/form-core/tests/validation.test-d.ts": "bd18bf9f53398ac145e06895da6989133bc2fef6361f1d502be9fff819f01997",
+        "packages/form-core/tests/validation/submitMetadata.test-d.ts": "77a53bf1beb9c5d734fe9ca7fc6d70331b03560c7a99bf3a38ebfd12127bc377",
         "packages/form-core/tests/validator-error-routing.test-d.ts": "dd4b0c77b74c07ba0f7970da5b6f90eeee9a0e03e4557d34222eaf03e8311782",
-        "packages/react-form/src/ReactForm/Components.public.ts": "81fb35535429189424f06d2485e4532ca4df14d0b431a2defa7503330ca8a2aa",
+        "packages/react-form/src/ReactForm/Components.public.ts": "b27a78da8d02b4b461bd29ba6857b2b29c333f32596242b80ec679c13ae21a98",
         "packages/react-form/tests/public/error-visibility/SubmissionVisibility.tsx": "cf3663bcce0fa4edd188edc1be5644e661cc5f71bc09e56e904168f0d07fca4e",
         "packages/react-form/tests/public/error-visibility/error-visibility.spec.tsx": "580d723ada4dde3eb3ba1f1b42c498cc3a65cdde8a3e24ad086a1def02ccd22a",
+        "packages/react-form/tests/public/group-events/CrossGroupWatches.tsx": "8f3313385bffc4ed1966942ea64eacb49514dd0fd2c59b6aa2ff8b5d87b870ce",
+        "packages/react-form/tests/public/group-events/FullPathGroupField.tsx": "ef5882921e8b6d63e6151c16fad0008075864e057a38ae4c4411af51f19ef2a2",
+        "packages/react-form/tests/public/group-events/GroupArrayEvents.tsx": "28b027621b4b49bc3d7dc81ca1cdc3cd3f2a60c0869948621d8e7167172e174c",
+        "packages/react-form/tests/public/group-events/GroupEventBoundary.tsx": "5ad6d1d8531f12d1f954834e23976ce5ed6d3f8a1339698cf2a5eee3669dd21a",
+        "packages/react-form/tests/public/group-events/GroupLifecycle.tsx": "a18a3ec2514e22cc743598e4cd17b86519eb45161eacb9fd0a155af845328c36",
+        "packages/react-form/tests/public/group-events/GroupWatches.test-d.tsx": "83c9163d7d4c2cdab09db2048cdb99b56e64a2df0daec580dc4fb277cade57be",
+        "packages/react-form/tests/public/group-events/GroupWatches.tsx": "93b83bb9d21019b3aff87bcc5ab984a8250ebcca2886179fa3b36e65949c1c76",
+        "packages/react-form/tests/public/group-events/group-events.spec.tsx": "2a61b6a3db2c094cbe31968b4a9663ce0f94fc5aa89f2e985884d50a87258f7f",
         "packages/react-form/tests/public/submission-handling/SubmitListenerChanges.tsx": "2c0d4d73a851f6db8992616c4d900b7f3f227204e92c69402b79ec557843ca0f",
-        "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx": "fb1dc34054a87a1a04fd0cdbc2cb5ea5e3d0b4770d79f5a4cbdff4d5ffdc4309",
+        "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx": "a189c9799d999915d69bb9c4de48ba86540244f7c9fa0dacd28c8983f893d601",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "691b48f61b6fa4ba0f959ae3b00dfc6273bbe71aaf60d379b4f4783d223ebde6",
-        "packages/react-form/tests/public/submission-handling/SubmitMetadataOrder.test-d.tsx": "527c1c31b6846cb136dd0c9bcf8f68695a2ac1e206eabbc3ffb70831a14e2749",
+        "packages/react-form/tests/public/submission-handling/SubmitMetadataOrder.test-d.tsx": "ee02960491e6fc586da27af3126060d2d5279ba76a5a30c5f1c77407cbbb709c",
         "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d",
         "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx": "b3eba324c0782aa9743f0e9982bfa013f9bbe25ee2bb10250a53d224b38f2470",
-        "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.test-d.tsx": "ae3f7ded605e0eb25d26fd401e6d35822466db65bc557a3bee9e5600e4c98dbd",
+        "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.test-d.tsx": "f0bf43e7840d0bea7667eecc660a41934e33b3752d026f14cd95115a00cdb3c3",
         "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.tsx": "1f8d273903f0c4b56c22b11b75298779e4c9dc4269288b1cbfe59759610f47d0",
         "packages/react-form/tests/public/validation-execution/PendingFieldValidation.tsx": "a3dac5ba506a07deec831a08258545717c66ec75e21dfa09c9f6ea012947efe0",
         "packages/react-form/tests/public/validation-execution/PendingMountValidation.tsx": "ff8a0854685dc032fdb22727dc9bf395a316bb82818d1070018d00430e555d42",
@@ -201,20 +217,22 @@
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead",
         "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": "fdad1462e0c25c82ee0ca32ee780e1ec7bad76792fb4934534a36f065ab268ad"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
-      "outcome": "no-change",
-      "reason": "Field component matching and internal option types leave validation triggers and error handling unchanged.",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
+      "outcome": "updated",
+      "reason": "Updated skipOnSubmit metadata access and documented read-only APIs and group validator paths.",
       "evidence": [
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts"
+        "packages/form-core/skills/validation/SKILL.md",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts",
+        "packages/form-core/src/FieldApi/fieldEvents.lib.ts"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "1d412ace65b7daec64803e0f1dcc3b87c9641b2ef3386bdc64e4c758ca6d1359",
+      "fingerprint": "24ce1ef885e4365256ca8f4366e8a8f71fb5fa0e45a2348c273c4feb9f3ea4ed",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
-        "_artifacts/domain_map.yaml": "90203d742cc42e8f0d1d3f97afcd1eab44a665708fd9fe118dc494faa35a9b77",
-        "_artifacts/skill_spec.md": "a0fedad8587536db3b6f0689f71519b9cbe6e07738e832cf760b25a192cd0fb5",
-        "_artifacts/skill_tree.yaml": "782ca265b6101ab7f4dfdf15e3e56221504a968db1fb1c4424bfc0a13e3ef05a",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
+        "_artifacts/domain_map.yaml": "1f375de1463a97739483faf9cc3ef0386eb5c6089ff0f60d192a8eb11a49ec9e",
+        "_artifacts/skill_spec.md": "ec3779c484f7587d476902d3b1d82843b4121a76da7a57eb18c5761ef8683f21",
+        "_artifacts/skill_tree.yaml": "9597a6c8c8d10d62152baf9f3ebfad0b8028d351bfd349d656effceac9ec36db",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "36f25d9166c2d7c8f7c5781934d0ef0eb90b89bbcadb44b7d22dd0c29dec1a16",
         "docs/framework/react/guides/async-initial-values.md": "ee8b0d1f4ff26fe474d4a068ff02e863e5ccc7d0d5afa13eeb1b293d91dd9d7c",
@@ -229,7 +247,7 @@
         "docs/framework/react/guides/splitting-forms.md": "79ae8c8df16abf70cba919d42d59fc2656970300139ffdc37428eae7d9afcc62",
         "docs/framework/react/guides/ui-libraries.md": "9c7d70585cb7ae658f4dd210be9a108896cac1fda1350a6bbb46bdbaedc9ca69",
         "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
-        "docs/migrate-from-v1.md": "b93363a643ee41fb26861958af041aedb3ea2650bdb226773d9566b876022621",
+        "docs/migrate-from-v1.md": "4c2df16badf068dbcfabb6fa648d8dbef4d7d42927173dd8221a87cfa733d915",
         "docs/overview.md": "b019994f6d41f3cf7e01c0c7a948fd2418c5d27affeb38e05a98cf7d0d92bde1",
         "docs/splitting-forms.md": "20ed7abaaabee83043b44e67496373485ecb4a675d16b1bc05098ba27a67e4b4",
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
@@ -298,70 +316,72 @@
         "examples/react/ui-integration-shadcn/src/components/form/wrappers/text-field.tsx": "8e6262209501c4e047c97c1d2675a54b84571652aa3fd20a0dd008447e9af956",
         "examples/solid/query-integration/src/App.tsx": "227a0195fdd5cb3c8f2829f3fe6dd0d1c46eb201021cdb7b02fcc67b053dc82d",
         "examples/svelte/query-integration/src/QueryForm.svelte": "f081be81f9c76505bd442a6310711a6127ec183a26400675c51eeb4fe22b000b",
+        "packages/angular-form/src/form-group.ts": "cac7d8e75a45dbff2b63ccf89664be7cb28ef7efe11abfb9d51791dc3408f6c6",
         "packages/angular-form/src/inject-form.ts": "184825bce85711de2d900af0e35dc69aeb147c51af94c4536274eddd0f4b8849",
         "packages/angular-form/src/types.public.ts": "f8e16254bb7b71d15c6c24bb3198e882723c69a4a11be455c59ad15e12fe836d",
         "packages/angular-form/tests/public/annotations/annotations.test-d.ts": "52bc47434daf958391d7f9eb958522321c911a3e60f0078e3057b5417f8ec7d1",
         "packages/angular-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "ee0aa655f0f3a5160a9484225630ab58f5c199351f5d9cd544404429c65e39d6",
         "packages/form-core/skills/custom-server-submission/SKILL.md": "4c1c8d0d6ecb17c6ccb9a0176cab4a582e5102e3d6a2a81d6c25dc010dc3bde6",
-        "packages/form-core/skills/form-options/SKILL.md": "70e6c9ba73aae3c8e474bdf5b62b199309c90f0d25ef7e5bce019b898bf8ddf8",
-        "packages/form-core/skills/listeners/SKILL.md": "d39c19d8a54ecfb2e4d4ef3a0a872eec1185c49b4286701710ad705d9e92d63e",
+        "packages/form-core/skills/form-options/SKILL.md": "054424afb5246117e4b65b23686645e007b1df245e44618dc250c9fdf37dd49b",
+        "packages/form-core/skills/listeners/SKILL.md": "d62ac4b2d0a2f8532444e78ecafed84c6613229f0b2f18e845a6d6105cd9ac5a",
         "packages/form-core/skills/schema-validation/SKILL.md": "d8c98e6a09c64cea3a246c19082f4f5979e0e694402df38e1bd817c4b36a3e29",
         "packages/form-core/skills/schema-validation/references/schema-providers.md": "bf19b6b3135ac2f0908e62d786153dfec4519307ab525a48e61e3885733c62e7",
-        "packages/form-core/skills/validation/SKILL.md": "3ce2ace6135f235c9d0629cf3da036e2147b8f7d8ab76da64518b1ec667f443a",
+        "packages/form-core/skills/validation/SKILL.md": "88bcce3fd543df88fa652c0b5a4866d958a809214a1d6499eaea680de26cc1b1",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "26ed144a1a4aa0dd3d16f086fcbffba957aa8389aa8812ec1f850c4131533530",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "b4984112aa234cb788f9a08f822a10af87134006b0ed3d9bca6e0591c26fcee1",
-        "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "aa01ce25957f3a618e24a371ad829843fcb9a8ef687c4f277057910d4e98b5e4",
+        "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2660bb09bb51e345b51379471264fe653d26eeb5fe157d09f2cd04265b6f36af",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
-        "packages/form-core/src/FieldApi/fieldState.lib.ts": "c93a94fc2b61e4e781cf6c5f88a484a02f221e68e6572060239d688fe35923e2",
+        "packages/form-core/src/FieldApi/fieldState.lib.ts": "2815ea52cb5c81973152450ab90bea359026fe1ce77b6296dc4f6d5647da61ed",
         "packages/form-core/src/FieldApi/fieldTraversal.lib.ts": "dc6ccbd4643ae0b0ad3633f165ec8c57c6912cabcaeb3cd4455d3d6a44e0681c",
-        "packages/form-core/src/FieldApi/fieldTree.lib.ts": "de0a90c0ad77f3bc4bee0c5c8075ba010461338cc69271fa4067c2e242f1936e",
+        "packages/form-core/src/FieldApi/fieldTree.lib.ts": "f870e1cfe8dcd438e35031e9980fb716aaf3a31df0f7876b67e00534964e95ea",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
-        "packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts": "6055cc61972c02282de0863bded72f94fd603d1b8997d93ebc1df5f5abf71723",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "ec28e3d6fe55445d45e09909a29a49460519948bf0e927ae773a62a71560068b",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "329d264099369cfaeabb577583d2193797425f557ef575c10756d64ee345c31b",
-        "packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts": "6baaa6fd6e9932779d40b176bc3dd38772ed8b68c8fafdb3622f0f7a64ec000d",
-        "packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts": "04041507e9a60d47f181492944a81fb77b153c8474ff6f921d17c37dd2a0d9fa",
+        "packages/form-core/src/FieldGroup/FieldGroupApi.lib.ts": "f2919f3009d1bef03a6febf5f8fd64187eb3c5c1b18aa7cfdd742a0c8ce2a305",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "4d2225fbca5a33092c8053340cd2e20713d129c442021e4322aa8e060c49977c",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "c82e0e20bb2a7103f496c8cf6fb0e399f0d70e223b6220afd444f2c9f42fff27",
+        "packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts": "d59f74c0b074c0aa865db3072797268fcc71c9df275704b089e1ca79c31583e4",
+        "packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts": "09a9a4289fc55fa31ff9db10dafdf527286b27ff77b4ef15a65efdc0b8401ca0",
         "packages/form-core/src/FormApi/array-methods.lib.ts": "64fd1f3c401f1781009a3b672048d02049d5ee3769120d228061c39ec1f82631",
-        "packages/form-core/src/FormApi/errorVisibility.public.ts": "249f22d944b5e4611417a15e1b28d71436b0b225e7f071af844b9e875e840694",
+        "packages/form-core/src/FormApi/errorVisibility.public.ts": "2245a52835ac5197aa94242af48b4ad5a5f77c22bd3ae9b7fb591b2e4e5879b8",
         "packages/form-core/src/FormApi/formOptions.lib.ts": "322065b729e31b1181b869191a5870903e9ca95a6d95d2e7327541ec31d38673",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
         "packages/form-core/src/FormApi/formOptionsTypes.lib.ts": "ad3ec897f83bda1c411df2b7145a9cfcc206ca74f736b9a9e593ca7a3493f942",
-        "packages/form-core/src/FormApi/formReset.lib.ts": "86c84314033eb68a35a2ce2ea41b6b4068ebf6a5222f53b42722c0019264000d",
+        "packages/form-core/src/FormApi/formReset.lib.ts": "9f779194c1835d338f424efb60d94ae2b753a5116910cc41f964b69368f12463",
         "packages/form-core/src/FormApi/formServerState.lib.ts": "5cdeaa6e6b179bdb6c1bf954ce34b50d8ef8b8c1de34c023965d6eb9b762e0ed",
         "packages/form-core/src/FormApi/formServerState.public.ts": "5afbb7f4b4ed794e9340dec7a25aa52aad3a1a0386b145b676a5ac213d4fa4f2",
         "packages/form-core/src/FormApi/formState.lib.ts": "9bdb97b0c2930fd3eb50a924cedb9cfbb85ec4a257a5cd58bc2a67212367d16b",
-        "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
+        "packages/form-core/src/FormApi/formSubmit.public.ts": "d0eeb85fd3967a15d1e87c401bb0cfb72dd1f6028e17338997bf1e9d9c4df329",
+        "packages/form-core/src/FormApi/groupFieldMethods.lib.ts": "4acbe82467bd19189d3e95fd195ee88594f165378fb9af82cbfbbe0fe56ad0c0",
         "packages/form-core/src/FormApi/initialFormState.lib.ts": "0d278508527cb29dc83db03635e8a60c4e59942030dabb4025aad7ccc261cc9f",
         "packages/form-core/src/FormApi/initializeForm.lib.ts": "1d827db31aacf306fd9670ab3d1d12c1b8f33c541b89b817f7598ac5c172b2a4",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "b559991e03b074cc419752c393425ccfbd9e1ed09e6dd7a64387cfbd23c0e659",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "0df7498fcf728cc03d11715f038a5e89c960e36368aca84beb638e6c81915816",
-        "packages/form-core/src/FormGroupApi/formGroupReset.lib.ts": "e985d4e47481153e3e686922971e895437f935cee7bc2cf62e764e1ea79b0466",
-        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "100b39e028a968b8628c2bb083a7ca353cd36343c11903416ca2e02f77f256fc",
-        "packages/form-core/src/deep-keys.public.ts": "476398822fd52fdff297211eb3270bb2853a9d5735652a8a58078401b80df2b0",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "7f200425866771d8bfd83bdc03241d547e99a1ab3477bf027f6abcbaf51128a1",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "0c5cc1cdaf786318923d1c1bb0d85bef2a3ed28670e8e147556f4f199e27626d",
+        "packages/form-core/src/FormGroupApi/formGroupReset.lib.ts": "e17d2c0f33ac849400e5825654dce257b7fe7642afd192e22e9daebd40b27506",
+        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "6c5dcd2b991d0b36522b539b7d706f63d075a1056774a48bcacd8f59e8174f8e",
+        "packages/form-core/src/deep-keys.public.ts": "7c71a8af9a7eba19a788049a716423af5bd52973aaaa578dd7275ece4755188f",
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
-        "packages/form-core/src/defaultOptions.public.ts": "ad7a82e0411d736655ed94375063ab0327c066be6e74b66fac91987ff3d48eec",
+        "packages/form-core/src/defaultOptions.public.ts": "77acccf41e5b6aa9c710f95101eb2aacc5a4a4a96763d4000d6af552bc37b4bd",
         "packages/form-core/src/pipeline/eventContext.lib.ts": "c9f3f88d5af94dd43059661aa3cb6af2f9fa9e78bb852fb804d91969787c53dd",
         "packages/form-core/src/pipeline/events.public.ts": "99167242f6638b79e3a7863666e77f51aebdb5d1f173a7fa5650ee3135af3e4f",
-        "packages/form-core/src/pipeline/listeners/ListenerInstance.lib.ts": "95dedc6bec8364ed851393d5134915fecebf822dce757e4b0997bc8658e45fc0",
-        "packages/form-core/src/pipeline/listeners/formListeners.public.ts": "e37c824536dc2ddcd6dff6c4be3800f9480ce7d357f8e6a1d7c9c4e8df7092b3",
-        "packages/form-core/src/pipeline/listeners/listenerContext.lib.ts": "150087511ada5b06e1109c68299eca7d3ecdeb3da6361b9e7bafccd29c8500d6",
-        "packages/form-core/src/pipeline/listeners/listeners.lib.ts": "bebe5efd0f89c02346d77604ea34bdf616906aa69b20a760c6b66be3819d6fa4",
-        "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
+        "packages/form-core/src/pipeline/listeners/ListenerInstance.lib.ts": "e326ddf535892f9cfcea46aebd5199c5892bce505d6c370ed036fea1656f7742",
+        "packages/form-core/src/pipeline/listeners/formListeners.public.ts": "32055cf5ea7bcee3b365b3d312ddfa87a99a7f6d9eada4a7865c265058f769b4",
+        "packages/form-core/src/pipeline/listeners/listenerContext.lib.ts": "8989ada55ad24e42ad5286907b8a0308eac7fac1b0d64cb36e2276d17da42e92",
+        "packages/form-core/src/pipeline/listeners/listeners.lib.ts": "eb331791f991070522779c0dd8ec7533af982aeeb3330f7add43d5bfb6d586ed",
+        "packages/form-core/src/pipeline/listeners/listeners.public.ts": "d3ac57c42cfadeb7ae82068dc708970893d7e112b550b0a846bcb1a505907f61",
         "packages/form-core/src/pipeline/runPipeline.lib.ts": "5082be1aeb251514bb957b80a08f78f5c21576bc9877a7cac8d0a9465fde227b",
         "packages/form-core/src/pipeline/selection.lib.ts": "051775d42f4a5e924bde742dcb2e89fb31cde91d545e1ecb79be9137dd99b4e9",
-        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "9ea4f5fea4e9ff185703febfee1a5e1f8c8d5d96dd44a7a13bc87026eea23645",
+        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "dddaab9050265ae0e8338838b34946d0f4b02621007481df29087e12ee5c663c",
         "packages/form-core/src/pipeline/validation/clientValidation.lib.ts": "9a8bb1176d377f6fd1c3654fa39d5d2f04e90317e3d070af2c64bdde0a6a0e50",
-        "packages/form-core/src/pipeline/validation/formValidators.public.ts": "198ba1a73305eacd826a80473149c7a747bac1b16e9ee0cfd447bb372871a2e9",
-        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "7baca70fcc3e78dcf64d886e4e4e4384a4d672c363a8e3758829209301357493",
+        "packages/form-core/src/pipeline/validation/formValidators.public.ts": "060d85fe67f995e71c9982eb68391e524977a41062bb97abf7c942a02cc8458a",
+        "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "07a4f20d36d185e7a43aef1f591ca770e869c44cacefa0459903ae833faf768a",
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
         "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "fc1521a3b6020520ffbda853dd555bbdad9e807e2ddacbd9adbba18e2c3018db",
-        "packages/form-core/src/pipeline/validation/validation.public.ts": "5e5362464b9ead4430f55e0aecbd65200ae59e2aa689b2f2a31ac164cde059a0",
-        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
+        "packages/form-core/src/pipeline/validation/validation.public.ts": "9cddddf1e3dde2891eb165445afa0eb0628697a35ad90cb4784e5c7e87ebd2d3",
+        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "d2385c9a1a375d0b7640388da94dfb8a3145764be7961376f0ed12dc733e24d4",
         "packages/form-core/src/submissionAttempt.lib.ts": "1e00d2e878d02f3a11504c2310dc8a28d6062b14661ef327283f7d9ab3f1afe9",
         "packages/form-core/src/submissionError.lib.ts": "8e8aeeb5fb3b7e67866a434c197eb8583b4ac3cf51c0f15ec032a483c9599c8c",
-        "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
-        "packages/form-core/src/types.lib.ts": "48b52fcb36c15d34f0c6463ef1b28a551f352d7c5af4dca0f45858fd97738010",
+        "packages/form-core/src/submissionHandler.lib.ts": "b36b2c574c02d43c17f604d723f13f8a23f18dd59292a9b0d74881bbd7c3db7d",
+        "packages/form-core/src/types.lib.ts": "ecb3c2dc4fb9684ff4b58469e3bbade76cd1c25004046f914c00a03b98c643fa",
         "packages/form-core/src/utils.lib.ts": "70d42d5041714565dffb51c59127d2a609081c7ab603dc11a20b8a13c57979cf",
         "packages/form-core/src/validation/results/errors.lib.ts": "8593536c4539238fd472d1573eb8c555a9704dfdf917e221aa5aec0d953faf3c",
         "packages/form-core/src/validation/results/parseIssues.lib.ts": "0bc0b59b7e6e1c578efd16479b6a82e8249a7868bbe360f8f4a0e29f512d2dbf",
@@ -369,31 +389,35 @@
         "packages/form-core/src/validation/results/standardSchema.lib.ts": "25ca9e47cc46000d013e52e84b4a5fb4b5ddbef7e660852b1fb38885e5f10bfb",
         "packages/form-core/src/validation/results/standardSchema.public.ts": "e809cd525d005ba3c4d92bc3edb5c752ce29f63235c44513390b51f6e3ca9117",
         "packages/form-core/src/validation/routedErrors.lib.ts": "089595d848feb81593f70b02afeb88a37cf6b3c02aadd543d509526fb7119682",
-        "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
-        "packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts": "fff4214f10232b15faac728dfddf84d370f2d88ab42c21ddb6b0502623029366",
-        "packages/form-core/tests/FieldApi/FieldApi.public.test-d.ts": "7c5d2bc018babf11dd9a8bebd673b40acebc6742658a43f765b30c20648fe567",
-        "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "05606b604b033ea6bcb79c5c220f7dadf68160272794fdcfaacc2ff7915429da",
+        "packages/form-core/src/validation/state.public.ts": "edb1f178cc8ca02d000be86add5b4aeed9171fac1af7e02c6b2e59bef2d1856d",
+        "packages/form-core/tests/FieldApi/FieldApi.lib.spec.ts": "b99d2ad5b68c4b31f1baa8eb0f8a4eca8b7adb9cbe49869081aaa4b0180d7087",
+        "packages/form-core/tests/FieldApi/FieldApi.public.test-d.ts": "b0087015f2c9f04257d09b3ade0304b0dd04547d8c7d4acf684a9a6f0f8896f1",
+        "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "063cdd4260737dcb5190e54a08cc2a9017faaf1bf91267ccbaa498038b424006",
+        "packages/form-core/tests/FormApi/FormApi.public.test-d.ts": "6bae344de3a92a5fb105bfdd5578ba3a0dcfd5d489982e758ff34cd90efaac6c",
         "packages/form-core/tests/FormApi/array-methods.lib.spec.ts": "0fd303e069876e7477f8f57a76b93f7aeb3d87c320ce1143dba88dee159bc2a5",
-        "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "3094bf08e1f18699e4705ad46aa275610d002880f398768fdb121237d6e80a5e",
+        "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "f64ace8e4e58cf511f79f44bf7b3e7bf1b8486ee9dd7857f7e716b74c380aa8e",
         "packages/form-core/tests/FormApi/submission-handling.spec.ts": "189977af5a9a6bb4afebbf1bae8eacc2cc2217421f0e44288d2478e2071a7d8a",
         "packages/form-core/tests/FormApi/validation.spec.ts": "835c48ddc17d07adc6a1e44824f2dc5142dcdbe96c9897a80b1d5cc1f7e30dc8",
+        "packages/form-core/tests/FormGroupApi/FormGroupApi.lib.spec.ts": "2b884be40f35d0bb354345931b20266dc41fea7dd73795ebc4420389372fa69c",
         "packages/form-core/tests/FormGroupApi/FormGroupApi.spec.ts": "4ae6d6d15bc5fd082825d6b3bb47b17fdae2e1b849aa8b33da392ec7421a3fbe",
-        "packages/form-core/tests/deep-keys.test-d.ts": "a85725c53ed6c377c8f92b1023f56e317ee93757cc501837c0400bb07a7b8ecd",
-        "packages/form-core/tests/schema-parsing.test-d.ts": "138c26f0481b8fb266fc45f765eabbbc2d3caece56521db8581f1949c14a9a80",
+        "packages/form-core/tests/deep-keys.test-d.ts": "19ec65d4f20df9a49a8936d6147c4def43cdb67e9b2f230ace8ebd291df41e9c",
+        "packages/form-core/tests/listeners.lib.spec.ts": "f22f246f4239c3ccd3dc1960df629b26b04bf8033101ab7445cde6b77e41bcb2",
+        "packages/form-core/tests/schema-parsing.test-d.ts": "18f32ac6332712962cb913486afdac870bc6a627c4186775fe1bc08e672c8459",
         "packages/form-core/tests/serverValidate.spec.ts": "ac318987a5cc9a8e859ff1d89bde35bf8d8349d88542adbe1b46aad2ddab1446",
-        "packages/form-core/tests/serverValidate.test-d.ts": "12008410955ed41084a234d444d538816cb300e30bc169ba25a53c1f3eb8408c",
+        "packages/form-core/tests/serverValidate.test-d.ts": "9e339cf600ea9b992e0cd26d7584e3f39fc46afdf699508c72b8a0087eec883f",
         "packages/form-core/tests/validation-errors.test.ts": "0c7f80f0bbb59f08e85a4f4916668e93af7f98ebe4aa75fb233b87a4f5e27bdc",
-        "packages/form-core/tests/validation-output.test-d.ts": "f666e2e904b7353e2b98b4e24d1073b1bb2263d321954d76b682911fded62ad6",
-        "packages/form-core/tests/validation-output.test.ts": "c0817edee27ee09457b844a634d815ecdbb139acb29e5ee3fa3c5e4728f93df6",
-        "packages/form-core/tests/validation.test-d.ts": "6523bdc0858a15514b27ba1d43b373f36906a4a50a774a8bfc6209b75c84e47f",
-        "packages/form-core/tests/validation/submitMetadata.test-d.ts": "693966f28e9c74657814785e7bcc3243707c549e56b17367bdc24ff841c11698",
+        "packages/form-core/tests/validation-output.test-d.ts": "3dcdcb8e09247f719440809fc0a51b81c024ebb87298d8c64af2abf8537c89d1",
+        "packages/form-core/tests/validation-output.test.ts": "07b5462338578a24acfa09f53fefc9eaea1539e10612c4c3ccb43962d9751b47",
+        "packages/form-core/tests/validation.test-d.ts": "bd18bf9f53398ac145e06895da6989133bc2fef6361f1d502be9fff819f01997",
+        "packages/form-core/tests/validation/submitMetadata.test-d.ts": "77a53bf1beb9c5d734fe9ca7fc6d70331b03560c7a99bf3a38ebfd12127bc377",
         "packages/form-core/tests/validator-error-routing.test-d.ts": "dd4b0c77b74c07ba0f7970da5b6f90eeee9a0e03e4557d34222eaf03e8311782",
-        "packages/lit-form/src/tanstack-form-controller.ts": "aa20d737828004c0ccb72567a7ead037a4b2e1aa8096dcdd4b66821e2ce15459",
+        "packages/lit-form/src/tanstack-form-controller.ts": "621fd0b9563ee4385b30ed93a0eae4f8cd32a693caafaa366cf25067d2216886",
         "packages/lit-form/src/types.public.ts": "cd3fcb6c6967a5b7cff5d4dad7e6e5ae1afc4c54ecc0914d3e913b7713a8dbf5",
         "packages/lit-form/tests/public/annotations/annotations.test-d.ts": "377f1d538927a9036657fade99c4547f31cabaeebeed09daa8272ba4b368f8c0",
         "packages/lit-form/tests/public/submission-handling/SubmitMetadata.test-d.ts": "56f0d1a786b46a7b5887a46ec9d067020236a8bb45aa3ced8fa8e3aa48d3eb64",
         "packages/preact-form/src/PreactForm/useForm.public.ts": "74f2c2a36d629048be60be1c657f91d30edff7f532e914f076abbc8edbe945cb",
         "packages/preact-form/src/types.public.ts": "5746c044ef52eb8e46f3eaa78f7369dac2c691f2b2acae793fddea882f66899f",
+        "packages/preact-form/tests/FormGroup.test-d.tsx": "04e6674f6103ffbcca04d484418dd9787fde9722854bcf3bd550435d186bebb6",
         "packages/preact-form/tests/public/field-components/FieldAnnotations.test-d.tsx": "a60f35c2e781bcf7a4897dd371e382aa6517bd0b86b425e896c7b7231dc927a0",
         "packages/preact-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "e95ad0d885c308f62e3335f5f8f5749c2642709afb9d70aa368861beecfd36d7",
         "packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md": "6621933c59f0d80a4745602bc72c193cb5cf52c06d0c819d14463635d2041cf8",
@@ -415,19 +439,17 @@
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
-        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
-        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/skills/app-forms/SKILL.md": "9a497a79e564f022ae6cb90df75dcd311aac943b6f4f0b1b4aa33abaaa5e0035",
-        "packages/react-form/skills/arrays/SKILL.md": "7344dd6d26d0e8d2a203de2248262bc7c76ea2764e7cd9b39d71456ccb39b2ef",
+        "packages/react-form/skills/arrays/SKILL.md": "f81c5e3ea5e6d1193237c143c36644e3a1b516e1e9bc25da1f9f855cc8756d1d",
         "packages/react-form/skills/async-initial-values/SKILL.md": "8d6ea94f28e62b0c01a9c99adf01050b6af67d012c86e56cb7b50d0e736226c6",
         "packages/react-form/skills/field-groups/SKILL.md": "8afced0d9aa493b0917896b1769016b4f256579db0d1f9090248c3d6fffc5ec9",
         "packages/react-form/skills/form-context/SKILL.md": "eca0d419a5d92009d5d2e3f8da2eacb4a75b6efcda7c638cdbd629e3c3535982",
-        "packages/react-form/skills/form-groups/SKILL.md": "358656f7c2c806a13e10ece5b4c2d8efea4903f035367f76469147267ec7d062",
+        "packages/react-form/skills/form-groups/SKILL.md": "2967006855a5a0bbf873f56cd88722ee0f1e1a47339779a9974a0fed37c2497d",
         "packages/react-form/skills/splitting-forms/SKILL.md": "deef89f855e365ce0d69a48f40ec01bfc8713d71ae080a3e475766e7a3a0e4c2",
         "packages/react-form/skills/subscriptions/SKILL.md": "a4aa300995b850405fc1d1fe7078edee1f3681c33d5f2c222813bdc013271eb8",
         "packages/react-form/src/AppForm/Field.lib.tsx": "19d8cdace1d1428c183ece6b78c719b8839fd1dcc2624ff2a5380f666849c785",
@@ -445,32 +467,33 @@
         "packages/react-form/src/AppForm/helpers/getFormHookHelpers.public.ts": "6141ff4f3b843f4e45ce0c8cf705cdeca5d4c36273d877275ca14277d7e4b603",
         "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "9c9be1705976b9ad3518969f947bfd027ea0c7f6a489a82767d2e6fd21e80429",
         "packages/react-form/src/AppForm/initializeAppForm.lib.ts": "2ad03b0e619e9425a7426faeb98ebf1e4b0bc3e98881cf55d99989ca16f66eb9",
-        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "c087fc9f926a44007c2a5fcf9fdaaf16c5631641a89d34c1de17b15d367321d1",
+        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "c60965d8eacce159e3557debe71752f0c1fc66ae6788a8bbafae05e90d79c2a0",
         "packages/react-form/src/FieldGroup/withFields.public.ts": "3fc5b0ff107d9f6ef45f243f3a12345665af5f4d9ec80a592090fe4d86ca560e",
         "packages/react-form/src/ReactForm/Components.lib.tsx": "5756afc0713a3b75a3a51fc1f64e5137bf615e67f67edf37550dfbf693ec6276",
-        "packages/react-form/src/ReactForm/Components.public.ts": "81fb35535429189424f06d2485e4532ca4df14d0b431a2defa7503330ca8a2aa",
+        "packages/react-form/src/ReactForm/Components.public.ts": "b27a78da8d02b4b461bd29ba6857b2b29c333f32596242b80ec679c13ae21a98",
         "packages/react-form/src/ReactForm/ReactFormApi.lib.tsx": "0cfd38c03ebd7fb0304125013b04e978c12241b78cbdbe191a65d48acd09bd53",
-        "packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts": "82d40d4ac140117b78fdd8e98beba2f89333d8a4f40ac394049c9ad52449fc17",
+        "packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts": "b9a5ac0340c47585b02e1511c745b17e8077d1705ad3f2b1fb34fdf2194ac87f",
         "packages/react-form/src/ReactForm/formApiTypes.public.ts": "b81ce24e8d27f4084bbc627cb61666f9345ca7daddd0536f676104b7ca8ded3e",
         "packages/react-form/src/ReactForm/useForm.public.ts": "c107a0bc2363a12dfb15509fab23918fa565ce2f4940b3e33fa1b839b32d370f",
         "packages/react-form/src/Subscribe.public.tsx": "8a645a0fb49187eb70451b575d60019a81ffc26fbb76f703f89bffc0f93b307f",
         "packages/react-form/src/index.ts": "98fded3044295566347c132d074f37aee2fbf37ecf713f06c9090c375b6d1a94",
         "packages/react-form/src/types.public.ts": "449407040811781072e4dbc7f88e0bc6dfa1cfaca7b24721d44534c491df9c3f",
         "packages/react-form/src/utils.lib.ts": "6ca58bdc6c59f104f1e143e19be0b83e0c631531c29e0b70a8c24fc21e550644",
-        "packages/react-form/tests/FieldGroupApi.test-d.tsx": "6c46ce55742d3647456d28cf210cd647fbcd67981666d132ed6a7b40e52578d9",
+        "packages/react-form/tests/FieldGroupApi.test-d.tsx": "d5758921571cfa117a7719764121fa590f032d021a88ac7c00f198c8d1e6bed8",
         "packages/react-form/tests/FormGroup.spec.tsx": "743e949529c2ce0a5a5312810391dad7ac77652a414162bd16cb969ff58f30eb",
-        "packages/react-form/tests/FormGroup.test-d.tsx": "ab11c0a7a8ff7f82fe4c6ee5b96a879d19f3fe208428a6b84a92e678b8e63446",
+        "packages/react-form/tests/FormGroup.test-d.tsx": "63f9b0e3de5d4902466ba6bb3be3d7de605e9062094347a0c091afce9c33979f",
         "packages/react-form/tests/any-api-assignability.test-d.tsx": "65c33381cc2f7a8d18d379bb130c854814720a2a31633041082827227da56d95",
         "packages/react-form/tests/createFormHook.spec.tsx": "97f8b95d70631d3d6bdde8816dfd6e4f569e9e79c63c1e50be0dacba86a485b6",
         "packages/react-form/tests/createFormHook.test-d.tsx": "5083120e78cf6226154aaa9272080a2eb0542385029f637f7e9c7b31a55914c3",
         "packages/react-form/tests/public/array-field-subscriptions/AppArrayMetaSubscriptions.tsx": "cbc62a1a593f8f0001e8fb859041dbcf8f42e28f19f8b4df43f803ae852645f3",
-        "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "9674452d276fb34ac3191780628ec1f13efa52692794e8698af9364fef8d10c3",
+        "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "da7eafbb841afadff5b2de9448f24831e459dc50da2ab351f03f9493a63b2a66",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayMetaSubscription.tsx": "c99c6da6429bb0e2bf8bf91d8bc7f6685b0e4349caddf7c455570153df0fca61",
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
-        "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440",
+        "packages/react-form/tests/public/array-field-subscriptions/NullableArray.tsx": "c6ef1a2111d42a0c679669cb4ca0394bdcccea0ead3f41e22f9e3351f662baf7",
+        "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "467be729a047984de5b664023311f9cc6c02dc29423f2086f16a2827e810684e",
         "packages/react-form/tests/public/error-visibility/SubmissionVisibility.tsx": "cf3663bcce0fa4edd188edc1be5644e661cc5f71bc09e56e904168f0d07fca4e",
         "packages/react-form/tests/public/error-visibility/error-visibility.spec.tsx": "580d723ada4dde3eb3ba1f1b42c498cc3a65cdde8a3e24ad086a1def02ccd22a",
-        "packages/react-form/tests/public/field-changes/UnrenderedFieldChange.tsx": "7cc244b03f4b04a5130539116700c56acdb423e28ebac8988277808923902729",
+        "packages/react-form/tests/public/field-changes/UnrenderedFieldChange.tsx": "22182051e2563873e2b345785735906752918cf0878155d93cb3edaa909baffa",
         "packages/react-form/tests/public/field-changes/field-changes.spec.tsx": "397e3296bc92d354608c79af90584fb684fc6530ccb57960b2a3e2694a1b17dc",
         "packages/react-form/tests/public/field-components/ArraySummary.tsx": "9f4acd2df3b15e9440dc79e21491191dc6ee42d086c26740e245ce8fab2517e7",
         "packages/react-form/tests/public/field-components/BookingForm.tsx": "959f35fc128eb5f285c5f6bf4dbf03d222abfdb7b038fe86d4e1754fe3bfb48f",
@@ -506,7 +529,6 @@
         "packages/react-form/tests/public/form-components/InheritedFormComponents.tsx": "c684fdea6776b4378b73793a984335e9d60f14284b0dc360581247917c2421ea",
         "packages/react-form/tests/public/form-components/LazyFormStatus.tsx": "707971a5e32e63748dd540c08e35941c30e38e191aff4a915dd5a3b1167b295c",
         "packages/react-form/tests/public/form-components/MemoLazyFormComponents.tsx": "212368e1b34a83839304dbc824e4ac1b3de58b8fd4b43e1797035533ef529472",
-        "packages/react-form/tests/public/form-components/MissingFormOwner.tsx": null,
         "packages/react-form/tests/public/form-components/MixedFormComponents.tsx": "33a0dc53b2a24d1dc6dad402fe2a8b9766a9a625569c64a1997b08de1243dfab",
         "packages/react-form/tests/public/form-components/OwningForms.tsx": "10c06e10f5cb79d6ba74cbce58ef1e2635dc5a99386dd82f39723ffaead78f8a",
         "packages/react-form/tests/public/form-components/RegisteredComponents.test-d.tsx": "ac18b6cfacb8d47928e51c9105b62b5c0a8b03a842778054ecace8ebba606451",
@@ -537,7 +559,10 @@
         "packages/react-form/tests/public/group-events/FullPathGroupField.tsx": "ef5882921e8b6d63e6151c16fad0008075864e057a38ae4c4411af51f19ef2a2",
         "packages/react-form/tests/public/group-events/GroupArrayEvents.tsx": "28b027621b4b49bc3d7dc81ca1cdc3cd3f2a60c0869948621d8e7167172e174c",
         "packages/react-form/tests/public/group-events/GroupEventBoundary.tsx": "5ad6d1d8531f12d1f954834e23976ce5ed6d3f8a1339698cf2a5eee3669dd21a",
-        "packages/react-form/tests/public/group-events/group-events.spec.tsx": "27db08f34516b0dcb23ce3a9e1cbfce0e2624b8e2cbf75640a47b2c623dd6ace",
+        "packages/react-form/tests/public/group-events/GroupLifecycle.tsx": "a18a3ec2514e22cc743598e4cd17b86519eb45161eacb9fd0a155af845328c36",
+        "packages/react-form/tests/public/group-events/GroupWatches.test-d.tsx": "83c9163d7d4c2cdab09db2048cdb99b56e64a2df0daec580dc4fb277cade57be",
+        "packages/react-form/tests/public/group-events/GroupWatches.tsx": "93b83bb9d21019b3aff87bcc5ab984a8250ebcca2886179fa3b36e65949c1c76",
+        "packages/react-form/tests/public/group-events/group-events.spec.tsx": "2a61b6a3db2c094cbe31968b4a9663ce0f94fc5aa89f2e985884d50a87258f7f",
         "packages/react-form/tests/public/schema-parsing/FieldSchemaParsing.tsx": "e697821452d99377958a7a458cadbcc79a0117a18baff26b1fc058ca646f0a9b",
         "packages/react-form/tests/public/schema-parsing/ParsedOutputs.tsx": "efcd2c6b11e1208e987c714209203461efd203fcf5d1d5894b9edbbbe04f9047",
         "packages/react-form/tests/public/schema-parsing/ParsingInput.tsx": "49ba1d9212d971c457ccf9437b70e0753d94a61e613921dfe6f7cb35f5ae9e97",
@@ -557,10 +582,10 @@
         "packages/react-form/tests/public/submission-handling/SubmissionWizard.tsx": "357224681ab34ce593320a50b2bb06e6df0918709e7f3b8aa26c2ddb7a55c46a",
         "packages/react-form/tests/public/submission-handling/SubmitListenerChanges.tsx": "2c0d4d73a851f6db8992616c4d900b7f3f227204e92c69402b79ec557843ca0f",
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "f091b68422e056e8cac14ea3f5ff0c35557f16ee81c8dea33451bcb1c12c9bcf",
-        "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx": "fb1dc34054a87a1a04fd0cdbc2cb5ea5e3d0b4770d79f5a4cbdff4d5ffdc4309",
+        "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx": "a189c9799d999915d69bb9c4de48ba86540244f7c9fa0dacd28c8983f893d601",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "691b48f61b6fa4ba0f959ae3b00dfc6273bbe71aaf60d379b4f4783d223ebde6",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataForm.tsx": "e3db5c84d97aaa18b39d1903f0dd5c6c2c596569f5226237f91ba87045571f17",
-        "packages/react-form/tests/public/submission-handling/SubmitMetadataOrder.test-d.tsx": "527c1c31b6846cb136dd0c9bcf8f68695a2ac1e206eabbc3ffb70831a14e2749",
+        "packages/react-form/tests/public/submission-handling/SubmitMetadataOrder.test-d.tsx": "ee02960491e6fc586da27af3126060d2d5279ba76a5a30c5f1c77407cbbb709c",
         "packages/react-form/tests/public/submission-handling/UnmountGroupSubmission.tsx": "36254662a4dba781e7f1a7c5ee40b33fa5b9ef799b834374d0f0502678e89ee1",
         "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d",
         "packages/react-form/tests/public/submission-handling/reset-after-save.spec.tsx": "807027afc62e87eaa399f194e875f890955624b799bbc68d7628f0e0ac29db78",
@@ -575,7 +600,7 @@
         "packages/react-form/tests/public/touched-state/touched-state.spec.tsx": "354ff9641671da2fa7ca982e813723effe7521fa9c2d24e872f4ddc8d78242a7",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "03bd121eb296b141f4490252103d539781015b3a6219ff7dfcbd3ef0158623f1",
         "packages/react-form/tests/public/validation-errors/GroupErrors.test-d.tsx": "fd099c430724f209c06411b4c158fb443e1990581586067a2296e57732a8a52b",
-        "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.test-d.tsx": "ae3f7ded605e0eb25d26fd401e6d35822466db65bc557a3bee9e5600e4c98dbd",
+        "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.test-d.tsx": "f0bf43e7840d0bea7667eecc660a41934e33b3752d026f14cd95115a00cdb3c3",
         "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.tsx": "1f8d273903f0c4b56c22b11b75298779e4c9dc4269288b1cbfe59759610f47d0",
         "packages/react-form/tests/public/validation-execution/PendingFieldValidation.tsx": "a3dac5ba506a07deec831a08258545717c66ec75e21dfa09c9f6ea012947efe0",
         "packages/react-form/tests/public/validation-execution/PendingMountValidation.tsx": "ff8a0854685dc032fdb22727dc9bf395a316bb82818d1070018d00430e555d42",
@@ -601,6 +626,7 @@
         "packages/solid-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "3cfaf3ad3b4c20652638f217b538809c13f67804dcea43cdf0a88b8667f02f59",
         "packages/svelte-form/src/AppForm/appFormOptions.public.ts": "eb0bfd1c657c1497227b007b198de134fa4af3dfa26c32053769865eb0ccf357",
         "packages/svelte-form/src/AppForm/createFormHook.public.ts": "2758e83ae2b33cd160160a8a5800dffe2190a0487b03e27b82c6870987494eb7",
+        "packages/svelte-form/src/SvelteForm/FormGroup.svelte": "b352934a6324149dfd91e1dee8ff3413dbba27987f9cbe3a3180a280c986dbf2",
         "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": "fdad1462e0c25c82ee0ca32ee780e1ec7bad76792fb4934534a36f065ab268ad",
         "packages/svelte-form/src/SvelteForm/createForm.public.ts": "e6c6149f2ab3292dd0b01e6cc261a9f0eec7ef20a7171e5fbd478cfe681f6acc",
         "packages/svelte-form/src/types.public.ts": "1fa0eade21923a624f4ea97cf432c5113fd1a484ab13db650ffb87e3822f1136",
@@ -619,17 +645,19 @@
         "packages/vue-form/tests/public/annotations/TextReader.test-d.vue": "3a74acce7b8e0aba6d5bc5882abfb4abffcd77ba25d30f5a6fd10dfccc2699e7",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "bc752a77d6a6190609e5b890587e048827dcb8aaa9f0a3b6f75f4123da5f4aad"
       },
-      "head": "543ce02e2724124bd1ae576ee12123521e73de80",
-      "outcome": "no-change",
-      "reason": "Trivial changes",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
+      "outcome": "updated",
+      "reason": "Aligned group watches, reader and metadata guidance, array coverage and source mappings with the existing core and React tasks.",
       "evidence": [
-        "Changed: docs/framework/react/guides/form-components.md at 543ce02e2724124bd1ae576ee12123521e73de80"
+        "_artifacts/domain_map.yaml",
+        "_artifacts/skill_spec.md",
+        "_artifacts/skill_tree.yaml"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
-      "fingerprint": "4ad476b0216ea64e99a5a9f229fee199b8db9f0a66ac4f3a4d73a440e5c5ebad",
+      "fingerprint": "29984066f288c8347ba7a0491f4f386af3e331b1e592c5600697141cd97fdce9",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "docs/framework/react/guides/default-options.md": "dabd5b06faf60dc044e95b2b4b03373b0d688d6a7d4e288937409d6e76d4945c",
         "docs/framework/react/guides/field-components.md": "a0cbc25e62d3327e1ddfddc65db0c526b6175e9b0ccc0756aa9e29f9f2fe7ccd",
         "docs/framework/react/guides/form-components.md": "3e1c0f5266b7ef0159211842d42e4da6ab3077735d9837d2905bfd9432846713",
@@ -653,18 +681,18 @@
         "examples/react/ui-integration-shadcn/src/components/form/helpers.ts": "923a9fa6f80808adea89d50aac0ef0a9576d73e3c82d392e3eb2eaf0490c7ffe",
         "examples/react/ui-integration-shadcn/src/components/form/wrappers/text-field.tsx": "8e6262209501c4e047c97c1d2675a54b84571652aa3fd20a0dd008447e9af956",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "26ed144a1a4aa0dd3d16f086fcbffba957aa8389aa8812ec1f850c4131533530",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "b4984112aa234cb788f9a08f822a10af87134006b0ed3d9bca6e0591c26fcee1",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "aa01ce25957f3a618e24a371ad829843fcb9a8ef687c4f277057910d4e98b5e4",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "ec28e3d6fe55445d45e09909a29a49460519948bf0e927ae773a62a71560068b",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "329d264099369cfaeabb577583d2193797425f557ef575c10756d64ee345c31b",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "4d2225fbca5a33092c8053340cd2e20713d129c442021e4322aa8e060c49977c",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "c82e0e20bb2a7103f496c8cf6fb0e399f0d70e223b6220afd444f2c9f42fff27",
         "packages/form-core/src/FormApi/formOptions.lib.ts": "322065b729e31b1181b869191a5870903e9ca95a6d95d2e7327541ec31d38673",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "b559991e03b074cc419752c393425ccfbd9e1ed09e6dd7a64387cfbd23c0e659",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "0df7498fcf728cc03d11715f038a5e89c960e36368aca84beb638e6c81915816",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.lib.ts": "7f200425866771d8bfd83bdc03241d547e99a1ab3477bf027f6abcbaf51128a1",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "0c5cc1cdaf786318923d1c1bb0d85bef2a3ed28670e8e147556f4f199e27626d",
         "packages/form-core/src/defaultOptions.lib.ts": "fa19243c4aea40bd04468dde16817da70a6ffce0a479255f2038be184c5aa088",
-        "packages/form-core/src/defaultOptions.public.ts": "ad7a82e0411d736655ed94375063ab0327c066be6e74b66fac91987ff3d48eec",
-        "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
-        "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
+        "packages/form-core/src/defaultOptions.public.ts": "77acccf41e5b6aa9c710f95101eb2aacc5a4a4a96763d4000d6af552bc37b4bd",
+        "packages/form-core/src/pipeline/listeners/listeners.public.ts": "d3ac57c42cfadeb7ae82068dc708970893d7e112b550b0a846bcb1a505907f61",
+        "packages/form-core/src/validation/state.public.ts": "edb1f178cc8ca02d000be86add5b4aeed9171fac1af7e02c6b2e59bef2d1856d",
         "packages/react-form/skills/app-forms/SKILL.md": "9a497a79e564f022ae6cb90df75dcd311aac943b6f4f0b1b4aa33abaaa5e0035",
         "packages/react-form/src/AppForm/Field.lib.tsx": "19d8cdace1d1428c183ece6b78c719b8839fd1dcc2624ff2a5380f666849c785",
         "packages/react-form/src/AppForm/FormGroup.lib.tsx": "af02016cb06d72b08f6acd9c5b3aeaf2d0df53c38b2093bfaed51808dbd620f0",
@@ -679,7 +707,7 @@
         "packages/react-form/src/AppForm/helpers/getFormHookHelpers.public.ts": "6141ff4f3b843f4e45ce0c8cf705cdeca5d4c36273d877275ca14277d7e4b603",
         "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "9c9be1705976b9ad3518969f947bfd027ea0c7f6a489a82767d2e6fd21e80429",
         "packages/react-form/src/AppForm/initializeAppForm.lib.ts": "2ad03b0e619e9425a7426faeb98ebf1e4b0bc3e98881cf55d99989ca16f66eb9",
-        "packages/react-form/src/ReactForm/Components.public.ts": "81fb35535429189424f06d2485e4532ca4df14d0b431a2defa7503330ca8a2aa",
+        "packages/react-form/src/ReactForm/Components.public.ts": "b27a78da8d02b4b461bd29ba6857b2b29c333f32596242b80ec679c13ae21a98",
         "packages/react-form/src/types.public.ts": "449407040811781072e4dbc7f88e0bc6dfa1cfaca7b24721d44534c491df9c3f",
         "packages/react-form/src/utils.lib.ts": "6ca58bdc6c59f104f1e143e19be0b83e0c631531c29e0b70a8c24fc21e550644",
         "packages/react-form/tests/FormGroup.spec.tsx": "743e949529c2ce0a5a5312810391dad7ac77652a414162bd16cb969ff58f30eb",
@@ -711,7 +739,6 @@
         "packages/react-form/tests/public/form-components/InheritedFormComponents.tsx": "c684fdea6776b4378b73793a984335e9d60f14284b0dc360581247917c2421ea",
         "packages/react-form/tests/public/form-components/LazyFormStatus.tsx": "707971a5e32e63748dd540c08e35941c30e38e191aff4a915dd5a3b1167b295c",
         "packages/react-form/tests/public/form-components/MemoLazyFormComponents.tsx": "212368e1b34a83839304dbc824e4ac1b3de58b8fd4b43e1797035533ef529472",
-        "packages/react-form/tests/public/form-components/MissingFormOwner.tsx": null,
         "packages/react-form/tests/public/form-components/MixedFormComponents.tsx": "33a0dc53b2a24d1dc6dad402fe2a8b9766a9a625569c64a1997b08de1243dfab",
         "packages/react-form/tests/public/form-components/OwningForms.tsx": "10c06e10f5cb79d6ba74cbce58ef1e2635dc5a99386dd82f39723ffaead78f8a",
         "packages/react-form/tests/public/form-components/RegisteredComponents.test-d.tsx": "ac18b6cfacb8d47928e51c9105b62b5c0a8b03a842778054ecace8ebba606451",
@@ -737,46 +764,51 @@
         "packages/react-form/tests/public/generic-field-components/generic-field-components.spec.tsx": "6f13f8c84aaa1f3a366799aa6d1f6596ed886c52a5b58af1c555da8e66a27d6e",
         "packages/react-form/tests/public/generic-field-components/registration.test-d.ts": "d2020958ddb527251d420a67e4ff65ffb0eb1f15d80c83dbc98058c33ca8caca",
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "f091b68422e056e8cac14ea3f5ff0c35557f16ee81c8dea33451bcb1c12c9bcf",
-        "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx": "fb1dc34054a87a1a04fd0cdbc2cb5ea5e3d0b4770d79f5a4cbdff4d5ffdc4309",
+        "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx": "a189c9799d999915d69bb9c4de48ba86540244f7c9fa0dacd28c8983f893d601",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "03bd121eb296b141f4490252103d539781015b3a6219ff7dfcbd3ef0158623f1",
         "packages/react-form/tests/submit-return.test-d.tsx": "00050ad65af2cc5afa60014d91da5f1b26f5b9c17eb5344f81d38c2afac14170"
       },
-      "head": "543ce02e2724124bd1ae576ee12123521e73de80",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "Component field props and supported default option keys remain valid. Group listeners are local options.",
       "evidence": [
-        "Changed: docs/framework/react/guides/form-components.md at 543ce02e2724124bd1ae576ee12123521e73de80"
+        "packages/react-form/skills/app-forms/SKILL.md",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts",
+        "packages/form-core/src/FormApi/FormApi.lib.ts"
       ]
     },
     "skill:packages/react-form/skills/arrays/SKILL.md": {
-      "fingerprint": "a025f29bc3357f6b707885dd97a529578b1ad292c0b6cbac98a28b07e74c19f9",
+      "fingerprint": "6a4d93e332e0276c5823abba7f520bb5d3bdf1eafdf8f3bced9740001e42f047",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "docs/arrays.md": "53f4f3f57f7151b1a00b2d0dcb4903d2d1c111bf4d605c0686d17df225755fec",
         "docs/framework/react/guides/array-fields.md": "36f25d9166c2d7c8f7c5781934d0ef0eb90b89bbcadb44b7d22dd0c29dec1a16",
         "examples/react/ui-integration-dnd-kit/src/singleList/index.tsx": "736d8284e41ce84bf371dbd49c02992230d406982aca1ca3cbb42286938380a0",
-        "packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts": "6baaa6fd6e9932779d40b176bc3dd38772ed8b68c8fafdb3622f0f7a64ec000d",
+        "packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts": "d59f74c0b074c0aa865db3072797268fcc71c9df275704b089e1ca79c31583e4",
         "packages/form-core/src/FormApi/array-methods.lib.ts": "64fd1f3c401f1781009a3b672048d02049d5ee3769120d228061c39ec1f82631",
-        "packages/form-core/src/deep-keys.public.ts": "476398822fd52fdff297211eb3270bb2853a9d5735652a8a58078401b80df2b0",
+        "packages/form-core/src/deep-keys.public.ts": "7c71a8af9a7eba19a788049a716423af5bd52973aaaa578dd7275ece4755188f",
         "packages/form-core/tests/FormApi/array-methods.lib.spec.ts": "0fd303e069876e7477f8f57a76b93f7aeb3d87c320ce1143dba88dee159bc2a5",
-        "packages/form-core/tests/deep-keys.test-d.ts": "a85725c53ed6c377c8f92b1023f56e317ee93757cc501837c0400bb07a7b8ecd",
-        "packages/react-form/skills/arrays/SKILL.md": "7344dd6d26d0e8d2a203de2248262bc7c76ea2764e7cd9b39d71456ccb39b2ef",
+        "packages/form-core/tests/deep-keys.test-d.ts": "19ec65d4f20df9a49a8936d6147c4def43cdb67e9b2f230ace8ebd291df41e9c",
+        "packages/react-form/skills/arrays/SKILL.md": "f81c5e3ea5e6d1193237c143c36644e3a1b516e1e9bc25da1f9f855cc8756d1d",
         "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "9c9be1705976b9ad3518969f947bfd027ea0c7f6a489a82767d2e6fd21e80429",
-        "packages/react-form/src/ReactForm/Components.public.ts": "81fb35535429189424f06d2485e4532ca4df14d0b431a2defa7503330ca8a2aa",
-        "packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts": "82d40d4ac140117b78fdd8e98beba2f89333d8a4f40ac394049c9ad52449fc17",
+        "packages/react-form/src/ReactForm/Components.public.ts": "b27a78da8d02b4b461bd29ba6857b2b29c333f32596242b80ec679c13ae21a98",
+        "packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts": "b9a5ac0340c47585b02e1511c745b17e8077d1705ad3f2b1fb34fdf2194ac87f",
         "packages/react-form/tests/public/array-field-subscriptions/AppArrayMetaSubscriptions.tsx": "cbc62a1a593f8f0001e8fb859041dbcf8f42e28f19f8b4df43f803ae852645f3",
-        "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "9674452d276fb34ac3191780628ec1f13efa52692794e8698af9364fef8d10c3",
+        "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "da7eafbb841afadff5b2de9448f24831e459dc50da2ab351f03f9493a63b2a66",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayMetaSubscription.tsx": "c99c6da6429bb0e2bf8bf91d8bc7f6685b0e4349caddf7c455570153df0fca61",
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
-        "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440",
+        "packages/react-form/tests/public/array-field-subscriptions/NullableArray.tsx": "c6ef1a2111d42a0c679669cb4ca0394bdcccea0ead3f41e22f9e3351f662baf7",
+        "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "467be729a047984de5b664023311f9cc6c02dc29423f2086f16a2827e810684e",
         "packages/react-form/tests/public/field-components/ArraySummary.tsx": "9f4acd2df3b15e9440dc79e21491191dc6ee42d086c26740e245ce8fab2517e7",
         "packages/react-form/tests/public/field-components/field-components.spec.tsx": "c55152cb994d812c1207f2f4788f6d41849afff529d17c9d3cb4abfda9f6168e"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
-      "outcome": "no-change",
-      "reason": "Component filtering changes which controls appear, leaving array operations and rendering unchanged.",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
+      "outcome": "updated",
+      "reason": "Covered ArrayField union narrowing and regular Field usage for fixed tuples.",
       "evidence": [
-        "packages/react-form/src/ReactForm/Components.public.ts"
+        "packages/react-form/skills/arrays/SKILL.md",
+        "packages/form-core/src/FormApi/FormApiArrayMethods.types.public.ts",
+        "packages/form-core/src/deep-keys.public.ts"
       ]
     },
     "skill:packages/react-form/skills/async-initial-values/SKILL.md": {
@@ -801,9 +833,9 @@
       ]
     },
     "skill:packages/react-form/skills/field-groups/SKILL.md": {
-      "fingerprint": "2c634684164ec5edd6121528768cf184535df67099fd94038ded0859a077b3d3",
+      "fingerprint": "9099ae52ed7fb6d38268e883a90dc2338b165397f4f8dbbab0ad0cdfa7d1a5f1",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "docs/framework/react/guides/field-groups.md": "40a4c2bdaeb24e648475d05049a71093487d5e139a25b29e4a7a82cc4d3871ba",
         "examples/react/field-groups/src/fieldGroups/dateRange.tsx": "0ce7d1aee81d31bd3a9b05311d557e840eb5643b7d468c971082172d403d22a7",
         "examples/react/field-groups/src/fieldGroups/fieldBounds.tsx": "6afc5b4a591858e8f0112be748e9fa808527050e0a037a55e12ae3a79eb6455c",
@@ -811,26 +843,28 @@
         "examples/react/large-form/src/features/people/emergency-contact.tsx": "d1711ff4981c9d914f40515f7c16e1ab9d0821427770a568c0fee24e0a5468e3",
         "packages/react-form/skills/field-groups/SKILL.md": "8afced0d9aa493b0917896b1769016b4f256579db0d1f9090248c3d6fffc5ec9",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "9ad297a11c0abbd11273470682df4b0aa36a627bc1d881611123ce92369d0c9f",
-        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "c087fc9f926a44007c2a5fcf9fdaaf16c5631641a89d34c1de17b15d367321d1",
+        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "c60965d8eacce159e3557debe71752f0c1fc66ae6788a8bbafae05e90d79c2a0",
         "packages/react-form/src/FieldGroup/withFields.public.ts": "3fc5b0ff107d9f6ef45f243f3a12345665af5f4d9ec80a592090fe4d86ca560e",
-        "packages/react-form/tests/FieldGroupApi.test-d.tsx": "6c46ce55742d3647456d28cf210cd647fbcd67981666d132ed6a7b40e52578d9",
+        "packages/react-form/tests/FieldGroupApi.test-d.tsx": "d5758921571cfa117a7719764121fa590f032d021a88ac7c00f198c8d1e6bed8",
         "packages/react-form/tests/public/field-groups/BoundFieldMeta.tsx": "c911b650ae443f5fa1b7accf9e5c0917b45b57b937764bf4932691701f674094",
         "packages/react-form/tests/public/field-groups/DiscriminatedFieldGroupProps.test-d.tsx": "c733ab3dd7b8f7016e44b1f2e68a65630035e2634e485602fb7dbc3613012ee6",
         "packages/react-form/tests/public/field-groups/MemoizedFieldGroup.tsx": "c92a51ac28a42f337a0dce51867eb3d07773cca0ff79a39994278c087fa848dc",
         "packages/react-form/tests/public/field-groups/field-groups.spec.tsx": "332aa8911d3e912bc5f888d1c53ac7251f2b4f9ee367eb44465de36a865bd413"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Field component type storage leaves group definition and binding calls intact.",
+      "reason": "Validator generic changes preserve inferred virtual names and binding patterns.",
       "evidence": [
-        "packages/react-form/src/FieldGroup/withFields.public.ts"
+        "packages/react-form/skills/field-groups/SKILL.md",
+        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts",
+        "packages/react-form/tests/FieldGroupApi.test-d.tsx"
       ]
     },
     "skill:packages/react-form/skills/form-context/SKILL.md": {
-      "fingerprint": "33400b11cba805b8940ba07ec32f0d488cd47e9bc555e622bc6aca79f2be11eb",
+      "fingerprint": "7766c21a73a2280a4cbffbaa5b55db5f013f5f4dd7c92e334d6e268f2a025432",
       "snapshot": {
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
-        "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
+        "packages/form-core/src/validation/state.public.ts": "edb1f178cc8ca02d000be86add5b4aeed9171fac1af7e02c6b2e59bef2d1856d",
         "packages/react-form/skills/form-context/SKILL.md": "eca0d419a5d92009d5d2e3f8da2eacb4a75b6efcda7c638cdbd629e3c3535982",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "a426c5ed841989e3452351c1cf728047f24821542dcdabac53432ed629bdd924",
         "packages/react-form/src/AppForm/contexts.lib.ts": "72ee01db5d9d7ebbf54a2530b2f8f2035d2304618725277bad60fd371fb6c9dd",
@@ -843,73 +877,84 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "f091b68422e056e8cac14ea3f5ff0c35557f16ee81c8dea33451bcb1c12c9bcf",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "03bd121eb296b141f4490252103d539781015b3a6219ff7dfcbd3ef0158623f1"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
-      "outcome": "updated",
-      "reason": "Prefer hook registration. The shared options rule applies only when using per-form fieldComponents.",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
+      "outcome": "no-change",
+      "reason": "State type changes preserve context creation and consumption.",
       "evidence": [
-        "packages/react-form/skills/form-context/SKILL.md"
+        "packages/react-form/skills/form-context/SKILL.md",
+        "packages/form-core/src/validation/state.public.ts"
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "687c24a39da880a64e29276fe2af2f3b8ece2c8db93071d5ec9383c2c0baa64c",
+      "fingerprint": "b1052ee688c93036f77b15461a2321a1848e55c7f7692e1924b5c4e076459eb5",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "docs/framework/react/guides/form-state.md": "c44d401a7772f9f77587f47156f2d6e479cecd8ecf91a82a20d54eec8c1b26a6",
-        "docs/migrate-from-v1.md": "b93363a643ee41fb26861958af041aedb3ea2650bdb226773d9566b876022621",
+        "docs/migrate-from-v1.md": "4c2df16badf068dbcfabb6fa648d8dbef4d7d42927173dd8221a87cfa733d915",
         "packages/react-form/skills/subscriptions/SKILL.md": "a4aa300995b850405fc1d1fe7078edee1f3681c33d5f2c222813bdc013271eb8",
         "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "9c9be1705976b9ad3518969f947bfd027ea0c7f6a489a82767d2e6fd21e80429",
-        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "c087fc9f926a44007c2a5fcf9fdaaf16c5631641a89d34c1de17b15d367321d1",
+        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "c60965d8eacce159e3557debe71752f0c1fc66ae6788a8bbafae05e90d79c2a0",
         "packages/react-form/src/ReactForm/Components.lib.tsx": "5756afc0713a3b75a3a51fc1f64e5137bf615e67f67edf37550dfbf693ec6276",
-        "packages/react-form/src/ReactForm/Components.public.ts": "81fb35535429189424f06d2485e4532ca4df14d0b431a2defa7503330ca8a2aa",
-        "packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts": "82d40d4ac140117b78fdd8e98beba2f89333d8a4f40ac394049c9ad52449fc17",
+        "packages/react-form/src/ReactForm/Components.public.ts": "b27a78da8d02b4b461bd29ba6857b2b29c333f32596242b80ec679c13ae21a98",
+        "packages/react-form/src/ReactForm/fieldSubscriptions.lib.ts": "b9a5ac0340c47585b02e1511c745b17e8077d1705ad3f2b1fb34fdf2194ac87f",
         "packages/react-form/src/Subscribe.public.tsx": "8a645a0fb49187eb70451b575d60019a81ffc26fbb76f703f89bffc0f93b307f",
         "packages/react-form/src/types.public.ts": "449407040811781072e4dbc7f88e0bc6dfa1cfaca7b24721d44534c491df9c3f",
         "packages/react-form/tests/public/array-field-subscriptions/AppArrayMetaSubscriptions.tsx": "cbc62a1a593f8f0001e8fb859041dbcf8f42e28f19f8b4df43f803ae852645f3",
-        "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "9674452d276fb34ac3191780628ec1f13efa52692794e8698af9364fef8d10c3",
+        "packages/react-form/tests/public/array-field-subscriptions/ArrayFieldSubscriptions.test-d.tsx": "da7eafbb841afadff5b2de9448f24831e459dc50da2ab351f03f9493a63b2a66",
         "packages/react-form/tests/public/array-field-subscriptions/ArrayMetaSubscription.tsx": "c99c6da6429bb0e2bf8bf91d8bc7f6685b0e4349caddf7c455570153df0fca61",
         "packages/react-form/tests/public/array-field-subscriptions/GroupArrayMetaSubscriptions.tsx": "5369f1b15f0e9287b9ddbf34ecf17c4a960d9cd26e58afa80eec709a53f4ccec",
-        "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "5bc856ae88d2886c37b8c762f08c62cfba21bee56fd93c0e957bca93dfd7b440",
+        "packages/react-form/tests/public/array-field-subscriptions/NullableArray.tsx": "c6ef1a2111d42a0c679669cb4ca0394bdcccea0ead3f41e22f9e3351f662baf7",
+        "packages/react-form/tests/public/array-field-subscriptions/array-field-subscriptions.spec.tsx": "467be729a047984de5b664023311f9cc6c02dc29423f2086f16a2827e810684e",
         "packages/react-form/tests/public/field-components/ArraySummary.tsx": "9f4acd2df3b15e9440dc79e21491191dc6ee42d086c26740e245ce8fab2517e7",
         "packages/react-form/tests/public/field-components/field-components.spec.tsx": "c55152cb994d812c1207f2f4788f6d41849afff529d17c9d3cb4abfda9f6168e"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Form component wrappers still supply the owning form and leave subscription selectors unchanged.",
+      "reason": "Structural and metadata subscription advice still applies. The arrays skill covers union rendering.",
       "evidence": [
-        "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx"
+        "packages/react-form/skills/subscriptions/SKILL.md",
+        "docs/migrate-from-v1.md",
+        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts"
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {
-      "fingerprint": "bb6d1224f1d58cbe4f9f12729c582f8ff99abb0aeaca33ebd02286dcbb551119",
+      "fingerprint": "7debfd1763b76aba0ff147977348f40df8ad65ccebcc87c9345e8cdacd500239",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "examples/react/multi-step-wizard/src/features/wizard/page.tsx": "ffa1a5c4bbb2ce41cd9d9f24e11924b9bb5c7239c657bf708796493045f24773",
         "examples/react/multi-step-wizard/src/features/wizard/shared-form.tsx": "428e57da58dea0a56bfd59a7264328f0b53b4d832d525760719c059717b99656",
         "examples/react/multi-step-wizard/src/features/wizard/step1-subform.tsx": "f81a4e8aa0883755a5238b7be0af0a969e9d4e00165749048423f8881483728c",
         "examples/react/multi-step-wizard/src/features/wizard/step2-subform.tsx": "9db4ffa4b5d7cc3408399759ce506827d866777825bdda734f7d7c44a537d3ab",
         "packages/form-core/src/FieldApi/fieldOptions.lib.ts": "1654357151e68d18c08d1e6b38e56fb8325a3a6e368dc93822fde2ced38ac09a",
-        "packages/form-core/src/FieldApi/fieldState.lib.ts": "c93a94fc2b61e4e781cf6c5f88a484a02f221e68e6572060239d688fe35923e2",
+        "packages/form-core/src/FieldApi/fieldState.lib.ts": "2815ea52cb5c81973152450ab90bea359026fe1ce77b6296dc4f6d5647da61ed",
         "packages/form-core/src/FieldApi/fieldTraversal.lib.ts": "dc6ccbd4643ae0b0ad3633f165ec8c57c6912cabcaeb3cd4455d3d6a44e0681c",
-        "packages/form-core/src/FieldApi/fieldTree.lib.ts": "de0a90c0ad77f3bc4bee0c5c8075ba010461338cc69271fa4067c2e242f1936e",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "329d264099369cfaeabb577583d2193797425f557ef575c10756d64ee345c31b",
-        "packages/form-core/src/FormApi/formReset.lib.ts": "86c84314033eb68a35a2ce2ea41b6b4068ebf6a5222f53b42722c0019264000d",
-        "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "0df7498fcf728cc03d11715f038a5e89c960e36368aca84beb638e6c81915816",
-        "packages/form-core/src/FormGroupApi/formGroupReset.lib.ts": "e985d4e47481153e3e686922971e895437f935cee7bc2cf62e764e1ea79b0466",
-        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "100b39e028a968b8628c2bb083a7ca353cd36343c11903416ca2e02f77f256fc",
-        "packages/form-core/src/pipeline/validation/validation.public.ts": "5e5362464b9ead4430f55e0aecbd65200ae59e2aa689b2f2a31ac164cde059a0",
-        "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
-        "packages/form-core/src/types.lib.ts": "48b52fcb36c15d34f0c6463ef1b28a551f352d7c5af4dca0f45858fd97738010",
-        "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
-        "packages/react-form/skills/form-groups/SKILL.md": "358656f7c2c806a13e10ece5b4c2d8efea4903f035367f76469147267ec7d062",
+        "packages/form-core/src/FieldApi/fieldTree.lib.ts": "f870e1cfe8dcd438e35031e9980fb716aaf3a31df0f7876b67e00534964e95ea",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "c82e0e20bb2a7103f496c8cf6fb0e399f0d70e223b6220afd444f2c9f42fff27",
+        "packages/form-core/src/FormApi/formReset.lib.ts": "9f779194c1835d338f424efb60d94ae2b753a5116910cc41f964b69368f12463",
+        "packages/form-core/src/FormApi/formSubmit.public.ts": "d0eeb85fd3967a15d1e87c401bb0cfb72dd1f6028e17338997bf1e9d9c4df329",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "0c5cc1cdaf786318923d1c1bb0d85bef2a3ed28670e8e147556f4f199e27626d",
+        "packages/form-core/src/FormGroupApi/formGroupReset.lib.ts": "e17d2c0f33ac849400e5825654dce257b7fe7642afd192e22e9daebd40b27506",
+        "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "6c5dcd2b991d0b36522b539b7d706f63d075a1056774a48bcacd8f59e8174f8e",
+        "packages/form-core/src/pipeline/validation/validation.public.ts": "9cddddf1e3dde2891eb165445afa0eb0628697a35ad90cb4784e5c7e87ebd2d3",
+        "packages/form-core/src/submissionHandler.lib.ts": "b36b2c574c02d43c17f604d723f13f8a23f18dd59292a9b0d74881bbd7c3db7d",
+        "packages/form-core/src/types.lib.ts": "ecb3c2dc4fb9684ff4b58469e3bbade76cd1c25004046f914c00a03b98c643fa",
+        "packages/form-core/src/validation/state.public.ts": "edb1f178cc8ca02d000be86add5b4aeed9171fac1af7e02c6b2e59bef2d1856d",
+        "packages/react-form/skills/form-groups/SKILL.md": "2967006855a5a0bbf873f56cd88722ee0f1e1a47339779a9974a0fed37c2497d",
         "packages/react-form/src/ReactForm/Components.lib.tsx": "5756afc0713a3b75a3a51fc1f64e5137bf615e67f67edf37550dfbf693ec6276",
-        "packages/react-form/src/ReactForm/Components.public.ts": "81fb35535429189424f06d2485e4532ca4df14d0b431a2defa7503330ca8a2aa",
-        "packages/react-form/tests/FormGroup.test-d.tsx": "ab11c0a7a8ff7f82fe4c6ee5b96a879d19f3fe208428a6b84a92e678b8e63446",
+        "packages/react-form/src/ReactForm/Components.public.ts": "b27a78da8d02b4b461bd29ba6857b2b29c333f32596242b80ec679c13ae21a98",
+        "packages/react-form/tests/FormGroup.test-d.tsx": "63f9b0e3de5d4902466ba6bb3be3d7de605e9062094347a0c091afce9c33979f",
         "packages/react-form/tests/public/field-state/FieldOwners.test-d.tsx": "b2161cd12789ed66afc4f2b66dd7d9848b68a73ec8c484610e97651c2f61e08b",
+        "packages/react-form/tests/public/group-events/CrossGroupWatches.tsx": "8f3313385bffc4ed1966942ea64eacb49514dd0fd2c59b6aa2ff8b5d87b870ce",
         "packages/react-form/tests/public/group-events/FullPathGroupField.tsx": "ef5882921e8b6d63e6151c16fad0008075864e057a38ae4c4411af51f19ef2a2",
+        "packages/react-form/tests/public/group-events/GroupArrayEvents.tsx": "28b027621b4b49bc3d7dc81ca1cdc3cd3f2a60c0869948621d8e7167172e174c",
+        "packages/react-form/tests/public/group-events/GroupEventBoundary.tsx": "5ad6d1d8531f12d1f954834e23976ce5ed6d3f8a1339698cf2a5eee3669dd21a",
+        "packages/react-form/tests/public/group-events/GroupLifecycle.tsx": "a18a3ec2514e22cc743598e4cd17b86519eb45161eacb9fd0a155af845328c36",
+        "packages/react-form/tests/public/group-events/GroupWatches.test-d.tsx": "83c9163d7d4c2cdab09db2048cdb99b56e64a2df0daec580dc4fb277cade57be",
+        "packages/react-form/tests/public/group-events/GroupWatches.tsx": "93b83bb9d21019b3aff87bcc5ab984a8250ebcca2886179fa3b36e65949c1c76",
+        "packages/react-form/tests/public/group-events/group-events.spec.tsx": "2a61b6a3db2c094cbe31968b4a9663ce0f94fc5aa89f2e985884d50a87258f7f",
         "packages/react-form/tests/public/submission-handling/GroupSubmissionErrors.tsx": "3a8c7cd3e46f06db3a70bcaf0280db57dd99e07a643649876159cb7dbaea3cec",
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "f091b68422e056e8cac14ea3f5ff0c35557f16ee81c8dea33451bcb1c12c9bcf",
-        "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx": "fb1dc34054a87a1a04fd0cdbc2cb5ea5e3d0b4770d79f5a4cbdff4d5ffdc4309",
+        "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx": "a189c9799d999915d69bb9c4de48ba86540244f7c9fa0dacd28c8983f893d601",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "691b48f61b6fa4ba0f959ae3b00dfc6273bbe71aaf60d379b4f4783d223ebde6",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataForm.tsx": "e3db5c84d97aaa18b39d1903f0dd5c6c2c596569f5226237f91ba87045571f17",
         "packages/react-form/tests/public/submission-handling/UnmountGroupSubmission.tsx": "36254662a4dba781e7f1a7c5ee40b33fa5b9ef799b834374d0f0502678e89ee1",
@@ -921,7 +966,7 @@
         "packages/react-form/tests/public/touched-state/SubmissionTouch.tsx": "e3c1d300aad30348bfcbfdd1e198ea3315f5a9f599cdf959bc3771c10dbd4337",
         "packages/react-form/tests/public/touched-state/touched-state.spec.tsx": "354ff9641671da2fa7ca982e813723effe7521fa9c2d24e872f4ddc8d78242a7",
         "packages/react-form/tests/public/validation-errors/GroupErrors.test-d.tsx": "fd099c430724f209c06411b4c158fb443e1990581586067a2296e57732a8a52b",
-        "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.test-d.tsx": "ae3f7ded605e0eb25d26fd401e6d35822466db65bc557a3bee9e5600e4c98dbd",
+        "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.test-d.tsx": "f0bf43e7840d0bea7667eecc660a41934e33b3752d026f14cd95115a00cdb3c3",
         "packages/react-form/tests/public/validation-execution/GroupFieldValidatorOwners.tsx": "1f8d273903f0c4b56c22b11b75298779e4c9dc4269288b1cbfe59759610f47d0",
         "packages/react-form/tests/public/validation-execution/PendingFieldValidation.tsx": "a3dac5ba506a07deec831a08258545717c66ec75e21dfa09c9f6ea012947efe0",
         "packages/react-form/tests/public/validation-execution/can-submit.spec.tsx": "0936d1e6c918be4768049c3dec7cde8d27d3afb71308772ac14ef0c3f549560c",
@@ -932,11 +977,13 @@
         "packages/react-form/tests/public/validator-error-routing/SubmissionRouting.tsx": "ce4df0412fd44b1793257cd5a21893fbe1cb3dcdc282830cfb2fe9703a96ac1c",
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
-      "outcome": "no-change",
-      "reason": "The changed component map types leave group paths and submission behavior intact.",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
+      "outcome": "updated",
+      "reason": "Distinguished watches on FormGroup from watches on fields rendered through the group.",
       "evidence": [
-        "packages/react-form/src/ReactForm/Components.public.ts"
+        "packages/react-form/skills/form-groups/SKILL.md",
+        "packages/form-core/src/FieldApi/fieldState.lib.ts",
+        "packages/form-core/src/FieldApi/fieldTree.lib.ts"
       ]
     },
     "source:packages/react-form/skills/choosing-form-options-modes/SKILL.md": {
@@ -1425,9 +1472,9 @@
       ]
     },
     "skill:packages/react-form/skills/splitting-forms/SKILL.md": {
-      "fingerprint": "809447ea64091ce16f1565d38cc328b696da442328a63bcad19f050890521d2b",
+      "fingerprint": "fa351cd6e423b5a2adbb6b86e0ed2b50d747534def83d90b5bcdaa62268e84f9",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "docs/framework/react/guides/form-components.md": "3e1c0f5266b7ef0159211842d42e4da6ab3077735d9837d2905bfd9432846713",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/splitting-forms.md": "79ae8c8df16abf70cba919d42d59fc2656970300139ffdc37428eae7d9afcc62",
@@ -1444,14 +1491,14 @@
         "examples/react/large-form/src/features/people/shared-form.tsx": "a6c1cd7be69b0a5972de8bbd709a99364bf526a906669e5312281fb73511143e",
         "examples/react/ui-integration-dnd-kit/src/twoLists/index.tsx": "9f8688e173edb34324bbd288fba1ccbe44bec348f3f9d2d2b8040b7fdf36d988",
         "examples/react/ui-integration-shadcn/src/app/booking/shared-form.tsx": "022edc98ea6f4eed1da2c3a72cb2c3bf832570479b018c898a1ecbe9faa58b39",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "b4984112aa234cb788f9a08f822a10af87134006b0ed3d9bca6e0591c26fcee1",
-        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "0df7498fcf728cc03d11715f038a5e89c960e36368aca84beb638e6c81915816",
-        "packages/form-core/src/types.lib.ts": "48b52fcb36c15d34f0c6463ef1b28a551f352d7c5af4dca0f45858fd97738010",
-        "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "aa01ce25957f3a618e24a371ad829843fcb9a8ef687c4f277057910d4e98b5e4",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "0c5cc1cdaf786318923d1c1bb0d85bef2a3ed28670e8e147556f4f199e27626d",
+        "packages/form-core/src/types.lib.ts": "ecb3c2dc4fb9684ff4b58469e3bbade76cd1c25004046f914c00a03b98c643fa",
+        "packages/form-core/src/validation/state.public.ts": "edb1f178cc8ca02d000be86add5b4aeed9171fac1af7e02c6b2e59bef2d1856d",
         "packages/react-form/skills/splitting-forms/SKILL.md": "deef89f855e365ce0d69a48f40ec01bfc8713d71ae080a3e475766e7a3a0e4c2",
         "packages/react-form/src/AppForm/appFormOptions.public.ts": "a426c5ed841989e3452351c1cf728047f24821542dcdabac53432ed629bdd924",
         "packages/react-form/src/AppForm/createFormHook.public.ts": "9ad297a11c0abbd11273470682df4b0aa36a627bc1d881611123ce92369d0c9f",
-        "packages/react-form/src/ReactForm/Components.public.ts": "81fb35535429189424f06d2485e4532ca4df14d0b431a2defa7503330ca8a2aa",
+        "packages/react-form/src/ReactForm/Components.public.ts": "b27a78da8d02b4b461bd29ba6857b2b29c333f32596242b80ec679c13ae21a98",
         "packages/react-form/src/ReactForm/formApiTypes.public.ts": "b81ce24e8d27f4084bbc627cb61666f9345ca7daddd0536f676104b7ca8ded3e",
         "packages/react-form/src/index.ts": "98fded3044295566347c132d074f37aee2fbf37ecf713f06c9090c375b6d1a94",
         "packages/react-form/src/types.public.ts": "449407040811781072e4dbc7f88e0bc6dfa1cfaca7b24721d44534c491df9c3f",
@@ -1464,11 +1511,13 @@
         "packages/react-form/tests/public/submission-handling/SubmitMetadata.test-d.tsx": "f091b68422e056e8cac14ea3f5ff0c35557f16ee81c8dea33451bcb1c12c9bcf",
         "packages/react-form/tests/public/validation-errors/CustomFormErrors.test-d.tsx": "03bd121eb296b141f4490252103d539781015b3a6219ff7dfcbd3ef0158623f1"
       },
-      "head": "543ce02e2724124bd1ae576ee12123521e73de80",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "FormField and ReadonlyFormField remain the public component prop types.",
       "evidence": [
-        "Changed: docs/framework/react/guides/form-components.md at 543ce02e2724124bd1ae576ee12123521e73de80"
+        "packages/react-form/skills/splitting-forms/SKILL.md",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts"
       ]
     },
     "source:packages/preact-form/src/AppForm/createFormHookTypes.public.ts": {
@@ -4019,16 +4068,16 @@
       ]
     },
     "source:packages/angular-form/src/tanstack-field.ts": {
-      "fingerprint": "327d51e46efcd6642652473d0ff92faabf62b28daae9e4c44501c69755a02652",
+      "fingerprint": "c5d0c17bf1c806d5be8c88dd0bf9521902514f7d13efe66a330bcf2177fa2edb",
       "snapshot": {
-        "packages/angular-form/src/tanstack-field.ts": "1eb1cd7558bc85f6561fb769d7f67ef659121dc3090c0c710c154c7ee6a48c1e"
+        "packages/angular-form/src/tanstack-field.ts": "0b1980abcc54229a2b72738834a35a312658a0b988d2baed480c64dce6e21772"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Adapter-specific type wiring is outside the shared field guidance. No published skill covers this adapter integration.",
+      "reason": "angular-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/angular-form/src/tanstack-field.ts",
-        "packages/form-core/skills/form-options/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/angular-form/src/types.public.ts": {
@@ -4060,16 +4109,16 @@
       ]
     },
     "source:packages/angular-form/tests/public/annotations/AssignabilityMatrix.test-d.ts": {
-      "fingerprint": "28f48389d38b07206f702cc64c2ef46c42007af29530a1504283bfa5be5a582d",
+      "fingerprint": "4de3ac8509968ff50f2ce05521fd1fca2a690e275c5a38f32993da71e894d88f",
       "snapshot": {
-        "packages/angular-form/tests/public/annotations/AssignabilityMatrix.test-d.ts": "bd89a68c20c43823e7bd5d45156afd6f92f01476fd4640ceae6d6fe2766daaea"
+        "packages/angular-form/tests/public/annotations/AssignabilityMatrix.test-d.ts": "c2760493d9045e844044f4d42016fa2be1bd153ea1a7e91b4dfaa70cf6f10834"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "This adapter fixture or test adds no separate shared task beyond the mapped type contracts. There is no matching adapter skill.",
+      "reason": "angular-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/angular-form/tests/public/annotations/AssignabilityMatrix.test-d.ts",
-        "packages/form-core/skills/form-options/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/angular-form/tests/public/annotations/SharedForm.ts": {
@@ -4396,16 +4445,16 @@
       ]
     },
     "source:packages/preact-form/src/PreactForm/Components.public.ts": {
-      "fingerprint": "9c7eb36c70e1375211a007026d7ae1a116a4f04205b20d2027092006c9b42efb",
+      "fingerprint": "a71668ce3ad2c5a2065c17393bc70bb74d87e102938bc3c30dd9a60a5211020b",
       "snapshot": {
-        "packages/preact-form/src/PreactForm/Components.public.ts": "e1bff3246732458f3bd37b7f3420d6699694c202e027487e333131c6420c855a"
+        "packages/preact-form/src/PreactForm/Components.public.ts": "5775b2bf340d5025047fb6b7327ebdaf6765cfa8bdf4211f147ad8f547c03930"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Adapter-specific type wiring is outside the shared field guidance. No published skill covers this adapter integration.",
+      "reason": "preact-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/preact-form/src/PreactForm/Components.public.ts",
-        "packages/form-core/skills/form-options/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/preact-form/src/PreactForm/formApiTypes.public.ts": {
@@ -4478,16 +4527,16 @@
       ]
     },
     "source:packages/preact-form/tests/FieldGroupApi.test-d.tsx": {
-      "fingerprint": "229fcd23131a6f52eb7dc4d1e3921ab5193d6ba22b9ea16a9b27e4eae5786c9c",
+      "fingerprint": "e5e6cd9a5f86d569039224a43d0b6ad859546a09267cbe28e185dee867377bd2",
       "snapshot": {
-        "packages/preact-form/tests/FieldGroupApi.test-d.tsx": "8b4a3fbfc1f0412692d4a5d01d82611fc44752665c3d15873f8af590a5909b6b"
+        "packages/preact-form/tests/FieldGroupApi.test-d.tsx": "9828d6d05b9480215c5973a42855cfe9747aeb186528401982e6ef1646793653"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "This adapter fixture or test adds no separate shared task beyond the mapped type contracts. There is no matching adapter skill.",
+      "reason": "preact-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/preact-form/tests/FieldGroupApi.test-d.tsx",
-        "packages/form-core/skills/form-options/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/preact-form/tests/FormGroup.spec.tsx": {
@@ -4598,29 +4647,29 @@
       ]
     },
     "source:packages/solid-form/src/Components.public.ts": {
-      "fingerprint": "a093b49eb337678e0a6b6a57459a6c10852d0f84d591b502d7068902cdc397cb",
+      "fingerprint": "fe0f520084b0a67c4f22885c5449376f6fe6063e7c1fd56510ff7a0dc8ede4cd",
       "snapshot": {
-        "packages/solid-form/src/Components.public.ts": "eff4830bb17dc00fe58011ad2af62213c6b5ef321253dd2904eeb2f000e87023"
+        "packages/solid-form/src/Components.public.ts": "e30fc416b281074e14111208789fd60f00c8ad595fd8dcf7f242b234824add79"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Adapter-specific type wiring is outside the shared field guidance. No published skill covers this adapter integration.",
+      "reason": "solid-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/solid-form/src/Components.public.ts",
-        "packages/form-core/skills/form-options/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/solid-form/src/createField.lib.ts": {
-      "fingerprint": "59cbdda93d7e129228f96d66e4c63e96d096d0ba824f76f7677996f480571f14",
+      "fingerprint": "3e8dbf55748613f626a40c8010d9893e7c755aaa27a365b94d494f29332cd2c3",
       "snapshot": {
-        "packages/solid-form/src/createField.lib.ts": "aca5a93dac628f276327229dd643415bd616884eab973573872f1d26cc2db2be"
+        "packages/solid-form/src/createField.lib.ts": "530aaf90803b1f315ce19d9bc0b94dbf742d928f1739d0037a08b4e55b00c90f"
       },
-      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "reason": "solid-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/solid-form/src/createField.lib.ts",
-        "packages/react-form/skills/subscriptions/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/solid-form/src/createForm.public.ts": {
@@ -4904,16 +4953,16 @@
       ]
     },
     "source:packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "7c8a4ddcc3edd4b189ffc747fea4ac5e229e7f7057e7f9c16ed73b912b57156c",
+      "fingerprint": "250b1070ffa88d667b862b278f26ae8215fe8cb82f5c06eccadcd030d11e4a56",
       "snapshot": {
-        "packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts": "104ea65c02c38e3b3183a31aa84faf7dd0e1307fe72248ee377f9ac5ebdfad8d"
+        "packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts": "92281b5dde89af8a4b7721ba7fc6cfc695fd99358b3bd21a11172f7033946fa5"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Adapter-specific type wiring is outside the shared field guidance. No published skill covers this adapter integration.",
+      "reason": "vue-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/vue-form/src/FieldGroup/FieldGroupApi.public.ts",
-        "packages/form-core/skills/form-options/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/vue-form/src/VueForm/Components.lib.ts": {
@@ -4930,16 +4979,16 @@
       ]
     },
     "source:packages/vue-form/src/VueForm/Components.public.ts": {
-      "fingerprint": "2ca8551ef99b9c98fd246076d6d5ead8178c843b15ff648fd6715717336e6ef8",
+      "fingerprint": "31ab3e3800fce1cc717f79d493ec734349dae3fb369716a7cbd33df36367cf4f",
       "snapshot": {
-        "packages/vue-form/src/VueForm/Components.public.ts": "902569a392bf9a3010cd78e324d405f04d03cb3d43d4b1bfa08ce496a6125948"
+        "packages/vue-form/src/VueForm/Components.public.ts": "af4003cef323682f7746d66f46d41b3d22b909c799c3baca51992af3f493b87c"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Adapter-specific type wiring is outside the shared field guidance. No published skill covers this adapter integration.",
+      "reason": "vue-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/vue-form/src/VueForm/Components.public.ts",
-        "packages/form-core/skills/form-options/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/vue-form/src/VueForm/fieldView.lib.ts": {
@@ -5079,18 +5128,16 @@
       ]
     },
     "source:packages/angular-form/src/app-field.ts": {
-      "fingerprint": "b6fa25d3de886429d4bd536dce1867a1f9f421c1ad23e50d4977f871b5b48036",
+      "fingerprint": "83cfe43aa6290c9739a2bab617d7526ff55ce7239af93029d89ae4b8bbbbfe7d",
       "snapshot": {
-        "packages/angular-form/src/app-field.ts": "dc5ab0fd065fb30d87b01e36946bfd16a670746d3f63e6bd7e60b9ffb27bd161"
+        "packages/angular-form/src/app-field.ts": "bbfd74da9325110110316dfd0d6c583240399250444e7345d2f57076ba0ec0a0"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "The angular-form source adapts field/group owner, error, value, and metadata types to the shared generic refactor. Its runtime composition is unchanged. Shared core effects are covered by the reviewed core contracts; this adapter's component and annotation workflows remain an explicit planning gap rather than evidence for a React-only skill. No new developer task requires guidance here.",
+      "reason": "angular-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
-        "packages/angular-form/src/app-field.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/angular-form/src/app-field.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/angular-form/src/form-group.ts": {
@@ -5211,16 +5258,16 @@
       ]
     },
     "source:packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "3502bb2f0dd2b64fcc0ae1a601d01f8106e07d9539f53acdbcbbc4f4b0b5598e",
+      "fingerprint": "e27825c6470d260ec7960a5b513807d1e02185f0e60c5eb5d6997d573f21ef99",
       "snapshot": {
-        "packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts": "cf5a196374dcebe040ac1af039668e614b0e4d7e5740f3cbf52afb5cb14e67b9"
+        "packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts": "d5ab4b995e66a09d41893f191b90c1cb479f87941454831b549fac46cc6559ab"
       },
-      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "reason": "preact-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/preact-form/src/FieldGroup/FieldGroupApi.public.ts",
-        "packages/react-form/skills/subscriptions/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/preact-form/src/FieldGroup/withFields.public.ts": {
@@ -5356,16 +5403,16 @@
       ]
     },
     "source:packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "828992055af2b43180796883fc22de032efe8ce2541da31123fb57653c89d0a0",
+      "fingerprint": "780dd675ca34408bc873505480b64fddd587e0bd43d201616190636307313477",
       "snapshot": {
-        "packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts": "abe7076592fc8fdb0e9e889198f5d85cd06362a969f829124c3ceace8ff530bc"
+        "packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts": "d4471922ae01a9c21022a8ba99964cc5c3802a8f87d8e77f1274f2d2aab1d97d"
       },
-      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "reason": "solid-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/solid-form/src/FieldGroup/FieldGroupApi.public.ts",
-        "packages/react-form/skills/subscriptions/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/solid-form/src/FieldGroup/withFields.public.ts": {
@@ -5423,16 +5470,16 @@
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": {
-      "fingerprint": "4996d0c7c83d838e5a290a05a27fb2b0a8ac7fa6bdfa67a91ec475a119931fb7",
+      "fingerprint": "5da94523fc9e4fbdab7a71107d184058322d7e45db111020702b75a614c0d7b1",
       "snapshot": {
-        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "d845386aeda43fb504ea370572163c87a252d675ac5beaf102ab106c9016b469"
+        "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts": "ec1ac68b4d315f18c4cedae66760c53ea1d8fa5c42ca87d3d6a4b0d70a8f1eea"
       },
-      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "reason": "svelte-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/svelte-form/src/FieldGroup/FieldGroupApi.public.ts",
-        "packages/react-form/skills/subscriptions/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/FieldGroup/withFields.public.ts": {
@@ -5520,61 +5567,70 @@
       ]
     },
     "skill:packages/form-core/skills/listeners/SKILL.md": {
-      "fingerprint": "b72939c9b1ba91f3486df34b7cc8dcdfe5b83a02299d47006a7af5acf7712d69",
+      "fingerprint": "b27a2ffec7457920521a63c5f44502a1a67d5d55cacb32f05295ad6aa74dc8c9",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
-        "packages/form-core/skills/listeners/SKILL.md": "d39c19d8a54ecfb2e4d4ef3a0a872eec1185c49b4286701710ad705d9e92d63e",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
+        "packages/angular-form/src/form-group.ts": "cac7d8e75a45dbff2b63ccf89664be7cb28ef7efe11abfb9d51791dc3408f6c6",
+        "packages/form-core/skills/listeners/SKILL.md": "d62ac4b2d0a2f8532444e78ecafed84c6613229f0b2f18e845a6d6105cd9ac5a",
         "packages/form-core/src/FieldApi/FieldApi.lib.ts": "26ed144a1a4aa0dd3d16f086fcbffba957aa8389aa8812ec1f850c4131533530",
-        "packages/form-core/src/FieldApi/FieldApi.public.ts": "b4984112aa234cb788f9a08f822a10af87134006b0ed3d9bca6e0591c26fcee1",
-        "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2925739443570d84d279fb8f80c00b4e3d36581f266eb4ce86c8dbf3b356d07a",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts": "aa01ce25957f3a618e24a371ad829843fcb9a8ef687c4f277057910d4e98b5e4",
+        "packages/form-core/src/FieldApi/fieldEvents.lib.ts": "2660bb09bb51e345b51379471264fe653d26eeb5fe157d09f2cd04265b6f36af",
         "packages/form-core/src/FieldApi/linked-fields.lib.ts": "f21dec222c788466a757d50cff46e4901f9032bff81d472892e1eaf2287acf82",
-        "packages/form-core/src/FormApi/FormApi.lib.ts": "ec28e3d6fe55445d45e09909a29a49460519948bf0e927ae773a62a71560068b",
+        "packages/form-core/src/FormApi/FormApi.lib.ts": "4d2225fbca5a33092c8053340cd2e20713d129c442021e4322aa8e060c49977c",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
+        "packages/form-core/src/FormGroupApi/FormGroupApi.public.ts": "0c5cc1cdaf786318923d1c1bb0d85bef2a3ed28670e8e147556f4f199e27626d",
         "packages/form-core/src/pipeline/eventContext.lib.ts": "c9f3f88d5af94dd43059661aa3cb6af2f9fa9e78bb852fb804d91969787c53dd",
         "packages/form-core/src/pipeline/events.public.ts": "99167242f6638b79e3a7863666e77f51aebdb5d1f173a7fa5650ee3135af3e4f",
-        "packages/form-core/src/pipeline/listeners/ListenerInstance.lib.ts": "95dedc6bec8364ed851393d5134915fecebf822dce757e4b0997bc8658e45fc0",
-        "packages/form-core/src/pipeline/listeners/formListeners.public.ts": "e37c824536dc2ddcd6dff6c4be3800f9480ce7d357f8e6a1d7c9c4e8df7092b3",
-        "packages/form-core/src/pipeline/listeners/listenerContext.lib.ts": "150087511ada5b06e1109c68299eca7d3ecdeb3da6361b9e7bafccd29c8500d6",
-        "packages/form-core/src/pipeline/listeners/listeners.lib.ts": "bebe5efd0f89c02346d77604ea34bdf616906aa69b20a760c6b66be3819d6fa4",
-        "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
+        "packages/form-core/src/pipeline/listeners/ListenerInstance.lib.ts": "e326ddf535892f9cfcea46aebd5199c5892bce505d6c370ed036fea1656f7742",
+        "packages/form-core/src/pipeline/listeners/formListeners.public.ts": "32055cf5ea7bcee3b365b3d312ddfa87a99a7f6d9eada4a7865c265058f769b4",
+        "packages/form-core/src/pipeline/listeners/listenerContext.lib.ts": "8989ada55ad24e42ad5286907b8a0308eac7fac1b0d64cb36e2276d17da42e92",
+        "packages/form-core/src/pipeline/listeners/listeners.lib.ts": "eb331791f991070522779c0dd8ec7533af982aeeb3330f7add43d5bfb6d586ed",
+        "packages/form-core/src/pipeline/listeners/listeners.public.ts": "d3ac57c42cfadeb7ae82068dc708970893d7e112b550b0a846bcb1a505907f61",
         "packages/form-core/src/pipeline/runPipeline.lib.ts": "5082be1aeb251514bb957b80a08f78f5c21576bc9877a7cac8d0a9465fde227b",
         "packages/form-core/src/pipeline/selection.lib.ts": "051775d42f4a5e924bde742dcb2e89fb31cde91d545e1ecb79be9137dd99b4e9",
-        "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
-        "packages/react-form/tests/public/field-changes/UnrenderedFieldChange.tsx": "7cc244b03f4b04a5130539116700c56acdb423e28ebac8988277808923902729",
+        "packages/form-core/src/submissionHandler.lib.ts": "b36b2c574c02d43c17f604d723f13f8a23f18dd59292a9b0d74881bbd7c3db7d",
+        "packages/form-core/tests/FormApi/formOptions.public.test-d.ts": "f64ace8e4e58cf511f79f44bf7b3e7bf1b8486ee9dd7857f7e716b74c380aa8e",
+        "packages/form-core/tests/FormGroupApi/FormGroupApi.lib.spec.ts": "2b884be40f35d0bb354345931b20266dc41fea7dd73795ebc4420389372fa69c",
+        "packages/form-core/tests/listeners.lib.spec.ts": "f22f246f4239c3ccd3dc1960df629b26b04bf8033101ab7445cde6b77e41bcb2",
+        "packages/react-form/tests/public/field-changes/UnrenderedFieldChange.tsx": "22182051e2563873e2b345785735906752918cf0878155d93cb3edaa909baffa",
         "packages/react-form/tests/public/field-changes/field-changes.spec.tsx": "397e3296bc92d354608c79af90584fb684fc6530ccb57960b2a3e2694a1b17dc",
         "packages/react-form/tests/public/group-events/CrossGroupWatches.tsx": "8f3313385bffc4ed1966942ea64eacb49514dd0fd2c59b6aa2ff8b5d87b870ce",
         "packages/react-form/tests/public/group-events/FullPathGroupField.tsx": "ef5882921e8b6d63e6151c16fad0008075864e057a38ae4c4411af51f19ef2a2",
         "packages/react-form/tests/public/group-events/GroupArrayEvents.tsx": "28b027621b4b49bc3d7dc81ca1cdc3cd3f2a60c0869948621d8e7167172e174c",
         "packages/react-form/tests/public/group-events/GroupEventBoundary.tsx": "5ad6d1d8531f12d1f954834e23976ce5ed6d3f8a1339698cf2a5eee3669dd21a",
-        "packages/react-form/tests/public/group-events/group-events.spec.tsx": "27db08f34516b0dcb23ce3a9e1cbfce0e2624b8e2cbf75640a47b2c623dd6ace",
+        "packages/react-form/tests/public/group-events/GroupLifecycle.tsx": "a18a3ec2514e22cc743598e4cd17b86519eb45161eacb9fd0a155af845328c36",
+        "packages/react-form/tests/public/group-events/GroupWatches.test-d.tsx": "83c9163d7d4c2cdab09db2048cdb99b56e64a2df0daec580dc4fb277cade57be",
+        "packages/react-form/tests/public/group-events/GroupWatches.tsx": "93b83bb9d21019b3aff87bcc5ab984a8250ebcca2886179fa3b36e65949c1c76",
+        "packages/react-form/tests/public/group-events/group-events.spec.tsx": "2a61b6a3db2c094cbe31968b4a9663ce0f94fc5aa89f2e985884d50a87258f7f",
         "packages/react-form/tests/public/submission-handling/SubmitListenerChanges.tsx": "2c0d4d73a851f6db8992616c4d900b7f3f227204e92c69402b79ec557843ca0f",
-        "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx": "fb1dc34054a87a1a04fd0cdbc2cb5ea5e3d0b4770d79f5a4cbdff4d5ffdc4309",
+        "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx": "a189c9799d999915d69bb9c4de48ba86540244f7c9fa0dacd28c8983f893d601",
         "packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.tsx": "691b48f61b6fa4ba0f959ae3b00dfc6273bbe71aaf60d379b4f4783d223ebde6",
         "packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx": "b3eba324c0782aa9743f0e9982bfa013f9bbe25ee2bb10250a53d224b38f2470",
+        "packages/svelte-form/src/SvelteForm/FormGroup.svelte": "b352934a6324149dfd91e1dee8ff3413dbba27987f9cbe3a3180a280c986dbf2",
         "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": "fdad1462e0c25c82ee0ca32ee780e1ec7bad76792fb4934534a36f065ab268ad",
         "packages/svelte-form/tests/public/field-registration/RegistrationForm.svelte": "8ac05f6bc5e7456676c0e97eacbc05ccce12c55215728298256330448f2f195a",
         "packages/svelte-form/tests/public/field-registration/field-registration.spec.ts": "473ab3bc919341cd01e48e2d2e94de2e99c9abca24054ac8d9bcbfd61471696c"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
-      "outcome": "no-change",
-      "reason": "The field options type still supplies the same listener signatures.",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
+      "outcome": "updated",
+      "reason": "Explained group watches, fieldApi ownership, read-only conditions and writes in run.",
       "evidence": [
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts"
+        "packages/form-core/skills/listeners/SKILL.md",
+        "packages/angular-form/src/form-group.ts",
+        "packages/form-core/src/FieldApi/FieldApi.public.ts"
       ]
     },
     "source:packages/angular-form/tests/tanstack-field.spec.ts": {
-      "fingerprint": "1c1bda7c781fa22c7481a27b5fae79c1e7ac949fad3498b3fd50cea57a807d20",
+      "fingerprint": "39dfcc0a7fe5ec58210c7ceb92d5006c7de00d29aa68305431589444b1f467f2",
       "snapshot": {
-        "packages/angular-form/tests/tanstack-field.spec.ts": "7e740afd024647be4a2f07b8005ef6f2f98d232e17f231c911ddb16cfce50a5e"
+        "packages/angular-form/tests/tanstack-field.spec.ts": "c255e2ba086e7972f3115534be4a556ab986d7e679fb7129f1c1bf43486049bf"
       },
-      "head": "f6ede09e22ea92568c5db5b5ec74c34d52f34884",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "The angular-form test updates explicit generic arguments or string-name expectations for the shared field/group type refactor. Published core guidance already relies on inference and the supported annotation utilities; React-specific skills do not prescribe this adapter's test or component signatures. This does not introduce a new task requiring a skill or supply new evidence for the existing React workflows.",
+      "reason": "angular-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
-        "packages/angular-form/tests/tanstack-field.spec.ts: inspected the branch diff and compared its role with the published skill inventory and planning coverage.",
-        "Compared TypeScript transpileModule output for all 72 branch-changed TypeScript source files against af564954317f44ec35a94159107ce89f4ef82383 with comments removed: every emitted JavaScript file matched. The two changed Svelte components contain only inspected type changes.",
-        "Core and React public type suites passed. This adapter's own type/runtime suites were not run; no adapter-specific behavior verification is claimed.",
-        "_artifacts/skill_spec.md and _artifacts/domain_map.yaml retain the existing package ownership and unassessed adapter workflow scope."
+        "packages/angular-form/tests/tanstack-field.spec.ts",
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/form-core/tests/serverValidate.test-d.ts": {
@@ -5816,9 +5872,9 @@
       ]
     },
     "skill:packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md": {
-      "fingerprint": "cafc276ef2d6c2cea3fd09bb557b5246c46f1a84f262b65334926aa53558ad70",
+      "fingerprint": "f80332162d16bd7f85b6bac723e50faa2237618ee5e1b618206a79cbab10e4f9",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "examples/react/next-server-actions-zod/src/example/actions.ts": "9246183d80e3f287306efe6c888fcf1a93ae6b802c46c13aa2be41b04cc29ab8",
         "examples/react/next-server-actions-zod/src/example/form-options.ts": "bf154160fa808cc3b88335f2cf1543c1a211b6a0d0887b97694de0c91021967f",
         "examples/react/next-server-actions-zod/src/example/form.tsx": "5f3381e8474dbe708d591698d53f2d2262915c09f3f7193aef961a699d042377",
@@ -5853,17 +5909,18 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Merge preserves the server validator skipOnSubmit type and submission workflow.",
+      "reason": "The annotation policy leaves Next.js action wiring unchanged.",
       "evidence": [
-        "packages/form-core/src/FormApi/formServerState.public.ts"
+        "packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md",
+        "INVARIANTS.md"
       ]
     },
     "skill:packages/react-form-start/skills/start-server-functions/SKILL.md": {
-      "fingerprint": "734e67f4056ccfc65bc843af21754295fb25b099d270c93041ee224c139c79d6",
+      "fingerprint": "79cbf9c45718b5e53499a6f7f1ed09c4f492c27a9d6a771023d9d8ac9cfee999",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "examples/react/tanstack-start-handler/src/example/actions.ts": "28dd0dc40c7089e6a0ffcb644535d06626e46226073dc1b010ec51d518bc5cad",
         "examples/react/tanstack-start-handler/src/example/form-options.ts": "50c5db4ec4cf5ac9b4dcd1b2beaee80ef16fcf12f109f21489d8c5acf7e11838",
         "examples/react/tanstack-start-handler/src/routes/index.tsx": "9286df85a81a0e8e0fb60b74ada10b03a9a0958dd88b34c3aede9162af7133ba",
@@ -5895,11 +5952,12 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Merge preserves the server validator skipOnSubmit type and submission workflow.",
+      "reason": "The annotation policy leaves Start server function wiring unchanged.",
       "evidence": [
-        "packages/form-core/src/FormApi/formServerState.public.ts"
+        "packages/react-form-start/skills/start-server-functions/SKILL.md",
+        "INVARIANTS.md"
       ]
     },
     "source:examples/react/next-server-actions-zod/src/app/shared-code.ts": {
@@ -5975,26 +6033,26 @@
       ]
     },
     "skill:packages/form-core/skills/custom-server-submission/SKILL.md": {
-      "fingerprint": "ea9a7872215c554cc273592d2ae68497bab8470c510abed24ff65f79b179ecc5",
+      "fingerprint": "5dda209b37e60d3c8fd4f3cb5b58213a986e464e7c15c5c5023ced8b70809958",
       "snapshot": {
-        "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
+        "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "packages/form-core/skills/custom-server-submission/SKILL.md": "4c1c8d0d6ecb17c6ccb9a0176cab4a582e5102e3d6a2a81d6c25dc010dc3bde6",
-        "packages/form-core/src/FormApi/FormApi.public.ts": "329d264099369cfaeabb577583d2193797425f557ef575c10756d64ee345c31b",
+        "packages/form-core/src/FormApi/FormApi.public.ts": "c82e0e20bb2a7103f496c8cf6fb0e399f0d70e223b6220afd444f2c9f42fff27",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
-        "packages/form-core/src/FormApi/formReset.lib.ts": "86c84314033eb68a35a2ce2ea41b6b4068ebf6a5222f53b42722c0019264000d",
+        "packages/form-core/src/FormApi/formReset.lib.ts": "9f779194c1835d338f424efb60d94ae2b753a5116910cc41f964b69368f12463",
         "packages/form-core/src/FormApi/formServerState.lib.ts": "5cdeaa6e6b179bdb6c1bf954ce34b50d8ef8b8c1de34c023965d6eb9b762e0ed",
         "packages/form-core/src/FormApi/formServerState.public.ts": "5afbb7f4b4ed794e9340dec7a25aa52aad3a1a0386b145b676a5ac213d4fa4f2",
-        "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
+        "packages/form-core/src/FormApi/formSubmit.public.ts": "d0eeb85fd3967a15d1e87c401bb0cfb72dd1f6028e17338997bf1e9d9c4df329",
         "packages/form-core/src/FormApi/initialFormState.lib.ts": "0d278508527cb29dc83db03635e8a60c4e59942030dabb4025aad7ccc261cc9f",
         "packages/form-core/src/FormApi/initializeForm.lib.ts": "1d827db31aacf306fd9670ab3d1d12c1b8f33c541b89b817f7598ac5c172b2a4",
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
         "packages/form-core/src/submissionError.lib.ts": "8e8aeeb5fb3b7e67866a434c197eb8583b4ac3cf51c0f15ec032a483c9599c8c",
-        "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "05606b604b033ea6bcb79c5c220f7dadf68160272794fdcfaacc2ff7915429da",
+        "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "063cdd4260737dcb5190e54a08cc2a9017faaf1bf91267ccbaa498038b424006",
         "packages/form-core/tests/serverValidate.spec.ts": "ac318987a5cc9a8e859ff1d89bde35bf8d8349d88542adbe1b46aad2ddab1446",
-        "packages/form-core/tests/serverValidate.test-d.ts": "12008410955ed41084a234d444d538816cb300e30bc169ba25a53c1f3eb8408c",
-        "packages/form-core/tests/validation-output.test-d.ts": "f666e2e904b7353e2b98b4e24d1073b1bb2263d321954d76b682911fded62ad6",
-        "packages/form-core/tests/validation-output.test.ts": "c0817edee27ee09457b844a634d815ecdbb139acb29e5ee3fa3c5e4728f93df6",
+        "packages/form-core/tests/serverValidate.test-d.ts": "9e339cf600ea9b992e0cd26d7584e3f39fc46afdf699508c72b8a0087eec883f",
+        "packages/form-core/tests/validation-output.test-d.ts": "3dcdcb8e09247f719440809fc0a51b81c024ebb87298d8c64af2abf8537c89d1",
+        "packages/form-core/tests/validation-output.test.ts": "07b5462338578a24acfa09f53fefc9eaea1539e10612c4c3ccb43962d9751b47",
         "packages/react-form-nextjs/src/createNextActions.ts": "7d6749c6a73ea57c1f493df5b641f106f824d27bf3b08956b4fc6a575324810e",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
         "packages/react-form/tests/public/server-submit/ActionProfile.tsx": "849bf722803a8091526adad82ef65775bb77d7d17c5f12fdf6e29f43159efc91",
@@ -6004,11 +6062,13 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Merge preserves the server validator skipOnSubmit type and submission workflow.",
+      "reason": "Client reader types leave server trigger selection, transport and reset handling intact.",
       "evidence": [
-        "packages/form-core/src/FormApi/formServerState.public.ts"
+        "packages/form-core/skills/custom-server-submission/SKILL.md",
+        "packages/form-core/src/FormApi/FormApi.public.ts",
+        "packages/form-core/src/FormApi/formReset.lib.ts"
       ]
     },
     "source:examples/angular/array/vite.config.ts": {
@@ -8222,16 +8282,16 @@
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/Components.public.ts": {
-      "fingerprint": "6f19024cb3e898d0435d1199645a465ca3bb1268d2657c04984c968dd406d865",
+      "fingerprint": "79bdfe3df86b48e88052fb2717a276a320423de0457040e475ed71c0efe23b49",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/Components.public.ts": "8b9357f7e1c686bf7018b0fc180e97a86a2f86c2c19cd5d6f696926816419820"
+        "packages/svelte-form/src/SvelteForm/Components.public.ts": "fb33145f060861cf5345174db371f733795ed7e94b669bfb34d6721af7c2b1c3"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "Adapter-specific type wiring is outside the shared field guidance. No published skill covers this adapter integration.",
+      "reason": "svelte-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/svelte-form/src/SvelteForm/Components.public.ts",
-        "packages/form-core/skills/form-options/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/Field.svelte": {
@@ -8287,29 +8347,29 @@
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": {
-      "fingerprint": "bda5393a4f68f765345bb91eea31606b2e191acdeabdc9180b2de1843bd39774",
+      "fingerprint": "cad8575180069b584be01de90bc1d010f2c71d91b05863ac39a82be1714c0291",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": "73d799094036f9e8a064dd2af05715cb268fd9e996ac3e6b498eb80cdae698ed"
+        "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts": "da4a36653f953a709b85856cfffaa7f05de6ff6554ccffe49fc676e225f2b714"
       },
-      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "reason": "svelte-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/svelte-form/src/SvelteForm/createFormGroup.public.svelte.ts",
-        "packages/react-form/skills/subscriptions/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts": {
-      "fingerprint": "287191e322799cb88c0db5f7daf045a86f042d6bd9fa2d9d22d4edb454c2ab7f",
+      "fingerprint": "b15b1e21a1a914382f9cc844a94522c71ee567b13b2d7b840481f210361ea80e",
       "snapshot": {
-        "packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts": "ece66fb0e61ac6417c44903bb3539bdad96c4753c612c39a4b070d2f13747a1d"
+        "packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts": "b42608bd045eea683187ce55c6f708b95f77f119388ae134a09886f92f12f975"
       },
-      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "reason": "svelte-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/svelte-form/src/SvelteForm/fieldSubscriptions.lib.svelte.ts",
-        "packages/react-form/skills/subscriptions/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/svelte-form/src/SvelteForm/formApiTypes.public.ts": {
@@ -8702,16 +8762,16 @@
       ]
     },
     "source:packages/preact-form/src/PreactForm/fieldSubscriptions.lib.ts": {
-      "fingerprint": "ad1127b7c6455a62f26c67f804c28f586fec564a8f4d8db4dccf2f853940c6d1",
+      "fingerprint": "0627b3725b89f39ce0f3e89efb453b8a75f6ed69b02b3225da6be1e52314c22e",
       "snapshot": {
-        "packages/preact-form/src/PreactForm/fieldSubscriptions.lib.ts": "23ea9a93808cc1c08d0178390538aac6bf2b499b7d44b8ebe9c36bdaa33fa37c"
+        "packages/preact-form/src/PreactForm/fieldSubscriptions.lib.ts": "e3e565a84a4a1bc313340fd0c7e6e35338a7176c748d2267e372de0fe3ccfcb5"
       },
-      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "reason": "preact-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/preact-form/src/PreactForm/fieldSubscriptions.lib.ts",
-        "packages/react-form/skills/subscriptions/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:packages/preact-form/src/Subscribe.public.tsx": {
@@ -8780,16 +8840,16 @@
       ]
     },
     "source:packages/vue-form/src/VueForm/fieldSubscriptions.lib.ts": {
-      "fingerprint": "c29138a2713d51d668a1aafd14e3f175428eb14983dad67b724c4488081dcdeb",
+      "fingerprint": "7c4bc0a54febb39f3526cf5399d75edc575d8c3ab4cfba15a365b29b875cec0c",
       "snapshot": {
-        "packages/vue-form/src/VueForm/fieldSubscriptions.lib.ts": "14acce2d0631ea1e8f752c876914c16ed6dab264321a252041c746ab69d06cb2"
+        "packages/vue-form/src/VueForm/fieldSubscriptions.lib.ts": "6c2baae8907ded3b6cc2bbd600c455fa48d056fdcb80c977fc9793a6251125e9"
       },
-      "head": "274528f33d6325206daf3314f433b3e1d93080cf",
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
       "outcome": "no-change",
-      "reason": "The property rename is covered by the subscriptions skill. Selector inputs and behavior are unchanged.",
+      "reason": "vue-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
       "evidence": [
         "packages/vue-form/src/VueForm/fieldSubscriptions.lib.ts",
-        "packages/react-form/skills/subscriptions/SKILL.md"
+        "_artifacts/skill_spec.md"
       ]
     },
     "source:examples/react/ui-integration-shadcn/src/app/booking/budget-card.tsx": {
@@ -8827,6 +8887,19 @@
       "evidence": [
         "packages/vue-form/tests/public/annotations/TanStackForm.test-d.vue",
         "packages/form-core/skills/form-options/SKILL.md"
+      ]
+    },
+    "source:packages/angular-form/tests/form-group.spec.ts": {
+      "fingerprint": "82ab98acc73ee4ca77e3675bbae6d5ce53c02bba1615af0703ce76a9756d6bb4",
+      "snapshot": {
+        "packages/angular-form/tests/form-group.spec.ts": "0421f3205d6a66676b0d4a156becfcb34a706aadaa97e62ca81ef4ad102c0184"
+      },
+      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
+      "outcome": "no-change",
+      "reason": "angular-form adapts field and group types or subscriptions locally. No published skill covers this adapter wiring. Shared behavior is covered by core sources and tests.",
+      "evidence": [
+        "packages/angular-form/tests/form-group.spec.ts",
+        "_artifacts/skill_spec.md"
       ]
     }
   }
