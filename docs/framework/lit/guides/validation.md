@@ -605,9 +605,12 @@ ${this.#form.field(
 
 ## Preventing invalid forms from being submitted
 
-The `onChange`, `onBlur` etc... callbacks are also run when the form is submitted and the submission is blocked if the form is invalid.
+`canSubmit` reflects the validation results the form has so far. Suppose `firstName` is required and the user edits only `lastName`. The form is now touched, but `firstName` is still untouched.
 
-The form state object has a `canSubmit` flag that is false when any field is invalid and the form has been touched (`canSubmit` is true until the form has been touched, even if some fields are "technically" invalid based on their `onChange`/`onBlur` props).
+- The `onChange` validator for `firstName` hasn't run yet, so `canSubmit` can still be `true`.
+- A form-level `onChange` validator runs when any field changes. If it reports the missing `firstName`, `canSubmit` becomes `false`.
+
+The same distinction applies to `onBlur` when a field loses focus. By default, submitting the form also runs `onChange` and `onBlur` validators, including those on untouched fields. If validation fails, the form skips `onSubmit`.
 
 You can access this flag via `this.#form.api.state` and use the value in order to, for example, disable the submit button when the form is invalid (in practice, disabled buttons are not accessible, use `aria-disabled` instead).
 
