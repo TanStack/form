@@ -42,13 +42,14 @@ export interface ValidatorExecutionResult {
 
 function executeDefinition(
   definition: ValidatorDefinition,
-  context: { value: any },
+  context: { value: any; event?: ValidatorEvents },
   { scope }: { scope: ValidatorScope },
 ): Awaitable<ValidatorExecutionResult> {
   let result
   if (isStandardSchema(definition.run)) {
     result = parseStandardSchema(definition.run, context.value, {
       scope,
+      sanitizeIssues: context.event === 'server',
     })
   } else {
     result = definition.run(context)

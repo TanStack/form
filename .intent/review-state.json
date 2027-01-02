@@ -3,7 +3,7 @@
   "baseline": "202b4aa88b440b582d5aeabefd5e9377a6dbb43c",
   "items": {
     "skill:packages/form-core/skills/form-options/SKILL.md": {
-      "fingerprint": "f0e31b4aab3151b745d724d482649833394b996bae591107eafcf14783a6c470",
+      "fingerprint": "ca784148505ddad6b7760649753fc814a1c1b7d834fc4fba4c0988eeea7118ca",
       "snapshot": {
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
         "examples/lit/query-integration/src/index.ts": "d252b334281390127b2114fefdd1e48cdd85780147cfaf5839517a5832dab9d7",
@@ -30,7 +30,7 @@
         "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
         "packages/form-core/src/FormGroupApi/formGroupState.lib.ts": "100b39e028a968b8628c2bb083a7ca353cd36343c11903416ca2e02f77f256fc",
         "packages/form-core/src/deep-keys.public.ts": "476398822fd52fdff297211eb3270bb2853a9d5735652a8a58078401b80df2b0",
-        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "9ea4f5fea4e9ff185703febfee1a5e1f8c8d5d96dd44a7a13bc87026eea23645",
+        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "0cdd8a47d3e928152d32565d2581eb3a20b9a8137a091f76367f96469757bcad",
         "packages/form-core/src/submissionAttempt.lib.ts": "1e00d2e878d02f3a11504c2310dc8a28d6062b14661ef327283f7d9ab3f1afe9",
         "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
         "packages/form-core/src/utils.lib.ts": "70d42d5041714565dffb51c59127d2a609081c7ab603dc11a20b8a13c57979cf",
@@ -87,15 +87,15 @@
         "packages/vue-form/tests/public/annotations/TextReader.test-d.vue": "3a74acce7b8e0aba6d5bc5882abfb4abffcd77ba25d30f5a6fd10dfccc2699e7",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "bc752a77d6a6190609e5b890587e048827dcb8aaa9f0a3b6f75f4123da5f4aad"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
+      "head": "ba1e622f98b2edc5db195b0bf8a9375e25285262",
       "outcome": "no-change",
-      "reason": "Shared field read and write types and option inference remain accurate. Registration constraints belong in React.",
+      "reason": "Sanitize raw Standard Schema issues in createServerSubmit without changing public APIs or guidance.",
       "evidence": [
-        "packages/form-core/src/FormApi/formOptionsTypes.lib.ts"
+        "Changed: packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts at ba1e622f98b2edc5db195b0bf8a9375e25285262"
       ]
     },
     "skill:packages/form-core/skills/schema-validation/SKILL.md": {
-      "fingerprint": "d3fd08657749a979e8b78dac452c2a7901198f8679363c17a31225d44435d946",
+      "fingerprint": "a47efaa027ec3d8296680ff2b637bf76f7602148bd2f05e84382b08688a29621",
       "snapshot": {
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
         "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
@@ -108,11 +108,11 @@
         "packages/form-core/src/pipeline/validation/clientValidation.lib.ts": "9a8bb1176d377f6fd1c3654fa39d5d2f04e90317e3d070af2c64bdde0a6a0e50",
         "packages/form-core/src/pipeline/validation/formValidators.public.ts": "198ba1a73305eacd826a80473149c7a747bac1b16e9ee0cfd447bb372871a2e9",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
-        "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "fc1521a3b6020520ffbda853dd555bbdad9e807e2ddacbd9adbba18e2c3018db",
+        "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "8a9c845dceb1f4b44d84134d214c81e61ace9cc7ccb6f2a51670915170d36b95",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "5e5362464b9ead4430f55e0aecbd65200ae59e2aa689b2f2a31ac164cde059a0",
-        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
-        "packages/form-core/src/validation/results/parseIssues.lib.ts": "0bc0b59b7e6e1c578efd16479b6a82e8249a7868bbe360f8f4a0e29f512d2dbf",
-        "packages/form-core/src/validation/results/standardSchema.lib.ts": "25ca9e47cc46000d013e52e84b4a5fb4b5ddbef7e660852b1fb38885e5f10bfb",
+        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "cc8a547d35f75117e02ff593bb4cb345de97cd9fc70d1dc847cbc9b4989cff52",
+        "packages/form-core/src/validation/results/parseIssues.lib.ts": "ad20c343ec49bdd59acfdf57e38fbd3a0c968aacd6f24c042fa84cdbe9438e5f",
+        "packages/form-core/src/validation/results/standardSchema.lib.ts": "76c804987899ab8cf043aeec812cf28cd9c23626c81c980b41ff091bac07c8ee",
         "packages/form-core/src/validation/results/standardSchema.public.ts": "e809cd525d005ba3c4d92bc3edb5c752ce29f63235c44513390b51f6e3ca9117",
         "packages/form-core/tests/schema-parsing.test-d.ts": "138c26f0481b8fb266fc45f765eabbbc2d3caece56521db8581f1949c14a9a80",
         "packages/form-core/tests/validation-output.test-d.ts": "f666e2e904b7353e2b98b4e24d1073b1bb2263d321954d76b682911fded62ad6",
@@ -128,17 +128,15 @@
         "packages/react-form/tests/public/submission-handling/group-submission.spec.tsx": "36855ac232aeff68a89b645dd3ba4c2b56dbf33ff38d2c107d3cdabc813da97d",
         "packages/react-form/tests/public/submission-handling/submission-handling.spec.tsx": "0690dd7e20e367f86081aa1b769026e4c044e9a33dfc09bf8882810254ddb8dd"
       },
-      "head": "6de995badc0059578d32c3f2ed5d95d5388316e2",
+      "head": "ba1e622f98b2edc5db195b0bf8a9375e25285262",
       "outcome": "no-change",
-      "reason": "The validator comment and test annotation rename leave schema output inference unchanged.",
+      "reason": "Sanitize raw Standard Schema issues in createServerSubmit without changing public APIs or guidance.",
       "evidence": [
-        "packages/form-core/skills/schema-validation/SKILL.md",
-        "packages/form-core/src/pipeline/validation/formValidators.public.ts",
-        "packages/react-form/tests/public/form-options/ValidatorOutputs.test-d.tsx"
+        "Changed: packages/form-core/src/pipeline/validation/standardSchema.lib.ts, packages/form-core/src/pipeline/validation/validationContext.lib.ts, packages/form-core/src/validation/results/parseIssues.lib.ts, packages/form-core/src/validation/results/standardSchema.lib.ts at ba1e622f98b2edc5db195b0bf8a9375e25285262"
       ]
     },
     "skill:packages/form-core/skills/validation/SKILL.md": {
-      "fingerprint": "8563c09812082e27820ac64179f3767473f05db1754cdf19e2b9470877ec7a6c",
+      "fingerprint": "82152bfbcbe9af86fabc51e990799dd681779bad2b158052f8c44c7d846c7885",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "docs/framework/react/guides/handling-submissions.md": "76ada29d85916c2045ed5741826c810630db91b412e22c8a3b8a925467d41ba0",
@@ -155,13 +153,13 @@
         "packages/form-core/src/pipeline/listeners/listenerContext.lib.ts": "150087511ada5b06e1109c68299eca7d3ecdeb3da6361b9e7bafccd29c8500d6",
         "packages/form-core/src/pipeline/listeners/listeners.lib.ts": "bebe5efd0f89c02346d77604ea34bdf616906aa69b20a760c6b66be3819d6fa4",
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
-        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "9ea4f5fea4e9ff185703febfee1a5e1f8c8d5d96dd44a7a13bc87026eea23645",
+        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "0cdd8a47d3e928152d32565d2581eb3a20b9a8137a091f76367f96469757bcad",
         "packages/form-core/src/pipeline/validation/formValidators.public.ts": "198ba1a73305eacd826a80473149c7a747bac1b16e9ee0cfd447bb372871a2e9",
         "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "7baca70fcc3e78dcf64d886e4e4e4384a4d672c363a8e3758829209301357493",
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "5e5362464b9ead4430f55e0aecbd65200ae59e2aa689b2f2a31ac164cde059a0",
-        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
+        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "cc8a547d35f75117e02ff593bb4cb345de97cd9fc70d1dc847cbc9b4989cff52",
         "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
         "packages/form-core/src/validation/results/errors.lib.ts": "8593536c4539238fd472d1573eb8c555a9704dfdf917e221aa5aec0d953faf3c",
         "packages/form-core/src/validation/results/results.public.ts": "7ea8a7e861ec28f4dd5588347bca2065da14b6c5fef891d49e2dd8258cd93571",
@@ -201,15 +199,15 @@
         "packages/react-form/tests/public/validator-error-routing/validator-error-routing.spec.tsx": "c257e7d471d29f02995d402a061bcfc8f4a6772d5e533b15201122e61f6c3ead",
         "packages/svelte-form/src/SvelteForm/createField.public.svelte.ts": "fdad1462e0c25c82ee0ca32ee780e1ec7bad76792fb4934534a36f065ab268ad"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
+      "head": "ba1e622f98b2edc5db195b0bf8a9375e25285262",
       "outcome": "no-change",
-      "reason": "Field component matching and internal option types leave validation triggers and error handling unchanged.",
+      "reason": "Sanitize raw Standard Schema issues in createServerSubmit without changing public APIs or guidance.",
       "evidence": [
-        "packages/form-core/src/FieldApi/FieldApi.lib.ts"
+        "Changed: packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts, packages/form-core/src/pipeline/validation/validationContext.lib.ts at ba1e622f98b2edc5db195b0bf8a9375e25285262"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "425a8ebd66a81a78e8886005290b3f81053f513babff00c0f70faffb747b54f1",
+      "fingerprint": "6b4b0e3223c66b6c9e755e7bdf575d2a387feffd0e424bd381df35e2c47e493d",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "_artifacts/domain_map.yaml": "90203d742cc42e8f0d1d3f97afcd1eab44a665708fd9fe118dc494faa35a9b77",
@@ -327,7 +325,7 @@
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
         "packages/form-core/src/FormApi/formOptionsTypes.lib.ts": "ad3ec897f83bda1c411df2b7145a9cfcc206ca74f736b9a9e593ca7a3493f942",
         "packages/form-core/src/FormApi/formReset.lib.ts": "86c84314033eb68a35a2ce2ea41b6b4068ebf6a5222f53b42722c0019264000d",
-        "packages/form-core/src/FormApi/formServerState.lib.ts": "5cdeaa6e6b179bdb6c1bf954ce34b50d8ef8b8c1de34c023965d6eb9b762e0ed",
+        "packages/form-core/src/FormApi/formServerState.lib.ts": "9efff45cceb493e101512488e08e3f11ac2d3a52e49d0d45b04bc46ea9b6ddc1",
         "packages/form-core/src/FormApi/formServerState.public.ts": "5afbb7f4b4ed794e9340dec7a25aa52aad3a1a0386b145b676a5ac213d4fa4f2",
         "packages/form-core/src/FormApi/formState.lib.ts": "9bdb97b0c2930fd3eb50a924cedb9cfbb85ec4a257a5cd58bc2a67212367d16b",
         "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
@@ -349,24 +347,24 @@
         "packages/form-core/src/pipeline/listeners/listeners.public.ts": "37b95c4cc42be82a0bd6e6e4edad478b2909ad19d31c8fb6eedcbbdbf41a4b32",
         "packages/form-core/src/pipeline/runPipeline.lib.ts": "5082be1aeb251514bb957b80a08f78f5c21576bc9877a7cac8d0a9465fde227b",
         "packages/form-core/src/pipeline/selection.lib.ts": "051775d42f4a5e924bde742dcb2e89fb31cde91d545e1ecb79be9137dd99b4e9",
-        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "9ea4f5fea4e9ff185703febfee1a5e1f8c8d5d96dd44a7a13bc87026eea23645",
+        "packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts": "0cdd8a47d3e928152d32565d2581eb3a20b9a8137a091f76367f96469757bcad",
         "packages/form-core/src/pipeline/validation/clientValidation.lib.ts": "9a8bb1176d377f6fd1c3654fa39d5d2f04e90317e3d070af2c64bdde0a6a0e50",
         "packages/form-core/src/pipeline/validation/formValidators.public.ts": "198ba1a73305eacd826a80473149c7a747bac1b16e9ee0cfd447bb372871a2e9",
         "packages/form-core/src/pipeline/validation/ownerValidation.lib.ts": "7baca70fcc3e78dcf64d886e4e4e4384a4d672c363a8e3758829209301357493",
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
-        "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "fc1521a3b6020520ffbda853dd555bbdad9e807e2ddacbd9adbba18e2c3018db",
+        "packages/form-core/src/pipeline/validation/standardSchema.lib.ts": "8a9c845dceb1f4b44d84134d214c81e61ace9cc7ccb6f2a51670915170d36b95",
         "packages/form-core/src/pipeline/validation/validation.public.ts": "5e5362464b9ead4430f55e0aecbd65200ae59e2aa689b2f2a31ac164cde059a0",
-        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "8bd3a2e0985cfe57d253f25294d7824575d6d576293aaaca2c3d6899c390afff",
+        "packages/form-core/src/pipeline/validation/validationContext.lib.ts": "cc8a547d35f75117e02ff593bb4cb345de97cd9fc70d1dc847cbc9b4989cff52",
         "packages/form-core/src/submissionAttempt.lib.ts": "1e00d2e878d02f3a11504c2310dc8a28d6062b14661ef327283f7d9ab3f1afe9",
-        "packages/form-core/src/submissionError.lib.ts": "8e8aeeb5fb3b7e67866a434c197eb8583b4ac3cf51c0f15ec032a483c9599c8c",
+        "packages/form-core/src/submissionError.lib.ts": "b44e773d9f75d1bab2f59ce4c5969227ac2128ca99741741571566d57c78450e",
         "packages/form-core/src/submissionHandler.lib.ts": "78bc837631b9a50646d962e7757ccf2d840d74ea3a8990497395d70d40edf5ca",
         "packages/form-core/src/types.lib.ts": "48b52fcb36c15d34f0c6463ef1b28a551f352d7c5af4dca0f45858fd97738010",
         "packages/form-core/src/utils.lib.ts": "70d42d5041714565dffb51c59127d2a609081c7ab603dc11a20b8a13c57979cf",
         "packages/form-core/src/validation/results/errors.lib.ts": "8593536c4539238fd472d1573eb8c555a9704dfdf917e221aa5aec0d953faf3c",
-        "packages/form-core/src/validation/results/parseIssues.lib.ts": "0bc0b59b7e6e1c578efd16479b6a82e8249a7868bbe360f8f4a0e29f512d2dbf",
+        "packages/form-core/src/validation/results/parseIssues.lib.ts": "ad20c343ec49bdd59acfdf57e38fbd3a0c968aacd6f24c042fa84cdbe9438e5f",
         "packages/form-core/src/validation/results/results.public.ts": "7ea8a7e861ec28f4dd5588347bca2065da14b6c5fef891d49e2dd8258cd93571",
-        "packages/form-core/src/validation/results/standardSchema.lib.ts": "25ca9e47cc46000d013e52e84b4a5fb4b5ddbef7e660852b1fb38885e5f10bfb",
+        "packages/form-core/src/validation/results/standardSchema.lib.ts": "76c804987899ab8cf043aeec812cf28cd9c23626c81c980b41ff091bac07c8ee",
         "packages/form-core/src/validation/results/standardSchema.public.ts": "e809cd525d005ba3c4d92bc3edb5c752ce29f63235c44513390b51f6e3ca9117",
         "packages/form-core/src/validation/routedErrors.lib.ts": "089595d848feb81593f70b02afeb88a37cf6b3c02aadd543d509526fb7119682",
         "packages/form-core/src/validation/state.public.ts": "a65e31fc03373034b44ab6db1d67ad28717d3c116e2331787e8598e4af2a34ea",
@@ -380,7 +378,7 @@
         "packages/form-core/tests/FormGroupApi/FormGroupApi.spec.ts": "4ae6d6d15bc5fd082825d6b3bb47b17fdae2e1b849aa8b33da392ec7421a3fbe",
         "packages/form-core/tests/deep-keys.test-d.ts": "a85725c53ed6c377c8f92b1023f56e317ee93757cc501837c0400bb07a7b8ecd",
         "packages/form-core/tests/schema-parsing.test-d.ts": "138c26f0481b8fb266fc45f765eabbbc2d3caece56521db8581f1949c14a9a80",
-        "packages/form-core/tests/serverValidate.spec.ts": "ac318987a5cc9a8e859ff1d89bde35bf8d8349d88542adbe1b46aad2ddab1446",
+        "packages/form-core/tests/serverValidate.spec.ts": "00943e03b1a19a7285394c8329417ffaa83bff8c97eb8e1e822b819d9af72f78",
         "packages/form-core/tests/serverValidate.test-d.ts": "12008410955ed41084a234d444d538816cb300e30bc169ba25a53c1f3eb8408c",
         "packages/form-core/tests/validation-errors.test.ts": "0c7f80f0bbb59f08e85a4f4916668e93af7f98ebe4aa75fb233b87a4f5e27bdc",
         "packages/form-core/tests/validation-output.test-d.ts": "f666e2e904b7353e2b98b4e24d1073b1bb2263d321954d76b682911fded62ad6",
@@ -619,11 +617,11 @@
         "packages/vue-form/tests/public/annotations/TextReader.test-d.vue": "3a74acce7b8e0aba6d5bc5882abfb4abffcd77ba25d30f5a6fd10dfccc2699e7",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "bc752a77d6a6190609e5b890587e048827dcb8aaa9f0a3b6f75f4123da5f4aad"
       },
-      "head": "88f969bfda5c35f57b8bd01b9fa5543ea630e7f3",
+      "head": "ba1e622f98b2edc5db195b0bf8a9375e25285262",
       "outcome": "no-change",
-      "reason": "Trivial changes",
+      "reason": "Sanitize raw Standard Schema issues in createServerSubmit without changing public APIs or guidance.",
       "evidence": [
-        "Changed: docs/migrate-from-v1.md at 88f969bfda5c35f57b8bd01b9fa5543ea630e7f3"
+        "Changed: packages/form-core/src/FormApi/formServerState.lib.ts, packages/form-core/src/pipeline/validation/ValidatorInstance.lib.ts, packages/form-core/src/pipeline/validation/standardSchema.lib.ts, packages/form-core/src/pipeline/validation/validationContext.lib.ts, packages/form-core/src/submissionError.lib.ts, packages/form-core/src/validation/results/parseIssues.lib.ts, packages/form-core/src/validation/results/standardSchema.lib.ts, packages/form-core/tests/serverValidate.spec.ts at ba1e622f98b2edc5db195b0bf8a9375e25285262"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -5816,7 +5814,7 @@
       ]
     },
     "skill:packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md": {
-      "fingerprint": "cafc276ef2d6c2cea3fd09bb557b5246c46f1a84f262b65334926aa53558ad70",
+      "fingerprint": "8924cf03ed4f8e7bdb2ebf627a1bd37dde7b53eea573ca7c568fc969153a8807",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "examples/react/next-server-actions-zod/src/example/actions.ts": "9246183d80e3f287306efe6c888fcf1a93ae6b802c46c13aa2be41b04cc29ab8",
@@ -5830,7 +5828,7 @@
         "examples/react/nextjs/src/example/actions.ts": "065082d9b78b94467ad979993491cff8e9ca051845c041a6d5a68151e20d587c",
         "examples/react/nextjs/src/example/form-options.ts": "778a7da81fd927e29a31b649337392233d46370c1eb906fa79d939b013d345c3",
         "examples/react/nextjs/src/example/form.tsx": "7471cb092b67149fe55bfa2ecd903bc5f57fecc40c08f25e57c2470732376ccb",
-        "packages/form-core/src/FormApi/formServerState.lib.ts": "5cdeaa6e6b179bdb6c1bf954ce34b50d8ef8b8c1de34c023965d6eb9b762e0ed",
+        "packages/form-core/src/FormApi/formServerState.lib.ts": "9efff45cceb493e101512488e08e3f11ac2d3a52e49d0d45b04bc46ea9b6ddc1",
         "packages/form-core/src/FormApi/formServerState.public.ts": "5afbb7f4b4ed794e9340dec7a25aa52aad3a1a0386b145b676a5ac213d4fa4f2",
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
@@ -5853,15 +5851,15 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
+      "head": "ba1e622f98b2edc5db195b0bf8a9375e25285262",
       "outcome": "no-change",
-      "reason": "Merge preserves the server validator skipOnSubmit type and submission workflow.",
+      "reason": "Sanitize raw Standard Schema issues in createServerSubmit without changing public APIs or guidance.",
       "evidence": [
-        "packages/form-core/src/FormApi/formServerState.public.ts"
+        "Changed: packages/form-core/src/FormApi/formServerState.lib.ts at ba1e622f98b2edc5db195b0bf8a9375e25285262"
       ]
     },
     "skill:packages/react-form-start/skills/start-server-functions/SKILL.md": {
-      "fingerprint": "734e67f4056ccfc65bc843af21754295fb25b099d270c93041ee224c139c79d6",
+      "fingerprint": "79dec643c2dd09294aabd08b5d1cfff7f84c3b8f7c7f312ca3a8591faf7fca65",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "examples/react/tanstack-start-handler/src/example/actions.ts": "28dd0dc40c7089e6a0ffcb644535d06626e46226073dc1b010ec51d518bc5cad",
@@ -5872,7 +5870,7 @@
         "examples/react/tanstack-start/src/example/form-options.ts": "50c5db4ec4cf5ac9b4dcd1b2beaee80ef16fcf12f109f21489d8c5acf7e11838",
         "examples/react/tanstack-start/src/form.ts": "2dc1b57a3c53f89922e97a5882c6e81e9130d029b4f65dca9f23c563549e57f5",
         "examples/react/tanstack-start/src/routes/index.tsx": "97dab4dddc0b93a8dae4d5da6fd5af039985770642fb14f08185553f78845d0c",
-        "packages/form-core/src/FormApi/formServerState.lib.ts": "5cdeaa6e6b179bdb6c1bf954ce34b50d8ef8b8c1de34c023965d6eb9b762e0ed",
+        "packages/form-core/src/FormApi/formServerState.lib.ts": "9efff45cceb493e101512488e08e3f11ac2d3a52e49d0d45b04bc46ea9b6ddc1",
         "packages/form-core/src/FormApi/formServerState.public.ts": "5afbb7f4b4ed794e9340dec7a25aa52aad3a1a0386b145b676a5ac213d4fa4f2",
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
@@ -5883,9 +5881,11 @@
         "packages/react-form-start/skills/start-server-functions/assets/form.ts": "92c43a981c2a7c3eab63e9b4d8418d4c8adf1eb77805affc88c7480eb28c8376",
         "packages/react-form-start/skills/start-server-functions/assets/routes/index.tsx": "0b8b6a04abd0d53b8493ebb062a1303fac4b91f197b47854880b0037582ae620",
         "packages/react-form-start/src/createStartSubmit.ts": "c61628bfabe91f660af4a3f2747d1c010ed44ae16219ae31c277b6f451f49b55",
+        "packages/react-form-start/src/getFormData.ts": null,
         "packages/react-form-start/src/index.ts": "b5687ca8336538aa2c678a4c6374472e4fd61fea1adacd8fca51acad323c8f09",
         "packages/react-form-start/src/stateCookie.ts": "0698fc6cd5b5ba4dee7433465f7c2f6110faa1e8c1485ff45623959ebb35f7b6",
         "packages/react-form-start/src/useFormSubmit.ts": "760b27f6c197af1b85e6ec1ee1c28ff67efde02b270ce4a2fd9d368679e25192",
+        "packages/react-form-start/src/utils.ts": null,
         "packages/react-form-start/tests/public/start-submit/start-submit.spec.ts": "828a1f99e2a316719af9e0eb663423a01c9baad3a5f9ff84bea92462d1f5f97d",
         "packages/react-form-start/tests/public/start-submit/start-submit.test-d.ts": "e9c281ab8017e57fbd3af335b5e5390896b71b93afe3a30030a86efcb5d448bf",
         "packages/react-form/tests/public/server-submit/ActionProfile.tsx": "849bf722803a8091526adad82ef65775bb77d7d17c5f12fdf6e29f43159efc91",
@@ -5895,11 +5895,11 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
+      "head": "ba1e622f98b2edc5db195b0bf8a9375e25285262",
       "outcome": "no-change",
-      "reason": "Merge preserves the server validator skipOnSubmit type and submission workflow.",
+      "reason": "Sanitize raw Standard Schema issues in createServerSubmit without changing public APIs or guidance.",
       "evidence": [
-        "packages/form-core/src/FormApi/formServerState.public.ts"
+        "Changed: packages/form-core/src/FormApi/formServerState.lib.ts at ba1e622f98b2edc5db195b0bf8a9375e25285262"
       ]
     },
     "source:examples/react/next-server-actions-zod/src/app/shared-code.ts": {
@@ -5975,23 +5975,23 @@
       ]
     },
     "skill:packages/form-core/skills/custom-server-submission/SKILL.md": {
-      "fingerprint": "ea9a7872215c554cc273592d2ae68497bab8470c510abed24ff65f79b179ecc5",
+      "fingerprint": "0bc5be4950c700e916e04694c2d48a9112cad76aa40d4552b36c44538482c07c",
       "snapshot": {
         "INVARIANTS.md": "f741ff95e041f335e6754786f4fa5bdb6e5edf2aac7fb3cf4bc3f38eb1fedec0",
         "packages/form-core/skills/custom-server-submission/SKILL.md": "4c1c8d0d6ecb17c6ccb9a0176cab4a582e5102e3d6a2a81d6c25dc010dc3bde6",
         "packages/form-core/src/FormApi/FormApi.public.ts": "329d264099369cfaeabb577583d2193797425f557ef575c10756d64ee345c31b",
         "packages/form-core/src/FormApi/formOptions.public.ts": "6b80694b310fcb940a55f4ddbe83319aefb93f64f5f00d32579be0138ae62999",
         "packages/form-core/src/FormApi/formReset.lib.ts": "86c84314033eb68a35a2ce2ea41b6b4068ebf6a5222f53b42722c0019264000d",
-        "packages/form-core/src/FormApi/formServerState.lib.ts": "5cdeaa6e6b179bdb6c1bf954ce34b50d8ef8b8c1de34c023965d6eb9b762e0ed",
+        "packages/form-core/src/FormApi/formServerState.lib.ts": "9efff45cceb493e101512488e08e3f11ac2d3a52e49d0d45b04bc46ea9b6ddc1",
         "packages/form-core/src/FormApi/formServerState.public.ts": "5afbb7f4b4ed794e9340dec7a25aa52aad3a1a0386b145b676a5ac213d4fa4f2",
         "packages/form-core/src/FormApi/formSubmit.public.ts": "114db53de7928381bfbb5b87b0a15e5183c904aac99ab10b70820a41ae840e6a",
         "packages/form-core/src/FormApi/initialFormState.lib.ts": "0d278508527cb29dc83db03635e8a60c4e59942030dabb4025aad7ccc261cc9f",
         "packages/form-core/src/FormApi/initializeForm.lib.ts": "1d827db31aacf306fd9670ab3d1d12c1b8f33c541b89b817f7598ac5c172b2a4",
         "packages/form-core/src/pipeline/validation/selection.lib.ts": "ad9acaa399eff663788a35da2ef996dfb5bc812e8769f0867a5909adc76ea017",
         "packages/form-core/src/pipeline/validation/serverValidation.lib.ts": "6ad2f9c6086ce9a8002c5c94b08ad60c76533bed60d71aed85f9ad746262d315",
-        "packages/form-core/src/submissionError.lib.ts": "8e8aeeb5fb3b7e67866a434c197eb8583b4ac3cf51c0f15ec032a483c9599c8c",
+        "packages/form-core/src/submissionError.lib.ts": "b44e773d9f75d1bab2f59ce4c5969227ac2128ca99741741571566d57c78450e",
         "packages/form-core/tests/FormApi/FormApi.lib.spec.ts": "05606b604b033ea6bcb79c5c220f7dadf68160272794fdcfaacc2ff7915429da",
-        "packages/form-core/tests/serverValidate.spec.ts": "ac318987a5cc9a8e859ff1d89bde35bf8d8349d88542adbe1b46aad2ddab1446",
+        "packages/form-core/tests/serverValidate.spec.ts": "00943e03b1a19a7285394c8329417ffaa83bff8c97eb8e1e822b819d9af72f78",
         "packages/form-core/tests/serverValidate.test-d.ts": "12008410955ed41084a234d444d538816cb300e30bc169ba25a53c1f3eb8408c",
         "packages/form-core/tests/validation-output.test-d.ts": "f666e2e904b7353e2b98b4e24d1073b1bb2263d321954d76b682911fded62ad6",
         "packages/form-core/tests/validation-output.test.ts": "c0817edee27ee09457b844a634d815ecdbb139acb29e5ee3fa3c5e4728f93df6",
@@ -6004,11 +6004,11 @@
         "packages/react-form/tests/public/server-submit/reactive-server-state.spec.tsx": "7dcfd7869a27a155b7ff42b7857782b12bc1292f54443af26b83ea5f35a80f31",
         "packages/react-form/tests/public/server-submit/server-submit.spec.tsx": "b7a068cea253d4c21314c528c57d51b24f44fdb67d5c9a1129ce4ab233a4dea0"
       },
-      "head": "40777858a81d98cfbcc3c15d60b36d62042d0000",
+      "head": "ba1e622f98b2edc5db195b0bf8a9375e25285262",
       "outcome": "no-change",
-      "reason": "Merge preserves the server validator skipOnSubmit type and submission workflow.",
+      "reason": "Sanitize raw Standard Schema issues in createServerSubmit without changing public APIs or guidance.",
       "evidence": [
-        "packages/form-core/src/FormApi/formServerState.public.ts"
+        "Changed: packages/form-core/src/FormApi/formServerState.lib.ts, packages/form-core/src/submissionError.lib.ts, packages/form-core/tests/serverValidate.spec.ts at ba1e622f98b2edc5db195b0bf8a9375e25285262"
       ]
     },
     "source:examples/angular/array/vite.config.ts": {

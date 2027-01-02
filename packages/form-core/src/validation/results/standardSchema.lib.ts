@@ -12,9 +12,10 @@ import type { CreateErrorMapFn } from './results.public'
 export function createSchemaErrorMap<TValue>(
   issues: ReadonlyArray<StandardSchemaV1Issue>,
   value: TValue,
+  options?: { sanitizeIssues?: boolean },
 ) {
   const createMap = createErrorMap as CreateErrorMapFn<TValue>
-  return createMap(parseIssuesToErrorMap<TValue>(issues, value))
+  return createMap(parseIssuesToErrorMap<TValue>(issues, value, options))
 }
 
 export function createSchemaParsingHelpers<TValue, TErrors>(

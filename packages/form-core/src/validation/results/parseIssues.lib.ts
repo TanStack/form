@@ -2,19 +2,49 @@ import { isNil } from '../../utils.lib'
 import type { StandardSchemaV1Issue } from './standardSchema.public'
 import type { ValidationFieldMap } from './results.public'
 
+function sanitizeSchemaPath(
+  path: StandardSchemaV1Issue['path'],
+): Array<string | number> | undefined {
+  if (!path) return undefined
+
+  const keys: Array<string | number> = []
+  for (const segment of path) {
+    if (isNil(segment)) return undefined
+    const key = typeof segment === 'object' ? segment.key : segment
+    if (typeof key !== 'string' && typeof key !== 'number') {
+      return undefined
+    }
+    keys.push(key)
+  }
+
+  return keys
+}
+
+function sanitizeSchemaIssue(
+  issue: StandardSchemaV1Issue,
+): StandardSchemaV1Issue {
+  const path = sanitizeSchemaPath(issue.path)
+  return path === undefined
+    ? { message: issue.message }
+    : { message: issue.message, path }
+}
+
 export function parseIssuesToErrorMap<TFormData>(
   issues: ReadonlyArray<StandardSchemaV1Issue>,
   formValue: unknown,
+  options?: { sanitizeIssues?: boolean },
 ) {
   const schema = new Map<string, Array<StandardSchemaV1Issue>>()
   const formLevel = [] as Array<StandardSchemaV1Issue>
+  const sanitizeIssues = options?.sanitizeIssues ?? false
 
   for (const issue of issues) {
     const path = getPathFromIssue(issue, formValue)
+    const normalizedIssue = sanitizeIssues ? sanitizeSchemaIssue(issue) : issue
     if (path === '') {
-      formLevel.push(issue)
+      formLevel.push(normalizedIssue)
     } else {
-      schema.set(path, (schema.get(path) ?? []).concat(issue))
+      schema.set(path, (schema.get(path) ?? []).concat(normalizedIssue))
     }
   }
 

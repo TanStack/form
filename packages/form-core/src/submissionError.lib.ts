@@ -35,13 +35,18 @@ function withSubmitError<TFunction extends (...args: any) => unknown>(
   }
 }
 
-export function createSubmitHelpers<TValue>(value: TValue) {
+export function createSubmitHelpers<TValue>(
+  value: TValue,
+  { sanitizeIssues = false }: { sanitizeIssues?: boolean } = {},
+) {
   return {
     createValidationError,
     createErrorMap: withSubmitError(createErrorMap),
     ...createSchemaParsingHelpers<TValue, CreatedSubmitErrorMap<TValue>>(
       value,
-      withSubmitError(createSchemaErrorMap),
+      withSubmitError((issues, input) =>
+        createSchemaErrorMap(issues, input, { sanitizeIssues }),
+      ),
     ),
   }
 }
