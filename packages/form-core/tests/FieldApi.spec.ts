@@ -3616,4 +3616,498 @@ describe('edge cases and error handling', () => {
     field.handleChange(undefined)
     expect(field.state.value).toBeUndefined()
   })
+
+  it.each([0, 100])(
+    'keeps isValidating true when a newer async validation starts after the previous timer fired (debounce=%sms)',
+    async (debounceMs) => {
+      vi.useFakeTimers()
+      try {
+        const resolvers: Array<() => void> = []
+        const form = new FormApi({ defaultValues: { name: '' } })
+        form.mount()
+
+        const field = new FieldApi({
+          form,
+          name: 'name',
+          validators: {
+            onChangeAsyncDebounceMs: debounceMs,
+            onChangeAsync: async () => {
+              await new Promise<void>((resolve) => {
+                resolvers.push(resolve)
+              })
+              return undefined
+            },
+          },
+        })
+        field.mount()
+
+        // First validation starts and its timer fires (validator is now in flight)
+        const first = field.validateAsync('change', Promise.resolve({}))
+        await Promise.resolve()
+        vi.advanceTimersByTime(debounceMs)
+        expect(resolvers).toHaveLength(1)
+        expect(field.state.meta.isValidating).toBe(true)
+
+        // Second validation starts while the first is still running
+        const second = field.validateAsync('change', Promise.resolve({}))
+        await Promise.resolve()
+        vi.advanceTimersByTime(debounceMs)
+        expect(resolvers).toHaveLength(2)
+
+        // First validator settles (ignoring abort signal) while second is still pending
+        resolvers[0]!()
+        await first
+
+        expect(field.state.meta.isValidating).toBe(true)
+
+        resolvers[1]!()
+        await second
+
+        expect(field.state.meta.isValidating).toBe(false)
+      } finally {
+        vi.useRealTimers()
+      }
+    },
+  )
+
+  it('settles linked debounced validateAsync when the linked field cancels its pending timer', async () => {
+    vi.useFakeTimers()
+    try {
+      const aCalls: Array<string> = []
+      const bCalls: Array<string> = []
+      const form = new FormApi({ defaultValues: { a: '', b: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            aCalls.push(value)
+            return undefined
+          },
+        },
+      })
+
+      const b = new FieldApi({
+        form,
+        name: 'b',
+        validators: {
+          onChangeListenTo: ['a'],
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            bCalls.push(value)
+            return value === 'b1' ? 'b error' : undefined
+          },
+        },
+      })
+
+      a.mount()
+      b.mount()
+
+      let aSettled = false
+      let bSettled = false
+
+      const aPromise = a
+        .validateAsync('change', Promise.resolve({}))
+        .then(() => {
+          aSettled = true
+        })
+
+      await vi.advanceTimersByTimeAsync(50)
+
+      b.setValue('b1', { dontValidate: true })
+      const bPromise = b
+        .validateAsync('change', Promise.resolve({}))
+        .then(() => {
+          bSettled = true
+        })
+
+      // At t=100ms, a's timer fires while b's newer debounced run is still pending.
+      await vi.advanceTimersByTimeAsync(50)
+      await aPromise
+
+      expect(aSettled).toBe(true)
+      expect(bSettled).toBe(false)
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(a.state.meta._pendingValidationsCount).toBe(0)
+      expect(b.state.meta.isValidating).toBe(true)
+      expect(b.state.meta._pendingValidationsCount).toBe(1)
+
+      // At t=150ms, b's newer timer fires and finishes.
+      await vi.advanceTimersByTimeAsync(50)
+      await bPromise
+
+      expect(bSettled).toBe(true)
+      expect(aCalls).toEqual([''])
+      expect(bCalls).toEqual(['b1'])
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(a.state.meta._pendingValidationsCount).toBe(0)
+      expect(b.state.meta.isValidating).toBe(false)
+      expect(b.state.meta._pendingValidationsCount).toBe(0)
+      expect(b.state.meta.errors).toEqual(['b error'])
+      expect(form.state.isFieldsValidating).toBe(false)
+      expect(form.state.isValidating).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('clears isValidating and updates canSubmit for linked debounced handleChange overlap', async () => {
+    vi.useFakeTimers()
+    try {
+      const aCalls: Array<string> = []
+      const bCalls: Array<string> = []
+      const form = new FormApi({ defaultValues: { a: '', b: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            aCalls.push(value)
+            return undefined
+          },
+        },
+      })
+
+      const b = new FieldApi({
+        form,
+        name: 'b',
+        validators: {
+          onChangeListenTo: ['a'],
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            bCalls.push(value)
+            return undefined
+          },
+        },
+      })
+
+      a.mount()
+      b.mount()
+
+      a.handleChange('a1')
+      await vi.advanceTimersByTimeAsync(50)
+      b.handleChange('b1')
+
+      await vi.advanceTimersByTimeAsync(50)
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(b.state.meta.isValidating).toBe(true)
+
+      await vi.advanceTimersByTimeAsync(50)
+      expect(aCalls).toEqual(['a1'])
+      expect(bCalls).toEqual(['b1'])
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(b.state.meta.isValidating).toBe(false)
+      expect(form.state.isFieldsValidating).toBe(false)
+      expect(form.state.isValidating).toBe(false)
+      expect(form.state.canSubmit).toBe(true)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('settles superseded debounced validateAsync on the same field without clearing isValidating early', async () => {
+    vi.useFakeTimers()
+    try {
+      const calls: Array<string> = []
+      const form = new FormApi({ defaultValues: { a: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            calls.push(value)
+            return value === 'a2' ? 'a2 error' : undefined
+          },
+        },
+      })
+      a.mount()
+
+      let firstSettled = false
+      let secondSettled = false
+
+      a.setValue('a1', { dontValidate: true })
+      const first = a.validateAsync('change', Promise.resolve({})).then(() => {
+        firstSettled = true
+      })
+
+      await vi.advanceTimersByTimeAsync(50)
+
+      a.setValue('a2', { dontValidate: true })
+      const second = a.validateAsync('change', Promise.resolve({})).then(() => {
+        secondSettled = true
+      })
+
+      await first
+      expect(firstSettled).toBe(true)
+      expect(secondSettled).toBe(false)
+      expect(a.state.meta.isValidating).toBe(true)
+      expect(a.state.meta._pendingValidationsCount).toBe(1)
+
+      await vi.advanceTimersByTimeAsync(100)
+      await second
+
+      expect(secondSettled).toBe(true)
+      expect(calls).toEqual(['a2'])
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(a.state.meta._pendingValidationsCount).toBe(0)
+      expect(a.state.meta.errors).toEqual(['a2 error'])
+      expect(form.state.isFieldsValidating).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('settles linked debounced validation when a sync error aborts the linked field inside the debounce window', async () => {
+    vi.useFakeTimers()
+    try {
+      const aCalls: Array<string> = []
+      const bCalls: Array<string> = []
+      const form = new FormApi({ defaultValues: { a: '', b: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            aCalls.push(value)
+            return undefined
+          },
+        },
+      })
+
+      const b = new FieldApi({
+        form,
+        name: 'b',
+        validators: {
+          onChangeListenTo: ['a'],
+          onChange: ({ value }) => (value === 'bad' ? 'sync error' : undefined),
+          onChangeAsyncDebounceMs: 500,
+          onChangeAsync: async ({ value }) => {
+            bCalls.push(value)
+            return undefined
+          },
+        },
+      })
+
+      a.mount()
+      b.mount()
+
+      a.handleChange('a1')
+      await vi.advanceTimersByTimeAsync(50)
+      b.handleChange('bad')
+      await vi.advanceTimersByTimeAsync(50)
+
+      expect(aCalls).toEqual(['a1'])
+      expect(bCalls).toEqual([])
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(a.state.meta._pendingValidationsCount).toBe(0)
+      expect(b.state.meta.isValidating).toBe(false)
+      expect(b.state.meta._pendingValidationsCount).toBe(0)
+      expect(b.state.meta.errors).toEqual(['sync error'])
+      expect(form.state.isFieldsValidating).toBe(false)
+      expect(form.state.isValidating).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not let an aborted debounced validation from before unmount decrement a remounted field count', async () => {
+    vi.useFakeTimers()
+    try {
+      const calls: Array<string> = []
+      const form = new FormApi({ defaultValues: { a: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            calls.push(value)
+            return value === 'a2' ? 'a2 error' : undefined
+          },
+        },
+      })
+
+      const unmountFirst = a.mount()
+
+      a.setValue('a1', { dontValidate: true })
+      const oldRun = a.validateAsync('change', Promise.resolve({}))
+      // Let oldRun resume past its initial await so it captures the pre-unmount
+      // generation, increments the count, and schedules its debounce timer.
+      await Promise.resolve()
+      expect(a.state.meta.isValidating).toBe(true)
+      expect(a.state.meta._pendingValidationsCount).toBe(1)
+      expect(a.timeoutIds.validations.change).not.toBeNull()
+
+      // Unmount and remount the same FieldApi instance before the timer fires.
+      unmountFirst()
+      const unmountSecond = a.mount()
+
+      a.setValue('a2', { dontValidate: true })
+      const newRun = a.validateAsync('change', Promise.resolve({}))
+
+      await oldRun
+      // The aborted pre-unmount run must not clear the remounted run's count.
+      expect(a.state.meta.isValidating).toBe(true)
+      expect(a.state.meta._pendingValidationsCount).toBe(1)
+
+      await vi.advanceTimersByTimeAsync(100)
+      await newRun
+
+      expect(calls).toEqual(['a2'])
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(a.state.meta._pendingValidationsCount).toBe(0)
+      expect(a.state.meta.errors).toEqual(['a2 error'])
+
+      unmountSecond()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('invalidates a displaced field instance run when shared metadata is reset', async () => {
+    vi.useFakeTimers()
+    try {
+      const form = new FormApi({ defaultValues: { a: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async () => undefined,
+        },
+      })
+      const b = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async () => undefined,
+        },
+      })
+
+      const unmountA = a.mount()
+      const aRun = a.validateAsync('change', Promise.resolve({}))
+
+      // B takes over before A unmounts, so A's unmount returns early at the owner guard.
+      const unmountB1 = b.mount()
+      unmountA()
+
+      // B unmounts (aborts A's run and resets shared metadata), then remounts and starts validating.
+      unmountB1()
+      const unmountB2 = b.mount()
+      const bRun = b.validateAsync('change', Promise.resolve({}))
+
+      await aRun
+      expect(b.state.meta.isValidating).toBe(true)
+      expect(b.state.meta._pendingValidationsCount).toBe(1)
+
+      await vi.advanceTimersByTimeAsync(100)
+      await bRun
+
+      expect(b.state.meta.isValidating).toBe(false)
+      expect(b.state.meta._pendingValidationsCount).toBe(0)
+      unmountB2()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not cancel form submission when a validating field unmounts', async () => {
+    vi.useFakeTimers()
+    try {
+      const onSubmit = vi.fn()
+      const onSubmitInvalid = vi.fn()
+      let resolveValidator!: (val: string | undefined) => void
+      const form = new FormApi({
+        defaultValues: { a: 'ok' },
+        onSubmit,
+        onSubmitInvalid,
+      })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onSubmitAsync: () =>
+            new Promise((resolve) => {
+              resolveValidator = resolve
+            }),
+        },
+      })
+      const unmountA = a.mount()
+
+      const submitPromise = form.handleSubmit()
+      await vi.advanceTimersByTimeAsync(0)
+
+      unmountA()
+      resolveValidator(undefined)
+      await submitPromise
+
+      expect(onSubmit).toHaveBeenCalledTimes(1)
+      expect(onSubmitInvalid).not.toHaveBeenCalled()
+      expect(form.state.isSubmitting).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('calls onSubmitInvalid when a cancelled submit validation already has a sync error', async () => {
+    vi.useFakeTimers()
+    try {
+      const onSubmit = vi.fn()
+      const onSubmitInvalid = vi.fn()
+      let resolveFirst!: (val: string | undefined) => void
+      const form = new FormApi({
+        defaultValues: { a: 'ok' },
+        onSubmit,
+        onSubmitInvalid,
+      })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChange: ({ value }) => (value === 'bad' ? 'sync error' : undefined),
+          onSubmitAsync: () =>
+            new Promise((resolve) => {
+              resolveFirst = resolve
+            }),
+        },
+      })
+      a.mount()
+
+      const submitPromise = form.handleSubmit()
+      await vi.advanceTimersByTimeAsync(0)
+
+      // Set a sync error and abort the in-flight submit validation without starting a newer submit run.
+      a.handleChange('bad')
+      a.getInfo().validationMetaMap.onSubmit?.lastAbortController.abort()
+      resolveFirst(undefined)
+      await submitPromise
+
+      expect(onSubmit).not.toHaveBeenCalled()
+      expect(onSubmitInvalid).toHaveBeenCalledTimes(1)
+      expect(form.state.isSubmitting).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })

@@ -1211,6 +1211,9 @@ export class FormGroupApi<
    * trampling errors set by the parent form's validators.
    */
   private _lastDistributedFieldNames: Partial<Record<string, Set<string>>> = {}
+  private mountGeneration = 0
+  private activeValidationCount = 0
+  private _submitRunId = 0
 
   private fieldInfo: FieldInfo<TParentData>
 
@@ -1547,6 +1550,8 @@ export class FormGroupApi<
 
       if (this.fieldInfo.instance !== this) return
 
+      this.mountGeneration += 1
+
       for (const [key, validationMeta] of Object.entries(
         this.fieldInfo.validationMetaMap,
       )) {
@@ -1554,6 +1559,28 @@ export class FormGroupApi<
         this.fieldInfo.validationMetaMap[
           key as keyof typeof this.fieldInfo.validationMetaMap
         ] = undefined
+      }
+
+      if (this.activeValidationCount > 0 && this.form.getFieldMeta(this.name)) {
+        const ownedCount = this.activeValidationCount
+        this.activeValidationCount = 0
+        this.setMeta((prev) => {
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          const newCount = Math.max(
+            0,
+            (prev?._pendingValidationsCount ?? 0) - ownedCount,
+          )
+          return {
+            ...defaultFieldMeta,
+            ...prev,
+            _pendingValidationsCount: newCount,
+            isValidating:
+              // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+              newCount === 0 ? false : (prev?.isValidating ?? false),
+          }
+        })
+      } else {
+        this.activeValidationCount = 0
       }
 
       this.form.formGroupApis.delete(this)
@@ -1928,6 +1955,54 @@ export class FormGroupApi<
   }
 
   /**
+   * `@private`
+   * Starts tracking an async validation, incrementing the counter and setting isValidating if needed.
+   */
+  startValidation(): number {
+    const generation = this.mountGeneration
+    this.activeValidationCount += 1
+    this.setMeta((prev) => {
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+      const newCount = (prev?._pendingValidationsCount ?? 0) + 1
+      return {
+        ...defaultFieldMeta,
+        ...prev,
+        _pendingValidationsCount: newCount,
+        isValidating:
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          newCount > 0 && !prev?.isValidating ? true : prev?.isValidating,
+      }
+    })
+    return generation
+  }
+
+  /**
+   * `@private`
+   * Ends tracking an async validation, decrementing the counter and clearing isValidating if no validations remain.
+   */
+  endValidation(expectedGeneration?: number) {
+    if (
+      expectedGeneration !== undefined &&
+      this.mountGeneration !== expectedGeneration
+    ) {
+      return
+    }
+    this.activeValidationCount = Math.max(0, this.activeValidationCount - 1)
+    this.setMeta((prev) => {
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+      const newCount = Math.max(0, (prev?._pendingValidationsCount ?? 0) - 1)
+      return {
+        ...defaultFieldMeta,
+        ...prev,
+        _pendingValidationsCount: newCount,
+        isValidating:
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          newCount === 0 ? false : (prev?.isValidating ?? false),
+      }
+    })
+  }
+
+  /**
    * @private
    */
   validateAsync = async (
@@ -1948,6 +2023,7 @@ export class FormGroupApi<
     >,
     opts: {
       skipRelatedFieldValidation?: boolean
+      onCancel?: () => void
     } = {},
   ) => {
     const validates = getAsyncValidatorArray(cause, {
@@ -2000,13 +2076,17 @@ export class FormGroupApi<
       validates.some((v) => v.validate) ||
       relatedFieldValidates.some((v) => v.validate)
 
+    let thisGeneration: number | undefined
+    const linkedValidationGenerations: Array<[AnyFieldApi, number]> = []
+
     if (hasAsyncValidators) {
-      if (!this.state.meta.isValidating) {
-        this.setMeta((prev) => ({ ...prev, isValidating: true }))
-      }
+      thisGeneration = this.startValidation()
 
       for (const linkedField of relatedFields) {
-        linkedField.setMeta((prev) => ({ ...prev, isValidating: true }))
+        linkedValidationGenerations.push([
+          linkedField,
+          linkedField.startValidation(),
+        ])
       }
     }
 
@@ -2033,44 +2113,79 @@ export class FormGroupApi<
           let rawError!: ValidationError | undefined
           try {
             rawError = await new Promise((rawResolve, rawReject) => {
-              if (fieldOrGroup.timeoutIds.validations[validateObj.cause]) {
+              const validatorCause = validateObj.cause
+              if (fieldOrGroup.timeoutIds.validations[validatorCause]) {
                 clearTimeout(
-                  fieldOrGroup.timeoutIds.validations[validateObj.cause]!,
+                  fieldOrGroup.timeoutIds.validations[validatorCause]!,
                 )
+                fieldOrGroup.timeoutIds.validations[validatorCause] = null
               }
 
-              fieldOrGroup.timeoutIds.validations[validateObj.cause] =
-                setTimeout(async () => {
-                  if (controller.signal.aborted) return rawResolve(undefined)
-                  try {
-                    rawResolve(
-                      await this.runValidator({
-                        validate: validateObj.validate,
-                        value: {
-                          value: fieldOrGroup.store.state.value,
-                          signal: controller.signal,
-                          // See sync counterpart: produce `{ form, fields }`
-                          // from standard schemas attached to the group so we
-                          // can fan errors out to children.
-                          validationSource: isGroup ? 'form' : 'field',
-                          ...(fieldOrGroup instanceof FormGroupApi
-                            ? {
-                                groupApi: fieldOrGroup,
-                              }
-                            : { fieldApi: fieldOrGroup }),
-                        } as never,
-                        type: 'validateAsync',
-                      }),
-                    )
-                  } catch (e) {
-                    rawReject(e)
-                  }
-                }, validateObj.debounceMs)
+              const timeoutId = setTimeout(async () => {
+                if (
+                  fieldOrGroup.timeoutIds.validations[validatorCause] ===
+                  timeoutId
+                ) {
+                  fieldOrGroup.timeoutIds.validations[validatorCause] = null
+                }
+                controller.signal.removeEventListener('abort', onAbort)
+                if (controller.signal.aborted) {
+                  if (isGroup) opts.onCancel?.()
+                  return rawResolve(undefined)
+                }
+                try {
+                  rawResolve(
+                    await this.runValidator({
+                      validate: validateObj.validate,
+                      value: {
+                        value: fieldOrGroup.store.state.value,
+                        signal: controller.signal,
+                        // See sync counterpart: produce `{ form, fields }`
+                        // from standard schemas attached to the group so we
+                        // can fan errors out to children.
+                        validationSource: isGroup ? 'form' : 'field',
+                        ...(fieldOrGroup instanceof FormGroupApi
+                          ? {
+                              groupApi: fieldOrGroup,
+                            }
+                          : { fieldApi: fieldOrGroup }),
+                      } as never,
+                      type: 'validateAsync',
+                    }),
+                  )
+                } catch (e) {
+                  rawReject(e)
+                }
+              }, validateObj.debounceMs)
+
+              const onAbort = () => {
+                clearTimeout(timeoutId)
+                if (
+                  fieldOrGroup.timeoutIds.validations[validatorCause] ===
+                  timeoutId
+                ) {
+                  fieldOrGroup.timeoutIds.validations[validatorCause] = null
+                }
+                if (isGroup) opts.onCancel?.()
+                rawResolve(undefined)
+              }
+
+              fieldOrGroup.timeoutIds.validations[validatorCause] = timeoutId
+              if (controller.signal.aborted) {
+                onAbort()
+              } else {
+                controller.signal.addEventListener('abort', onAbort, {
+                  once: true,
+                })
+              }
             })
           } catch (e: unknown) {
             rawError = e as ValidationError
           }
-          if (controller.signal.aborted) return resolve(undefined)
+          if (controller.signal.aborted) {
+            if (isGroup) opts.onCancel?.()
+            return resolve(undefined)
+          }
 
           let groupOwnRawError: ValidationError | undefined = rawError
           let groupFieldErrors: Record<string, unknown> | undefined = undefined
@@ -2141,10 +2256,10 @@ export class FormGroupApi<
 
     // Only reset isValidating if we set it to true earlier
     if (hasAsyncValidators) {
-      this.setMeta((prev) => ({ ...prev, isValidating: false }))
+      this.endValidation(thisGeneration)
 
-      for (const linkedField of relatedFields) {
-        linkedField.setMeta((prev) => ({ ...prev, isValidating: false }))
+      for (const [linkedField, generation] of linkedValidationGenerations) {
+        linkedField.endValidation(generation)
       }
     }
 
@@ -2156,6 +2271,13 @@ export class FormGroupApi<
    * This will ignore FORM level validators, use form.validate({ValidationCause}) for a complete validation
    */
   validateAllFields = async (cause: ValidationCause) => {
+    return this._validateAllFields(cause)
+  }
+
+  private _validateAllFields = async (
+    cause: ValidationCause,
+    onCancel?: () => void,
+  ) => {
     const fieldValidationPromises: Promise<ValidationError[]>[] = [] as any
 
     batch(() => {
@@ -2164,10 +2286,14 @@ export class FormGroupApi<
         fieldValidationPromises.push(
           // Remember, `validate` is either a sync operation or a promise
           Promise.resolve().then(() =>
-            fieldInstance.validate(cause, {
-              skipFormValidation: true,
-              skipGroupValidation: true,
-            }),
+            fieldInstance._validate(
+              cause,
+              {
+                skipFormValidation: true,
+                skipGroupValidation: true,
+              },
+              onCancel,
+            ),
           ),
         )
 
@@ -2306,6 +2432,17 @@ export class FormGroupApi<
       skipRelatedFieldValidation?: boolean
     },
   ): ValidationError[] | Promise<ValidationError[]> => {
+    return this._validate(cause, opts)
+  }
+
+  private _validate = (
+    cause: ValidationCause,
+    opts?: {
+      skipFormValidation?: boolean
+      skipRelatedFieldValidation?: boolean
+    },
+    onCancel?: () => void,
+  ): ValidationError[] | Promise<ValidationError[]> => {
     // Attempt to sync validate first
     const { fieldsErrorMap } = opts?.skipFormValidation
       ? { fieldsErrorMap: {} as never }
@@ -2335,6 +2472,7 @@ export class FormGroupApi<
         })
     return this.validateAsync(cause, formValidationResultPromise, {
       skipRelatedFieldValidation: opts?.skipRelatedFieldValidation,
+      onCancel,
     })
   }
 
@@ -2430,7 +2568,26 @@ export class FormGroupApi<
       this.setFormGroupState((prev) => ({ ...prev, isSubmitting: false }))
     }
 
-    await this.validateAllFields('submit')
+    const submitRunId = ++this._submitRunId
+    const cancellation = { cancelled: false }
+
+    await this._validateAllFields('submit', () => {
+      cancellation.cancelled = true
+    })
+
+    if (cancellation.cancelled) {
+      if (this._submitRunId === submitRunId) {
+        done()
+        if (!this.areRelatedFieldsValid()) {
+          this.options.onGroupSubmitInvalid?.({
+            value: this.state.value,
+            groupApi: this,
+            meta: submitMetaArg,
+          })
+        }
+      }
+      return
+    }
 
     // Fields are invalid, do not submit
     if (!this.areRelatedFieldsValid()) {
@@ -2445,10 +2602,31 @@ export class FormGroupApi<
       return
     }
 
-    await this.validate('submit', {
-      // This has already happened in the previous step
-      skipRelatedFieldValidation: true,
-    })
+    const groupCancellation = { cancelled: false }
+    await this._validate(
+      'submit',
+      {
+        // This has already happened in the previous step
+        skipRelatedFieldValidation: true,
+      },
+      () => {
+        groupCancellation.cancelled = true
+      },
+    )
+
+    if (groupCancellation.cancelled) {
+      if (this._submitRunId === submitRunId) {
+        done()
+        if (!this.areRelatedFieldsValid() || !this.state.meta.isValid) {
+          this.options.onGroupSubmitInvalid?.({
+            value: this.state.value,
+            groupApi: this,
+            meta: submitMetaArg,
+          })
+        }
+      }
+      return
+    }
 
     // Group (or related fields) is invalid, do not submit. Mirrors
     // `FormApi._handleSubmit`'s check against the derived `state.isValid`,

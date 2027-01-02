@@ -4524,3 +4524,202 @@ describe('form transform', () => {
     expect(field.state.meta.errorMap.onChange).toBe('Error')
   })
 })
+
+describe('handleSubmit cancellation', () => {
+  it('does not invoke onSubmit when overlapping handleSubmit calls cancel a debounced field submit validation', async () => {
+    vi.useFakeTimers()
+    try {
+      const onSubmit = vi.fn()
+      const onSubmitInvalid = vi.fn()
+      const form = new FormApi({
+        defaultValues: { name: 'bad' },
+        onSubmit,
+        onSubmitInvalid,
+      })
+
+      form.mount()
+
+      const field = new FieldApi({
+        form,
+        name: 'name',
+        validators: {
+          onSubmitAsync: async ({ value }) => {
+            return value === 'bad' ? 'field submit error' : undefined
+          },
+        },
+      })
+
+      field.mount()
+
+      const firstSubmit = form.handleSubmit()
+      const secondSubmit = form.handleSubmit()
+
+      await vi.runAllTimersAsync()
+      await Promise.all([firstSubmit, secondSubmit])
+
+      expect(onSubmit).not.toHaveBeenCalled()
+      expect(onSubmitInvalid).toHaveBeenCalledTimes(1)
+      expect(form.state.isSubmitting).toBe(false)
+      expect(field.state.meta.errors).toEqual(['field submit error'])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not invoke onSubmit on stale validity when a value change cancels a debounced submit validation', async () => {
+    vi.useFakeTimers()
+    try {
+      const onSubmit = vi.fn()
+      const onSubmitInvalid = vi.fn()
+      const form = new FormApi({
+        defaultValues: { name: 'initial' },
+        onSubmit,
+        onSubmitInvalid,
+      })
+
+      form.mount()
+
+      const field = new FieldApi({
+        form,
+        name: 'name',
+        validators: {
+          onChangeAsyncDebounceMs: 500,
+          onChangeAsync: async ({ value }) => {
+            await sleep(100)
+            return value === 'other' ? 'other error' : undefined
+          },
+        },
+      })
+
+      field.mount()
+
+      const submitPromise = form.handleSubmit()
+      await Promise.resolve()
+      await Promise.resolve()
+
+      field.setValue('other')
+
+      await vi.advanceTimersByTimeAsync(550)
+      expect(onSubmit).not.toHaveBeenCalled()
+
+      await vi.runAllTimersAsync()
+      await submitPromise
+
+      expect(onSubmit).not.toHaveBeenCalled()
+      expect(form.state.isSubmitting).toBe(false)
+      expect(field.state.meta.errors).toEqual(['other error'])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not invoke onSubmit when overlapping handleSubmit cancels an in-flight field submit validation', async () => {
+    vi.useFakeTimers()
+    try {
+      const onSubmit = vi.fn()
+      const onSubmitInvalid = vi.fn()
+      let resolveFirst!: (val: string | undefined) => void
+      let resolveSecond!: (val: string | undefined) => void
+      let call = 0
+      const form = new FormApi({
+        defaultValues: { name: 'bad' },
+        onSubmit,
+        onSubmitInvalid,
+      })
+
+      form.mount()
+
+      const field = new FieldApi({
+        form,
+        name: 'name',
+        validators: {
+          onSubmitAsync: () => {
+            call++
+            return new Promise<string | undefined>((resolve) => {
+              if (call === 1) resolveFirst = resolve
+              else resolveSecond = resolve
+            })
+          },
+        },
+      })
+
+      field.mount()
+
+      const firstSubmit = form.handleSubmit()
+      await vi.advanceTimersByTimeAsync(0)
+      expect(call).toBe(1)
+
+      const secondSubmit = form.handleSubmit()
+      await vi.advanceTimersByTimeAsync(0)
+      expect(call).toBe(2)
+
+      resolveFirst(undefined)
+      await firstSubmit
+
+      resolveSecond('field submit error')
+      await secondSubmit
+
+      expect(onSubmit).not.toHaveBeenCalled()
+      expect(onSubmitInvalid).toHaveBeenCalledTimes(1)
+      expect(form.state.isSubmitting).toBe(false)
+      expect(field.state.meta.errors).toEqual(['field submit error'])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not invoke onSubmit when a value change aborts an in-flight onChangeAsync during handleSubmit', async () => {
+    vi.useFakeTimers()
+    try {
+      const onSubmit = vi.fn()
+      const onSubmitInvalid = vi.fn()
+      let resolveFirst!: (val: string | undefined) => void
+      let resolveSecond!: (val: string | undefined) => void
+      let call = 0
+      const form = new FormApi({
+        defaultValues: { name: 'initial' },
+        onSubmit,
+        onSubmitInvalid,
+      })
+
+      form.mount()
+
+      const field = new FieldApi({
+        form,
+        name: 'name',
+        validators: {
+          onChangeAsyncDebounceMs: 50,
+          onChangeAsync: () => {
+            call++
+            return new Promise<string | undefined>((resolve) => {
+              if (call === 1) resolveFirst = resolve
+              else resolveSecond = resolve
+            })
+          },
+        },
+      })
+
+      field.mount()
+
+      const submitPromise = form.handleSubmit()
+      await vi.advanceTimersByTimeAsync(50)
+      expect(call).toBe(1)
+
+      field.setValue('other')
+      resolveFirst(undefined)
+      await submitPromise
+
+      await vi.advanceTimersByTimeAsync(50)
+      expect(call).toBe(2)
+      resolveSecond('other error')
+      await Promise.resolve()
+      await Promise.resolve()
+
+      expect(onSubmit).not.toHaveBeenCalled()
+      expect(form.state.isSubmitting).toBe(false)
+      expect(field.state.meta.errors).toEqual(['other error'])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+})

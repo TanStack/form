@@ -1066,6 +1066,7 @@ export class FormApi<
    * @private
    */
   private _devtoolsSubmissionOverride: boolean
+  private _submitRunId = 0
 
   /**
    * Constructs a new `FormApi` instance with the given form options.
@@ -1327,7 +1328,10 @@ export class FormApi<
             if (m.isDirty) aggIsDirty = true
           }
           const isPristine = !aggIsDirty
-          const isValidating = !!isFieldsValidating || lifecycle.isValidating
+          const isValidating =
+            !!isFieldsValidating ||
+            Boolean(ownFieldMeta?.isValidating) ||
+            lifecycle.isValidating
 
           // Group's own errors derived from `ownFieldMeta.errorMap`. Mirrors
           // the per-instance reduction that previously lived in
@@ -1854,6 +1858,13 @@ export class FormApi<
    * This will ignore FORM level validators, use form.validate({ValidationCause}) for a complete validation
    */
   validateAllFields = async (cause: ValidationCause) => {
+    return this._validateAllFields(cause)
+  }
+
+  private _validateAllFields = async (
+    cause: ValidationCause,
+    onCancel?: () => void,
+  ) => {
     const fieldValidationPromises: Promise<ValidationError[]>[] = [] as any
 
     batch(() => {
@@ -1866,10 +1877,14 @@ export class FormApi<
           fieldValidationPromises.push(
             // Remember, `validate` is either a sync operation or a promise
             Promise.resolve().then(() =>
-              fieldInstance.validate(cause, {
-                skipFormValidation: true,
-                skipGroupValidation: true,
-              }),
+              (fieldInstance as AnyFieldApi)._validate(
+                cause,
+                {
+                  skipFormValidation: true,
+                  skipGroupValidation: true,
+                },
+                onCancel,
+              ),
             ),
           )
 
@@ -2465,7 +2480,26 @@ export class FormApi<
       this.baseStore.setState((prev) => ({ ...prev, isSubmitting: false }))
     }
 
-    await this.validateAllFields('submit')
+    const submitRunId = ++this._submitRunId
+    const cancellation = { cancelled: false }
+
+    await this._validateAllFields('submit', () => {
+      cancellation.cancelled = true
+    })
+
+    if (cancellation.cancelled) {
+      if (this._submitRunId === submitRunId) {
+        done()
+        if (!this.state.isFieldsValid) {
+          this.options.onSubmitInvalid?.({
+            value: this.state.values,
+            formApi: this,
+            meta: submitMetaArg,
+          })
+        }
+      }
+      return
+    }
 
     if (!this.state.isFieldsValid) {
       done()

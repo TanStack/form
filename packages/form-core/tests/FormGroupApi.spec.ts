@@ -1328,5 +1328,327 @@ describe('form group api', () => {
       expect(step1Group.state.meta.isGroupValid).toBe(true)
       expect(step1Group.state.meta.isValid).toBe(true)
     })
+
+    it('keeps child isValidating true when a group run replaces its pending debounced validation', async () => {
+      vi.useFakeTimers()
+      try {
+        const calls: Array<string> = []
+        const form = new FormApi({
+          defaultValues: { step1: { name: '' } },
+        })
+
+        const step1Group = new FormGroupApi({
+          name: 'step1',
+          form,
+        })
+
+        const step1NameField = new FieldApi({
+          name: 'step1.name',
+          form,
+          validators: {
+            onChangeAsyncDebounceMs: 100,
+            onChangeAsync: async ({ value }) => {
+              calls.push(value)
+              return undefined
+            },
+          },
+        })
+
+        form.mount()
+        step1Group.mount()
+        step1NameField.mount()
+
+        step1NameField.setValue('first', { dontValidate: true })
+        const childRun = step1NameField.validateAsync(
+          'change',
+          Promise.resolve({}),
+        )
+
+        await vi.advanceTimersByTimeAsync(50)
+
+        const groupRun = step1Group.validateAsync('change', Promise.resolve({}))
+
+        await childRun
+        expect(step1NameField.state.meta.isValidating).toBe(true)
+        expect(step1NameField.state.meta._pendingValidationsCount).toBe(1)
+
+        await vi.advanceTimersByTimeAsync(100)
+        await groupRun
+
+        expect(calls).toEqual(['first'])
+        expect(step1NameField.state.meta.isValidating).toBe(false)
+        expect(step1NameField.state.meta._pendingValidationsCount).toBe(0)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('settles group pending debounced validation when a child validation cancels its timer', async () => {
+      vi.useFakeTimers()
+      try {
+        const calls: Array<string> = []
+        const form = new FormApi({
+          defaultValues: { step1: { name: '' } },
+        })
+
+        const step1Group = new FormGroupApi({
+          name: 'step1',
+          form,
+        })
+
+        const step1NameField = new FieldApi({
+          name: 'step1.name',
+          form,
+          validators: {
+            onChangeAsyncDebounceMs: 100,
+            onChangeAsync: async ({ value }) => {
+              calls.push(value)
+              return undefined
+            },
+          },
+        })
+
+        form.mount()
+        step1Group.mount()
+        step1NameField.mount()
+
+        let groupSettled = false
+        step1NameField.setValue('from-group', { dontValidate: true })
+        const groupRun = step1Group
+          .validateAsync('change', Promise.resolve({}))
+          .then(() => {
+            groupSettled = true
+          })
+
+        await vi.advanceTimersByTimeAsync(50)
+
+        step1NameField.setValue('from-field', { dontValidate: true })
+        const fieldRun = step1NameField.validateAsync(
+          'change',
+          Promise.resolve({}),
+        )
+
+        await groupRun
+        expect(groupSettled).toBe(true)
+        expect(step1NameField.state.meta.isValidating).toBe(true)
+        expect(step1NameField.state.meta._pendingValidationsCount).toBe(1)
+
+        await vi.advanceTimersByTimeAsync(100)
+        await fieldRun
+
+        expect(calls).toEqual(['from-field'])
+        expect(step1NameField.state.meta.isValidating).toBe(false)
+        expect(step1NameField.state.meta._pendingValidationsCount).toBe(0)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('keeps group isValidating true when a superseded debounced group validation settles', async () => {
+      vi.useFakeTimers()
+      try {
+        const calls: Array<string> = []
+        const form = new FormApi({
+          defaultValues: { step1: { name: '' } },
+        })
+
+        const step1Group = new FormGroupApi({
+          name: 'step1',
+          form,
+          validators: {
+            onChangeAsyncDebounceMs: 100,
+            onChangeAsync: async ({ value }) => {
+              calls.push(value.name)
+              return value.name === 'g2' ? 'g2 error' : undefined
+            },
+          },
+        })
+
+        form.mount()
+        step1Group.mount()
+
+        let firstSettled = false
+        let secondSettled = false
+
+        step1Group.setValue({ name: 'g1' }, { dontValidate: true })
+        const first = step1Group
+          .validateAsync('change', Promise.resolve({}))
+          .then(() => {
+            firstSettled = true
+          })
+
+        await vi.advanceTimersByTimeAsync(50)
+        expect(step1Group.state.meta.isValidating).toBe(true)
+        expect(form.state.isFieldsValidating).toBe(true)
+        expect(form.getFieldMeta('step1')?.isValidating).toBe(true)
+        expect(form.getFieldMeta('step1')?._pendingValidationsCount).toBe(1)
+
+        step1Group.setValue({ name: 'g2' }, { dontValidate: true })
+        const second = step1Group
+          .validateAsync('change', Promise.resolve({}))
+          .then(() => {
+            secondSettled = true
+          })
+
+        await first
+        expect(firstSettled).toBe(true)
+        expect(secondSettled).toBe(false)
+        expect(step1Group.state.meta.isValidating).toBe(true)
+        expect(form.state.isFieldsValidating).toBe(true)
+        expect(form.getFieldMeta('step1')?.isValidating).toBe(true)
+        expect(form.getFieldMeta('step1')?._pendingValidationsCount).toBe(1)
+
+        await vi.advanceTimersByTimeAsync(100)
+        await second
+
+        expect(secondSettled).toBe(true)
+        expect(calls).toEqual(['g2'])
+        expect(step1Group.state.meta.isValidating).toBe(false)
+        expect(form.state.isFieldsValidating).toBe(false)
+        expect(form.getFieldMeta('step1')?.isValidating).toBe(false)
+        expect(form.getFieldMeta('step1')?._pendingValidationsCount).toBe(0)
+        expect(step1Group.state.meta.errors).toEqual(['g2 error'])
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('does not invoke onGroupSubmit when a superseded debounced submit validation is cancelled', async () => {
+      vi.useFakeTimers()
+      try {
+        const onGroupSubmit = vi.fn()
+        const onGroupSubmitInvalid = vi.fn()
+        const form = new FormApi({
+          defaultValues: { step1: { name: 'bad' } },
+        })
+
+        const step1Group = new FormGroupApi({
+          name: 'step1',
+          form,
+          validators: {
+            onSubmitAsync: async ({ value }) => {
+              return value.name === 'bad' ? 'group submit error' : undefined
+            },
+          },
+          onGroupSubmit,
+          onGroupSubmitInvalid,
+        })
+
+        form.mount()
+        step1Group.mount()
+
+        const firstSubmit = step1Group.handleSubmit()
+        const secondSubmit = step1Group.handleSubmit()
+
+        await vi.runAllTimersAsync()
+        await Promise.all([firstSubmit, secondSubmit])
+
+        expect(onGroupSubmit).not.toHaveBeenCalled()
+        expect(onGroupSubmitInvalid).toHaveBeenCalledTimes(1)
+        expect(step1Group.state.meta.isSubmitting).toBe(false)
+        expect(step1Group.state.meta.errors).toEqual(['group submit error'])
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('does not invoke onGroupSubmit when overlapping handleSubmit cancels an in-flight group submit validation', async () => {
+      vi.useFakeTimers()
+      try {
+        const onGroupSubmit = vi.fn()
+        const onGroupSubmitInvalid = vi.fn()
+        let resolveFirst!: (val: string | undefined) => void
+        let resolveSecond!: (val: string | undefined) => void
+        let call = 0
+        const form = new FormApi({
+          defaultValues: { step1: { name: 'bad' } },
+        })
+
+        const step1Group = new FormGroupApi({
+          name: 'step1',
+          form,
+          validators: {
+            onSubmitAsync: () => {
+              call++
+              return new Promise<string | undefined>((resolve) => {
+                if (call === 1) resolveFirst = resolve
+                else resolveSecond = resolve
+              })
+            },
+          },
+          onGroupSubmit,
+          onGroupSubmitInvalid,
+        })
+
+        form.mount()
+        step1Group.mount()
+
+        const firstSubmit = step1Group.handleSubmit()
+        await vi.advanceTimersByTimeAsync(0)
+        expect(call).toBe(1)
+
+        const secondSubmit = step1Group.handleSubmit()
+        await vi.advanceTimersByTimeAsync(0)
+        expect(call).toBe(2)
+
+        resolveFirst(undefined)
+        await firstSubmit
+
+        resolveSecond('group submit error')
+        await secondSubmit
+
+        expect(onGroupSubmit).not.toHaveBeenCalled()
+        expect(onGroupSubmitInvalid).toHaveBeenCalledTimes(1)
+        expect(step1Group.state.meta.isSubmitting).toBe(false)
+        expect(step1Group.state.meta.errors).toEqual(['group submit error'])
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('preserves pending validation owned by a mounted FieldApi when FormGroupApi unmounts', async () => {
+      vi.useFakeTimers()
+      try {
+        let resolveField!: (val: string | undefined) => void
+        const form = new FormApi({
+          defaultValues: { step1: '' },
+        })
+        form.mount()
+
+        const group = new FormGroupApi({
+          name: 'step1' as never,
+          form,
+        })
+        const field = new FieldApi({
+          name: 'step1',
+          form,
+          validators: {
+            onChangeAsync: () =>
+              new Promise((resolve) => {
+                resolveField = resolve
+              }),
+          },
+        })
+
+        const unmountGroup = group.mount()
+        field.mount()
+
+        const fieldRun = field.validateAsync('change', Promise.resolve({}))
+        await vi.advanceTimersByTimeAsync(0)
+        expect(field.state.meta._pendingValidationsCount).toBe(1)
+        expect(field.state.meta.isValidating).toBe(true)
+
+        unmountGroup()
+        expect(field.state.meta._pendingValidationsCount).toBe(1)
+        expect(field.state.meta.isValidating).toBe(true)
+
+        resolveField(undefined)
+        await fieldRun
+        expect(field.state.meta._pendingValidationsCount).toBe(0)
+        expect(field.state.meta.isValidating).toBe(false)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
   })
 })

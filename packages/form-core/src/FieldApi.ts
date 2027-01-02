@@ -1,4 +1,6 @@
 import { batch, createStore } from '@tanstack/store'
+
+const FIELD_UNMOUNT_ABORT_REASON = Symbol('field-unmount')
 import {
   isStandardSchemaValidator,
   standardSchemaValidators,
@@ -940,10 +942,12 @@ export class FieldApi<
       // avoid touching its shared validation state during teardown.
       if (fieldInfo.instance !== this) return
 
+      fieldInfo.validationGeneration = (fieldInfo.validationGeneration ?? 0) + 1
+
       for (const [key, validationMeta] of Object.entries(
         fieldInfo.validationMetaMap,
       )) {
-        validationMeta?.lastAbortController.abort()
+        validationMeta?.lastAbortController.abort(FIELD_UNMOUNT_ABORT_REASON)
         fieldInfo.validationMetaMap[
           key as keyof typeof fieldInfo.validationMetaMap
         ] = undefined
@@ -1377,7 +1381,8 @@ export class FieldApi<
    * `@private`
    * Starts tracking an async validation, incrementing the counter and setting isValidating if needed.
    */
-  private startValidation() {
+  startValidation(): number {
+    const generation = this.getInfo().validationGeneration ?? 0
     this.setMeta((prev) => {
       const newCount = prev._pendingValidationsCount + 1
       return {
@@ -1387,13 +1392,20 @@ export class FieldApi<
           newCount > 0 && !prev.isValidating ? true : prev.isValidating,
       }
     })
+    return generation
   }
 
   /**
    * `@private`
    * Ends tracking an async validation, decrementing the counter and clearing isValidating if no validations remain.
    */
-  private endValidation() {
+  endValidation(expectedGeneration?: number) {
+    if (
+      expectedGeneration !== undefined &&
+      (this.getInfo().validationGeneration ?? 0) !== expectedGeneration
+    ) {
+      return
+    }
     this.setMeta((prev) => {
       const newCount = Math.max(0, prev._pendingValidationsCount - 1)
       return {
@@ -1424,6 +1436,7 @@ export class FieldApi<
         TOnSubmitAsync
       >
     >,
+    onCancel?: () => void,
   ) => {
     const validates = getAsyncValidatorArray(cause, {
       ...this.options,
@@ -1475,13 +1488,16 @@ export class FieldApi<
       ),
     )
 
+    let thisGeneration: number | undefined
+    const linkedGenerations: Array<[AnyFieldApi, number]> = []
+
     batch(() => {
       if (hasAsyncValidators) {
-        this.startValidation()
+        thisGeneration = this.startValidation()
       }
 
       for (const linkedField of linkedFieldsWithAsyncValidators) {
-        linkedField.startValidation()
+        linkedGenerations.push([linkedField, linkedField.startValidation()])
       }
     })
 
@@ -1506,38 +1522,83 @@ export class FieldApi<
           let rawError!: ValidationError | undefined
           try {
             rawError = await new Promise((rawResolve, rawReject) => {
-              if (field.timeoutIds.validations[validateObj.cause]) {
-                clearTimeout(field.timeoutIds.validations[validateObj.cause]!)
-                field.endValidation()
+              const validatorCause = validateObj.cause
+              if (field.timeoutIds.validations[validatorCause]) {
+                clearTimeout(field.timeoutIds.validations[validatorCause]!)
+                field.timeoutIds.validations[validatorCause] = null
               }
 
-              field.timeoutIds.validations[validateObj.cause] = setTimeout(
-                async () => {
-                  if (controller.signal.aborted) return rawResolve(undefined)
-                  try {
-                    rawResolve(
-                      await this.runValidator({
-                        validate: validateObj.validate,
-                        value: {
-                          value: field.store.state.value,
-                          fieldApi: field,
-                          signal: controller.signal,
-                          validationSource: 'field',
-                        },
-                        type: 'validateAsync',
-                      }),
-                    )
-                  } catch (e) {
-                    rawReject(e)
+              const timeoutId = setTimeout(async () => {
+                if (
+                  field.timeoutIds.validations[validatorCause] === timeoutId
+                ) {
+                  field.timeoutIds.validations[validatorCause] = null
+                }
+                controller.signal.removeEventListener('abort', onAbort)
+                if (controller.signal.aborted) {
+                  if (
+                    field === this &&
+                    controller.signal.reason !== FIELD_UNMOUNT_ABORT_REASON
+                  ) {
+                    onCancel?.()
                   }
-                },
-                validateObj.debounceMs,
-              )
+                  return rawResolve(undefined)
+                }
+                try {
+                  rawResolve(
+                    await this.runValidator({
+                      validate: validateObj.validate,
+                      value: {
+                        value: field.store.state.value,
+                        fieldApi: field,
+                        signal: controller.signal,
+                        validationSource: 'field',
+                      },
+                      type: 'validateAsync',
+                    }),
+                  )
+                } catch (e) {
+                  rawReject(e)
+                }
+              }, validateObj.debounceMs)
+
+              const onAbort = () => {
+                clearTimeout(timeoutId)
+                if (
+                  field.timeoutIds.validations[validatorCause] === timeoutId
+                ) {
+                  field.timeoutIds.validations[validatorCause] = null
+                }
+                if (
+                  field === this &&
+                  controller.signal.reason !== FIELD_UNMOUNT_ABORT_REASON
+                ) {
+                  onCancel?.()
+                }
+                rawResolve(undefined)
+              }
+
+              field.timeoutIds.validations[validatorCause] = timeoutId
+              if (controller.signal.aborted) {
+                onAbort()
+              } else {
+                controller.signal.addEventListener('abort', onAbort, {
+                  once: true,
+                })
+              }
             })
           } catch (e: unknown) {
             rawError = e as ValidationError
           }
-          if (controller.signal.aborted) return resolve(undefined)
+          if (controller.signal.aborted) {
+            if (
+              field === this &&
+              controller.signal.reason !== FIELD_UNMOUNT_ABORT_REASON
+            ) {
+              onCancel?.()
+            }
+            return resolve(undefined)
+          }
 
           const fieldLevelError = normalizeError(rawError)
           const formLevelError =
@@ -1598,11 +1659,11 @@ export class FieldApi<
     // Only reset isValidating if we set it to true earlier
     batch(() => {
       if (hasAsyncValidators) {
-        this.endValidation()
+        this.endValidation(thisGeneration)
       }
 
-      for (const linkedField of linkedFieldsWithAsyncValidators) {
-        linkedField.endValidation()
+      for (const [linkedField, generation] of linkedGenerations) {
+        linkedField.endValidation(generation)
       }
     })
 
@@ -1615,6 +1676,17 @@ export class FieldApi<
   validate = (
     cause: ValidationCause,
     opts?: { skipFormValidation?: boolean; skipGroupValidation?: boolean },
+  ): ValidationError[] | Promise<ValidationError[]> => {
+    return this._validate(cause, opts)
+  }
+
+  /**
+   * @private
+   */
+  _validate = (
+    cause: ValidationCause,
+    opts?: { skipFormValidation?: boolean; skipGroupValidation?: boolean },
+    onCancel?: () => void,
   ): ValidationError[] | Promise<ValidationError[]> => {
     // If the field is pristine, do not validate
     if (!this.state.meta.isTouched) return []
@@ -1702,6 +1774,7 @@ export class FieldApi<
     const fieldAsyncResults = this.validateAsync(
       cause,
       formValidationResultPromise,
+      onCancel,
     )
 
     const groupAsyncResults: Promise<ValidationError[]>[] = []
