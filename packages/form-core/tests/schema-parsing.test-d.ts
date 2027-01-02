@@ -6,7 +6,7 @@ import type {
   CreatedSubmitErrorMap,
   FieldValidatorContext,
   FormGroupValidatorContext,
-  FormValidatorContext,
+  FormValidatorClientContext,
   FormValidatorPreprocessContext,
   FormValidatorServerContext,
   GetFormErrorTypes,
@@ -24,11 +24,11 @@ const schema = z.object({ age: z.number() }).transform(({ age }) => String(age))
 expectTypeOf<
   Extract<
     'parseIssues',
-    | keyof FormValidatorContext<Values>
+    | keyof FormValidatorClientContext<Values, 'change', undefined>
     | keyof FormValidatorPreprocessContext<Values, 'mount'>
     | keyof FormValidatorServerContext<Values, 'server'>
-    | keyof FormGroupValidatorContext<Values>
-    | keyof FieldValidatorContext<number | null, Values>
+    | keyof FormGroupValidatorContext<Values, Values, undefined>
+    | keyof FieldValidatorContext<number | null, Values, undefined>
     | keyof BaseSubmitContext<Values>
   >
 >().toEqualTypeOf<never>()
@@ -112,9 +112,9 @@ function formParsingTypes() {
       ReturnType<NonNullable<typeof options.onSubmit>>
     >
   >().toEqualTypeOf<ScopedErrorTypes<ValidationIssue, ValidationIssue>>()
-  expectTypeOf<FormValidatorContext<Values>['parseWithSchema']>().toEqualTypeOf<
-    ParseWithSchema<Values, ValidationErrorMapHelper<Values>>
-  >()
+  expectTypeOf<
+    FormValidatorClientContext<Values, 'change', undefined>['parseWithSchema']
+  >().toEqualTypeOf<ParseWithSchema<Values, ValidationErrorMapHelper<Values>>>()
   expectTypeOf<
     FormValidatorServerContext<Values, 'server'>['parseWithSchemaAsync']
   >().toEqualTypeOf<

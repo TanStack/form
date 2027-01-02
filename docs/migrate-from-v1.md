@@ -1010,7 +1010,7 @@ For field listeners that watch other fields, put those fields in `watchFields`.
 In `form.FormGroup` and field-group-bound components, `watchFields` uses the
 scoped or virtual field names and v2 resolves them to the concrete form paths.
 Form-level listeners receive events from fields as well as the form. The
-optional `triggerFieldApi` identifies the source field for field changes and
+optional `fieldApi` identifies the source field for field changes and
 blurs. It is absent for events from the form itself, such as mount, reset,
 and submit.
 

@@ -18,8 +18,21 @@ export default defineConfig([
       '@typescript-eslint/require-await': 'off',
       'no-async-promise-executor': 'off',
       'no-empty': 'off',
+      'no-implicit-coercion': [
+        'error',
+        { boolean: true, number: false, string: false, allow: ['~'] },
+      ],
+      'no-multi-assign': 'error',
       'no-restricted-syntax': [
         'error',
+        {
+          selector: ':not(ExpressionStatement) > AssignmentExpression',
+          message: 'Write assignments as separate statements.',
+        },
+        {
+          selector: 'IfStatement > ExpressionStatement > AssignmentExpression',
+          message: 'Wrap conditional assignments in braces.',
+        },
         {
           selector: "UpdateExpression[operator='++'][prefix=true]",
           message:

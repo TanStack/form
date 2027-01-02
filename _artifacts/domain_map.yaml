@@ -13,7 +13,7 @@ domains:
     description: Validate editable values, expose errors, and obtain submission output.
   - name: Form side effects
     slug: form-effects
-    description: Respond to form and field events with dependent updates and asynchronous work.
+    description: Respond to form, group, and field events with dependent updates and asynchronous work.
   - name: React composition
     slug: react-composition
     description: Share typed form access, registered controls, reusable field sections, and scoped wizard steps.
@@ -181,8 +181,8 @@ skills:
         priority: HIGH
         status: active
       - mistake: Read submission metadata as if every event carried an attempt
-        mechanism: Validator and listener run contexts carry metadata on submit; other events receive undefined, and predicate contexts expose optional metadata.
-        correct_pattern: Narrow run contexts by event and use optional access in metadata-dependent predicates such as skipOnSubmit.
+        mechanism: Validator and listener run contexts carry metadata on submit; other events receive undefined, and skipOnSubmit receives the attempt’s metadata.
+        correct_pattern: Narrow run contexts by event and read meta directly in skipOnSubmit.
         source: packages/react-form/tests/public/submission-handling/SubmitMetadataEvents.test-d.tsx
         priority: HIGH
         status: active
@@ -321,7 +321,7 @@ skills:
       - subscribeToMeta
       - stable React keys
       - array mutation methods
-      - array path and element inference for unknown or any values
+      - array path and element inference for unions, fixed tuples, unknown and any
     type: framework
     failure_modes:
       - mistake: Replace array values to move rows
@@ -420,7 +420,7 @@ skills:
       - group error types and ValidationIssue fallback
       - parent metadata defaults and explicit forwarding to final submission
       - relative field paths
-      - root form reads and group-relative validator watches
+      - full paths for group watches and relative paths for watches on group fields
       - step navigation
       - complete form validation
       - unmounted steps
@@ -496,12 +496,12 @@ skills:
   - name: listeners
     slug: listeners
     domain: form-effects
-    description: Configure form and field side effects through shared listener triggers, watched fields, and cancellation.
+    description: Configure form, group, and field side effects through shared listener triggers, watched fields, and cancellation.
     type: core
     packages:
       - '@tanstack/form-core'
     tasks:
-      - Configure dependent field updates and cancellable autosave through shared form and field listeners.
+      - Configure dependent field updates and cancellable autosave through shared form, group, and field listeners.
       - Choose listener scope and read the listening field's context when a watched field changes.
       - Distinguish submission attempts from successful submission and narrow typed submission metadata.
     covers:
@@ -521,8 +521,8 @@ skills:
         priority: HIGH
         status: active
       - mistake: Treat a watched event as the listening field's replacement context
-        mechanism: A field listener retains its own value and fieldApi; its predicates also identify the listening field through triggerFieldApi.
-        correct_pattern: Read dependencies through formApi, or use a form listener when the exact triggering field must select the operation.
+        mechanism: A field listener and its predicates receive the listening field’s value and fieldApi.
+        correct_pattern: Read dependencies through formApi, or use a form or group listener when the exact triggering field must select the operation.
         source: packages/form-core/src/pipeline/listeners/listenerContext.lib.ts
         priority: HIGH
         status: active
@@ -540,13 +540,13 @@ skills:
         status: active
       - mistake: Expect a parent form listener to receive automatic events from inside a form group
         mechanism: Automatic change and blur notifications stop at the owning group, and group submission excludes parent form listeners.
-        correct_pattern: Attach a field listener and use explicit watched paths when dependencies cross groups.
+        correct_pattern: Attach a group or field listener and use explicit watched paths when dependencies cross groups.
         source: packages/react-form/tests/public/group-events/group-events.spec.tsx
         priority: HIGH
         status: active
       - mistake: Assume a submit listener means validation succeeded
         mechanism: Submit listeners run for attempts before validation; other events carry no submission metadata.
-        correct_pattern: Save valid data in onSubmit, narrow listener contexts by event, and use optional metadata access in predicates.
+        correct_pattern: Save valid data in onSubmit, narrow listener contexts by event, and check the event in predicates.
         source: packages/react-form/tests/public/submission-handling/submit-metadata-events.spec.tsx
         priority: HIGH
         status: active

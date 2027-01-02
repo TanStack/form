@@ -12,8 +12,8 @@ type Meta = { intent: 'save' | 'publish' }
 
 const reusableOptions = {
   skipOnSubmit: ({ meta }) => {
-    expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
-    return meta?.intent === 'save'
+    expectTypeOf(meta).toEqualTypeOf<Meta>()
+    return meta.intent === 'save'
   },
 } satisfies ValidatorOptions<Values, Values, 'change', ValidatorScope, Meta>
 const withOptions = createValidator(reusableOptions)

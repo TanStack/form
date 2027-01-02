@@ -6,42 +6,47 @@ import type {
   FormattedValidationError,
   ValidationIssue,
 } from '../validation/results/results.public'
-import type { FormApiFieldMethods } from './FormApiFieldMethods.types.public'
+import type {
+  FormApiFieldMethods,
+  FormApiFieldReads,
+} from './FormApiFieldMethods.types.public'
 import type { FormApiArrayMethods } from './FormApiArrayMethods.types.public'
 import type { ReadonlyAtom } from '@tanstack/store'
 import type { DynamicValidatorTriggers } from '../pipeline/events.public'
 
-type FormError<TFormError extends ScopedErrorTypes> = FallbackToValidationIssue<
-  TFormError extends ScopedErrorTypes<infer TError extends ValidationIssue, any>
-    ? TError
-    : never
->
+export type FormError<TFormError extends ScopedErrorTypes> =
+  FallbackToValidationIssue<
+    TFormError extends ScopedErrorTypes<
+      infer TError extends ValidationIssue,
+      any
+    >
+      ? TError
+      : never
+  >
 
 /**
- * The form's current values, validation results, and submission status.
+ * Values, validation results and submission status for a form or group.
  *
  * Read `form.state` for the current state or subscribe to `form.store` for
  * updates. Treat the state as read-only. Use form or field methods to
  * change values.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TFormError - Library-managed. Do not specify explicitly.
+ * @typeParam TError - Library-managed. Do not specify explicitly.
  */
-export interface FormState<
-  out TFormData,
-  out TFormError extends ScopedErrorTypes,
-> {
+export interface FormLikeState<out TFormData, out TError> {
   /** The current values of all fields. */
   readonly values: TFormData
   /**
    * Whether any field is touched.
    *
    * Changing or blurring a field touches it by default. A form submission
-   * attempt touches all fields.
+   * attempt touches all fields. A group submission attempt touches all fields
+   * in that group.
    */
   readonly isTouched: boolean
   /**
-   * Whether a change has marked the form dirty.
+   * Whether a change has marked the form or group dirty.
    *
    * Field changes mark the form dirty by default. Changing values back to
    * their defaults leaves the form dirty. Resetting the form clears this flag.
@@ -52,7 +57,7 @@ export interface FormState<
    */
   readonly isDirty: boolean
   /**
-   * Whether the form has not been marked dirty.
+   * Whether the form or group is pristine.
    *
    * A reset marks the form pristine even if you supply values that differ
    * from the defaults. Use `isDefaultValue` to check for that difference.
@@ -68,14 +73,14 @@ export interface FormState<
    */
   readonly isDefaultValue: boolean
   /**
-   * Validation issues reported on the form by validators and `onSubmit`.
+   * Validation issues reported on the form or group by validators and `onSubmit`.
    *
    * Errors reported only on fields or groups can make `isInvalid` true
    * even when this array is empty.
    */
-  readonly errors: Array<FormError<TFormError>>
+  readonly errors: Array<TError>
   /**
-   * Whether the form, its fields, and its groups have no known validation errors.
+   * Whether there are no known validation errors in this form or group.
    *
    * Errors hidden by `errorVisibility` still count.
    *
@@ -83,7 +88,7 @@ export interface FormState<
    */
   readonly isValid: boolean
   /**
-   * Whether the form, any field, or any group has a validation error.
+   * Whether there is a validation error in this form or group.
    *
    * Errors hidden by `errorVisibility` still count.
    *
@@ -91,7 +96,7 @@ export interface FormState<
    */
   readonly isInvalid: boolean
   /**
-   * Whether the form is valid with no pending validation or form submission.
+   * Whether the form or group is valid with no pending validation or form submission.
    *
    * Use this to enable a submit button. Also check `isDirty` if you require edits.
    *
@@ -102,20 +107,20 @@ export interface FormState<
    */
   readonly canSubmit: boolean
   /**
-   * Whether a form submission is in progress.
+   * Whether a submission is in progress.
    *
    * This stays `true` throughout the following steps.
    *
-   * 1. The form validates its fields.
-   * 2. The form runs its own validators.
-   * 3. If validation succeeds, the form waits for `onSubmit` to finish.
-   * 4. If validation or `onSubmit` fails, the form waits for `onSubmitInvalid` to finish.
+   * 1. The form or group validates its fields.
+   * 2. The form or group runs its own validators.
+   * 3. If validation succeeds, the form or group waits for `onSubmit` to finish.
+   * 4. If validation or `onSubmit` fails, the form or group waits for `onSubmitInvalid` to finish.
    *
    * This flag tracks only the current submission attempt.
    */
   readonly isSubmitting: boolean
   /**
-   * Whether a form submission has completed, successfully or otherwise.
+   * Whether a submission has completed, successfully or otherwise.
    *
    * This stays `true` during subsequent submission attempts.
    * Use `isSubmitSuccessful` to check the outcome of the last
@@ -123,13 +128,13 @@ export interface FormState<
    */
   readonly isSubmitted: boolean
   /**
-   * Whether the last completed form submission succeeded.
+   * Whether the last completed submission succeeded.
    *
    * Validation must pass and `onSubmit`, if provided, must finish without
    * reporting errors or throwing. A new attempt leaves the previous outcome
    * in place until it finishes. A canceled attempt cannot record an outcome.
    *
-   * The initial outcome can come from `serverState`.
+   * For forms, the initial outcome can come from `serverState`.
    */
   readonly isSubmitSuccessful: boolean
   /**
@@ -137,13 +142,42 @@ export interface FormState<
    */
   readonly isValidating: boolean
   /**
-   * The number of form submission attempts, including failed and canceled
+   * The number of submission attempts, including failed and canceled
    * attempts. Group submissions have their own counts.
    *
    * Each `handleSubmit()` call increments the count before validation.
    * A reset sets it to zero unless you set `keepSubmissionAttempts: true`.
    */
   readonly submissionAttempts: number
+}
+
+export type FormState<
+  TFormData,
+  TFormError extends ScopedErrorTypes,
+> = FormLikeState<TFormData, FormError<TFormError>>
+
+export interface FormLikeReader<
+  // Keep `in out`. getFieldValue is affected for union paths otherwise
+  in out TFormData,
+  out TState extends FormLikeState<TFormData, unknown>,
+> extends FormApiFieldReads<TFormData> {
+  readonly state: TState
+  readonly defaultValues: TFormData
+}
+
+export interface FormLike<
+  in out TFormData,
+  TState extends FormLikeState<TFormData, unknown>,
+  TSubmitMeta,
+>
+  extends
+    FormLikeReader<TFormData, TState>,
+    FormApiFieldMethods<TFormData>,
+    FormApiArrayMethods<TFormData> {
+  store: ReadonlyAtom<TState>
+  validate: ValidateFn<TFormData>
+  reset: ResetFn<TFormData>
+  handleSubmit: HandleSubmitFn<TFormData, TSubmitMeta>
 }
 
 /**
@@ -295,6 +329,24 @@ export type ResetFn<in out TFormData> = (
   opts?: FormResetOptions,
 ) => void
 
+export interface BaseFormReader {
+  /** The form's current values, validation results, and submission status. */
+  readonly state: FormState<unknown, ScopedErrorTypes>
+  /** The values that `reset()` restores and `isDefaultValue` compares against. */
+  readonly defaultValues: unknown
+  /**
+   * The identifier supplied through `formId` or generated when the form was created.
+   */
+  readonly formId: string
+}
+
+export interface FormReader<
+  in out TFormData,
+  out TError,
+> extends FormLikeReader<TFormData, FormLikeState<TFormData, TError>> {
+  readonly formId: string
+}
+
 /**
  * The operations shared by all forms, regardless of their values,
  * errors, or submission metadata.
@@ -303,9 +355,7 @@ export type ResetFn<in out TFormData> = (
  * submit. You cannot supply replacement values or override submission
  * metadata through this type.
  */
-export interface BaseFormApi {
-  /** The form's current values, validation results, and submission status. */
-  readonly state: FormState<unknown, ScopedErrorTypes>
+export interface BaseFormApi extends BaseFormReader {
   /**
    * A read-only {@link https://tanstack.com/store/latest/docs/overview | TanStack Store}
    * containing the form's current state.
@@ -313,13 +363,6 @@ export interface BaseFormApi {
    * Use this store to subscribe to changes in the form's state.
    */
   readonly store: ReadonlyAtom<FormState<unknown, ScopedErrorTypes>>
-  /** The values that `reset()` restores and `isDefaultValue` compares against. */
-  readonly defaultValues: unknown
-  /**
-   * The identifier supplied through `formId` or generated when the form was created.
-   */
-  readonly formId: string
-
   /**
    * Restores the form's defaults, clears errors and field metadata, and
    * cancels pending validation.
@@ -387,28 +430,33 @@ export interface BaseFormApi {
  */
 export interface FormApi<
   in out TFormData,
-  // TODO in out?
-  TFormError extends ScopedErrorTypes,
+  in out TFormError extends ScopedErrorTypes,
   TSubmitMeta = undefined,
+> extends ResolvedFormApi<TFormData, FormError<TFormError>, TSubmitMeta> {}
+
+export interface ResolvedFormApi<
+  in out TFormData,
+  out TError extends ValidationIssue,
+  TSubmitMeta,
 >
   extends
     BaseFormApi,
-    FormApiFieldMethods<TFormData>,
-    FormApiArrayMethods<TFormData> {
+    FormReader<TFormData, TError>,
+    FormLike<TFormData, FormLikeState<TFormData, TError>, TSubmitMeta> {
   /**
    * A read-only {@link https://tanstack.com/store/latest/docs/overview | TanStack Store}
    * containing the form's current state.
    *
    * Use this store to subscribe to changes in the form's state.
    */
-  store: ReadonlyAtom<FormState<TFormData, TFormError>>
+  store: ReadonlyAtom<FormLikeState<TFormData, TError>>
   /**
    * The form's current values, validation results, and submission status.
    *
    * Use form or field methods to update values. Subscribe to `form.store`
    * to observe changes.
    */
-  readonly state: FormState<TFormData, TFormError>
+  readonly state: FormLikeState<TFormData, TError>
   /**
    * The values that `reset()` restores and `isDefaultValue` compares against.
    *

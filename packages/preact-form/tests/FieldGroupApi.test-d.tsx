@@ -67,7 +67,8 @@ const { fields: looseNullableNumberFields } = defineFieldGroup(({ loose }) => ({
 const invalidWatchFieldValidators: FieldValidators<
   BookingFields,
   number,
-  BookingFields
+  BookingFields,
+  undefined
 > = [
   {
     run: () => undefined,

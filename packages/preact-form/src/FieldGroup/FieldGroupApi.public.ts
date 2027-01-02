@@ -1,6 +1,6 @@
 import type {
+  DeepArrayKeys,
   DeepKeys,
-  DeepKeysWhereValueIncludes,
   DeepValue,
   FieldValidators,
   FormApiArrayMethods,
@@ -48,7 +48,7 @@ export interface FieldGroupArrayFieldComponent<
   in out TFieldData,
   in out TFieldComponents extends Record<string, FunctionComponent<any>>,
 > {
-  <const TFieldName extends DeepKeysWhereValueIncludes<TFieldData, Array<any>>>(
+  <const TFieldName extends DeepArrayKeys<TFieldData>>(
     props: PreactFormFieldProps<
       TFieldData,
       TFieldName,

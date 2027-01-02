@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { createServerSubmit, formOptions } from '../src'
 import { InternalFormApi } from '../src/FormApi/FormApi.lib'
 import { InternalFormGroupApi } from '../src/FormGroupApi/FormGroupApi.lib'
-import type { FormValidatorContext } from '../src'
+import type { FormValidatorClientContext } from '../src'
 
 describe('validator outputs', () => {
   it('forwards arbitrary payloads without mutation or loss of identity', async () => {
@@ -24,8 +24,13 @@ describe('validator outputs', () => {
       formOptions({
         defaultValues: { name: 'Tony' },
         validators: payloads.map((payload) => ({
-          run: ({ createOutput }: FormValidatorContext<{ name: string }>) =>
-            createOutput(payload),
+          run: ({
+            createOutput,
+          }: FormValidatorClientContext<
+            { name: string },
+            'submit',
+            undefined
+          >) => createOutput(payload),
           triggers: [],
         })),
         onSubmit,

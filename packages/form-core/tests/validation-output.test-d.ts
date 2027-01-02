@@ -22,13 +22,16 @@ type Data = { name: string }
 function defineValidators<
   const TConfig extends unknown[],
   const TValidators extends ReadonlyArray<unknown>,
->(validators: TValidators & FormOptionsValidators<Data, TConfig>): TValidators {
+>(
+  validators: TValidators &
+    FormOptionsValidators<Data, TConfig, unknown, undefined>,
+): TValidators {
   return formOptions({ defaultValues: { name: '' }, validators }).validators!
 }
 
-function defineGroupValidators<const T extends FormGroupValidators<Data>>(
-  validators: T,
-): T {
+function defineGroupValidators<
+  const T extends FormGroupValidators<Data, Data, undefined>,
+>(validators: T): T {
   return validators
 }
 
@@ -240,7 +243,11 @@ describe('validator output types', () => {
     expectTypeOf<
       GetValidatorOutputs<
         ReadonlyArray<
-          FormValidator<Data, boolean | 'change' | 'blur' | 'server' | 'mount'>
+          FormValidator<
+            Data,
+            boolean | 'change' | 'blur' | 'server' | 'mount',
+            undefined
+          >
         >
       >
     >().toEqualTypeOf<ReadonlyArray<any>>()
@@ -295,14 +302,14 @@ describe('validator output types', () => {
 
   it('does not expose or accept branded outputs in field validators', () => {
     expectTypeOf<'createOutput'>().not.toExtend<
-      keyof FieldValidatorContext<string, Data>
+      keyof FieldValidatorContext<string, Data, undefined>
     >()
     type OutputValidator = {
       run: () => ValidationOutput<string>
       triggers: []
     }
     expectTypeOf<[OutputValidator]>().not.toExtend<
-      FieldValidators<Data, string, Data>
+      FieldValidators<Data, string, Data, undefined>
     >()
   })
 })

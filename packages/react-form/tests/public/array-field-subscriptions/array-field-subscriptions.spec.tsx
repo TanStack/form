@@ -1,6 +1,7 @@
 import React from 'react'
 import { expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
+import { NullableArray } from './NullableArray'
 import {
   ArrayMetaSubscription,
   DynamicArrayMetaSubscription,
@@ -176,3 +177,21 @@ it.each([
     await expect.element(blurred).toHaveTextContent('true')
   },
 )
+
+it('renders an absent value and transitions between arrays and scalars', async () => {
+  const screen = await render(<NullableArray />)
+  const value = screen.getByRole('status')
+  await expect.element(value).toHaveTextContent('undefined')
+  await screen.getByRole('button', { name: 'Initialize' }).click()
+  await expect.element(value).toHaveTextContent('[]')
+  await screen.getByRole('button', { name: 'Zero' }).click()
+  await expect.element(value).toHaveTextContent('0')
+  await screen.getByRole('button', { name: 'Initialize' }).click()
+  await expect.element(value).toHaveTextContent('[]')
+  await screen.getByRole('button', { name: 'Add' }).click()
+  await expect.element(value).toHaveTextContent('["a"]')
+  await screen.getByRole('button', { name: 'Text' }).click()
+  await expect.element(value).toHaveTextContent('x')
+  await screen.getByRole('button', { name: 'Clear' }).click()
+  await expect.element(value).toHaveTextContent('null')
+})

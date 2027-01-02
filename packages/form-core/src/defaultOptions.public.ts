@@ -133,7 +133,7 @@ export type DefaultFormGroupOptions = ComposeOptions<
       unknown,
       string,
       unknown,
-      FormGroupValidators<unknown, unknown>,
+      FormGroupValidators<unknown, unknown, unknown>,
       ScopedErrorTypes,
       void,
       unknown

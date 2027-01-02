@@ -1,4 +1,5 @@
 import { batch, compareDeep } from '@tanstack/store'
+import { withFieldEvents } from '../FieldApi/fieldEventPlan.lib'
 import {
   callUpdater,
   getBy,
@@ -10,7 +11,6 @@ import {
 } from '../utils.lib'
 import { devtools } from '../devtoolsBridge.lib'
 import {
-  collectFieldSubtree,
   getContainingFormGroup,
   getOrCreateFieldApi,
   tryGetFieldApi,
@@ -35,16 +35,17 @@ import {
   pruneErrorTargets,
 } from '../validation/routedErrors.lib'
 import { resetFieldMeta } from '../FieldApi/fieldState.lib'
-import { runFormListenerPipeline } from '../pipeline/listeners/listeners.lib'
+import { runListenerPipeline } from '../pipeline/listeners/listeners.lib'
 import { updateFormOptions } from './formOptions.lib'
 import { initializeForm } from './initializeForm.lib'
 import { ArrayMethods } from './array-methods.lib'
 import { resetForm } from './formReset.lib'
+import type { FieldEventPlan } from '../FieldApi/fieldEventPlan.lib'
 import type { ResetFieldOptions } from './FormApiFieldMethods.types.public'
 import type { Atom, ReadonlyAtom } from '@tanstack/store'
 import type { InternalRootFieldApi } from '../FieldApi/RootFieldApi.lib'
 import type { AnyInternalFormGroupApi } from '../FormGroupApi/FormGroupApi.lib'
-import type { FieldWatchRegistry } from '../FieldApi/linked-fields.lib'
+import type { FieldWatchRegistry } from '../FieldApi/linkedFields.lib'
 import type {
   AnyFieldApiOptions,
   AnyInternalFieldApi,
@@ -127,6 +128,11 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   ScopedErrorTypes<any, any>,
   TSubmitMeta
 > {
+  get _scope(): 'form' {
+    return 'form'
+  }
+
+  _eventPlan: FieldEventPlan | null = null
   readonly _watchingListenerFields: FieldWatchRegistry = new Map()
   readonly _watchingValidatorFields: FieldWatchRegistry = new Map()
   readonly _formGroups = new Set<AnyInternalFormGroupApi>()
@@ -237,7 +243,9 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
   }
 
   mount = () => {
-    this._notifyFormListener('mount', null)
+    if (this._listenerInstances) {
+      withFieldEvents(this, () => this._notifyFormListener('mount', null))
+    }
     devtools().mountForm?.(this)
 
     let didCleanup = false
@@ -274,6 +282,7 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
         : (previousOptions.validators ?? null)
 
     this._listenerInstances = ListenerInstance.update({
+      owner: this,
       scope: 'form',
       definitions: options.listeners,
       previousDefinitions: previousListeners,
@@ -360,39 +369,34 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
     opts?: FieldApiOverrideOptions & ResetFieldOptions,
   ) => {
     const field = opts?.fieldApiOverride ?? this._tryGetFieldApi(fieldName)
-    const fields = field ? collectFieldSubtree(field) : []
-
-    batch(() => {
-      this._atoms.values.set((prev) =>
-        setBy(prev, fieldName, getBy(this.defaultValues, fieldName)),
-      )
-      this._cancelFieldValidation(fieldName)
-
-      for (let index = fields.length - 1; index >= 0; index--) {
-        const current = fields[index]!
-
-        const keepErrors = current === field && opts?.keepErrors
-        current._resetValidation(keepErrors)
-        current._defaultValueCache = null
-        current._listenerInstances?.forEach((instance) =>
-          instance.resetRuntime(),
+    withFieldEvents(this, (plan) =>
+      plan.notifyReset(field, (fields) => {
+        this._atoms.values.set((prev) =>
+          setBy(prev, fieldName, getBy(this.defaultValues, fieldName)),
         )
-        current._validatorInstances?.forEach((instance) =>
-          instance.resetRuntime(keepErrors),
-        )
-        const groupSubmissionAttempts =
-          current._formGroup?._submissionAttempts.get() ?? 0
+        this._cancelFieldValidation(fieldName)
 
-        current._setMeta((meta) =>
-          resetFieldMeta(meta, groupSubmissionAttempts > 0),
-        )
-      }
-    })
+        for (let index = fields.length - 1; index >= 0; index--) {
+          const current = fields[index]!
 
-    for (const current of fields) {
-      current._notifyListener({ trigger: 'reset', seenFields: new WeakSet() })
-    }
+          const keepErrors = current === field && opts?.keepErrors
+          current._resetValidation(keepErrors)
+          current._defaultValueCache = null
+          current._listenerInstances?.forEach((instance) =>
+            instance.resetRuntime(),
+          )
+          current._validatorInstances?.forEach((instance) =>
+            instance.resetRuntime(keepErrors),
+          )
+          const groupSubmissionAttempts =
+            current._formGroup?._submissionAttempts.get() ?? 0
 
+          current._setMeta((meta) =>
+            resetFieldMeta(meta, groupSubmissionAttempts > 0),
+          )
+        }
+      }),
+    )
     notifyDevtoolsFieldValueUpdate(field)
   }
 
@@ -569,18 +573,19 @@ export class InternalFormApi<TFormData, TSubmitMeta = any> implements FormApi<
 
   _notifyFormListener(
     trigger: FormListenerTriggers,
-    triggerFieldApi: AnyInternalFieldApi | null,
+    fieldApi: AnyInternalFieldApi | null,
     submitMeta?: unknown,
   ) {
     if (!this._listenerInstances) return
 
-    runFormListenerPipeline({
+    runListenerPipeline({
       pipeline: this._listenerInstances,
       context: {
+        scope: 'form',
         event: trigger,
         submitMeta,
         formApi: this,
-        triggerFieldApi: triggerFieldApi ?? undefined,
+        fieldApi: fieldApi ?? undefined,
       },
     })
   }

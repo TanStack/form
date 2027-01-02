@@ -1,34 +1,34 @@
-import type { FormApi, FormState } from './FormApi.public'
+import type { FormState } from './FormApi.public'
 import type { ScopedErrorTypes } from '../validation/state.public'
 
 export interface ErrorVisibilitySubfieldsMeta {
-  isEveryPristine: boolean
-  isSomeDirty: boolean
-  isSomeTouched: boolean
-  isSomeValidating: boolean
+  readonly isEveryPristine: boolean
+  readonly isSomeDirty: boolean
+  readonly isSomeTouched: boolean
+  readonly isSomeValidating: boolean
 }
 
 export interface ErrorVisibilityFieldMeta {
-  isTouched: boolean
-  isSelfTouched: boolean
-  isDirty: boolean
-  isSelfDirty: boolean
-  isPristine: boolean
-  isDefaultValue: boolean
-  isBlurred: boolean
-  isValidating: boolean
-  isSelfValidating: boolean
-  subfields: ErrorVisibilitySubfieldsMeta
+  readonly isTouched: boolean
+  readonly isSelfTouched: boolean
+  readonly isDirty: boolean
+  readonly isSelfDirty: boolean
+  readonly isPristine: boolean
+  readonly isDefaultValue: boolean
+  readonly isBlurred: boolean
+  readonly isValidating: boolean
+  readonly isSelfValidating: boolean
+  readonly subfields: ErrorVisibilitySubfieldsMeta
 }
 
 export interface ErrorVisibilityFieldState {
-  value: any
-  meta: ErrorVisibilityFieldMeta
+  readonly value: unknown
+  readonly meta: ErrorVisibilityFieldMeta
 }
 
 export interface ErrorVisibilityContext<in out TFormData> {
-  state: FormState<TFormData, ScopedErrorTypes>
-  fieldState: ErrorVisibilityFieldState
+  readonly state: FormState<TFormData, ScopedErrorTypes>
+  readonly fieldState: ErrorVisibilityFieldState
 }
 
 export type ErrorVisibilityFn<in out TFormData> = (
@@ -40,20 +40,14 @@ export type ErrorVisibilityFn<in out TFormData> = (
  *
  * `values` is `unknown` because the policy can be used with different form shapes.
  */
-export type ReusableErrorVisibilityState = Omit<
-  FormApi<any, any, any>['state'],
-  'values'
-> & {
-  /** Current form values, without assuming a particular form shape. */
-  values: unknown
-}
+export type ReusableErrorVisibilityState = FormState<unknown, ScopedErrorTypes>
 
 /** State available to a visibility policy shared across different form shapes. */
 export interface ReusableErrorVisibilityContext {
   /** Form state with group-scoped flags and counters for fields in a form group. */
-  state: ReusableErrorVisibilityState
+  readonly state: ReusableErrorVisibilityState
   /** The field whose errors the policy controls. */
-  fieldState: ErrorVisibilityFieldState
+  readonly fieldState: ErrorVisibilityFieldState
 }
 
 /**

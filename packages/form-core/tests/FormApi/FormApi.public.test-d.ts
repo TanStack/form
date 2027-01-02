@@ -3,9 +3,14 @@ import { z } from 'zod'
 import { formOptions } from '../../src'
 import type {
   BaseFormApi,
+  BaseFormReader,
   CreateSubmitErrorMapFn,
   CreatedSubmitErrorMap,
   FormApi,
+  FormGroupApi,
+  FormGroupReader,
+  FormGroupState,
+  FormReader,
   FormState,
   FormattedValidationError,
   GetFormErrorTypes,
@@ -28,6 +33,58 @@ function asBaseForm<TData, TError extends ScopedErrorTypes, TMeta>(
 }
 
 const form = asBaseForm(concrete)
+
+describe('Reader assignability', () => {
+  it('keeps path reads invariant when a union hides an extra property', () => {
+    type Source = { kind: 'a'; extra: number }
+    type Target = { kind: 'a' } | { kind: 'b'; extra: string }
+    // The second branch would make getFieldValue('extra') look like a string.
+    expectTypeOf<Source>().toExtend<Target>()
+    expectTypeOf<FormReader<Source, ValidationIssue>>().not.toExtend<
+      FormReader<Target, ValidationIssue>
+    >()
+    expectTypeOf<
+      FormGroupReader<Source, BaseFormApi, ValidationIssue>
+    >().not.toExtend<FormGroupReader<Target, BaseFormApi, ValidationIssue>>()
+    expectTypeOf<FormGroupState<Source, Errors['selfError']>>().toExtend<
+      FormGroupState<Target, ValidationIssue>
+    >()
+  })
+
+  it('widens resolved errors without promising a code on fallback issues', () => {
+    type Coded = Errors['selfError']
+    type Fallback = FormApi<FormData, ScopedErrorTypes<never, never>>
+    expectTypeOf<Fallback['state']['errors']>().toEqualTypeOf<
+      Array<ValidationIssue>
+    >()
+    expectTypeOf<Fallback>().not.toExtend<FormApi<FormData, Errors>>()
+    expectTypeOf<Fallback>().not.toExtend<FormReader<FormData, Coded>>()
+    expectTypeOf<FormReader<FormData, ValidationIssue>>().not.toExtend<
+      FormReader<FormData, Coded>
+    >()
+    expectTypeOf<FormReader<FormData, Coded>>().toExtend<
+      FormReader<FormData, ValidationIssue>
+    >()
+    expectTypeOf(concrete).toExtend<FormReader<FormData, Coded>>()
+  })
+
+  it('widens a group reader’s errors and owner independently', () => {
+    type Owner = FormReader<FormData, ValidationIssue>
+    type Coded = FormGroupReader<FormData, Owner, Errors['selfError']>
+    expectTypeOf<Coded>().toExtend<
+      FormGroupReader<FormData, Owner, ValidationIssue>
+    >()
+    expectTypeOf<Coded>().toExtend<
+      FormGroupReader<FormData, BaseFormReader, Errors['selfError']>
+    >()
+    expectTypeOf<
+      FormGroupReader<FormData, Owner, ValidationIssue>
+    >().not.toExtend<Coded>()
+    expectTypeOf<
+      FormGroupApi<FormData, ScopedErrorTypes<never>, Owner>
+    >().not.toExtend<Coded>()
+  })
+})
 
 describe('FormState', () => {
   it('allows wider reads while keeping the form invariant', () => {

@@ -132,6 +132,8 @@ Use a persistent item identifier as the React key. Build field names with the cu
 
 These methods also move or remove the registered item field state. Replacing an array through `handleChange` alone does not express those row operations. A successful structural mutation marks the array touched and dirty and causes validation by default.
 
+Use a regular `Field` for a fixed tuple. `ArrayField` accepts readonly arrays and unions that include a variable-length array. Its render callback receives the full union. Check `Array.isArray(array.value)` before mapping rows if the value can be missing, null, or a scalar. Use `array.handleChange([])` to initialize an empty list when appropriate.
+
 Initialize array types explicitly when an empty array would infer too narrowly. Type the application defaults, as above; let the form hook infer its generic arguments.
 
 Fields typed as `unknown` or `any` are accepted as possible array locations, including deeper recursive paths whose reachable values include those types. Array mutation methods treat their elements as `unknown`; narrow values in filter callbacks before reading item properties. Type the defaults as an array of the intended items to retain precise element types.

@@ -52,8 +52,8 @@ export function createBaselinePatch<T extends object>(
 
   for (const key of Object.keys(value) as Array<keyof T>) {
     if (!Object.is(value[key], baseline[key])) {
-      const allocatedPatch = patch ?? (patch = {} as Partial<T>)
-      allocatedPatch[key] = value[key]
+      patch ??= {}
+      patch[key] = value[key]
     }
   }
 
@@ -104,13 +104,16 @@ export function diffBaselinePatches<T extends object>(
     const hasNext = Object.hasOwn(next ?? {}, key)
 
     if (!hasNext) {
-      if (hadPrevious) (clear ??= []).push(key)
+      if (hadPrevious) {
+        clear ??= []
+        clear.push(key)
+      }
       continue
     }
 
     if (!hadPrevious || !Object.is(previous?.[key], next?.[key])) {
-      const allocatedSet = set ?? (set = {} as Partial<T>)
-      allocatedSet[key] = next![key]
+      set ??= {}
+      set[key] = next![key]
     }
   }
 

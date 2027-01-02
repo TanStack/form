@@ -1,4 +1,5 @@
 import { batch } from '@tanstack/store'
+import { ListenerNotifications } from './FieldApi/fieldEventPlan.lib'
 import { getBy } from './utils.lib'
 import { ValidationRunTracker } from './pipeline/runTracker.lib'
 import { visitFieldSubtree } from './FieldApi/fieldTraversal.lib'
@@ -64,7 +65,7 @@ export class SubmissionAttempt<TError = any> {
    * Fields with their own listeners or listeners watching them, captured for
    * submit notifications.
    */
-  readonly fieldsToNotify: Array<AnyInternalFieldApi> = []
+  private readonly notifications: ListenerNotifications
   /**
    * Field identities and validation inputs captured for nodes with validators.
    */
@@ -135,12 +136,16 @@ export class SubmissionAttempt<TError = any> {
     this.onFinish = onFinish
     this.signal = this.controller.signal
 
+    this.notifications = new ListenerNotifications({
+      group: input.node._formGroup,
+    })
+
     visitFieldSubtree(input.node, (field) => {
       if (
         field._listenerInstances ||
         field.form._watchingListenerFields.has(field.name)
       ) {
-        this.fieldsToNotify.push(field)
+        this.notifications.add(field)
       }
 
       const validators = field._validatorInstances
@@ -154,6 +159,11 @@ export class SubmissionAttempt<TError = any> {
         validators: validators.slice(),
       })
     })
+  }
+
+  /** Notifies submitted fields and their watchers once per submit attempt. */
+  notifyFields() {
+    this.notifications.run('submit', this.submitMeta, this.isActive)
   }
 
   /**

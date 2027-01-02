@@ -1,78 +1,56 @@
+import { liveOrigin } from '../../FieldApi/linkedFields.lib'
 import type { AnyInternalFieldApi } from '../../FieldApi/FieldApi.lib'
 import type { AnyInternalFormApi } from '../../FormApi/FormApi.lib'
-import type { FormListenerTriggers } from './formListeners.public'
-import type {
-  FieldListenerTriggers,
-  ListenerPredicateContext,
-} from './listeners.public'
+import type { AnyInternalFormGroupApi } from '../../FormGroupApi/FormGroupApi.lib'
+import type { FieldListenerTriggers } from './listeners.public'
 
-export interface FormListenerContextInput {
-  event: FormListenerTriggers
-  submitMeta?: unknown
-  triggerFieldApi?: AnyInternalFieldApi
-  formApi: AnyInternalFormApi
-}
-
-export interface FieldListenerContextInput {
+interface ListenerInputBase {
   event: FieldListenerTriggers
   submitMeta?: unknown
-  fieldApi: AnyInternalFieldApi
   formApi: AnyInternalFormApi
 }
 
-type InputContext = FormListenerContextInput | FieldListenerContextInput
-
-export type ListenerContext =
-  | ReturnType<typeof createFormListenerContext>
-  | ReturnType<typeof createFieldListenerContext>
-
-function isFormContext(ctx: InputContext): ctx is FormListenerContextInput {
-  return 'triggerFieldApi' in ctx
+interface FieldListenerInput extends ListenerInputBase {
+  scope: 'field'
+  fieldApi: AnyInternalFieldApi
 }
 
-function getContextValue(context: InputContext) {
-  return isFormContext(context)
-    ? context.formApi.state.values
-    : context.fieldApi.value
+interface FormListenerInput extends ListenerInputBase {
+  scope: 'form'
+  fieldApi?: AnyInternalFieldApi
 }
 
-export function createListenerPredicateContext(
-  context: InputContext,
-): ListenerPredicateContext<any, any, unknown> {
-  return {
-    triggerFieldApi: (isFormContext(context)
-      ? context.triggerFieldApi
-      : context.fieldApi) as never,
-    meta: context.event === 'submit' ? context.submitMeta : undefined,
-    formApi: context.formApi,
-    value: getContextValue(context),
+interface GroupListenerInput extends ListenerInputBase {
+  scope: 'group'
+  groupApi: AnyInternalFormGroupApi
+  fieldApi?: AnyInternalFieldApi
+}
+
+export type ListenerInput =
+  FieldListenerInput | FormListenerInput | GroupListenerInput
+
+export function createListenerContext(input: ListenerInput) {
+  const { fieldApi, event, formApi, submitMeta: meta } = input
+  const context = {
+    fieldApi: input.scope === 'field' ? fieldApi : liveOrigin(fieldApi),
+    event,
+    formApi,
+    meta,
+  }
+  switch (input.scope) {
+    case 'form':
+      return { ...context, value: formApi.state.values }
+    case 'field':
+      return { ...context, value: input.fieldApi.value }
+    case 'group':
+      return {
+        ...context,
+        groupApi: input.groupApi,
+        value: input.groupApi.value,
+      }
   }
 }
 
-export function createFormListenerContext(
-  input: FormListenerContextInput,
-  signal: AbortSignal,
-) {
-  return {
-    event: input.event,
-    meta: input.submitMeta,
-    formApi: input.formApi,
-    triggerFieldApi: input.triggerFieldApi,
-    value: input.formApi.state.values,
-    signal,
-  }
-}
-
-export function createFieldListenerContext(
-  input: FieldListenerContextInput,
-  signal: AbortSignal,
-) {
-  return {
-    value: input.fieldApi.value,
-    fieldApi: input.fieldApi,
-    event: input.event,
-    meta: input.submitMeta,
-    formApi: input.formApi,
-    signal,
-  }
+export type ListenerContext = ReturnType<typeof createListenerContext> & {
+  signal: AbortSignal
 }

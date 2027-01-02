@@ -126,11 +126,17 @@ export function uuid(): string {
 
   for (; i < 16; i++) {
     num = BUFFER[IDX + i] as number
-    if (i === 6) out += HEX[(num & 15) | 64]
-    else if (i === 8) out += HEX[(num & 63) | 128]
-    else out += HEX[num]
+    if (i === 6) {
+      out += HEX[(num & 15) | 64]
+    } else if (i === 8) {
+      out += HEX[(num & 63) | 128]
+    } else {
+      out += HEX[num]
+    }
 
-    if (i & 1 && i > 1 && i < 11) out += '-'
+    if (i & 1 && i > 1 && i < 11) {
+      out += '-'
+    }
   }
 
   IDX++

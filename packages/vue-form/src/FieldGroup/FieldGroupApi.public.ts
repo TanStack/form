@@ -1,6 +1,6 @@
 import type {
+  DeepArrayKeys,
   DeepKeys,
-  DeepKeysWhereValueIncludes,
   DeepValue,
   FieldValidators,
   FormApi,
@@ -81,9 +81,7 @@ export type FieldGroupFieldComponent<
 export type FieldGroupArrayFieldComponent<
   in out TFieldData,
   in out TFieldComponents extends Record<string, Component>,
-> = new <
-  const TFieldName extends DeepKeysWhereValueIncludes<TFieldData, Array<any>>,
->(
+> = new <const TFieldName extends DeepArrayKeys<TFieldData>>(
   props: VueFormFieldProps<
     TFieldData,
     TFieldName,

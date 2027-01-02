@@ -10,7 +10,7 @@ export function MetadataAfterCallbacks() {
       {
         triggers: ['change'],
         skipOnSubmit: ({ meta }) => {
-          expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
+          expectTypeOf(meta).toEqualTypeOf<Meta>()
           return false
         },
         run: (context) => {

@@ -1046,7 +1046,7 @@ describe('InternalFieldApi - _kill', () => {
     field._register()
     field.handleBlur()
     expect(onBlur).toHaveBeenCalledWith(
-      expect.objectContaining({ triggerFieldApi: field }),
+      expect.objectContaining({ fieldApi: field }),
     )
     onBlur.mockClear()
 
@@ -2565,7 +2565,7 @@ describe('InternalFieldApi - handleBlur', () => {
   })
 })
 
-describe('InternalFieldApi - _notifyValidator', () => {
+describe('InternalFieldApi - validator watches', () => {
   it('validates the watching field with its own value and context when the source changes', () => {
     const validator = vi.fn(() => 'Target is invalid')
     const form = new InternalFormApi({
@@ -2711,7 +2711,7 @@ describe('InternalFieldApi - _notifyValidator', () => {
     expect(otherValidator).not.toHaveBeenCalled()
   })
 
-  it('warns and stops cyclical validator watches while retaining each field error', ({
+  it('runs mutual validator watches once without warnings', ({
     onTestFinished,
   }) => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -2748,13 +2748,11 @@ describe('InternalFieldApi - _notifyValidator', () => {
     expect(secondValidator).toHaveBeenCalledOnce()
     expect(first.errors).toEqual([{ message: 'First error' }])
     expect(second.errors).toEqual([{ message: 'Second error' }])
-    expect(warn).toHaveBeenCalledWith(
-      expect.stringContaining('cyclical validator cycle detected'),
-    )
+    expect(warn).not.toHaveBeenCalled()
   })
 })
 
-describe('InternalFieldApi - _notifyListener', () => {
+describe('InternalFieldApi - listener watches', () => {
   it('notifies a listener when either of its watched fields changes', () => {
     const listener = vi.fn()
     const form = new InternalFormApi({
@@ -2797,7 +2795,7 @@ describe('InternalFieldApi - _notifyListener', () => {
     )
   })
 
-  it('warns about a field watching itself and runs its listener only once', ({
+  it('runs a self-watching listener once without warnings', ({
     onTestFinished,
   }) => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -2821,11 +2819,7 @@ describe('InternalFieldApi - _notifyListener', () => {
         formApi: form,
       }),
     )
-    expect(warn.mock.calls).toContainEqual(
-      expect.arrayContaining([
-        expect.stringContaining('cyclical listener cycle detected'),
-      ]),
-    )
+    expect(warn).not.toHaveBeenCalled()
     expect(field.value).toBe('Alice')
   })
 

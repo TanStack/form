@@ -23,6 +23,7 @@ export interface PipelineEntry<TInstance extends PipelineInstance> {
   // this intersection might not be needed. Doesn't hurt, so oh well.
   instance: TInstance &
     PipelineInstance<PipelineInput<TInstance>, PipelineOutput<TInstance>>
+  input?: PipelineInput<TInstance>
   /** Delay in milliseconds before execution; omitted means no delay. */
   debounceMs?: number
   /** Wait for earlier tasks, then skip this entry if the run is invalid. */
@@ -122,6 +123,7 @@ export interface TaskState<TInstance extends PipelineInstance> {
   pipeline: PipelineState<TInstance>
   /** Instance executing this task; other runs can replace its current task. */
   instance: PipelineEntry<TInstance>['instance']
+  input: PipelineInput<TInstance>
   /** Abort controller for this task; its signal is passed to execute. */
   controller: AbortController
   /** True after a result, failure, or cancellation has ended this task. */
@@ -170,6 +172,7 @@ export function createTaskState<TInstance extends PipelineInstance>(
   const task: TaskState<TInstance> = {
     pipeline,
     instance: entry.instance,
+    input: entry.input ?? pipeline.input,
     controller: new AbortController(),
     settled: false,
     cancel: () => onCancel(task),

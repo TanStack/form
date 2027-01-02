@@ -107,7 +107,11 @@ describe('TanStackFormGroup', () => {
           run: ({ value }) =>
             value.name.length < 2 ? 'Enter a name' : undefined,
         },
-      ] satisfies FormGroupValidators<{ name: string }>
+      ] satisfies FormGroupValidators<
+        { step1: { name: string }; other: string },
+        { name: string },
+        undefined
+      >
       advance = () => this.step.set(1)
       form = injectForm({
         defaultValues: { step1: { name: '' }, other: '' },

@@ -1,3 +1,4 @@
+import type { VariableLengthArray } from './types.lib'
 import type { BuiltInType } from './utils.public'
 
 interface AnyDeepKeyAndValue<
@@ -338,6 +339,70 @@ export type DeepValue<TValue, TAccessor extends string> = unknown extends TValue
     // Probably due to TS caching or the like? Fine by us!
     TAccessor extends DeepKeys<TValue>
     ? DeepValueImpl<TValue, TAccessor>
+    : never
+
+type DeepEntriesForMatching<TData> = unknown extends TData
+  ? AnyDeepKeyAndValue<string, TData>
+  : DeepKeysAndValues<TData>
+
+type MatchingKey<
+  TEntry extends AnyDeepKeyAndValue,
+  TRead,
+  TWrite,
+> = TEntry extends unknown
+  ? [TWrite] extends [TEntry['value']]
+    ? [TEntry['value']] extends [TRead]
+      ? TEntry['key']
+      : never
+    : never
+  : never
+
+/**
+ * Selects field paths compatible with a component's read and write types.
+ *
+ * The component must be able to read every possible field value, and the
+ * field must accept every value the component can write. A read-only
+ * component has a write type of `never`.
+ *
+ * If `TBounds` is a union, both conditions must hold for the same member.
+ *
+ * @remarks
+ * **Important:** The library exports this type to support its type declarations.
+ * Use the form and field APIs instead of using this type directly.
+ *
+ * @typeParam TData - Library-managed. Do not specify explicitly.
+ * @typeParam TBounds - Library-managed. Do not specify explicitly.
+ */
+export type DeepKeysMatching<
+  TData,
+  TBounds extends { read: unknown; write: unknown },
+> =
+  DeepEntriesForMatching<TData> extends infer TEntry extends AnyDeepKeyAndValue
+    ? TBounds extends unknown
+      ? MatchingKey<TEntry, TBounds['read'], TBounds['write']>
+      : never
+    : never
+
+/**
+ * Selects field paths whose values can be variable-length arrays.
+ *
+ * Mutable and readonly arrays match. Fixed-length tuples do not.
+ * For a union, at least one member must match. Fields typed as `any`
+ * or `unknown` also match.
+ *
+ * @remarks
+ * **Important:** The library exports this type to support its type declarations.
+ * Use the form and field APIs instead of using this type directly.
+ *
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
+ */
+export type DeepArrayKeys<TFormData> =
+  DeepKeysAndValues<TFormData> extends infer TEntry extends AnyDeepKeyAndValue
+    ? TEntry extends unknown
+      ? [VariableLengthArray<TEntry['value']>] extends [never]
+        ? never
+        : TEntry['key']
+      : never
     : never
 
 /**

@@ -1,4 +1,6 @@
 import type { AnyInternalFieldApi } from './FieldApi/FieldApi.lib'
+import type { AnyInternalFormApi } from './FormApi/FormApi.lib'
+import type { AnyInternalFormGroupApi } from './FormGroupApi/FormGroupApi.lib'
 import type { FormApi } from './FormApi/FormApi.public'
 import type { FieldUpdateOptions } from './types.public'
 
@@ -6,6 +8,26 @@ import type { FieldUpdateOptions } from './types.public'
 export type Merge<TPrevious, TNew> = Omit<TPrevious, keyof TNew> & TNew
 
 export type Mutable<T> = { -readonly [K in keyof T]: T[K] }
+
+/** Filters can read every array member, including fixed-length tuples. */
+// Only unknown falls through both the non-nullish and nullish branches.
+// This keeps FieldFilterValuesFn covariant in its read type.
+export type FieldArray<T> =
+  T extends NonNullable<unknown>
+    ? Extract<T, ReadonlyArray<unknown>>
+    : T extends null | undefined
+      ? never
+      : ReadonlyArray<unknown>
+
+/** Array members that can change length, including types like [string, ...string[]]. */
+export type VariableLengthArray<T> =
+  T extends ReadonlyArray<unknown>
+    ? number extends T['length']
+      ? T
+      : never
+    : unknown extends T
+      ? ReadonlyArray<unknown>
+      : never
 
 export type FormDataOf<TForm> = unknown extends TForm
   ? any
@@ -24,6 +46,14 @@ export type SubmitMetaOf<TForm> = unknown extends TForm
   : TForm extends { handleSubmit: (meta?: infer TSubmitMeta) => unknown }
     ? TSubmitMeta
     : never
+
+export interface InstanceOwners {
+  field: AnyInternalFieldApi
+  group: AnyInternalFormGroupApi
+  form: AnyInternalFormApi
+}
+
+export type InstanceOwner = InstanceOwners[keyof InstanceOwners]
 
 export interface FieldApiOverrideOptions {
   /**

@@ -1,3 +1,4 @@
+import { SubmitWatches } from './SubmitWatches'
 import React from 'react'
 import { expect, it, vi } from 'vitest'
 import { render } from 'vitest-browser-react'
@@ -5,6 +6,8 @@ import { GroupEventBoundary } from './GroupEventBoundary'
 import { CrossGroupWatches } from './CrossGroupWatches'
 import { GroupArrayEvents } from './GroupArrayEvents'
 import { FullPathGroupField } from './FullPathGroupField'
+import { GroupWatches } from './GroupWatches'
+import { GroupLifecycle } from './GroupLifecycle'
 
 it('uses group validation for a full-path form field on change', async () => {
   const screen = await render(<FullPathGroupField />)
@@ -204,12 +207,12 @@ it('delivers explicit watches across groups without invoking their owners', asyn
     .getByRole('textbox', { name: 'Name', exact: true })
     .fill('edited')
 
-  expect(onListener).toHaveBeenCalledTimes(2)
-  expect(onListener).toHaveBeenCalledWith('last')
+  expect(onListener).toHaveBeenCalledTimes(1)
+  expect(onListener).not.toHaveBeenCalledWith('last')
   expect(onListener).toHaveBeenCalledWith('second watching')
-  expect(onValidate).toHaveBeenCalledTimes(3)
+  expect(onValidate).toHaveBeenCalledTimes(2)
   expect(onValidate).toHaveBeenCalledWith('first')
-  expect(onValidate).toHaveBeenCalledWith('last')
+  expect(onValidate).not.toHaveBeenCalledWith('last')
   expect(onValidate).toHaveBeenCalledWith('second watching')
 })
 
@@ -269,4 +272,92 @@ it('keeps an operation above the groups owned by the form', async () => {
   expect(onValidate).toHaveBeenCalledTimes(2)
   expect(onValidate).toHaveBeenCalledWith('form')
   expect(onValidate).toHaveBeenCalledWith('users')
+})
+
+it('runs group callbacks once for both external watches and changes inside the group', async () => {
+  const report = vi.fn()
+  const screen = await render(<GroupWatches report={report} />)
+  await screen.getByRole('textbox', { name: 'Country' }).fill('DE')
+  await expect
+    .element(screen.getByRole('status', { name: 'Address errors' }))
+    .toHaveTextContent('Check address')
+  expect(report.mock.calls).toEqual([
+    ['change country Bern'],
+    ['validate country'],
+  ])
+  report.mockClear()
+  await screen.getByRole('textbox', { name: 'City' }).fill('Berlin')
+  expect(report.mock.calls).toEqual([
+    ['change address.city Berlin'],
+    ['validate address.city'],
+  ])
+})
+
+it('reports one group reset and distinguishes watched and direct submissions', async () => {
+  const report = vi.fn()
+  const screen = await render(<GroupWatches report={report} />)
+  await screen.getByRole('textbox', { name: 'City' }).fill('Basel')
+  report.mockClear()
+  await screen.getByRole('button', { name: 'Reset address' }).click()
+  expect(report.mock.calls.flat().sort()).toEqual([
+    'city reset Bern',
+    'reset group Bern',
+  ])
+  report.mockClear()
+  await screen.getByRole('button', { name: 'Submit form' }).click()
+  expect(report.mock.calls.flat()).toEqual([
+    expect.stringMatching(/^submit (country|address[.]city) Bern$/),
+  ])
+  report.mockClear()
+  await screen.getByRole('button', { name: 'Submit address' }).click()
+  expect(report).toHaveBeenCalledWith('submit group Bern')
+  await screen.getByRole('textbox', { name: 'City' }).fill('Basel')
+  report.mockClear()
+  await screen.getByRole('button', { name: 'Reset form' }).click()
+  expect(report.mock.calls.flat().sort()).toEqual([
+    'city reset Bern',
+    'reset group Bern',
+  ])
+})
+
+it('distinguishes watched field lifecycle events from group mount and unmount', async () => {
+  const report = vi.fn()
+  const screen = await render(<GroupLifecycle report={report} />)
+  expect(report).toHaveBeenCalledWith('mount address')
+  expect(report).toHaveBeenCalledWith('validate')
+  report.mockClear()
+  const toggle = screen.getByRole('button', { name: 'Toggle country' })
+  await toggle.click()
+  expect(report).toHaveBeenCalledWith('mount country')
+  expect(report).not.toHaveBeenCalledWith('validate')
+  await screen.getByRole('button', { name: 'Reset country' }).click()
+  expect(report).toHaveBeenCalledWith('reset country')
+  report.mockClear()
+  await toggle.click()
+  expect(report).toHaveBeenCalledWith('unmount country')
+  await screen.getByRole('button', { name: 'Remove address' }).click()
+  expect(report).toHaveBeenCalledWith('unmount address')
+  report.mockClear()
+  await toggle.click()
+  expect(report).not.toHaveBeenCalled()
+})
+
+it('notifies explicit submit watches once without following further watches or validating outside the group', async () => {
+  const report = vi.fn()
+  const screen = await render(<SubmitWatches report={report} />)
+  await screen.getByRole('button', { name: 'Submit billing' }).click()
+  expect(report.mock.calls.flat().sort()).toEqual([
+    'shipping billing.country',
+    'summary',
+  ])
+
+  report.mockClear()
+  await screen.getByRole('button', { name: 'Submit form' }).click()
+  expect(report.mock.calls.flat().sort()).toEqual([
+    'form',
+    'other',
+    'outside validation',
+    'shipping billing.country',
+    'summary',
+  ])
 })

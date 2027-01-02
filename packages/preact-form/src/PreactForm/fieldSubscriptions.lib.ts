@@ -1,4 +1,5 @@
-import { useSelector } from '@tanstack/preact-store'
+import { selectArrayFieldState } from '@tanstack/form-core/internals'
+import { shallow, useSelector } from '@tanstack/preact-store'
 import { useMemo } from 'preact/compat'
 import type { AnyInternalFieldApi } from '@tanstack/form-core/internals'
 
@@ -18,15 +19,14 @@ export function useValueFieldSubscription(
 export function useArrayFieldSubscription(
   fieldApi: AnyInternalFieldApi,
 ): AnyInternalFieldApi {
-  const length = useSelector(fieldApi.store, (state) => state.value.length)
-  const arrayVersion = useSelector(
+  const selection = useSelector(
     fieldApi.store,
-    (state) => state.meta._arrayVersion,
+    (state) => selectArrayFieldState(state),
+    { compare: shallow },
   )
 
   return useMemo(() => {
-    void length
-    void arrayVersion
+    void selection
     return Object.create(fieldApi)
-  }, [fieldApi, arrayVersion, length])
+  }, [fieldApi, selection])
 }

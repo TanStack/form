@@ -1,4 +1,5 @@
-import { useSelector } from '@tanstack/react-store'
+import { selectArrayFieldState } from '@tanstack/form-core/internals'
+import { shallow, useSelector } from '@tanstack/react-store'
 import { useMemo } from 'react'
 import type { AnyInternalFieldApi } from '@tanstack/form-core/internals'
 
@@ -21,18 +22,14 @@ export function useArrayFieldSubscription(
   subscribeToMeta = false,
   fieldPrototype = fieldApi,
 ): AnyInternalFieldApi {
-  const length = useSelector(fieldApi.store, (s) => s.value.length)
-  const metaOrArrayVersion = useSelector(fieldApi.store, (s) => {
-    if (subscribeToMeta) {
-      return s.meta
-    } else {
-      return s.meta._arrayVersion
-    }
-  })
+  const selection = useSelector(
+    fieldApi.store,
+    (state) => selectArrayFieldState(state, subscribeToMeta),
+    { compare: shallow },
+  )
 
   return useMemo(() => {
-    void length
-    void metaOrArrayVersion
+    void selection
     return Object.create(fieldPrototype)
-  }, [fieldPrototype, metaOrArrayVersion, length])
+  }, [fieldPrototype, selection])
 }

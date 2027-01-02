@@ -1,12 +1,14 @@
+import type { ValidationIssue } from '../validation/results/results.public'
 import type { ResetFieldOptions } from '../FormApi/FormApiFieldMethods.types.public'
 import type {
+  ResolvedFieldError,
   ScopedErrorTypes,
   ToFieldError,
-  FieldErrors as ValidationFieldErrors,
 } from '../validation/state.public'
-import type { TryGetArrayElementType as FieldWriteElement } from '../deep-keys.public'
+import type { FieldArray, VariableLengthArray } from '../types.lib'
+import type { TryGetArrayElementType } from '../deep-keys.public'
 import type { FieldUpdateOptions, Updater } from '../types.public'
-import type { BaseFormApi, FormApi } from '../FormApi/FormApi.public'
+import type { BaseFormApi } from '../FormApi/FormApi.public'
 import type { ReadonlyAtom } from '@tanstack/store'
 import type { FieldValidators } from '../pipeline/validation/validation.public'
 import type { ErrorVisibilityFn } from '../FormApi/errorVisibility.public'
@@ -21,7 +23,7 @@ export interface BaseFieldMeta {
    * this applies to all fields in the group. Changing or blurring a field
    * also touches it by default.
    */
-  isTouched: boolean
+  readonly isTouched: boolean
 
   /**
    * Whether this field or any of its subfields has been marked dirty.
@@ -32,19 +34,19 @@ export interface BaseFieldMeta {
    *
    * Opposite of `isPristine`.
    */
-  isDirty: boolean
+  readonly isDirty: boolean
 
   /**
    * Whether this field has been marked as blurred.
    *
    * Blurring a subfield also marks its parent fields as blurred.
    */
-  isBlurred: boolean
+  readonly isBlurred: boolean
 
   /**
    * Whether validation is in progress for this field or any of its subfields.
    */
-  isValidating: boolean
+  readonly isValidating: boolean
 }
 
 /**
@@ -56,34 +58,34 @@ export interface SubfieldsMeta {
    *
    * Opposite of `isAnyInvalid`.
    */
-  isEveryValid: boolean
+  readonly isEveryValid: boolean
 
   /**
    * Whether any subfield has errors, regardless of `errorVisibility`.
    *
    * Opposite of `isEveryValid`.
    */
-  isAnyInvalid: boolean
+  readonly isAnyInvalid: boolean
 
   /**
    * Whether all subfields are pristine.
    *
    * Opposite of `isSomeDirty`.
    */
-  isEveryPristine: boolean
+  readonly isEveryPristine: boolean
 
   /**
    * Whether any subfield is dirty.
    *
    * Opposite of `isEveryPristine`.
    */
-  isSomeDirty: boolean
+  readonly isSomeDirty: boolean
 
   /** Whether any subfield has been touched directly. */
-  isSomeTouched: boolean
+  readonly isSomeTouched: boolean
 
   /** Whether validation is in progress for any subfield. */
-  isSomeValidating: boolean
+  readonly isSomeValidating: boolean
 }
 
 /**
@@ -91,9 +93,9 @@ export interface SubfieldsMeta {
  *
  * @typeParam TFieldError - Library-managed. Do not specify explicitly.
  */
-export interface OriginalFieldMeta<in out TFieldError> {
+export interface OriginalFieldMeta<out TFieldError> {
   /** All errors on this field before applying `errorVisibility`. */
-  errors: ValidationFieldErrors<TFieldError>
+  readonly errors: Array<TFieldError>
 
   /**
    * Whether this field and all its subfields are free of errors,
@@ -101,31 +103,31 @@ export interface OriginalFieldMeta<in out TFieldError> {
    *
    * Opposite of `isInvalid`.
    */
-  isValid: boolean
+  readonly isValid: boolean
 
   /**
    * Whether this field or any subfield has errors, regardless of `errorVisibility`.
    *
    * Opposite of `isValid`.
    */
-  isInvalid: boolean
+  readonly isInvalid: boolean
 }
 
 /** Field metadata that accepts any field error type. */
-export type AnyFieldMeta = FieldMeta<any>
+export type AnyFieldMeta = FieldMeta<ValidationIssue>
 
 /**
  * Interaction state, validation results, and default value status for a field.
  *
  * @typeParam TFieldError - Library-managed. Do not specify explicitly.
  */
-export interface FieldMeta<in out TFieldError> extends BaseFieldMeta {
+export interface FieldMeta<out TFieldError> extends BaseFieldMeta {
   /**
    * Whether this field and all its subfields are still pristine.
    *
    * Opposite of `isDirty`.
    */
-  isPristine: boolean
+  readonly isPristine: boolean
 
   /**
    * Whether the current value matches the default at this field's path.
@@ -133,7 +135,7 @@ export interface FieldMeta<in out TFieldError> extends BaseFieldMeta {
    * Objects and arrays are compared by value. A dirty field can still
    * match its default.
    */
-  isDefaultValue: boolean
+  readonly isDefaultValue: boolean
 
   /**
    * Whether this field has been touched directly.
@@ -141,12 +143,12 @@ export interface FieldMeta<in out TFieldError> extends BaseFieldMeta {
    * Touching a subfield or attempting to submit the form or group can
    * make `isTouched` true while this flag stays false.
    */
-  isSelfTouched: boolean
+  readonly isSelfTouched: boolean
 
   /**
    * Whether this field itself has been marked dirty, regardless of its subfields.
    */
-  isSelfDirty: boolean
+  readonly isSelfDirty: boolean
 
   /**
    * Whether this field shows errors or any subfield has errors.
@@ -154,16 +156,16 @@ export interface FieldMeta<in out TFieldError> extends BaseFieldMeta {
    *
    * Opposite of `isValid`.
    */
-  isInvalid: boolean
+  readonly isInvalid: boolean
 
   /**
    * Whether this field's `errors` array is empty, regardless of its subfields.
    * This is also true when `errorVisibility` hides the field's errors.
    */
-  isSelfValid: boolean
+  readonly isSelfValid: boolean
 
   /** Whether validation is in progress for this field itself. */
-  isSelfValidating: boolean
+  readonly isSelfValidating: boolean
 
   /**
    * Whether this field's `errors` array is empty and all subfields are free of errors.
@@ -173,21 +175,21 @@ export interface FieldMeta<in out TFieldError> extends BaseFieldMeta {
    *
    * Opposite of `isInvalid`.
    */
-  isValid: boolean
+  readonly isValid: boolean
 
   /** Interaction and validation flags for all fields below this one. */
-  subfields: SubfieldsMeta
+  readonly subfields: SubfieldsMeta
 
   /**
    * All errors on this field, or an empty array when `errorVisibility`
    * hides them. Use `original.errors` to read them at any time.
    */
-  errors: ValidationFieldErrors<TFieldError>
+  readonly errors: Array<TFieldError>
 
   /**
    * Errors and validity before applying this field's `errorVisibility` policy.
    */
-  original: OriginalFieldMeta<TFieldError>
+  readonly original: OriginalFieldMeta<TFieldError>
 }
 
 /**
@@ -196,30 +198,19 @@ export interface FieldMeta<in out TFieldError> extends BaseFieldMeta {
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  * @typeParam TFieldError - Library-managed. Do not specify explicitly.
  */
-export interface FieldState<out TFieldValue, in out TFieldError> {
+export interface FieldState<out TFieldValue, out TFieldError> {
   /** The current value at this field's path. */
-  value: TFieldValue
+  readonly value: TFieldValue
 
   /**
    * Interaction state and validation results for this field and its subfields.
    */
-  meta: FieldMeta<TFieldError>
+  readonly meta: FieldMeta<TFieldError>
 }
 
-/**
- * A field whose value type is unknown.
- *
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
- * @typeParam TFormError - Library-managed. Do not specify explicitly.
- * @typeParam TSubmitMeta - Library-managed. Do not specify explicitly.
- */
-export type UnknownFieldApi<
-  TFormData = unknown,
-  TFormError extends ScopedErrorTypes = any,
-  TSubmitMeta = undefined,
-> = FieldApi<unknown, any, FormApi<TFormData, TFormError, TSubmitMeta>>
-
-type SupportsArrayMethods<TWrite> = [FieldArray<TWrite>] extends [never]
+type SupportsArrayMethods<TWrite> = [VariableLengthArray<TWrite>] extends [
+  never,
+]
   ? false
   : true
 
@@ -228,14 +219,6 @@ type FieldArrayMethod<TEnabled extends boolean, TMethod> = [TEnabled] extends [
 ]
   ? TMethod
   : never
-
-// Only unknown falls through both the non-nullish and nullish branches
-type FieldArray<TValue> =
-  TValue extends NonNullable<unknown>
-    ? Extract<TValue, ReadonlyArray<unknown>>
-    : TValue extends null | undefined
-      ? never
-      : ReadonlyArray<unknown>
 
 type FieldSwapValuesFn = (indexA: number, indexB: number) => void
 
@@ -279,16 +262,7 @@ type FieldFilterValuesFn<out TRead> = (
   options?: FieldFilterFnOptions,
 ) => void
 
-/**
- * A field you can read, blur, or reset to its default value.
- *
- * You cannot assign a new value through this API.
- *
- * @typeParam TRead - Library-managed. Do not specify explicitly.
- * @typeParam TFieldError - Library-managed. Do not specify explicitly.
- * @typeParam TForm - Library-managed. Do not specify explicitly.
- */
-export interface BaseFieldApi<out TRead, in out TFieldError, out TForm> {
+export interface FieldReader<out TRead, out TFieldError, out TForm> {
   /** The form that owns this field. */
   readonly form: TForm
 
@@ -305,14 +279,6 @@ export interface BaseFieldApi<out TRead, in out TFieldError, out TForm> {
   readonly value: TRead
 
   /**
-   * A read-only {@link https://tanstack.com/store/latest/docs/overview | TanStack Store}
-   * containing the field's current value and metadata.
-   *
-   * Use this store to subscribe to changes in the field's state.
-   */
-  readonly store: ReadonlyAtom<FieldState<TRead, TFieldError>>
-
-  /**
    * Interaction state and validation results for this field and its subfields.
    */
   readonly meta: FieldMeta<TFieldError>
@@ -323,7 +289,32 @@ export interface BaseFieldApi<out TRead, in out TFieldError, out TForm> {
    *
    * Use `meta.original.errors` to read the field's errors regardless of `errorVisibility`.
    */
-  readonly errors: ValidationFieldErrors<TFieldError>
+  readonly errors: Array<TFieldError>
+}
+
+/**
+ * A field you can read, blur, or reset to its default value.
+ *
+ * You cannot assign a new value through this API.
+ *
+ * @typeParam TRead - Library-managed. Do not specify explicitly.
+ * @typeParam TFieldError - Library-managed. Do not specify explicitly.
+ * @typeParam TForm - Library-managed. Do not specify explicitly.
+ */
+export interface BaseFieldApi<
+  out TRead,
+  in out TFieldError,
+  out TForm,
+> extends FieldReader<TRead, ResolvedFieldError<TFieldError>, TForm> {
+  /**
+   * A read-only {@link https://tanstack.com/store/latest/docs/overview | TanStack Store}
+   * containing the field's current value and metadata.
+   *
+   * Use this store to subscribe to changes in the field's state.
+   */
+  readonly store: ReadonlyAtom<
+    FieldState<TRead, ResolvedFieldError<TFieldError>>
+  >
 
   /**
    * Marks the field as touched and blurred.
@@ -486,13 +477,13 @@ export interface MutableFieldApi<
     FieldValueApi<TRead, TWrite, TFieldError, TForm>,
     FieldArrayApi<
       TRead,
-      FieldWriteElement<TWrite>,
+      TryGetArrayElementType<VariableLengthArray<TWrite>>,
       SupportsArrayMethods<TWrite>
     > {}
 
 type FormFieldArrayMethods<TRead, TWrite> =
   SupportsArrayMethods<TWrite> extends true
-    ? FieldArrayApi<TRead, FieldArray<TWrite>[number], true>
+    ? FieldArrayApi<TRead, VariableLengthArray<TWrite>[number], true>
     : DisabledArrayMethods
 
 type AnyArrayMethods = FieldArrayApi<any, any, true>

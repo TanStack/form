@@ -1,23 +1,10 @@
+import type { FieldArray, VariableLengthArray } from '../types.lib'
 import type {
-  DeepKeysWhereValueIncludes,
+  DeepArrayKeys,
   DeepValue,
   TryGetArrayElementType,
 } from '../deep-keys.public'
 import type { FieldUpdateOptions } from '../types.public'
-
-/**
- * Field paths whose value type includes a mutable or readonly array.
- *
- * A path is included when at least one member of a union is an array, including
- * when the value can also be `null` or `undefined`. Fields typed as `any` or
- * `unknown` are also included.
- *
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
- */
-export type ArrayFieldName<TFormData> = DeepKeysWhereValueIncludes<
-  TFormData,
-  ReadonlyArray<any>
->
 
 /**
  * Complete value type at an array field path.
@@ -30,19 +17,21 @@ export type ArrayFieldName<TFormData> = DeepKeysWhereValueIncludes<
  */
 export type ArrayFieldValue<
   TFormData,
-  TFieldName extends ArrayFieldName<TFormData>,
+  TFieldName extends DeepArrayKeys<TFormData>,
 > = DeepValue<TFormData, TFieldName>
 
 /**
- * Element type extracted from the array member of an array field's value.
+ * Elements writable to variable-length arrays. Fixed tuples contribute no writes.
  *
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  */
 export type ArrayFieldElement<
   TFormData,
-  TFieldName extends ArrayFieldName<TFormData>,
-> = TryGetArrayElementType<ArrayFieldValue<TFormData, TFieldName>>
+  TFieldName extends DeepArrayKeys<TFormData>,
+> = TryGetArrayElementType<
+  VariableLengthArray<ArrayFieldValue<TFormData, TFieldName>>
+>
 
 /**
  * Selects which elements `filterFieldValues` keeps.
@@ -65,11 +54,11 @@ export type ArrayFieldElement<
  */
 export type ArrayFieldPredicate<
   in out TFormData,
-  in out TFieldName extends ArrayFieldName<TFormData>,
+  in out TFieldName extends DeepArrayKeys<TFormData>,
 > = (
-  value: ArrayFieldElement<TFormData, TFieldName>,
+  value: TryGetArrayElementType<ArrayFieldValue<TFormData, TFieldName>>,
   index: number,
-  array: ArrayFieldValue<TFormData, TFieldName>,
+  array: FieldArray<ArrayFieldValue<TFormData, TFieldName>>,
 ) => boolean
 
 /**
@@ -96,7 +85,7 @@ export type ArrayFieldPredicate<
  * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  */
 export type SwapFieldValuesFn<in out TFormData> = <
-  TFieldName extends ArrayFieldName<TFormData>,
+  TFieldName extends DeepArrayKeys<TFormData>,
 >(
   arrayFieldName: TFieldName,
   indexA: number,
@@ -128,7 +117,7 @@ export type SwapFieldValuesFn<in out TFormData> = <
  * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  */
 export type MoveFieldValueFn<in out TFormData> = <
-  TFieldName extends ArrayFieldName<TFormData>,
+  TFieldName extends DeepArrayKeys<TFormData>,
 >(
   arrayFieldName: TFieldName,
   fromIndex: number,
@@ -157,7 +146,7 @@ export type MoveFieldValueFn<in out TFormData> = <
  * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  */
 export type PushFieldValueFn<in out TFormData> = <
-  TFieldName extends ArrayFieldName<TFormData>,
+  TFieldName extends DeepArrayKeys<TFormData>,
 >(
   arrayFieldName: TFieldName,
   value: ArrayFieldElement<TFormData, TFieldName>,
@@ -189,7 +178,7 @@ export type PushFieldValueFn<in out TFormData> = <
  * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  */
 export type InsertFieldValueFn<in out TFormData> = <
-  TFieldName extends ArrayFieldName<TFormData>,
+  TFieldName extends DeepArrayKeys<TFormData>,
 >(
   arrayFieldName: TFieldName,
   index: number,
@@ -217,7 +206,7 @@ export type InsertFieldValueFn<in out TFormData> = <
  * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  */
 export type ClearFieldValuesFn<in out TFormData> = <
-  TFieldName extends ArrayFieldName<TFormData>,
+  TFieldName extends DeepArrayKeys<TFormData>,
 >(
   arrayFieldName: TFieldName,
   options?: FieldUpdateOptions,
@@ -246,7 +235,7 @@ export type ClearFieldValuesFn<in out TFormData> = <
  * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  */
 export type RemoveFieldValueFn<in out TFormData> = <
-  TFieldName extends ArrayFieldName<TFormData>,
+  TFieldName extends DeepArrayKeys<TFormData>,
 >(
   arrayFieldName: TFieldName,
   index: number,
@@ -277,7 +266,7 @@ export type RemoveFieldValueFn<in out TFormData> = <
  * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  */
 export type ReplaceFieldValueFn<in out TFormData> = <
-  TFieldName extends ArrayFieldName<TFormData>,
+  TFieldName extends DeepArrayKeys<TFormData>,
 >(
   arrayFieldName: TFieldName,
   index: number,
@@ -308,7 +297,7 @@ export type ReplaceFieldValueFn<in out TFormData> = <
  * @typeParam TFieldName - Library-managed. Do not specify explicitly.
  */
 export type FilterFieldValuesFn<in out TFormData> = <
-  TFieldName extends ArrayFieldName<TFormData>,
+  TFieldName extends DeepArrayKeys<TFormData>,
 >(
   arrayFieldName: TFieldName,
   predicate: ArrayFieldPredicate<TFormData, TFieldName>,

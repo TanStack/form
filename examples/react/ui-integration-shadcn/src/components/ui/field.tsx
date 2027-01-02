@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
-import { cva, type VariantProps } from 'class-variance-authority'
+import { cva } from 'class-variance-authority'
+import type { VariantProps } from 'class-variance-authority'
 
 import { cn } from '@/helpers/utils'
 import { Label } from '@/components/ui/label'
@@ -151,6 +152,7 @@ function FieldSeparator({
   return (
     <div
       data-slot="field-separator"
+      // eslint-disable-next-line no-implicit-coercion
       data-content={!!children}
       className={cn(
         'relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2',
@@ -192,6 +194,7 @@ function FieldError({
       ...new Map(errors.map((error) => [error?.message, error])).values(),
     ]
 
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (uniqueErrors?.length == 1) {
       return uniqueErrors[0]?.message
     }

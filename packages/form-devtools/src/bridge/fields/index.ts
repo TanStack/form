@@ -40,10 +40,14 @@ function addWatchersAtPath(
   form: AnyInternalFormApi,
   path: string,
 ): void {
-  for (const owner of form._watchingListenerFields.get(path) ?? [])
-    fields.add(owner)
-  for (const owner of form._watchingValidatorFields.get(path) ?? [])
-    fields.add(owner)
+  for (const registry of [
+    form._watchingListenerFields,
+    form._watchingValidatorFields,
+  ]) {
+    for (const { owner } of registry.get(path) ?? []) {
+      fields.add(owner._scope === 'group' ? owner._groupField : owner)
+    }
+  }
 }
 
 function addRelationNeighborhood(
@@ -51,13 +55,19 @@ function addRelationNeighborhood(
   field: AnyInternalFieldApi,
 ): void {
   fields.add(field)
-  for (const path of field._watchedListenerNames ?? []) {
-    const source = field.form._tryGetFieldApi(path)
-    if (source) fields.add(source)
-  }
-  for (const path of field._watchedValidatorNames ?? []) {
-    const source = field.form._tryGetFieldApi(path)
-    if (source) fields.add(source)
+  const owner = field._formGroup ?? field
+  for (const instances of [
+    owner._listenerInstances,
+    owner._validatorInstances,
+  ]) {
+    for (const instance of instances ?? []) {
+      for (const path of instance.definition.watchFields ?? []) {
+        const source = field.form._tryGetFieldApi(path)
+        if (source) {
+          fields.add(source)
+        }
+      }
+    }
   }
   addWatchersAtPath(fields, field.form, field.name)
 }

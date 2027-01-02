@@ -4,11 +4,14 @@ import type {
   BaseFormApi,
   FieldApi,
   FieldMeta,
+  FieldReader,
+  FieldState,
   FormApi,
   FormField,
   MutableFieldApi,
   ReadonlyFormField,
   ScopedErrorTypes,
+  ValidationIssue,
 } from '../../src'
 
 type TextInput = MutableFieldApi<string | null, string, any, Owner>
@@ -186,13 +189,30 @@ declare function editText(field: FormField<string>): void
 declare function editNullable(field: FormField<string | null, string>): void
 declare function writeText(field: FormField<unknown, string>): void
 
+describe('FieldReader', () => {
+  it('widens field values and resolved errors through state and metadata', () => {
+    type Coded = Issue & { code: string }
+    type Narrow = FieldReader<'en', Coded, Owner>
+    type Wide = FieldReader<string, ValidationIssue, Owner>
+    expectTypeOf<Narrow>().toExtend<Wide>()
+    expectTypeOf<Wide>().not.toExtend<Narrow>()
+    expectTypeOf<FieldState<'en', Coded>>().toExtend<
+      FieldState<string, ValidationIssue>
+    >()
+    expectTypeOf<FieldApi<string, unknown, Owner>>().toExtend<Wide>()
+    expectTypeOf<FieldApi<string, unknown, Owner>['errors']>().toEqualTypeOf<
+      Array<ValidationIssue>
+    >()
+  })
+})
+
 describe('ReadonlyFormField', () => {
   it('accepts any field by default and keeps shallow reads and the owning form', () => {
     const field: ReadonlyFormField = unknownValue
     const list: ReadonlyFormField<string[]> = strings
     expectTypeOf(field.value).toBeUnknown()
     expectTypeOf(list.store.get().value).toEqualTypeOf<string[]>()
-    expectTypeOf(list.meta).toEqualTypeOf<FieldMeta<any>>()
+    expectTypeOf(list.meta).toEqualTypeOf<FieldMeta<Issue>>()
     expectTypeOf(list.errors).toEqualTypeOf(list.meta.errors)
     expectTypeOf(list.form).toEqualTypeOf<BaseFormApi>()
     list.form.store.get()
@@ -217,6 +237,7 @@ describe('ReadonlyFormField', () => {
 declare const stringEditor: FormField<string>
 declare const nullableEditor: FormField<string | null>
 declare const textEditor: FormField<string | null, string>
+declare const mixedList: ProfileField<string[] | readonly [number, number]>
 declare const mixedValue: ProfileField<string | string[]>
 declare const numbersAndStrings: FormField<Array<string | number>>
 declare const stringList: FormField<string[]>
@@ -310,6 +331,22 @@ describe('FormField', () => {
     // @ts-expect-error Only strings can be assigned
     textEditor.value = null
     textEditor.value = 'Ada'
+  })
+
+  it('excludes fixed tuples from writes but keeps their elements in filters', () => {
+    type Pair = readonly [number, number]
+    const field: FormField<string[] | Pair> = mixedList
+    field.pushValue('a')
+    // @ts-expect-error Only the tuple contains numbers
+    field.replaceValue(0, 1)
+    field.filterValues((item, _, array) => {
+      expectTypeOf(item).toEqualTypeOf<string | number>()
+      expectTypeOf(array).toEqualTypeOf<string[] | Pair>()
+      return true
+    })
+    const pairWriter: FormField<string[] | Pair, Pair> = mixedList
+    // @ts-expect-error The only writable value is a fixed tuple
+    pairWriter.clearValues()
   })
 
   it('enables array methods when a write union includes an array', () => {

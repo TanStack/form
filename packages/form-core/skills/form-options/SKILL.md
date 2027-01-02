@@ -11,6 +11,11 @@ metadata:
   library: '@tanstack/form-core'
   library_version: '2.0.0-alpha.5'
 sources:
+  - TanStack/form:packages/preact-form/tests/FormGroup.test-d.tsx
+  - TanStack/form:packages/form-core/src/FormGroupApi/FormGroupApi.public.ts
+  - TanStack/form:packages/form-core/tests/FormGroupApi/FormGroupApi.lib.spec.ts
+  - TanStack/form:packages/form-core/src/FormApi/groupFieldMethods.lib.ts
+  - TanStack/form:packages/form-core/tests/FormApi/FormApi.public.test-d.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/formReset.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/FormApiFieldMethods.types.public.ts
@@ -162,6 +167,8 @@ For a button that submits one group, use `group.state.canSubmit`. While a shippi
 
 Calling `handleSubmit()` starts an attempt even when `canSubmit` is false. If users need to submit to reveal hidden errors or rerun submit-only validators, disable the button only while `isSubmitting` is true.
 
+Use group methods with paths relative to the group. For an `address` group, `group.resetField('city')` restores `group.defaultValues.city`, and `group.pushFieldValue('lines', line)` appends an address line. Check `group.state.isDefaultValue` to see whether the group matches its defaults again. `group.state.meta.isDirty` can stay true after edits are undone.
+
 ## Type a reusable field parameter
 
 Choose the type by what the function reads and writes. Import `FormField` and `ReadonlyFormField` from `@tanstack/form-core` or your adapter package. All adapters use the same field type names.
@@ -178,7 +185,9 @@ function trimName(field: FormField<string | null, string>) {
 }
 ```
 
-When the write type includes an array, array methods can be available even if the current value is a string. For a mixed type like `FormField<string | string[]>`, check `Array.isArray(field.value)` before calling them.
+For a helper called from a validator or predicate, let the callback infer its read-only API and pass the helper just the values it needs. Those readers lack the store and reset methods that `ReadonlyFormField` requires.
+
+When the write type includes a variable-length array, array methods can be available even if the current value is a string. For a mixed type like `FormField<string | string[]>`, check `Array.isArray(field.value)` before calling them. Fixed tuples alone have no structural array methods. For `FormField<string[] | readonly [number, number]>`, only strings can be pushed, while a filter can encounter strings or numbers.
 
 ## Reset one field
 

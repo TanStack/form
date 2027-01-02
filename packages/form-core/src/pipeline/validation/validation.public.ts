@@ -1,3 +1,4 @@
+import type { ClientSideEvents } from '../events.public'
 import type {
   NonSubmitEventContext,
   SubmitEventContext,
@@ -7,9 +8,9 @@ import type {
   StandardSchemaV1,
   StandardSchemaV1Issue,
 } from '../../validation/results/standardSchema.public'
-import type { FormApi } from '../../FormApi/FormApi.public'
-import type { FieldApi, UnknownFieldApi } from '../../FieldApi/FieldApi.public'
-import type { FormGroupApi } from '../../FormGroupApi/FormGroupApi.public'
+import type { FormReader } from '../../FormApi/FormApi.public'
+import type { FieldReader } from '../../FieldApi/FieldApi.public'
+import type { FormGroupReader } from '../../FormGroupApi/FormGroupApi.public'
 import type {
   CreateErrorMapFn,
   CreateOutputFn,
@@ -57,9 +58,9 @@ export interface Validator<
   in out TFormData,
   out TValidator extends StandardSchemaV1 | ValidatorFn<any, any>,
   in out TContextValue,
-  in out TTrigger extends ValidatorTrigger = ValidatorTrigger,
-  in out TScope extends ValidatorScope = ValidatorScope,
-  TSubmitMeta = undefined,
+  in out TTrigger extends ValidatorTrigger,
+  in out TScope extends ValidatorScope,
+  TSubmitMeta,
 > extends BaseValidator<TValidator> {
   /**
    * Whether this validator runs during a submission attempt, independently of `triggers`.
@@ -71,7 +72,13 @@ export interface Validator<
    */
   skipOnSubmit?:
     | boolean
-    | ValidationPredicateFn<TFormData, TContextValue, TScope, TSubmitMeta>
+    | ValidationPredicateFn<
+        TFormData,
+        TContextValue,
+        TScope,
+        TSubmitMeta,
+        'submit'
+      >
   /**
    * The delay in milliseconds before validation runs for change or blur events.
    *
@@ -113,9 +120,9 @@ export interface Validator<
 export type ValidatorOptions<
   TFormData,
   TContextValue,
-  TTrigger extends ValidatorTrigger = ValidatorTrigger,
-  TScope extends ValidatorScope = ValidatorScope,
-  TSubmitMeta = undefined,
+  TTrigger extends ValidatorTrigger,
+  TScope extends ValidatorScope,
+  TSubmitMeta,
 > = Omit<
   Validator<
     TFormData,
@@ -141,12 +148,12 @@ type ValidatorWithRun<
   TContextValue,
   TOptions extends ValidatorOptions<TFormData, TContextValue, any, any, any>,
   TRun extends ValidatorRun,
-> = TOptions & Pick<Validator<TFormData, TRun, TContextValue>, 'run'>
+> = TOptions & Pick<BaseValidator<TRun>, 'run'>
 
 type InferFormDataFromValidator<TValidator extends ValidatorRun> =
   TValidator extends StandardSchemaV1<infer TFormData, any>
     ? TFormData
-    : TValidator extends FormGroupValidatorFn<infer TGroupValue, any>
+    : TValidator extends FormGroupValidatorFn<any, infer TGroupValue, any>
       ? TGroupValue
       : any
 
@@ -327,15 +334,13 @@ interface BaseValidationPredicateContext<
   in out TFormData,
   out TValue,
   out TScope extends ValidatorScope,
-  TSubmitMeta = undefined,
 > {
   /** Identifies whether `value` belongs to a form, form group, or field. */
   scope: TScope
   /** The owning form, including its complete values and state. */
-  formApi: FormApi<TFormData, any, TSubmitMeta>
+  formApi: FormReader<TFormData, ValidationIssue>
   /** The current value in this validator's scope when the callback is evaluated. */
   value: TValue
-  meta?: TSubmitMeta
 }
 
 /**
@@ -345,36 +350,38 @@ interface BaseValidationPredicateContext<
  */
 export interface FormValidationPredicateContext<
   in out TFormData,
-  TSubmitMeta = undefined,
-> extends BaseValidationPredicateContext<
-  TFormData,
-  TFormData,
-  'form',
-  TSubmitMeta
-> {
+> extends BaseValidationPredicateContext<TFormData, TFormData, 'form'> {
   groupApi?: never
   /** The field that triggered validation, when available. */
-  fieldApi?: UnknownFieldApi<TFormData, any, TSubmitMeta>
+  fieldApi?: FieldReader<
+    unknown,
+    ValidationIssue,
+    FormReader<TFormData, ValidationIssue>
+  >
 }
 
 /**
  * Current form group state available to validator conditions and delay callbacks.
  *
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TGroupValue - Library-managed. Do not specify explicitly.
  */
 export interface FormGroupValidationPredicateContext<
+  in out TFormData,
   in out TGroupValue,
-  TSubmitMeta = undefined,
-> extends BaseValidationPredicateContext<
-  any,
-  TGroupValue,
-  'group',
-  TSubmitMeta
-> {
+> extends BaseValidationPredicateContext<TFormData, TGroupValue, 'group'> {
   /** The form group whose value is being validated. */
-  groupApi: FormGroupApi<TGroupValue, any, FormApi<any, any, TSubmitMeta>>
+  groupApi: FormGroupReader<
+    TGroupValue,
+    FormReader<TFormData, ValidationIssue>,
+    ValidationIssue
+  >
   /** The field that triggered validation, when available. */
-  fieldApi?: UnknownFieldApi<unknown, any, TSubmitMeta>
+  fieldApi?: FieldReader<
+    unknown,
+    ValidationIssue,
+    FormReader<TFormData, ValidationIssue>
+  >
 }
 
 /**
@@ -386,16 +393,14 @@ export interface FormGroupValidationPredicateContext<
 export interface FieldValidationPredicateContext<
   in out TFormData,
   in out TFieldValue,
-  TSubmitMeta = undefined,
-> extends BaseValidationPredicateContext<
-  TFormData,
-  TFieldValue,
-  'field',
-  TSubmitMeta
-> {
+> extends BaseValidationPredicateContext<TFormData, TFieldValue, 'field'> {
   groupApi?: never
   /** The field being validated. */
-  fieldApi: FieldApi<TFieldValue, any, FormApi<TFormData, any, TSubmitMeta>>
+  fieldApi: FieldReader<
+    TFieldValue,
+    ValidationIssue,
+    FormReader<TFormData, ValidationIssue>
+  >
 }
 
 /**
@@ -405,18 +410,92 @@ export interface FieldValidationPredicateContext<
  * @typeParam TValue - Library-managed. Do not specify explicitly.
  * @typeParam TScope - Library-managed. Do not specify explicitly.
  */
+export type PredicateScopeContext<
+  TFormData,
+  TValue,
+  TScope extends ValidatorScope,
+> = TScope extends 'form'
+  ? FormValidationPredicateContext<TFormData>
+  : TScope extends 'group'
+    ? FormGroupValidationPredicateContext<TFormData, TValue>
+    : TScope extends 'field'
+      ? FieldValidationPredicateContext<TFormData, TValue>
+      : never
+
+interface FormValidationPredicateSubmitContext<TFormData, TSubmitMeta>
+  extends
+    FormValidationPredicateContext<TFormData>,
+    SubmitEventContext<TSubmitMeta> {}
+
+interface FormGroupValidationPredicateSubmitContext<
+  TFormData,
+  TValue,
+  TSubmitMeta,
+>
+  extends
+    FormGroupValidationPredicateContext<TFormData, TValue>,
+    SubmitEventContext<TSubmitMeta> {}
+
+interface FieldValidationPredicateSubmitContext<TFormData, TValue, TSubmitMeta>
+  extends
+    FieldValidationPredicateContext<TFormData, TValue>,
+    SubmitEventContext<TSubmitMeta> {}
+
+interface FormValidationPredicateNonSubmitContext<
+  TFormData,
+  TEvent extends ClientSideEvents,
+>
+  extends
+    FormValidationPredicateContext<TFormData>,
+    NonSubmitEventContext<TEvent> {}
+
+interface FormGroupValidationPredicateNonSubmitContext<
+  TFormData,
+  TValue,
+  TEvent extends ClientSideEvents,
+>
+  extends
+    FormGroupValidationPredicateContext<TFormData, TValue>,
+    NonSubmitEventContext<TEvent> {}
+
+interface FieldValidationPredicateNonSubmitContext<
+  TFormData,
+  TValue,
+  TEvent extends ClientSideEvents,
+>
+  extends
+    FieldValidationPredicateContext<TFormData, TValue>,
+    NonSubmitEventContext<TEvent> {}
+
+interface SubmitPredicateContextByScope<TFormData, TValue, TSubmitMeta> {
+  form: FormValidationPredicateSubmitContext<TFormData, TSubmitMeta>
+  group: FormGroupValidationPredicateSubmitContext<
+    TFormData,
+    TValue,
+    TSubmitMeta
+  >
+  field: FieldValidationPredicateSubmitContext<TFormData, TValue, TSubmitMeta>
+}
+
+interface NonSubmitPredicateContextByScope<
+  TFormData,
+  TValue,
+  TEvent extends ClientSideEvents,
+> {
+  form: FormValidationPredicateNonSubmitContext<TFormData, TEvent>
+  group: FormGroupValidationPredicateNonSubmitContext<TFormData, TValue, TEvent>
+  field: FieldValidationPredicateNonSubmitContext<TFormData, TValue, TEvent>
+}
+
 export type ValidationPredicateContext<
   TFormData,
   TValue,
-  TScope extends ValidatorScope = ValidatorScope,
-  TSubmitMeta = undefined,
-> = TScope extends 'form'
-  ? FormValidationPredicateContext<TFormData, TSubmitMeta>
-  : TScope extends 'group'
-    ? FormGroupValidationPredicateContext<TValue, TSubmitMeta>
-    : TScope extends 'field'
-      ? FieldValidationPredicateContext<TFormData, TValue, TSubmitMeta>
-      : never
+  TScope extends ValidatorScope,
+  TSubmitMeta,
+  TEvent extends ClientSideEvents,
+> = TEvent extends 'submit'
+  ? SubmitPredicateContextByScope<TFormData, TValue, TSubmitMeta>[TScope]
+  : NonSubmitPredicateContextByScope<TFormData, TValue, TEvent>[TScope]
 
 /**
  * Returns `true` to enable validation for the current event or submission attempt.
@@ -428,10 +507,17 @@ export type ValidationPredicateContext<
 export type ValidationPredicateFn<
   in out TFormData,
   in out TValue,
-  in TScope extends ValidatorScope = ValidatorScope,
-  TSubmitMeta = undefined,
+  in TScope extends ValidatorScope,
+  TSubmitMeta,
+  TEvent extends ClientSideEvents,
 > = (
-  context: ValidationPredicateContext<TFormData, TValue, TScope, TSubmitMeta>,
+  context: ValidationPredicateContext<
+    TFormData,
+    TValue,
+    TScope,
+    TSubmitMeta,
+    TEvent
+  >,
 ) => boolean
 
 /**
@@ -445,10 +531,16 @@ export type ValidationPredicateFn<
 export type ValidationDebounceFn<
   in out TFormData,
   in out TValue,
-  in TScope extends ValidatorScope = ValidatorScope,
-  TSubmitMeta = undefined,
+  in TScope extends ValidatorScope,
+  TSubmitMeta,
 > = (
-  context: ValidationPredicateContext<TFormData, TValue, TScope, TSubmitMeta>,
+  context: ValidationPredicateContext<
+    TFormData,
+    TValue,
+    TScope,
+    TSubmitMeta,
+    'change' | 'blur'
+  >,
 ) => number
 
 /**
@@ -462,9 +554,9 @@ export type ValidationDebounceFn<
 export interface ValidationTriggerConfig<
   in out TFormData,
   in out TValue,
-  in out TTrigger extends ValidatorTrigger = ValidatorTrigger,
-  in TScope extends ValidatorScope = ValidatorScope,
-  TSubmitMeta = undefined,
+  in out TTrigger extends ValidatorTrigger,
+  in TScope extends ValidatorScope,
+  TSubmitMeta,
 > {
   /** The event to match before evaluating `when`. */
   trigger: TTrigger
@@ -480,7 +572,13 @@ export interface ValidationTriggerConfig<
     | boolean
     | (TTrigger extends 'mount'
         ? never
-        : ValidationPredicateFn<TFormData, TValue, TScope, TSubmitMeta>)
+        : ValidationPredicateFn<
+            TFormData,
+            TValue,
+            TScope,
+            TSubmitMeta,
+            'change' | 'blur'
+          >)
 }
 
 /**
@@ -494,9 +592,9 @@ export interface ValidationTriggerConfig<
 export type ValidationTriggerOption<
   TFormData,
   TValue,
-  TTrigger extends ValidatorTrigger = ValidatorTrigger,
-  TScope extends ValidatorScope = ValidatorScope,
-  TSubmitMeta = undefined,
+  TTrigger extends ValidatorTrigger,
+  TScope extends ValidatorScope,
+  TSubmitMeta,
 > = TTrigger extends ValidatorTrigger
   ? | TTrigger
     | ValidationTriggerConfig<TFormData, TValue, TTrigger, TScope, TSubmitMeta>
@@ -512,8 +610,8 @@ export type ValidationTriggerOption<
 export type ClientValidationTriggerOption<
   TFormData,
   TValue,
-  TScope extends ValidatorScope = ValidatorScope,
-  TSubmitMeta = undefined,
+  TScope extends ValidatorScope,
+  TSubmitMeta,
 > = ValidationTriggerOption<
   TFormData,
   TValue,
@@ -535,79 +633,11 @@ export type ClientValidationTriggerOption<
 export type FormValidationTriggerOption<
   TFormData,
   TValue,
-  TScope extends ValidatorScope = ValidatorScope,
-  TSubmitMeta = undefined,
+  TScope extends ValidatorScope,
+  TSubmitMeta,
 > =
   | ClientValidationTriggerOption<TFormData, TValue, TScope, TSubmitMeta>
   | ServerValidationTrigger
-
-interface BaseFormValidationContext<
-  in out TFormData,
-  TSubmitMeta,
-> extends SchemaParsingContext<TFormData, ValidationErrorMapHelper<TFormData>> {
-  /** Aborted when this run is cancelled. Pass it to asynchronous work such as `fetch`. */
-  signal: AbortSignal
-  /** The owning form on the client. `undefined` during server validation. */
-  formApi: FormApi<TFormData, any, TSubmitMeta> | undefined
-  /** The field that caused validation, when available. */
-  triggerFieldApi?: UnknownFieldApi<TFormData, any, TSubmitMeta>
-  /** The complete form values being validated. */
-  value: TFormData
-  /** Builds a mutable error map from optional form and field errors. */
-  createErrorMap: CreateErrorMapFn<TFormData>
-  /** Creates a successful result to return data in this validator's `validatorOutputs` entry. */
-  createOutput: CreateOutputFn
-}
-
-interface FormValidatorSubmitContext<in out TFormData, TSubmitMeta>
-  extends
-    BaseFormValidationContext<TFormData, TSubmitMeta>,
-    SubmitEventContext<TSubmitMeta> {}
-
-interface FormValidatorNonSubmitContext<
-  in out TFormData,
-  TSubmitMeta,
-  TEvent extends ValidationTrigger | ServerValidationTrigger | 'mount',
->
-  extends
-    BaseFormValidationContext<TFormData, TSubmitMeta>,
-    NonSubmitEventContext<TEvent> {}
-
-type FormValidatorEventContext<
-  TFormData,
-  TSubmitMeta,
-  TEvent extends ValidationTrigger | ServerValidationTrigger | 'mount',
-> = TEvent extends 'submit'
-  ? FormValidatorSubmitContext<TFormData, TSubmitMeta>
-  : FormValidatorNonSubmitContext<TFormData, TSubmitMeta, TEvent>
-
-/**
- * Values and helpers passed to a form validation function.
- *
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
- */
-export type FormValidatorContext<
-  TFormData,
-  TSubmitMeta = undefined,
-> = FormValidatorEventContext<
-  TFormData,
-  TSubmitMeta,
-  ValidationTrigger | ServerValidationTrigger | 'mount'
->
-
-/**
- * Values and helpers passed to a server form validation function.
- *
- * @typeParam TFormData - Library-managed. Do not specify explicitly.
- */
-export type ServerFormValidatorContext<
-  TFormData,
-  TSubmitMeta = undefined,
-> = FormValidatorEventContext<
-  TFormData,
-  TSubmitMeta,
-  ValidationTrigger | ServerValidationTrigger
->
 
 /**
  * A validation callback that can return a result immediately or asynchronously.
@@ -620,8 +650,8 @@ export type ValidatorFn<in TParameter, out TReturn> = (
 ) => TReturn | Promise<TReturn>
 
 interface BaseFormGroupValidatorContext<
+  in out TFormData,
   in out TGroupValue,
-  TSubmitMeta,
 > extends SchemaParsingContext<
   TGroupValue,
   ValidationErrorMapHelper<TGroupValue>
@@ -629,11 +659,19 @@ interface BaseFormGroupValidatorContext<
   /** Aborted when this run is cancelled. Pass it to asynchronous work such as `fetch`. */
   signal: AbortSignal
   /** The owning form, including values outside this group. */
-  formApi: FormApi<any, any, TSubmitMeta>
+  formApi: FormReader<TFormData, ValidationIssue>
   /** The group whose value is being validated. */
-  groupApi: FormGroupApi<TGroupValue, any, FormApi<any, any, TSubmitMeta>>
+  groupApi: FormGroupReader<
+    TGroupValue,
+    FormReader<TFormData, ValidationIssue>,
+    ValidationIssue
+  >
   /** The field that caused validation, when available. */
-  triggerFieldApi?: UnknownFieldApi<unknown, any, TSubmitMeta>
+  fieldApi?: FieldReader<
+    unknown,
+    ValidationIssue,
+    FormReader<TFormData, ValidationIssue>
+  >
   /** The group's current value, without the surrounding form values. */
   value: TGroupValue
   /** Builds a mutable error map from optional group errors and errors at group-relative field paths. */
@@ -642,72 +680,80 @@ interface BaseFormGroupValidatorContext<
   createOutput: CreateOutputFn
 }
 
-interface FormGroupValidatorSubmitContext<in out TGroupValue, TSubmitMeta>
+interface FormGroupValidatorSubmitContext<
+  in out TFormData,
+  in out TGroupValue,
+  TSubmitMeta,
+>
   extends
-    BaseFormGroupValidatorContext<TGroupValue, TSubmitMeta>,
+    BaseFormGroupValidatorContext<TFormData, TGroupValue>,
     SubmitEventContext<TSubmitMeta> {}
 
 interface FormGroupValidatorNonSubmitContext<
+  in out TFormData,
   in out TGroupValue,
-  TSubmitMeta,
   TEvent extends ClientValidationTrigger | 'mount',
 >
   extends
-    BaseFormGroupValidatorContext<TGroupValue, TSubmitMeta>,
+    BaseFormGroupValidatorContext<TFormData, TGroupValue>,
     NonSubmitEventContext<TEvent> {}
 
 type FormGroupValidatorEventContext<
+  TFormData,
   TGroupValue,
   TSubmitMeta,
   TEvent extends ClientValidationTrigger | 'mount',
 > = TEvent extends 'submit'
-  ? FormGroupValidatorSubmitContext<TGroupValue, TSubmitMeta>
-  : FormGroupValidatorNonSubmitContext<TGroupValue, TSubmitMeta, TEvent>
+  ? FormGroupValidatorSubmitContext<TFormData, TGroupValue, TSubmitMeta>
+  : FormGroupValidatorNonSubmitContext<TFormData, TGroupValue, TEvent>
 
 /**
  * Values and helpers passed to a form group validation function.
  *
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TGroupValue - Library-managed. Do not specify explicitly.
  */
-export type FormGroupValidatorContext<
-  TGroupValue,
-  TSubmitMeta = undefined,
-> = FormGroupValidatorEventContext<
-  TGroupValue,
-  TSubmitMeta,
-  ClientValidationTrigger | 'mount'
->
+export type FormGroupValidatorContext<TFormData, TGroupValue, TSubmitMeta> =
+  FormGroupValidatorEventContext<
+    TFormData,
+    TGroupValue,
+    TSubmitMeta,
+    ClientValidationTrigger | 'mount'
+  >
 
 /**
  * Validates a group's value and can return group errors, field errors, or output data.
  *
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TGroupValue - Library-managed. Do not specify explicitly.
  */
-export type FormGroupValidatorFn<
-  TGroupValue,
-  TSubmitMeta = undefined,
-> = ValidatorFn<
-  FormGroupValidatorContext<TGroupValue, TSubmitMeta>,
-  FormGroupValidateResult<TGroupValue>
->
+export type FormGroupValidatorFn<TFormData, TGroupValue, TSubmitMeta> =
+  ValidatorFn<
+    FormGroupValidatorContext<TFormData, TGroupValue, TSubmitMeta>,
+    FormGroupValidateResult<TGroupValue>
+  >
 
 /**
  * Configures validation of a form group's value.
  *
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TGroupValue - Library-managed. Do not specify explicitly.
  */
 export interface FormGroupValidator<
+  in out TFormData,
   in out TGroupValue,
-  TSubmitMeta = undefined,
+  TSubmitMeta,
 > extends Validator<
-  TGroupValue,
-  | FormGroupValidatorFn<TGroupValue, TSubmitMeta>
+  TFormData,
+  | FormGroupValidatorFn<TFormData, TGroupValue, TSubmitMeta>
   | StandardSchemaV1<TGroupValue, any>,
   TGroupValue,
   ConfigurableValidationTrigger,
   'group',
   TSubmitMeta
 > {
+  /** Also validate on change or blur at these paths in the owning form. */
+  watchFields?: Array<DeepKeys<TFormData>>
   /**
    * Selects where returned field errors are reported, including Standard
    * Schema issues and entries in group-relative error maps.
@@ -727,24 +773,26 @@ export interface FormGroupValidator<
 /**
  * Group validators in configuration order, which also determines their `validatorOutputs` indexes.
  *
+ * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TGroupValue - Library-managed. Do not specify explicitly.
  */
-export type FormGroupValidators<
-  TGroupValue,
-  TSubmitMeta = undefined,
-> = ReadonlyArray<FormGroupValidator<TGroupValue, TSubmitMeta>>
+export type FormGroupValidators<TFormData, TGroupValue, TSubmitMeta> =
+  ReadonlyArray<FormGroupValidator<TFormData, TGroupValue, TSubmitMeta>>
 
 interface BaseFieldValidatorContext<
   in out TFieldValue,
   in out TFormData,
-  TSubmitMeta,
 > extends SchemaParsingContext<TFieldValue, Array<StandardSchemaV1Issue>> {
   /** Aborted when this run is cancelled. Pass it to asynchronous work such as `fetch`. */
   signal: AbortSignal
   /** The owning form. Read other field values here for cross-field validation. */
-  formApi: FormApi<TFormData, any, TSubmitMeta>
+  formApi: FormReader<TFormData, ValidationIssue>
   /** The field being validated, including when a watched field caused the event. */
-  fieldApi: FieldApi<TFieldValue, any, FormApi<TFormData, any, TSubmitMeta>>
+  fieldApi: FieldReader<
+    TFieldValue,
+    ValidationIssue,
+    FormReader<TFormData, ValidationIssue>
+  >
   /** The current value of the field being validated. */
   value: TFieldValue
 }
@@ -755,17 +803,16 @@ interface FieldValidatorSubmitContext<
   TSubmitMeta,
 >
   extends
-    BaseFieldValidatorContext<TFieldValue, TFormData, TSubmitMeta>,
+    BaseFieldValidatorContext<TFieldValue, TFormData>,
     SubmitEventContext<TSubmitMeta> {}
 
 interface FieldValidatorNonSubmitContext<
   in out TFieldValue,
   in out TFormData,
-  TSubmitMeta,
   TEvent extends ClientValidationTrigger | 'mount',
 >
   extends
-    BaseFieldValidatorContext<TFieldValue, TFormData, TSubmitMeta>,
+    BaseFieldValidatorContext<TFieldValue, TFormData>,
     NonSubmitEventContext<TEvent> {}
 
 type FieldValidatorEventContext<
@@ -775,7 +822,7 @@ type FieldValidatorEventContext<
   TEvent extends ClientValidationTrigger | 'mount',
 > = TEvent extends 'submit'
   ? FieldValidatorSubmitContext<TFieldValue, TFormData, TSubmitMeta>
-  : FieldValidatorNonSubmitContext<TFieldValue, TFormData, TSubmitMeta, TEvent>
+  : FieldValidatorNonSubmitContext<TFieldValue, TFormData, TEvent>
 
 /**
  * Values and helpers passed to a field validation function.
@@ -783,16 +830,13 @@ type FieldValidatorEventContext<
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  */
-export type FieldValidatorContext<
-  TFieldValue,
-  TFormData,
-  TSubmitMeta = undefined,
-> = FieldValidatorEventContext<
-  TFieldValue,
-  TFormData,
-  TSubmitMeta,
-  ClientValidationTrigger | 'mount'
->
+export type FieldValidatorContext<TFieldValue, TFormData, TSubmitMeta> =
+  FieldValidatorEventContext<
+    TFieldValue,
+    TFormData,
+    TSubmitMeta,
+    ClientValidationTrigger | 'mount'
+  >
 
 /**
  * Validates a field's value and reports errors owned by that field.
@@ -803,11 +847,7 @@ export type FieldValidatorContext<
  * @typeParam TFormData - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  */
-export type FieldValidatorFn<
-  TFormData,
-  TFieldValue,
-  TSubmitMeta = undefined,
-> = ValidatorFn<
+export type FieldValidatorFn<TFormData, TFieldValue, TSubmitMeta> = ValidatorFn<
   FieldValidatorContext<TFieldValue, TFormData, TSubmitMeta>,
   FieldValidateResult
 >
@@ -822,7 +862,7 @@ export interface FieldValidator<
   in out TFieldData,
   in out TFieldValue,
   in out TFormData,
-  TSubmitMeta = undefined,
+  TSubmitMeta,
 > extends Validator<
   TFormData,
   | FieldValidatorFn<TFormData, TFieldValue, TSubmitMeta>
@@ -847,14 +887,8 @@ export interface FieldValidator<
  * @typeParam TFieldData - Library-managed. Do not specify explicitly.
  * @typeParam TFieldValue - Library-managed. Do not specify explicitly.
  */
-export type FieldValidators<
-  TFieldData,
-  TFieldValue,
-  TFormData,
-  TSubmitMeta = undefined,
-> = ReadonlyArray<
-  FieldValidator<TFieldData, TFieldValue, TFormData, TSubmitMeta>
->
+export type FieldValidators<TFieldData, TFieldValue, TFormData, TSubmitMeta> =
+  ReadonlyArray<FieldValidator<TFieldData, TFieldValue, TFormData, TSubmitMeta>>
 
 // Scalars and branded returns share the runtime success classification. Error
 // collections additionally allow success when they contain no stored errors.
@@ -943,5 +977,5 @@ type ToOutputs<
  * @typeParam TGroupValidators - Library-managed. Do not specify explicitly.
  */
 export type ToFormGroupOutputs<
-  TGroupValidators extends FormGroupValidators<any, any>,
-> = ToOutputs<TGroupValidators, FormGroupValidators<any, any>>
+  TGroupValidators extends FormGroupValidators<any, any, any>,
+> = ToOutputs<TGroupValidators, FormGroupValidators<any, any, any>>

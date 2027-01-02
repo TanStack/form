@@ -380,15 +380,21 @@ function applyFieldListPatch({
   for (const fieldId of remove) {
     const row = byFieldId.get(fieldId)
     if (!row) {
-      if (metaById.delete(fieldId)) summaryChanged = true
+      if (metaById.delete(fieldId)) {
+        summaryChanged = true
+      }
       continue
     }
 
     byFieldId.delete(fieldId)
     byPath.delete(row.path)
     scaffoldChanged = true
-    if (metaById.delete(fieldId)) summaryChanged = true
-    if (selectedPath === row.path) selectedPath = null
+    if (metaById.delete(fieldId)) {
+      summaryChanged = true
+    }
+    if (selectedPath === row.path) {
+      selectedPath = null
+    }
     removedIds.add(fieldId)
   }
 
@@ -408,9 +414,13 @@ function applyFieldListPatch({
       const displaced = byPath.get(patch.path)
       if (displaced && displaced.fieldId !== patch.fieldId) {
         byFieldId.delete(displaced.fieldId)
-        if (metaById.delete(displaced.fieldId)) summaryChanged = true
+        if (metaById.delete(displaced.fieldId)) {
+          summaryChanged = true
+        }
         removedIds.add(displaced.fieldId)
-        if (selectedPath === displaced.path) selectedPath = null
+        if (selectedPath === displaced.path) {
+          selectedPath = null
+        }
       }
 
       const isMounted = patch.isMounted ?? row?.isMounted ?? true

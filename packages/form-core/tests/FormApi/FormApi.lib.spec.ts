@@ -215,7 +215,7 @@ describe('InternalFormApi - mount', () => {
     expect(listener).toHaveBeenCalledWith(
       expect.objectContaining({
         formApi: form,
-        triggerFieldApi: undefined,
+        fieldApi: undefined,
         value: { name: '' },
       }),
     )
@@ -396,7 +396,7 @@ describe('InternalFormApi - _update', () => {
     expect(updatedListener).toHaveBeenCalledWith(
       expect.objectContaining({
         formApi: form,
-        triggerFieldApi: field,
+        fieldApi: field,
         value: { name: 'Alice' },
       }),
     )
@@ -602,7 +602,7 @@ describe('InternalFormApi - setFieldValue', () => {
     expect(listener).toHaveBeenCalledWith(
       expect.objectContaining({
         formApi: form,
-        triggerFieldApi: expect.objectContaining({ name: 'name' }),
+        fieldApi: expect.objectContaining({ name: 'name' }),
         value: { name: 'Alice' },
       }),
     )
@@ -1001,7 +1001,7 @@ describe('InternalFormApi - reset', () => {
     expect(form.state.canSubmit).toBe(true)
   })
 
-  it('notifies parent and child reset listeners with their values before removing the fields', () => {
+  it('notifies parent and child reset listeners with restored values', () => {
     const parentListener = vi.fn()
     const childListener = vi.fn()
     const form = new InternalFormApi({
@@ -1023,11 +1023,11 @@ describe('InternalFormApi - reset', () => {
 
     expect(parentListener).toHaveBeenCalledOnce()
     expect(parentListener).toHaveBeenCalledWith(
-      expect.objectContaining({ value: { name: 'Bob' } }),
+      expect.objectContaining({ value: { name: 'Alice' } }),
     )
     expect(childListener).toHaveBeenCalledOnce()
     expect(childListener).toHaveBeenCalledWith(
-      expect.objectContaining({ value: 'Bob' }),
+      expect.objectContaining({ value: 'Alice' }),
     )
     expect(form.state.values).toEqual({ user: { name: 'Alice' } })
     expect(form.getFieldMeta('user')).toBeUndefined()
@@ -1111,7 +1111,7 @@ describe('InternalFormApi - reset', () => {
     expect(listener).toHaveBeenCalledWith(
       expect.objectContaining({
         formApi: form,
-        triggerFieldApi: undefined,
+        fieldApi: undefined,
         value: { name: '' },
       }),
     )
@@ -1477,7 +1477,7 @@ describe('InternalFormApi - _notifyFormListener', () => {
     expect(changeListener).toHaveBeenCalledWith(
       expect.objectContaining({
         formApi: form,
-        triggerFieldApi: field,
+        fieldApi: field,
         value: { name: 'Alice' },
       }),
     )
@@ -1490,7 +1490,7 @@ describe('InternalFormApi - _notifyFormListener', () => {
     expect(blurListener).toHaveBeenCalledWith(
       expect.objectContaining({
         formApi: form,
-        triggerFieldApi: field,
+        fieldApi: field,
         value: { name: 'Alice' },
       }),
     )
@@ -1512,7 +1512,7 @@ describe('InternalFormApi - handleSubmit', () => {
     expect(listener).toHaveBeenCalledWith(
       expect.objectContaining({
         formApi: form,
-        triggerFieldApi: undefined,
+        fieldApi: undefined,
         value: { name: '' },
       }),
     )

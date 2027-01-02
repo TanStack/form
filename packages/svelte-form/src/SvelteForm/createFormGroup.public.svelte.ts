@@ -13,7 +13,7 @@ import type { AnyInternalFormApi } from '@tanstack/form-core/internals'
 
 class InternalSvelteFormGroupApi<
   TGroupValue,
-  TGroupValidators extends FormGroupValidators<TGroupValue, any>,
+  TGroupValidators extends FormGroupValidators<any, TGroupValue, any>,
   TSubmitReturn,
 > extends InternalFormGroupApi<
   any,
@@ -37,6 +37,7 @@ export function createFormGroup<
   TGroupName,
   TGroupValue,
   const TGroupValidators extends FormGroupValidators<
+    TFormData,
     TGroupValue,
     NoInfer<TSubmitMeta>
   >,

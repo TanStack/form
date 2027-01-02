@@ -1,9 +1,11 @@
 import { describe, expectTypeOf, it } from 'vitest'
 import type {
-  ArrayFieldName,
+  DeepArrayKeys,
   DeepKeys,
+  DeepKeysMatching,
   DeepKeysWhereValueIncludes,
   DeepValue,
+  FormApi,
   TryGetArrayElementType,
 } from '../src/index'
 
@@ -1333,10 +1335,10 @@ describe('DeepKeysWhereValueIncludes', () => {
       label: string
     }
 
-    expectTypeOf<ArrayFieldName<TestShape>>().toEqualTypeOf<
+    expectTypeOf<DeepArrayKeys<TestShape>>().toEqualTypeOf<
       'data' | `data.${string}`
     >()
-    expectTypeOf<ArrayFieldName<unknown>>().toEqualTypeOf<string>()
+    expectTypeOf<DeepArrayKeys<unknown>>().toEqualTypeOf<string>()
   })
 
   it('should allow any fields as possible array locations', () => {
@@ -1345,10 +1347,10 @@ describe('DeepKeysWhereValueIncludes', () => {
       label: string
     }
 
-    expectTypeOf<ArrayFieldName<TestShape>>().toEqualTypeOf<
+    expectTypeOf<DeepArrayKeys<TestShape>>().toEqualTypeOf<
       'data' | `data.${string}`
     >()
-    expectTypeOf<ArrayFieldName<any>>().toEqualTypeOf<string>()
+    expectTypeOf<DeepArrayKeys<any>>().toEqualTypeOf<string>()
   })
 
   it('should keep recursive array paths when reachable values include unknown', () => {
@@ -1360,7 +1362,7 @@ describe('DeepKeysWhereValueIncludes', () => {
     expectTypeOf<
       DeepValue<TestShape, 'children[0].children'>
     >().toEqualTypeOf<unknown>()
-    expectTypeOf<'children[0].children'>().toExtend<ArrayFieldName<TestShape>>()
+    expectTypeOf<'children[0].children'>().toExtend<DeepArrayKeys<TestShape>>()
   })
 
   it('should keep recursive array paths when reachable values include any', () => {
@@ -1370,7 +1372,7 @@ describe('DeepKeysWhereValueIncludes', () => {
     }
 
     expectTypeOf<DeepValue<TestShape, 'children[0].children'>>().toBeAny()
-    expectTypeOf<'children[0].children'>().toExtend<ArrayFieldName<TestShape>>()
+    expectTypeOf<'children[0].children'>().toExtend<DeepArrayKeys<TestShape>>()
   })
 
   it('should allow unions to pass', () => {
@@ -1432,5 +1434,100 @@ describe('TryGetArrayElementType', () => {
     expectTypeOf<
       TryGetArrayElementType<readonly [boolean]>
     >().toEqualTypeOf<boolean>()
+  })
+})
+
+describe('DeepKeysMatching', () => {
+  type Data = {
+    text: string
+    language: 'en' | 'fr'
+    nullable: string | null
+    mixed: string | number
+    untyped: any
+    opaque: unknown
+  }
+
+  it('checks the whole value against both bounds', () => {
+    expectTypeOf<
+      DeepKeysMatching<Data, { read: string; write: never }>
+    >().toEqualTypeOf<'text' | 'language' | 'untyped'>()
+    expectTypeOf<
+      DeepKeysMatching<Data, { read: string; write: string }>
+    >().toEqualTypeOf<'text' | 'untyped'>()
+    expectTypeOf<
+      DeepKeysMatching<Data, { read: string | null; write: string }>
+    >().toEqualTypeOf<'text' | 'nullable' | 'untyped'>()
+    expectTypeOf<
+      DeepKeysMatching<any, { read: string; write: string }>
+    >().toEqualTypeOf<string>()
+  })
+
+  it('rejects unknown recursive values for string readers', () => {
+    type Node = { value: unknown; children: Node[] }
+    expectTypeOf<DeepValue<Node, 'children[0].value'>>().toBeUnknown()
+    expectTypeOf<
+      DeepKeysMatching<Node, { read: string; write: never }>
+    >().toBeNever()
+  })
+
+  it('keeps each props variant paired with its own writes', () => {
+    type Bounds =
+      | { read: string; write: string; props: { kind: 'edit' } }
+      | { read: number; write: never; props: { kind: 'display' } }
+    expectTypeOf<
+      DeepKeysMatching<Data & { count: number }, Bounds>
+    >().toEqualTypeOf<'text' | 'count' | 'untyped'>()
+  })
+
+  it('includes undefined for missing properties and nullish parents', () => {
+    type Shape = {
+      person: { name: string } | { id: number }
+      account?: { email: string } | null
+    }
+    type Value = DeepValue<Shape, 'person.name'>
+    expectTypeOf<Value>().toEqualTypeOf<string | undefined>()
+    expectTypeOf<
+      DeepKeysMatching<Shape, { read: Value; write: string }>
+    >().toEqualTypeOf<'person.name' | 'account.email'>()
+    expectTypeOf<
+      DeepKeysMatching<Shape, { read: string; write: never }>
+    >().toBeNever()
+  })
+})
+
+type Lists = {
+  section?: { names: readonly string[] | null }
+  pair: readonly [number, number]
+  mixed: string[] | [number, number] | number
+  either: string[] | number[]
+  variadic: [string, ...string[]]
+  empty: null | undefined
+}
+
+declare const lists: FormApi<Lists, any>
+
+describe('DeepArrayKeys', () => {
+  it('requires at least one variable-length array member', () => {
+    expectTypeOf<DeepArrayKeys<Lists>>().toEqualTypeOf<
+      'section.names' | 'mixed' | 'either' | 'variadic'
+    >()
+    lists.pushFieldValue('section.names', 'Ada')
+    lists.pushFieldValue('either', 1)
+    lists.pushFieldValue('either', 'Ada')
+    lists.pushFieldValue('variadic', 'Ada')
+    lists.pushFieldValue('mixed', 'Ada')
+    // @ts-expect-error Only the tuple contains numbers
+    lists.pushFieldValue('mixed', 1)
+    // @ts-expect-error Fixed-length tuples cannot be cleared
+    lists.clearFieldValues('pair')
+    lists.setFieldValue('pair[0]', 1)
+  })
+
+  it('includes tuple elements when reading in a filter', () => {
+    lists.filterFieldValues('mixed', (item, _, array) => {
+      expectTypeOf(array).toEqualTypeOf<string[] | [number, number]>()
+      expectTypeOf(item).toEqualTypeOf<string | number>()
+      return true
+    })
   })
 })

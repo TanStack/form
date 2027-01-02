@@ -18,10 +18,7 @@ import {
 import type { FormResetOptions, SubmitResetFn } from './FormApi/FormApi.public'
 import type { ServerSubmitResult } from './FormApi/formServerState.public'
 import type { SubmissionInput } from './submissionAttempt.lib'
-import type {
-  AnyInternalFieldApi,
-  InternalFieldValidatorInstance,
-} from './FieldApi/FieldApi.lib'
+import type { InternalFieldValidatorInstance } from './FieldApi/FieldApi.lib'
 import type {
   InternalFormApi,
   InternalFormValidatorInstance,
@@ -261,16 +258,8 @@ class SubmissionHandler<TValue, TInstance extends AnyValidatorInstance> {
     this.adapter.notifySubmit?.(submission.submitMeta)
     if (!submission.isActive()) return validation
 
-    for (const field of submission.fieldsToNotify) {
-      if (!submission.isActive()) return validation
-      if (field._isKilled) continue
-
-      field._notifyListener({
-        trigger: 'submit',
-        submitMeta: submission.submitMeta,
-        seenFields: new WeakSet(),
-      })
-    }
+    submission.notifyFields()
+    if (!submission.isActive()) return validation
 
     try {
       const fieldRuns: FieldRuns = []
@@ -552,7 +541,7 @@ export function createGroupSubmissionHandler<
   TFormData,
   TGroupName extends DeepKeys<TFormData>,
   TGroupValue extends DeepValue<TFormData, TGroupName>,
-  TGroupValidators extends FormGroupValidators<TGroupValue, any>,
+  TGroupValidators extends FormGroupValidators<TFormData, TGroupValue, any>,
   TFormError extends ScopedErrorTypes,
   TSubmitReturn,
 >(
@@ -568,6 +557,7 @@ export function createGroupSubmissionHandler<
 ): FormGroupSubmissionHandler<TGroupValue> {
   return new SubmissionHandler<TGroupValue, InternalGroupValidatorInstance>({
     reset: group.reset,
+    notifySubmit: (meta) => group._notifyListener('submit', undefined, meta),
     capture: (submitMeta) => {
       const values = group.form.state.values
       return {

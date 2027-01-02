@@ -4,8 +4,8 @@ import type {
   SubmitMetaOf,
 } from '@tanstack/form-core/internals'
 import type {
+  DeepArrayKeys,
   DeepKeys,
-  DeepKeysWhereValueIncludes,
   DeepValue,
   ExtractSubfieldError,
   FieldApi,
@@ -14,8 +14,8 @@ import type {
   FormApi,
   FormField,
   FormGroupApi,
+  FormGroupApiState,
   FormGroupOptions,
-  FormGroupState,
   FormGroupValidators,
   FormState,
   ScopedErrorTypes,
@@ -272,10 +272,7 @@ export type ReactFormArrayFieldComponent<
   TFieldComponents extends FieldComponentTree,
 > = {
   <
-    TFieldName extends DeepKeysWhereValueIncludes<
-      FormDataOf<TForm>,
-      Array<any>
-    >,
+    TFieldName extends DeepArrayKeys<FormDataOf<TForm>>,
     const TFieldValidators extends FieldValidators<
       FormDataOf<TForm>,
       DeepValue<FormDataOf<TForm>, TFieldName>,
@@ -301,7 +298,7 @@ export type ReactFormGroupSubscribeProps<
   TGroupValue,
   TGroupError extends ScopedErrorTypes,
   TSelected,
-> = ReactSubscribeProps<FormGroupState<TGroupValue, TGroupError>, TSelected>
+> = ReactSubscribeProps<FormGroupApiState<TGroupValue, TGroupError>, TSelected>
 
 export type ReactFormGroupSubscribeComponent<
   in out TGroupValue,
@@ -346,7 +343,7 @@ export type ReactFormGroupArrayFieldComponent<
   TFieldComponents extends FieldComponentTree,
 > = {
   <
-    TFieldName extends DeepKeysWhereValueIncludes<TGroupValue, Array<any>>,
+    TFieldName extends DeepArrayKeys<TGroupValue>,
     const TFieldValidators extends FieldValidators<
       TGroupValue,
       DeepValue<TGroupValue, TFieldName>,
@@ -396,6 +393,7 @@ export interface ReactFormGroupProps<
   in out TGroupName,
   in out TGroupValue,
   in out TGroupValidators extends FormGroupValidators<
+    TFormData,
     TGroupValue,
     NoInfer<TSubmitMeta>
   >,
@@ -433,6 +431,7 @@ export interface ReactFormGroupComponent<
     TGroupName extends DeepKeys<FormDataOf<TForm>>,
     TGroupValue extends DeepValue<FormDataOf<TForm>, TGroupName>,
     const TGroupValidators extends FormGroupValidators<
+      FormDataOf<TForm>,
       TGroupValue,
       NoInfer<SubmitMetaOf<TForm>>
     >,

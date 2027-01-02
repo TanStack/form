@@ -12,17 +12,16 @@ const options = formOptions({
     {
       triggers: ['change', 'blur', 'mount', 'server'],
       skipOnSubmit: (context) => {
-        expectTypeOf(context.meta).toEqualTypeOf<Meta | undefined>()
+        expectTypeOf(context.meta).toEqualTypeOf<Meta>()
         expectTypeOf<Pick<typeof context, 'meta'>>().toEqualTypeOf<{
-          meta?: Meta
+          meta: Meta
         }>()
-        expectTypeOf(context.formApi.handleSubmit)
-          .parameter(0)
-          .toEqualTypeOf<Meta | undefined>()
-        return context.meta?.intent === 'save'
+        // @ts-expect-error Validators cannot submit.
+        context.formApi.handleSubmit()
+        return context.meta.intent === 'save'
       },
       triggerDebounceMs: ({ meta }) => {
-        expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
+        expectTypeOf(meta).toEqualTypeOf<undefined>()
         return 0
       },
       run: (context) => {
@@ -37,9 +36,8 @@ const options = formOptions({
           // @ts-expect-error Preprocess and server contexts have no client form.
           context.formApi
         } else {
-          expectTypeOf(context.formApi.handleSubmit)
-            .parameter(0)
-            .toEqualTypeOf<Meta | undefined>()
+          // @ts-expect-error Validators cannot submit.
+          context.formApi.handleSubmit()
         }
 
         return null
@@ -83,10 +81,9 @@ export function MetadataEventContexts() {
       validators={[
         {
           skipOnSubmit: ({ meta, groupApi }) => {
-            expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
-            expectTypeOf(groupApi.handleSubmit)
-              .parameter(0)
-              .toEqualTypeOf<Meta | undefined>()
+            expectTypeOf(meta).toEqualTypeOf<Meta>()
+            // @ts-expect-error Validators cannot submit.
+            groupApi.handleSubmit()
             return false
           },
           run: (context) => {
@@ -97,9 +94,8 @@ export function MetadataEventContexts() {
             } else {
               expectTypeOf(context.meta).toBeUndefined()
             }
-            expectTypeOf(context.groupApi.handleSubmit)
-              .parameter(0)
-              .toEqualTypeOf<Meta | undefined>()
+            // @ts-expect-error Validators cannot submit.
+            context.groupApi.handleSubmit()
 
             return null
           },
@@ -113,17 +109,16 @@ export function MetadataEventContexts() {
             validators={[
               {
                 skipOnSubmit: ({ meta, fieldApi }) => {
-                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
-                  expectTypeOf(fieldApi.form.handleSubmit)
-                    .parameter(0)
-                    .toEqualTypeOf<Meta | undefined>()
+                  expectTypeOf(meta).toEqualTypeOf<Meta>()
+                  // @ts-expect-error Validators cannot submit.
+                  fieldApi.form.handleSubmit()
                   return false
                 },
                 triggers: [
                   {
                     trigger: 'change',
                     when: ({ meta }) => {
-                      expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
+                      expectTypeOf(meta).toEqualTypeOf<undefined>()
                       return true
                     },
                   },
@@ -136,9 +131,8 @@ export function MetadataEventContexts() {
                   } else {
                     expectTypeOf(context.meta).toBeUndefined()
                   }
-                  expectTypeOf(context.fieldApi.form.handleSubmit)
-                    .parameter(0)
-                    .toEqualTypeOf<Meta | undefined>()
+                  // @ts-expect-error Validators cannot submit.
+                  context.fieldApi.form.handleSubmit()
 
                   return null
                 },
@@ -148,7 +142,7 @@ export function MetadataEventContexts() {
               {
                 triggers: ['submit', 'change'],
                 triggerDebounceMs: ({ meta }) => {
-                  expectTypeOf(meta).toEqualTypeOf<Meta | undefined>()
+                  expectTypeOf(meta).toEqualTypeOf<undefined>()
                   return 0
                 },
                 run: (context) => {
