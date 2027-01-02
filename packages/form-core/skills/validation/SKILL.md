@@ -39,7 +39,7 @@ sources:
   - TanStack/form:packages/form-core/src/pipeline/listeners/listeners.public.ts
   - TanStack/form:packages/form-core/src/pipeline/listeners/listenerContext.lib.ts
   - TanStack/form:packages/form-core/src/pipeline/listeners/listeners.lib.ts
-  - TanStack/form:packages/form-core/src/FieldApi/fieldEvents.lib.ts
+  - TanStack/form:packages/form-core/src/FieldApi/fieldEventPlan.lib.ts
   - TanStack/form:packages/form-core/src/submissionHandler.lib.ts
   - TanStack/form:packages/form-core/src/FormApi/errorVisibility.public.ts
   - TanStack/form:packages/form-core/tests/validation.test-d.ts

@@ -226,7 +226,7 @@ function executeTask<TInstance extends PipelineInstance>(
   let result: Awaitable<PipelineOutput<TInstance>>
   let promised: boolean
   try {
-    result = instance.execute(state.input, task.controller.signal)
+    result = instance.execute(task.input, task.controller.signal)
     promised = isPromiseLike(result)
   } catch (error) {
     failTask(task, error)
@@ -268,7 +268,9 @@ function startTask<TInstance extends PipelineInstance>(
 
   const previousCancel =
     state.supersede === false ? null : instance.cancelCurrentExecution
-  if (state.supersede !== false) instance.cancelCurrentExecution = cancel
+  if (state.supersede !== false) {
+    instance.cancelCurrentExecution = cancel
+  }
 
   state.pendingTasks.add(task)
   previousCancel?.()

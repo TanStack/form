@@ -10,6 +10,8 @@ import {
   validationSourceScopes,
 } from '../../validation/errorStorage.lib'
 import { isStandardSchema, parseStandardSchema } from './standardSchema.lib'
+import type { InstanceOwners } from '../../types.lib'
+import type { WatchUpdate } from '../../FieldApi/linkedFields.lib'
 import type { StandardSchemaV1 } from '../../validation/results/standardSchema.public'
 import type { Awaitable } from '../../types.public'
 import type {
@@ -128,7 +130,7 @@ type GetDefinition<TScope extends ValidatorScope> = {
 export type AnyValidatorInstance = ValidatorInstance<any>
 
 export interface ValidatorInstanceOptions<out TScope extends ValidatorScope> {
-  owner: unknown
+  owner: InstanceOwners[TScope]
   scope: TScope
   definition: GetDefinition<TScope>
   index?: number
@@ -154,9 +156,10 @@ export interface UpdateValidatorInstancesOptions<
   /** The owner's currently installed instances, if it has any. */
   instances: ValidatorInstances<TScope>
   /** The validation boundary that owns every updated instance. */
-  owner: unknown
+  owner: InstanceOwners[TScope]
   /** The form, group, or field scope shared by the updated instances. */
   scope: TScope
+  watches?: WatchUpdate
   /** Cleans owner-specific state before an instance is permanently disposed. */
   onBeforeDispose?: (instance: ValidatorInstance<TScope>) => void
 }
@@ -182,6 +185,7 @@ export class ValidatorInstance<TScope extends ValidatorScope>
     instances,
     owner,
     scope,
+    watches,
     onBeforeDispose,
   }: UpdateValidatorInstancesOptions<TScope>): ValidatorInstances<TScope> {
     if (
@@ -195,6 +199,7 @@ export class ValidatorInstance<TScope extends ValidatorScope>
 
     if (!definitions || definitions.length === 0) {
       instances?.forEach((instance) => {
+        watches?.detach(instance)
         instance.dispose(onBeforeDispose)
       })
       return null
@@ -206,7 +211,7 @@ export class ValidatorInstance<TScope extends ValidatorScope>
       const instance = nextInstances[index]
 
       if (instance) {
-        instance.updateDefinition(definition)
+        instance.updateDefinition(definition, watches)
       } else {
         nextInstances[index] = new ValidatorInstance<TScope>({
           definition,
@@ -214,6 +219,7 @@ export class ValidatorInstance<TScope extends ValidatorScope>
           scope,
           index,
         })
+        watches?.update(nextInstances[index])
       }
     })
 
@@ -221,7 +227,7 @@ export class ValidatorInstance<TScope extends ValidatorScope>
   }
 
   /** The validation boundary that owns this source. */
-  readonly owner: unknown
+  readonly owner: InstanceOwners[TScope]
   /** Numeric priority used to order errors across validation scopes. */
   readonly scope: (typeof validationSourceScopes)[TScope]
   /** Targets currently receiving errors routed from this source. */
@@ -246,10 +252,18 @@ export class ValidatorInstance<TScope extends ValidatorScope>
    *
    * The operation is ignored after disposal.
    */
-  updateDefinition(definition: GetDefinition<TScope>): void {
+  updateDefinition(
+    definition: GetDefinition<TScope>,
+    watches?: WatchUpdate,
+  ): void {
     if (this.disposed) return
 
+    const previous = this.definition
     this.definition = definition
+    watches?.update(
+      this,
+      'watchFields' in previous ? previous.watchFields : undefined,
+    )
   }
 
   /**

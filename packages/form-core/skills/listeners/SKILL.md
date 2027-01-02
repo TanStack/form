@@ -20,8 +20,8 @@ sources:
   - TanStack/form:packages/form-core/src/FormApi/FormApi.lib.ts
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.public.ts
   - TanStack/form:packages/form-core/src/FieldApi/FieldApi.lib.ts
-  - TanStack/form:packages/form-core/src/FieldApi/fieldEvents.lib.ts
-  - TanStack/form:packages/form-core/src/FieldApi/linked-fields.lib.ts
+  - TanStack/form:packages/form-core/src/FieldApi/fieldEventPlan.lib.ts
+  - TanStack/form:packages/form-core/src/FieldApi/linkedFields.lib.ts
   - TanStack/form:packages/form-core/src/pipeline/events.public.ts
   - TanStack/form:packages/form-core/src/pipeline/eventContext.lib.ts
   - TanStack/form:packages/form-core/src/pipeline/listeners/formListeners.public.ts
@@ -82,7 +82,7 @@ Form listeners support `change`, `blur`, `submit`, `mount`, and `reset`. Group a
 
 Use field `mount` and `unmount` listeners for setup and cleanup tied to a specific field. Switching a control from `firstName` to `lastName` can unmount one field and mount the other. A form `mount` listener won't run again just because the field name changes.
 
-Change and blur events walk up to the owning form group and stop there. Group listeners can watch fields anywhere using absolute paths in `watchFields`. Submitting a group runs its submit listeners. Submitting the form skips group submit listeners.
+Change and blur events walk up to the owning form group and stop there. Group listeners can watch fields anywhere using absolute paths in `watchFields`. Submitting a group runs its submit listeners. When the form or another group submits, a group submit listener runs only if it watches a submitted field. Each matching listener runs once per attempt.
 
 Use the read-only APIs in `when` and `triggerDebounceMs` to decide whether and when to run. Make changes in `run`. In a form or group listener, the triggering field’s value type is unknown. Write through a named path such as `formApi.setFieldValue('address.city', '')` or `groupApi.setFieldValue('city', '')` on the address group.
 

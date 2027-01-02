@@ -1,7 +1,7 @@
-import { watchesField } from '../../FieldApi/linked-fields.lib'
 import { resolveDebounceMs, selectTriggers } from '../selection.lib'
 import { runPipeline } from '../runPipeline.lib'
 import { createListenerContext } from './listenerContext.lib'
+import type { FieldTriggers } from '../../FieldApi/linkedFields.lib'
 import type { ListenerInput } from './listenerContext.lib'
 import type {
   AnyListenerInstance,
@@ -12,29 +12,38 @@ import type { PipelineEntry } from '../state.lib'
 export function runListenerPipeline({
   pipeline,
   context,
-  watchedFieldName,
+  triggers,
 }: {
   pipeline: ReadonlyArray<AnyListenerInstance>
   context: ListenerInput
-  watchedFieldName?: string
+  triggers?: FieldTriggers
 }): void {
-  const createPredicateContext = () => ({
-    ...createListenerContext(context),
-    scope: context.scope,
-  })
   const entries: Array<PipelineEntry<AnyListenerInstance>> = []
   const disabled: Array<AnyListenerInstance> = []
   for (const listenerInstance of pipeline) {
     if (listenerInstance.disposed) continue
-    if (
-      watchedFieldName !== undefined &&
-      !watchesField(listenerInstance.definition.watchFields, watchedFieldName)
-    ) {
-      continue
-    }
-
+    const origin =
+      triggers &&
+      (triggers.matches?.get(listenerInstance) ?? triggers.sourceField)
+    if (triggers && !origin) continue
+    const input =
+      origin && context.scope === 'group'
+        ? { ...context, fieldApi: origin }
+        : context
+    const createPredicateContext = () => ({
+      ...createListenerContext(input),
+      scope: input.scope,
+    })
     const entry: PipelineEntry<AnyListenerInstance> = {
       instance: listenerInstance,
+    }
+    if (input !== context) {
+      entry.input = {
+        createContext: (signal) => ({
+          ...createListenerContext(input),
+          signal,
+        }),
+      }
     }
     try {
       const listener = listenerInstance.definition as ListenerDefinition

@@ -605,8 +605,8 @@ export interface FormGroupListener<
   'group'
 > {
   /**
-   * Paths in the owning form. Watch change, blur, mount, unmount and reset
-   * events. A group reset notifies the group once for all its fields.
+   * Paths in the owning form whose events invoke this listener. A reset or
+   * submission notifies each matching listener once, even across groups.
    */
   watchFields?: Array<DeepKeys<TFormData>>
   run: (

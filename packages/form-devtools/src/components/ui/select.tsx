@@ -106,7 +106,7 @@ function Select(props: SelectProps) {
       items: registeredItems().map((entry) => entry.item),
       itemToString: (item) => item.label,
       itemToValue: (item) => item.value,
-      isItemDisabled: (item) => !!item.disabled,
+      isItemDisabled: (item) => item.disabled ?? false,
     }),
   )
 

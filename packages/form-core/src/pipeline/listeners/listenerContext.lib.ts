@@ -1,3 +1,4 @@
+import { liveOrigin } from '../../FieldApi/linkedFields.lib'
 import type { AnyInternalFieldApi } from '../../FieldApi/FieldApi.lib'
 import type { AnyInternalFormApi } from '../../FormApi/FormApi.lib'
 import type { AnyInternalFormGroupApi } from '../../FormGroupApi/FormGroupApi.lib'
@@ -30,7 +31,12 @@ export type ListenerInput =
 
 export function createListenerContext(input: ListenerInput) {
   const { fieldApi, event, formApi, submitMeta: meta } = input
-  const context = { fieldApi, event, formApi, meta }
+  const context = {
+    fieldApi: input.scope === 'field' ? fieldApi : liveOrigin(fieldApi),
+    event,
+    formApi,
+    meta,
+  }
   switch (input.scope) {
     case 'form':
       return { ...context, value: formApi.state.values }

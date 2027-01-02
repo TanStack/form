@@ -1,5 +1,5 @@
-import { batch } from '@tanstack/store'
-import { collectFieldSubtree } from '../FieldApi/fieldTraversal.lib'
+import { withFieldEvents } from '../FieldApi/fieldEventPlan.lib'
+
 import { replaceDefaultValues } from '../FormApi/formReset.lib'
 import { getBy, setBy } from '../utils.lib'
 import type { AnyInternalFieldApi } from '../FieldApi/FieldApi.lib'
@@ -16,38 +16,33 @@ export function resetFormGroup<TGroup extends AnyInternalFormGroupApi>(
   const previousValue = group.value
   const nextValue =
     values === undefined ? getBy(form.defaultValues, group.name) : values
-  const fields = collectFieldSubtree(group._groupField)
-  batch(() => {
-    if (values !== undefined && !opts?.keepDefaultValues) {
-      replaceDefaultValues(
-        form,
-        setBy(form.defaultValues, group.name, () => values),
-      )
-    }
-    group._resetSubmissionsAndListeners(opts)
-    if (!Object.is(previousValue, nextValue)) {
-      form._atoms.values.set((prev: unknown) =>
-        setBy(prev, group.name, () => nextValue),
-      )
-      form._cancelFieldValidation(group.name)
-    }
-    for (const field of fields) {
-      field._listenerInstances?.forEach((instance) => instance.resetRuntime())
-      field._cancelValidation()
-      field._validatorInstances?.forEach((instance) => instance.resetRuntime())
-      resetGroupFieldMeta(group, field, previousValues)
-    }
-    group._clearRoutedErrors()
-    group._validatorInstances?.forEach((instance) => instance.resetRuntime())
-  })
-  group._notifyListener('reset')
-  for (const field of fields) {
-    field._notifyListener({
-      trigger: 'reset',
-      seenFields: new WeakSet(),
-      resetOwner: group,
-    })
-  }
+  withFieldEvents(form, (plan) =>
+    plan.notifyReset(group, (fields) => {
+      if (values !== undefined && !opts?.keepDefaultValues) {
+        replaceDefaultValues(
+          form,
+          setBy(form.defaultValues, group.name, () => values),
+        )
+      }
+      group._resetSubmissionsAndListeners(opts)
+      if (!Object.is(previousValue, nextValue)) {
+        form._atoms.values.set((prev: unknown) =>
+          setBy(prev, group.name, () => nextValue),
+        )
+        form._cancelFieldValidation(group.name)
+      }
+      for (const field of fields) {
+        field._listenerInstances?.forEach((instance) => instance.resetRuntime())
+        field._cancelValidation()
+        field._validatorInstances?.forEach((instance) =>
+          instance.resetRuntime(),
+        )
+        resetGroupFieldMeta(group, field, previousValues)
+      }
+      group._clearRoutedErrors()
+      group._validatorInstances?.forEach((instance) => instance.resetRuntime())
+    }),
+  )
 }
 
 function resetGroupFieldMeta(

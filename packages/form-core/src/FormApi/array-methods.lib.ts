@@ -1,6 +1,6 @@
 import { batch } from '@tanstack/store'
+import { withFieldEvents } from '../FieldApi/fieldEventPlan.lib'
 import {
-  collectFieldSubtree,
   tryGetFieldApi,
   visitFieldSubtree,
 } from '../FieldApi/fieldTraversal.lib'
@@ -153,33 +153,28 @@ function replaceFieldValue({
   const arrayField = getTargetField(form, arrayFieldName, updateOptions)
   updateOptions.fieldApiOverride = arrayField
 
-  // No indices shift, so the field at `index` keeps its state and reads the new value
-  form.setFieldValue(
-    arrayFieldName,
-    (prev: Array<any>) => {
-      const array = prev.slice()
-      array[index] = value
-      return array
-    },
-    updateOptions,
-  )
+  withFieldEvents(form, (plan) => {
+    // No indices shift, so the field at `index` keeps its state and reads the new value
+    form.setFieldValue(
+      arrayFieldName,
+      (prev: Array<any>) => {
+        const array = prev.slice()
+        array[index] = value
+        return array
+      },
+      updateOptions,
+    )
 
-  if (!updateOptions.causeValidation) return
+    if (!updateOptions.causeValidation) return
 
-  // The change cascade above only validates the array field and its ancestors.
-  // Revalidate the replaced element's existing subtree so errors computed
-  // for the old value don't linger.
-  const replacedField = tryGetFieldApi(arrayField, [index])
-  if (!replacedField) return
+    // The change cascade above only validates the array field and its ancestors.
+    // Revalidate the replaced element's existing subtree so errors computed
+    // for the old value don't linger.
+    const replacedField = tryGetFieldApi(arrayField, [index])
+    if (!replacedField) return
 
-  const seenValidatorFields = new WeakSet<AnyInternalFieldApi>()
-  for (const field of collectFieldSubtree(replacedField)) {
-    field._runFieldValidation('change', { catchErrors: true })
-    field._notifyValidator({
-      trigger: 'change',
-      seenFields: seenValidatorFields,
-    })
-  }
+    plan.validateChangeDown(replacedField)
+  })
 }
 
 function removeFieldValue({

@@ -1,4 +1,6 @@
 import { PipelineInstance } from '../pipelineInstance.lib'
+import type { InstanceOwners } from '../../types.lib'
+import type { WatchUpdate } from '../../FieldApi/linkedFields.lib'
 import type { AnyFormListener } from './formListeners.public'
 import type { AnyFieldListener, FormGroupListener } from './listeners.public'
 import type { ListenerContext } from './listenerContext.lib'
@@ -25,10 +27,12 @@ export type ListenerInstances<TScope extends ListenerScope> = Array<
 > | null
 
 export interface UpdateListenerInstancesOptions<TScope extends ListenerScope> {
+  owner: InstanceOwners[TScope]
   definitions: ReadonlyArray<GetDefinition<TScope>> | null | undefined
   previousDefinitions?: ReadonlyArray<GetDefinition<TScope>> | null
   instances: ListenerInstances<TScope>
   scope: TScope
+  watches?: WatchUpdate
   onBeforeDispose?: (instance: ListenerInstance<TScope>) => void
 }
 
@@ -38,10 +42,12 @@ export class ListenerInstance<
 > extends PipelineInstance<ListenerRunInput, void> {
   /** Updates installed listener instances by slot. */
   static update<TScope extends ListenerScope>({
+    owner,
     definitions,
     previousDefinitions,
     instances,
     scope,
+    watches,
     onBeforeDispose,
   }: UpdateListenerInstancesOptions<TScope>): ListenerInstances<TScope> {
     if (
@@ -54,7 +60,10 @@ export class ListenerInstance<
     }
 
     if (!definitions || definitions.length === 0) {
-      instances?.forEach((instance) => instance.dispose(onBeforeDispose))
+      instances?.forEach((instance) => {
+        watches?.detach(instance)
+        instance.dispose(onBeforeDispose)
+      })
       return null
     }
 
@@ -64,12 +73,15 @@ export class ListenerInstance<
       const instance = nextInstances[index]
 
       if (instance) {
-        instance.updateDefinition(definition)
+        instance.updateDefinition(definition, watches)
       } else {
         nextInstances[index] = new ListenerInstance<TScope>({
+          owner,
+          index,
           definition,
           scope,
         })
+        watches?.update(nextInstances[index])
       }
     })
 
@@ -81,21 +93,37 @@ export class ListenerInstance<
   /** Whether this listener has been permanently disposed. */
   disposed = false
 
+  readonly owner: InstanceOwners[TScope]
+  readonly index: number
   constructor({
+    owner,
+    index,
     definition,
   }: {
+    owner: InstanceOwners[TScope]
+    index: number
     definition: GetDefinition<TScope>
     scope: TScope
   }) {
     super()
+    this.owner = owner
+    this.index = index
     this.definition = definition
   }
 
   /** Replaces the definition while preserving this instance and runtime state. */
-  updateDefinition(definition: GetDefinition<TScope>): void {
+  updateDefinition(
+    definition: GetDefinition<TScope>,
+    watches?: WatchUpdate,
+  ): void {
     if (this.disposed) return
 
+    const previous = this.definition
     this.definition = definition
+    watches?.update(
+      this,
+      'watchFields' in previous ? previous.watchFields : undefined,
+    )
   }
 
   execute(input: ListenerRunInput, signal: AbortSignal): Awaitable<void> {

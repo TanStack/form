@@ -1,4 +1,10 @@
 import { batch, createAtom } from '@tanstack/store'
+import {
+  WatchUpdate,
+  attachFieldWatches,
+  removeFieldWatches,
+} from '../FieldApi/linkedFields.lib'
+import { withFieldEvents } from '../FieldApi/fieldEventPlan.lib'
 import { GroupFieldMethods } from '../FormApi/groupFieldMethods.lib'
 import { runListenerPipeline } from '../pipeline/listeners/listeners.lib'
 import { ListenerInstance } from '../pipeline/listeners/ListenerInstance.lib'
@@ -23,6 +29,7 @@ import {
   createFormGroupStateAtom,
   getFormGroupStateOverrides,
 } from './formGroupState.lib'
+import type { FieldTriggers } from '../FieldApi/linkedFields.lib'
 import type { FieldListenerTriggers } from '../pipeline/listeners/listeners.public'
 import type { ListenerInstances } from '../pipeline/listeners/ListenerInstance.lib'
 import type {
@@ -92,6 +99,10 @@ export class InternalFormGroupApi<
       FormApi<TFormData, TFormError, TSubmitMeta>
     >
 {
+  get _scope(): 'group' {
+    return 'group'
+  }
+
   readonly form: FormApi<TFormData, TFormError, TSubmitMeta> &
     InternalFormApi<any, TSubmitMeta>
   /** The trie node occupied by this form group. */
@@ -195,7 +206,10 @@ export class InternalFormGroupApi<
       this._groupFieldVersion.set((version) => version + 1)
     }
 
-    setFormGroup(groupField, this)
+    if (groupField._formGroup !== this) {
+      setFormGroup(groupField, this)
+      attachFieldWatches(this._groupField)
+    }
     if (this._submissionAttempts.get() > 0) {
       groupField._setMeta((meta) =>
         meta.isTouched ? meta : { ...meta, isTouched: true },
@@ -249,13 +263,17 @@ export class InternalFormGroupApi<
     ) {
       this._groupField._cancelValidation()
     }
+    const watches = new WatchUpdate(this._groupField)
     this._listenerInstances = ListenerInstance.update({
+      owner: this,
+      watches,
       scope: 'group',
       definitions: this._options.listeners,
       previousDefinitions: previousOptions?.listeners,
       instances: this._listenerInstances,
     })
     this._validatorInstances = ValidatorInstance.update({
+      watches,
       definitions: this._options.validators,
       previousDefinitions:
         previousOptions && (previousOptions.validators ?? null),
@@ -265,11 +283,14 @@ export class InternalFormGroupApi<
       onBeforeDispose: (validatorInstance) =>
         this._removeValidatorInstance(validatorInstance),
     })
+    watches.finish()
   }
 
   mount = (): void => {
     this._attachToField(this.name)
-    this._notifyListener('mount')
+    if (this._listenerInstances) {
+      withFieldEvents(this.form, () => this._notifyListener('mount'))
+    }
     this._runGroupValidation('mount', { catchErrors: true })
   }
 
@@ -277,7 +298,7 @@ export class InternalFormGroupApi<
     event: FieldListenerTriggers,
     fieldApi?: AnyInternalFieldApi,
     submitMeta?: unknown,
-    watchedFieldName?: string,
+    triggers?: FieldTriggers,
   ) {
     if (!this._listenerInstances) return
     runListenerPipeline({
@@ -290,7 +311,7 @@ export class InternalFormGroupApi<
         fieldApi,
         submitMeta,
       },
-      watchedFieldName,
+      triggers,
     })
   }
 
@@ -395,7 +416,10 @@ export class InternalFormGroupApi<
       this._validatorInstances?.forEach((instance) => {
         instance.resetRuntime()
       })
-      this._notifyListener('unmount')
+      if (this._listenerInstances) {
+        withFieldEvents(this.form, () => this._notifyListener('unmount'))
+      }
+      removeFieldWatches(this._groupField)
       setFormGroup(this._groupField, null)
     })
   }

@@ -1,6 +1,6 @@
 import { batch } from '@tanstack/store'
 import { devtools } from '../devtoolsBridge.lib'
-import { removeFieldWatches } from './linked-fields.lib'
+import { removeFieldWatches } from './linkedFields.lib'
 import {
   defaultInternalBaseFieldMeta,
   getSubfieldsMetaFlags,
@@ -18,7 +18,6 @@ import type { AnyInternalFormGroupApi } from '../FormGroupApi/FormGroupApi.lib'
 import type { FieldDependencyChange } from '../devtoolsBridge.lib'
 import type { SubfieldsMetaFlags } from './fieldState.lib'
 import type { NameSegment } from '../utils.lib'
-import type { FieldListenerTriggers } from '../pipeline/listeners/listeners.public'
 
 const formMetaCountKeys: Array<FormMetaCountKey> = ['touched', 'validating']
 
@@ -71,22 +70,6 @@ export function moveFieldToSegment(
   field._parent._setChild(field)
 }
 
-function notifyFieldSubtreeListeners(
-  field: AnyInternalFieldApi,
-  trigger: FieldListenerTriggers,
-): void {
-  if (field._isKilled) return
-
-  for (const node of collectFieldSubtree(field)) {
-    if (node._isKilled) continue
-    node._notifyListener({
-      trigger,
-      seenFields: new WeakSet(),
-      resetOwner: trigger === 'reset' ? 'form' : undefined,
-    })
-  }
-}
-
 export function setFormGroup(
   field: AnyInternalFieldApi,
   formGroup: AnyInternalFormGroupApi | null,
@@ -132,12 +115,8 @@ function prepareFormGroupsForFieldReplacement(
   }
 }
 
-export function killField(
-  field: AnyInternalFieldApi,
-  options: {
-    listenerEvent?: FieldListenerTriggers
-  } = {},
-) {
+export function killField(field: AnyInternalFieldApi) {
+  field.form._eventPlan?.cancelPending(field)
   const bridge = devtools()
   const dependencyChanges = bridge.fieldDependenciesChanged
     ? new Array<FieldDependencyChange>()
@@ -157,10 +136,6 @@ export function killField(
     }))
 
     reattachFormGroups = prepareFormGroupsForFieldReplacement(nodesToKill)
-
-    if (options.listenerEvent) {
-      notifyFieldSubtreeListeners(field, options.listenerEvent)
-    }
 
     field._parent._removeChild(field._segment)
 
@@ -249,7 +224,7 @@ function canPruneField(field: AnyInternalFieldApi): boolean {
   if (field._formGroup) return false
   if (field._childrenMap.size > 0) return false
   if (field.form._watchingListenerFields.has(field.name)) return false
-  if (field._watchedListenerNames || field._watchedValidatorNames) return false
+  if (field._watchCount) return false
   if (field._errorStore.hasErrors) return false
   const meta = field._atoms.meta?.get() ?? defaultInternalBaseFieldMeta
   if (!isPrunableMeta(meta)) return false

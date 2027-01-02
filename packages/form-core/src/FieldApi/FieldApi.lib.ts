@@ -11,6 +11,7 @@ import { callUpdater, getBy } from '../utils.lib'
 import { resolveDefaultOptions } from '../defaultOptions.lib'
 import { startFieldValidation } from '../pipeline/validation/ownerValidation.lib'
 import { parseValidationResult } from '../validation/results/errors.lib'
+import { runListenerPipeline } from '../pipeline/listeners/listeners.lib'
 import {
   defaultInternalBaseFieldMeta,
   deriveFromBaseFieldMeta,
@@ -18,12 +19,7 @@ import {
   getSubfieldsMetaFlags,
 } from './fieldState.lib'
 import { initializeFieldOptions, updateFieldOptions } from './fieldOptions.lib'
-import {
-  handleFieldEvent,
-  notifyFieldListener,
-  notifyFieldValidator,
-  triggerValidationFromField,
-} from './fieldEvents.lib'
+import { FieldEventPlan, withFieldEvents } from './fieldEventPlan.lib'
 import {
   killField,
   moveFieldToSegment,
@@ -40,14 +36,11 @@ import type { InternalRootFieldApi } from './RootFieldApi.lib'
 import type { NameSegment } from '../utils.lib'
 import type { AnyInternalFormApi } from '../FormApi/FormApi.lib'
 import type { FormApi } from '../FormApi/FormApi.public'
+import type { FieldTriggers } from './linkedFields.lib'
 import type {
   FieldListenerTriggers,
   FieldListeners,
 } from '../pipeline/listeners/listeners.public'
-import type {
-  NotifyFieldListenerOptions,
-  NotifyFieldValidatorOptions,
-} from './fieldEvents.lib'
 import type {
   DeepKeys,
   DeepValue,
@@ -73,10 +66,7 @@ import type { ErrorVisibilityFn } from '../FormApi/errorVisibility.public'
 import type { AnyInternalFormGroupApi } from '../FormGroupApi/FormGroupApi.lib'
 import type { ReadonlyAtom } from '@tanstack/store'
 import type { FieldUpdateOptions, Updater } from '../types.public'
-import type {
-  ClientSideEvents,
-  ValidatorEvents,
-} from '../pipeline/events.public'
+import type { ValidatorEvents } from '../pipeline/events.public'
 import type { ClientValidationRun } from '../pipeline/validation/clientValidation.lib'
 import type { FieldValidationOptions } from '../pipeline/validation/ownerValidation.lib'
 import type { PipelineResult } from '../pipeline/state.lib'
@@ -157,6 +147,10 @@ export class InternalFieldApi<
   TFieldName extends DeepKeys<TFormData>,
   TFieldValue extends DeepValue<TFormData, TFieldName>,
 > implements FieldApi<any, any, FormApi<any, any, any>> {
+  get _scope(): 'field' {
+    return 'field'
+  }
+
   readonly _isRoot = false
   // Every field currently creates a store, even if there are no errors yet and there's nothing to render.
   // Perhaps if there's demand, we can change this sometime.
@@ -174,8 +168,8 @@ export class InternalFieldApi<
   /** The form group occupying this trie node. */
   _formGroup: AnyInternalFormGroupApi | null = null
 
-  _watchedListenerNames: Set<string> | null = null
-  _watchedValidatorNames: Set<string> | null = null
+  /** Registered listener and validator watches that keep this field alive. */
+  _watchCount = 0
 
   /**
    * Whether this field has received usage-site options.
@@ -446,18 +440,6 @@ export class InternalFieldApi<
 
   /**
    * @private
-   * Validates this field and its ancestors within its group, then validates
-   * the containing group or form.
-   */
-  _triggerValidationFromField(
-    event: ClientSideEvents,
-    group: AnyInternalFormGroupApi | null,
-  ): void {
-    triggerValidationFromField(this, event, group)
-  }
-
-  /**
-   * @private
    * Runs this field's validation pipeline. Undefined if an error occurred that was caught.
    */
   _runFieldValidation(
@@ -537,19 +519,27 @@ export class InternalFieldApi<
     )
   }
 
-  _handleEvent(
-    options: FieldEventOptions,
-    event: 'change' | 'blur' | 'submit',
-  ): void {
-    handleFieldEvent(this, options, event)
+  _notifyListener(
+    event: FieldListenerTriggers,
+    triggers?: FieldTriggers,
+    submitMeta?: unknown,
+  ) {
+    if (!this._listenerInstances) return
+    runListenerPipeline({
+      pipeline: this._listenerInstances,
+      context: {
+        scope: 'field',
+        fieldApi: this,
+        formApi: this.form,
+        event,
+        submitMeta,
+      },
+      triggers,
+    })
   }
 
-  _notifyListener(options: NotifyFieldListenerOptions) {
-    notifyFieldListener(this, options)
-  }
-
-  _notifyValidator(options: NotifyFieldValidatorOptions) {
-    notifyFieldValidator(this, options)
+  _handleEvent(options: FieldEventOptions, event: 'change' | 'blur'): void {
+    withFieldEvents(this.form, (plan) => plan.notifyUp(this, event, options))
   }
 
   /**
@@ -570,7 +560,7 @@ export class InternalFieldApi<
       devtools().mountField?.(this)
     }
 
-    this._notifyListener({ trigger: 'mount', seenFields: new WeakSet() })
+    FieldEventPlan.notifyLifecycle(this, 'mount')
 
     if (isMountTransition) {
       this._runFieldValidation('mount', { catchErrors: true })
@@ -595,7 +585,7 @@ export class InternalFieldApi<
     if (isUnmountTransition) {
       devtools().unmountField?.(this, previousPath)
     }
-    this._notifyListener({ trigger: 'unmount', seenFields: new WeakSet() })
+    FieldEventPlan.notifyLifecycle(this, 'unmount')
 
     if (this._refCount <= 0) {
       setTimeout(() => {
@@ -635,14 +625,9 @@ export class InternalFieldApi<
    * Kill this field and its children.
    * Removes the affected fields' meta as well.
    */
-  _kill(
-    options: {
-      listenerEvent?: FieldListenerTriggers
-    } = {},
-  ) {
-    killField(this, options)
+  _kill() {
+    killField(this)
   }
-
   _pruneIfUnused(): void {
     pruneFieldIfUnused(this)
   }
@@ -781,9 +766,6 @@ export class InternalFieldApi<
 
   handleBlur = (): void => {
     if (this._isKilled) return
-
-    // TODO A workplan could let users configure whether listeners run before or after validation.
-    // not overly important but could be useful.
 
     this._handleEvent(
       {

@@ -711,7 +711,9 @@ class FormGroupDirective extends AsyncDirective {
     this.#unsubscribe = undefined
     if (this.#mounted) this.#group?._cleanup()
     this.#mounted = false
-    if (destroy) this.#group = undefined
+    if (destroy) {
+      this.#group = undefined
+    }
   }
 
   protected disconnected() {

@@ -142,7 +142,9 @@ export function createDelayedActivationController<TKey>({
       let removedPending = false
       for (const [key] of activations) {
         if (!predicate(key)) continue
-        if (activations.get(key)?.phase === 'pending') removedPending = true
+        if (activations.get(key)?.phase === 'pending') {
+          removedPending = true
+        }
         activations.delete(key)
       }
       if (removedPending) scheduleNextActivation()

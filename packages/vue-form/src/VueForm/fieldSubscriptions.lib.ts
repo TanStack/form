@@ -21,7 +21,9 @@ function createFieldSelection<TSelected>(
       const subscription = field.store.subscribe(() => {
         meta.value = field.meta
         const next = selector(field)
-        if (!shallow(toRaw(selected.value), next)) selected.value = next
+        if (!shallow(toRaw(selected.value), next)) {
+          selected.value = next
+        }
       })
       onCleanup(() => subscription.unsubscribe())
     },

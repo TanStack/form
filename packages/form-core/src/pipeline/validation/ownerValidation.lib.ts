@@ -1,4 +1,5 @@
 import { batch } from '@tanstack/store'
+import { liveOrigin } from '../../FieldApi/linkedFields.lib'
 import { restoreServerState } from '../../FormApi/formServerState.lib'
 import {
   createInitialFormState,
@@ -12,6 +13,7 @@ import {
   createFormMountValidatorContext,
   createGroupValidatorContext,
 } from './validationContext.lib'
+import type { FieldTriggers } from '../../FieldApi/linkedFields.lib'
 import type {
   ClientValidationOptions,
   ClientValidationRun,
@@ -41,7 +43,7 @@ export interface FieldValidationOptions {
   catchErrors: boolean
   onResult?: boolean
   submission?: SubmissionAttempt
-  watchedFieldName?: string
+  triggers?: FieldTriggers
   onRegister?: (
     run: ClientValidationRun<InternalFieldValidatorInstance>,
   ) => () => void
@@ -49,6 +51,7 @@ export interface FieldValidationOptions {
 }
 
 export interface FormValidationOptions extends FieldApiOverrideOptions {
+  cleanupOrigins?: Set<AnyInternalFieldApi | null>
   catchErrors: boolean
   onResult?: boolean
   hasFailedBefore?: boolean
@@ -69,7 +72,8 @@ interface FormMountValidation<TFormData> {
 }
 
 export interface GroupValidationOptions {
-  watchedFieldName?: string
+  cleanupOrigins?: Set<AnyInternalFieldApi | null>
+  triggers?: FieldTriggers
   catchErrors: boolean
   fieldApi?: AnyInternalFieldApi
   upstreamInvalid?: Awaitable<boolean>
@@ -102,7 +106,7 @@ export function startFieldValidation(
     tracker,
     validators,
     event,
-    watchedFieldName: options.watchedFieldName,
+    triggers: options.triggers,
     onRegister: options.onRegister,
     submission: options.submission,
     createPredicateContext: () => ({
@@ -245,7 +249,7 @@ export function startFormValidation(
       scope: 'form',
       meta: submitMeta,
       formApi: form,
-      fieldApi: options.fieldApiOverride ?? undefined,
+      fieldApi: liveOrigin(options.fieldApiOverride),
       value: options.submission
         ? options.submission.value
         : form._atoms.values.get(),
@@ -259,7 +263,7 @@ export function startFormValidation(
           : form._atoms.values.get(),
         signal,
         formApi: form,
-        fieldApi: options.fieldApiOverride ?? undefined,
+        fieldApi: liveOrigin(options.fieldApiOverride),
       }),
     onPending: () => {
       form._setValidationCount((count) => count + 1)
@@ -269,9 +273,10 @@ export function startFormValidation(
 
   if (invalidate) {
     runOptions.onSelected = (selected) => {
-      form._clearStaleErrors(
+      clearChangedErrors(
+        form,
+        options.cleanupOrigins,
         options.fieldApiOverride ?? null,
-        true,
         (source) => {
           return (
             source.scope === validationSourceScopes.form &&
@@ -281,9 +286,10 @@ export function startFormValidation(
       )
     }
     runOptions.onSkip = (instance) =>
-      form._clearStaleErrors(
+      clearChangedErrors(
+        form,
+        options.cleanupOrigins,
         options.fieldApiOverride ?? null,
-        true,
         (source) => source === instance,
       )
   }
@@ -309,10 +315,12 @@ export function startGroupValidation(
   const submitMeta =
     event === 'submit' ? options.submission?.submitMeta : undefined
   const groupField = group._groupField
-  const invalidate = event === 'change'
+  const invalidate =
+    event === 'change' &&
+    (!options.triggers || options.triggers.sourceField !== undefined)
   const runOptions: ClientValidationOptions<InternalGroupValidatorInstance> = {
     catchErrors: options.catchErrors,
-    watchedFieldName: options.watchedFieldName,
+    triggers: options.triggers,
     tracker,
     validators: options.submission
       ? (options.submission
@@ -321,22 +329,22 @@ export function startGroupValidation(
     event,
     upstreamInvalid: options.upstreamInvalid,
     submission: options.submission,
-    createPredicateContext: () => ({
+    createPredicateContext: (origin) => ({
       event,
       scope: 'group',
       meta: submitMeta,
       formApi: group.form,
-      fieldApi: options.fieldApi,
+      fieldApi: liveOrigin(origin ?? options.fieldApi),
       groupApi: group,
       value: options.submission ? options.submission.value : group.value,
     }),
-    createContext: (signal) =>
+    createContext: (signal, origin) =>
       createGroupValidatorContext({
         event,
         submitMeta,
         formApi: group.form,
         groupApi: group,
-        fieldApi: options.fieldApi,
+        fieldApi: liveOrigin(origin ?? options.fieldApi),
         value: options.submission ? options.submission.value : group.value,
         signal,
       }),
@@ -350,9 +358,10 @@ export function startGroupValidation(
 
   if (invalidate) {
     runOptions.onSelected = (selected) =>
-      group.form._clearStaleErrors(
+      clearChangedErrors(
+        group.form,
+        options.cleanupOrigins,
         options.fieldApi ?? groupField,
-        true,
         (source) =>
           source.scope === validationSourceScopes.group &&
           source.owner === group &&
@@ -361,13 +370,29 @@ export function startGroupValidation(
 
     if (options.fieldApi) {
       runOptions.onSkip = (instance) =>
-        group.form._clearStaleErrors(
+        clearChangedErrors(
+          group.form,
+          options.cleanupOrigins,
           options.fieldApi!,
-          true,
           (source) => source === instance,
         )
     }
   }
 
   return startClientValidation(runOptions)
+}
+
+function clearChangedErrors(
+  form: AnyInternalFormApi,
+  cleanupOrigins: Set<AnyInternalFieldApi | null> | undefined,
+  origin: AnyInternalFieldApi | null,
+  filter: Parameters<AnyInternalFormApi['_clearStaleErrors']>[2],
+) {
+  if (cleanupOrigins) {
+    for (const field of cleanupOrigins) {
+      form._clearStaleErrors(field, true, filter)
+    }
+  } else {
+    form._clearStaleErrors(origin, true, filter)
+  }
 }

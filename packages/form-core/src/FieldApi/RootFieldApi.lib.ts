@@ -22,6 +22,7 @@ const formMetaCountAtomKeys: Record<
 
 export class InternalRootFieldApi {
   readonly _isRoot = true
+  readonly _formGroup = null
   /**
    * The errors of the form itself (AKA a field with name '').
    */

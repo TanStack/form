@@ -1,4 +1,6 @@
 import type { AnyInternalFieldApi } from './FieldApi/FieldApi.lib'
+import type { AnyInternalFormApi } from './FormApi/FormApi.lib'
+import type { AnyInternalFormGroupApi } from './FormGroupApi/FormGroupApi.lib'
 import type { FormApi } from './FormApi/FormApi.public'
 import type { FieldUpdateOptions } from './types.public'
 
@@ -44,6 +46,14 @@ export type SubmitMetaOf<TForm> = unknown extends TForm
   : TForm extends { handleSubmit: (meta?: infer TSubmitMeta) => unknown }
     ? TSubmitMeta
     : never
+
+export interface InstanceOwners {
+  field: AnyInternalFieldApi
+  group: AnyInternalFormGroupApi
+  form: AnyInternalFormApi
+}
+
+export type InstanceOwner = InstanceOwners[keyof InstanceOwners]
 
 export interface FieldApiOverrideOptions {
   /**

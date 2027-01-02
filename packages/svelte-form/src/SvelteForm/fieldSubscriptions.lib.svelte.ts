@@ -28,7 +28,9 @@ export function useFieldSubscription(
     const selector = getSelector()
     const update = () => {
       const next = selector(field)
-      if (!shallow(selected, next)) selected = next
+      if (!shallow(selected, next)) {
+        selected = next
+      }
     }
     untrack(update)
     const subscription = field.store.subscribe(update)

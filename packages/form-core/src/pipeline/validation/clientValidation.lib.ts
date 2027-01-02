@@ -1,10 +1,11 @@
 import { batch } from '@tanstack/store'
-import { watchesField } from '../../FieldApi/linked-fields.lib'
 import { resolveDebounceMs } from '../selection.lib'
 import { runPipeline } from '../runPipeline.lib'
 import { isErrorResult } from '../../validation/results/errors.lib'
 import { ValidationResultCollector } from './resultCollection.lib'
 import { selectValidator } from './selection.lib'
+import type { AnyInternalFieldApi } from '../../FieldApi/FieldApi.lib'
+import type { FieldTriggers } from '../../FieldApi/linkedFields.lib'
 import type { AnyValidatorInstance } from './ValidatorInstance.lib'
 import type {
   PipelineEntry,
@@ -32,11 +33,14 @@ export interface ClientValidationOptions<
   tracker: ValidationRunTracker | null
   validators: ReadonlyArray<TInstance> | null
   event: ClientSideEvents | 'mount'
-  watchedFieldName?: string
+  triggers?: FieldTriggers
   upstreamInvalid?: Awaitable<boolean>
   submission?: SubmissionAttempt
-  createPredicateContext: () => any
-  createContext: (signal: AbortSignal) => { value: any }
+  createPredicateContext: (origin?: AnyInternalFieldApi) => any
+  createContext: (
+    signal: AbortSignal,
+    origin?: AnyInternalFieldApi,
+  ) => { value: any }
   onSelected?: (selected: ReadonlySet<TInstance>) => void
   onSkip?: (instance: TInstance) => void
   applyResult?: (result: PipelineResult<TInstance>) => void
@@ -88,26 +92,35 @@ export function startClientValidation<TInstance extends AnyValidatorInstance>(
     const disabled = new Set<TInstance>()
 
     for (const instance of validators ?? []) {
-      if (
-        options.watchedFieldName !== undefined &&
-        !watchesField(instance.definition.watchFields, options.watchedFieldName)
-      ) {
-        continue
+      let origin: AnyInternalFieldApi | undefined = undefined
+      if (options.triggers) {
+        origin =
+          options.triggers.matches?.get(instance) ??
+          options.triggers.sourceField
       }
 
+      if (options.triggers && !origin) continue
       const definition = instance.definition
       const entry: PipelineEntry<TInstance> = {
         instance: instance as PipelineEntry<TInstance>['instance'],
         bailIfInvalid: definition.bailIfInvalid,
       }
 
+      if (origin && instance.validatorScope === 'group') {
+        entry.input = {
+          createContext: (signal: AbortSignal) =>
+            options.createContext(signal, origin),
+        } as PipelineInput<TInstance>
+      }
       try {
-        const createPredicateContext =
-          event === 'mount' ? undefined : options.createPredicateContext
+        const createPredicateContext = origin
+          ? () => options.createPredicateContext(origin)
+          : options.createPredicateContext
 
         const selection = selectValidator(definition, {
           event,
-          createPredicateContext,
+          createPredicateContext:
+            event === 'mount' ? undefined : createPredicateContext,
         })
 
         if (selection === 'cancel') disabled.add(instance)
@@ -116,7 +129,7 @@ export function startClientValidation<TInstance extends AnyValidatorInstance>(
         entry.debounceMs = resolveDebounceMs(
           definition,
           event,
-          options.createPredicateContext,
+          createPredicateContext,
         )
       } catch (error) {
         entry.preparationFailure = { error }

@@ -14,7 +14,8 @@ export function GroupWatches({ report }: { report: (event: string) => void }) {
             triggers: [
               {
                 trigger: 'change',
-                when: ({ event, fieldApi }) => event === 'change' && !!fieldApi,
+                when: ({ event, fieldApi }) =>
+                  event === 'change' && Boolean(fieldApi),
               },
             ],
             watchFields: ['country', 'address.city'],

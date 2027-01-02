@@ -3,10 +3,7 @@ import { devtools } from '../devtoolsBridge.lib'
 import { resolveDefaultOptions } from '../defaultOptions.lib'
 import { ListenerInstance } from '../pipeline/listeners/ListenerInstance.lib'
 import { ValidatorInstance } from '../pipeline/validation/ValidatorInstance.lib'
-import {
-  updateFieldListenerWatches,
-  updateFieldValidatorWatches,
-} from './linked-fields.lib'
+import { WatchUpdate } from './linkedFields.lib'
 import type {
   AnyFieldApiOptions,
   AnyFieldValidator,
@@ -104,20 +101,21 @@ export function initializeFieldOptions(
     listeners,
   }: Pick<AnyFieldApiOptions, 'validators' | 'listeners'>,
 ): void {
+  const watches = new WatchUpdate(field)
   field._listenerInstances = ListenerInstance.update({
+    owner: field,
+    watches,
     definitions: listeners,
     instances: null,
     scope: 'field',
   })
   field._validatorInstances = ValidatorInstance.update({
+    watches,
     definitions: validators,
     instances: null,
     owner: field,
     scope: 'field',
   })
-
-  updateFieldListenerWatches(field)
-  updateFieldValidatorWatches(field)
 }
 
 /**
@@ -147,11 +145,14 @@ export function updateFieldOptions(
     const dependencyChanges: Array<FieldDependencyChange> | undefined =
       notifyDependencyChanges ? [] : undefined
 
+    const watches = new WatchUpdate(field, dependencyChanges)
     if (resolvedOptions.listeners) {
       const previousListeners = field._listenerInstances?.map(
         (instance) => instance.definition,
       )
       field._listenerInstances = ListenerInstance.update({
+        owner: field,
+        watches,
         definitions: resolvedOptions.listeners,
         previousDefinitions: isInitializing
           ? undefined
@@ -159,7 +160,6 @@ export function updateFieldOptions(
         instances: field._listenerInstances,
         scope: 'field',
       })
-      updateFieldListenerWatches(field, dependencyChanges)
     }
 
     if (resolvedOptions.validators) {
@@ -176,6 +176,7 @@ export function updateFieldOptions(
         field._cancelValidation()
       }
       field._validatorInstances = ValidatorInstance.update({
+        watches,
         definitions: nextValidators,
         previousDefinitions: isInitializing
           ? undefined
@@ -186,9 +187,9 @@ export function updateFieldOptions(
         onBeforeDispose: (validatorInstance) =>
           field._removeValidatorInstance(validatorInstance),
       })
-      updateFieldValidatorWatches(field, dependencyChanges)
     }
 
+    watches.finish()
     if (dependencyChanges && dependencyChanges.length > 0) {
       notifyDependencyChanges?.(dependencyChanges)
     }

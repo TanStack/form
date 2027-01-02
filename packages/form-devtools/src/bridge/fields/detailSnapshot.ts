@@ -237,8 +237,9 @@ function addForwardRelations(
   kind: DevtoolsFieldRelationKind,
   identity: Pick<FieldIdentityController, 'getFieldId'>,
 ): void {
+  const owner = field._formGroup ?? field
   const instances =
-    kind === 'listener' ? field._listenerInstances : field._validatorInstances
+    kind === 'listener' ? owner._listenerInstances : owner._validatorInstances
   instances?.forEach((instance, itemIndex) => {
     for (const configuredPath of new Set(
       instance.definition.watchFields ?? [],
@@ -265,25 +266,15 @@ function addReverseRelations(
     kind === 'listener'
       ? sourceField.form._watchingListenerFields
       : sourceField.form._watchingValidatorFields
-  for (const watchingField of registry.get(sourceField.name) ?? []) {
+  for (const { owner, index } of registry.get(sourceField.name) ?? []) {
+    const watchingField = owner._scope === 'group' ? owner._groupField : owner
     if (watchingField._isKilled) continue
-    const instances =
-      kind === 'listener'
-        ? watchingField._listenerInstances
-        : watchingField._validatorInstances
-    instances?.forEach((instance, itemIndex) => {
-      for (const configuredPath of new Set(
-        instance.definition.watchFields ?? [],
-      )) {
-        if (configuredPath !== sourceField.name) continue
-        addRelation(
-          relations,
-          watchingField,
-          getRelationCause(kind, itemIndex, configuredPath, sourceField.name),
-          identity,
-        )
-      }
-    })
+    addRelation(
+      relations,
+      watchingField,
+      getRelationCause(kind, index, sourceField.name, sourceField.name),
+      identity,
+    )
   }
 }
 
