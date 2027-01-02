@@ -3,7 +3,7 @@ id: ReactFormFieldProps
 title: ReactFormFieldProps
 ---
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:164](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L164)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:170](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L170)
 
 ## Extends
 
@@ -45,7 +45,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:164](https:/
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`
 
 ### TSubmitMeta
 
@@ -59,7 +59,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:164](https:/
 children: (fieldApi) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:189](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L189)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:195](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L195)
 
 #### Parameters
 

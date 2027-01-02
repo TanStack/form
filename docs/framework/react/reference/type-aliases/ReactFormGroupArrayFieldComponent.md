@@ -7,7 +7,7 @@ title: ReactFormGroupArrayFieldComponent
 type ReactFormGroupArrayFieldComponent<TGroupValue, TInheritedFieldError, TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:336](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L336)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:342](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L342)
 
 ## Type Parameters
 
@@ -25,7 +25,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:336](https:/
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`
 
 ## Type Parameters
 

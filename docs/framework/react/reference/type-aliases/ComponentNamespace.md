@@ -7,7 +7,7 @@ title: ComponentNamespace
 type ComponentNamespace<TTree> = TTree & object;
 ```
 
-Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:5](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L5)
+Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:8](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L8)
 
 A group of components created by `formHook.namespace()`.
 

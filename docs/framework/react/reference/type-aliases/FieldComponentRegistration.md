@@ -9,7 +9,7 @@ type FieldComponentRegistration<TComponent, TKey> = PreparedFieldComponent<TComp
 }>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:47](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L47)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:48](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L48)
 
 A component prepared by `fieldComponent.create()`. Direct calls retain the
 original props. When registered, the field supplies the selected prop.

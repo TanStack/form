@@ -11,7 +11,7 @@ type ServerSubmitReturn<TValues, TOutput> =
 | CreatedSubmitErrorMap<TValues>;
 ```
 
-Defined in: [FormApi/formServerState.public.ts:114](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L114)
+Defined in: [FormApi/formServerState.public.ts:118](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formServerState.public.ts#L118)
 
 The allowed return values of a server `onSubmit` callback after awaiting it.
 Only `createOutput` supplies data on success.

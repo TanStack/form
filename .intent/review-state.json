@@ -227,7 +227,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "24ce1ef885e4365256ca8f4366e8a8f71fb5fa0e45a2348c273c4feb9f3ea4ed",
+      "fingerprint": "6e5e934bfacd54eaf18ef83a68a8406f5fbb5e592c4d2a8617847994414f5f78",
       "snapshot": {
         "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "_artifacts/domain_map.yaml": "1f375de1463a97739483faf9cc3ef0386eb5c6089ff0f60d192a8eb11a49ec9e",
@@ -247,7 +247,7 @@
         "docs/framework/react/guides/splitting-forms.md": "79ae8c8df16abf70cba919d42d59fc2656970300139ffdc37428eae7d9afcc62",
         "docs/framework/react/guides/ui-libraries.md": "9c7d70585cb7ae658f4dd210be9a108896cac1fda1350a6bbb46bdbaedc9ca69",
         "docs/framework/react/guides/validation-outputs.md": "661cc64403b8a4eb31b01abd006f377a682670726fbc87cdbdb58b5ee230aedd",
-        "docs/migrate-from-v1.md": "4c2df16badf068dbcfabb6fa648d8dbef4d7d42927173dd8221a87cfa733d915",
+        "docs/migrate-from-v1.md": "5e67d1164a1cc12e2324f86f403b0d6e03d76852996b47aa6d6f35bb3a047ba7",
         "docs/overview.md": "b019994f6d41f3cf7e01c0c7a948fd2418c5d27affeb38e05a98cf7d0d92bde1",
         "docs/splitting-forms.md": "20ed7abaaabee83043b44e67496373485ecb4a675d16b1bc05098ba27a67e4b4",
         "examples/angular/query-integration/src/app.component.ts": "0dc80b264c9f82f0f88d578ac8a4e0996a015674a1cfc6727a54651c378ebd49",
@@ -645,13 +645,14 @@
         "packages/vue-form/tests/public/annotations/TextReader.test-d.vue": "3a74acce7b8e0aba6d5bc5882abfb4abffcd77ba25d30f5a6fd10dfccc2699e7",
         "packages/vue-form/tests/public/submission-handling/SubmitMetadata.test-d.vue": "bc752a77d6a6190609e5b890587e048827dcb8aaa9f0a3b6f75f4123da5f4aad"
       },
-      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
-      "outcome": "updated",
-      "reason": "Aligned group watches, reader and metadata guidance, array coverage and source mappings with the existing core and React tasks.",
+      "head": "ce06cb1ff966a923db3e69d4e30e8afd39320480",
+      "outcome": "no-change",
+      "reason": "The merged server migration examples match the existing Start and Next.js skills. The group, metadata and array coverage and mappings remain accurate.",
       "evidence": [
-        "_artifacts/domain_map.yaml",
+        "docs/migrate-from-v1.md",
         "_artifacts/skill_spec.md",
-        "_artifacts/skill_tree.yaml"
+        "packages/react-form-start/skills/start-server-functions/SKILL.md",
+        "packages/react-form-nextjs/skills/nextjs-server-actions/SKILL.md"
       ]
     },
     "skill:packages/react-form/skills/app-forms/SKILL.md": {
@@ -886,11 +887,11 @@
       ]
     },
     "skill:packages/react-form/skills/subscriptions/SKILL.md": {
-      "fingerprint": "b1052ee688c93036f77b15461a2321a1848e55c7f7692e1924b5c4e076459eb5",
+      "fingerprint": "aecca324eb9aac4caa5e14b774f253cb2c849f5112d4132b5922eb617d1585e8",
       "snapshot": {
         "INVARIANTS.md": "9e9eeefdadd5b8d84826f21f61afb97785ffcbc408ecd07f3295cc7951c9c6f6",
         "docs/framework/react/guides/form-state.md": "c44d401a7772f9f77587f47156f2d6e479cecd8ecf91a82a20d54eec8c1b26a6",
-        "docs/migrate-from-v1.md": "4c2df16badf068dbcfabb6fa648d8dbef4d7d42927173dd8221a87cfa733d915",
+        "docs/migrate-from-v1.md": "5e67d1164a1cc12e2324f86f403b0d6e03d76852996b47aa6d6f35bb3a047ba7",
         "packages/react-form/skills/subscriptions/SKILL.md": "a4aa300995b850405fc1d1fe7078edee1f3681c33d5f2c222813bdc013271eb8",
         "packages/react-form/src/AppForm/helpers/helperFactories.lib.tsx": "9c9be1705976b9ad3518969f947bfd027ea0c7f6a489a82767d2e6fd21e80429",
         "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts": "c60965d8eacce159e3557debe71752f0c1fc66ae6788a8bbafae05e90d79c2a0",
@@ -908,13 +909,13 @@
         "packages/react-form/tests/public/field-components/ArraySummary.tsx": "9f4acd2df3b15e9440dc79e21491191dc6ee42d086c26740e245ce8fab2517e7",
         "packages/react-form/tests/public/field-components/field-components.spec.tsx": "c55152cb994d812c1207f2f4788f6d41849afff529d17c9d3cb4abfda9f6168e"
       },
-      "head": "fdb4710dd6a73a428cb5420f6728ba2ef25f4857",
+      "head": "ce06cb1ff966a923db3e69d4e30e8afd39320480",
       "outcome": "no-change",
-      "reason": "Structural and metadata subscription advice still applies. The arrays skill covers union rendering.",
+      "reason": "The merged migration edits cover server submission. React selectors and structural array subscriptions are unchanged, and the arrays skill covers union rendering.",
       "evidence": [
-        "packages/react-form/skills/subscriptions/SKILL.md",
         "docs/migrate-from-v1.md",
-        "packages/react-form/src/FieldGroup/FieldGroupApi.public.ts"
+        "packages/react-form/skills/subscriptions/SKILL.md",
+        "packages/react-form/skills/arrays/SKILL.md"
       ]
     },
     "skill:packages/react-form/skills/form-groups/SKILL.md": {

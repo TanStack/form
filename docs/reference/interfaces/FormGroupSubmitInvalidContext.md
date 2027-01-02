@@ -203,7 +203,7 @@ unchanged and does not automatically suppress exceptions.
 ### source
 
 ```ts
-source: "onSubmit" | "validators";
+source: "validators" | "onSubmit";
 ```
 
 Defined in: [FormApi/formSubmit.public.ts:326](https://github.com/TanStack/form/blob/main/packages/form-core/src/FormApi/formSubmit.public.ts#L326)

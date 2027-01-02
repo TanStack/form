@@ -3,7 +3,7 @@ id: FieldComponentHelper
 title: FieldComponentHelper
 ---
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:244](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L244)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:245](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L245)
 
 Helpers for preparing components to register in `createFormHook`'s
 `fieldComponents`. Get them from `getFormHookHelpers().fieldComponent`.
@@ -25,7 +25,7 @@ component directly and pass the field prop yourself.
 generic: <TComponent, TKey>(__namedParameters) => GenericFieldComponentBase<TComponent, TKey>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:322](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L322)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:323](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L323)
 
 Use this when a component's other props depend on the field's value type.
 In the example below, a field of type `'en' | 'fr'` limits the button's
@@ -149,11 +149,14 @@ Library-managed. Do not specify explicitly.
 create<TComponent, TKey>(options): NoInfer<FieldComponentRegistration<TComponent, TKey>>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:345](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L345)
+Defined in: [packages/react-form/src/AppForm/helpers/fieldComponent.public.ts:349](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/helpers/fieldComponent.public.ts#L349)
 
 Prepares a component for registration in `fieldComponents`. Choose a single
 field prop by name, even when the prop is named `field`. Other props remain
 the caller's responsibility.
+
+Use `ReadonlyFormField` or `FormField` to specify what the component can
+read and write. Use a field group if it requires other fields on the form.
 
 #### Type Parameters
 

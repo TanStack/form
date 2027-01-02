@@ -1016,75 +1016,201 @@ and submit.
 
 ## Server and framework integrations
 
-The TanStack Start and Next.js adapters use shared form options for server
-validation:
+The TanStack Start and Next.js adapters have a new server API. Server validation
+now runs the `validators` in your shared form options that have a `'server'`
+trigger, and your server logic goes in an `onSubmit` callback.
 
-- Get `createServerValidate` directly from `start()` in
-  `@tanstack/react-form-start` or `next(...)` in `@tanstack/react-form-nextjs`.
-- Return the `createErrorMap()` map directly from framework/server validators
-  when routing form and field errors.
-- Combine `triggers: ['server']` with `skipOnSubmit: true` for a form validator
-  that must run only on the server. Server-triggered validators otherwise still
-  run during client submission because submission is enabled by default.
-- The Next.js adapter, and the Start adapter when no callback override is
-  supplied, resolve to
-  `{ success: true, values, validatorOutputs }` or
-  `{ success: false, serverState }`. Pass the failure's `serverState` back to
-  `useForm({ ...formOpts, serverState })` on the client.
-- `@tanstack/react-form-remix` was removed.
+| v1                                       | v2                                                 |
+| ---------------------------------------- | -------------------------------------------------- |
+| `createServerValidate` in TanStack Start | `createStartForm({}).createStartSubmit(formOpts)`  |
+| `createServerValidate` in Next.js        | `createNextActions(formOpts, config)`              |
+| `onServerValidate`                       | A validator with `triggers: ['server']`            |
+| `ServerValidateError` with `try`/`catch` | The `success` property of the result               |
+| `getFormData`                            | The `getServerState` function from `withServerFn`  |
+| `mergeForm` with `useTransform`          | The `serverState` option of `useForm`              |
+| `initialFormState` with `useActionState` | `useFormSubmit` from `@tanstack/react-form-nextjs` |
 
-Configure the Start adapter separately from the shared form options:
+Import `formOptions` and `useForm` from `@tanstack/react-form`. The adapters only
+export the server helpers and `useFormSubmit`. `@tanstack/react-form-remix` was
+removed.
 
-```tsx
-import { start } from '@tanstack/react-form-start'
+### Move server validation into the form options
 
-const { createServerValidate } = start()
+Use `skipOnSubmit: true` for a validator that must only run on the server.
+Without it, the validator also runs when the form is submitted on the client.
 
-const serverValidate = createServerValidate(formOpts)
+```ts
+import { formOptions } from '@tanstack/react-form'
+
+export const formOpts = formOptions({
+  defaultValues: { firstName: '', age: 0 },
+  validators: [
+    {
+      triggers: ['server'],
+      skipOnSubmit: true,
+      run: ({ value, createErrorMap }) => {
+        const errors = createErrorMap()
+
+        if (value.age < 12) {
+          errors.addFieldError('age', 'You must be at least 12 to sign up')
+        }
+
+        return errors
+      },
+    },
+  ],
+})
 ```
 
-Call the Start validator with `{ formData }`. The Next.js validator accepts
-`FormData` directly; configure decoding such as numeric fields through
-`next({ info: { numbers: ['age'] } })`.
+Native form submissions send `FormData`, which the adapters no longer convert for
+you. Pass a `decode` function that returns your form's value shape, and a
+`getValuesToRestore` function that returns the values that are safe to send back
+to the browser.
 
-In `formOpts`, a server-only validator returns its routed error map directly:
+### TanStack Start
+
+Create the server function with `createStartSubmit`:
+
+```ts
+import { redirect } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
+import { createStartForm } from '@tanstack/react-form-start'
+import { formOpts } from './form-options'
+
+const { createStartSubmit } = createStartForm({})
+
+const signup = createStartSubmit(formOpts)
+  .handler(async ({ value }) => {
+    // Runs only if the server validators pass.
+  })
+  .withServerFn({
+    cookieId: 'signup',
+    decode: (data) => ({
+      firstName: String(data.get('firstName') ?? ''),
+      age: Number(data.get('age')),
+    }),
+    getValuesToRestore: (value) => value,
+    onResult: () => {
+      throw redirect({ to: '/', statusCode: 303 })
+    },
+  })
+
+export const submitSignup = createServerFn({ method: 'POST' })
+  .validator(signup.validator)
+  .handler(signup)
+
+export const getSignupState = createServerFn().handler(signup.getServerState)
+```
+
+Then load the saved result in your route and pass it to `useForm`:
 
 ```tsx
-{
-  triggers: ['server'],
-  skipOnSubmit: true,
-  run: ({ value, createErrorMap }) => {
-    const errors = createErrorMap()
+import { useForm } from '@tanstack/react-form'
+import { useFormSubmit } from '@tanstack/react-form-start'
+import { createFileRoute } from '@tanstack/react-router'
+import { getSignupState, submitSignup } from './actions'
+import { formOpts } from './form-options'
 
-    if (value.age < 13) {
-      errors.addFieldError('age', 'You must be at least 13')
-    }
+export const Route = createFileRoute('/')({
+  loader: () => getSignupState(),
+  component: SignupForm,
+})
 
-    return errors
-  },
+function SignupForm() {
+  const form = useForm({
+    ...formOpts,
+    serverState: Route.useLoaderData(),
+    onSubmit: useFormSubmit(submitSignup),
+  })
+
+  return (
+    <form
+      method="post"
+      action={submitSignup.url}
+      onSubmit={(event) => {
+        event.preventDefault()
+        void form.handleSubmit().catch(console.error)
+      }}
+    >
+      <form.Field name="age">
+        {(field) => (
+          <>
+            <input
+              type="number"
+              name={field.name}
+              value={field.value}
+              onBlur={field.handleBlur}
+              onChange={(event) =>
+                field.handleChange(event.target.valueAsNumber)
+              }
+            />
+            {field.errors.map((error) => (
+              <p key={error.message} role="alert">
+                {error.message}
+              </p>
+            ))}
+          </>
+        )}
+      </form.Field>
+      <button type="submit">Sign up</button>
+    </form>
+  )
 }
 ```
 
-On the client, read values from `field.value` and errors from `field.errors`:
+By default, the saved result is stored in an unsigned plaintext cookie. To sign
+or encrypt it, pass `cookie.protection` to `createStartForm`.
+
+### Next.js
+
+Replace your `createServerValidate` action with `createNextActions`:
+
+```ts
+'use server'
+
+import { createNextActions } from '@tanstack/react-form-nextjs'
+import { formOpts } from './form-options'
+
+const { submit, action } = createNextActions(formOpts, {
+  decode: (data) => ({
+    firstName: String(data.get('firstName') ?? ''),
+    age: Number(data.get('age')),
+  }),
+  getValuesToRestore: (value) => value,
+  onSubmit: async ({ value }) => {
+    // Runs only if the server validators pass.
+  },
+})
+
+export { submit, action }
+```
+
+Then pass both actions to `useFormSubmit`, and spread its result into `useForm`:
 
 ```tsx
-<form.Field name="age">
-  {(field) => (
-    <>
-      <input
-        name={field.name}
-        value={field.value}
-        onBlur={field.handleBlur}
-        onChange={(event) => field.handleChange(Number(event.target.value))}
-      />
-      {field.errors.map((error) => (
-        <div key={error.message} role="alert">
-          {error.message}
-        </div>
-      ))}
-    </>
-  )}
-</form.Field>
+'use client'
+
+import { useForm } from '@tanstack/react-form'
+import { useFormSubmit } from '@tanstack/react-form-nextjs'
+import * as actions from './actions'
+import { formOpts } from './form-options'
+
+export function SignupForm() {
+  const submission = useFormSubmit(actions)
+  const form = useForm({ ...formOpts, ...submission })
+
+  return (
+    <form
+      action={submission.action}
+      onSubmit={(event) => {
+        event.preventDefault()
+        void form.handleSubmit().catch(console.error)
+      }}
+    >
+      {/* The same fields as in the TanStack Start example. */}
+    </form>
+  )
+}
 ```
 
 ## Migration order for an app

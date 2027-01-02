@@ -7,4 +7,4 @@ title: DefaultReactFormComponentMap
 type DefaultReactFormComponentMap = ReactFormComponentMap<Record<never, never>, Record<never, never>>;
 ```
 
-Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:45](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L45)
+Defined in: [packages/react-form/src/AppForm/componentMap.public.ts:48](https://github.com/TanStack/form/blob/main/packages/react-form/src/AppForm/componentMap.public.ts#L48)

@@ -7,7 +7,7 @@ title: ReactFormSubscribeProps
 type ReactFormSubscribeProps<TFormData, TFormError, TSelected> = ReactSubscribeProps<FormState<TFormData, TFormError>, TSelected>;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:151](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L151)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:157](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L157)
 
 ## Type Parameters
 

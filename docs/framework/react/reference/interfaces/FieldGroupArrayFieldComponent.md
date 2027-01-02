@@ -13,7 +13,7 @@ Defined in: [packages/react-form/src/FieldGroup/FieldGroupApi.public.ts:88](http
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`
 
 ```ts
 FieldGroupArrayFieldComponent<TFieldName>(props): ReactNode;

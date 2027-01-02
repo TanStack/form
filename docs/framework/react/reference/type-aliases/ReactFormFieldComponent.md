@@ -7,7 +7,7 @@ title: ReactFormFieldComponent
 type ReactFormFieldComponent<TForm, TFieldComponents> = <TFieldName, TFieldValidators>(props) => ReactNode;
 ```
 
-Defined in: [packages/react-form/src/ReactForm/Components.public.ts:237](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L237)
+Defined in: [packages/react-form/src/ReactForm/Components.public.ts:243](https://github.com/TanStack/form/blob/main/packages/react-form/src/ReactForm/Components.public.ts#L243)
 
 ## Type Parameters
 
@@ -17,7 +17,7 @@ Defined in: [packages/react-form/src/ReactForm/Components.public.ts:237](https:/
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`
 
 ## Type Parameters
 

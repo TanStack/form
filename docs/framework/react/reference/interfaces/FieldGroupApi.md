@@ -17,7 +17,7 @@ Defined in: [packages/react-form/src/FieldGroup/FieldGroupApi.public.ts:180](htt
 
 ### TFieldComponents
 
-`TFieldComponents` *extends* [`ReactComponentTree`](../type-aliases/ReactComponentTree.md)
+`TFieldComponents` *extends* `FieldComponentTree`
 
 ## Properties
 
