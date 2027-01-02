@@ -2000,13 +2000,18 @@ export class FormGroupApi<
       validates.some((v) => v.validate) ||
       relatedFieldValidates.some((v) => v.validate)
 
+    const linkedValidationGenerations: Array<[AnyFieldApi, number]> = []
+
     if (hasAsyncValidators) {
       if (!this.state.meta.isValidating) {
         this.setMeta((prev) => ({ ...prev, isValidating: true }))
       }
 
       for (const linkedField of relatedFields) {
-        linkedField.setMeta((prev) => ({ ...prev, isValidating: true }))
+        linkedValidationGenerations.push([
+          linkedField,
+          linkedField.startValidation(),
+        ])
       }
     }
 
@@ -2033,39 +2038,65 @@ export class FormGroupApi<
           let rawError!: ValidationError | undefined
           try {
             rawError = await new Promise((rawResolve, rawReject) => {
-              if (fieldOrGroup.timeoutIds.validations[validateObj.cause]) {
-                clearTimeout(
-                  fieldOrGroup.timeoutIds.validations[validateObj.cause]!,
-                )
+              const validatorCause = validateObj.cause
+              if (fieldOrGroup.timeoutIds.validations[validatorCause]) {
+                clearTimeout(fieldOrGroup.timeoutIds.validations[validatorCause]!)
+                fieldOrGroup.timeoutIds.validations[validatorCause] = null
               }
 
-              fieldOrGroup.timeoutIds.validations[validateObj.cause] =
-                setTimeout(async () => {
-                  if (controller.signal.aborted) return rawResolve(undefined)
-                  try {
-                    rawResolve(
-                      await this.runValidator({
-                        validate: validateObj.validate,
-                        value: {
-                          value: fieldOrGroup.store.state.value,
-                          signal: controller.signal,
-                          // See sync counterpart: produce `{ form, fields }`
-                          // from standard schemas attached to the group so we
-                          // can fan errors out to children.
-                          validationSource: isGroup ? 'form' : 'field',
-                          ...(fieldOrGroup instanceof FormGroupApi
-                            ? {
-                                groupApi: fieldOrGroup,
-                              }
-                            : { fieldApi: fieldOrGroup }),
-                        } as never,
-                        type: 'validateAsync',
-                      }),
-                    )
-                  } catch (e) {
-                    rawReject(e)
-                  }
-                }, validateObj.debounceMs)
+              const timeoutId = setTimeout(async () => {
+                if (
+                  fieldOrGroup.timeoutIds.validations[validatorCause] ===
+                  timeoutId
+                ) {
+                  fieldOrGroup.timeoutIds.validations[validatorCause] = null
+                }
+                controller.signal.removeEventListener('abort', onAbort)
+                if (controller.signal.aborted) return rawResolve(undefined)
+                try {
+                  rawResolve(
+                    await this.runValidator({
+                      validate: validateObj.validate,
+                      value: {
+                        value: fieldOrGroup.store.state.value,
+                        signal: controller.signal,
+                        // See sync counterpart: produce `{ form, fields }`
+                        // from standard schemas attached to the group so we
+                        // can fan errors out to children.
+                        validationSource: isGroup ? 'form' : 'field',
+                        ...(fieldOrGroup instanceof FormGroupApi
+                          ? {
+                              groupApi: fieldOrGroup,
+                            }
+                          : { fieldApi: fieldOrGroup }),
+                      } as never,
+                      type: 'validateAsync',
+                    }),
+                  )
+                } catch (e) {
+                  rawReject(e)
+                }
+              }, validateObj.debounceMs)
+
+              const onAbort = () => {
+                clearTimeout(timeoutId)
+                if (
+                  fieldOrGroup.timeoutIds.validations[validatorCause] ===
+                  timeoutId
+                ) {
+                  fieldOrGroup.timeoutIds.validations[validatorCause] = null
+                }
+                rawResolve(undefined)
+              }
+
+              fieldOrGroup.timeoutIds.validations[validatorCause] = timeoutId
+              if (controller.signal.aborted) {
+                onAbort()
+              } else {
+                controller.signal.addEventListener('abort', onAbort, {
+                  once: true,
+                })
+              }
             })
           } catch (e: unknown) {
             rawError = e as ValidationError
@@ -2143,8 +2174,8 @@ export class FormGroupApi<
     if (hasAsyncValidators) {
       this.setMeta((prev) => ({ ...prev, isValidating: false }))
 
-      for (const linkedField of relatedFields) {
-        linkedField.setMeta((prev) => ({ ...prev, isValidating: false }))
+      for (const [linkedField, generation] of linkedValidationGenerations) {
+        linkedField.endValidation(generation)
       }
     }
 

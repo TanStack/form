@@ -700,6 +700,7 @@ export class FieldApi<
   get state() {
     return this.store.state
   }
+  private mountGeneration = 0
   timeoutIds: {
     validations: Record<ValidationCause, ReturnType<typeof setTimeout> | null>
     listeners: Record<ListenerCause, ReturnType<typeof setTimeout> | null>
@@ -939,6 +940,8 @@ export class FieldApi<
       // If a newer field instance has already been mounted for this name,
       // avoid touching its shared validation state during teardown.
       if (fieldInfo.instance !== this) return
+
+      this.mountGeneration += 1
 
       for (const [key, validationMeta] of Object.entries(
         fieldInfo.validationMetaMap,
@@ -1377,7 +1380,8 @@ export class FieldApi<
    * `@private`
    * Starts tracking an async validation, incrementing the counter and setting isValidating if needed.
    */
-  private startValidation() {
+  startValidation(): number {
+    const generation = this.mountGeneration
     this.setMeta((prev) => {
       const newCount = prev._pendingValidationsCount + 1
       return {
@@ -1387,13 +1391,20 @@ export class FieldApi<
           newCount > 0 && !prev.isValidating ? true : prev.isValidating,
       }
     })
+    return generation
   }
 
   /**
    * `@private`
    * Ends tracking an async validation, decrementing the counter and clearing isValidating if no validations remain.
    */
-  private endValidation() {
+  endValidation(expectedGeneration?: number) {
+    if (
+      expectedGeneration !== undefined &&
+      this.mountGeneration !== expectedGeneration
+    ) {
+      return
+    }
     this.setMeta((prev) => {
       const newCount = Math.max(0, prev._pendingValidationsCount - 1)
       return {
@@ -1475,13 +1486,16 @@ export class FieldApi<
       ),
     )
 
+    let thisGeneration: number | undefined
+    const linkedGenerations: Array<[AnyFieldApi, number]> = []
+
     batch(() => {
       if (hasAsyncValidators) {
-        this.startValidation()
+        thisGeneration = this.startValidation()
       }
 
       for (const linkedField of linkedFieldsWithAsyncValidators) {
-        linkedField.startValidation()
+        linkedGenerations.push([linkedField, linkedField.startValidation()])
       }
     })
 
@@ -1621,11 +1635,11 @@ export class FieldApi<
     // Only reset isValidating if we set it to true earlier
     batch(() => {
       if (hasAsyncValidators) {
-        this.endValidation()
+        this.endValidation(thisGeneration)
       }
 
-      for (const linkedField of linkedFieldsWithAsyncValidators) {
-        linkedField.endValidation()
+      for (const [linkedField, generation] of linkedGenerations) {
+        linkedField.endValidation(generation)
       }
     })
 

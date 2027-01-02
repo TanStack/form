@@ -3921,4 +3921,54 @@ describe('edge cases and error handling', () => {
       vi.useRealTimers()
     }
   })
+
+  it('does not let an aborted debounced validation from before unmount decrement a remounted field count', async () => {
+    vi.useFakeTimers()
+    try {
+      const calls: Array<string> = []
+      const form = new FormApi({ defaultValues: { a: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async ({ value }) => {
+            calls.push(value)
+            return value === 'a2' ? 'a2 error' : undefined
+          },
+        },
+      })
+
+      const unmountFirst = a.mount()
+
+      a.setValue('a1', { dontValidate: true })
+      const oldRun = a.validateAsync('change', Promise.resolve({}))
+
+      // Unmount and remount the same FieldApi instance in the same synchronous turn.
+      unmountFirst()
+      const unmountSecond = a.mount()
+
+      a.setValue('a2', { dontValidate: true })
+      const newRun = a.validateAsync('change', Promise.resolve({}))
+
+      await oldRun
+      // The aborted pre-unmount run must not clear the remounted run's count.
+      expect(a.state.meta.isValidating).toBe(true)
+      expect(a.state.meta._pendingValidationsCount).toBe(1)
+
+      await vi.advanceTimersByTimeAsync(100)
+      await newRun
+
+      expect(calls).toEqual(['a2'])
+      expect(a.state.meta.isValidating).toBe(false)
+      expect(a.state.meta._pendingValidationsCount).toBe(0)
+      expect(a.state.meta.errors).toEqual(['a2 error'])
+
+      unmountSecond()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })
