@@ -1277,4 +1277,5 @@ export interface FieldInfo<TParentData> {
     any
   > | null
   validationMetaMap: Record<ValidationErrorMapKeys, ValidationMeta | undefined>
+  validationGeneration?: number
 }

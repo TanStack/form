@@ -1,4 +1,6 @@
 import { batch, createStore } from '@tanstack/store'
+
+const FIELD_UNMOUNT_ABORT_REASON = Symbol('field-unmount')
 import {
   isStandardSchemaValidator,
   standardSchemaValidators,
@@ -700,7 +702,6 @@ export class FieldApi<
   get state() {
     return this.store.state
   }
-  private mountGeneration = 0
   timeoutIds: {
     validations: Record<ValidationCause, ReturnType<typeof setTimeout> | null>
     listeners: Record<ListenerCause, ReturnType<typeof setTimeout> | null>
@@ -941,12 +942,12 @@ export class FieldApi<
       // avoid touching its shared validation state during teardown.
       if (fieldInfo.instance !== this) return
 
-      this.mountGeneration += 1
+      fieldInfo.validationGeneration = (fieldInfo.validationGeneration ?? 0) + 1
 
       for (const [key, validationMeta] of Object.entries(
         fieldInfo.validationMetaMap,
       )) {
-        validationMeta?.lastAbortController.abort()
+        validationMeta?.lastAbortController.abort(FIELD_UNMOUNT_ABORT_REASON)
         fieldInfo.validationMetaMap[
           key as keyof typeof fieldInfo.validationMetaMap
         ] = undefined
@@ -1381,7 +1382,7 @@ export class FieldApi<
    * Starts tracking an async validation, incrementing the counter and setting isValidating if needed.
    */
   startValidation(): number {
-    const generation = this.mountGeneration
+    const generation = this.getInfo().validationGeneration ?? 0
     this.setMeta((prev) => {
       const newCount = prev._pendingValidationsCount + 1
       return {
@@ -1401,7 +1402,7 @@ export class FieldApi<
   endValidation(expectedGeneration?: number) {
     if (
       expectedGeneration !== undefined &&
-      this.mountGeneration !== expectedGeneration
+      (this.getInfo().validationGeneration ?? 0) !== expectedGeneration
     ) {
       return
     }
@@ -1535,7 +1536,12 @@ export class FieldApi<
                 }
                 controller.signal.removeEventListener('abort', onAbort)
                 if (controller.signal.aborted) {
-                  if (field === this) onCancel?.()
+                  if (
+                    field === this &&
+                    controller.signal.reason !== FIELD_UNMOUNT_ABORT_REASON
+                  ) {
+                    onCancel?.()
+                  }
                   return rawResolve(undefined)
                 }
                 try {
@@ -1563,7 +1569,12 @@ export class FieldApi<
                 ) {
                   field.timeoutIds.validations[validatorCause] = null
                 }
-                if (field === this) onCancel?.()
+                if (
+                  field === this &&
+                  controller.signal.reason !== FIELD_UNMOUNT_ABORT_REASON
+                ) {
+                  onCancel?.()
+                }
                 rawResolve(undefined)
               }
 
@@ -1580,7 +1591,12 @@ export class FieldApi<
             rawError = e as ValidationError
           }
           if (controller.signal.aborted) {
-            if (field === this) onCancel?.()
+            if (
+              field === this &&
+              controller.signal.reason !== FIELD_UNMOUNT_ABORT_REASON
+            ) {
+              onCancel?.()
+            }
             return resolve(undefined)
           }
 

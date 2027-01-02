@@ -2490,6 +2490,13 @@ export class FormApi<
     if (cancellation.cancelled) {
       if (this._submitRunId === submitRunId) {
         done()
+        if (!this.state.isFieldsValid) {
+          this.options.onSubmitInvalid?.({
+            value: this.state.values,
+            formApi: this,
+            meta: submitMetaArg,
+          })
+        }
       }
       return
     }

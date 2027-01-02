@@ -3977,4 +3977,137 @@ describe('edge cases and error handling', () => {
       vi.useRealTimers()
     }
   })
+
+  it('invalidates a displaced field instance run when shared metadata is reset', async () => {
+    vi.useFakeTimers()
+    try {
+      const form = new FormApi({ defaultValues: { a: '' } })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async () => undefined,
+        },
+      })
+      const b = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChangeAsyncDebounceMs: 100,
+          onChangeAsync: async () => undefined,
+        },
+      })
+
+      const unmountA = a.mount()
+      const aRun = a.validateAsync('change', Promise.resolve({}))
+
+      // B takes over before A unmounts, so A's unmount returns early at the owner guard.
+      const unmountB1 = b.mount()
+      unmountA()
+
+      // B unmounts (aborts A's run and resets shared metadata), then remounts and starts validating.
+      unmountB1()
+      const unmountB2 = b.mount()
+      const bRun = b.validateAsync('change', Promise.resolve({}))
+
+      await aRun
+      expect(b.state.meta.isValidating).toBe(true)
+      expect(b.state.meta._pendingValidationsCount).toBe(1)
+
+      await vi.advanceTimersByTimeAsync(100)
+      await bRun
+
+      expect(b.state.meta.isValidating).toBe(false)
+      expect(b.state.meta._pendingValidationsCount).toBe(0)
+      unmountB2()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not cancel form submission when a validating field unmounts', async () => {
+    vi.useFakeTimers()
+    try {
+      const onSubmit = vi.fn()
+      const onSubmitInvalid = vi.fn()
+      let resolveValidator!: (val: string | undefined) => void
+      const form = new FormApi({
+        defaultValues: { a: 'ok' },
+        onSubmit,
+        onSubmitInvalid,
+      })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onSubmitAsync: () =>
+            new Promise((resolve) => {
+              resolveValidator = resolve
+            }),
+        },
+      })
+      const unmountA = a.mount()
+
+      const submitPromise = form.handleSubmit()
+      await vi.advanceTimersByTimeAsync(0)
+
+      unmountA()
+      resolveValidator(undefined)
+      await submitPromise
+
+      expect(onSubmit).toHaveBeenCalledTimes(1)
+      expect(onSubmitInvalid).not.toHaveBeenCalled()
+      expect(form.state.isSubmitting).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('calls onSubmitInvalid when a cancelled submit validation already has a sync error', async () => {
+    vi.useFakeTimers()
+    try {
+      const onSubmit = vi.fn()
+      const onSubmitInvalid = vi.fn()
+      let resolveFirst!: (val: string | undefined) => void
+      const form = new FormApi({
+        defaultValues: { a: 'ok' },
+        onSubmit,
+        onSubmitInvalid,
+      })
+      form.mount()
+
+      const a = new FieldApi({
+        form,
+        name: 'a',
+        validators: {
+          onChange: ({ value }) => (value === 'bad' ? 'sync error' : undefined),
+          onSubmitAsync: () =>
+            new Promise((resolve) => {
+              resolveFirst = resolve
+            }),
+        },
+      })
+      a.mount()
+
+      const submitPromise = form.handleSubmit()
+      await vi.advanceTimersByTimeAsync(0)
+
+      // Set a sync error and abort the in-flight submit validation without starting a newer submit run.
+      a.handleChange('bad')
+      a.getInfo().validationMetaMap.onSubmit?.lastAbortController.abort()
+      resolveFirst(undefined)
+      await submitPromise
+
+      expect(onSubmit).not.toHaveBeenCalled()
+      expect(onSubmitInvalid).toHaveBeenCalledTimes(1)
+      expect(form.state.isSubmitting).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })

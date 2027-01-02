@@ -1605,5 +1605,50 @@ describe('form group api', () => {
         vi.useRealTimers()
       }
     })
+
+    it('preserves pending validation owned by a mounted FieldApi when FormGroupApi unmounts', async () => {
+      vi.useFakeTimers()
+      try {
+        let resolveField!: (val: string | undefined) => void
+        const form = new FormApi({
+          defaultValues: { step1: '' },
+        })
+        form.mount()
+
+        const group = new FormGroupApi({
+          name: 'step1' as never,
+          form,
+        })
+        const field = new FieldApi({
+          name: 'step1',
+          form,
+          validators: {
+            onChangeAsync: () =>
+              new Promise((resolve) => {
+                resolveField = resolve
+              }),
+          },
+        })
+
+        const unmountGroup = group.mount()
+        field.mount()
+
+        const fieldRun = field.validateAsync('change', Promise.resolve({}))
+        await vi.advanceTimersByTimeAsync(0)
+        expect(field.state.meta._pendingValidationsCount).toBe(1)
+        expect(field.state.meta.isValidating).toBe(true)
+
+        unmountGroup()
+        expect(field.state.meta._pendingValidationsCount).toBe(1)
+        expect(field.state.meta.isValidating).toBe(true)
+
+        resolveField(undefined)
+        await fieldRun
+        expect(field.state.meta._pendingValidationsCount).toBe(0)
+        expect(field.state.meta.isValidating).toBe(false)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
   })
 })

@@ -1212,6 +1212,7 @@ export class FormGroupApi<
    */
   private _lastDistributedFieldNames: Partial<Record<string, Set<string>>> = {}
   private mountGeneration = 0
+  private activeValidationCount = 0
   private _submitRunId = 0
 
   private fieldInfo: FieldInfo<TParentData>
@@ -1560,12 +1561,26 @@ export class FormGroupApi<
         ] = undefined
       }
 
-      if (this.form.getFieldMeta(this.name)) {
-        this.setMeta((prev) => ({
-          ...prev,
-          _pendingValidationsCount: 0,
-          isValidating: false,
-        }))
+      if (this.activeValidationCount > 0 && this.form.getFieldMeta(this.name)) {
+        const ownedCount = this.activeValidationCount
+        this.activeValidationCount = 0
+        this.setMeta((prev) => {
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+          const newCount = Math.max(
+            0,
+            (prev?._pendingValidationsCount ?? 0) - ownedCount,
+          )
+          return {
+            ...defaultFieldMeta,
+            ...prev,
+            _pendingValidationsCount: newCount,
+            isValidating:
+              // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+              newCount === 0 ? false : (prev?.isValidating ?? false),
+          }
+        })
+      } else {
+        this.activeValidationCount = 0
       }
 
       this.form.formGroupApis.delete(this)
@@ -1945,6 +1960,7 @@ export class FormGroupApi<
    */
   startValidation(): number {
     const generation = this.mountGeneration
+    this.activeValidationCount += 1
     this.setMeta((prev) => {
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
       const newCount = (prev?._pendingValidationsCount ?? 0) + 1
@@ -1971,6 +1987,7 @@ export class FormGroupApi<
     ) {
       return
     }
+    this.activeValidationCount = Math.max(0, this.activeValidationCount - 1)
     this.setMeta((prev) => {
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
       const newCount = Math.max(0, (prev?._pendingValidationsCount ?? 0) - 1)
@@ -2561,6 +2578,13 @@ export class FormGroupApi<
     if (cancellation.cancelled) {
       if (this._submitRunId === submitRunId) {
         done()
+        if (!this.areRelatedFieldsValid()) {
+          this.options.onGroupSubmitInvalid?.({
+            value: this.state.value,
+            groupApi: this,
+            meta: submitMetaArg,
+          })
+        }
       }
       return
     }
@@ -2593,6 +2617,13 @@ export class FormGroupApi<
     if (groupCancellation.cancelled) {
       if (this._submitRunId === submitRunId) {
         done()
+        if (!this.areRelatedFieldsValid() || !this.state.meta.isValid) {
+          this.options.onGroupSubmitInvalid?.({
+            value: this.state.value,
+            groupApi: this,
+            meta: submitMetaArg,
+          })
+        }
       }
       return
     }
