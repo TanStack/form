@@ -1551,5 +1551,59 @@ describe('form group api', () => {
         vi.useRealTimers()
       }
     })
+
+    it('does not invoke onGroupSubmit when overlapping handleSubmit cancels an in-flight group submit validation', async () => {
+      vi.useFakeTimers()
+      try {
+        const onGroupSubmit = vi.fn()
+        const onGroupSubmitInvalid = vi.fn()
+        let resolveFirst!: (val: string | undefined) => void
+        let resolveSecond!: (val: string | undefined) => void
+        let call = 0
+        const form = new FormApi({
+          defaultValues: { step1: { name: 'bad' } },
+        })
+
+        const step1Group = new FormGroupApi({
+          name: 'step1',
+          form,
+          validators: {
+            onSubmitAsync: () => {
+              call++
+              return new Promise<string | undefined>((resolve) => {
+                if (call === 1) resolveFirst = resolve
+                else resolveSecond = resolve
+              })
+            },
+          },
+          onGroupSubmit,
+          onGroupSubmitInvalid,
+        })
+
+        form.mount()
+        step1Group.mount()
+
+        const firstSubmit = step1Group.handleSubmit()
+        await vi.advanceTimersByTimeAsync(0)
+        expect(call).toBe(1)
+
+        const secondSubmit = step1Group.handleSubmit()
+        await vi.advanceTimersByTimeAsync(0)
+        expect(call).toBe(2)
+
+        resolveFirst(undefined)
+        await firstSubmit
+
+        resolveSecond('group submit error')
+        await secondSubmit
+
+        expect(onGroupSubmit).not.toHaveBeenCalled()
+        expect(onGroupSubmitInvalid).toHaveBeenCalledTimes(1)
+        expect(step1Group.state.meta.isSubmitting).toBe(false)
+        expect(step1Group.state.meta.errors).toEqual(['group submit error'])
+      } finally {
+        vi.useRealTimers()
+      }
+    })
   })
 })

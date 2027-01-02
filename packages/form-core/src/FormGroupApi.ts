@@ -1980,7 +1980,7 @@ export class FormGroupApi<
         _pendingValidationsCount: newCount,
         isValidating:
           // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-          newCount === 0 && prev?.isValidating ? false : prev?.isValidating,
+          newCount === 0 ? false : (prev?.isValidating ?? false),
       }
     })
   }
@@ -2165,7 +2165,10 @@ export class FormGroupApi<
           } catch (e: unknown) {
             rawError = e as ValidationError
           }
-          if (controller.signal.aborted) return resolve(undefined)
+          if (controller.signal.aborted) {
+            if (isGroup) opts.onCancel?.()
+            return resolve(undefined)
+          }
 
           let groupOwnRawError: ValidationError | undefined = rawError
           let groupFieldErrors: Record<string, unknown> | undefined = undefined

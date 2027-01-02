@@ -1579,7 +1579,10 @@ export class FieldApi<
           } catch (e: unknown) {
             rawError = e as ValidationError
           }
-          if (controller.signal.aborted) return resolve(undefined)
+          if (controller.signal.aborted) {
+            if (field === this) onCancel?.()
+            return resolve(undefined)
+          }
 
           const fieldLevelError = normalizeError(rawError)
           const formLevelError =
